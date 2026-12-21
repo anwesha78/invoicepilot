@@ -16,13 +16,21 @@ class LineItem(BaseModel):
     description: str = Field(..., description="Line description as printed (join wrapped lines)")
     quantity: float = Field(..., description="Quantity billed")
     unit_price: float = Field(..., description="Unit price before tax")
-    amount: float = Field(..., description="Line amount before tax as printed")
+    amount: float = Field(..., description="Line amount as printed")
+    quantity_printed: bool = Field(True, description="false if the quantity cell is empty/unreadable (then quantity=0)")
 
 
 class ExtraCharge(BaseModel):
     model_config = _STRICT
     description: str = Field(..., description="e.g. freight, handling fee, packing charges")
     amount: float
+
+
+class TaxRow(BaseModel):
+    model_config = _STRICT
+    rate: float = Field(..., description="percent")
+    taxable: Optional[float] = None
+    tax: float
 
 
 class BankDetails(BaseModel):
@@ -45,8 +53,12 @@ class FieldConfidence(BaseModel):
     bank: float = Field(..., ge=0, le=1)
 
 
+DOC_TYPES = ["invoice", "credit_note", "quotation", "purchase_order", "receipt", "statement", "other"]
+
+
 class InvoiceExtraction(BaseModel):
     model_config = _STRICT
+    document_type: str = Field("invoice", description="invoice | credit_note | quotation | purchase_order | receipt | statement | other")
     vendor_name: Optional[str] = Field(None, description="Supplier (seller) legal name, not the buyer")
     vendor_tax_id: Optional[str] = Field(None, description="Supplier GSTIN / VAT ID / EIN; null if not printed")
     vendor_address: Optional[str] = None
@@ -62,7 +74,13 @@ class InvoiceExtraction(BaseModel):
     subtotal: Optional[float] = Field(None, description="Taxable value before tax (lines + extra charges)")
     tax_rate: Optional[float] = Field(None, description="Total tax rate in percent; CGST 9% + SGST 9% => 18")
     tax_amount: Optional[float] = Field(None, description="Total tax amount (sum of all tax components)")
+    tax_breakdown: list[TaxRow] = Field(default_factory=list, description="One row per tax rate when several rates are printed")
+    prices_include_tax: bool = Field(False, description="true if line prices/total are tax-inclusive ('incl. VAT')")
+    discount: Optional[float] = Field(None, description="Discount deducted before tax, as a positive number")
     total: Optional[float] = Field(None, description="Grand total payable")
+    amount_in_words: Optional[str] = Field(None, description="Total written in words, exactly as printed")
+    original_invoice_ref: Optional[str] = Field(None, description="For credit notes: the invoice it is against")
+    irn: Optional[str] = Field(None, description="GST e-invoice IRN (64 hex chars) if printed")
     bank: BankDetails = Field(default_factory=BankDetails)
     confidence: FieldConfidence
 
@@ -73,8 +91,18 @@ class InvoiceExtraction(BaseModel):
             return None
         d = parse_date(v)
         if d is None:
-            raise ValueError(f"date must be ISO YYYY-MM-DD, got {v!r}")
+            # impossible printed dates (e.g. 2026-02-31) are kept verbatim so the rules can flag them
+            import re
+            if re.fullmatch(r"\d{4}-\d{2}-\d{2}", str(v).strip()):
+                return str(v).strip()
+            raise ValueError(f"date must be YYYY-MM-DD, got {v!r}")
         return d.isoformat()
+
+    @field_validator("document_type")
+    @classmethod
+    def _doc(cls, v):
+        v = (v or "invoice").strip().lower().replace(" ", "_").replace("tax_invoice", "invoice")
+        return v if v in DOC_TYPES else "other"
 
     @field_validator("currency")
     @classmethod
@@ -94,3 +122,37 @@ SCALAR_FIELDS = ["vendor_name", "vendor_tax_id", "invoice_number", "invoice_date
                  "po_number", "currency", "subtotal", "tax_rate", "tax_amount", "total"]
 BANK_FIELDS = ["account_holder", "account_number", "ifsc", "swift", "bank_name"]
 CRITICAL_FIELDS = ["vendor_name", "invoice_number", "total", "bank.account_number", "po_number"]
+
+
+# Gemini's response_schema rejects additionalProperties=false; it enforces the schema server-side instead.
+# These "wire" twins drop extra="forbid" for transport only; every result is re-validated with the strict models.
+_WIRE = ConfigDict(extra="ignore")
+
+
+class WLineItem(LineItem):
+    model_config = _WIRE
+
+
+class WExtraCharge(ExtraCharge):
+    model_config = _WIRE
+
+
+class WTaxRow(TaxRow):
+    model_config = _WIRE
+
+
+class WBankDetails(BankDetails):
+    model_config = _WIRE
+
+
+class WFieldConfidence(FieldConfidence):
+    model_config = _WIRE
+
+
+class WireInvoice(InvoiceExtraction):
+    model_config = _WIRE
+    line_items: list[WLineItem] = Field(default_factory=list)
+    extra_charges: list[WExtraCharge] = Field(default_factory=list)
+    tax_breakdown: list[WTaxRow] = Field(default_factory=list)
+    bank: WBankDetails = Field(default_factory=WBankDetails)
+    confidence: WFieldConfidence

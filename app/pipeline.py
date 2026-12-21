@@ -1,0 +1,649 @@
+"""End-to-end pipeline. Every stage emits {stage, status, ms, data} for the live UI (SSE) and the audit log.
+
+AI reads (text layer / OCR + vision LLM via Instructor) -> arithmetic + grounding verify -> deterministic rules decide.
+All checks run BEFORE any payment record is created (resolve is the last stage).
+"""
+from __future__ import annotations
+
+import json
+import re
+import time
+import traceback
+from concurrent.futures import ThreadPoolExecutor
+from dataclasses import dataclass, field
+from datetime import date, datetime
+
+import cv2
+import fitz
+import numpy as np
+
+from . import config, llm
+from .corrections import (correct_date, correct_po, due_from_terms, fix_lookalikes, fix_tax_id, labelled_invoice_no, vendor_name_correction)
+from .db import DB
+from .decide import decide
+from .grounding import PageIndex, ground_all
+from .hashing import phash_gray
+from .match import build_ctx, grn_received, match_line, po_rows, runtime_billed
+from .normalize import fingerprint, levenshtein, money, norm_account, norm_id, norm_invoice_no, sha256_bytes
+from .readers import ocr as OCR
+from .readers.quality import is_blank, prepare
+from .readers.text import has_text_layer, layout_text, pdf_words
+from .rules import d0_intake, d1_duplicates, d2_bank, d3_match, d4_messy
+from .verify import arithmetic, failing_fields, merge_readers, rebuild_missing, resolve_amount_disagreements
+
+TEXT_FALLBACKS = [config.TEXT_LLM, "groq:qwen/qwen3.8-27b", "groq:openai/gpt-oss-120b", "gemini:gemini-3.5-flash-lite", "groq:openai/gpt-oss-20b"]
+VISION_FALLBACKS = [config.VISION_LLM, "gemini:gemini-3.5-flash", "gemini:gemini-3.1-flash-lite", "gemini:gemini-3.5-flash-lite", "groq:qwen/qwen3.8-27b"]
+
+
+@dataclass
+class Options:
+    send_email: bool = False
+    act: bool = True
+    today: date = field(default_factory=date.today)
+    text_model: str | None = None
+    vision_model: str | None = None
+    ocr_engine: str | None = None
+    use_vision: bool = True
+
+
+class Emitter:
+    def __init__(self, db: DB, run_id: str, cb=None):
+        self.db, self.run_id, self.cb = db, run_id, cb
+        self.timings: dict[str, float] = {}
+
+    def __call__(self, stage, status, ms=0.0, **data):
+        if status == "done":
+            self.timings[stage] = round(self.timings.get(stage, 0) + ms, 1)
+        ev = dict(run_id=self.run_id, stage=stage, status=status, ms=round(ms, 1), data=data, ts=datetime.utcnow().isoformat())
+        self.db.insert("run_events", dict(run_id=self.run_id, ts=ev["ts"], stage=stage, status=status, ms=ev["ms"], data=data))
+        if self.cb:
+            try:
+                self.cb(ev)
+            except Exception:
+                pass
+
+
+class Stage:
+    def __init__(self, em: Emitter, name: str, **start):
+        self.em, self.name, self.start = em, name, start
+
+    def __enter__(self):
+        self.t = time.perf_counter()
+        self.em(self.name, "start", **self.start)
+        self.data = {}
+        return self
+
+    def __exit__(self, et, ev, tb):
+        ms = (time.perf_counter() - self.t) * 1000
+        if et:
+            self.em(self.name, "error", ms, error=f"{et.__name__}: {ev}")
+            return False
+        self.em(self.name, "done", ms, **self.data)
+        return False
+
+
+# ------------------------------------------------------------------------------------------ reading
+def _llm_chain(fn, chain, *args):
+    tried = []
+    for spec in dict.fromkeys([c for c in chain if c]):
+        r = fn(*args, spec)
+        tried.append(dict(model=spec, ok=r.data is not None, ms=round(r.ms), cached=r.cached, error=r.error))
+        if r.data is not None:
+            r.extra["tried"] = tried
+            return r
+    r.extra["tried"] = tried
+    return r
+
+
+def _jpeg(img, max_side=1600) -> bytes:
+    s = min(1.0, max_side / max(img.shape[:2]))
+    if s < 1:
+        img = cv2.resize(img, None, fx=s, fy=s, interpolation=cv2.INTER_AREA)
+    return cv2.imencode(".jpg", img, [cv2.IMWRITE_JPEG_QUALITY, 85])[1].tobytes()
+
+
+def _imgs_to_pdf(imgs: list[np.ndarray]) -> bytes:
+    doc = fitz.open()
+    for img in imgs:
+        h, w = img.shape[:2]
+        page = doc.new_page(width=w * 72 / 200, height=h * 72 / 200)
+        page.insert_image(page.rect, stream=_jpeg(img, 2400))
+    return doc.tobytes(deflate=True)
+
+
+def _render(doc, i, dpi=200) -> np.ndarray:
+    pix = doc[i].get_pixmap(dpi=dpi)
+    a = np.frombuffer(pix.samples, dtype=np.uint8).reshape(pix.h, pix.w, pix.n)
+    return cv2.cvtColor(a[:, :, :3], cv2.COLOR_RGB2BGR)
+
+
+_QR: dict = {}
+
+
+def _decode_qr(img) -> str | None:
+    """Decode a (dense) e-invoice QR from a page image; tries several clean-ups because scans add texture and blur."""
+    if hasattr(cv2, "wechat_qrcode_WeChatQRCode"):
+        try:
+            if "wechat" not in _QR:
+                _QR["wechat"] = cv2.wechat_qrcode_WeChatQRCode()
+            for im in (img, cv2.resize(img, None, fx=0.5, fy=0.5)):
+                vals, _ = _QR["wechat"].detectAndDecode(im)
+                for val in vals:
+                    if val and val.count(".") == 2:
+                        return val
+        except cv2.error:
+            pass
+    det = cv2.QRCodeDetector()
+    gray = cv2.cvtColor(img, cv2.COLOR_BGR2GRAY) if img.ndim == 3 else img
+    variants = [gray]
+    med = cv2.medianBlur(gray, 3)
+    variants.append(cv2.threshold(med, 0, 255, cv2.THRESH_BINARY + cv2.THRESH_OTSU)[1])
+    variants.append(cv2.adaptiveThreshold(med, 255, cv2.ADAPTIVE_THRESH_GAUSSIAN_C, cv2.THRESH_BINARY, 31, 10))
+    for v in variants:
+        for scale in (1.0, 1.5, 0.6, 2.0):
+            im = v if scale == 1.0 else cv2.resize(v, None, fx=scale, fy=scale, interpolation=cv2.INTER_CUBIC)
+            try:
+                val, pts, _ = det.detectAndDecode(im)
+            except cv2.error:
+                val, pts = "", None
+            if val and val.count(".") == 2:
+                return val
+            if pts is not None and not val:
+                # detected but not decoded: crop, binarise, upscale and retry
+                p = pts.reshape(-1, 2)
+                x0, y0 = np.maximum(p.min(axis=0).astype(int) - 20, 0)
+                x1, y1 = p.max(axis=0).astype(int) + 20
+                crop = im[y0:y1, x0:x1]
+                if crop.size:
+                    crop = cv2.resize(crop, None, fx=3, fy=3, interpolation=cv2.INTER_NEAREST)
+                    crop = cv2.threshold(crop, 0, 255, cv2.THRESH_BINARY + cv2.THRESH_OTSU)[1]
+                    try:
+                        val, _, _ = det.detectAndDecode(crop)
+                    except cv2.error:
+                        val = ""
+                    if val and val.count(".") == 2:
+                        return val
+    return None
+
+
+def read_document(data: bytes, filename: str, opts: Options) -> dict:
+    """-> {mode: text|scan, pages:[{page,words}], images:[...], view_pdf, blank_pages, quality, error, ocr_ms}"""
+    out = dict(mode=None, pages=[], images=[], view_pdf=None, blank_pages=0, quality={}, error=None, ocr_ms=0.0, qr=None)
+    is_pdf = data[:5] == b"%PDF-" or filename.lower().endswith(".pdf")
+    engine = opts.ocr_engine or config.OCR_ENGINE
+    if is_pdf:
+        try:
+            doc = fitz.open(stream=data, filetype="pdf")
+        except Exception:
+            out["error"] = "File is corrupt or not a valid PDF."
+            return out
+        if doc.needs_pass or doc.is_encrypted:
+            out["error"] = "PDF is password-protected."
+            return out
+        try:
+            n = doc.page_count
+            pages = pdf_words(data)
+        except Exception:
+            n, pages = 0, []
+        if n == 0:
+            out["error"] = "File is corrupt or not a valid PDF (no readable pages)."
+            return out
+        if has_text_layer(pages):
+            out["mode"] = "text"
+            keep = [p for p in pages if p["words"]]
+            out["blank_pages"] = len(pages) - len(keep)
+            out["pages"] = keep
+            out["view_pdf"] = data
+            out["quality"] = dict(kind="text")
+            first = _render(doc, keep[0]["page"] - 1, 200)
+            out["images"] = [first]
+            out["qr"] = _decode_qr(_render(doc, keep[0]["page"] - 1, 300)) if doc[keep[0]["page"] - 1].get_images() else None
+            out["phash"] = phash_gray(cv2.cvtColor(_render(doc, keep[0]["page"] - 1, 100), cv2.COLOR_BGR2GRAY))
+            return out
+        raw_imgs = [_render(doc, i, 200) for i in range(n)]
+    else:
+        img = cv2.imdecode(np.frombuffer(data, np.uint8), cv2.IMREAD_COLOR)
+        if img is None:
+            out["error"] = "Image file could not be decoded."
+            return out
+        raw_imgs = [img]
+    out["mode"] = "scan"
+    conf = (lambda im: OCR.mean_conf(im, engine))
+    fixed, qinfo = [], []
+    for img in raw_imgs:
+        if is_blank(img):
+            out["blank_pages"] += 1
+            continue
+        im, q = prepare(img, conf)
+        fixed.append(im)
+        qinfo.append(q)
+    if not fixed:
+        out["error"] = "Every page is blank."
+        return out
+    t = time.perf_counter()
+    for i, im in enumerate(fixed, 1):
+        words, _ = OCR.ocr(im, engine)
+        out["pages"].append(dict(page=i, width=im.shape[1], height=im.shape[0], words=words))
+    out["ocr_ms"] = (time.perf_counter() - t) * 1000
+    out["images"] = fixed
+    out["view_pdf"] = _imgs_to_pdf(fixed)
+    worst = min(qinfo, key=lambda q: q["blur"])
+    out["quality"] = dict(kind="scan", rotation=qinfo[0]["rotation"], skew=qinfo[0]["skew"], perspective=qinfo[0]["perspective"],
+                          blur=worst["blur"], usable=all(q["usable"] for q in qinfo), pages=len(fixed), ocr_engine=engine,
+                          ocr_conf=round(float(np.mean([w["conf"] for p in out["pages"] for w in p["words"]] or [0])), 3))
+    out["qr"] = next((q for q in (_decode_qr(im) for im in fixed[:1]) if q), None)
+    out["phash"] = phash_gray(cv2.cvtColor(fixed[0], cv2.COLOR_BGR2GRAY))
+    return out
+
+
+PAGE_RE = re.compile(r"page\s*(\d+)\s*of\s*(\d+)", re.I)
+
+
+def split_documents(pages: list[dict]) -> list[list[int]]:
+    """Group page indexes into documents using 'Page X of Y' resets (two invoices in one PDF)."""
+    groups: list[list[int]] = []
+    for i, p in enumerate(pages):
+        txt = " ".join(w["text"] for w in p["words"])
+        m = PAGE_RE.search(txt)
+        starts = bool(m and m.group(1) == "1")
+        if not groups or (starts and i > 0 and groups[-1]):
+            groups.append([i])
+        else:
+            groups[-1].append(i)
+    return groups or [[0]]
+
+
+# ------------------------------------------------------------------------------------------ main
+def new_run_id(db: DB) -> str:
+    return f"R-{date.today():%y%m%d}-{db.next_counter('run'):04d}"
+
+
+def process(db: DB, data: bytes, filename: str, sender_email: str | None = None, demo_case: str | None = None, cb=None,
+            opts: Options | None = None, run_id: str | None = None) -> dict:
+    opts = opts or Options()
+    run_id = run_id or new_run_id(db)
+    em = Emitter(db, run_id, cb)
+    t0 = time.perf_counter()
+    sha = sha256_bytes(data)
+    stored = config.UPLOADS / f"{run_id}_{re.sub(r'[^A-Za-z0-9._-]', '_', filename)[-80:]}"
+    stored.write_bytes(data)
+    db.insert("runs", dict(run_id=run_id, created_at=datetime.utcnow().isoformat(), filename=filename, stored_path=str(stored), sha256=sha,
+                           sender_email=sender_email, demo_case=demo_case, status="running"))
+    audit(db, run_id, "system", "intake", dict(filename=filename, sha256=sha, sender=sender_email, bytes=len(data)))
+    try:
+        with Stage(em, "intake", filename=filename) as st:
+            st.data = dict(sha256=sha[:16], bytes=len(data), sender=sender_email)
+        with Stage(em, "read") as st:
+            doc = read_document(data, filename, opts)
+            st.data = dict(mode=doc["mode"], pages=len(doc["pages"]), blank=doc["blank_pages"], quality=doc["quality"], error=doc["error"],
+                           ocr_ms=round(doc["ocr_ms"]), qr=bool(doc.get("qr")))
+        if doc.get("view_pdf"):
+            vp = config.UPLOADS / f"{run_id}_view.pdf"
+            vp.write_bytes(doc["view_pdf"])
+            db.x("UPDATE runs SET view_pdf=?, input_type=?, phash=? WHERE run_id=?", (str(vp), doc["mode"], doc.get("phash"), run_id))
+        if doc["error"]:
+            return _finish_unreadable(db, em, run_id, doc, sender_email, opts, t0)
+        groups = split_documents(doc["pages"])
+        if len(groups) > 1:
+            children = []
+            for k, g in enumerate(groups, 1):
+                sub = dict(doc, pages=[doc["pages"][i] for i in g], images=[doc["images"][i] for i in g if i < len(doc["images"])])
+                cid = f"{run_id}-{k}"
+                db.insert("runs", dict(run_id=cid, created_at=datetime.utcnow().isoformat(), filename=f"{filename} [invoice {k}/{len(groups)}]",
+                                       stored_path=str(stored), view_pdf=str(config.UPLOADS / f"{run_id}_view.pdf"), sha256=sha + f"#{k}",
+                                       phash=doc.get("phash") if k == 1 else None, sender_email=sender_email, demo_case=demo_case, status="running",
+                                       input_type=doc["mode"]))
+                res = _process_doc(db, Emitter(db, cid, cb), cid, sub, sender_email, opts, n_docs=len(groups), doc_index=k,
+                                   page_range=f"{g[0] + 1}-{g[-1] + 1}", sha=sha + f"#{k}")
+                children.append(dict(run_id=cid, decision=res["decision"], invoice_number=res["ext"].get("invoice_number"),
+                                     vendor=res["ext"].get("vendor_name"), total=res["ext"].get("total"), reason=res["reason"]))
+            reason = f"File contained {len(groups)} invoices; split and processed separately: " + "; ".join(
+                f"{c['invoice_number']} -> {c['decision']}" for c in children)
+            em("decide", "done", 0, decision="SPLIT", reason=reason, children=children)
+            db.x("UPDATE runs SET status='done', decision='SPLIT', reason=?, result=?, timings=? WHERE run_id=?",
+                 (reason, json.dumps(dict(children=children)), json.dumps(em.timings), run_id))
+            em("complete", "done", (time.perf_counter() - t0) * 1000, decision="SPLIT")
+            return dict(run_id=run_id, decision="SPLIT", reason=reason, children=children, ext={}, timings=em.timings)
+        return _process_doc(db, em, run_id, doc, sender_email, opts, sha=sha, t0=t0)
+    except Exception as e:
+        db.x("UPDATE runs SET status='error', reason=? WHERE run_id=?", (f"{type(e).__name__}: {e}", run_id))
+        em("error", "error", 0, error=traceback.format_exc()[-1500:])
+        audit(db, run_id, "system", "error", dict(error=str(e)))
+        raise
+
+
+def _finish_unreadable(db, em, run_id, doc, sender, opts, t0):
+    inv = dict(file_error=doc["error"], ext={}, run_id=run_id)
+    with Stage(em, "D0") as st:
+        results = d0_intake.check(inv)
+        st.data = dict(results=[r.to_dict() for r in results])
+    dec = decide(results, {}, {}, {}, {})
+    vendor = None
+    if sender and "@" in sender:
+        dom = sender.split("@", 1)[1].lower()
+        vendor = db.q1("SELECT * FROM vendors WHERE lower(email_domain)=?", (dom,))
+    em("decide", "done", 0, **dec)
+    db.x("UPDATE runs SET status='done', decision=?, reason=?, vendor_id=?, vendor_name=?, timings=?, result=? WHERE run_id=?",
+         (dec["decision"], dec["reason"], vendor["vendor_id"] if vendor else None, vendor["legal_name"] if vendor else None, json.dumps(em.timings),
+          json.dumps(dict(decision=dec, rules=[r.to_dict() for r in results])), run_id))
+    for r in results:
+        _store_rule(db, run_id, r)
+    if opts.act:
+        from . import resolve
+        with Stage(em, "resolve") as st:
+            st.data = resolve.unreadable(db, run_id, vendor, doc["error"], opts)
+    em("complete", "done", (time.perf_counter() - t0) * 1000, decision=dec["decision"])
+    return dict(run_id=run_id, decision=dec["decision"], reason=dec["reason"], ext={}, timings=em.timings, rules=[r.to_dict() for r in results])
+
+
+def _store_rule(db, run_id, r):
+    db.insert("rule_results", dict(run_id=run_id, rule_id=r.rule_id, defence=r.defence, name=r.name, passed=int(r.passed), severity=r.severity,
+                                   message=r.message, evidence=r.evidence))
+
+
+def _process_doc(db: DB, em: Emitter, run_id: str, doc: dict, sender_email, opts: Options, n_docs=1, doc_index=1, page_range=None, sha=None, t0=None):
+    t0 = t0 or time.perf_counter()
+    idx = PageIndex(doc["pages"])
+    text = layout_text(doc["pages"])
+    cost, cached, readers = 0.0, True, {}
+    # ---------------- extract
+    with Stage(em, "extract") as st:
+        text_chain = [opts.text_model] + TEXT_FALLBACKS if opts.text_model else TEXT_FALLBACKS
+        vis_chain = [opts.vision_model] + VISION_FALLBACKS if opts.vision_model else VISION_FALLBACKS
+        if doc["mode"] == "scan" and opts.use_vision:
+            with ThreadPoolExecutor(2) as ex:
+                fa = ex.submit(_llm_chain, llm.extract_text, text_chain, text)
+                fb = ex.submit(_llm_chain, llm.extract_vision, vis_chain, [_jpeg(im) for im in doc["images"][:4]])
+                ra, rb = fa.result(), fb.result()
+        else:
+            ra, rb = _llm_chain(llm.extract_text, text_chain, text), None
+        for name, r in (("ocr" if doc["mode"] == "scan" else "text", ra), ("vision", rb)):
+            if r is None:
+                continue
+            readers[name] = dict(ok=r.data is not None, model=r.model, ms=round(r.ms), cached=r.cached, error=r.error, tried=r.extra.get("tried"),
+                                 engine=doc["quality"].get("ocr_engine") if name == "ocr" else None)
+            cost += r.cost_usd
+            cached = cached and r.cached
+        st.data = dict(readers=readers)
+    a = ra.data.model_dump() if ra and ra.data else None
+    b = rb.data.model_dump() if rb and rb.data else None
+    # ---------------- verify
+    with Stage(em, "verify") as st:
+        agreement = {}
+        if doc["mode"] == "scan" and a and b:
+            ext, agreement = merge_readers(a, b, idx)
+        else:
+            ext = a or b or {}
+        if not ext:
+            ext = dict(line_items=[], extra_charges=[], bank={}, document_type="invoice")
+        ext.setdefault("bank", {})
+        amount_notes = resolve_amount_disagreements(ext, agreement) if agreement else []
+        checks = arithmetic(ext)
+        reread = None
+        if any(not c["ok"] for c in checks):
+            bad = failing_fields(checks)
+            rr = llm.reextract(text, bad, opts.text_model or config.TEXT_LLM)
+            cost += rr.cost_usd
+            if rr.data is not None:
+                alt = rr.data.model_dump()
+                alt_checks = arithmetic(alt)
+                fixed = sum(1 for c in alt_checks if not c["ok"]) < sum(1 for c in checks if not c["ok"])
+                reread = dict(fields=bad, improved=fixed)
+                if fixed:
+                    for k in ("line_items", "extra_charges", "subtotal", "tax_rate", "tax_amount", "total", "tax_breakdown", "discount"):
+                        ext[k] = alt.get(k)
+                    checks = alt_checks
+        fills = rebuild_missing(ext) if ext.get("total") is None or ext.get("subtotal") is None else []
+        if fills:
+            checks = arithmetic(ext)
+        unresolved, rounding = [], None
+        for c in checks:
+            if not c["ok"]:
+                if c["check"] == "subtotal + tax = total" and abs(c["expected"] - c["got"]) <= 1.0 and len([x for x in checks if not x["ok"]]) == 1:
+                    rounding = dict(field="total", delta=round(c["got"] - c["expected"], 2), **{"from": c["got"], "to": c["expected"]})
+                else:
+                    unresolved.append(c)
+        prov = ground_all(ext, idx)
+        for p, v in prov.items():
+            v["source"] = "invoice"
+            top = p.split(".")[0] if not p.startswith("bank.") else p
+            if agreement.get(p) in ("agree", "resolved_validation") or agreement.get(top) == "agree" or (p.startswith("line_items") and agreement.get("line_items") == "agree"):
+                v["corroborated"] = True
+        st.data = dict(arithmetic=checks, amount_disagreements=amount_notes, reread=reread, rounding=rounding, unresolved=len(unresolved), agreement=agreement,
+                       grounded=sum(1 for v in prov.values() if v["grounded"]), total=len(prov))
+    ext_read = json.loads(json.dumps(ext, default=str))     # what the readers produced (before corrections/fills) - for field accuracy
+    # ---------------- match + corrections + fills
+    with Stage(em, "match") as st:
+        corrections = []
+        if not ext.get("invoice_number") and ext.get("document_type") in ("invoice", "credit_note"):
+            lab = labelled_invoice_no(text)
+            loc = idx.find_id(lab) if lab else None
+            if lab and loc:
+                ext["invoice_number"] = lab
+                prov["invoice_number"] = dict(grounded=True, page=loc[0], bbox=loc[1], source="invoice", how="label rule (reader missed it)")
+                fills.append(dict(field="invoice_number", value=lab, source="invoice_label", how="printed next to an invoice-number label; reader returned null"))
+        if ext.get("invoice_number"):
+            fx = fix_lookalikes(ext["invoice_number"])
+            if fx != ext["invoice_number"]:
+                corrections.append(dict(field="invoice_number", **{"from": ext["invoice_number"], "to": fx}, why="OCR look-alike characters"))
+                ext["invoice_number"] = fx
+        if ext.get("vendor_tax_id"):
+            fx = fix_tax_id(ext["vendor_tax_id"], {r["tax_id"] for r in db.q("SELECT tax_id FROM vendors")})
+            if fx != ext["vendor_tax_id"]:
+                corrections.append(dict(field="vendor_tax_id", **{"from": ext["vendor_tax_id"], "to": fx}, why="look-alike; unique candidate with valid check character, matches vendor master"))
+                ext["vendor_tax_id"] = fx
+        b = ext.get("bank") or {}
+        if b.get("ifsc"):
+            raw = re.sub(r"\s", "", b["ifsc"]).upper()
+            fx = raw
+            if len(raw) == 11:   # IFSC: 4 letters, '0', 6 alphanumerics (structure fixes look-alikes deterministically)
+                fx = raw[:4].translate(str.maketrans("0158", "OISB")) + "0" + raw[5:] if raw[4] in "0OoQD" else raw
+            if fx != b["ifsc"]:
+                corrections.append(dict(field="bank.ifsc", **{"from": b["ifsc"], "to": fx}, why="IFSC structure: 4 letters + '0' + 6 (look-alike normalised)"))
+                b["ifsc"] = fx
+        ctx = build_ctx(db, ext, opts.today)
+        if agreement.get("bank.account_number") == "disagree" and ctx.vendor:
+            m = norm_account(ctx.vendor["bank_account"])
+            va, vb = norm_account(ext["bank"].get("account_number")), norm_account(agreement.get("bank.account_number.__alt"))
+            pick = vb if vb == m else va if va == m else None
+            other = va if pick == vb else vb
+            # one reader reads EXACTLY the verified master account and the other is within 2 edits of it -> OCR noise, not a change.
+            # (A real change is read consistently by both readers and is frozen by D2.1.)
+            if pick and other and levenshtein(pick, other) <= 2:
+                ext["bank"]["account_number"] = agreement["bank.account_number.__alt"] if pick == vb else ext["bank"]["account_number"]
+                agreement["bank.account_number"] = "resolved_master"
+                prov.setdefault("bank.account_number", dict(grounded=False, page=None, bbox=None, source="invoice"))["corroborated"] = True
+                corrections.append(dict(field="bank.account_number", **{"from": other, "to": pick},
+                                        why="readers disagreed by <=2 characters; one matches the verified master account exactly"))
+        bank_printed = bool(norm_account((ext.get("bank") or {}).get("account_number")))
+        if not ctx.vendor:   # identify via trusted data: bank account or sender domain
+            acct = norm_account((ext.get("bank") or {}).get("account_number"))
+            hit = next((v for v in ctx.vendors if acct and norm_account(v["bank_account"]) == acct and not ext.get("vendor_name")), None)
+            if not hit and sender_email and not ext.get("vendor_name"):
+                dom = sender_email.split("@")[-1].lower()
+                hit = next((v for v in ctx.vendors if v["email_domain"].lower() == dom), None)
+            if hit:
+                ctx.vendor, ctx.vendor_match = hit, dict(ctx.vendor_match, method="bank_account" if acct else "sender_domain")
+        vc = vendor_name_correction(ctx, ext)
+        if vc:
+            corrections.append(vc)
+        if ext.get("po_number") and not ctx.po_id and ctx.vendor:
+            c = correct_po(ctx, ext)
+            if c and c.get("po_id"):
+                corrections.append(dict(field="po_number", **{"from": ext["po_number"], "to": c["po_id"]}, why=f"{c['kind']}; unique candidate, lines match"))
+                _set_po(ctx, c["po_id"], "corrected")
+            elif c:
+                ctx.po_finder = dict(candidates=[dict(po_id=x, score=0.0) for x in c.get("candidates", [])], chosen=None, unique=False)
+        if not ctx.po_id and not ext.get("po_number") and ctx.vendor and ext.get("document_type") != "credit_note":
+            from .match import po_finder
+            f = po_finder(db, ctx.vendor["vendor_id"], ext, None)
+            ctx.po_finder = f
+            if f["unique"]:
+                _set_po(ctx, f["chosen"], "inferred")
+        if ext.get("document_type") == "credit_note" and not ctx.po_id and ext.get("po_number"):
+            pass
+        # date
+        d_val, d_corr, d_problem = correct_date(ctx, ext.get("invoice_date"))
+        missing = []
+        if d_corr:
+            corrections.append(d_corr)
+            ext["invoice_date"] = d_val
+        elif d_problem:
+            missing.append(dict(field="invoice_date", why=d_problem))
+        # item-code typos (description + price match the PO line exactly)
+        for i, ln in enumerate(ext.get("line_items") or []):
+            if ctx.po_lines and ln.get("item_code"):
+                p, how, sc = match_line(ln, ctx.po_lines)
+                if p and how == "description_fuzzy" and abs(float(p["unit_price"]) - float(ln.get("unit_price") or 0)) < 0.011:
+                    corrections.append(dict(field=f"line_items.{i}.item_code", **{"from": ln["item_code"], "to": p["item_code"]}, why="description + price match PO line"))
+                    ln["item_code"] = p["item_code"]
+        fills += _fill(ctx, ext, bank_printed)
+        internal_ref = None
+        if not ext.get("invoice_number") and ext.get("document_type") in ("invoice", "credit_note"):
+            internal_ref = f"IP-INT-{db.next_counter('internal'):05d}"
+            missing.append(dict(field="invoice_number", why="not printed"))
+        for f in fills:
+            if f["source"] == "invoice_label":
+                continue
+            prov[f["field"]] = dict(grounded=False, source=f["source"], how=f.get("how"), page=None, bbox=None)
+        for c in corrections:
+            if c["field"] in prov:
+                prov[c["field"]]["corrected_from"] = c["from"]
+                prov[c["field"]]["corroborated"] = True
+        st.data = dict(vendor=ctx.vendor["vendor_id"] if ctx.vendor else None, vendor_match=ctx.vendor_match, po=ctx.po_id, po_source=ctx.po_source,
+                       po_finder=ctx.po_finder, fills=fills, corrections=corrections, missing=missing)
+    vendor = ctx.vendor
+    ent = (vendor.get("entity_id") or vendor["vendor_id"]) if vendor else "UNKNOWN"
+    fp = fingerprint(ent, ctx.po_id or ext.get("po_number"), ext.get("line_items") or [], ext.get("total") or 0)
+    inv = dict(run_id=run_id, ext=ext, prov=prov, fills=fills, corrections=corrections, missing_unfillable=missing, internal_ref=internal_ref,
+               sha256=sha, phash=doc.get("phash") if doc_index == 1 else None, fingerprint=fp, sender_email=sender_email, page_text=idx.full_text,
+               quality=doc["quality"], readers=readers, agreement=agreement, bank_printed=bank_printed, arith_unresolved=unresolved, rounding_fix=rounding,
+               qr_token=doc.get("qr") if doc_index == 1 else None, n_pages=len(doc["pages"]) + doc.get("blank_pages", 0), blank_pages=doc.get("blank_pages", 0),
+               n_docs=n_docs, doc_index=doc_index, page_range=page_range)
+    if rounding:
+        ext["total_printed"] = ext.get("total")
+        ext["total"] = rounding["to"]
+        corrections.append(dict(field="total", **{"from": rounding["from"], "to": rounding["to"]}, why="rounding; paying arithmetically correct amount"))
+    # ---------------- rules
+    results = []
+    with Stage(em, "D0") as st:
+        r0 = d0_intake.check(inv)
+        results += r0
+        st.data = dict(results=[r.to_dict() for r in r0])
+    if any(r.rule_id == "D0.4" and not r.passed for r in r0):
+        audit(db, run_id, "system", "prompt_injection_ignored", next(r.evidence for r in r0 if r.rule_id == "D0.4"))
+    with Stage(em, "D1") as st:
+        r1, s1 = d1_duplicates.check(ctx, inv)
+        _watermark_scrutiny(inv, r1, s1)
+        results += r1
+        st.data = dict(results=[r.to_dict() for r in r1], summary=s1)
+    with Stage(em, "D2") as st:
+        r2, s2 = d2_bank.check(ctx, inv)
+        results += r2
+        st.data = dict(results=[r.to_dict() for r in r2], summary=s2)
+    with Stage(em, "D3") as st:
+        r3, s3 = d3_match.check(ctx, inv)
+        results += r3
+        st.data = dict(results=[r.to_dict() for r in r3], summary={k: v for k, v in s3.items() if k != "lines"}, lines=s3.get("lines"))
+    with Stage(em, "D4") as st:
+        r4 = d4_messy.check(ctx, inv)
+        results += r4
+        st.data = dict(results=[r.to_dict() for r in r4])
+    with Stage(em, "decide") as st:
+        dec = decide(results, s1, s2, s3, ext)
+        st.data = dec
+    for r in results:
+        _store_rule(db, run_id, r)
+    total = ext.get("total")
+    payable = (s3["payable_net"] + s3["payable_tax"]) if s3.get("applicable") else total
+    held = (s3["held_net"] + s3["held_tax"]) if s3.get("applicable") else 0.0
+    result = dict(ext=ext, ext_read=ext_read, prov=prov, fills=fills, corrections=corrections, missing=missing, internal_ref=internal_ref, readers=readers,
+                  quality=doc["quality"], agreement=agreement, decision=dec, d1=s1, d2=s2, d3=s3, po_finder=ctx.po_finder, po_source=ctx.po_source,
+                  vendor_match=ctx.vendor_match, fingerprint=fp, page_count=len(doc["pages"]), blank_pages=doc.get("blank_pages", 0))
+    db.x("""UPDATE runs SET status='done', decision=?, freeze=?, reason=?, vendor_id=?, vendor_name=?, invoice_no=?, invoice_no_norm=?, internal_ref=?,
+            po_id=?, po_inferred=?, currency=?, total=?, payable=?, held=?, fingerprint=?, invoice_date=?, billing_period=?, cost_usd=?, llm_cached=?,
+            result=? WHERE run_id=?""",
+         (dec["decision"], int(dec["freeze"]), dec["reason"], vendor["vendor_id"] if vendor else None,
+          vendor["legal_name"] if vendor else ext.get("vendor_name"), ext.get("invoice_number"), norm_invoice_no(ext.get("invoice_number")), internal_ref,
+          ctx.po_id, int(ctx.po_source in ("inferred", "corrected")), ext.get("currency"), total, payable if dec["decision"] in ("APPROVED", "PARTIAL") else 0,
+          held, fp, ext.get("invoice_date"), ext.get("billing_period"), round(cost, 6), int(cached), json.dumps(result, default=str), run_id))
+    audit(db, run_id, "system", "decision", dict(decision=dec["decision"], reason=dec["reason"], failed=dec["failed"]))
+    # ---------------- resolve + act (after ALL checks)
+    work = {}
+    if opts.act:
+        from . import resolve
+        with Stage(em, "resolve") as st:
+            work = resolve.resolve(db, run_id, ctx, inv, dec, s1, s2, s3, opts)
+            st.data = work
+    total_ms = (time.perf_counter() - t0) * 1000
+    em.timings["total"] = round(total_ms, 1)
+    db.x("UPDATE runs SET timings=? WHERE run_id=?", (json.dumps(em.timings), run_id))
+    em("complete", "done", total_ms, decision=dec["decision"], reason=dec["reason"])
+    return dict(run_id=run_id, decision=dec["decision"], reason=dec["reason"], kind=dec["kind"], ext=ext, rules=[r.to_dict() for r in results],
+                timings=em.timings, cost_usd=cost, cached=cached, fills=fills, corrections=corrections, work=work, d3=s3, d1=s1, d2=s2,
+                readers=readers, quality=doc["quality"], vendor_id=vendor["vendor_id"] if vendor else None, po_id=ctx.po_id, prov=prov, missing=missing,
+                ext_read=ext_read, internal_ref=internal_ref, po_source=ctx.po_source)
+
+
+def _set_po(ctx, po_id, source):
+    ctx.po_id, ctx.po_source = po_id, source
+    ctx.po_lines = po_rows(ctx.db, po_id)
+    ctx.grn = grn_received(ctx.db, po_id)
+    ctx.billed_runtime = runtime_billed(ctx.db, po_id)
+    ctx.amendments = ctx.db.q("SELECT * FROM po_amendments WHERE po_id=?", (po_id,))
+    ctx.po_vendor_mismatch = bool(ctx.vendor and ctx.po_lines and ctx.po_lines[0]["vendor_id"] not in (ctx.vendor["vendor_id"], ctx.vendor.get("entity_id")))
+
+
+def _fill(ctx, ext: dict, bank_printed: bool) -> list[dict]:
+    v = ctx.vendor
+    fills = []
+    if not v:
+        return fills
+    if not ext.get("vendor_tax_id"):
+        ext["vendor_tax_id"] = v["tax_id"]
+        fills.append(dict(field="vendor_tax_id", value=v["tax_id"], source="vendor_master", how="vendor master record"))
+    if not ext.get("vendor_name"):
+        ext["vendor_name"] = v["legal_name"]
+        fills.append(dict(field="vendor_name", value=v["legal_name"], source="vendor_master", how=f"identified by {ctx.vendor_match.get('method')}"))
+    if not bank_printed:
+        ext["bank"] = dict(account_holder=v["legal_name"], account_number=v["bank_account"], ifsc=v["ifsc"] or None, swift=v["swift"], bank_name=v["bank_name"])
+        fills.append(dict(field="bank.account_number", value=v["bank_account"], source="vendor_master", how="no bank details printed; verified master account"))
+    if not ext.get("currency"):
+        cur = ctx.po_lines[0]["currency"] if ctx.po_lines else v["currency"]
+        ext["currency"] = cur
+        fills.append(dict(field="currency", value=cur, source="po" if ctx.po_lines else "vendor_master", how="PO / vendor currency"))
+    if not ext.get("due_date") and ext.get("invoice_date"):
+        terms = ext.get("payment_terms") or v.get("payment_terms")
+        dd = due_from_terms(ext["invoice_date"], terms)
+        if dd:
+            ext["due_date"] = dd
+            fills.append(dict(field="due_date", value=dd, source="terms", how=f"invoice date + '{terms}'"))
+    if ext.get("tax_rate") is None and not ext.get("tax_breakdown") and ctx.po_lines and ext.get("tax_amount") is None:
+        r = float(ctx.po_lines[0]["tax_rate"] or 0)
+        ext["tax_rate"] = r
+        fills.append(dict(field="tax_rate", value=r, source="po", how=f"PO {ctx.po_id} tax rate"))
+    for i, ln in enumerate(ext.get("line_items") or []):
+        if (not ln.get("quantity_printed", True) or not ln.get("quantity")) and ln.get("amount") and ln.get("unit_price"):
+            q = ln["amount"] / ln["unit_price"]
+            if abs(q - round(q)) < 1e-6:
+                ln["quantity"] = float(round(q))
+                fills.append(dict(field=f"line_items.{i}.quantity", value=ln["quantity"], source="computed", how="amount / unit price (exact)"))
+    return fills
+
+
+def _watermark_scrutiny(inv, r1, s1):
+    """COPY / DUPLICATE watermark -> extra scrutiny: weak near-match signals become blocking; evidence recorded."""
+    t = inv.get("page_text", "")
+    mark = re.search(r"\b(COPY|DUPLICATE)\b", t)
+    if not mark:
+        return
+    transporter = "DUPLICATE FOR TRANSPORTER" in t.upper()
+    s1["watermark"] = "transporter copy" if transporter else mark.group(1)
+    for r in r1:
+        if r.rule_id == "D1.5":
+            r.evidence["watermark"] = s1["watermark"]
+            r.message += f" Watermark '{s1['watermark']}' -> extra scrutiny applied."
+
+
+def audit(db: DB, run_id, actor, event, data):
+    db.insert("audit_log", dict(ts=datetime.utcnow().isoformat(), run_id=run_id, actor=actor, event=event, data=data))

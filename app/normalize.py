@@ -46,7 +46,9 @@ def norm_name(s: str | None) -> str:
 def name_sim(a: str | None, b: str | None) -> float:
     if not a or not b:
         return 0.0
-    return float(fuzz.token_set_ratio(norm_name(a), norm_name(b)))
+    na, nb = norm_name(a), norm_name(b)
+    # OCR may drop or add spaces: also compare spacing-insensitively
+    return float(max(fuzz.token_set_ratio(na, nb), fuzz.ratio(na.replace(" ", ""), nb.replace(" ", ""))))
 
 
 def norm_id(s: str | None) -> str:

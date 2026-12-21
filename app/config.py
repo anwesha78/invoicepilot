@@ -28,8 +28,8 @@ GROQ_API_KEY = os.getenv("GROQ_API_KEY", "")
 GEMINI_API_KEY = os.getenv("GEMINI_API_KEY", "")
 TEXT_LLM = os.getenv("TEXT_LLM", "groq:openai/gpt-oss-120b")       # set after benchmark
 VISION_LLM = os.getenv("VISION_LLM", "gemini:gemini-3.5-flash")    # set after benchmark
-OCR_ENGINE = os.getenv("OCR_ENGINE", "rapidocr")                   # set after benchmark
-PROMPT_VERSION = "v3"
+OCR_ENGINE = os.getenv("OCR_ENGINE", "doctr")                   # set after benchmark
+PROMPT_VERSION = "v4"
 LLM_CACHE = os.getenv("LLM_CACHE", "1") == "1"
 
 # --- email ---------------------------------------------------------------------
