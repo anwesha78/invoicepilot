@@ -1,0 +1,21 @@
+# secrets
+.env
+.env.*
+!.env.example
+# python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+# runtime data
+data/runtime/
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+# caches
+.cache/
+# frontend
+frontend/node_modules/
+frontend/dist/
+.DS_Store
