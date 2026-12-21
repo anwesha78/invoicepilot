@@ -31,7 +31,7 @@ from .readers.text import has_text_layer, layout_text, pdf_words
 from .rules import d0_intake, d1_duplicates, d2_bank, d3_match, d4_messy
 from .verify import arithmetic, failing_fields, merge_readers, rebuild_missing, resolve_amount_disagreements
 
-TEXT_FALLBACKS = [config.TEXT_LLM, "groq:qwen/qwen3.8-27b", "groq:openai/gpt-oss-120b", "gemini:gemini-3.5-flash-lite", "groq:openai/gpt-oss-20b"]
+TEXT_FALLBACKS = [config.TEXT_LLM, "gemini:gemini-3.1-flash-lite", "gemini:gemini-3.5-flash-lite", "groq:openai/gpt-oss-20b", "groq:qwen/qwen3.8-27b"]
 VISION_FALLBACKS = [config.VISION_LLM, "gemini:gemini-3.5-flash", "gemini:gemini-3.1-flash-lite", "gemini:gemini-3.5-flash-lite", "groq:qwen/qwen3.8-27b"]
 
 
@@ -44,6 +44,7 @@ class Options:
     vision_model: str | None = None
     ocr_engine: str | None = None
     use_vision: bool = True
+    overrides: dict = field(default_factory=dict)     # human review edits: path -> value (re-checked by every rule)
 
 
 class Emitter:
@@ -377,12 +378,22 @@ def _process_doc(db: DB, em: Emitter, run_id: str, doc: dict, sender_email, opts
         if not ext:
             ext = dict(line_items=[], extra_charges=[], bank={}, document_type="invoice")
         ext.setdefault("bank", {})
+        for path, val in (opts.overrides or {}).items():       # human edits from the review screen
+            cur = ext
+            keys = path.split(".")
+            for k in keys[:-1]:
+                cur = cur[int(k)] if isinstance(cur, list) else cur.setdefault(k, {})
+            if isinstance(cur, list):
+                cur[int(keys[-1])] = val
+            else:
+                cur[keys[-1]] = val
+            agreement[path] = "human"
         amount_notes = resolve_amount_disagreements(ext, agreement) if agreement else []
         checks = arithmetic(ext)
         reread = None
         if any(not c["ok"] for c in checks):
             bad = failing_fields(checks)
-            rr = llm.reextract(text, bad, opts.text_model or config.TEXT_LLM)
+            rr = _llm_chain(llm.reextract, text_chain, text, bad)      # same fallback chain as the first read
             cost += rr.cost_usd
             if rr.data is not None:
                 alt = rr.data.model_dump()
@@ -407,8 +418,17 @@ def _process_doc(db: DB, em: Emitter, run_id: str, doc: dict, sender_email, opts
         for p, v in prov.items():
             v["source"] = "invoice"
             top = p.split(".")[0] if not p.startswith("bank.") else p
+            if p in (opts.overrides or {}):
+                v.update(source="human", corroborated=True)
             if agreement.get(p) in ("agree", "resolved_validation") or agreement.get(top) == "agree" or (p.startswith("line_items") and agreement.get("line_items") == "agree"):
                 v["corroborated"] = True
+        # an amount that cannot be found on the page (stain, blur) but equals exactly what the other, grounded amounts compute
+        # is verified by arithmetic
+        if checks and all(c["ok"] for c in checks):
+            for k in ("subtotal", "tax_amount", "total"):
+                pv = prov.get(k)
+                if pv and not pv.get("grounded") and ext.get(k) is not None:
+                    pv.update(corroborated=True, how="not legible on the page; equals the arithmetic of the grounded lines and tax")
         st.data = dict(arithmetic=checks, amount_disagreements=amount_notes, reread=reread, rounding=rounding, unresolved=len(unresolved), agreement=agreement,
                        grounded=sum(1 for v in prov.values() if v["grounded"]), total=len(prov))
     ext_read = json.loads(json.dumps(ext, default=str))     # what the readers produced (before corrections/fills) - for field accuracy
@@ -442,19 +462,28 @@ def _process_doc(db: DB, em: Emitter, run_id: str, doc: dict, sender_email, opts
                 corrections.append(dict(field="bank.ifsc", **{"from": b["ifsc"], "to": fx}, why="IFSC structure: 4 letters + '0' + 6 (look-alike normalised)"))
                 b["ifsc"] = fx
         ctx = build_ctx(db, ext, opts.today)
-        if agreement.get("bank.account_number") == "disagree" and ctx.vendor:
-            m = norm_account(ctx.vendor["bank_account"])
-            va, vb = norm_account(ext["bank"].get("account_number")), norm_account(agreement.get("bank.account_number.__alt"))
-            pick = vb if vb == m else va if va == m else None
-            other = va if pick == vb else vb
-            # one reader reads EXACTLY the verified master account and the other is within 2 edits of it -> OCR noise, not a change.
-            # (A real change is read consistently by both readers and is frozen by D2.1.)
-            if pick and other and levenshtein(pick, other) <= 2:
-                ext["bank"]["account_number"] = agreement["bank.account_number.__alt"] if pick == vb else ext["bank"]["account_number"]
-                agreement["bank.account_number"] = "resolved_master"
-                prov.setdefault("bank.account_number", dict(grounded=False, page=None, bbox=None, source="invoice"))["corroborated"] = True
-                corrections.append(dict(field="bank.account_number", **{"from": other, "to": pick},
-                                        why="readers disagreed by <=2 characters; one matches the verified master account exactly"))
+        # readers disagree on a bank identifier: if one reading is EXACTLY the verified master value and the other is within
+        # 2 characters of it, the difference is OCR noise (a real change is read consistently by both readers -> D2 freezes).
+        # Grounding cannot settle this on scans: the OCR reading is trivially "found" in the OCR text it came from.
+        for path, mkey in (("bank.account_number", "bank_account"), ("bank.swift", "swift"), ("bank.ifsc", "ifsc")):
+            if not ctx.vendor or agreement.get(path) not in ("disagree", "resolved_grounding") or not agreement.get(path + ".__alt") and \
+                    agreement.get(path) == "disagree":
+                continue
+            key = path.split(".")[1]
+            m = norm_account(ctx.vendor.get(mkey)) if key == "account_number" else norm_id(ctx.vendor.get(mkey))
+            nrm = norm_account if key == "account_number" else norm_id
+            cur, alt = ext["bank"].get(key), agreement.get(path + ".__alt") or _alt_reading(path, ra, rb, ext)
+            va, vb = nrm(cur), nrm(alt)
+            if not m or not va or not vb or va == vb:
+                continue
+            pick, other = (alt, cur) if vb == m else (cur, alt) if va == m else (None, None)
+            if pick and levenshtein(nrm(pick), nrm(other)) <= 2:
+                ext["bank"][key] = pick
+                agreement[path] = "resolved_master"
+                prov.setdefault(path, dict(grounded=False, page=None, bbox=None, source="invoice"))["corroborated"] = True
+                if pick != cur:
+                    corrections.append(dict(field=path, **{"from": cur, "to": pick},
+                                            why="readers disagreed by <=2 characters; one reads exactly the verified master value"))
         bank_printed = bool(norm_account((ext.get("bank") or {}).get("account_number")))
         if not ctx.vendor:   # identify via trusted data: bank account or sender domain
             acct = norm_account((ext.get("bank") or {}).get("account_number"))
@@ -583,6 +612,17 @@ def _process_doc(db: DB, em: Emitter, run_id: str, doc: dict, sender_email, opts
                 timings=em.timings, cost_usd=cost, cached=cached, fills=fills, corrections=corrections, work=work, d3=s3, d1=s1, d2=s2,
                 readers=readers, quality=doc["quality"], vendor_id=vendor["vendor_id"] if vendor else None, po_id=ctx.po_id, prov=prov, missing=missing,
                 ext_read=ext_read, internal_ref=internal_ref, po_source=ctx.po_source)
+
+
+def _alt_reading(path, ra, rb, ext):
+    """The other reader's value for path (when the merge resolved by grounding it does not keep the alternative)."""
+    cur = ext["bank"].get(path.split(".")[1])
+    for r in (ra, rb):
+        if r is not None and r.data is not None:
+            v = (r.data.model_dump().get("bank") or {}).get(path.split(".")[1])
+            if v and v != cur:
+                return v
+    return None
 
 
 def _set_po(ctx, po_id, source):

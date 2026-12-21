@@ -182,7 +182,8 @@ def check(ctx: Ctx, inv: dict) -> tuple[list[RuleResult], dict]:
 
     # 7 in-flight: approved-not-yet-paid / in review with same number or fingerprint
     infl = None
-    for r in ctx.db.q("SELECT * FROM payments WHERE status IN ('ready','scheduled','frozen','exported')"):
+    for r in ctx.db.q("""SELECT p.* FROM payments p LEFT JOIN runs r ON r.run_id=p.run_id
+                         WHERE p.status IN ('ready','scheduled','frozen','exported') AND COALESCE(r.superseded,0)=0"""):
         if r["run_id"] == inv["run_id"]:
             continue
         if (vid and r["vendor_id"] in group) and ((nn and r.get("invoice_no_norm") == nn) or (r.get("fingerprint") == fp)):

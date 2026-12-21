@@ -27,15 +27,29 @@ def scan_injection(text: str) -> list[str]:
     return [m.group(0) for p in INJECTION for m in [re.search(p, t)] if m]
 
 
+TITLE_LINE = [("credit_note", r"credit\s*note|gutschrift"), ("purchase_order", r"purchase\s*order"), ("quotation", r"quotation|quote|estimate"),
+              ("receipt", r"(payment\s*)?receipt"), ("statement", r"statement(\s*of\s*account)?"),
+              ("invoice", r"(tax\s*|commercial\s*|proforma\s*)?invoice|bill(\s*of\s*supply)?|rechnung|facture|बीजक|कर\s*बीजक")]
+
+
 def classify_text(text: str) -> str | None:
-    head = "\n".join((text or "").lower().splitlines()[:12])
+    """Deterministic title check on the first lines. A standalone title line wins ('PURCHASE ORDER', 'TAX INVOICE');
+    phrases like 'Bill To' or 'Invoice Address' do not count as a title."""
+    lines = [l.strip().lower() for l in (text or "").splitlines()[:15] if l.strip() and not l.startswith("---")]
+    for l in lines:
+        for seg in re.split(r"\s{3,}|\s*/\s*", l):
+            seg = seg.strip(" :.-|")
+            for k, p in TITLE_LINE:
+                if re.fullmatch(rf"(original\s*|duplicate\s*|copy\s*)?(?:{p})(\s*(copy|original|\(.*\)))?", seg):
+                    return k
+    head = "\n".join(lines[:12])
     if re.search(r"\bcredit note\b", head):
         return "credit_note"
-    if re.search(r"\binvoice\b|\bbill\b|rechnung|बीजक", head):
-        return "invoice"
     for k, p in NOT_INVOICE_TITLES.items():
         if re.search(p, head, re.M):
             return k
+    if re.search(r"\binvoice\b(?!\s*address)|rechnung|बीजक", head):
+        return "invoice"
     return None
 
 

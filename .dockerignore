@@ -1,0 +1,15 @@
+.env
+.env.*
+.venv
+.cache
+**/__pycache__
+.pytest_cache
+data/runtime
+data/eval
+data/external
+data/generator
+augraphy_cache
+frontend/node_modules
+frontend/dist
+results/cases
+.git

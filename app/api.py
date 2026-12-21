@@ -1,0 +1,385 @@
+"""FastAPI: upload / demo runs with live stage events (SSE), dashboard, review queue, tasks + outbox, human actions, exports, metrics.
+Uses the DEMO database (separate from evaluation)."""
+from __future__ import annotations
+
+import asyncio
+import csv
+import io
+import json
+import queue
+import threading
+from datetime import date
+from pathlib import Path
+
+from fastapi import FastAPI, File, Form, HTTPException, UploadFile
+from fastapi.responses import FileResponse, HTMLResponse, JSONResponse, StreamingResponse
+from fastapi.staticfiles import StaticFiles
+from sse_starlette.sse import EventSourceResponse
+
+from . import config, pipeline, resolve
+from .db import DB
+
+app = FastAPI(title="InvoicePilot", version="1.0")
+DEMO_TODAY = date(2026, 12, 21)        # the synthetic world's "today" (POs, GRNs, payment history are dated around it)
+_live: dict[str, list[queue.Queue]] = {}
+_lock = threading.Lock()
+
+
+def db() -> DB:
+    if not config.DEMO_DB.exists():
+        resolve.reset_demo()
+    return DB(config.DEMO_DB)
+
+
+def _opts():
+    return pipeline.Options(today=DEMO_TODAY, send_email=config.EMAIL_MODE == "smtp")
+
+
+def _publish(run_id: str, ev: dict):
+    """Deliver to subscribers of the run and, for split children (R-yymmdd-nnnn-k), of the parent run."""
+    parts = run_id.split("-")
+    keys = {run_id} | ({"-".join(parts[:3])} if len(parts) > 3 else set())
+    with _lock:
+        subs = [q for k in keys for q in _live.get(k, [])]
+    for q in subs:
+        q.put(ev)
+
+
+def _start(data: bytes, filename: str, sender: str | None, demo_case: str | None = None) -> str:
+    d = db()
+    run_id = pipeline.new_run_id(d)
+    with _lock:
+        _live.setdefault(run_id, [])
+
+    def cb(ev):
+        _publish(ev.get("run_id", run_id), ev)
+
+    def work():
+        try:
+            pipeline.process(d, data, filename, sender, demo_case=demo_case, cb=cb, opts=_opts(), run_id=run_id)
+        except Exception as e:  # noqa: BLE001  - the error is stored on the run and streamed
+            _publish(run_id, dict(run_id=run_id, stage="error", status="error", data=dict(error=str(e))))
+        finally:
+            _publish(run_id, dict(run_id=run_id, stage="__end__", status="done"))
+
+    threading.Thread(target=work, daemon=True).start()
+    return run_id
+
+
+# ------------------------------------------------------------------------------------------ processing
+@app.post("/api/process")
+async def process(file: UploadFile = File(...), sender_email: str | None = Form(None)):
+    data = await file.read()
+    if len(data) > 25 * 1024 * 1024:
+        raise HTTPException(413, "file too large (25 MB max)")
+    return dict(run_id=_start(data, file.filename or "upload.pdf", sender_email))
+
+
+@app.get("/api/demo/cases")
+def demo_cases():
+    out = []
+    for p in sorted((config.DEMO_DIR / "ground_truth").glob("*.json")):
+        g = json.loads(p.read_text())
+        out.append(dict(case_id=g["case_id"], file=g["file"], format=g["format"], template=g["template"], currency=g["currency"],
+                        expected=g["expected"]["decision"], rules=g["expected"]["rule_ids"], defences=g["defences"], scenario=g["scenario"]))
+    return out
+
+
+@app.post("/api/demo/run/{case_id}")
+def demo_run(case_id: str):
+    p = config.DEMO_DIR / "ground_truth" / f"{case_id}.json"
+    if not p.exists():
+        raise HTTPException(404, "unknown demo case")
+    g = json.loads(p.read_text())
+    d = db()
+    # pressing a demo button again replaces the earlier demo run of the same file (never a self-duplicate); manual re-uploads still are.
+    old = [r["run_id"] for r in d.q("SELECT run_id FROM runs WHERE demo_case=? AND superseded=0", (case_id,))]
+    for rid in old:
+        d.x("UPDATE runs SET superseded=1 WHERE run_id=? OR run_id LIKE ?", (rid, rid + "-%"))
+        d.x("UPDATE payments SET status='void' WHERE run_id=? OR run_id LIKE ?", (rid, rid + "-%"))
+        d.x("DELETE FROM po_billing WHERE run_id=? OR run_id LIKE ?", (rid, rid + "-%"))
+        d.x("UPDATE watches SET status='void' WHERE run_id=? OR run_id LIKE ?", (rid, rid + "-%"))
+        d.x("DELETE FROM digest WHERE run_id=?", (rid,))
+    data = (config.DEMO_DIR / "files" / g["file"]).read_bytes()
+    return dict(run_id=_start(data, g["file"], g.get("sender_email"), demo_case=case_id), expected=g["expected"]["decision"])
+
+
+@app.post("/api/demo/reset")
+def demo_reset():
+    return resolve.reset_demo()
+
+
+@app.get("/api/runs/{run_id}/events")
+async def events(run_id: str):
+    q: queue.Queue = queue.Queue()
+    with _lock:
+        _live.setdefault(run_id, []).append(q)
+    past = db().q("SELECT run_id, stage, status, ms, data FROM run_events WHERE run_id=? OR run_id LIKE ? ORDER BY id", (run_id, run_id + "-%"))
+    run = db().q1("SELECT status FROM runs WHERE run_id=?", (run_id,))
+
+    async def gen():
+        try:
+            for e in past:
+                e["data"] = json.loads(e["data"] or "{}")
+                yield dict(data=json.dumps(e, default=str))
+            if run and run["status"] in ("done", "error"):
+                yield dict(data=json.dumps(dict(run_id=run_id, stage="__end__", status="done")))
+                return
+            while True:
+                try:
+                    ev = q.get_nowait()
+                except queue.Empty:
+                    await asyncio.sleep(0.15)
+                    continue
+                yield dict(data=json.dumps(ev, default=str))
+                if ev.get("stage") == "__end__" and ev.get("run_id") == run_id:
+                    return
+        finally:
+            with _lock:
+                if q in _live.get(run_id, []):
+                    _live[run_id].remove(q)
+
+    return EventSourceResponse(gen())
+
+
+# ------------------------------------------------------------------------------------------ reads
+def _j(v):
+    try:
+        return json.loads(v) if isinstance(v, str) else v
+    except (TypeError, ValueError):
+        return v
+
+
+@app.get("/api/runs")
+def runs(decision: str | None = None, vendor: str | None = None, q: str | None = None, include_superseded: bool = False, limit: int = 200):
+    sql = ("SELECT run_id, created_at, filename, decision, freeze, reason, vendor_id, vendor_name, invoice_no, internal_ref, po_id, po_inferred, currency, "
+           "total, payable, held, input_type, status, human_decision, demo_case, superseded, timings FROM runs WHERE run_id NOT LIKE 'PRE-%'")
+    args: list = []
+    if not include_superseded:
+        sql += " AND superseded=0"
+    if decision:
+        sql += " AND decision=?"
+        args.append(decision)
+    if vendor:
+        sql += " AND (vendor_id=? OR vendor_name LIKE ?)"
+        args += [vendor, f"%{vendor}%"]
+    if q:
+        sql += " AND (invoice_no LIKE ? OR filename LIKE ? OR reason LIKE ?)"
+        args += [f"%{q}%"] * 3
+    sql += " ORDER BY created_at DESC LIMIT ?"
+    args.append(limit)
+    rows = db().q(sql, tuple(args))
+    for r in rows:
+        r["timings"] = _j(r["timings"])
+    return rows
+
+
+@app.get("/api/runs/{run_id}")
+def run_detail(run_id: str):
+    d = db()
+    r = d.q1("SELECT * FROM runs WHERE run_id=?", (run_id,))
+    if not r:
+        raise HTTPException(404)
+    r["result"] = _j(r["result"])
+    r["timings"] = _j(r["timings"])
+    r["rules"] = d.q("SELECT rule_id, defence, name, passed, severity, message, evidence FROM rule_results WHERE run_id=? ORDER BY rule_id", (run_id,))
+    for x in r["rules"]:
+        x["evidence"] = _j(x["evidence"])
+    for k, t in (("payments", "payments"), ("watches", "watches"), ("notifications", "notifications"), ("tasks", "tasks"), ("gl", "gl_entries"),
+                 ("reviews", "reviews")):
+        r[k] = d.q(f"SELECT * FROM {t} WHERE run_id=?", (run_id,))
+    r["audit"] = d.q("SELECT ts, actor, event, data FROM audit_log WHERE run_id=? ORDER BY id", (run_id,))
+    for a in r["audit"]:
+        a["data"] = _j(a["data"])
+    r["children"] = d.q("SELECT run_id, decision, invoice_no, total, reason FROM runs WHERE run_id LIKE ? ORDER BY run_id", (run_id + "-%",))
+    for n in r["notifications"]:
+        n.pop("ack_token", None)
+    return r
+
+
+@app.get("/api/runs/{run_id}/pdf")
+def run_pdf(run_id: str):
+    r = db().q1("SELECT view_pdf, stored_path FROM runs WHERE run_id=?", (run_id,))
+    if not r:
+        raise HTTPException(404)
+    p = Path(r["view_pdf"] or r["stored_path"] or "")
+    if not p.exists() or p.suffix.lower() != ".pdf":
+        raise HTTPException(404, "no viewable PDF")
+    return FileResponse(p, media_type="application/pdf")
+
+
+@app.get("/api/review")
+def review_queue():
+    return [r for r in runs(decision="HOLD") if not r["human_decision"]]
+
+
+@app.get("/api/outbox")
+def outbox():
+    rows = db().q("SELECT * FROM notifications ORDER BY created_at DESC, notif_id DESC")
+    for n in rows:
+        n.pop("ack_token", None)
+    return rows
+
+
+@app.get("/api/tasks")
+def tasks():
+    rows = db().q("SELECT * FROM tasks ORDER BY created_at DESC, task_id DESC")
+    for t in rows:
+        t["data"] = _j(t["data"])
+    return dict(tasks=rows, watches=db().q("SELECT * FROM watches ORDER BY created_at DESC"), clock=resolve.now(db()).isoformat(timespec="minutes"))
+
+
+@app.get("/api/payments")
+def payments():
+    return db().q("SELECT * FROM payments ORDER BY created_at DESC")
+
+
+@app.get("/api/export/payments.{fmt}")
+def export(fmt: str):
+    rows = db().q("SELECT payment_id, run_id, vendor_id, vendor_name, invoice_no, account, ifsc, swift, amount, currency, discount, scheduled_date, "
+                  "status, kind, note FROM payments WHERE status='ready' ORDER BY scheduled_date")
+    if fmt == "json":
+        return JSONResponse(rows, headers={"Content-Disposition": "attachment; filename=payments.json"})
+    if fmt != "csv":
+        raise HTTPException(404)
+    buf = io.StringIO()
+    w = csv.DictWriter(buf, fieldnames=list(rows[0].keys()) if rows else ["payment_id"])
+    w.writeheader()
+    w.writerows(rows)
+    return StreamingResponse(iter([buf.getvalue()]), media_type="text/csv", headers={"Content-Disposition": "attachment; filename=payments.csv"})
+
+
+@app.get("/api/impact")
+def impact():
+    d = db()
+    live = "superseded=0 AND run_id NOT LIKE 'PRE-%'"
+    s = lambda sql: (d.q1(sql) or {}).get("v") or 0  # noqa: E731
+    dup = s(f"SELECT SUM(total) v FROM runs WHERE {live} AND decision='REJECTED' AND reason LIKE 'Duplicate%'")
+    frz = s(f"SELECT SUM(total) v FROM runs WHERE {live} AND freeze=1")
+    held = s(f"SELECT SUM(held) v FROM runs WHERE {live} AND decision='PARTIAL'")
+    n = s(f"SELECT COUNT(*) v FROM runs WHERE {live} AND decision IS NOT NULL AND decision!='SPLIT'")
+    stp = s(f"SELECT COUNT(*) v FROM runs WHERE {live} AND decision='APPROVED'")
+    fills = sum(len((_j(r["result"]) or {}).get("fills") or []) for r in d.q(f"SELECT result FROM runs WHERE {live}"))
+    corr = sum(len((_j(r["result"]) or {}).get("corrections") or []) for r in d.q(f"SELECT result FROM runs WHERE {live}"))
+    rv = d.q1("SELECT COUNT(*) n, AVG(seconds) s FROM reviews") or {}
+    lat = [(_j(r["timings"]) or {}).get("total") for r in d.q(f"SELECT timings FROM runs WHERE {live}")]
+    lat = sorted(x / 1000 for x in lat if x)
+    return dict(processed=n, straight_through=stp, duplicates_blocked=dup, frozen=frz, overbilling_held=held, values_filled=fills,
+                corrections=corr, reviews=rv.get("n") or 0, avg_review_s=round(rv.get("s") or 0, 1),
+                median_latency_s=round(lat[len(lat) // 2], 1) if lat else None,
+                emails=s("SELECT COUNT(*) v FROM notifications"), emails_sent=s("SELECT COUNT(*) v FROM notifications WHERE status='sent'"),
+                open_tasks=s("SELECT COUNT(*) v FROM tasks WHERE status='open'"), open_watches=s("SELECT COUNT(*) v FROM watches WHERE status='open'"))
+
+
+@app.get("/api/metrics")
+def metrics():
+    p = config.RESULTS / "metrics.json"
+    return json.loads(p.read_text()) if p.exists() else {}
+
+
+@app.get("/api/metrics/report", response_class=HTMLResponse)
+def metrics_report():
+    p = config.RESULTS / "report.md"
+    return p.read_text() if p.exists() else "No report yet: run `make eval`."
+
+
+@app.get("/api/config")
+def cfg():
+    return dict(text_llm=config.TEXT_LLM, vision_llm=config.VISION_LLM, ocr=config.OCR_ENGINE, email_mode=config.EMAIL_MODE,
+                inbox_configured=bool(config.GMAIL_ADDRESS), tolerance=config.TOLERANCE, today=str(DEMO_TODAY))
+
+
+# ------------------------------------------------------------------------------------------ human actions
+@app.post("/api/runs/{run_id}/confirm-bank")
+def confirm_bank(run_id: str, by: str = Form("Vikram Rao (controller)")):
+    try:
+        return resolve.confirm_bank_change(db(), run_id, by, _opts())
+    except ValueError as e:
+        raise HTTPException(400, str(e))
+
+
+@app.post("/api/runs/{run_id}/reject-fraud")
+def reject_fraud(run_id: str, by: str = Form("Vikram Rao (controller)")):
+    return resolve.reject_fraud(db(), run_id, by)
+
+
+@app.post("/api/runs/{run_id}/review")
+def review(run_id: str, action: str = Form(...), seconds: float = Form(0), reviewer: str = Form("Riya Menon (AP)"), edits: str = Form("{}")):
+    try:
+        ed = json.loads(edits or "{}")
+    except ValueError:
+        raise HTTPException(400, "edits must be JSON")
+    d = db()
+    if action == "edit":
+        # human-corrected values -> re-run all checks on the edited extraction (never trust edits blindly)
+        r = d.q1("SELECT * FROM runs WHERE run_id=?", (run_id,))
+        resolve.review_action(d, run_id, "edit", reviewer, seconds, ed, _opts())
+        data = Path(r["stored_path"]).read_bytes()
+        new_id = _start_with_overrides(data, r["filename"], r["sender_email"], ed, run_id)
+        return dict(ok=True, action="edit", rerun=new_id)
+    try:
+        return resolve.review_action(d, run_id, action, reviewer, seconds, ed, _opts())
+    except (ValueError, AssertionError) as e:
+        raise HTTPException(400, str(e))
+
+
+def _start_with_overrides(data, filename, sender, overrides: dict, parent: str) -> str:
+    d = db()
+    d.x("UPDATE runs SET superseded=1 WHERE run_id=?", (parent,))
+    d.x("UPDATE payments SET status='void' WHERE run_id=?", (parent,))
+    run_id = pipeline.new_run_id(d)
+    _live.setdefault(run_id, [])
+
+    def work():
+        try:
+            o = _opts()
+            o.overrides = overrides
+            pipeline.process(d, data, filename, sender, cb=lambda ev: _publish(run_id, ev), opts=o, run_id=run_id)
+            d.x("UPDATE runs SET human_decision='edited_from:' || ? WHERE run_id=?", (parent, run_id))
+        finally:
+            _publish(run_id, dict(run_id=run_id, stage="__end__", status="done"))
+
+    threading.Thread(target=work, daemon=True).start()
+    return run_id
+
+
+@app.post("/api/grn")
+def post_grn(po_id: str = Form(...), line_no: int = Form(...), qty: float = Form(...)):
+    return dict(released=resolve.record_grn(db(), po_id, line_no, qty, _opts()))
+
+
+@app.post("/api/clock/advance")
+def advance(hours: float = Form(24)):
+    d = db()
+    t = resolve.advance_clock(d, hours)
+    return dict(clock=t.isoformat(timespec="minutes"), followups=resolve.run_followups(d, _opts()))
+
+
+@app.post("/api/digest")
+def digest():
+    return dict(sent=resolve.send_digest(db(), _opts()))
+
+
+@app.get("/api/ack/{notif_id}/{token}", response_class=HTMLResponse)
+def ack(notif_id: str, token: str):
+    ok = resolve.ack(db(), notif_id, token)
+    return f"<html><body style='font-family:sans-serif;padding:40px'><h2>{'Acknowledged' if ok else 'Invalid or expired link'}</h2>" \
+           f"<p>InvoicePilot alert {notif_id}.</p></body></html>"
+
+
+@app.get("/api/health")
+def health():
+    return dict(ok=True)
+
+
+# ------------------------------------------------------------------------------------------ frontend
+DIST = config.ROOT / "frontend" / "dist"
+if DIST.exists():
+    app.mount("/assets", StaticFiles(directory=DIST / "assets"), name="assets")
+
+    @app.get("/{path:path}", include_in_schema=False)
+    def spa(path: str):
+        f = DIST / path
+        if path and f.is_file():
+            return FileResponse(f)
+        return FileResponse(DIST / "index.html")

@@ -161,8 +161,9 @@ def correction_eval(c):
         made += 1
         if f in exp:
             correct += same(f.split(".")[-1] if f.startswith("bank") else f, exp[f], k["to"]) if f in SCORED else str(exp[f]).upper() == str(k["to"]).upper()
-        elif f == "bank.ifsc":
-            correct += norm_id((truth.get("bank") or {}).get("ifsc") or "") == norm_id(k["to"])
+        elif f.startswith("bank."):
+            tv = (truth.get("bank") or {}).get(f.split(".", 1)[1]) or ""
+            correct += norm_id(str(tv)) == norm_id(str(k["to"])) and bool(tv)
         elif f.startswith("line_items."):
             i, attr = int(f.split(".")[1]), f.split(".")[2]
             gl = (gt.get("fields") or {}).get("line_items") or []
@@ -175,15 +176,33 @@ def correction_eval(c):
 
 
 def recovery_eval(c):
+    """Fields missing / unreadable on the page (expected autofills): recovered if the FINAL value is correct
+    (whether a reader still managed to read it, or it was filled from trusted data / rebuilt)."""
     exp = c["gt"]["expected"].get("autofills") or []
-    got = {f["field"]: f for f in c.get("fills") or []}
+    gt = c["gt"]
+    truth = dict(gt.get("fields") or {})
+    truth.update(gt.get("truth") or {})
+    ext = c.get("ext") or {}
+    master = None
     n = ok = 0
     for e in exp:
         n += 1
-        if e["field"] == "po_number":
-            ok += c.get("po_source") == "inferred" and (not e.get("value") or c.get("po_id") == e["value"])
-        elif e["field"] in got:
-            ok += 1
+        f = e["field"]
+        if f == "po_number":
+            ok += c.get("po_id") == (e.get("value") or truth.get("po_id"))
+        elif f.startswith("bank."):
+            ok += bool(norm_account((ext.get("bank") or {}).get("account_number"))) and c.get("vendor_id") == gt.get("vendor_id")
+        elif f.startswith("line_items."):
+            i, attr = int(f.split(".")[1]), f.split(".")[2]
+            gl = (gt.get("fields") or {}).get("line_items") or []
+            pl = ext.get("line_items") or []
+            tv = (gt.get("truth") or {}).get(f) or (gl[i].get(attr) if i < len(gl) else None)
+            ok += i < len(pl) and tv is not None and abs(float(pl[i].get(attr) or 0) - float(tv)) < 0.011
+        elif f == "vendor_tax_id":
+            ok += c.get("vendor_id") == gt.get("vendor_id") and bool(ext.get("vendor_tax_id"))
+        else:
+            tv = truth.get(f)
+            ok += tv is not None and same(f, tv, ext.get(f)) if f in SCORED else str(tv) == str(ext.get(f))
     return n, ok
 
 
@@ -198,7 +217,9 @@ def compute(cases: list[dict]) -> dict:
     for c in cases:
         if exp(c) == "SPLIT":
             for i, ch in enumerate(c.get("child_results") or []):
-                ce = (c["gt"]["expected"].get("children") or [None] * 9)[i] if i < len(c["gt"]["expected"].get("children") or []) else None
+                kids = c["gt"]["expected"].get("children") or []
+                ce = kids[i] if i < len(kids) else None
+                ce = ce.get("decision") if isinstance(ce, dict) else ce
                 if ce and ce not in PAYS and ch["decision"] in PAYS:
                     false_appr.append(c)
     fields_all = [(c, case_fields(c)) for c in cases]

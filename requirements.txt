@@ -1,0 +1,25 @@
+# runtime (Docker / HF Spaces). CPU-only torch comes from the PyTorch CPU index (see Dockerfile).
+fastapi==0.168.4
+uvicorn==0.58.0
+sse-starlette==4.0.1
+python-multipart==0.0.37
+pydantic==2.14.4
+instructor==1.18.0
+groq==1.7.0
+google-genai==3.12.0
+python-dotenv==1.2.4
+httpx==0.29.0
+pymupdf==2.3
+opencv-contrib-python-headless==5.1.0.95
+numpy==2.3.5
+pillow==13.0.0
+scipy==1.17.1
+imagehash==5.0.3
+rapidfuzz==3.14.7
+pyjwt==2.15.1
+cryptography==51.0.1
+python-doctr==1.2.0
+torch==2.16.0
+torchvision==0.29.2
+rapidocr-onnxruntime==1.4.4
+onnxruntime==1.32.0

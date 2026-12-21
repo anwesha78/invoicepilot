@@ -1,0 +1,8 @@
+-r requirements.txt
+# data generator, tests, OCR benchmark
+reportlab==5.1.3
+augraphy==8.2.6
+qrcode==8.3.1
+pytest==9.2.0
+paddleocr==3.8.0
+paddlepaddle==3.3.1

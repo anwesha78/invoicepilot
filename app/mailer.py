@@ -43,10 +43,22 @@ def send(to: str, subject: str, body: str, enabled: bool = True) -> tuple[str, s
     msg["To"] = to
     msg["Subject"] = subject
     msg.set_content(body)
-    try:
-        with smtplib.SMTP_SSL("smtp.gmail.com", 465, context=ssl.create_default_context(), timeout=20) as s:
-            s.login(config.GMAIL_ADDRESS, config.GMAIL_APP_PASSWORD)
-            s.send_message(msg)
-        return "sent", "gmail-smtp", None
-    except Exception as e:  # never include credentials in the error
-        return "failed", "gmail-smtp", type(e).__name__
+    err = None
+    for port in (587, 465):            # STARTTLS first; implicit TLS as fallback (some networks drop one of them)
+        try:
+            if port == 465:
+                s = smtplib.SMTP_SSL("smtp.gmail.com", 465, context=ssl.create_default_context(), timeout=20)
+            else:
+                s = smtplib.SMTP("smtp.gmail.com", 587, timeout=20)
+                s.ehlo()
+                s.starttls(context=ssl.create_default_context())
+                s.ehlo()
+            with s:
+                s.login(config.GMAIL_ADDRESS, config.GMAIL_APP_PASSWORD)
+                s.send_message(msg)
+            return "sent", f"gmail-smtp:{port}", None
+        except smtplib.SMTPAuthenticationError as e:   # wrong app password: do not retry, never echo credentials
+            return "failed", "gmail-smtp", f"SMTPAuthenticationError {e.smtp_code}"
+        except Exception as e:  # noqa: BLE001
+            err = type(e).__name__
+    return "failed", "gmail-smtp", err

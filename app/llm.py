@@ -80,10 +80,14 @@ def _client(provider: str):
         return _clients[provider]
     if provider == "groq":
         from groq import Groq
-        c = instructor.from_groq(Groq(api_key=config.GROQ_API_KEY, max_retries=2, timeout=60), mode=instructor.Mode.JSON)
+        c = instructor.from_groq(Groq(api_key=config.GROQ_API_KEY, max_retries=1, timeout=45), mode=instructor.Mode.JSON)
     elif provider == "gemini":
         from google import genai
-        c = instructor.from_genai(genai.Client(api_key=config.GEMINI_API_KEY), mode=instructor.Mode.GENAI_STRUCTURED_OUTPUTS)
+        from google.genai import types
+        # 45 s per request; no SDK-level retries (the fallback chain moves on to the next model instead of waiting)
+        c = instructor.from_genai(genai.Client(api_key=config.GEMINI_API_KEY,
+                                               http_options=types.HttpOptions(timeout=45_000, retry_options=types.HttpRetryOptions(attempts=1))),
+                                  mode=instructor.Mode.GENAI_STRUCTURED_OUTPUTS)
     else:
         raise ValueError(provider)
     _clients[provider] = c

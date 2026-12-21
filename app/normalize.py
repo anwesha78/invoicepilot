@@ -65,7 +65,8 @@ def parse_date(s) -> date | None:
     if isinstance(s, date):
         return s
     s = str(s).strip()
-    for fmt in ("%Y-%m-%d", "%d/%m/%Y", "%d.%m.%Y", "%m/%d/%Y", "%d-%m-%Y", "%d %b %Y", "%d %B %Y", "%b %d, %Y"):
+    for fmt in ("%Y-%m-%d", "%d/%m/%Y", "%d.%m.%Y", "%m/%d/%Y", "%d-%m-%Y", "%d %b %Y", "%d %B %Y", "%b %d, %Y", "%B %d, %Y",
+                "%d-%b-%Y", "%d-%B-%Y", "%Y/%m/%d", "%d %b, %Y", "%b %d %Y", "%d-%b-%y", "%d/%m/%y"):
         try:
             return datetime.strptime(s, fmt).date()
         except ValueError:
