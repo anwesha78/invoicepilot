@@ -1,0 +1,69 @@
+{
+  "case_id": "test-happy-rotated-06",
+  "split": "test",
+  "category": "happy",
+  "input_type": "rotated",
+  "layout": "gst",
+  "file": "test-happy-rotated-06.jpg",
+  "sender_email": "accounts@nilgirioffice.in",
+  "vendor_id": "V003",
+  "tags": [
+    "scan",
+    "rotated",
+    "gst",
+    "INR"
+  ],
+  "expected": {
+    "decision": "APPROVED",
+    "flags": []
+  },
+  "preconditions": [],
+  "why": "",
+  "fields": {
+    "vendor_name": "Nilgiri Office Supplies LLP",
+    "vendor_tax_id": "33NZWCV5856E1Z0",
+    "invoice_number": "NOS-2026-1322",
+    "invoice_date": "2026-12-14",
+    "due_date": null,
+    "payment_terms": "Net 45",
+    "po_number": "PO-4572",
+    "currency": "INR",
+    "billing_period": null,
+    "line_items": [
+      {
+        "item_code": "NOS-A4-75",
+        "description": "A4 copier paper 75 gsm (ream)",
+        "quantity": 100,
+        "unit_price": 265.0,
+        "amount": 26500.0
+      },
+      {
+        "item_code": "NOS-PN-BL",
+        "description": "Ball pen blue (box of 50)",
+        "quantity": 50,
+        "unit_price": 375.0,
+        "amount": 18750.0
+      },
+      {
+        "item_code": "NOS-FL-BX",
+        "description": "Box file lever arch",
+        "quantity": 50,
+        "unit_price": 145.0,
+        "amount": 7250.0
+      }
+    ],
+    "extra_charges": [],
+    "subtotal": 52500.0,
+    "tax_rate": 18.0,
+    "tax_amount": 9450.0,
+    "total": 61950.0,
+    "bank": {
+      "account_holder": "Nilgiri Office Supplies LLP",
+      "account_number": "177454429466",
+      "ifsc": "SBIN0669237",
+      "swift": "SBININBB",
+      "bank_name": "State Bank of India"
+    },
+    "true_total": 61950.0
+  }
+}

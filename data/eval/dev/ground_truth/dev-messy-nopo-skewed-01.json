@@ -1,0 +1,61 @@
+{
+  "case_id": "dev-messy-nopo-skewed-01",
+  "split": "dev",
+  "category": "messy",
+  "input_type": "skewed",
+  "layout": "gst",
+  "file": "dev-messy-nopo-skewed-01.png",
+  "sender_email": "accounts@deccanelectricals.com",
+  "vendor_id": "V004",
+  "tags": [
+    "no_po"
+  ],
+  "expected": {
+    "decision": "APPROVED",
+    "flags": [
+      "po_inferred"
+    ]
+  },
+  "preconditions": [],
+  "why": "",
+  "fields": {
+    "vendor_name": "Deccan Industrial Electricals Pvt Ltd",
+    "vendor_tax_id": "36DPNCW2542B1ZH",
+    "invoice_number": "DIE-2026-1729",
+    "invoice_date": "2026-12-18",
+    "due_date": null,
+    "payment_terms": "Net 30",
+    "po_number": null,
+    "currency": "INR",
+    "billing_period": null,
+    "line_items": [
+      {
+        "item_code": "DIE-MCB-32",
+        "description": "MCB 32A 3-pole C-curve",
+        "quantity": 24,
+        "unit_price": 1890.0,
+        "amount": 45360.0
+      },
+      {
+        "item_code": "DIE-LED-40",
+        "description": "LED panel light 40W 2x2",
+        "quantity": 30,
+        "unit_price": 1325.0,
+        "amount": 39750.0
+      }
+    ],
+    "extra_charges": [],
+    "subtotal": 85110.0,
+    "tax_rate": 18.0,
+    "tax_amount": 15319.8,
+    "total": 100429.8,
+    "bank": {
+      "account_holder": "Deccan Industrial Electricals Pvt Ltd",
+      "account_number": "641981897362",
+      "ifsc": "UTIB0263498",
+      "swift": "AXISINBB",
+      "bank_name": "Axis Bank"
+    },
+    "true_total": 100429.8
+  }
+}

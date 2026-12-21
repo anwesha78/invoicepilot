@@ -1,0 +1,61 @@
+{
+  "case_id": "test-over-taxrate-01",
+  "split": "test",
+  "category": "overbilling",
+  "input_type": "text",
+  "layout": "eu",
+  "file": "test-over-taxrate-01.pdf",
+  "sender_email": "accounts@lumiere-composants.fr",
+  "vendor_id": "V012",
+  "tags": [
+    "tax_rate"
+  ],
+  "expected": {
+    "decision": "HOLD",
+    "flags": [
+      "overbilling"
+    ]
+  },
+  "preconditions": [],
+  "why": "",
+  "fields": {
+    "vendor_name": "Lumiere Composants SAS",
+    "vendor_tax_id": "FR53196175438",
+    "invoice_number": "LC-2026-1388",
+    "invoice_date": "2026-12-19",
+    "due_date": null,
+    "payment_terms": "Net 30",
+    "po_number": "PO-7814",
+    "currency": "EUR",
+    "billing_period": null,
+    "line_items": [
+      {
+        "item_code": "LC-PCB-7A",
+        "description": "Controller PCB assembly rev 7A",
+        "quantity": 25,
+        "unit_price": 248.0,
+        "amount": 6200.0
+      },
+      {
+        "item_code": "LC-SNS-T3",
+        "description": "Temperature sensor T3 (PT100)",
+        "quantity": 40,
+        "unit_price": 58.75,
+        "amount": 2350.0
+      }
+    ],
+    "extra_charges": [],
+    "subtotal": 8550.0,
+    "tax_rate": 22.0,
+    "tax_amount": 1881.0,
+    "total": 10431.0,
+    "bank": {
+      "account_holder": "Lumiere Composants SAS",
+      "account_number": "FR4306812549928790224915645",
+      "ifsc": null,
+      "swift": "BNPAFRPPXXX",
+      "bank_name": "BNP Paribas"
+    },
+    "true_total": 10431.0
+  }
+}

@@ -1,0 +1,68 @@
+{
+  "case_id": "test-over-unmatched-line-01",
+  "split": "test",
+  "category": "overbilling",
+  "input_type": "text",
+  "layout": "classic",
+  "file": "test-over-unmatched-line-01.pdf",
+  "sender_email": "accounts@kestrelfasteners.in",
+  "vendor_id": "V001",
+  "tags": [
+    "line_not_on_po"
+  ],
+  "expected": {
+    "decision": "PARTIAL",
+    "flags": [
+      "overbilling"
+    ]
+  },
+  "preconditions": [],
+  "why": "",
+  "fields": {
+    "vendor_name": "Kestrel Fasteners Pvt Ltd",
+    "vendor_tax_id": "27KBXCX8317U1ZF",
+    "invoice_number": "KF-2026-1311",
+    "invoice_date": "2026-12-19",
+    "due_date": null,
+    "payment_terms": "Net 30",
+    "po_number": "PO-7813",
+    "currency": "INR",
+    "billing_period": null,
+    "line_items": [
+      {
+        "item_code": "KF-HB-M12",
+        "description": "Hex bolt M12 x 50 zinc plated (box of 100)",
+        "quantity": 30,
+        "unit_price": 1450.0,
+        "amount": 43500.0
+      },
+      {
+        "item_code": "KF-WS-12",
+        "description": "Flat washer 12 mm (box of 200)",
+        "quantity": 60,
+        "unit_price": 380.0,
+        "amount": 22800.0
+      },
+      {
+        "item_code": "KF-AN-10",
+        "description": "Anchor fastener 10 mm (pack of 50)",
+        "quantity": 10,
+        "unit_price": 2150,
+        "amount": 21500
+      }
+    ],
+    "extra_charges": [],
+    "subtotal": 87800.0,
+    "tax_rate": 18.0,
+    "tax_amount": 15804.0,
+    "total": 103604.0,
+    "bank": {
+      "account_holder": "Kestrel Fasteners Pvt Ltd",
+      "account_number": "332034883912",
+      "ifsc": "HDFC0954687",
+      "swift": "HDFCINBB",
+      "bank_name": "HDFC Bank"
+    },
+    "true_total": 103604.0
+  }
+}

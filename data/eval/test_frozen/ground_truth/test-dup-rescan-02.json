@@ -1,0 +1,61 @@
+{
+  "case_id": "test-dup-rescan-02",
+  "split": "test",
+  "category": "duplicate",
+  "input_type": "skewed",
+  "layout": "modern",
+  "file": "test-dup-rescan-02.png",
+  "sender_email": "accounts@saraswatipack.co.in",
+  "vendor_id": "V002",
+  "tags": [
+    "phash"
+  ],
+  "expected": {
+    "decision": "REJECTED",
+    "flags": [
+      "duplicate"
+    ]
+  },
+  "preconditions": [],
+  "why": "",
+  "fields": {
+    "vendor_name": "Saraswati Packaging Industries",
+    "vendor_tax_id": "24SSJCX2191F1ZR",
+    "invoice_number": "SPI-2026-1192",
+    "invoice_date": "2026-11-18",
+    "due_date": null,
+    "payment_terms": "2/10 Net 30",
+    "po_number": "PO-7834",
+    "currency": "INR",
+    "billing_period": null,
+    "line_items": [
+      {
+        "item_code": "SPI-BW-1",
+        "description": "Bubble wrap roll 1 m x 100 m",
+        "quantity": 12,
+        "unit_price": 1650.0,
+        "amount": 19800.0
+      },
+      {
+        "item_code": "SPI-SW-500",
+        "description": "Stretch wrap film 500 mm roll",
+        "quantity": 30,
+        "unit_price": 890.0,
+        "amount": 26700.0
+      }
+    ],
+    "extra_charges": [],
+    "subtotal": 46500.0,
+    "tax_rate": 12.0,
+    "tax_amount": 5580.0,
+    "total": 52080.0,
+    "bank": {
+      "account_holder": "Saraswati Packaging Industries",
+      "account_number": "2968283930904",
+      "ifsc": "ICIC0791181",
+      "swift": "ICICINBB",
+      "bank_name": "ICICI Bank"
+    },
+    "true_total": 52080.0
+  }
+}

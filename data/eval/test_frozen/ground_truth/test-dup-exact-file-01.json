@@ -1,0 +1,61 @@
+{
+  "case_id": "test-dup-exact-file-01",
+  "split": "test",
+  "category": "duplicate",
+  "input_type": "text",
+  "layout": "classic",
+  "file": "test-dup-exact-file-01.pdf",
+  "sender_email": "accounts@deccanelectricals.com",
+  "vendor_id": "V004",
+  "tags": [
+    "sha256"
+  ],
+  "expected": {
+    "decision": "REJECTED",
+    "flags": [
+      "duplicate"
+    ]
+  },
+  "preconditions": [],
+  "why": "",
+  "fields": {
+    "vendor_name": "Deccan Industrial Electricals Pvt Ltd",
+    "vendor_tax_id": "36DPNCW2542B1ZH",
+    "invoice_number": "DIE-2026-1188",
+    "invoice_date": "2026-11-11",
+    "due_date": null,
+    "payment_terms": "Net 30",
+    "po_number": "PO-7830",
+    "currency": "INR",
+    "billing_period": null,
+    "line_items": [
+      {
+        "item_code": "DIE-CBL-4",
+        "description": "Armoured cable 4 sq mm 4-core (per m)",
+        "quantity": 500,
+        "unit_price": 312.0,
+        "amount": 156000.0
+      },
+      {
+        "item_code": "DIE-DB-8",
+        "description": "Distribution board 8-way TPN",
+        "quantity": 6,
+        "unit_price": 5600.0,
+        "amount": 33600.0
+      }
+    ],
+    "extra_charges": [],
+    "subtotal": 189600.0,
+    "tax_rate": 18.0,
+    "tax_amount": 34128.0,
+    "total": 223728.0,
+    "bank": {
+      "account_holder": "Deccan Industrial Electricals Pvt Ltd",
+      "account_number": "641981897362",
+      "ifsc": "UTIB0263498",
+      "swift": "AXISINBB",
+      "bank_name": "Axis Bank"
+    },
+    "true_total": 223728.0
+  }
+}

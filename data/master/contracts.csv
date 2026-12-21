@@ -1,0 +1,4 @@
+contract_id,vendor_id,po_id,description,billing_cycle,amount,start_date,end_date,invoice_prefix
+CT-V005,V005,PO-4627,Monthly logistics retainer - Guwahati hub,monthly,85000,2026-01-01,2026-12-31,BL
+CT-V007,V007,PO-4688,IT support AMC - monthly fee (50 seats),monthly,65000,2026-01-01,2026-12-31,KIT
+CT-V013,V013,PO-4846,Analytics dashboard subscription - monthly,monthly,4200.0,2026-01-01,2026-12-31,HPA

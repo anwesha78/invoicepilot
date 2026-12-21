@@ -1,0 +1,22 @@
+contact_id,role,name,alias,phone,vendor_id
+C-AP1,ap,Riya Menon,ap,+91 80 4100 2201,
+C-FC,finance_controller,Vikram Rao,controller,+91 80 4100 2202,
+C-FH,finance_head,Meera Iyer,financehead,+91 80 4100 2203,
+C-WH,warehouse,Suresh Patil,warehouse,+91 80 4100 2204,
+C-PO1,po_owner,Arjun Kulkarni,po.arjun,+91 80 4100 2211,
+C-PO2,po_owner,Neha Bhatt,po.neha,+91 80 4100 2212,
+C-PO3,po_owner,Farhan Qureshi,po.farhan,+91 80 4100 2213,
+C-V001,vendor,"Anil (Accounts, Kestrel)",vendor.v001,+91 83119 92005,V001
+C-V002,vendor,"Priya (Accounts, Saraswati)",vendor.v002,+91 72757 39069,V002
+C-V003,vendor,"Rahul (Accounts, Nilgiri)",vendor.v003,+91 85716 32766,V003
+C-V004,vendor,"Sneha (Accounts, Deccan)",vendor.v004,+91 78171 39237,V004
+C-V005,vendor,"Karthik (Accounts, Brahmaputra)",vendor.v005,+91 76158 21094,V005
+C-V006,vendor,"Divya (Accounts, Vindhya)",vendor.v006,+91 76494 76682,V006
+C-V007,vendor,"Mohit (Accounts, Konark)",vendor.v007,+91 85660 75134,V007
+C-V008,vendor,"Lena (Accounts, Malabar)",vendor.v008,+91 95847 65680,V008
+C-V009,vendor,"Claire (Accounts, Aravalli)",vendor.v009,+91 85941 27898,V009
+C-V010,vendor,"Daniel (Accounts, Himalaya)",vendor.v010,+91 85761 95244,V010
+C-V011,vendor,"Ruth (Accounts, Nordhafen)",vendor.v011,+49 778 1673392,V011
+C-V012,vendor,"Omar (Accounts, Lumiere)",vendor.v012,+33 973 5174919,V012
+C-V013,vendor,"Ishaan (Accounts, Harbor)",vendor.v013,+1 374 9347851,V013
+C-V014,vendor,"Tara (Accounts, Tamsin)",vendor.v014,+44 293 5002207,V014

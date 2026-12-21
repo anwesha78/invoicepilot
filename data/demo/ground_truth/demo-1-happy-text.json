@@ -1,0 +1,64 @@
+{
+  "case_id": "demo-1-happy-text",
+  "split": "demo",
+  "category": "happy",
+  "input_type": "text",
+  "layout": "classic",
+  "file": "demo-1-happy-text.pdf",
+  "sender_email": "accounts@himalayalab.in",
+  "vendor_id": "V010",
+  "tags": [],
+  "expected": {
+    "decision": "APPROVED",
+    "flags": []
+  },
+  "preconditions": [],
+  "why": "",
+  "fields": {
+    "vendor_name": "Himalaya Lab Instruments Pvt Ltd",
+    "vendor_tax_id": "05HMJCJ5865L1Z4",
+    "invoice_number": "HLI-2026-1442",
+    "invoice_date": "2026-12-19",
+    "due_date": "2027-02-02",
+    "payment_terms": "Net 45",
+    "po_number": "PO-4789",
+    "currency": "INR",
+    "billing_period": null,
+    "line_items": [
+      {
+        "item_code": "HLI-PH-01",
+        "description": "Benchtop pH meter with probe",
+        "quantity": 20,
+        "unit_price": 18500.0,
+        "amount": 370000.0
+      },
+      {
+        "item_code": "HLI-BAL-220",
+        "description": "Analytical balance 220 g / 0.1 mg",
+        "quantity": 2,
+        "unit_price": 96000.0,
+        "amount": 192000.0
+      },
+      {
+        "item_code": "HLI-PIP-SET",
+        "description": "Micropipette set (3 pcs)",
+        "quantity": 20,
+        "unit_price": 14200.0,
+        "amount": 284000.0
+      }
+    ],
+    "extra_charges": [],
+    "subtotal": 846000.0,
+    "tax_rate": 18.0,
+    "tax_amount": 152280.0,
+    "total": 998280.0,
+    "bank": {
+      "account_holder": "Himalaya Lab Instruments Pvt Ltd",
+      "account_number": "999919721570",
+      "ifsc": "ICIC0199039",
+      "swift": "ICICINBB",
+      "bank_name": "ICICI Bank"
+    },
+    "true_total": 998280.0
+  }
+}

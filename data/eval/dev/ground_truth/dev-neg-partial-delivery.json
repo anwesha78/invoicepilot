@@ -1,0 +1,52 @@
+{
+  "case_id": "dev-neg-partial-delivery",
+  "split": "dev",
+  "category": "overbilling_negative",
+  "input_type": "text",
+  "layout": "gst",
+  "file": "dev-neg-partial-delivery.pdf",
+  "sender_email": "accounts@nilgirioffice.in",
+  "vendor_id": "V003",
+  "tags": [
+    "partial_delivery"
+  ],
+  "expected": {
+    "decision": "APPROVED",
+    "flags": []
+  },
+  "preconditions": [],
+  "why": "",
+  "fields": {
+    "vendor_name": "Nilgiri Office Supplies LLP",
+    "vendor_tax_id": "33NZWCV5856E1Z0",
+    "invoice_number": "NOS-2026-1722",
+    "invoice_date": "2026-12-18",
+    "due_date": null,
+    "payment_terms": "Net 45",
+    "po_number": "PO-7803",
+    "currency": "INR",
+    "billing_period": null,
+    "line_items": [
+      {
+        "item_code": "NOS-A4-75",
+        "description": "A4 copier paper 75 gsm (ream)",
+        "quantity": 60,
+        "unit_price": 265.0,
+        "amount": 15900.0
+      }
+    ],
+    "extra_charges": [],
+    "subtotal": 15900.0,
+    "tax_rate": 18.0,
+    "tax_amount": 2862.0,
+    "total": 18762.0,
+    "bank": {
+      "account_holder": "Nilgiri Office Supplies LLP",
+      "account_number": "177454429466",
+      "ifsc": "SBIN0669237",
+      "swift": "SBININBB",
+      "bank_name": "State Bank of India"
+    },
+    "true_total": 18762.0
+  }
+}

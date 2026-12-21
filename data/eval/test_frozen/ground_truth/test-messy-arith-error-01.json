@@ -1,0 +1,75 @@
+{
+  "case_id": "test-messy-arith-error-01",
+  "split": "test",
+  "category": "messy",
+  "input_type": "text",
+  "layout": "modern",
+  "file": "test-messy-arith-error-01.pdf",
+  "sender_email": "accounts@nilgirioffice.in",
+  "vendor_id": "V003",
+  "tags": [
+    "arithmetic"
+  ],
+  "expected": {
+    "decision": "HOLD",
+    "flags": [
+      "human_review"
+    ]
+  },
+  "preconditions": [],
+  "why": "",
+  "fields": {
+    "vendor_name": "Nilgiri Office Supplies LLP",
+    "vendor_tax_id": "33NZWCV5856E1Z0",
+    "invoice_number": "NOS-2026-1327",
+    "invoice_date": "2026-12-19",
+    "due_date": null,
+    "payment_terms": "Net 45",
+    "po_number": "PO-4587",
+    "currency": "INR",
+    "billing_period": null,
+    "line_items": [
+      {
+        "item_code": "NOS-TN-26A",
+        "description": "Toner cartridge 26A compatible",
+        "quantity": 10,
+        "unit_price": 3450.0,
+        "amount": 35500.0
+      },
+      {
+        "item_code": "NOS-PN-BL",
+        "description": "Ball pen blue (box of 50)",
+        "quantity": 120,
+        "unit_price": 375.0,
+        "amount": 45000.0
+      },
+      {
+        "item_code": "NOS-A4-75",
+        "description": "A4 copier paper 75 gsm (ream)",
+        "quantity": 200,
+        "unit_price": 265.0,
+        "amount": 53000.0
+      },
+      {
+        "item_code": "NOS-FL-BX",
+        "description": "Box file lever arch",
+        "quantity": 50,
+        "unit_price": 145.0,
+        "amount": 7250.0
+      }
+    ],
+    "extra_charges": [],
+    "subtotal": 140750.0,
+    "tax_rate": 18.0,
+    "tax_amount": 25335.0,
+    "total": 166085.0,
+    "bank": {
+      "account_holder": "Nilgiri Office Supplies LLP",
+      "account_number": "177454429466",
+      "ifsc": "SBIN0669237",
+      "swift": "SBININBB",
+      "bank_name": "State Bank of India"
+    },
+    "true_total": 166085.0
+  }
+}

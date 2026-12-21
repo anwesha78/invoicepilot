@@ -1,0 +1,69 @@
+{
+  "case_id": "dev-happy-skewed-02",
+  "split": "dev",
+  "category": "happy",
+  "input_type": "skewed",
+  "layout": "gst",
+  "file": "dev-happy-skewed-02.png",
+  "sender_email": "accounts@malabarchem.com",
+  "vendor_id": "V008",
+  "tags": [
+    "scan",
+    "skewed",
+    "gst",
+    "INR"
+  ],
+  "expected": {
+    "decision": "APPROVED",
+    "flags": []
+  },
+  "preconditions": [],
+  "why": "",
+  "fields": {
+    "vendor_name": "Malabar Chemicals Ltd",
+    "vendor_tax_id": "32MVHCC9629A1ZE",
+    "invoice_number": "MCL-2026-1756",
+    "invoice_date": "2026-12-18",
+    "due_date": null,
+    "payment_terms": "Net 30",
+    "po_number": "PO-4709",
+    "currency": "INR",
+    "billing_period": null,
+    "line_items": [
+      {
+        "item_code": "MCL-NaOH-25",
+        "description": "Caustic soda flakes (25 kg bag)",
+        "quantity": 10,
+        "unit_price": 1980.0,
+        "amount": 19800.0
+      },
+      {
+        "item_code": "MCL-IPA-35",
+        "description": "Isopropyl alcohol 99% (35 L drum)",
+        "quantity": 12,
+        "unit_price": 7400.0,
+        "amount": 88800.0
+      },
+      {
+        "item_code": "MCL-HCL-30",
+        "description": "Hydrochloric acid 30% (35 kg can)",
+        "quantity": 40,
+        "unit_price": 1150.0,
+        "amount": 46000.0
+      }
+    ],
+    "extra_charges": [],
+    "subtotal": 154600.0,
+    "tax_rate": 18.0,
+    "tax_amount": 27828.0,
+    "total": 182428.0,
+    "bank": {
+      "account_holder": "Malabar Chemicals Ltd",
+      "account_number": "219924056508",
+      "ifsc": "PUNB0696904",
+      "swift": "PUNBINBB",
+      "bank_name": "Punjab National Bank"
+    },
+    "true_total": 182428.0
+  }
+}

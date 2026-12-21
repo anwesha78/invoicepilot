@@ -1,0 +1,54 @@
+{
+  "case_id": "test-dup-near-01",
+  "split": "test",
+  "category": "duplicate",
+  "input_type": "text",
+  "layout": "eu",
+  "file": "test-dup-near-01.pdf",
+  "sender_email": "accounts@lumiere-composants.fr",
+  "vendor_id": "V012",
+  "tags": [
+    "near_match"
+  ],
+  "expected": {
+    "decision": "HOLD",
+    "flags": [
+      "duplicate_suspect"
+    ]
+  },
+  "preconditions": [],
+  "why": "",
+  "fields": {
+    "vendor_name": "Lumiere Composants SAS",
+    "vendor_tax_id": "FR53196175438",
+    "invoice_number": "LC-2026-1386",
+    "invoice_date": "2026-12-19",
+    "due_date": null,
+    "payment_terms": "Net 30",
+    "po_number": "PO-7838",
+    "currency": "EUR",
+    "billing_period": null,
+    "line_items": [
+      {
+        "item_code": "LC-HAR-12",
+        "description": "Wiring harness 12-pin 1,5m (re-issued)",
+        "quantity": 200,
+        "unit_price": 36.58,
+        "amount": 7316.0
+      }
+    ],
+    "extra_charges": [],
+    "subtotal": 7316.0,
+    "tax_rate": 20.0,
+    "tax_amount": 1463.2,
+    "total": 8779.2,
+    "bank": {
+      "account_holder": "Lumiere Composants SAS",
+      "account_number": "FR4306812549928790224915645",
+      "ifsc": null,
+      "swift": "BNPAFRPPXXX",
+      "bank_name": "BNP Paribas"
+    },
+    "true_total": 8779.2
+  }
+}

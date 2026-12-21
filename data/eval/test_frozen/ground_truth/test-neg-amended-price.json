@@ -1,0 +1,66 @@
+{
+  "case_id": "test-neg-amended-price",
+  "split": "test",
+  "category": "overbilling_negative",
+  "input_type": "text",
+  "layout": "eu",
+  "file": "test-neg-amended-price.pdf",
+  "sender_email": "accounts@nordhafen-mb.de",
+  "vendor_id": "V011",
+  "tags": [
+    "po_amendment"
+  ],
+  "expected": {
+    "decision": "APPROVED",
+    "flags": []
+  },
+  "preconditions": [],
+  "why": "",
+  "fields": {
+    "vendor_name": "Nordhafen Maschinenbau GmbH",
+    "vendor_tax_id": "DE157075704",
+    "invoice_number": "NM-2026-1379",
+    "invoice_date": "2026-12-19",
+    "due_date": null,
+    "payment_terms": "Net 30",
+    "po_number": "PO-4792",
+    "currency": "EUR",
+    "billing_period": null,
+    "line_items": [
+      {
+        "item_code": "NM-SP-2210",
+        "description": "Spindle bearing assembly SB-2210",
+        "quantity": 40,
+        "unit_price": 1950.4,
+        "amount": 78016.0
+      },
+      {
+        "item_code": "NM-SL-40",
+        "description": "Linear guide rail 40 mm x 1 m",
+        "quantity": 25,
+        "unit_price": 389.9,
+        "amount": 9747.5
+      },
+      {
+        "item_code": "NM-GR-118",
+        "description": "Helical gear module 2.5, 118 T",
+        "quantity": 100,
+        "unit_price": 612.5,
+        "amount": 61250.0
+      }
+    ],
+    "extra_charges": [],
+    "subtotal": 149013.5,
+    "tax_rate": 19.0,
+    "tax_amount": 28312.56,
+    "total": 177326.06,
+    "bank": {
+      "account_holder": "Nordhafen Maschinenbau GmbH",
+      "account_number": "DE85763765569674902057",
+      "ifsc": null,
+      "swift": "COBADEFFXXX",
+      "bank_name": "Commerzbank AG"
+    },
+    "true_total": 177326.06
+  }
+}

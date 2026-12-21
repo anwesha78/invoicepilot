@@ -1,0 +1,15 @@
+vendor_id,legal_name,tax_id,address,email_domain,phone,bank_account,ifsc,swift,bank_name,bank_country,last_bank_change_date,currency,default_tax_rate,category,invoice_prefix,payment_terms
+V001,Kestrel Fasteners Pvt Ltd,27KBXCX8317U1ZF,"Pune, Maharashtra",kestrelfasteners.in,+91 83119 92005,332034883912,HDFC0954687,HDFCINBB,HDFC Bank,IN,2024-12-28,INR,18,goods,KF,Net 30
+V002,Saraswati Packaging Industries,24SSJCX2191F1ZR,"Ahmedabad, Gujarat",saraswatipack.co.in,+91 72757 39069,2968283930904,ICIC0791181,ICICINBB,ICICI Bank,IN,2025-12-17,INR,12,goods,SPI,2/10 Net 30
+V003,Nilgiri Office Supplies LLP,33NZWCV5856E1Z0,"Chennai, Tamil Nadu",nilgirioffice.in,+91 85716 32766,177454429466,SBIN0669237,SBININBB,State Bank of India,IN,2024-10-29,INR,18,goods,NOS,Net 45
+V004,Deccan Industrial Electricals Pvt Ltd,36DPNCW2542B1ZH,"Hyderabad, Telangana",deccanelectricals.com,+91 78171 39237,641981897362,UTIB0263498,AXISINBB,Axis Bank,IN,2026-04-28,INR,18,goods,DIE,Net 30
+V005,Brahmaputra Logistics Pvt Ltd,18BZRCK7033J1ZK,"Guwahati, Assam",brahmaputralogistics.in,+91 76158 21094,820982149991,KKBK0886270,KKBKINBB,Kotak Mahindra Bank,IN,2025-12-24,INR,18,services,BL,Net 30
+V006,Vindhya Safety Gear Pvt Ltd,23VNDCU2039M1ZZ,"Indore, Madhya Pradesh",vindhyasafety.in,+91 76494 76682,529343366850,YESB0351691,YESBINBB,Yes Bank,IN,2024-12-16,INR,12,goods,VSG,Net 30
+V007,Konark IT Services Pvt Ltd,21KMJCB5799H1ZF,"Bhubaneswar, Odisha",konarkit.co.in,+91 85660 75134,100110766466,HDFC0812728,HDFCINBB,HDFC Bank,IN,2026-03-07,INR,18,services,KIT,Net 45
+V008,Malabar Chemicals Ltd,32MVHCC9629A1ZE,"Kochi, Kerala",malabarchem.com,+91 95847 65680,219924056508,PUNB0696904,PUNBINBB,Punjab National Bank,IN,2026-12-09,INR,18,goods,MCL,Net 30
+V009,Aravalli Steel Traders,08AVECJ6521U1ZN,"Jaipur, Rajasthan",aravallisteel.in,+91 85941 27898,8361255126665,SBIN0778901,SBININBB,State Bank of India,IN,2024-10-08,INR,18,goods,AST,2/10 Net 30
+V010,Himalaya Lab Instruments Pvt Ltd,05HMJCJ5865L1Z4,"Dehradun, Uttarakhand",himalayalab.in,+91 85761 95244,999919721570,ICIC0199039,ICICINBB,ICICI Bank,IN,2025-10-10,INR,18,goods,HLI,Net 45
+V011,Nordhafen Maschinenbau GmbH,DE157075704,"Hamburg, Germany",nordhafen-mb.de,+49 778 1673392,DE85763765569674902057,,COBADEFFXXX,Commerzbank AG,DE,2025-07-01,EUR,19,goods,NM,Net 30
+V012,Lumiere Composants SAS,FR53196175438,"Lyon, France",lumiere-composants.fr,+33 973 5174919,FR4306812549928790224915645,,BNPAFRPPXXX,BNP Paribas,FR,2025-04-12,EUR,20,goods,LC,Net 30
+V013,Harbor Point Analytics Inc,11-7971544,"Boston, MA, USA",harborpointanalytics.com,+1 374 9347851,903105740392,,CHASUS33XXX,JPMorgan Chase Bank,US,2024-11-27,USD,0,services,HPA,Net 30
+V014,Tamsin & Hale Ltd,GB487170927,"Leeds, United Kingdom",tamsinhale.co.uk,+44 293 5002207,GB71BARC20000063054616,,BARCGB22XXX,Barclays Bank UK,GB,2025-12-09,GBP,20,goods,TH,Net 30

@@ -1,0 +1,50 @@
+{
+  "case_id": "demo-4-recurring-monthly",
+  "split": "demo",
+  "category": "recurring",
+  "input_type": "text",
+  "layout": "classic",
+  "file": "demo-4-recurring-monthly.pdf",
+  "sender_email": "accounts@brahmaputralogistics.in",
+  "vendor_id": "V005",
+  "tags": [],
+  "expected": {
+    "decision": "APPROVED",
+    "flags": []
+  },
+  "preconditions": [],
+  "why": "",
+  "fields": {
+    "vendor_name": "Brahmaputra Logistics Pvt Ltd",
+    "vendor_tax_id": "18BZRCK7033J1ZK",
+    "invoice_number": "BL-2026-0111",
+    "invoice_date": "2026-11-28",
+    "due_date": null,
+    "payment_terms": "Net 30",
+    "po_number": "PO-4627",
+    "currency": "INR",
+    "billing_period": "Nov 2026",
+    "line_items": [
+      {
+        "item_code": "BL-RET-M",
+        "description": "Monthly logistics retainer - Guwahati hub - Nov 2026",
+        "quantity": 1,
+        "unit_price": 85000,
+        "amount": 85000
+      }
+    ],
+    "extra_charges": [],
+    "subtotal": 85000,
+    "tax_rate": 18.0,
+    "tax_amount": 15300.0,
+    "total": 100300.0,
+    "bank": {
+      "account_holder": "Brahmaputra Logistics Pvt Ltd",
+      "account_number": "820982149991",
+      "ifsc": "KKBK0886270",
+      "swift": "KKBKINBB",
+      "bank_name": "Kotak Mahindra Bank"
+    },
+    "true_total": 100300.0
+  }
+}

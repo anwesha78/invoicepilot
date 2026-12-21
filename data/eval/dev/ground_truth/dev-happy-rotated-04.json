@@ -1,0 +1,69 @@
+{
+  "case_id": "dev-happy-rotated-04",
+  "split": "dev",
+  "category": "happy",
+  "input_type": "rotated",
+  "layout": "compact",
+  "file": "dev-happy-rotated-04.jpg",
+  "sender_email": "accounts@vindhyasafety.in",
+  "vendor_id": "V006",
+  "tags": [
+    "scan",
+    "rotated",
+    "compact",
+    "INR"
+  ],
+  "expected": {
+    "decision": "APPROVED",
+    "flags": []
+  },
+  "preconditions": [],
+  "why": "",
+  "fields": {
+    "vendor_name": "Vindhya Safety Gear Pvt Ltd",
+    "vendor_tax_id": "23VNDCU2039M1ZZ",
+    "invoice_number": "VSG-2026-1743",
+    "invoice_date": "2026-12-16",
+    "due_date": null,
+    "payment_terms": "Net 30",
+    "po_number": "PO-4650",
+    "currency": "INR",
+    "billing_period": null,
+    "line_items": [
+      {
+        "item_code": "VSG-VST-R",
+        "description": "Reflective vest class 2",
+        "quantity": 120,
+        "unit_price": 195.0,
+        "amount": 23400.0
+      },
+      {
+        "item_code": "VSG-GLV-C",
+        "description": "Cut-resistant gloves level 5 (pair)",
+        "quantity": 100,
+        "unit_price": 310.0,
+        "amount": 31000.0
+      },
+      {
+        "item_code": "VSG-HLM-W",
+        "description": "Safety helmet ISI white ratchet",
+        "quantity": 200,
+        "unit_price": 285.0,
+        "amount": 57000.0
+      }
+    ],
+    "extra_charges": [],
+    "subtotal": 111400.0,
+    "tax_rate": 12.0,
+    "tax_amount": 13368.0,
+    "total": 124768.0,
+    "bank": {
+      "account_holder": "Vindhya Safety Gear Pvt Ltd",
+      "account_number": "529343366850",
+      "ifsc": "YESB0351691",
+      "swift": "YESBINBB",
+      "bank_name": "Yes Bank"
+    },
+    "true_total": 124768.0
+  }
+}

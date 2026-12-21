@@ -1,0 +1,61 @@
+{
+  "case_id": "test-over-cumulative-01",
+  "split": "test",
+  "category": "overbilling",
+  "input_type": "text",
+  "layout": "gst",
+  "file": "test-over-cumulative-01.pdf",
+  "sender_email": "accounts@malabarchem.com",
+  "vendor_id": "V008",
+  "tags": [
+    "cumulative"
+  ],
+  "expected": {
+    "decision": "PARTIAL",
+    "flags": [
+      "overbilling"
+    ]
+  },
+  "preconditions": [],
+  "why": "",
+  "fields": {
+    "vendor_name": "Malabar Chemicals Ltd",
+    "vendor_tax_id": "32MVHCC9629A1ZE",
+    "invoice_number": "MCL-2026-1358",
+    "invoice_date": "2026-12-19",
+    "due_date": null,
+    "payment_terms": "Net 30",
+    "po_number": "PO-7804",
+    "currency": "INR",
+    "billing_period": null,
+    "line_items": [
+      {
+        "item_code": "MCL-IPA-35",
+        "description": "Isopropyl alcohol 99% (35 L drum)",
+        "quantity": 20,
+        "unit_price": 7400.0,
+        "amount": 148000.0
+      },
+      {
+        "item_code": "MCL-HCL-30",
+        "description": "Hydrochloric acid 30% (35 kg can)",
+        "quantity": 20,
+        "unit_price": 1150.0,
+        "amount": 23000.0
+      }
+    ],
+    "extra_charges": [],
+    "subtotal": 171000.0,
+    "tax_rate": 18.0,
+    "tax_amount": 30780.0,
+    "total": 201780.0,
+    "bank": {
+      "account_holder": "Malabar Chemicals Ltd",
+      "account_number": "219924056508",
+      "ifsc": "PUNB0696904",
+      "swift": "PUNBINBB",
+      "bank_name": "Punjab National Bank"
+    },
+    "true_total": 201780.0
+  }
+}

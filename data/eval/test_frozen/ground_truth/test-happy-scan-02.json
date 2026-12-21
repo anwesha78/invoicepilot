@@ -1,0 +1,69 @@
+{
+  "case_id": "test-happy-scan-02",
+  "split": "test",
+  "category": "happy",
+  "input_type": "scan",
+  "layout": "gst",
+  "file": "test-happy-scan-02.png",
+  "sender_email": "accounts@aravallisteel.in",
+  "vendor_id": "V009",
+  "tags": [
+    "scan",
+    "scan",
+    "gst",
+    "INR"
+  ],
+  "expected": {
+    "decision": "APPROVED",
+    "flags": []
+  },
+  "preconditions": [],
+  "why": "",
+  "fields": {
+    "vendor_name": "Aravalli Steel Traders",
+    "vendor_tax_id": "08AVECJ6521U1ZN",
+    "invoice_number": "AST-2026-1364",
+    "invoice_date": "2026-12-18",
+    "due_date": null,
+    "payment_terms": "2/10 Net 30",
+    "po_number": "PO-4747",
+    "currency": "INR",
+    "billing_period": null,
+    "line_items": [
+      {
+        "item_code": "AST-ANG-50",
+        "description": "MS angle 50x50x6 (per tonne)",
+        "quantity": 3,
+        "unit_price": 58900.0,
+        "amount": 176700.0
+      },
+      {
+        "item_code": "AST-MS-8",
+        "description": "MS plate 8 mm (per tonne)",
+        "quantity": 3,
+        "unit_price": 61500.0,
+        "amount": 184500.0
+      },
+      {
+        "item_code": "AST-TMT-12",
+        "description": "TMT bar Fe500D 12 mm (per tonne)",
+        "quantity": 3,
+        "unit_price": 56400.0,
+        "amount": 169200.0
+      }
+    ],
+    "extra_charges": [],
+    "subtotal": 530400.0,
+    "tax_rate": 18.0,
+    "tax_amount": 95472.0,
+    "total": 625872.0,
+    "bank": {
+      "account_holder": "Aravalli Steel Traders",
+      "account_number": "8361255126665",
+      "ifsc": "SBIN0778901",
+      "swift": "SBININBB",
+      "bank_name": "State Bank of India"
+    },
+    "true_total": 625872.0
+  }
+}

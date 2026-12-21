@@ -1,0 +1,59 @@
+{
+  "case_id": "demo-5-bank-fraud",
+  "split": "demo",
+  "category": "fraud",
+  "input_type": "text",
+  "layout": "gst",
+  "file": "demo-5-bank-fraud.pdf",
+  "sender_email": "accounts@konark1t.co.in",
+  "vendor_id": "V007",
+  "tags": [],
+  "expected": {
+    "decision": "HOLD",
+    "flags": [
+      "bank_freeze"
+    ]
+  },
+  "preconditions": [],
+  "why": "",
+  "fields": {
+    "vendor_name": "Konark IT Services Pvt Ltd",
+    "vendor_tax_id": "21KMJCB5799H1ZF",
+    "invoice_number": "KIT-2026-1472",
+    "invoice_date": "2026-12-20",
+    "due_date": null,
+    "payment_terms": "Net 45",
+    "po_number": "PO-4700",
+    "currency": "INR",
+    "billing_period": null,
+    "line_items": [
+      {
+        "item_code": "KIT-AMC-M",
+        "description": "IT support AMC - monthly fee (50 seats)",
+        "quantity": 3,
+        "unit_price": 65000.0,
+        "amount": 195000.0
+      },
+      {
+        "item_code": "KIT-LAP-RF",
+        "description": "Laptop refurbishment service",
+        "quantity": 2,
+        "unit_price": 3800.0,
+        "amount": 7600.0
+      }
+    ],
+    "extra_charges": [],
+    "subtotal": 202600.0,
+    "tax_rate": 18.0,
+    "tax_amount": 36468.0,
+    "total": 239068.0,
+    "bank": {
+      "account_holder": "Konark IT Services Pvt Ltd",
+      "account_number": "918020045573311",
+      "ifsc": "YESB0000417",
+      "swift": "HDFCINBB",
+      "bank_name": "Yes Bank"
+    },
+    "true_total": 239068.0
+  }
+}
