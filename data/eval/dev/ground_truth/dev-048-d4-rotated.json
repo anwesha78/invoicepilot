@@ -1,0 +1,85 @@
+{
+ "case_id": "dev-048-d4-rotated",
+ "split": "dev",
+ "scenario": "d4-rotated",
+ "template": "handwritten",
+ "template_seen": true,
+ "format": "rot90",
+ "file": "dev-048-d4-rotated.jpg",
+ "file_type": "jpg",
+ "currency": "INR",
+ "vendor_id": "D04",
+ "sender_email": "accounts@pambafastenersllp.co.in",
+ "defences": [
+  "D4"
+ ],
+ "defects": [],
+ "hard_negative": false,
+ "expected": {
+  "decision": "APPROVED",
+  "doc_type": "invoice",
+  "rule_ids": [
+   "D4.1"
+  ],
+  "autofills": [],
+  "corrections": [],
+  "vendor_request": [],
+  "children": [],
+  "payable": null
+ },
+ "fields": {
+  "document_type": "invoice",
+  "vendor_name": "Pamba Fasteners LLP",
+  "vendor_tax_id": "27PVWCV2643B1ZI",
+  "invoice_number": "PFL1195",
+  "invoice_date": "2026-12-16",
+  "due_date": null,
+  "payment_terms": "Net 45",
+  "po_number": "PO-30105",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "PFL-NT12",
+    "description": "Hex nut M12 grade 8 (box of 100)",
+    "quantity": 50.0,
+    "unit_price": 708,
+    "amount": 35400.0
+   },
+   {
+    "item_code": "PFL-HB12",
+    "description": "Hex bolt M12 x 50 zinc plated (box of 100)",
+    "quantity": 25.0,
+    "unit_price": 1548,
+    "amount": 38700.0
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 74100.0,
+  "tax_rate": 18.0,
+  "tax_amount": 13338.0,
+  "total": 87438.0,
+  "amount_in_words": "Rupees Eighty-Seven Thousand Four Hundred Thirty-Eight Only",
+  "prices_include_tax": false,
+  "bank": {
+   "account_holder": "Pamba Fasteners LLP",
+   "account_number": "54449788868752",
+   "ifsc": "SBIN0176963",
+   "swift": "SBININBB",
+   "bank_name": "State Bank of India"
+  }
+ },
+ "truth": {
+  "subtotal": 74100.0,
+  "tax_amount": 13338.0,
+  "total": 87438.0,
+  "vendor_id": "D04",
+  "po_id": "PO-30105",
+  "invoice_number": "PFL1195"
+ },
+ "preconditions": [],
+ "damage": {},
+ "note": "",
+ "extra": {},
+ "original": null
+}

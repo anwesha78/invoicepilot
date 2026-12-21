@@ -1,0 +1,91 @@
+{
+ "case_id": "test-193-5c-calc-total",
+ "split": "test",
+ "scenario": "5c-calc-total",
+ "template": "two_column",
+ "template_seen": false,
+ "format": "scan300",
+ "file": "test-193-5c-calc-total.pdf",
+ "file_type": "pdf",
+ "currency": "INR",
+ "vendor_id": "T11",
+ "sender_email": "accounts@gomtihvacenterprises.in",
+ "defences": [
+  "D3"
+ ],
+ "defects": [
+  "5c"
+ ],
+ "hard_negative": false,
+ "expected": {
+  "decision": "HOLD",
+  "doc_type": "invoice",
+  "rule_ids": [
+   "D3.7"
+  ],
+  "autofills": [],
+  "corrections": [],
+  "vendor_request": [
+   "corrected_invoice"
+  ],
+  "children": [],
+  "payable": null
+ },
+ "fields": {
+  "document_type": "invoice",
+  "vendor_name": "Gomti HVAC Enterprises",
+  "vendor_tax_id": "21GNXCR8212M1ZY",
+  "invoice_number": "GHE1582",
+  "invoice_date": "2026-12-20",
+  "due_date": null,
+  "payment_terms": "Net 30",
+  "po_number": "PO-50380",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "GHE-GASR",
+    "description": "Refrigerant top-up R32 (per kg)",
+    "quantity": 5.0,
+    "unit_price": 1284,
+    "amount": 6420.0
+   },
+   {
+    "item_code": "GHE-FLTR",
+    "description": "AHU filter replacement (per unit)",
+    "quantity": 25.0,
+    "unit_price": 2927,
+    "amount": 73175.0
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 79595.0,
+  "tax_rate": 18.0,
+  "tax_amount": 14327.1,
+  "total": 94822.1,
+  "amount_in_words": null,
+  "prices_include_tax": false,
+  "bank": {
+   "account_holder": "Gomti HVAC Enterprises",
+   "account_number": "11304617413275",
+   "ifsc": "CNRB0327680",
+   "swift": "CNRBINBB",
+   "bank_name": "Canara Bank"
+  }
+ },
+ "truth": {
+  "subtotal": 79595.0,
+  "tax_amount": 14327.1,
+  "total": 93922.1,
+  "vendor_id": "T11",
+  "po_id": "PO-50380",
+  "invoice_number": "GHE1582"
+ },
+ "preconditions": [],
+ "damage": {},
+ "note": "",
+ "extra": {
+  "arithmetic_error": "genuine"
+ },
+ "original": null
+}

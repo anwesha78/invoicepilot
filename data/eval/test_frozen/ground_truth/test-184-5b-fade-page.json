@@ -1,0 +1,90 @@
+{
+ "case_id": "test-184-5b-fade-page",
+ "split": "test",
+ "scenario": "5b-fade-page",
+ "template": "gst_einvoice",
+ "template_seen": true,
+ "format": "scan300",
+ "file": "test-184-5b-fade-page.pdf",
+ "file_type": "pdf",
+ "currency": "INR",
+ "vendor_id": "T08",
+ "sender_email": "accounts@vasudhatooling.in",
+ "defences": [
+  "D4"
+ ],
+ "defects": [
+  "5b"
+ ],
+ "hard_negative": false,
+ "expected": {
+  "decision": "APPROVED",
+  "doc_type": "invoice",
+  "rule_ids": [
+   "D4.1"
+  ],
+  "autofills": [],
+  "corrections": [],
+  "vendor_request": [],
+  "children": [],
+  "payable": null
+ },
+ "fields": {
+  "document_type": "invoice",
+  "vendor_name": "Vasudha Tooling Pvt Ltd",
+  "vendor_tax_id": "19VBNCL4865B1ZL",
+  "invoice_number": "INV-01687",
+  "invoice_date": "2026-12-15",
+  "due_date": null,
+  "payment_terms": "Net 30",
+  "po_number": "PO-50365",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "VTP-DRL10",
+    "description": "Carbide drill 10 mm",
+    "quantity": 8.0,
+    "unit_price": 2873,
+    "amount": 22984.0
+   },
+   {
+    "item_code": "VTP-TAPM8",
+    "description": "Machine tap M8 (set of 3)",
+    "quantity": 5.0,
+    "unit_price": 1551,
+    "amount": 7755.0
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 30739.0,
+  "tax_rate": 18.0,
+  "tax_amount": 5533.02,
+  "total": 36272.02,
+  "amount_in_words": "Rupees Thirty-Six Thousand Two Hundred Seventy-Two and Two Paise Only",
+  "prices_include_tax": false,
+  "bank": {
+   "account_holder": "Vasudha Tooling Pvt Ltd",
+   "account_number": "188469467856",
+   "ifsc": "SBIN0652802",
+   "swift": "SBININBB",
+   "bank_name": "State Bank of India"
+  }
+ },
+ "truth": {
+  "subtotal": 30739.0,
+  "tax_amount": 5533.02,
+  "total": 36272.02,
+  "vendor_id": "T08",
+  "po_id": "PO-50365",
+  "invoice_number": "INV-01687"
+ },
+ "preconditions": [],
+ "damage": {
+  "kind": "fade",
+  "field": null
+ },
+ "note": "",
+ "extra": {},
+ "original": null
+}

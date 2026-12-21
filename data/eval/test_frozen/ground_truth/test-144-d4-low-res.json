@@ -1,0 +1,83 @@
+{
+ "case_id": "test-144-d4-low-res",
+ "split": "test",
+ "scenario": "d4-low-res",
+ "template": "letterhead",
+ "template_seen": false,
+ "format": "scan150",
+ "file": "test-144-d4-low-res.jpg",
+ "file_type": "jpg",
+ "currency": "INR",
+ "vendor_id": "T09",
+ "sender_email": "accounts@himalayaelectricalsind.com",
+ "defences": [
+  "D4"
+ ],
+ "defects": [],
+ "hard_negative": false,
+ "expected": {
+  "decision": "APPROVED",
+  "doc_type": "invoice",
+  "rule_ids": [],
+  "autofills": [],
+  "corrections": [],
+  "vendor_request": [],
+  "children": [],
+  "payable": null
+ },
+ "fields": {
+  "document_type": "invoice",
+  "vendor_name": "Himalaya Electricals Industries",
+  "vendor_tax_id": "08HZBCH9387X1ZL",
+  "invoice_number": "1733",
+  "invoice_date": "2026-12-16",
+  "due_date": null,
+  "payment_terms": "2/10 Net 30",
+  "po_number": "PO-50291",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "HEI-DB8W",
+    "description": "Distribution board 8-way TPN",
+    "quantity": 8.0,
+    "unit_price": 5073,
+    "amount": 40584.0
+   },
+   {
+    "item_code": "HEI-LED40",
+    "description": "LED panel light 40W 2x2",
+    "quantity": 12.0,
+    "unit_price": 1258,
+    "amount": 15096.0
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 55680.0,
+  "tax_rate": 18.0,
+  "tax_amount": 10022.4,
+  "total": 65702.4,
+  "amount_in_words": "Rupees Sixty-Five Thousand Seven Hundred Two and Forty Paise Only",
+  "prices_include_tax": false,
+  "bank": {
+   "account_holder": "Himalaya Electricals Industries",
+   "account_number": "16691705073597",
+   "ifsc": "YESB0429905",
+   "swift": "YESBINBB",
+   "bank_name": "Yes Bank"
+  }
+ },
+ "truth": {
+  "subtotal": 55680.0,
+  "tax_amount": 10022.4,
+  "total": 65702.4,
+  "vendor_id": "T09",
+  "po_id": "PO-50291",
+  "invoice_number": "1733"
+ },
+ "preconditions": [],
+ "damage": {},
+ "note": "",
+ "extra": {},
+ "original": null
+}

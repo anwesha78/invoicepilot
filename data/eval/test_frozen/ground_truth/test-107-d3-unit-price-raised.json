@@ -1,0 +1,92 @@
+{
+ "case_id": "test-107-d3-unit-price-raised",
+ "split": "test",
+ "scenario": "d3-unit-price-raised",
+ "template": "freelancer",
+ "template_seen": false,
+ "format": "born_digital",
+ "file": "test-107-d3-unit-price-raised.pdf",
+ "file_type": "pdf",
+ "currency": "INR",
+ "vendor_id": "TF2",
+ "sender_email": "accounts@arnavsethidesignstudio.in",
+ "defences": [
+  "D3"
+ ],
+ "defects": [],
+ "hard_negative": false,
+ "expected": {
+  "decision": "PARTIAL",
+  "doc_type": "invoice",
+  "rule_ids": [
+   "D3.3"
+  ],
+  "autofills": [],
+  "corrections": [],
+  "vendor_request": [],
+  "children": [],
+  "payable": 455758.48
+ },
+ "fields": {
+  "document_type": "invoice",
+  "vendor_name": "Arnav Sethi Design Studio",
+  "vendor_tax_id": "32AJVCL1745T1Z3",
+  "invoice_number": "ASD-1807",
+  "invoice_date": "2026-12-19",
+  "due_date": null,
+  "payment_terms": "Net 15",
+  "po_number": "PO-50210",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "ASD-LAPR",
+    "description": "Laptop refurbishment service",
+    "quantity": 5,
+    "unit_price": 3512,
+    "amount": 17560
+   },
+   {
+    "item_code": "ASD-NETA",
+    "description": "Network audit (per site)",
+    "quantity": 6,
+    "unit_price": 31546.66,
+    "amount": 189279.96
+   },
+   {
+    "item_code": "ASD-AMCM",
+    "description": "IT support AMC - monthly fee (50 seats)",
+    "quantity": 3,
+    "unit_price": 63370,
+    "amount": 190110
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 396949.96,
+  "tax_rate": 18.0,
+  "tax_amount": 71450.99,
+  "total": 468400.95,
+  "amount_in_words": null,
+  "prices_include_tax": false,
+  "bank": {
+   "account_holder": "Arnav Sethi Design Studio",
+   "account_number": "54484495951954",
+   "ifsc": "UTIB0209080",
+   "swift": "AXISINBB",
+   "bank_name": "Axis Bank"
+  }
+ },
+ "truth": {
+  "subtotal": 396949.96,
+  "tax_amount": 71450.99,
+  "total": 468400.95,
+  "vendor_id": "TF2",
+  "po_id": "PO-50210",
+  "invoice_number": "ASD-1807"
+ },
+ "preconditions": [],
+ "damage": {},
+ "note": "",
+ "extra": {},
+ "original": null
+}

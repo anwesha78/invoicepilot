@@ -1,0 +1,92 @@
+{
+ "case_id": "test-106-d3-unit-price-raised",
+ "split": "test",
+ "scenario": "d3-unit-price-raised",
+ "template": "minimal",
+ "template_seen": true,
+ "format": "png",
+ "file": "test-106-d3-unit-price-raised.png",
+ "file_type": "png",
+ "currency": "INR",
+ "vendor_id": "T15",
+ "sender_email": "accounts@nandipackagingtraders.in",
+ "defences": [
+  "D3"
+ ],
+ "defects": [],
+ "hard_negative": false,
+ "expected": {
+  "decision": "PARTIAL",
+  "doc_type": "invoice",
+  "rule_ids": [
+   "D3.3"
+  ],
+  "autofills": [],
+  "corrections": [],
+  "vendor_request": [],
+  "children": [],
+  "payable": 176100.25
+ },
+ "fields": {
+  "document_type": "invoice",
+  "vendor_name": "Nandi Packaging Traders",
+  "vendor_tax_id": "07NAYCM9815C1ZM",
+  "invoice_number": "NPT1640",
+  "invoice_date": "2026-12-16",
+  "due_date": null,
+  "payment_terms": "Net 30",
+  "po_number": "PO-50209",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "NPT-SW50",
+    "description": "Stretch wrap film 500 mm roll",
+    "quantity": 120,
+    "unit_price": 791,
+    "amount": 94920
+   },
+   {
+    "item_code": "NPT-BW01",
+    "description": "Bubble wrap roll 1 m x 100 m",
+    "quantity": 20,
+    "unit_price": 1799.6,
+    "amount": 35992.0
+   },
+   {
+    "item_code": "NPT-TP48",
+    "description": "BOPP tape 48 mm x 65 m",
+    "quantity": 250,
+    "unit_price": 86.39,
+    "amount": 21597.5
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 152509.5,
+  "tax_rate": 18.0,
+  "tax_amount": 27451.71,
+  "total": 179961.21,
+  "amount_in_words": null,
+  "prices_include_tax": false,
+  "bank": {
+   "account_holder": "Nandi Packaging Traders",
+   "account_number": "10465578724164",
+   "ifsc": "CNRB0478055",
+   "swift": "CNRBINBB",
+   "bank_name": "Canara Bank"
+  }
+ },
+ "truth": {
+  "subtotal": 152509.5,
+  "tax_amount": 27451.71,
+  "total": 179961.21,
+  "vendor_id": "T15",
+  "po_id": "PO-50209",
+  "invoice_number": "NPT1640"
+ },
+ "preconditions": [],
+ "damage": {},
+ "note": "",
+ "extra": {},
+ "original": null
+}

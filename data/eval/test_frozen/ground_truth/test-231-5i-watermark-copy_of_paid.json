@@ -1,0 +1,93 @@
+{
+ "case_id": "test-231-5i-watermark-copy_of_paid",
+ "split": "test",
+ "scenario": "5i-watermark-copy_of_paid",
+ "template": "minimal",
+ "template_seen": true,
+ "format": "scan300",
+ "file": "test-231-5i-watermark-copy_of_paid.pdf",
+ "file_type": "pdf",
+ "currency": "INR",
+ "vendor_id": "T11",
+ "sender_email": "accounts@gomtihvacenterprises.in",
+ "defences": [
+  "D1"
+ ],
+ "defects": [
+  "5i"
+ ],
+ "hard_negative": false,
+ "expected": {
+  "decision": "REJECTED",
+  "doc_type": "invoice",
+  "rule_ids": [
+   "D1.3"
+  ],
+  "autofills": [],
+  "corrections": [],
+  "vendor_request": [],
+  "children": [],
+  "payable": null
+ },
+ "fields": {
+  "document_type": "invoice",
+  "vendor_name": "Gomti HVAC Enterprises",
+  "vendor_tax_id": "21GNXCR8212M1ZY",
+  "invoice_number": "GHE1584",
+  "invoice_date": "2026-11-21",
+  "due_date": null,
+  "payment_terms": "Net 30",
+  "po_number": "PO-50465",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "GHE-AMCH",
+    "description": "HVAC preventive maintenance - monthly",
+    "quantity": 6.0,
+    "unit_price": 38075,
+    "amount": 228450.0
+   },
+   {
+    "item_code": "GHE-FLTR",
+    "description": "AHU filter replacement (per unit)",
+    "quantity": 5.0,
+    "unit_price": 2927,
+    "amount": 14635.0
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 243085.0,
+  "tax_rate": 18.0,
+  "tax_amount": 43755.3,
+  "total": 286840.3,
+  "amount_in_words": null,
+  "prices_include_tax": false,
+  "bank": {
+   "account_holder": "Gomti HVAC Enterprises",
+   "account_number": "11304617413275",
+   "ifsc": "CNRB0327680",
+   "swift": "CNRBINBB",
+   "bank_name": "Canara Bank"
+  }
+ },
+ "truth": {
+  "subtotal": 243085.0,
+  "tax_amount": 43755.3,
+  "total": 286840.3,
+  "vendor_id": "T11",
+  "po_id": "PO-50465",
+  "invoice_number": "GHE1584"
+ },
+ "preconditions": [],
+ "damage": {},
+ "note": "",
+ "extra": {},
+ "original": {
+  "invoice_no": "GHE1584",
+  "payment_ref": "UTR202678444023",
+  "paid_date": "2026-12-12",
+  "amount": 286840.3,
+  "vendor_id": "T11"
+ }
+}

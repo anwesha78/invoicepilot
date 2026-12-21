@@ -1,0 +1,91 @@
+{
+ "case_id": "test-149-d4-no-po-unique",
+ "split": "test",
+ "scenario": "d4-no-po-unique",
+ "template": "gst_bilingual",
+ "template_seen": true,
+ "format": "born_digital",
+ "file": "test-149-d4-no-po-unique.pdf",
+ "file_type": "pdf",
+ "currency": "INR",
+ "vendor_id": "T10",
+ "sender_email": "accounts@meghdootvalves.co.in",
+ "defences": [
+  "D4"
+ ],
+ "defects": [],
+ "hard_negative": false,
+ "expected": {
+  "decision": "APPROVED",
+  "doc_type": "invoice",
+  "rule_ids": [
+   "D4.7"
+  ],
+  "autofills": [
+   {
+    "field": "po_number",
+    "source": "po_finder",
+    "value": "PO-50300"
+   }
+  ],
+  "corrections": [],
+  "vendor_request": [],
+  "children": [],
+  "payable": null
+ },
+ "fields": {
+  "document_type": "invoice",
+  "vendor_name": "Meghdoot Valves Private Limited",
+  "vendor_tax_id": "08MJSCU4565C1Z3",
+  "invoice_number": "MVP/26-27/1480",
+  "invoice_date": "2026-12-18",
+  "due_date": null,
+  "payment_terms": "Net 45",
+  "po_number": null,
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "MVP-FLG50",
+    "description": "Weld-neck flange DN50 PN16",
+    "quantity": 5.0,
+    "unit_price": 3934,
+    "amount": 19670.0
+   },
+   {
+    "item_code": "MVP-VLV25",
+    "description": "Stainless ball valve DN25",
+    "quantity": 10.0,
+    "unit_price": 6685,
+    "amount": 66850.0
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 86520.0,
+  "tax_rate": 18.0,
+  "tax_amount": 15573.6,
+  "total": 102093.6,
+  "amount_in_words": "Rupees One Lakh Two Thousand Ninety-Three and Sixty Paise Only",
+  "prices_include_tax": false,
+  "bank": {
+   "account_holder": "Meghdoot Valves Private Limited",
+   "account_number": "62691154269214",
+   "ifsc": "HDFC0151397",
+   "swift": "HDFCINBB",
+   "bank_name": "HDFC Bank"
+  }
+ },
+ "truth": {
+  "subtotal": 86520.0,
+  "tax_amount": 15573.6,
+  "total": 102093.6,
+  "vendor_id": "T10",
+  "po_id": "PO-50300",
+  "invoice_number": "MVP/26-27/1480"
+ },
+ "preconditions": [],
+ "damage": {},
+ "note": "",
+ "extra": {},
+ "original": null
+}

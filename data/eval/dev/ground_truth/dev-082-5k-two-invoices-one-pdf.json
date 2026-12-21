@@ -1,0 +1,198 @@
+{
+ "case_id": "dev-082-5k-two-invoices-one-pdf",
+ "split": "dev",
+ "scenario": "5k-two-invoices-one-pdf",
+ "template": "gst_bilingual",
+ "template_seen": true,
+ "format": "two_in_one",
+ "file": "dev-082-5k-two-invoices-one-pdf.pdf",
+ "file_type": "pdf",
+ "currency": "INR",
+ "vendor_id": "D12",
+ "sender_email": "accounts@lohitchemicalsltd.in",
+ "defences": [],
+ "defects": [
+  "5k"
+ ],
+ "hard_negative": false,
+ "expected": {
+  "decision": "SPLIT",
+  "doc_type": "invoice",
+  "rule_ids": [
+   "D0.3"
+  ],
+  "autofills": [],
+  "corrections": [],
+  "vendor_request": [],
+  "children": [
+   {
+    "invoice_number": "LCL-1740",
+    "decision": "APPROVED",
+    "vendor_id": "D12",
+    "total": 186233.6
+   },
+   {
+    "invoice_number": "NM1557",
+    "decision": "APPROVED",
+    "vendor_id": "DX1",
+    "total": 23410.63
+   }
+  ],
+  "payable": null
+ },
+ "fields": {
+  "document_type": "invoice",
+  "vendor_name": "Lohit Chemicals Ltd",
+  "vendor_tax_id": "33LPZCN3128R1ZF",
+  "invoice_number": "LCL-1740",
+  "invoice_date": "2026-12-16",
+  "due_date": null,
+  "payment_terms": "Net 30",
+  "po_number": "PO-30180",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "LCL-HCL30",
+    "description": "Hydrochloric acid 30% (35 kg can)",
+    "quantity": 20.0,
+    "unit_price": 1013,
+    "amount": 20260.0
+   },
+   {
+    "item_code": "LCL-IPA35",
+    "description": "Isopropyl alcohol 99% (35 L drum)",
+    "quantity": 20.0,
+    "unit_price": 7301,
+    "amount": 146020.0
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 166280.0,
+  "tax_rate": 12.0,
+  "tax_amount": 19953.6,
+  "total": 186233.6,
+  "amount_in_words": "Rupees One Lakh Eighty-Six Thousand Two Hundred Thirty-Three and Sixty Paise Only",
+  "prices_include_tax": false,
+  "bank": {
+   "account_holder": "Lohit Chemicals Ltd",
+   "account_number": "80151962750988",
+   "ifsc": "UTIB0784378",
+   "swift": "AXISINBB",
+   "bank_name": "Axis Bank"
+  }
+ },
+ "truth": {
+  "subtotal": 166280.0,
+  "tax_amount": 19953.6,
+  "total": 186233.6,
+  "vendor_id": "D12",
+  "po_id": "PO-30180",
+  "invoice_number": "LCL-1740"
+ },
+ "preconditions": [],
+ "damage": {},
+ "note": "",
+ "extra": {},
+ "original": null,
+ "children_fields": [
+  {
+   "document_type": "invoice",
+   "vendor_name": "Lohit Chemicals Ltd",
+   "vendor_tax_id": "33LPZCN3128R1ZF",
+   "invoice_number": "LCL-1740",
+   "invoice_date": "2026-12-16",
+   "due_date": null,
+   "payment_terms": "Net 30",
+   "po_number": "PO-30180",
+   "currency": "INR",
+   "billing_period": null,
+   "line_items": [
+    {
+     "item_code": "LCL-HCL30",
+     "description": "Hydrochloric acid 30% (35 kg can)",
+     "quantity": 20.0,
+     "unit_price": 1013,
+     "amount": 20260.0
+    },
+    {
+     "item_code": "LCL-IPA35",
+     "description": "Isopropyl alcohol 99% (35 L drum)",
+     "quantity": 20.0,
+     "unit_price": 7301,
+     "amount": 146020.0
+    }
+   ],
+   "extra_charges": [],
+   "subtotal": 166280.0,
+   "tax_rate": 12.0,
+   "tax_amount": 19953.6,
+   "total": 186233.6,
+   "amount_in_words": "Rupees One Lakh Eighty-Six Thousand Two Hundred Thirty-Three and Sixty Paise Only",
+   "prices_include_tax": false,
+   "bank": {
+    "account_holder": "Lohit Chemicals Ltd",
+    "account_number": "80151962750988",
+    "ifsc": "UTIB0784378",
+    "swift": "AXISINBB",
+    "bank_name": "Axis Bank"
+   }
+  },
+  {
+   "document_type": "invoice",
+   "vendor_name": "Nordhafen Maschinenbau GmbH",
+   "vendor_tax_id": "DE550476837",
+   "invoice_number": "NM1557",
+   "invoice_date": "2026-12-16",
+   "due_date": null,
+   "payment_terms": "Net 45",
+   "po_number": "PO-30181",
+   "currency": "EUR",
+   "billing_period": null,
+   "line_items": [
+    {
+     "item_code": "NM-GR118",
+     "description": "Helical gear module 2.5, 118 T",
+     "quantity": 12.0,
+     "unit_price": 673.1,
+     "amount": 8077.2
+    },
+    {
+     "item_code": "NM-CPL3",
+     "description": "Flexible coupling size 3",
+     "quantity": 10.0,
+     "unit_price": 94.45,
+     "amount": 944.5
+    },
+    {
+     "item_code": "NM-SB2210",
+     "description": "Spindle bearing assembly SB-2210",
+     "quantity": 4.0,
+     "unit_price": 1630.65,
+     "amount": 6522.6
+    },
+    {
+     "item_code": "NM-LG40",
+     "description": "Linear guide rail 40 mm x 1 m",
+     "quantity": 10.0,
+     "unit_price": 412.85,
+     "amount": 4128.5
+    }
+   ],
+   "extra_charges": [],
+   "subtotal": 19672.8,
+   "tax_rate": 19.0,
+   "tax_amount": 3737.83,
+   "total": 23410.63,
+   "amount_in_words": null,
+   "prices_include_tax": false,
+   "bank": {
+    "account_holder": "Nordhafen Maschinenbau GmbH",
+    "account_number": "DE04218766437725678513",
+    "ifsc": null,
+    "swift": "HYVEDEMMXXX",
+    "bank_name": "UniCredit Bank GmbH"
+   }
+  }
+ ]
+}

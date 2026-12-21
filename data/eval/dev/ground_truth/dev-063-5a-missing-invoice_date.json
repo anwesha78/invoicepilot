@@ -1,0 +1,96 @@
+{
+ "case_id": "dev-063-5a-missing-invoice_date",
+ "split": "dev",
+ "scenario": "5a-missing-invoice_date",
+ "template": "eu_vat",
+ "template_seen": true,
+ "format": "png",
+ "file": "dev-063-5a-missing-invoice_date.png",
+ "file_type": "png",
+ "currency": "EUR",
+ "vendor_id": "DX1",
+ "sender_email": "accounts@nordhafenmaschinenbaug.de",
+ "defences": [
+  "D4"
+ ],
+ "defects": [
+  "5a"
+ ],
+ "hard_negative": false,
+ "expected": {
+  "decision": "HOLD",
+  "doc_type": "invoice",
+  "rule_ids": [
+   "D4.6"
+  ],
+  "autofills": [],
+  "corrections": [],
+  "vendor_request": [
+   "invoice_date"
+  ],
+  "children": [],
+  "payable": null
+ },
+ "fields": {
+  "document_type": "invoice",
+  "vendor_name": "Nordhafen Maschinenbau GmbH",
+  "vendor_tax_id": "DE550476837",
+  "invoice_number": "INV-01553",
+  "invoice_date": null,
+  "due_date": null,
+  "payment_terms": "Net 45",
+  "po_number": "PO-30137",
+  "currency": "EUR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "NM-SB2210",
+    "description": "Spindle bearing assembly SB-2210",
+    "quantity": 12.0,
+    "unit_price": 1630.65,
+    "amount": 19567.8
+   },
+   {
+    "item_code": "NM-GR118",
+    "description": "Helical gear module 2.5, 118 T",
+    "quantity": 2.0,
+    "unit_price": 673.1,
+    "amount": 1346.2
+   },
+   {
+    "item_code": "NM-CPL3",
+    "description": "Flexible coupling size 3",
+    "quantity": 4.0,
+    "unit_price": 94.45,
+    "amount": 377.8
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 21291.8,
+  "tax_rate": 19.0,
+  "tax_amount": 4045.44,
+  "total": 25337.24,
+  "amount_in_words": null,
+  "prices_include_tax": false,
+  "bank": {
+   "account_holder": "Nordhafen Maschinenbau GmbH",
+   "account_number": "DE04218766437725678513",
+   "ifsc": null,
+   "swift": "HYVEDEMMXXX",
+   "bank_name": "UniCredit Bank GmbH"
+  }
+ },
+ "truth": {
+  "subtotal": 21291.8,
+  "tax_amount": 4045.44,
+  "total": 25337.24,
+  "vendor_id": "DX1",
+  "po_id": "PO-30137",
+  "invoice_number": "INV-01553"
+ },
+ "preconditions": [],
+ "damage": {},
+ "note": "",
+ "extra": {},
+ "original": null
+}

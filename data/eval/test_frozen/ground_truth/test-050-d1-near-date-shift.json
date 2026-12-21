@@ -1,0 +1,91 @@
+{
+ "case_id": "test-050-d1-near-date-shift",
+ "split": "test",
+ "scenario": "d1-near-date-shift",
+ "template": "corporate",
+ "template_seen": true,
+ "format": "scan150",
+ "file": "test-050-d1-near-date-shift.jpg",
+ "file_type": "jpg",
+ "currency": "INR",
+ "vendor_id": "T10",
+ "sender_email": "accounts@meghdootvalves.co.in",
+ "defences": [
+  "D1"
+ ],
+ "defects": [],
+ "hard_negative": false,
+ "expected": {
+  "decision": "HOLD",
+  "doc_type": "invoice",
+  "rule_ids": [
+   "D1.5"
+  ],
+  "autofills": [],
+  "corrections": [],
+  "vendor_request": [],
+  "children": [],
+  "payable": null
+ },
+ "fields": {
+  "document_type": "invoice",
+  "vendor_name": "Meghdoot Valves Private Limited",
+  "vendor_tax_id": "08MJSCU4565C1Z3",
+  "invoice_number": "INV-01474",
+  "invoice_date": "2026-12-08",
+  "due_date": null,
+  "payment_terms": "Net 45",
+  "po_number": "PO-50106",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "MVP-CHK40",
+    "description": "Check valve DN40 PN16 (revised)",
+    "quantity": 20.0,
+    "unit_price": 9481.78,
+    "amount": 189635.6
+   },
+   {
+    "item_code": "MVP-FLG50",
+    "description": "Weld-neck flange DN50 PN16",
+    "quantity": 25.0,
+    "unit_price": 3934,
+    "amount": 98350.0
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 287985.6,
+  "tax_rate": 18.0,
+  "tax_amount": 51837.41,
+  "total": 339823.01,
+  "amount_in_words": "Rupees Three Lakh Thirty-Nine Thousand Eight Hundred Twenty-Three and One Paise Only",
+  "prices_include_tax": false,
+  "bank": {
+   "account_holder": "Meghdoot Valves Private Limited",
+   "account_number": "62691154269214",
+   "ifsc": "HDFC0151397",
+   "swift": "HDFCINBB",
+   "bank_name": "HDFC Bank"
+  }
+ },
+ "truth": {
+  "subtotal": 287985.6,
+  "tax_amount": 51837.41,
+  "total": 339823.01,
+  "vendor_id": "T10",
+  "po_id": "PO-50106",
+  "invoice_number": "INV-01474"
+ },
+ "preconditions": [],
+ "damage": {},
+ "note": "",
+ "extra": {},
+ "original": {
+  "invoice_no": "MVP/26-27/1473",
+  "payment_ref": "UTR202678793078",
+  "paid_date": "2026-12-17",
+  "amount": 338931.4,
+  "vendor_id": "T10"
+ }
+}

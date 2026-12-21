@@ -1,0 +1,100 @@
+{
+ "case_id": "test-217-5g-lookalike-invoice_number",
+ "split": "test",
+ "scenario": "5g-lookalike-invoice_number",
+ "template": "two_column",
+ "template_seen": false,
+ "format": "born_digital",
+ "file": "test-217-5g-lookalike-invoice_number.pdf",
+ "file_type": "pdf",
+ "currency": "INR",
+ "vendor_id": "T10",
+ "sender_email": "accounts@meghdootvalves.co.in",
+ "defences": [
+  "D4"
+ ],
+ "defects": [
+  "5g"
+ ],
+ "hard_negative": false,
+ "expected": {
+  "decision": "APPROVED",
+  "doc_type": "invoice",
+  "rule_ids": [
+   "D4.6"
+  ],
+  "autofills": [],
+  "corrections": [
+   {
+    "field": "invoice_number",
+    "from": "INV-33OS8",
+    "to": "INV-33058"
+   }
+  ],
+  "vendor_request": [],
+  "children": [],
+  "payable": null
+ },
+ "fields": {
+  "document_type": "invoice",
+  "vendor_name": "Meghdoot Valves Private Limited",
+  "vendor_tax_id": "08MJSCU4565C1Z3",
+  "invoice_number": "INV-33OS8",
+  "invoice_date": "2026-12-20",
+  "due_date": null,
+  "payment_terms": "Net 45",
+  "po_number": "PO-50435",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "MVP-FLG50",
+    "description": "Weld-neck flange DN50 PN16",
+    "quantity": 5.0,
+    "unit_price": 3934,
+    "amount": 19670.0
+   },
+   {
+    "item_code": "MVP-VLV25",
+    "description": "Stainless ball valve DN25",
+    "quantity": 12.0,
+    "unit_price": 6685,
+    "amount": 80220.0
+   },
+   {
+    "item_code": "MVP-CHK40",
+    "description": "Check valve DN40 PN16",
+    "quantity": 5.0,
+    "unit_price": 9444,
+    "amount": 47220.0
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 147110.0,
+  "tax_rate": 18.0,
+  "tax_amount": 26479.8,
+  "total": 173589.8,
+  "amount_in_words": null,
+  "prices_include_tax": false,
+  "bank": {
+   "account_holder": "Meghdoot Valves Private Limited",
+   "account_number": "62691154269214",
+   "ifsc": "HDFC0151397",
+   "swift": "HDFCINBB",
+   "bank_name": "HDFC Bank"
+  }
+ },
+ "truth": {
+  "subtotal": 147110.0,
+  "tax_amount": 26479.8,
+  "total": 173589.8,
+  "vendor_id": "T10",
+  "po_id": "PO-50435",
+  "invoice_number": "INV-33058"
+ },
+ "preconditions": [],
+ "damage": {},
+ "note": "",
+ "extra": {},
+ "original": null
+}

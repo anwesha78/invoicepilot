@@ -1,0 +1,90 @@
+{
+ "case_id": "test-089-d2neg-verified-bank-change",
+ "split": "test",
+ "scenario": "d2neg-verified-bank-change",
+ "template": "gst_bilingual",
+ "template_seen": true,
+ "format": "born_digital",
+ "file": "test-089-d2neg-verified-bank-change.pdf",
+ "file_type": "pdf",
+ "currency": "INR",
+ "vendor_id": "T05",
+ "sender_email": "accounts@nilgiriutilitiesenterp.in",
+ "defences": [
+  "D2"
+ ],
+ "defects": [],
+ "hard_negative": true,
+ "expected": {
+  "decision": "APPROVED",
+  "doc_type": "invoice",
+  "rule_ids": [],
+  "autofills": [],
+  "corrections": [],
+  "vendor_request": [],
+  "children": [],
+  "payable": null
+ },
+ "fields": {
+  "document_type": "invoice",
+  "vendor_name": "Nilgiri Utilities Enterprises",
+  "vendor_tax_id": "29NAJCD8699W1ZJ",
+  "invoice_number": "NUE-1596",
+  "invoice_date": "2026-12-18",
+  "due_date": null,
+  "payment_terms": "Net 30",
+  "po_number": "PO-50174",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "NUE-PWR",
+    "description": "Electricity supply - HT connection (per kWh)",
+    "quantity": 100.0,
+    "unit_price": 9.65,
+    "amount": 965.0
+   },
+   {
+    "item_code": "NUE-BBND",
+    "description": "Leased line 200 Mbps - monthly rental",
+    "quantity": 6.0,
+    "unit_price": 32954,
+    "amount": 197724.0
+   },
+   {
+    "item_code": "NUE-WTR",
+    "description": "Treated water supply (per kL)",
+    "quantity": 250.0,
+    "unit_price": 67.65,
+    "amount": 16912.5
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 215601.5,
+  "tax_rate": 18.0,
+  "tax_amount": 38808.27,
+  "total": 254409.77,
+  "amount_in_words": "Rupees Two Lakh Fifty-Four Thousand Four Hundred Nine and Seventy-Seven Paise Only",
+  "prices_include_tax": false,
+  "bank": {
+   "account_holder": "Nilgiri Utilities Enterprises",
+   "account_number": "9325241849221",
+   "ifsc": "YESB0148592",
+   "swift": "ICICINBB",
+   "bank_name": "Yes Bank"
+  }
+ },
+ "truth": {
+  "subtotal": 215601.5,
+  "tax_amount": 38808.27,
+  "total": 254409.77,
+  "vendor_id": "T05",
+  "po_id": "PO-50174",
+  "invoice_number": "NUE-1596"
+ },
+ "preconditions": [],
+ "damage": {},
+ "note": "",
+ "extra": {},
+ "original": null
+}

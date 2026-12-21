@@ -1,0 +1,88 @@
+{
+ "case_id": "test-003-happy-landscape",
+ "split": "test",
+ "scenario": "happy-landscape",
+ "template": "gst_einvoice",
+ "template_seen": true,
+ "format": "landscape",
+ "file": "test-003-happy-landscape.pdf",
+ "file_type": "pdf",
+ "currency": "INR",
+ "vendor_id": "T03",
+ "sender_email": "accounts@saraswatipackagingente.in",
+ "defences": [],
+ "defects": [],
+ "hard_negative": false,
+ "expected": {
+  "decision": "APPROVED",
+  "doc_type": "invoice",
+  "rule_ids": [],
+  "autofills": [],
+  "corrections": [],
+  "vendor_request": [],
+  "children": [],
+  "payable": null
+ },
+ "fields": {
+  "document_type": "invoice",
+  "vendor_name": "Saraswati Packaging Enterprises",
+  "vendor_tax_id": "29SDQCG3808A1ZY",
+  "invoice_number": "SPE1120",
+  "invoice_date": "2026-12-18",
+  "due_date": null,
+  "payment_terms": "Net 15",
+  "po_number": "PO-50006",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "SPE-ST16",
+    "description": "PP strapping roll 16 mm",
+    "quantity": 100.0,
+    "unit_price": 588,
+    "amount": 58800.0
+   },
+   {
+    "item_code": "SPE-CB5P",
+    "description": "Corrugated box 5-ply 18x12x12 in",
+    "quantity": 200.0,
+    "unit_price": 41.48,
+    "amount": 8296.0
+   },
+   {
+    "item_code": "SPE-BW01",
+    "description": "Bubble wrap roll 1 m x 100 m",
+    "quantity": 25.0,
+    "unit_price": 1742,
+    "amount": 43550.0
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 110646.0,
+  "tax_rate": 18.0,
+  "tax_amount": 19916.28,
+  "total": 130562.28,
+  "amount_in_words": "Rupees One Lakh Thirty Thousand Five Hundred Sixty-Two and Twenty-Eight Paise Only",
+  "prices_include_tax": false,
+  "bank": {
+   "account_holder": "Saraswati Packaging Enterprises",
+   "account_number": "27019263910088",
+   "ifsc": "PUNB0565132",
+   "swift": "PUNBINBB",
+   "bank_name": "Punjab National Bank"
+  }
+ },
+ "truth": {
+  "subtotal": 110646.0,
+  "tax_amount": 19916.28,
+  "total": 130562.28,
+  "vendor_id": "T03",
+  "po_id": "PO-50006",
+  "invoice_number": "SPE1120"
+ },
+ "preconditions": [],
+ "damage": {},
+ "note": "landscape",
+ "extra": {},
+ "original": null
+}

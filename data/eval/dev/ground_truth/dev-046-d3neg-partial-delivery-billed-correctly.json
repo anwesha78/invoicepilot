@@ -1,0 +1,83 @@
+{
+ "case_id": "dev-046-d3neg-partial-delivery-billed-correctly",
+ "split": "dev",
+ "scenario": "d3neg-partial-delivery-billed-correctly",
+ "template": "us_sales_tax",
+ "template_seen": true,
+ "format": "born_digital",
+ "file": "dev-046-d3neg-partial-delivery-billed-correctly.pdf",
+ "file_type": "pdf",
+ "currency": "USD",
+ "vendor_id": "DX3",
+ "sender_email": "accounts@harborpointanalyticsin.com",
+ "defences": [
+  "D3"
+ ],
+ "defects": [],
+ "hard_negative": true,
+ "expected": {
+  "decision": "APPROVED",
+  "doc_type": "invoice",
+  "rule_ids": [],
+  "autofills": [],
+  "corrections": [],
+  "vendor_request": [],
+  "children": [],
+  "payable": null
+ },
+ "fields": {
+  "document_type": "invoice",
+  "vendor_name": "Harbor Point Analytics Inc.",
+  "vendor_tax_id": "55-7062000",
+  "invoice_number": "HP/26-27/1304",
+  "invoice_date": "2026-12-16",
+  "due_date": null,
+  "payment_terms": "Net 30",
+  "po_number": "PO-30100",
+  "currency": "USD",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "HP-DSHM",
+    "description": "Analytics dashboard subscription - monthly",
+    "quantity": 12,
+    "unit_price": 3596.26,
+    "amount": 43155.12
+   },
+   {
+    "item_code": "HP-CONH",
+    "description": "Data consulting (per hour)",
+    "quantity": 20,
+    "unit_price": 191.23,
+    "amount": 3824.6
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 46979.72,
+  "tax_rate": 8.25,
+  "tax_amount": 3875.83,
+  "total": 50855.55,
+  "amount_in_words": null,
+  "prices_include_tax": false,
+  "bank": {
+   "account_holder": "Harbor Point Analytics Inc.",
+   "account_number": "750772011572",
+   "ifsc": null,
+   "swift": "CHASUS33XXX",
+   "bank_name": "JPMorgan Chase Bank"
+  }
+ },
+ "truth": {
+  "subtotal": 46979.72,
+  "tax_amount": 3875.83,
+  "total": 50855.55,
+  "vendor_id": "DX3",
+  "po_id": "PO-30100",
+  "invoice_number": "HP/26-27/1304"
+ },
+ "preconditions": [],
+ "damage": {},
+ "note": "",
+ "extra": {},
+ "original": null
+}

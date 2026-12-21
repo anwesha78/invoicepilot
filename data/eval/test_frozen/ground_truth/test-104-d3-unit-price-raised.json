@@ -1,0 +1,92 @@
+{
+ "case_id": "test-104-d3-unit-price-raised",
+ "split": "test",
+ "scenario": "d3-unit-price-raised",
+ "template": "utility",
+ "template_seen": true,
+ "format": "png",
+ "file": "test-104-d3-unit-price-raised.png",
+ "file_type": "png",
+ "currency": "INR",
+ "vendor_id": "T01",
+ "sender_email": "accounts@amrititservices.co.in",
+ "defences": [
+  "D3"
+ ],
+ "defects": [],
+ "hard_negative": false,
+ "expected": {
+  "decision": "PARTIAL",
+  "doc_type": "invoice",
+  "rule_ids": [
+   "D3.3"
+  ],
+  "autofills": [],
+  "corrections": [],
+  "vendor_request": [],
+  "children": [],
+  "payable": 410295.44
+ },
+ "fields": {
+  "document_type": "invoice",
+  "vendor_name": "Amrit IT Services Pvt Ltd",
+  "vendor_tax_id": "29APGCF2827V1ZU",
+  "invoice_number": "AIS1448",
+  "invoice_date": "2026-12-16",
+  "due_date": null,
+  "payment_terms": "Net 30",
+  "po_number": "PO-50204",
+  "currency": "INR",
+  "billing_period": "Nov 2026",
+  "line_items": [
+   {
+    "item_code": "AIS-AMCM",
+    "description": "IT support AMC - monthly fee (50 seats)",
+    "quantity": 4,
+    "unit_price": 64791,
+    "amount": 259164
+   },
+   {
+    "item_code": "AIS-BKUP",
+    "description": "Managed backup per TB-month",
+    "quantity": 10,
+    "unit_price": 2467.68,
+    "amount": 24676.8
+   },
+   {
+    "item_code": "AIS-NETA",
+    "description": "Network audit (per site)",
+    "quantity": 2,
+    "unit_price": 32632,
+    "amount": 65264
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 349104.8,
+  "tax_rate": 18.0,
+  "tax_amount": 62838.86,
+  "total": 411943.66,
+  "amount_in_words": null,
+  "prices_include_tax": false,
+  "bank": {
+   "account_holder": "Amrit IT Services Pvt Ltd",
+   "account_number": "47222716118644",
+   "ifsc": "KKBK0370963",
+   "swift": "KKBKINBB",
+   "bank_name": "Kotak Mahindra Bank"
+  }
+ },
+ "truth": {
+  "subtotal": 349104.8,
+  "tax_amount": 62838.86,
+  "total": 411943.66,
+  "vendor_id": "T01",
+  "po_id": "PO-50204",
+  "invoice_number": "AIS1448"
+ },
+ "preconditions": [],
+ "damage": {},
+ "note": "",
+ "extra": {},
+ "original": null
+}

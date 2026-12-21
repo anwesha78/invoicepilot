@@ -1,0 +1,85 @@
+{
+ "case_id": "test-170-combo-unknown-vendor",
+ "split": "test",
+ "scenario": "combo-unknown-vendor",
+ "template": "corporate",
+ "template_seen": true,
+ "format": "born_digital",
+ "file": "test-170-combo-unknown-vendor.pdf",
+ "file_type": "pdf",
+ "currency": "INR",
+ "vendor_id": "UNKNOWN-test-1",
+ "sender_email": "accounts@shivalikofficesupplies.in",
+ "defences": [
+  "D4"
+ ],
+ "defects": [],
+ "hard_negative": false,
+ "expected": {
+  "decision": "HOLD",
+  "doc_type": "invoice",
+  "rule_ids": [
+   "D4.6"
+  ],
+  "autofills": [],
+  "corrections": [],
+  "vendor_request": [],
+  "children": [],
+  "payable": null
+ },
+ "fields": {
+  "document_type": "invoice",
+  "vendor_name": "Shivalik Office Supplies Industries",
+  "vendor_tax_id": "32SCQCC4509R1ZI",
+  "invoice_number": "SOS/26-27/1668",
+  "invoice_date": "2026-12-19",
+  "due_date": null,
+  "payment_terms": "Net 30",
+  "po_number": null,
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "SOS-LAF1",
+    "description": "Box file lever arch",
+    "quantity": 10,
+    "unit_price": 163,
+    "amount": 1630
+   },
+   {
+    "item_code": "SOS-STPL",
+    "description": "Stapler heavy duty 24/6",
+    "quantity": 10,
+    "unit_price": 475,
+    "amount": 4750
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 6380.0,
+  "tax_rate": 12.0,
+  "tax_amount": 765.6,
+  "total": 7145.6,
+  "amount_in_words": "Rupees Seven Thousand One Hundred Forty-Five and Sixty Paise Only",
+  "prices_include_tax": false,
+  "bank": {
+   "account_holder": "Shivalik Office Supplies Industries",
+   "account_number": "14629747124781",
+   "ifsc": "CNRB0836065",
+   "swift": "CNRBINBB",
+   "bank_name": "Canara Bank"
+  }
+ },
+ "truth": {
+  "subtotal": 6380.0,
+  "tax_amount": 765.6,
+  "total": 7145.6,
+  "vendor_id": "UNKNOWN-test-1",
+  "po_id": null,
+  "invoice_number": "SOS/26-27/1668"
+ },
+ "preconditions": [],
+ "damage": {},
+ "note": "vendor not in master",
+ "extra": {},
+ "original": null
+}

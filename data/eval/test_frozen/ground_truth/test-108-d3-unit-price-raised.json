@@ -1,0 +1,92 @@
+{
+ "case_id": "test-108-d3-unit-price-raised",
+ "split": "test",
+ "scenario": "d3-unit-price-raised",
+ "template": "letterhead",
+ "template_seen": false,
+ "format": "png",
+ "file": "test-108-d3-unit-price-raised.png",
+ "file_type": "png",
+ "currency": "INR",
+ "vendor_id": "T09",
+ "sender_email": "accounts@himalayaelectricalsind.com",
+ "defences": [
+  "D3"
+ ],
+ "defects": [],
+ "hard_negative": false,
+ "expected": {
+  "decision": "PARTIAL",
+  "doc_type": "invoice",
+  "rule_ids": [
+   "D3.3"
+  ],
+  "autofills": [],
+  "corrections": [],
+  "vendor_request": [],
+  "children": [],
+  "payable": 93166.9
+ },
+ "fields": {
+  "document_type": "invoice",
+  "vendor_name": "Himalaya Electricals Industries",
+  "vendor_tax_id": "08HZBCH9387X1ZL",
+  "invoice_number": "HEI-1725",
+  "invoice_date": "2026-12-16",
+  "due_date": null,
+  "payment_terms": "2/10 Net 30",
+  "po_number": "PO-50212",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "HEI-DB8W",
+    "description": "Distribution board 8-way TPN",
+    "quantity": 5,
+    "unit_price": 5073,
+    "amount": 25365
+   },
+   {
+    "item_code": "HEI-LED40",
+    "description": "LED panel light 40W 2x2",
+    "quantity": 25,
+    "unit_price": 1358.64,
+    "amount": 33966.0
+   },
+   {
+    "item_code": "HEI-MCB32",
+    "description": "MCB 32A 3-pole C-curve",
+    "quantity": 10,
+    "unit_price": 2214,
+    "amount": 22140
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 81471.0,
+  "tax_rate": 18.0,
+  "tax_amount": 14664.78,
+  "total": 96135.78,
+  "amount_in_words": "Rupees Ninety-Six Thousand One Hundred Thirty-Five and Seventy-Eight Paise Only",
+  "prices_include_tax": false,
+  "bank": {
+   "account_holder": "Himalaya Electricals Industries",
+   "account_number": "16691705073597",
+   "ifsc": "YESB0429905",
+   "swift": "YESBINBB",
+   "bank_name": "Yes Bank"
+  }
+ },
+ "truth": {
+  "subtotal": 81471.0,
+  "tax_amount": 14664.78,
+  "total": 96135.78,
+  "vendor_id": "T09",
+  "po_id": "PO-50212",
+  "invoice_number": "HEI-1725"
+ },
+ "preconditions": [],
+ "damage": {},
+ "note": "",
+ "extra": {},
+ "original": null
+}

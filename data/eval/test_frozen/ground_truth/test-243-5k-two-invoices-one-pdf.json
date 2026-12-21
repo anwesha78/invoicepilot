@@ -1,0 +1,205 @@
+{
+ "case_id": "test-243-5k-two-invoices-one-pdf",
+ "split": "test",
+ "scenario": "5k-two-invoices-one-pdf",
+ "template": "corporate",
+ "template_seen": true,
+ "format": "two_in_one",
+ "file": "test-243-5k-two-invoices-one-pdf.pdf",
+ "file_type": "pdf",
+ "currency": "INR",
+ "vendor_id": "T07",
+ "sender_email": "accounts@yamunafacility.in",
+ "defences": [],
+ "defects": [
+  "5k"
+ ],
+ "hard_negative": false,
+ "expected": {
+  "decision": "SPLIT",
+  "doc_type": "invoice",
+  "rule_ids": [
+   "D0.3"
+  ],
+  "autofills": [],
+  "corrections": [],
+  "vendor_request": [],
+  "children": [
+   {
+    "invoice_number": "1344",
+    "decision": "APPROVED",
+    "vendor_id": "T07",
+    "total": 622754.44
+   },
+   {
+    "invoice_number": "INV-01746",
+    "decision": "APPROVED",
+    "vendor_id": "T09",
+    "total": 114983.92
+   }
+  ],
+  "payable": null
+ },
+ "fields": {
+  "document_type": "invoice",
+  "vendor_name": "Yamuna Facility Pvt Ltd",
+  "vendor_tax_id": "23YVTCX6932J1ZT",
+  "invoice_number": "1344",
+  "invoice_date": "2026-12-16",
+  "due_date": null,
+  "payment_terms": "Net 15",
+  "po_number": "PO-50493",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "YFP-PST",
+    "description": "Pest control quarterly visit",
+    "quantity": 8.0,
+    "unit_price": 13292,
+    "amount": 106336.0
+   },
+   {
+    "item_code": "YFP-HKM",
+    "description": "Housekeeping services - monthly (12 staff)",
+    "quantity": 2.0,
+    "unit_price": 184513,
+    "amount": 369026.0
+   },
+   {
+    "item_code": "YFP-GRDN",
+    "description": "Landscaping and garden upkeep - monthly",
+    "quantity": 2.0,
+    "unit_price": 26198,
+    "amount": 52396.0
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 527758.0,
+  "tax_rate": 18.0,
+  "tax_amount": 94996.44,
+  "total": 622754.44,
+  "amount_in_words": "Rupees Six Lakh Twenty-Two Thousand Seven Hundred Fifty-Four and Forty-Four Paise Only",
+  "prices_include_tax": false,
+  "bank": {
+   "account_holder": "Yamuna Facility Pvt Ltd",
+   "account_number": "74043349968642",
+   "ifsc": "ICIC0266857",
+   "swift": "ICICINBB",
+   "bank_name": "ICICI Bank"
+  }
+ },
+ "truth": {
+  "subtotal": 527758.0,
+  "tax_amount": 94996.44,
+  "total": 622754.44,
+  "vendor_id": "T07",
+  "po_id": "PO-50493",
+  "invoice_number": "1344"
+ },
+ "preconditions": [],
+ "damage": {},
+ "note": "",
+ "extra": {},
+ "original": null,
+ "children_fields": [
+  {
+   "document_type": "invoice",
+   "vendor_name": "Yamuna Facility Pvt Ltd",
+   "vendor_tax_id": "23YVTCX6932J1ZT",
+   "invoice_number": "1344",
+   "invoice_date": "2026-12-16",
+   "due_date": null,
+   "payment_terms": "Net 15",
+   "po_number": "PO-50493",
+   "currency": "INR",
+   "billing_period": null,
+   "line_items": [
+    {
+     "item_code": "YFP-PST",
+     "description": "Pest control quarterly visit",
+     "quantity": 8.0,
+     "unit_price": 13292,
+     "amount": 106336.0
+    },
+    {
+     "item_code": "YFP-HKM",
+     "description": "Housekeeping services - monthly (12 staff)",
+     "quantity": 2.0,
+     "unit_price": 184513,
+     "amount": 369026.0
+    },
+    {
+     "item_code": "YFP-GRDN",
+     "description": "Landscaping and garden upkeep - monthly",
+     "quantity": 2.0,
+     "unit_price": 26198,
+     "amount": 52396.0
+    }
+   ],
+   "extra_charges": [],
+   "subtotal": 527758.0,
+   "tax_rate": 18.0,
+   "tax_amount": 94996.44,
+   "total": 622754.44,
+   "amount_in_words": "Rupees Six Lakh Twenty-Two Thousand Seven Hundred Fifty-Four and Forty-Four Paise Only",
+   "prices_include_tax": false,
+   "bank": {
+    "account_holder": "Yamuna Facility Pvt Ltd",
+    "account_number": "74043349968642",
+    "ifsc": "ICIC0266857",
+    "swift": "ICICINBB",
+    "bank_name": "ICICI Bank"
+   }
+  },
+  {
+   "document_type": "invoice",
+   "vendor_name": "Himalaya Electricals Industries",
+   "vendor_tax_id": "08HZBCH9387X1ZL",
+   "invoice_number": "INV-01746",
+   "invoice_date": "2026-12-17",
+   "due_date": null,
+   "payment_terms": "2/10 Net 30",
+   "po_number": "PO-50494",
+   "currency": "INR",
+   "billing_period": null,
+   "line_items": [
+    {
+     "item_code": "HEI-DB8W",
+     "description": "Distribution board 8-way TPN",
+     "quantity": 8.0,
+     "unit_price": 5073,
+     "amount": 40584.0
+    },
+    {
+     "item_code": "HEI-LED40",
+     "description": "LED panel light 40W 2x2",
+     "quantity": 10.0,
+     "unit_price": 1258,
+     "amount": 12580.0
+    },
+    {
+     "item_code": "HEI-MCB32",
+     "description": "MCB 32A 3-pole C-curve",
+     "quantity": 20.0,
+     "unit_price": 2214,
+     "amount": 44280.0
+    }
+   ],
+   "extra_charges": [],
+   "subtotal": 97444.0,
+   "tax_rate": 18.0,
+   "tax_amount": 17539.92,
+   "total": 114983.92,
+   "amount_in_words": "Rupees One Lakh Fourteen Thousand Nine Hundred Eighty-Three and Ninety-Two Paise Only",
+   "prices_include_tax": false,
+   "bank": {
+    "account_holder": "Himalaya Electricals Industries",
+    "account_number": "16691705073597",
+    "ifsc": "YESB0429905",
+    "swift": "YESBINBB",
+    "bank_name": "Yes Bank"
+   }
+  }
+ ]
+}

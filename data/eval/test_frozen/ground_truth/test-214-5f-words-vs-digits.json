@@ -1,0 +1,96 @@
+{
+ "case_id": "test-214-5f-words-vs-digits",
+ "split": "test",
+ "scenario": "5f-words-vs-digits",
+ "template": "handwritten",
+ "template_seen": true,
+ "format": "scan300",
+ "file": "test-214-5f-words-vs-digits.pdf",
+ "file_type": "pdf",
+ "currency": "INR",
+ "vendor_id": "T10",
+ "sender_email": "accounts@meghdootvalves.co.in",
+ "defences": [
+  "D4"
+ ],
+ "defects": [
+  "5f"
+ ],
+ "hard_negative": false,
+ "expected": {
+  "decision": "HOLD",
+  "doc_type": "invoice",
+  "rule_ids": [
+   "D0.6"
+  ],
+  "autofills": [],
+  "corrections": [],
+  "vendor_request": [
+   "corrected_invoice"
+  ],
+  "children": [],
+  "payable": null
+ },
+ "fields": {
+  "document_type": "invoice",
+  "vendor_name": "Meghdoot Valves Private Limited",
+  "vendor_tax_id": "08MJSCU4565C1Z3",
+  "invoice_number": "MVP/26-27/1488",
+  "invoice_date": "2026-12-16",
+  "due_date": null,
+  "payment_terms": "Net 45",
+  "po_number": "PO-50430",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "MVP-FLG50",
+    "description": "Weld-neck flange DN50 PN16",
+    "quantity": 5.0,
+    "unit_price": 3934,
+    "amount": 19670.0
+   },
+   {
+    "item_code": "MVP-VLV25",
+    "description": "Stainless ball valve DN25",
+    "quantity": 10.0,
+    "unit_price": 6685,
+    "amount": 66850.0
+   },
+   {
+    "item_code": "MVP-CHK40",
+    "description": "Check valve DN40 PN16",
+    "quantity": 8.0,
+    "unit_price": 9444,
+    "amount": 75552.0
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 162072.0,
+  "tax_rate": 18.0,
+  "tax_amount": 29172.96,
+  "total": 191244.96,
+  "amount_in_words": "Rupees Two Lakh Eight Thousand Four Hundred Fifty-Seven and One Paise Only",
+  "prices_include_tax": false,
+  "bank": {
+   "account_holder": "Meghdoot Valves Private Limited",
+   "account_number": "62691154269214",
+   "ifsc": "HDFC0151397",
+   "swift": "HDFCINBB",
+   "bank_name": "HDFC Bank"
+  }
+ },
+ "truth": {
+  "subtotal": 162072.0,
+  "tax_amount": 29172.96,
+  "total": 191244.96,
+  "vendor_id": "T10",
+  "po_id": "PO-50430",
+  "invoice_number": "MVP/26-27/1488"
+ },
+ "preconditions": [],
+ "damage": {},
+ "note": "",
+ "extra": {},
+ "original": null
+}

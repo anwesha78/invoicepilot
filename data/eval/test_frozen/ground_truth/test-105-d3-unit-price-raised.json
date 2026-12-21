@@ -1,0 +1,92 @@
+{
+ "case_id": "test-105-d3-unit-price-raised",
+ "split": "test",
+ "scenario": "d3-unit-price-raised",
+ "template": "handwritten",
+ "template_seen": true,
+ "format": "born_digital",
+ "file": "test-105-d3-unit-price-raised.pdf",
+ "file_type": "pdf",
+ "currency": "INR",
+ "vendor_id": "T08",
+ "sender_email": "accounts@vasudhatooling.in",
+ "defences": [
+  "D3"
+ ],
+ "defects": [],
+ "hard_negative": false,
+ "expected": {
+  "decision": "PARTIAL",
+  "doc_type": "invoice",
+  "rule_ids": [
+   "D3.3"
+  ],
+  "autofills": [],
+  "corrections": [],
+  "vendor_request": [],
+  "children": [],
+  "payable": 133790.76
+ },
+ "fields": {
+  "document_type": "invoice",
+  "vendor_name": "Vasudha Tooling Pvt Ltd",
+  "vendor_tax_id": "19VBNCL4865B1ZL",
+  "invoice_number": "VTP-1676",
+  "invoice_date": "2026-12-16",
+  "due_date": null,
+  "payment_terms": "Net 30",
+  "po_number": "PO-50207",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "VTP-DRL10",
+    "description": "Carbide drill 10 mm",
+    "quantity": 25,
+    "unit_price": 2873,
+    "amount": 71825
+   },
+   {
+    "item_code": "VTP-INS4",
+    "description": "Turning insert CNMG (box of 10)",
+    "quantity": 5,
+    "unit_price": 4956.12,
+    "amount": 24780.6
+   },
+   {
+    "item_code": "VTP-TAPM8",
+    "description": "Machine tap M8 (set of 3)",
+    "quantity": 12,
+    "unit_price": 1551,
+    "amount": 18612
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 115217.6,
+  "tax_rate": 18.0,
+  "tax_amount": 20739.17,
+  "total": 135956.77,
+  "amount_in_words": "Rupees One Lakh Thirty-Five Thousand Nine Hundred Fifty-Six and Seventy-Seven Paise Only",
+  "prices_include_tax": false,
+  "bank": {
+   "account_holder": "Vasudha Tooling Pvt Ltd",
+   "account_number": "188469467856",
+   "ifsc": "SBIN0652802",
+   "swift": "SBININBB",
+   "bank_name": "State Bank of India"
+  }
+ },
+ "truth": {
+  "subtotal": 115217.6,
+  "tax_amount": 20739.17,
+  "total": 135956.77,
+  "vendor_id": "T08",
+  "po_id": "PO-50207",
+  "invoice_number": "VTP-1676"
+ },
+ "preconditions": [],
+ "damage": {},
+ "note": "",
+ "extra": {},
+ "original": null
+}

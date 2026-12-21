@@ -1,0 +1,86 @@
+{
+ "case_id": "test-082-d2-bank-country-change",
+ "split": "test",
+ "scenario": "d2-bank-country-change",
+ "template": "letterhead",
+ "template_seen": false,
+ "format": "jpg",
+ "file": "test-082-d2-bank-country-change.jpg",
+ "file_type": "jpg",
+ "currency": "EUR",
+ "vendor_id": "TX5",
+ "sender_email": "accounts@maasbrugelectronicsbv.nl",
+ "defences": [
+  "D2"
+ ],
+ "defects": [],
+ "hard_negative": false,
+ "expected": {
+  "decision": "HOLD",
+  "doc_type": "invoice",
+  "rule_ids": [
+   "D2.1",
+   "D2.2"
+  ],
+  "autofills": [],
+  "corrections": [],
+  "vendor_request": [],
+  "children": [],
+  "payable": null
+ },
+ "fields": {
+  "document_type": "invoice",
+  "vendor_name": "Maasbrug Electronics B.V.",
+  "vendor_tax_id": "NL270415460B01",
+  "invoice_number": "ME-1409",
+  "invoice_date": "2026-12-17",
+  "due_date": null,
+  "payment_terms": "Net 30",
+  "po_number": "PO-50162",
+  "currency": "EUR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "ME-PSU24",
+    "description": "DIN-rail power supply 24 V 5 A",
+    "quantity": 2.0,
+    "unit_price": 74.76,
+    "amount": 149.52
+   },
+   {
+    "item_code": "ME-HAR12",
+    "description": "Wiring harness 12-pin 1.5 m",
+    "quantity": 2.0,
+    "unit_price": 42.88,
+    "amount": 85.76
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 235.28,
+  "tax_rate": 0.0,
+  "tax_amount": 0.0,
+  "total": 235.28,
+  "amount_in_words": null,
+  "prices_include_tax": false,
+  "bank": {
+   "account_holder": "Maasbrug Electronics B.V.",
+   "account_number": "MT655495871575661774",
+   "ifsc": null,
+   "swift": "VALLMTMTXXX",
+   "bank_name": "Bank of Valletta"
+  }
+ },
+ "truth": {
+  "subtotal": 235.28,
+  "tax_amount": 0.0,
+  "total": 235.28,
+  "vendor_id": "TX5",
+  "po_id": "PO-50162",
+  "invoice_number": "ME-1409"
+ },
+ "preconditions": [],
+ "damage": {},
+ "note": "",
+ "extra": {},
+ "original": null
+}

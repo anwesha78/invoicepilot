@@ -1,0 +1,92 @@
+{
+ "case_id": "dev-080-5j-not-invoice-quotation",
+ "split": "dev",
+ "scenario": "5j-not-invoice-quotation",
+ "template": "corporate",
+ "template_seen": true,
+ "format": "born_digital",
+ "file": "dev-080-5j-not-invoice-quotation.pdf",
+ "file_type": "pdf",
+ "currency": "INR",
+ "vendor_id": "D13",
+ "sender_email": "accounts@shubhsteelllp.com",
+ "defences": [],
+ "defects": [
+  "5j"
+ ],
+ "hard_negative": false,
+ "expected": {
+  "decision": "REJECTED",
+  "doc_type": "quotation",
+  "rule_ids": [
+   "D0.2"
+  ],
+  "autofills": [],
+  "corrections": [],
+  "vendor_request": [],
+  "children": [],
+  "payable": null
+ },
+ "fields": {
+  "document_type": "quotation",
+  "vendor_name": "Shubh Steel LLP",
+  "vendor_tax_id": "29SCBCR6604U1ZZ",
+  "invoice_number": "Q-478",
+  "invoice_date": "2026-12-19",
+  "due_date": null,
+  "payment_terms": "Net 15",
+  "po_number": "PO-30174",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "SSL-CHN75",
+    "description": "MS channel 75x40 (per tonne)",
+    "quantity": 2.0,
+    "unit_price": 61549,
+    "amount": 123098.0
+   },
+   {
+    "item_code": "SSL-MS08",
+    "description": "MS plate 8 mm (per tonne)",
+    "quantity": 2.0,
+    "unit_price": 72706,
+    "amount": 145412.0
+   },
+   {
+    "item_code": "SSL-ANG50",
+    "description": "MS angle 50x50x6 (per tonne)",
+    "quantity": 5.0,
+    "unit_price": 69562,
+    "amount": 347810.0
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 616320.0,
+  "tax_rate": 18.0,
+  "tax_amount": 110937.6,
+  "total": 727257.6,
+  "amount_in_words": "Rupees Seven Lakh Twenty-Seven Thousand Two Hundred Fifty-Seven and Sixty Paise Only",
+  "prices_include_tax": false,
+  "bank": {
+   "account_holder": null,
+   "account_number": null,
+   "ifsc": null,
+   "swift": null,
+   "bank_name": null
+  }
+ },
+ "truth": {
+  "subtotal": 616320.0,
+  "tax_amount": 110937.6,
+  "total": 727257.6,
+  "vendor_id": "D13",
+  "po_id": "PO-30174",
+  "invoice_number": "Q-478"
+ },
+ "preconditions": [],
+ "damage": {},
+ "note": "",
+ "extra": {},
+ "original": null
+}

@@ -1,0 +1,85 @@
+{
+ "case_id": "test-234-5j-not-invoice-purchase_order",
+ "split": "test",
+ "scenario": "5j-not-invoice-purchase_order",
+ "template": "two_column",
+ "template_seen": false,
+ "format": "scan300",
+ "file": "test-234-5j-not-invoice-purchase_order.pdf",
+ "file_type": "pdf",
+ "currency": "INR",
+ "vendor_id": "T10",
+ "sender_email": "accounts@meghdootvalves.co.in",
+ "defences": [],
+ "defects": [
+  "5j"
+ ],
+ "hard_negative": false,
+ "expected": {
+  "decision": "REJECTED",
+  "doc_type": "purchase_order",
+  "rule_ids": [
+   "D0.2"
+  ],
+  "autofills": [],
+  "corrections": [],
+  "vendor_request": [],
+  "children": [],
+  "payable": null
+ },
+ "fields": {
+  "document_type": "purchase_order",
+  "vendor_name": "Meghdoot Valves Private Limited",
+  "vendor_tax_id": "08MJSCU4565C1Z3",
+  "invoice_number": "PO-V-875",
+  "invoice_date": "2026-12-16",
+  "due_date": null,
+  "payment_terms": "Net 45",
+  "po_number": "PO-50470",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "MVP-FLG50",
+    "description": "Weld-neck flange DN50 PN16",
+    "quantity": 20.0,
+    "unit_price": 3934,
+    "amount": 78680.0
+   },
+   {
+    "item_code": "MVP-CHK40",
+    "description": "Check valve DN40 PN16",
+    "quantity": 5.0,
+    "unit_price": 9444,
+    "amount": 47220.0
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 125900.0,
+  "tax_rate": 18.0,
+  "tax_amount": 22662.0,
+  "total": 148562.0,
+  "amount_in_words": null,
+  "prices_include_tax": false,
+  "bank": {
+   "account_holder": null,
+   "account_number": null,
+   "ifsc": null,
+   "swift": null,
+   "bank_name": null
+  }
+ },
+ "truth": {
+  "subtotal": 125900.0,
+  "tax_amount": 22662.0,
+  "total": 148562.0,
+  "vendor_id": "T10",
+  "po_id": "PO-50470",
+  "invoice_number": "PO-V-875"
+ },
+ "preconditions": [],
+ "damage": {},
+ "note": "",
+ "extra": {},
+ "original": null
+}

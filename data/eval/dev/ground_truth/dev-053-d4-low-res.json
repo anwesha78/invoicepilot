@@ -1,0 +1,83 @@
+{
+ "case_id": "dev-053-d4-low-res",
+ "split": "dev",
+ "scenario": "d4-low-res",
+ "template": "gst_bilingual",
+ "template_seen": true,
+ "format": "scan150",
+ "file": "dev-053-d4-low-res.jpg",
+ "file_type": "jpg",
+ "currency": "INR",
+ "vendor_id": "D11",
+ "sender_email": "accounts@taptipackagingindustri.in",
+ "defences": [
+  "D4"
+ ],
+ "defects": [],
+ "hard_negative": false,
+ "expected": {
+  "decision": "APPROVED",
+  "doc_type": "invoice",
+  "rule_ids": [],
+  "autofills": [],
+  "corrections": [],
+  "vendor_request": [],
+  "children": [],
+  "payable": null
+ },
+ "fields": {
+  "document_type": "invoice",
+  "vendor_name": "Tapti Packaging Industries",
+  "vendor_tax_id": "36TEBCX2889R1ZK",
+  "invoice_number": "INV-01515",
+  "invoice_date": "2026-12-18",
+  "due_date": null,
+  "payment_terms": "Net 30",
+  "po_number": "PO-30115",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "TPI-PL12",
+    "description": "Wooden pallet 1200 x 1000 mm",
+    "quantity": 20.0,
+    "unit_price": 1187,
+    "amount": 23740.0
+   },
+   {
+    "item_code": "TPI-TP48",
+    "description": "BOPP tape 48 mm x 65 m",
+    "quantity": 500.0,
+    "unit_price": 65.71,
+    "amount": 32855.0
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 56595.0,
+  "tax_rate": 18.0,
+  "tax_amount": 10187.1,
+  "total": 66782.1,
+  "amount_in_words": "Rupees Sixty-Six Thousand Seven Hundred Eighty-Two and Ten Paise Only",
+  "prices_include_tax": false,
+  "bank": {
+   "account_holder": "Tapti Packaging Industries",
+   "account_number": "11073463031158",
+   "ifsc": "KKBK0817742",
+   "swift": "KKBKINBB",
+   "bank_name": "Kotak Mahindra Bank"
+  }
+ },
+ "truth": {
+  "subtotal": 56595.0,
+  "tax_amount": 10187.1,
+  "total": 66782.1,
+  "vendor_id": "D11",
+  "po_id": "PO-30115",
+  "invoice_number": "INV-01515"
+ },
+ "preconditions": [],
+ "damage": {},
+ "note": "",
+ "extra": {},
+ "original": null
+}

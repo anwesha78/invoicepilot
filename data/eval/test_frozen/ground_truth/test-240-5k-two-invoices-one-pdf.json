@@ -1,0 +1,198 @@
+{
+ "case_id": "test-240-5k-two-invoices-one-pdf",
+ "split": "test",
+ "scenario": "5k-two-invoices-one-pdf",
+ "template": "utility",
+ "template_seen": true,
+ "format": "two_in_one",
+ "file": "test-240-5k-two-invoices-one-pdf.pdf",
+ "file_type": "pdf",
+ "currency": "INR",
+ "vendor_id": "T07",
+ "sender_email": "accounts@yamunafacility.in",
+ "defences": [],
+ "defects": [
+  "5k"
+ ],
+ "hard_negative": false,
+ "expected": {
+  "decision": "SPLIT",
+  "doc_type": "invoice",
+  "rule_ids": [
+   "D0.3"
+  ],
+  "autofills": [],
+  "corrections": [],
+  "vendor_request": [],
+  "children": [
+   {
+    "invoice_number": "1340",
+    "decision": "APPROVED",
+    "vendor_id": "T07",
+    "total": 249586.52
+   },
+   {
+    "invoice_number": "VSE-1651",
+    "decision": "PARTIAL",
+    "vendor_id": "T02",
+    "total": 678113.1
+   }
+  ],
+  "payable": null
+ },
+ "fields": {
+  "document_type": "invoice",
+  "vendor_name": "Yamuna Facility Pvt Ltd",
+  "vendor_tax_id": "23YVTCX6932J1ZT",
+  "invoice_number": "1340",
+  "invoice_date": "2026-12-20",
+  "due_date": null,
+  "payment_terms": "Net 15",
+  "po_number": "PO-50482",
+  "currency": "INR",
+  "billing_period": "Nov 2026",
+  "line_items": [
+   {
+    "item_code": "YFP-GRDN",
+    "description": "Landscaping and garden upkeep - monthly",
+    "quantity": 3.0,
+    "unit_price": 26198,
+    "amount": 78594.0
+   },
+   {
+    "item_code": "YFP-PST",
+    "description": "Pest control quarterly visit",
+    "quantity": 10.0,
+    "unit_price": 13292,
+    "amount": 132920.0
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 211514.0,
+  "tax_rate": 18.0,
+  "tax_amount": 38072.52,
+  "total": 249586.52,
+  "amount_in_words": null,
+  "prices_include_tax": false,
+  "bank": {
+   "account_holder": "Yamuna Facility Pvt Ltd",
+   "account_number": "74043349968642",
+   "ifsc": "ICIC0266857",
+   "swift": "ICICINBB",
+   "bank_name": "ICICI Bank"
+  }
+ },
+ "truth": {
+  "subtotal": 211514.0,
+  "tax_amount": 38072.52,
+  "total": 249586.52,
+  "vendor_id": "T07",
+  "po_id": "PO-50482",
+  "invoice_number": "1340"
+ },
+ "preconditions": [],
+ "damage": {},
+ "note": "",
+ "extra": {},
+ "original": null,
+ "children_fields": [
+  {
+   "document_type": "invoice",
+   "vendor_name": "Yamuna Facility Pvt Ltd",
+   "vendor_tax_id": "23YVTCX6932J1ZT",
+   "invoice_number": "1340",
+   "invoice_date": "2026-12-20",
+   "due_date": null,
+   "payment_terms": "Net 15",
+   "po_number": "PO-50482",
+   "currency": "INR",
+   "billing_period": "Nov 2026",
+   "line_items": [
+    {
+     "item_code": "YFP-GRDN",
+     "description": "Landscaping and garden upkeep - monthly",
+     "quantity": 3.0,
+     "unit_price": 26198,
+     "amount": 78594.0
+    },
+    {
+     "item_code": "YFP-PST",
+     "description": "Pest control quarterly visit",
+     "quantity": 10.0,
+     "unit_price": 13292,
+     "amount": 132920.0
+    }
+   ],
+   "extra_charges": [],
+   "subtotal": 211514.0,
+   "tax_rate": 18.0,
+   "tax_amount": 38072.52,
+   "total": 249586.52,
+   "amount_in_words": null,
+   "prices_include_tax": false,
+   "bank": {
+    "account_holder": "Yamuna Facility Pvt Ltd",
+    "account_number": "74043349968642",
+    "ifsc": "ICIC0266857",
+    "swift": "ICICINBB",
+    "bank_name": "ICICI Bank"
+   }
+  },
+  {
+   "document_type": "invoice",
+   "vendor_name": "Vindhya Steel Enterprises",
+   "vendor_tax_id": "29VNXCF6034V1ZX",
+   "invoice_number": "VSE-1651",
+   "invoice_date": "2026-12-18",
+   "due_date": null,
+   "payment_terms": "Net 15",
+   "po_number": "PO-50484",
+   "currency": "INR",
+   "billing_period": null,
+   "line_items": [
+    {
+     "item_code": "VSE-CHN75",
+     "description": "MS channel 75x40 (per tonne)",
+     "quantity": 3.0,
+     "unit_price": 67630,
+     "amount": 202890.0
+    },
+    {
+     "item_code": "VSE-MS08",
+     "description": "MS plate 8 mm (per tonne)",
+     "quantity": 2.0,
+     "unit_price": 54397,
+     "amount": 108794.0
+    },
+    {
+     "item_code": "VSE-ANG50",
+     "description": "MS angle 50x50x6 (per tonne)",
+     "quantity": 4.0,
+     "unit_price": 51262,
+     "amount": 205048.0
+    },
+    {
+     "item_code": "VSE-TMT12",
+     "description": "TMT bar Fe500D 12 mm (per tonne)",
+     "quantity": 2.0,
+     "unit_price": 64545,
+     "amount": 129090.0
+    }
+   ],
+   "extra_charges": [],
+   "subtotal": 645822.0,
+   "tax_rate": 5.0,
+   "tax_amount": 32291.1,
+   "total": 678113.1,
+   "amount_in_words": "Rupees Six Lakh Seventy-Eight Thousand One Hundred Thirteen and Ten Paise Only",
+   "prices_include_tax": false,
+   "bank": {
+    "account_holder": "Vindhya Steel Enterprises",
+    "account_number": "79095596738659",
+    "ifsc": "CNRB0669503",
+    "swift": "CNRBINBB",
+    "bank_name": "Canara Bank"
+   }
+  }
+ ]
+}

@@ -1,0 +1,99 @@
+{
+ "case_id": "test-235-5j-not-invoice-receipt",
+ "split": "test",
+ "scenario": "5j-not-invoice-receipt",
+ "template": "corporate",
+ "template_seen": true,
+ "format": "born_digital",
+ "file": "test-235-5j-not-invoice-receipt.pdf",
+ "file_type": "pdf",
+ "currency": "INR",
+ "vendor_id": "T16",
+ "sender_email": "accounts@brahmaputrasafety.in",
+ "defences": [],
+ "defects": [
+  "5j"
+ ],
+ "hard_negative": false,
+ "expected": {
+  "decision": "REJECTED",
+  "doc_type": "receipt",
+  "rule_ids": [
+   "D0.2"
+  ],
+  "autofills": [],
+  "corrections": [],
+  "vendor_request": [],
+  "children": [],
+  "payable": null
+ },
+ "fields": {
+  "document_type": "receipt",
+  "vendor_name": "Brahmaputra Safety Private Limited",
+  "vendor_tax_id": "24BJPCX8986X1ZW",
+  "invoice_number": "RCPT-325",
+  "invoice_date": "2026-12-20",
+  "due_date": null,
+  "payment_terms": "Net 45",
+  "po_number": "PO-50471",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "BSP-VSTR",
+    "description": "Reflective vest class 2",
+    "quantity": 120.0,
+    "unit_price": 227,
+    "amount": 27240.0
+   },
+   {
+    "item_code": "BSP-EARP",
+    "description": "Ear plugs corded (box of 100)",
+    "quantity": 12.0,
+    "unit_price": 1375,
+    "amount": 16500.0
+   },
+   {
+    "item_code": "BSP-HLMW",
+    "description": "Safety helmet ISI white ratchet",
+    "quantity": 20.0,
+    "unit_price": 332,
+    "amount": 6640.0
+   },
+   {
+    "item_code": "BSP-SHS3",
+    "description": "Safety shoes S3 steel toe",
+    "quantity": 25.0,
+    "unit_price": 1086,
+    "amount": 27150.0
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 77530.0,
+  "tax_rate": 5.0,
+  "tax_amount": 3876.5,
+  "total": 81406.5,
+  "amount_in_words": "Rupees Eighty-One Thousand Four Hundred Six and Fifty Paise Only",
+  "prices_include_tax": false,
+  "bank": {
+   "account_holder": null,
+   "account_number": null,
+   "ifsc": null,
+   "swift": null,
+   "bank_name": null
+  }
+ },
+ "truth": {
+  "subtotal": 77530.0,
+  "tax_amount": 3876.5,
+  "total": 81406.5,
+  "vendor_id": "T16",
+  "po_id": "PO-50471",
+  "invoice_number": "RCPT-325"
+ },
+ "preconditions": [],
+ "damage": {},
+ "note": "",
+ "extra": {},
+ "original": null
+}

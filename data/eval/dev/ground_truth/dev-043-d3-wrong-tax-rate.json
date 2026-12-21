@@ -1,0 +1,85 @@
+{
+ "case_id": "dev-043-d3-wrong-tax-rate",
+ "split": "dev",
+ "scenario": "d3-wrong-tax-rate",
+ "template": "gst_bilingual",
+ "template_seen": true,
+ "format": "born_digital",
+ "file": "dev-043-d3-wrong-tax-rate.pdf",
+ "file_type": "pdf",
+ "currency": "INR",
+ "vendor_id": "D01",
+ "sender_email": "accounts@mahanadilogisticsindus.com",
+ "defences": [
+  "D3"
+ ],
+ "defects": [],
+ "hard_negative": false,
+ "expected": {
+  "decision": "HOLD",
+  "doc_type": "invoice",
+  "rule_ids": [
+   "D3.6"
+  ],
+  "autofills": [],
+  "corrections": [],
+  "vendor_request": [],
+  "children": [],
+  "payable": null
+ },
+ "fields": {
+  "document_type": "invoice",
+  "vendor_name": "Mahanadi Logistics Industries",
+  "vendor_tax_id": "29MASCC1975B1Z2",
+  "invoice_number": "1590",
+  "invoice_date": "2026-12-15",
+  "due_date": null,
+  "payment_terms": "Net 45",
+  "po_number": "PO-30093",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "MLI-LCL1",
+    "description": "LCL consolidation per CBM",
+    "quantity": 5.0,
+    "unit_price": 4111,
+    "amount": 20555.0
+   },
+   {
+    "item_code": "MLI-RETM",
+    "description": "Monthly logistics retainer - hub operations",
+    "quantity": 4.0,
+    "unit_price": 80525,
+    "amount": 322100.0
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 342655.0,
+  "tax_rate": 28.0,
+  "tax_amount": 95943.4,
+  "total": 438598.4,
+  "amount_in_words": "Rupees Four Lakh Thirty-Eight Thousand Five Hundred Ninety-Eight and Forty Paise Only",
+  "prices_include_tax": false,
+  "bank": {
+   "account_holder": "Mahanadi Logistics Industries",
+   "account_number": "62099254337043",
+   "ifsc": "SBIN0719665",
+   "swift": "SBININBB",
+   "bank_name": "State Bank of India"
+  }
+ },
+ "truth": {
+  "subtotal": 342655.0,
+  "tax_amount": 95943.4,
+  "total": 438598.4,
+  "vendor_id": "D01",
+  "po_id": "PO-30093",
+  "invoice_number": "1590"
+ },
+ "preconditions": [],
+ "damage": {},
+ "note": "",
+ "extra": {},
+ "original": null
+}

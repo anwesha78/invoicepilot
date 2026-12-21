@@ -1,0 +1,93 @@
+{
+ "case_id": "test-018-happy-freight_on_po",
+ "split": "test",
+ "scenario": "happy-freight_on_po",
+ "template": "freelancer",
+ "template_seen": false,
+ "format": "landscape",
+ "file": "test-018-happy-freight_on_po.pdf",
+ "file_type": "pdf",
+ "currency": "INR",
+ "vendor_id": "TF1",
+ "sender_email": "accounts@mirakulkarnidesignstud.in",
+ "defences": [],
+ "defects": [],
+ "hard_negative": false,
+ "expected": {
+  "decision": "APPROVED",
+  "doc_type": "invoice",
+  "rule_ids": [],
+  "autofills": [],
+  "corrections": [],
+  "vendor_request": [],
+  "children": [],
+  "payable": null
+ },
+ "fields": {
+  "document_type": "invoice",
+  "vendor_name": "Mira Kulkarni Design Studio",
+  "vendor_tax_id": "08MPCCA1341Y1ZY",
+  "invoice_number": "1615",
+  "invoice_date": "2026-12-18",
+  "due_date": null,
+  "payment_terms": "Net 45",
+  "po_number": "PO-50037",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "MKD-LAPR",
+    "description": "Laptop refurbishment service",
+    "quantity": 5.0,
+    "unit_price": 3344,
+    "amount": 16720.0
+   },
+   {
+    "item_code": "MKD-AMCM",
+    "description": "IT support AMC - monthly fee (50 seats)",
+    "quantity": 4.0,
+    "unit_price": 72451,
+    "amount": 289804.0
+   },
+   {
+    "item_code": "MKD-NETA",
+    "description": "Network audit (per site)",
+    "quantity": 2.0,
+    "unit_price": 26924,
+    "amount": 53848.0
+   }
+  ],
+  "extra_charges": [
+   {
+    "description": "Freight charges",
+    "amount": 1800.0
+   }
+  ],
+  "subtotal": 362172.0,
+  "tax_rate": 18.0,
+  "tax_amount": 65190.96,
+  "total": 427362.96,
+  "amount_in_words": null,
+  "prices_include_tax": false,
+  "bank": {
+   "account_holder": "Mira Kulkarni Design Studio",
+   "account_number": "73077560557415",
+   "ifsc": "ICIC0810205",
+   "swift": "ICICINBB",
+   "bank_name": "ICICI Bank"
+  }
+ },
+ "truth": {
+  "subtotal": 362172.0,
+  "tax_amount": 65190.96,
+  "total": 427362.96,
+  "vendor_id": "TF1",
+  "po_id": "PO-50037",
+  "invoice_number": "1615"
+ },
+ "preconditions": [],
+ "damage": {},
+ "note": "freight_on_po",
+ "extra": {},
+ "original": null
+}

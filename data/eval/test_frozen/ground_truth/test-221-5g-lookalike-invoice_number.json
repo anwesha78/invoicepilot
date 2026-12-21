@@ -1,0 +1,93 @@
+{
+ "case_id": "test-221-5g-lookalike-invoice_number",
+ "split": "test",
+ "scenario": "5g-lookalike-invoice_number",
+ "template": "gst_bilingual",
+ "template_seen": true,
+ "format": "born_digital",
+ "file": "test-221-5g-lookalike-invoice_number.pdf",
+ "file_type": "pdf",
+ "currency": "INR",
+ "vendor_id": "T16",
+ "sender_email": "accounts@brahmaputrasafety.in",
+ "defences": [
+  "D4"
+ ],
+ "defects": [
+  "5g"
+ ],
+ "hard_negative": false,
+ "expected": {
+  "decision": "APPROVED",
+  "doc_type": "invoice",
+  "rule_ids": [
+   "D4.6"
+  ],
+  "autofills": [],
+  "corrections": [
+   {
+    "field": "invoice_number",
+    "from": "INV-ll018",
+    "to": "INV-11018"
+   }
+  ],
+  "vendor_request": [],
+  "children": [],
+  "payable": null
+ },
+ "fields": {
+  "document_type": "invoice",
+  "vendor_name": "Brahmaputra Safety Private Limited",
+  "vendor_tax_id": "24BJPCX8986X1ZW",
+  "invoice_number": "INV-ll018",
+  "invoice_date": "2026-12-15",
+  "due_date": null,
+  "payment_terms": "Net 45",
+  "po_number": "PO-50442",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "BSP-HLMW",
+    "description": "Safety helmet ISI white ratchet",
+    "quantity": 100.0,
+    "unit_price": 332,
+    "amount": 33200.0
+   },
+   {
+    "item_code": "BSP-VSTR",
+    "description": "Reflective vest class 2",
+    "quantity": 60.0,
+    "unit_price": 227,
+    "amount": 13620.0
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 46820.0,
+  "tax_rate": 5.0,
+  "tax_amount": 2341.0,
+  "total": 49161.0,
+  "amount_in_words": "Rupees Forty-Nine Thousand One Hundred Sixty-One Only",
+  "prices_include_tax": false,
+  "bank": {
+   "account_holder": "Brahmaputra Safety Private Limited",
+   "account_number": "43785690183740",
+   "ifsc": "ICIC0185514",
+   "swift": "ICICINBB",
+   "bank_name": "ICICI Bank"
+  }
+ },
+ "truth": {
+  "subtotal": 46820.0,
+  "tax_amount": 2341.0,
+  "total": 49161.0,
+  "vendor_id": "T16",
+  "po_id": "PO-50442",
+  "invoice_number": "INV-11018"
+ },
+ "preconditions": [],
+ "damage": {},
+ "note": "",
+ "extra": {},
+ "original": null
+}

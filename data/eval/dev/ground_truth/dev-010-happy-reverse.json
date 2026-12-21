@@ -1,0 +1,81 @@
+{
+ "case_id": "dev-010-happy-reverse",
+ "split": "dev",
+ "scenario": "happy-reverse",
+ "template": "eu_vat",
+ "template_seen": true,
+ "format": "png",
+ "file": "dev-010-happy-reverse.png",
+ "file_type": "png",
+ "currency": "EUR",
+ "vendor_id": "DX2",
+ "sender_email": "accounts@bellecourelectronicssa.fr",
+ "defences": [],
+ "defects": [],
+ "hard_negative": false,
+ "expected": {
+  "decision": "APPROVED",
+  "doc_type": "invoice",
+  "rule_ids": [],
+  "autofills": [],
+  "corrections": [],
+  "vendor_request": [],
+  "children": [],
+  "payable": null
+ },
+ "fields": {
+  "document_type": "invoice",
+  "vendor_name": "Bellecour Electronics SAS",
+  "vendor_tax_id": "FR34334230670",
+  "invoice_number": "BE1600",
+  "invoice_date": "2026-12-17",
+  "due_date": "2027-01-16",
+  "payment_terms": "Net 30",
+  "po_number": "PO-30021",
+  "currency": "EUR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "BE-HAR12",
+    "description": "Wiring harness 12-pin 1.5 m",
+    "quantity": 20.0,
+    "unit_price": 38.37,
+    "amount": 767.4
+   },
+   {
+    "item_code": "BE-PSU24",
+    "description": "DIN-rail power supply 24 V 5 A",
+    "quantity": 2.0,
+    "unit_price": 69.02,
+    "amount": 138.04
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 905.44,
+  "tax_rate": 0.0,
+  "tax_amount": 0.0,
+  "total": 905.44,
+  "amount_in_words": null,
+  "prices_include_tax": false,
+  "bank": {
+   "account_holder": "Bellecour Electronics SAS",
+   "account_number": "FR4786066892838383899235259",
+   "ifsc": null,
+   "swift": "BNPAFRPPXXX",
+   "bank_name": "BNP Paribas"
+  }
+ },
+ "truth": {
+  "subtotal": 905.44,
+  "tax_amount": 0.0,
+  "total": 905.44,
+  "vendor_id": "DX2",
+  "po_id": "PO-30021",
+  "invoice_number": "BE1600"
+ },
+ "preconditions": [],
+ "damage": {},
+ "note": "reverse",
+ "extra": {},
+ "original": null
+}

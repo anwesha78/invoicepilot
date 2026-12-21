@@ -1,0 +1,90 @@
+{
+ "case_id": "test-145-d4-low-res",
+ "split": "test",
+ "scenario": "d4-low-res",
+ "template": "two_column",
+ "template_seen": false,
+ "format": "scan150",
+ "file": "test-145-d4-low-res.jpg",
+ "file_type": "jpg",
+ "currency": "INR",
+ "vendor_id": "T16",
+ "sender_email": "accounts@brahmaputrasafety.in",
+ "defences": [
+  "D4"
+ ],
+ "defects": [],
+ "hard_negative": false,
+ "expected": {
+  "decision": "APPROVED",
+  "doc_type": "invoice",
+  "rule_ids": [],
+  "autofills": [],
+  "corrections": [],
+  "vendor_request": [],
+  "children": [],
+  "payable": null
+ },
+ "fields": {
+  "document_type": "invoice",
+  "vendor_name": "Brahmaputra Safety Private Limited",
+  "vendor_tax_id": "24BJPCX8986X1ZW",
+  "invoice_number": "BSP/26-27/1347",
+  "invoice_date": "2026-12-16",
+  "due_date": null,
+  "payment_terms": "Net 45",
+  "po_number": "PO-50292",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "BSP-HLMW",
+    "description": "Safety helmet ISI white ratchet",
+    "quantity": 120.0,
+    "unit_price": 332,
+    "amount": 39840.0
+   },
+   {
+    "item_code": "BSP-SHS3",
+    "description": "Safety shoes S3 steel toe",
+    "quantity": 12.0,
+    "unit_price": 1086,
+    "amount": 13032.0
+   },
+   {
+    "item_code": "BSP-EARP",
+    "description": "Ear plugs corded (box of 100)",
+    "quantity": 20.0,
+    "unit_price": 1375,
+    "amount": 27500.0
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 80372.0,
+  "tax_rate": 5.0,
+  "tax_amount": 4018.6,
+  "total": 84390.6,
+  "amount_in_words": null,
+  "prices_include_tax": false,
+  "bank": {
+   "account_holder": "Brahmaputra Safety Private Limited",
+   "account_number": "43785690183740",
+   "ifsc": "ICIC0185514",
+   "swift": "ICICINBB",
+   "bank_name": "ICICI Bank"
+  }
+ },
+ "truth": {
+  "subtotal": 80372.0,
+  "tax_amount": 4018.6,
+  "total": 84390.6,
+  "vendor_id": "T16",
+  "po_id": "PO-50292",
+  "invoice_number": "BSP/26-27/1347"
+ },
+ "preconditions": [],
+ "damage": {},
+ "note": "",
+ "extra": {},
+ "original": null
+}

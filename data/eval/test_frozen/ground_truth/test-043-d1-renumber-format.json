@@ -1,0 +1,98 @@
+{
+ "case_id": "test-043-d1-renumber-format",
+ "split": "test",
+ "scenario": "d1-renumber-format",
+ "template": "two_column",
+ "template_seen": false,
+ "format": "born_digital",
+ "file": "test-043-d1-renumber-format.pdf",
+ "file_type": "pdf",
+ "currency": "EUR",
+ "vendor_id": "TX5",
+ "sender_email": "accounts@maasbrugelectronicsbv.nl",
+ "defences": [
+  "D1"
+ ],
+ "defects": [],
+ "hard_negative": false,
+ "expected": {
+  "decision": "REJECTED",
+  "doc_type": "invoice",
+  "rule_ids": [
+   "D1.3"
+  ],
+  "autofills": [],
+  "corrections": [],
+  "vendor_request": [],
+  "children": [],
+  "payable": null
+ },
+ "fields": {
+  "document_type": "invoice",
+  "vendor_name": "Maasbrug Electronics B.V.",
+  "vendor_tax_id": "NL270415460B01",
+  "invoice_number": "800",
+  "invoice_date": "2026-11-21",
+  "due_date": null,
+  "payment_terms": "Net 30",
+  "po_number": "PO-50091",
+  "currency": "EUR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "ME-SNT3",
+    "description": "Temperature sensor T3 (PT100)",
+    "quantity": 4.0,
+    "unit_price": 66.21,
+    "amount": 264.84
+   },
+   {
+    "item_code": "ME-HAR12",
+    "description": "Wiring harness 12-pin 1.5 m",
+    "quantity": 2.0,
+    "unit_price": 42.88,
+    "amount": 85.76
+   },
+   {
+    "item_code": "ME-PSU24",
+    "description": "DIN-rail power supply 24 V 5 A",
+    "quantity": 5.0,
+    "unit_price": 74.76,
+    "amount": 373.8
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 724.4,
+  "tax_rate": 0.0,
+  "tax_amount": 0.0,
+  "total": 724.4,
+  "amount_in_words": null,
+  "prices_include_tax": false,
+  "bank": {
+   "account_holder": "Maasbrug Electronics B.V.",
+   "account_number": "NL0792658488197287",
+   "ifsc": null,
+   "swift": "INGBNL2AXXX",
+   "bank_name": "ING Bank N.V."
+  }
+ },
+ "truth": {
+  "subtotal": 724.4,
+  "tax_amount": 0.0,
+  "total": 724.4,
+  "vendor_id": "TX5",
+  "po_id": "PO-50091",
+  "invoice_number": "800"
+ },
+ "preconditions": [],
+ "damage": {},
+ "note": "INV-0800 -> 800",
+ "extra": {},
+ "original": {
+  "invoice_no": "INV-0800",
+  "payment_ref": "SWIFT202643490904",
+  "paid_date": "2026-12-12",
+  "amount": 724.4,
+  "vendor_id": "TX5"
+ }
+}

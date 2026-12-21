@@ -1,0 +1,88 @@
+{
+ "case_id": "test-019-happy-zero",
+ "split": "test",
+ "scenario": "happy-zero",
+ "template": "letterhead",
+ "template_seen": false,
+ "format": "born_digital",
+ "file": "test-019-happy-zero.pdf",
+ "file_type": "pdf",
+ "currency": "GBP",
+ "vendor_id": "TX4",
+ "sender_email": "accounts@tamsinandhalevalvesltd.co.uk",
+ "defences": [],
+ "defects": [],
+ "hard_negative": false,
+ "expected": {
+  "decision": "APPROVED",
+  "doc_type": "invoice",
+  "rule_ids": [],
+  "autofills": [],
+  "corrections": [],
+  "vendor_request": [],
+  "children": [],
+  "payable": null
+ },
+ "fields": {
+  "document_type": "invoice",
+  "vendor_name": "Tamsin & Hale Valves Ltd",
+  "vendor_tax_id": "GB582816219",
+  "invoice_number": "1279",
+  "invoice_date": "2026-12-18",
+  "due_date": "2027-01-17",
+  "payment_terms": "Net 30",
+  "po_number": "PO-50040",
+  "currency": "GBP",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "T&-GSK50",
+    "description": "Spiral wound gasket DN50",
+    "quantity": 4.0,
+    "unit_price": 9.12,
+    "amount": 36.48
+   },
+   {
+    "item_code": "T&-FLG50",
+    "description": "Weld-neck flange DN50 PN16",
+    "quantity": 5.0,
+    "unit_price": 40.08,
+    "amount": 200.4
+   },
+   {
+    "item_code": "T&-VLV25",
+    "description": "Stainless ball valve DN25",
+    "quantity": 2.0,
+    "unit_price": 70.01,
+    "amount": 140.02
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 376.9,
+  "tax_rate": 0.0,
+  "tax_amount": 0.0,
+  "total": 376.9,
+  "amount_in_words": null,
+  "prices_include_tax": false,
+  "bank": {
+   "account_holder": "Tamsin & Hale Valves Ltd",
+   "account_number": "GB86BARC31013882883192",
+   "ifsc": null,
+   "swift": "LOYDGB2LXXX",
+   "bank_name": "Lloyds Bank"
+  }
+ },
+ "truth": {
+  "subtotal": 376.9,
+  "tax_amount": 0.0,
+  "total": 376.9,
+  "vendor_id": "TX4",
+  "po_id": "PO-50040",
+  "invoice_number": "1279"
+ },
+ "preconditions": [],
+ "damage": {},
+ "note": "zero",
+ "extra": {},
+ "original": null
+}

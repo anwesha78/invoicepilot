@@ -1,0 +1,98 @@
+{
+ "case_id": "test-195-5c-calc-stated_vs_applied",
+ "split": "test",
+ "scenario": "5c-calc-stated_vs_applied",
+ "template": "letterhead",
+ "template_seen": false,
+ "format": "born_digital",
+ "file": "test-195-5c-calc-stated_vs_applied.pdf",
+ "file_type": "pdf",
+ "currency": "INR",
+ "vendor_id": "T18",
+ "sender_email": "accounts@ellorafasteners.co.in",
+ "defences": [
+  "D3"
+ ],
+ "defects": [
+  "5c"
+ ],
+ "hard_negative": false,
+ "expected": {
+  "decision": "HOLD",
+  "doc_type": "invoice",
+  "rule_ids": [
+   "D3.7"
+  ],
+  "autofills": [],
+  "corrections": [],
+  "vendor_request": [
+   "corrected_invoice"
+  ],
+  "children": [],
+  "payable": null
+ },
+ "fields": {
+  "document_type": "invoice",
+  "vendor_name": "Ellora Fasteners Pvt Ltd",
+  "vendor_tax_id": "06EEDCK4843Y1Z9",
+  "invoice_number": "EFP-1447",
+  "invoice_date": "2026-12-19",
+  "due_date": null,
+  "payment_terms": "Net 45",
+  "po_number": "PO-50386",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "EFP-TR10",
+    "description": "Threaded rod M10 x 1 m",
+    "quantity": 50.0,
+    "unit_price": 184,
+    "amount": 9200.0
+   },
+   {
+    "item_code": "EFP-WS12",
+    "description": "Flat washer 12 mm (box of 200)",
+    "quantity": 60.0,
+    "unit_price": 413,
+    "amount": 24780.0
+   },
+   {
+    "item_code": "EFP-NT12",
+    "description": "Hex nut M12 grade 8 (box of 100)",
+    "quantity": 50.0,
+    "unit_price": 556,
+    "amount": 27800.0
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 61780.0,
+  "tax_rate": 18.0,
+  "tax_amount": 7413.6,
+  "total": 69193.6,
+  "amount_in_words": "Rupees Sixty-Nine Thousand One Hundred Ninety-Three and Sixty Paise Only",
+  "prices_include_tax": false,
+  "bank": {
+   "account_holder": "Ellora Fasteners Pvt Ltd",
+   "account_number": "95234834977836",
+   "ifsc": "SBIN0511729",
+   "swift": "SBININBB",
+   "bank_name": "State Bank of India"
+  }
+ },
+ "truth": {
+  "subtotal": 61780.0,
+  "tax_amount": 11120.4,
+  "total": 72900.4,
+  "vendor_id": "T18",
+  "po_id": "PO-50386",
+  "invoice_number": "EFP-1447"
+ },
+ "preconditions": [],
+ "damage": {},
+ "note": "",
+ "extra": {
+  "arithmetic_error": "genuine"
+ },
+ "original": null
+}

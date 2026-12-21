@@ -1,0 +1,90 @@
+{
+ "case_id": "dev-047-d3neg-approved-amendment",
+ "split": "dev",
+ "scenario": "d3neg-approved-amendment",
+ "template": "utility",
+ "template_seen": true,
+ "format": "jpg",
+ "file": "dev-047-d3neg-approved-amendment.jpg",
+ "file_type": "jpg",
+ "currency": "INR",
+ "vendor_id": "D01",
+ "sender_email": "accounts@mahanadilogisticsindus.com",
+ "defences": [
+  "D3"
+ ],
+ "defects": [],
+ "hard_negative": true,
+ "expected": {
+  "decision": "APPROVED",
+  "doc_type": "invoice",
+  "rule_ids": [],
+  "autofills": [],
+  "corrections": [],
+  "vendor_request": [],
+  "children": [],
+  "payable": null
+ },
+ "fields": {
+  "document_type": "invoice",
+  "vendor_name": "Mahanadi Logistics Industries",
+  "vendor_tax_id": "29MASCC1975B1Z2",
+  "invoice_number": "MLI1593",
+  "invoice_date": "2026-12-15",
+  "due_date": null,
+  "payment_terms": "Net 45",
+  "po_number": "PO-30102",
+  "currency": "INR",
+  "billing_period": "Nov 2026",
+  "line_items": [
+   {
+    "item_code": "MLI-FTL32",
+    "description": "FTL trip 32 ft container",
+    "quantity": 2,
+    "unit_price": 45816.84,
+    "amount": 91633.68
+   },
+   {
+    "item_code": "MLI-LCL1",
+    "description": "LCL consolidation per CBM",
+    "quantity": 12,
+    "unit_price": 4111,
+    "amount": 49332
+   },
+   {
+    "item_code": "MLI-RETM",
+    "description": "Monthly logistics retainer - hub operations",
+    "quantity": 2,
+    "unit_price": 80525,
+    "amount": 161050
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 302015.68,
+  "tax_rate": 18.0,
+  "tax_amount": 54362.82,
+  "total": 356378.5,
+  "amount_in_words": null,
+  "prices_include_tax": false,
+  "bank": {
+   "account_holder": "Mahanadi Logistics Industries",
+   "account_number": "62099254337043",
+   "ifsc": "SBIN0719665",
+   "swift": "SBININBB",
+   "bank_name": "State Bank of India"
+  }
+ },
+ "truth": {
+  "subtotal": 302015.68,
+  "tax_amount": 54362.82,
+  "total": 356378.5,
+  "vendor_id": "D01",
+  "po_id": "PO-30102",
+  "invoice_number": "MLI1593"
+ },
+ "preconditions": [],
+ "damage": {},
+ "note": "",
+ "extra": {},
+ "original": null
+}

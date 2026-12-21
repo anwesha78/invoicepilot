@@ -1,0 +1,81 @@
+{
+ "case_id": "demo-001-happy-plain",
+ "split": "demo",
+ "scenario": "happy-plain",
+ "template": "corporate",
+ "template_seen": true,
+ "format": "born_digital",
+ "file": "demo-001-happy-plain.pdf",
+ "file_type": "pdf",
+ "currency": "INR",
+ "vendor_id": "M01",
+ "sender_email": "accounts@aravallielectronicsind.co.in",
+ "defences": [],
+ "defects": [],
+ "hard_negative": false,
+ "expected": {
+  "decision": "APPROVED",
+  "doc_type": "invoice",
+  "rule_ids": [],
+  "autofills": [],
+  "corrections": [],
+  "vendor_request": [],
+  "children": [],
+  "payable": null
+ },
+ "fields": {
+  "document_type": "invoice",
+  "vendor_name": "Aravalli Electronics Industries",
+  "vendor_tax_id": "29ABZCW7981J1ZU",
+  "invoice_number": "AEI1259",
+  "invoice_date": "2026-12-19",
+  "due_date": "2027-01-18",
+  "payment_terms": "2/10 Net 30",
+  "po_number": "PO-90003",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "AEI-SNT3",
+    "description": "Temperature sensor T3 (PT100)",
+    "quantity": 12.0,
+    "unit_price": 5147,
+    "amount": 61764.0
+   },
+   {
+    "item_code": "AEI-PCB7A",
+    "description": "Controller PCB assembly rev 7A",
+    "quantity": 5.0,
+    "unit_price": 22009,
+    "amount": 110045.0
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 171809.0,
+  "tax_rate": 18.0,
+  "tax_amount": 30925.62,
+  "total": 202734.62,
+  "amount_in_words": "Rupees Two Lakh Two Thousand Seven Hundred Thirty-Four and Sixty-Two Paise Only",
+  "prices_include_tax": false,
+  "bank": {
+   "account_holder": "Aravalli Electronics Industries",
+   "account_number": "45038483420199",
+   "ifsc": "CNRB0398257",
+   "swift": "CNRBINBB",
+   "bank_name": "Canara Bank"
+  }
+ },
+ "truth": {
+  "subtotal": 171809.0,
+  "tax_amount": 30925.62,
+  "total": 202734.62,
+  "vendor_id": "M01",
+  "po_id": "PO-90003",
+  "invoice_number": "AEI1259"
+ },
+ "preconditions": [],
+ "damage": {},
+ "note": "plain",
+ "extra": {},
+ "original": null
+}

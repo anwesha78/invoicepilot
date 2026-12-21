@@ -1,0 +1,93 @@
+{
+ "case_id": "dev-008-happy-freight_on_po",
+ "split": "dev",
+ "scenario": "happy-freight_on_po",
+ "template": "corporate",
+ "template_seen": true,
+ "format": "born_digital",
+ "file": "dev-008-happy-freight_on_po.pdf",
+ "file_type": "pdf",
+ "currency": "INR",
+ "vendor_id": "D04",
+ "sender_email": "accounts@pambafastenersllp.co.in",
+ "defences": [],
+ "defects": [],
+ "hard_negative": false,
+ "expected": {
+  "decision": "APPROVED",
+  "doc_type": "invoice",
+  "rule_ids": [],
+  "autofills": [],
+  "corrections": [],
+  "vendor_request": [],
+  "children": [],
+  "payable": null
+ },
+ "fields": {
+  "document_type": "invoice",
+  "vendor_name": "Pamba Fasteners LLP",
+  "vendor_tax_id": "27PVWCV2643B1ZI",
+  "invoice_number": "PFL/26-27/1190",
+  "invoice_date": "2026-12-15",
+  "due_date": null,
+  "payment_terms": "Net 45",
+  "po_number": "PO-30015",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "PFL-WS12",
+    "description": "Flat washer 12 mm (box of 200)",
+    "quantity": 120.0,
+    "unit_price": 401,
+    "amount": 48120.0
+   },
+   {
+    "item_code": "PFL-HB12",
+    "description": "Hex bolt M12 x 50 zinc plated (box of 100)",
+    "quantity": 20.0,
+    "unit_price": 1548,
+    "amount": 30960.0
+   },
+   {
+    "item_code": "PFL-SS08",
+    "description": "Socket head cap screw M8 x 30 (box of 100)",
+    "quantity": 40.0,
+    "unit_price": 877,
+    "amount": 35080.0
+   }
+  ],
+  "extra_charges": [
+   {
+    "description": "Freight charges",
+    "amount": 1800.0
+   }
+  ],
+  "subtotal": 115960.0,
+  "tax_rate": 18.0,
+  "tax_amount": 20872.8,
+  "total": 136832.8,
+  "amount_in_words": "Rupees One Lakh Thirty-Six Thousand Eight Hundred Thirty-Two and Eighty Paise Only",
+  "prices_include_tax": false,
+  "bank": {
+   "account_holder": "Pamba Fasteners LLP",
+   "account_number": "54449788868752",
+   "ifsc": "SBIN0176963",
+   "swift": "SBININBB",
+   "bank_name": "State Bank of India"
+  }
+ },
+ "truth": {
+  "subtotal": 115960.0,
+  "tax_amount": 20872.8,
+  "total": 136832.8,
+  "vendor_id": "D04",
+  "po_id": "PO-30015",
+  "invoice_number": "PFL/26-27/1190"
+ },
+ "preconditions": [],
+ "damage": {},
+ "note": "freight_on_po",
+ "extra": {},
+ "original": null
+}

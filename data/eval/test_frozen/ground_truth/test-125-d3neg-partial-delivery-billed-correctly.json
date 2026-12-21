@@ -1,0 +1,90 @@
+{
+ "case_id": "test-125-d3neg-partial-delivery-billed-correctly",
+ "split": "test",
+ "scenario": "d3neg-partial-delivery-billed-correctly",
+ "template": "gst_bilingual",
+ "template_seen": true,
+ "format": "born_digital",
+ "file": "test-125-d3neg-partial-delivery-billed-correctly.pdf",
+ "file_type": "pdf",
+ "currency": "INR",
+ "vendor_id": "T08",
+ "sender_email": "accounts@vasudhatooling.in",
+ "defences": [
+  "D3"
+ ],
+ "defects": [],
+ "hard_negative": true,
+ "expected": {
+  "decision": "APPROVED",
+  "doc_type": "invoice",
+  "rule_ids": [],
+  "autofills": [],
+  "corrections": [],
+  "vendor_request": [],
+  "children": [],
+  "payable": null
+ },
+ "fields": {
+  "document_type": "invoice",
+  "vendor_name": "Vasudha Tooling Pvt Ltd",
+  "vendor_tax_id": "19VBNCL4865B1ZL",
+  "invoice_number": "VTP/26-27/1679",
+  "invoice_date": "2026-12-19",
+  "due_date": null,
+  "payment_terms": "Net 30",
+  "po_number": "PO-50243",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "VTP-DRL10",
+    "description": "Carbide drill 10 mm",
+    "quantity": 12,
+    "unit_price": 2873,
+    "amount": 34476
+   },
+   {
+    "item_code": "VTP-INS4",
+    "description": "Turning insert CNMG (box of 10)",
+    "quantity": 10,
+    "unit_price": 4589,
+    "amount": 45890
+   },
+   {
+    "item_code": "VTP-TAPM8",
+    "description": "Machine tap M8 (set of 3)",
+    "quantity": 10,
+    "unit_price": 1551,
+    "amount": 15510
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 95876.0,
+  "tax_rate": 18.0,
+  "tax_amount": 17257.68,
+  "total": 113133.68,
+  "amount_in_words": "Rupees One Lakh Thirteen Thousand One Hundred Thirty-Three and Sixty-Eight Paise Only",
+  "prices_include_tax": false,
+  "bank": {
+   "account_holder": "Vasudha Tooling Pvt Ltd",
+   "account_number": "188469467856",
+   "ifsc": "SBIN0652802",
+   "swift": "SBININBB",
+   "bank_name": "State Bank of India"
+  }
+ },
+ "truth": {
+  "subtotal": 95876.0,
+  "tax_amount": 17257.68,
+  "total": 113133.68,
+  "vendor_id": "T08",
+  "po_id": "PO-50243",
+  "invoice_number": "VTP/26-27/1679"
+ },
+ "preconditions": [],
+ "damage": {},
+ "note": "",
+ "extra": {},
+ "original": null
+}

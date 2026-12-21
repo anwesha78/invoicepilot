@@ -1,0 +1,85 @@
+{
+ "case_id": "test-075-d2-lookalike-domain",
+ "split": "test",
+ "scenario": "d2-lookalike-domain",
+ "template": "gst_tax",
+ "template_seen": true,
+ "format": "born_digital",
+ "file": "test-075-d2-lookalike-domain.pdf",
+ "file_type": "pdf",
+ "currency": "INR",
+ "vendor_id": "T09",
+ "sender_email": "accounts@hirnalayaelectricalsind.com",
+ "defences": [
+  "D2"
+ ],
+ "defects": [],
+ "hard_negative": false,
+ "expected": {
+  "decision": "HOLD",
+  "doc_type": "invoice",
+  "rule_ids": [
+   "D2.4"
+  ],
+  "autofills": [],
+  "corrections": [],
+  "vendor_request": [],
+  "children": [],
+  "payable": null
+ },
+ "fields": {
+  "document_type": "invoice",
+  "vendor_name": "Himalaya Electricals Industries",
+  "vendor_tax_id": "08HZBCH9387X1ZL",
+  "invoice_number": "HEI-1724",
+  "invoice_date": "2026-12-17",
+  "due_date": null,
+  "payment_terms": "2/10 Net 30",
+  "po_number": "PO-50152",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "HEI-MCB32",
+    "description": "MCB 32A 3-pole C-curve",
+    "quantity": 12.0,
+    "unit_price": 2214,
+    "amount": 26568.0
+   },
+   {
+    "item_code": "HEI-LED40",
+    "description": "LED panel light 40W 2x2",
+    "quantity": 10.0,
+    "unit_price": 1258,
+    "amount": 12580.0
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 39148.0,
+  "tax_rate": 18.0,
+  "tax_amount": 7046.64,
+  "total": 46194.64,
+  "amount_in_words": "Rupees Forty-Six Thousand One Hundred Ninety-Four and Sixty-Four Paise Only",
+  "prices_include_tax": false,
+  "bank": {
+   "account_holder": "Himalaya Electricals Industries",
+   "account_number": "16691705073597",
+   "ifsc": "YESB0429905",
+   "swift": "YESBINBB",
+   "bank_name": "Yes Bank"
+  }
+ },
+ "truth": {
+  "subtotal": 39148.0,
+  "tax_amount": 7046.64,
+  "total": 46194.64,
+  "vendor_id": "T09",
+  "po_id": "PO-50152",
+  "invoice_number": "HEI-1724"
+ },
+ "preconditions": [],
+ "damage": {},
+ "note": "",
+ "extra": {},
+ "original": null
+}

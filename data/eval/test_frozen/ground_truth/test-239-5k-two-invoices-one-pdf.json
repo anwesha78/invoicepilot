@@ -1,0 +1,184 @@
+{
+ "case_id": "test-239-5k-two-invoices-one-pdf",
+ "split": "test",
+ "scenario": "5k-two-invoices-one-pdf",
+ "template": "eu_vat",
+ "template_seen": true,
+ "format": "two_in_one",
+ "file": "test-239-5k-two-invoices-one-pdf.pdf",
+ "file_type": "pdf",
+ "currency": "EUR",
+ "vendor_id": "TX2",
+ "sender_email": "accounts@rhonelecelectronicssas.fr",
+ "defences": [],
+ "defects": [
+  "5k"
+ ],
+ "hard_negative": false,
+ "expected": {
+  "decision": "SPLIT",
+  "doc_type": "invoice",
+  "rule_ids": [
+   "D0.3"
+  ],
+  "autofills": [],
+  "corrections": [],
+  "vendor_request": [],
+  "children": [
+   {
+    "invoice_number": "RE1399",
+    "decision": "APPROVED",
+    "vendor_id": "TX2",
+    "total": 701.8
+   },
+   {
+    "invoice_number": "BM1230",
+    "decision": "APPROVED",
+    "vendor_id": "TX3",
+    "total": 118071.85
+   }
+  ],
+  "payable": null
+ },
+ "fields": {
+  "document_type": "invoice",
+  "vendor_name": "Rhonelec Electronics SAS",
+  "vendor_tax_id": "FR56119351189",
+  "invoice_number": "RE1399",
+  "invoice_date": "2026-12-15",
+  "due_date": null,
+  "payment_terms": "Net 30",
+  "po_number": "PO-50479",
+  "currency": "EUR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "RE-HAR12",
+    "description": "Wiring harness 12-pin 1.5 m",
+    "quantity": 12.0,
+    "unit_price": 36.35,
+    "amount": 436.2
+   },
+   {
+    "item_code": "RE-SNT3",
+    "description": "Temperature sensor T3 (PT100)",
+    "quantity": 5.0,
+    "unit_price": 53.12,
+    "amount": 265.6
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 701.8,
+  "tax_rate": 0.0,
+  "tax_amount": 0.0,
+  "total": 701.8,
+  "amount_in_words": null,
+  "prices_include_tax": false,
+  "bank": {
+   "account_holder": "Rhonelec Electronics SAS",
+   "account_number": "FR512742509486479330",
+   "ifsc": null,
+   "swift": "BNPAXXXX",
+   "bank_name": "BNP Paribas"
+  }
+ },
+ "truth": {
+  "subtotal": 701.8,
+  "tax_amount": 0.0,
+  "total": 701.8,
+  "vendor_id": "TX2",
+  "po_id": "PO-50479",
+  "invoice_number": "RE1399"
+ },
+ "preconditions": [],
+ "damage": {},
+ "note": "",
+ "extra": {},
+ "original": null,
+ "children_fields": [
+  {
+   "document_type": "invoice",
+   "vendor_name": "Rhonelec Electronics SAS",
+   "vendor_tax_id": "FR56119351189",
+   "invoice_number": "RE1399",
+   "invoice_date": "2026-12-15",
+   "due_date": null,
+   "payment_terms": "Net 30",
+   "po_number": "PO-50479",
+   "currency": "EUR",
+   "billing_period": null,
+   "line_items": [
+    {
+     "item_code": "RE-HAR12",
+     "description": "Wiring harness 12-pin 1.5 m",
+     "quantity": 12.0,
+     "unit_price": 36.35,
+     "amount": 436.2
+    },
+    {
+     "item_code": "RE-SNT3",
+     "description": "Temperature sensor T3 (PT100)",
+     "quantity": 5.0,
+     "unit_price": 53.12,
+     "amount": 265.6
+    }
+   ],
+   "extra_charges": [],
+   "subtotal": 701.8,
+   "tax_rate": 0.0,
+   "tax_amount": 0.0,
+   "total": 701.8,
+   "amount_in_words": null,
+   "prices_include_tax": false,
+   "bank": {
+    "account_holder": "Rhonelec Electronics SAS",
+    "account_number": "FR512742509486479330",
+    "ifsc": null,
+    "swift": "BNPAXXXX",
+    "bank_name": "BNP Paribas"
+   }
+  },
+  {
+   "document_type": "invoice",
+   "vendor_name": "Blue Mesa Analytics Inc.",
+   "vendor_tax_id": "76-5414006",
+   "invoice_number": "BM1230",
+   "invoice_date": "2026-12-17",
+   "due_date": null,
+   "payment_terms": "Net 45",
+   "po_number": "PO-50481",
+   "currency": "USD",
+   "billing_period": null,
+   "line_items": [
+    {
+     "item_code": "BM-DSHM",
+     "description": "Analytics dashboard subscription - monthly",
+     "quantity": 25.0,
+     "unit_price": 4285.6,
+     "amount": 107140.0
+    },
+    {
+     "item_code": "BM-CONH",
+     "description": "Data consulting (per hour)",
+     "quantity": 10.0,
+     "unit_price": 193.33,
+     "amount": 1933.3
+    }
+   ],
+   "extra_charges": [],
+   "subtotal": 109073.3,
+   "tax_rate": 8.25,
+   "tax_amount": 8998.55,
+   "total": 118071.85,
+   "amount_in_words": null,
+   "prices_include_tax": false,
+   "bank": {
+    "account_holder": "Blue Mesa Analytics Inc.",
+    "account_number": "63945299353",
+    "ifsc": null,
+    "swift": "CITIUS33XXX",
+    "bank_name": "Citibank N.A."
+   }
+  }
+ ]
+}

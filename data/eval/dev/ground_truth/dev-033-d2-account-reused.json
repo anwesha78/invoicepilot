@@ -1,0 +1,93 @@
+{
+ "case_id": "dev-033-d2-account-reused",
+ "split": "dev",
+ "scenario": "d2-account-reused",
+ "template": "gst_tax",
+ "template_seen": true,
+ "format": "scan300",
+ "file": "dev-033-d2-account-reused.pdf",
+ "file_type": "pdf",
+ "currency": "INR",
+ "vendor_id": "D12",
+ "sender_email": "accounts@lohitchemicalsltd.in",
+ "defences": [
+  "D2"
+ ],
+ "defects": [],
+ "hard_negative": false,
+ "expected": {
+  "decision": "HOLD",
+  "doc_type": "invoice",
+  "rule_ids": [
+   "D2.7",
+   "D2.1"
+  ],
+  "autofills": [],
+  "corrections": [],
+  "vendor_request": [],
+  "children": [],
+  "payable": null
+ },
+ "fields": {
+  "document_type": "invoice",
+  "vendor_name": "Lohit Chemicals Ltd",
+  "vendor_tax_id": "33LPZCN3128R1ZF",
+  "invoice_number": "1736",
+  "invoice_date": "2026-12-17",
+  "due_date": null,
+  "payment_terms": "Net 30",
+  "po_number": "PO-30070",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "LCL-NAOH",
+    "description": "Caustic soda flakes (25 kg bag)",
+    "quantity": 8.0,
+    "unit_price": 1851,
+    "amount": 14808.0
+   },
+   {
+    "item_code": "LCL-DEGR",
+    "description": "Industrial degreaser (20 L)",
+    "quantity": 8.0,
+    "unit_price": 3498,
+    "amount": 27984.0
+   },
+   {
+    "item_code": "LCL-IPA35",
+    "description": "Isopropyl alcohol 99% (35 L drum)",
+    "quantity": 8.0,
+    "unit_price": 7301,
+    "amount": 58408.0
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 101200.0,
+  "tax_rate": 12.0,
+  "tax_amount": 12144.0,
+  "total": 113344.0,
+  "amount_in_words": "Rupees One Lakh Thirteen Thousand Three Hundred Forty-Four Only",
+  "prices_include_tax": false,
+  "bank": {
+   "account_holder": "Lohit Chemicals Ltd",
+   "account_number": "62099254337043",
+   "ifsc": "SBIN0719665",
+   "swift": "SBININBB",
+   "bank_name": "State Bank of India"
+  }
+ },
+ "truth": {
+  "subtotal": 101200.0,
+  "tax_amount": 12144.0,
+  "total": 113344.0,
+  "vendor_id": "D12",
+  "po_id": "PO-30070",
+  "invoice_number": "1736"
+ },
+ "preconditions": [],
+ "damage": {},
+ "note": "",
+ "extra": {},
+ "original": null
+}

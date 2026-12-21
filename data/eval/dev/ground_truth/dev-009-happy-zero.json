@@ -1,0 +1,95 @@
+{
+ "case_id": "dev-009-happy-zero",
+ "split": "dev",
+ "scenario": "happy-zero",
+ "template": "corporate",
+ "template_seen": true,
+ "format": "scan300",
+ "file": "dev-009-happy-zero.pdf",
+ "file_type": "pdf",
+ "currency": "GBP",
+ "vendor_id": "DX4",
+ "sender_email": "accounts@ashbycranevalvesltd.co.uk",
+ "defences": [],
+ "defects": [],
+ "hard_negative": false,
+ "expected": {
+  "decision": "APPROVED",
+  "doc_type": "invoice",
+  "rule_ids": [],
+  "autofills": [],
+  "corrections": [],
+  "vendor_request": [],
+  "children": [],
+  "payable": null
+ },
+ "fields": {
+  "document_type": "invoice",
+  "vendor_name": "Ashby Crane Valves Ltd",
+  "vendor_tax_id": "GB745243460",
+  "invoice_number": "1165",
+  "invoice_date": "2026-12-20",
+  "due_date": null,
+  "payment_terms": "Net 30",
+  "po_number": "PO-30018",
+  "currency": "GBP",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "AC-CHK40",
+    "description": "Check valve DN40 PN16",
+    "quantity": 25.0,
+    "unit_price": 91.29,
+    "amount": 2282.25
+   },
+   {
+    "item_code": "AC-FLG50",
+    "description": "Weld-neck flange DN50 PN16",
+    "quantity": 25.0,
+    "unit_price": 37.14,
+    "amount": 928.5
+   },
+   {
+    "item_code": "AC-GSK50",
+    "description": "Spiral wound gasket DN50",
+    "quantity": 25.0,
+    "unit_price": 11.51,
+    "amount": 287.75
+   },
+   {
+    "item_code": "AC-VLV25",
+    "description": "Stainless ball valve DN25",
+    "quantity": 4.0,
+    "unit_price": 72.7,
+    "amount": 290.8
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 3789.3,
+  "tax_rate": 0.0,
+  "tax_amount": 0.0,
+  "total": 3789.3,
+  "amount_in_words": null,
+  "prices_include_tax": false,
+  "bank": {
+   "account_holder": "Ashby Crane Valves Ltd",
+   "account_number": "GB96BARC22419027115676",
+   "ifsc": null,
+   "swift": "BARCGB22XXX",
+   "bank_name": "Barclays Bank UK"
+  }
+ },
+ "truth": {
+  "subtotal": 3789.3,
+  "tax_amount": 0.0,
+  "total": 3789.3,
+  "vendor_id": "DX4",
+  "po_id": "PO-30018",
+  "invoice_number": "1165"
+ },
+ "preconditions": [],
+ "damage": {},
+ "note": "zero",
+ "extra": {},
+ "original": null
+}

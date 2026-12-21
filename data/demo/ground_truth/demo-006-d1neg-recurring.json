@@ -1,0 +1,76 @@
+{
+ "case_id": "demo-006-d1neg-recurring",
+ "split": "demo",
+ "scenario": "d1neg-recurring",
+ "template": "corporate",
+ "template_seen": true,
+ "format": "born_digital",
+ "file": "demo-006-d1neg-recurring.pdf",
+ "file_type": "pdf",
+ "currency": "INR",
+ "vendor_id": "M04",
+ "sender_email": "accounts@malabaritservicesenter.co.in",
+ "defences": [
+  "D1"
+ ],
+ "defects": [],
+ "hard_negative": true,
+ "expected": {
+  "decision": "APPROVED",
+  "doc_type": "invoice",
+  "rule_ids": [],
+  "autofills": [],
+  "corrections": [],
+  "vendor_request": [],
+  "children": [],
+  "payable": null
+ },
+ "fields": {
+  "document_type": "invoice",
+  "vendor_name": "Malabar IT Services Enterprises",
+  "vendor_tax_id": "33MPLCX7033V1Z6",
+  "invoice_number": "MIS-M0311",
+  "invoice_date": "2026-11-28",
+  "due_date": null,
+  "payment_terms": "2/10 Net 30",
+  "po_number": "PO-90012",
+  "currency": "INR",
+  "billing_period": "Nov 2026",
+  "line_items": [
+   {
+    "item_code": "MIS-AMCM",
+    "description": "IT support AMC - monthly fee (50 seats)",
+    "quantity": 1,
+    "unit_price": 59779,
+    "amount": 59779
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 59779.0,
+  "tax_rate": 18.0,
+  "tax_amount": 10760.22,
+  "total": 70539.22,
+  "amount_in_words": "Rupees Seventy Thousand Five Hundred Thirty-Nine and Twenty-Two Paise Only",
+  "prices_include_tax": false,
+  "bank": {
+   "account_holder": "Malabar IT Services Enterprises",
+   "account_number": "32174871016868",
+   "ifsc": "YESB0603973",
+   "swift": "YESBINBB",
+   "bank_name": "Yes Bank"
+  }
+ },
+ "truth": {
+  "subtotal": 59779.0,
+  "tax_amount": 10760.22,
+  "total": 70539.22,
+  "vendor_id": "M04",
+  "po_id": "PO-90012",
+  "invoice_number": "MIS-M0311"
+ },
+ "preconditions": [],
+ "damage": {},
+ "note": "",
+ "extra": {},
+ "original": null
+}

@@ -1,0 +1,91 @@
+{
+ "case_id": "dev-069-5c-calc-subtotal",
+ "split": "dev",
+ "scenario": "5c-calc-subtotal",
+ "template": "gst_tax",
+ "template_seen": true,
+ "format": "born_digital",
+ "file": "dev-069-5c-calc-subtotal.pdf",
+ "file_type": "pdf",
+ "currency": "INR",
+ "vendor_id": "D13",
+ "sender_email": "accounts@shubhsteelllp.com",
+ "defences": [
+  "D3"
+ ],
+ "defects": [
+  "5c"
+ ],
+ "hard_negative": false,
+ "expected": {
+  "decision": "HOLD",
+  "doc_type": "invoice",
+  "rule_ids": [
+   "D3.7"
+  ],
+  "autofills": [],
+  "corrections": [],
+  "vendor_request": [
+   "corrected_invoice"
+  ],
+  "children": [],
+  "payable": null
+ },
+ "fields": {
+  "document_type": "invoice",
+  "vendor_name": "Shubh Steel LLP",
+  "vendor_tax_id": "29SCBCR6604U1ZZ",
+  "invoice_number": "SSL-1153",
+  "invoice_date": "2026-12-20",
+  "due_date": null,
+  "payment_terms": "Net 15",
+  "po_number": "PO-30150",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "SSL-TMT12",
+    "description": "TMT bar Fe500D 12 mm (per tonne)",
+    "quantity": 5.0,
+    "unit_price": 49638,
+    "amount": 248190.0
+   },
+   {
+    "item_code": "SSL-MS08",
+    "description": "MS plate 8 mm (per tonne)",
+    "quantity": 2.0,
+    "unit_price": 72706,
+    "amount": 145412.0
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 394602.0,
+  "tax_rate": 18.0,
+  "tax_amount": 70848.36,
+  "total": 465450.36,
+  "amount_in_words": "Rupees Four Lakh Sixty-Five Thousand Four Hundred Fifty and Thirty-Six Paise Only",
+  "prices_include_tax": false,
+  "bank": {
+   "account_holder": "Shubh Steel LLP",
+   "account_number": "9454230594587",
+   "ifsc": "YESB0282370",
+   "swift": "YESBINBB",
+   "bank_name": "Yes Bank"
+  }
+ },
+ "truth": {
+  "subtotal": 393602.0,
+  "tax_amount": 70848.36,
+  "total": 464450.36,
+  "vendor_id": "D13",
+  "po_id": "PO-30150",
+  "invoice_number": "SSL-1153"
+ },
+ "preconditions": [],
+ "damage": {},
+ "note": "",
+ "extra": {
+  "arithmetic_error": "genuine"
+ },
+ "original": null
+}

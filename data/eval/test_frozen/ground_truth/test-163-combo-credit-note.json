@@ -1,0 +1,82 @@
+{
+ "case_id": "test-163-combo-credit-note",
+ "split": "test",
+ "scenario": "combo-credit-note",
+ "template": "credit_note",
+ "template_seen": true,
+ "format": "born_digital",
+ "file": "test-163-combo-credit-note.pdf",
+ "file_type": "pdf",
+ "currency": "INR",
+ "vendor_id": "T09",
+ "sender_email": "accounts@himalayaelectricalsind.com",
+ "defences": [
+  "D3"
+ ],
+ "defects": [],
+ "hard_negative": false,
+ "expected": {
+  "decision": "APPROVED",
+  "doc_type": "credit_note",
+  "rule_ids": [],
+  "autofills": [],
+  "corrections": [],
+  "vendor_request": [],
+  "children": [],
+  "payable": null
+ },
+ "fields": {
+  "document_type": "credit_note",
+  "vendor_name": "Himalaya Electricals Industries",
+  "vendor_tax_id": "08HZBCH9387X1ZL",
+  "invoice_number": "CN-476",
+  "invoice_date": "2026-12-19",
+  "due_date": null,
+  "payment_terms": "2/10 Net 30",
+  "po_number": "PO-50335",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "HEI-MCB32",
+    "description": "Return: MCB 32A 3-pole C-curve",
+    "quantity": 1,
+    "unit_price": 2214,
+    "amount": 2214
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 2214.0,
+  "tax_rate": 18.0,
+  "tax_amount": 398.52,
+  "total": 2612.52,
+  "amount_in_words": "Rupees Two Thousand Six Hundred Twelve and Fifty-Two Paise Only",
+  "prices_include_tax": false,
+  "bank": {
+   "account_holder": "Himalaya Electricals Industries",
+   "account_number": "16691705073597",
+   "ifsc": "YESB0429905",
+   "swift": "YESBINBB",
+   "bank_name": "Yes Bank"
+  }
+ },
+ "truth": {
+  "subtotal": 2214.0,
+  "tax_amount": 398.52,
+  "total": 2612.52,
+  "vendor_id": "T09",
+  "po_id": "PO-50335",
+  "invoice_number": "CN-476"
+ },
+ "preconditions": [],
+ "damage": {},
+ "note": "credit note against a paid invoice -> recorded as vendor credit, no payment",
+ "extra": {},
+ "original": {
+  "invoice_no": "HEI1737",
+  "payment_ref": "UTR202633765652",
+  "paid_date": "2026-12-12",
+  "amount": 42751.4,
+  "vendor_id": "T09"
+ }
+}

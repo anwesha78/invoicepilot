@@ -1,0 +1,90 @@
+{
+ "case_id": "test-130-d3neg-approved-amendment",
+ "split": "test",
+ "scenario": "d3neg-approved-amendment",
+ "template": "minimal",
+ "template_seen": true,
+ "format": "jpg",
+ "file": "test-130-d3neg-approved-amendment.jpg",
+ "file_type": "jpg",
+ "currency": "INR",
+ "vendor_id": "T09",
+ "sender_email": "accounts@himalayaelectricalsind.com",
+ "defences": [
+  "D3"
+ ],
+ "defects": [],
+ "hard_negative": true,
+ "expected": {
+  "decision": "APPROVED",
+  "doc_type": "invoice",
+  "rule_ids": [],
+  "autofills": [],
+  "corrections": [],
+  "vendor_request": [],
+  "children": [],
+  "payable": null
+ },
+ "fields": {
+  "document_type": "invoice",
+  "vendor_name": "Himalaya Electricals Industries",
+  "vendor_tax_id": "08HZBCH9387X1ZL",
+  "invoice_number": "1728",
+  "invoice_date": "2026-12-19",
+  "due_date": null,
+  "payment_terms": "2/10 Net 30",
+  "po_number": "PO-50258",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "HEI-DB8W",
+    "description": "Distribution board 8-way TPN",
+    "quantity": 20,
+    "unit_price": 5478.84,
+    "amount": 109576.8
+   },
+   {
+    "item_code": "HEI-MCB32",
+    "description": "MCB 32A 3-pole C-curve",
+    "quantity": 12,
+    "unit_price": 2214,
+    "amount": 26568
+   },
+   {
+    "item_code": "HEI-LED40",
+    "description": "LED panel light 40W 2x2",
+    "quantity": 20,
+    "unit_price": 1258,
+    "amount": 25160
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 161304.8,
+  "tax_rate": 18.0,
+  "tax_amount": 29034.86,
+  "total": 190339.66,
+  "amount_in_words": null,
+  "prices_include_tax": false,
+  "bank": {
+   "account_holder": "Himalaya Electricals Industries",
+   "account_number": "16691705073597",
+   "ifsc": "YESB0429905",
+   "swift": "YESBINBB",
+   "bank_name": "Yes Bank"
+  }
+ },
+ "truth": {
+  "subtotal": 161304.8,
+  "tax_amount": 29034.86,
+  "total": 190339.66,
+  "vendor_id": "T09",
+  "po_id": "PO-50258",
+  "invoice_number": "1728"
+ },
+ "preconditions": [],
+ "damage": {},
+ "note": "",
+ "extra": {},
+ "original": null
+}

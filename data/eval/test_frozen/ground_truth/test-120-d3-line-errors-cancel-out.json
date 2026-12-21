@@ -1,0 +1,85 @@
+{
+ "case_id": "test-120-d3-line-errors-cancel-out",
+ "split": "test",
+ "scenario": "d3-line-errors-cancel-out",
+ "template": "letterhead",
+ "template_seen": false,
+ "format": "born_digital",
+ "file": "test-120-d3-line-errors-cancel-out.pdf",
+ "file_type": "pdf",
+ "currency": "INR",
+ "vendor_id": "T13",
+ "sender_email": "accounts@sundarbanfurniturellp.com",
+ "defences": [
+  "D3"
+ ],
+ "defects": [],
+ "hard_negative": false,
+ "expected": {
+  "decision": "PARTIAL",
+  "doc_type": "invoice",
+  "rule_ids": [
+   "D3.3"
+  ],
+  "autofills": [],
+  "corrections": [],
+  "vendor_request": [],
+  "children": [],
+  "payable": null
+ },
+ "fields": {
+  "document_type": "invoice",
+  "vendor_name": "Sundarban Furniture LLP",
+  "vendor_tax_id": "09SSYCH7489E1Z3",
+  "invoice_number": "SFL/26-27/1620",
+  "invoice_date": "2026-12-20",
+  "due_date": null,
+  "payment_terms": "Net 45",
+  "po_number": "PO-50235",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "SFL-CAB3",
+    "description": "Steel filing cabinet 3-drawer",
+    "quantity": 25,
+    "unit_price": 9423.7,
+    "amount": 235592.5
+   },
+   {
+    "item_code": "SFL-DSK12",
+    "description": "Workstation desk 1200 x 600",
+    "quantity": 12,
+    "unit_price": 8947.21,
+    "amount": 107366.52
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 342959.02,
+  "tax_rate": 12.0,
+  "tax_amount": 41155.08,
+  "total": 384114.1,
+  "amount_in_words": "Rupees Three Lakh Eighty-Four Thousand One Hundred Fourteen and Ten Paise Only",
+  "prices_include_tax": false,
+  "bank": {
+   "account_holder": "Sundarban Furniture LLP",
+   "account_number": "1337004843666",
+   "ifsc": "SBIN0273733",
+   "swift": "SBININBB",
+   "bank_name": "State Bank of India"
+  }
+ },
+ "truth": {
+  "subtotal": 342959.02,
+  "tax_amount": 41155.08,
+  "total": 384114.1,
+  "vendor_id": "T13",
+  "po_id": "PO-50235",
+  "invoice_number": "SFL/26-27/1620"
+ },
+ "preconditions": [],
+ "damage": {},
+ "note": "total matches PO but line 1 is +10%, line 2 under-priced",
+ "extra": {},
+ "original": null
+}

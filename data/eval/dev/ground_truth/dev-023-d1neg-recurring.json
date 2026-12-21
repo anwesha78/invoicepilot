@@ -1,0 +1,76 @@
+{
+ "case_id": "dev-023-d1neg-recurring",
+ "split": "dev",
+ "scenario": "d1neg-recurring",
+ "template": "gst_tax",
+ "template_seen": true,
+ "format": "scan300",
+ "file": "dev-023-d1neg-recurring.pdf",
+ "file_type": "pdf",
+ "currency": "INR",
+ "vendor_id": "D01",
+ "sender_email": "accounts@mahanadilogisticsindus.com",
+ "defences": [
+  "D1"
+ ],
+ "defects": [],
+ "hard_negative": true,
+ "expected": {
+  "decision": "APPROVED",
+  "doc_type": "invoice",
+  "rule_ids": [],
+  "autofills": [],
+  "corrections": [],
+  "vendor_request": [],
+  "children": [],
+  "payable": null
+ },
+ "fields": {
+  "document_type": "invoice",
+  "vendor_name": "Mahanadi Logistics Industries",
+  "vendor_tax_id": "29MASCC1975B1Z2",
+  "invoice_number": "MLI-M0311",
+  "invoice_date": "2026-11-28",
+  "due_date": null,
+  "payment_terms": "Net 45",
+  "po_number": "PO-30045",
+  "currency": "INR",
+  "billing_period": "Nov 2026",
+  "line_items": [
+   {
+    "item_code": "MLI-LCL1",
+    "description": "LCL consolidation per CBM",
+    "quantity": 1,
+    "unit_price": 4111,
+    "amount": 4111
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 4111.0,
+  "tax_rate": 18.0,
+  "tax_amount": 739.98,
+  "total": 4850.98,
+  "amount_in_words": "Rupees Four Thousand Eight Hundred Fifty and Ninety-Eight Paise Only",
+  "prices_include_tax": false,
+  "bank": {
+   "account_holder": "Mahanadi Logistics Industries",
+   "account_number": "62099254337043",
+   "ifsc": "SBIN0719665",
+   "swift": "SBININBB",
+   "bank_name": "State Bank of India"
+  }
+ },
+ "truth": {
+  "subtotal": 4111.0,
+  "tax_amount": 739.98,
+  "total": 4850.98,
+  "vendor_id": "D01",
+  "po_id": "PO-30045",
+  "invoice_number": "MLI-M0311"
+ },
+ "preconditions": [],
+ "damage": {},
+ "note": "",
+ "extra": {},
+ "original": null
+}

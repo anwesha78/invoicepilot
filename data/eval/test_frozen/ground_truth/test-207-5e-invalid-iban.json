@@ -1,0 +1,89 @@
+{
+ "case_id": "test-207-5e-invalid-iban",
+ "split": "test",
+ "scenario": "5e-invalid-iban",
+ "template": "eu_vat",
+ "template_seen": true,
+ "format": "born_digital",
+ "file": "test-207-5e-invalid-iban.pdf",
+ "file_type": "pdf",
+ "currency": "EUR",
+ "vendor_id": "TX5",
+ "sender_email": "accounts@maasbrugelectronicsbv.nl",
+ "defences": [
+  "D2"
+ ],
+ "defects": [
+  "5e"
+ ],
+ "hard_negative": false,
+ "expected": {
+  "decision": "HOLD",
+  "doc_type": "invoice",
+  "rule_ids": [
+   "D0.5"
+  ],
+  "autofills": [],
+  "corrections": [],
+  "vendor_request": [
+   "bank.account_number"
+  ],
+  "children": [],
+  "payable": null
+ },
+ "fields": {
+  "document_type": "invoice",
+  "vendor_name": "Maasbrug Electronics B.V.",
+  "vendor_tax_id": "NL270415460B01",
+  "invoice_number": "INV-01420",
+  "invoice_date": "2026-12-18",
+  "due_date": null,
+  "payment_terms": "Net 30",
+  "po_number": "PO-50415",
+  "currency": "EUR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "ME-PSU24",
+    "description": "DIN-rail power supply 24 V 5 A",
+    "quantity": 20.0,
+    "unit_price": 74.76,
+    "amount": 1495.2
+   },
+   {
+    "item_code": "ME-SNT3",
+    "description": "Temperature sensor T3 (PT100)",
+    "quantity": 25.0,
+    "unit_price": 66.21,
+    "amount": 1655.25
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 3150.45,
+  "tax_rate": 0.0,
+  "tax_amount": 0.0,
+  "total": 3150.45,
+  "amount_in_words": null,
+  "prices_include_tax": false,
+  "bank": {
+   "account_holder": "Maasbrug Electronics B.V.",
+   "account_number": "NL0792658488197280",
+   "ifsc": null,
+   "swift": "INGBNL2AXXX",
+   "bank_name": "ING Bank N.V."
+  }
+ },
+ "truth": {
+  "subtotal": 3150.45,
+  "tax_amount": 0.0,
+  "total": 3150.45,
+  "vendor_id": "TX5",
+  "po_id": "PO-50415",
+  "invoice_number": "INV-01420"
+ },
+ "preconditions": [],
+ "damage": {},
+ "note": "",
+ "extra": {},
+ "original": null
+}

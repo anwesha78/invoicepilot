@@ -1,0 +1,100 @@
+{
+ "case_id": "test-088-d2-account-reused",
+ "split": "test",
+ "scenario": "d2-account-reused",
+ "template": "gst_einvoice",
+ "template_seen": true,
+ "format": "scan300",
+ "file": "test-088-d2-account-reused.pdf",
+ "file_type": "pdf",
+ "currency": "INR",
+ "vendor_id": "T18",
+ "sender_email": "accounts@ellorafasteners.co.in",
+ "defences": [
+  "D2"
+ ],
+ "defects": [],
+ "hard_negative": false,
+ "expected": {
+  "decision": "HOLD",
+  "doc_type": "invoice",
+  "rule_ids": [
+   "D2.7",
+   "D2.1"
+  ],
+  "autofills": [],
+  "corrections": [],
+  "vendor_request": [],
+  "children": [],
+  "payable": null
+ },
+ "fields": {
+  "document_type": "invoice",
+  "vendor_name": "Ellora Fasteners Pvt Ltd",
+  "vendor_tax_id": "06EEDCK4843Y1Z9",
+  "invoice_number": "EFP-1440",
+  "invoice_date": "2026-12-19",
+  "due_date": null,
+  "payment_terms": "Net 45",
+  "po_number": "PO-50171",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "EFP-SS08",
+    "description": "Socket head cap screw M8 x 30 (box of 100)",
+    "quantity": 12.0,
+    "unit_price": 1148,
+    "amount": 13776.0
+   },
+   {
+    "item_code": "EFP-TR10",
+    "description": "Threaded rod M10 x 1 m",
+    "quantity": 50.0,
+    "unit_price": 184,
+    "amount": 9200.0
+   },
+   {
+    "item_code": "EFP-NT12",
+    "description": "Hex nut M12 grade 8 (box of 100)",
+    "quantity": 40.0,
+    "unit_price": 556,
+    "amount": 22240.0
+   },
+   {
+    "item_code": "EFP-WS12",
+    "description": "Flat washer 12 mm (box of 200)",
+    "quantity": 60.0,
+    "unit_price": 413,
+    "amount": 24780.0
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 69996.0,
+  "tax_rate": 18.0,
+  "tax_amount": 12599.28,
+  "total": 82595.28,
+  "amount_in_words": "Rupees Eighty-Two Thousand Five Hundred Ninety-Five and Twenty-Eight Paise Only",
+  "prices_include_tax": false,
+  "bank": {
+   "account_holder": "Ellora Fasteners Pvt Ltd",
+   "account_number": "4484918328180",
+   "ifsc": "HDFC0780499",
+   "swift": "SBININBB",
+   "bank_name": "HDFC Bank"
+  }
+ },
+ "truth": {
+  "subtotal": 69996.0,
+  "tax_amount": 12599.28,
+  "total": 82595.28,
+  "vendor_id": "T18",
+  "po_id": "PO-50171",
+  "invoice_number": "EFP-1440"
+ },
+ "preconditions": [],
+ "damage": {},
+ "note": "",
+ "extra": {},
+ "original": null
+}

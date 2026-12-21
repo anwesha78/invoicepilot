@@ -1,0 +1,83 @@
+{
+ "case_id": "test-065-d1neg-split-invoices-one-po",
+ "split": "test",
+ "scenario": "d1neg-split-invoices-one-po",
+ "template": "gst_bilingual",
+ "template_seen": true,
+ "format": "born_digital",
+ "file": "test-065-d1neg-split-invoices-one-po.pdf",
+ "file_type": "pdf",
+ "currency": "INR",
+ "vendor_id": "T06",
+ "sender_email": "accounts@ajantaofficesuppliesin.in",
+ "defences": [
+  "D1"
+ ],
+ "defects": [],
+ "hard_negative": true,
+ "expected": {
+  "decision": "APPROVED",
+  "doc_type": "invoice",
+  "rule_ids": [],
+  "autofills": [],
+  "corrections": [],
+  "vendor_request": [],
+  "children": [],
+  "payable": null
+ },
+ "fields": {
+  "document_type": "invoice",
+  "vendor_name": "Ajanta Office Supplies Industries",
+  "vendor_tax_id": "29AJCCY3585F1ZF",
+  "invoice_number": "1113",
+  "invoice_date": "2026-12-18",
+  "due_date": null,
+  "payment_terms": "Net 30",
+  "po_number": "PO-50134",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "AOS-T26A",
+    "description": "Toner cartridge 26A compatible",
+    "quantity": 25,
+    "unit_price": 3451,
+    "amount": 86275
+   },
+   {
+    "item_code": "AOS-NBA5",
+    "description": "Spiral notebook A5 200 pages",
+    "quantity": 100,
+    "unit_price": 82.82,
+    "amount": 8282.0
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 94557.0,
+  "tax_rate": 5.0,
+  "tax_amount": 4727.85,
+  "total": 99284.85,
+  "amount_in_words": "Rupees Ninety-Nine Thousand Two Hundred Eighty-Four and Eighty-Five Paise Only",
+  "prices_include_tax": false,
+  "bank": {
+   "account_holder": "Ajanta Office Supplies Industries",
+   "account_number": "85055133256662",
+   "ifsc": "UTIB0393618",
+   "swift": "AXISINBB",
+   "bank_name": "Axis Bank"
+  }
+ },
+ "truth": {
+  "subtotal": 94557.0,
+  "tax_amount": 4727.85,
+  "total": 99284.85,
+  "vendor_id": "T06",
+  "po_id": "PO-50134",
+  "invoice_number": "1113"
+ },
+ "preconditions": [],
+ "damage": {},
+ "note": "",
+ "extra": {},
+ "original": null
+}

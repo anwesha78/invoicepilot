@@ -1,0 +1,83 @@
+{
+ "case_id": "test-027-d4neg-clean-scan",
+ "split": "test",
+ "scenario": "d4neg-clean-scan",
+ "template": "utility",
+ "template_seen": true,
+ "format": "scan300",
+ "file": "test-027-d4neg-clean-scan.pdf",
+ "file_type": "pdf",
+ "currency": "INR",
+ "vendor_id": "T07",
+ "sender_email": "accounts@yamunafacility.in",
+ "defences": [
+  "D4"
+ ],
+ "defects": [],
+ "hard_negative": true,
+ "expected": {
+  "decision": "APPROVED",
+  "doc_type": "invoice",
+  "rule_ids": [],
+  "autofills": [],
+  "corrections": [],
+  "vendor_request": [],
+  "children": [],
+  "payable": null
+ },
+ "fields": {
+  "document_type": "invoice",
+  "vendor_name": "Yamuna Facility Pvt Ltd",
+  "vendor_tax_id": "23YVTCX6932J1ZT",
+  "invoice_number": "1320",
+  "invoice_date": "2026-12-18",
+  "due_date": null,
+  "payment_terms": "Net 15",
+  "po_number": "PO-50057",
+  "currency": "INR",
+  "billing_period": "Nov 2026",
+  "line_items": [
+   {
+    "item_code": "YFP-GRDN",
+    "description": "Landscaping and garden upkeep - monthly",
+    "quantity": 2.0,
+    "unit_price": 26198,
+    "amount": 52396.0
+   },
+   {
+    "item_code": "YFP-PST",
+    "description": "Pest control quarterly visit",
+    "quantity": 12.0,
+    "unit_price": 13292,
+    "amount": 159504.0
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 211900.0,
+  "tax_rate": 18.0,
+  "tax_amount": 38142.0,
+  "total": 250042.0,
+  "amount_in_words": null,
+  "prices_include_tax": false,
+  "bank": {
+   "account_holder": "Yamuna Facility Pvt Ltd",
+   "account_number": "74043349968642",
+   "ifsc": "ICIC0266857",
+   "swift": "ICICINBB",
+   "bank_name": "ICICI Bank"
+  }
+ },
+ "truth": {
+  "subtotal": 211900.0,
+  "tax_amount": 38142.0,
+  "total": 250042.0,
+  "vendor_id": "T07",
+  "po_id": "PO-50057",
+  "invoice_number": "1320"
+ },
+ "preconditions": [],
+ "damage": {},
+ "note": "",
+ "extra": {},
+ "original": null
+}

@@ -1,3 +1,5 @@
 amendment_id,po_id,line_no,field,old_value,new_value,approved_by,approved_date,reason
-AM-0101,PO-4792,1,unit_price,1840.0,1950.4,C-FC,2026-12-12,Steel surcharge Q4 approved by procurement
-AM-0102,PO-4513,2,qty,40,60,C-PO1,2026-12-06,Additional quantity for line 4 expansion
+AM-50252,PO-50252,1,unit_price,1284,1386.72,C-FC,2026-12-13,Raw material surcharge approved by procurement
+AM-50255,PO-50255,1,unit_price,2681,2895.48,C-FC,2026-12-13,Raw material surcharge approved by procurement
+AM-50258,PO-50258,1,unit_price,5073,5478.84,C-FC,2026-12-13,Raw material surcharge approved by procurement
+AM-30102,PO-30102,1,unit_price,42423,45816.84,C-FC,2026-12-13,Raw material surcharge approved by procurement

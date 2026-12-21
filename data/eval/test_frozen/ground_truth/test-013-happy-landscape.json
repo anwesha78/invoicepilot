@@ -1,0 +1,95 @@
+{
+ "case_id": "test-013-happy-landscape",
+ "split": "test",
+ "scenario": "happy-landscape",
+ "template": "gst_einvoice",
+ "template_seen": true,
+ "format": "landscape",
+ "file": "test-013-happy-landscape.pdf",
+ "file_type": "pdf",
+ "currency": "INR",
+ "vendor_id": "T02",
+ "sender_email": "accounts@vindhyasteelenterprise.co.in",
+ "defences": [],
+ "defects": [],
+ "hard_negative": false,
+ "expected": {
+  "decision": "APPROVED",
+  "doc_type": "invoice",
+  "rule_ids": [],
+  "autofills": [],
+  "corrections": [],
+  "vendor_request": [],
+  "children": [],
+  "payable": null
+ },
+ "fields": {
+  "document_type": "invoice",
+  "vendor_name": "Vindhya Steel Enterprises",
+  "vendor_tax_id": "29VNXCF6034V1ZX",
+  "invoice_number": "INV-01631",
+  "invoice_date": "2026-12-18",
+  "due_date": "2027-01-02",
+  "payment_terms": "Net 15",
+  "po_number": "PO-50026",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "VSE-ANG50",
+    "description": "MS angle 50x50x6 (per tonne)",
+    "quantity": 3.0,
+    "unit_price": 51262,
+    "amount": 153786.0
+   },
+   {
+    "item_code": "VSE-TMT12",
+    "description": "TMT bar Fe500D 12 mm (per tonne)",
+    "quantity": 3.0,
+    "unit_price": 64545,
+    "amount": 193635.0
+   },
+   {
+    "item_code": "VSE-MS08",
+    "description": "MS plate 8 mm (per tonne)",
+    "quantity": 5.0,
+    "unit_price": 54397,
+    "amount": 271985.0
+   },
+   {
+    "item_code": "VSE-CHN75",
+    "description": "MS channel 75x40 (per tonne)",
+    "quantity": 2.0,
+    "unit_price": 67630,
+    "amount": 135260.0
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 754666.0,
+  "tax_rate": 5.0,
+  "tax_amount": 37733.3,
+  "total": 792399.3,
+  "amount_in_words": "Rupees Seven Lakh Ninety-Two Thousand Three Hundred Ninety-Nine and Thirty Paise Only",
+  "prices_include_tax": false,
+  "bank": {
+   "account_holder": "Vindhya Steel Enterprises",
+   "account_number": "79095596738659",
+   "ifsc": "CNRB0669503",
+   "swift": "CNRBINBB",
+   "bank_name": "Canara Bank"
+  }
+ },
+ "truth": {
+  "subtotal": 754666.0,
+  "tax_amount": 37733.3,
+  "total": 792399.3,
+  "vendor_id": "T02",
+  "po_id": "PO-50026",
+  "invoice_number": "INV-01631"
+ },
+ "preconditions": [],
+ "damage": {},
+ "note": "landscape",
+ "extra": {},
+ "original": null
+}

@@ -1,0 +1,98 @@
+{
+ "case_id": "demo-014-d4-no-po-unique",
+ "split": "demo",
+ "scenario": "d4-no-po-unique",
+ "template": "gst_bilingual",
+ "template_seen": true,
+ "format": "photo",
+ "file": "demo-014-d4-no-po-unique.jpg",
+ "file_type": "jpg",
+ "currency": "INR",
+ "vendor_id": "M01",
+ "sender_email": "accounts@aravallielectronicsind.co.in",
+ "defences": [
+  "D4"
+ ],
+ "defects": [],
+ "hard_negative": false,
+ "expected": {
+  "decision": "APPROVED",
+  "doc_type": "invoice",
+  "rule_ids": [
+   "D4.7"
+  ],
+  "autofills": [
+   {
+    "field": "po_number",
+    "source": "po_finder",
+    "value": "PO-90031"
+   }
+  ],
+  "corrections": [],
+  "vendor_request": [],
+  "children": [],
+  "payable": null
+ },
+ "fields": {
+  "document_type": "invoice",
+  "vendor_name": "Aravalli Electronics Industries",
+  "vendor_tax_id": "29ABZCW7981J1ZU",
+  "invoice_number": "AEI1261",
+  "invoice_date": "2026-12-16",
+  "due_date": null,
+  "payment_terms": "2/10 Net 30",
+  "po_number": null,
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "AEI-HAR12",
+    "description": "Wiring harness 12-pin 1.5 m",
+    "quantity": 20.0,
+    "unit_price": 3566,
+    "amount": 71320.0
+   },
+   {
+    "item_code": "AEI-SNT3",
+    "description": "Temperature sensor T3 (PT100)",
+    "quantity": 12.0,
+    "unit_price": 5147,
+    "amount": 61764.0
+   },
+   {
+    "item_code": "AEI-PCB7A",
+    "description": "Controller PCB assembly rev 7A",
+    "quantity": 5.0,
+    "unit_price": 22009,
+    "amount": 110045.0
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 243129.0,
+  "tax_rate": 18.0,
+  "tax_amount": 43763.22,
+  "total": 286892.22,
+  "amount_in_words": "Rupees Two Lakh Eighty-Six Thousand Eight Hundred Ninety-Two and Twenty-Two Paise Only",
+  "prices_include_tax": false,
+  "bank": {
+   "account_holder": "Aravalli Electronics Industries",
+   "account_number": "45038483420199",
+   "ifsc": "CNRB0398257",
+   "swift": "CNRBINBB",
+   "bank_name": "Canara Bank"
+  }
+ },
+ "truth": {
+  "subtotal": 243129.0,
+  "tax_amount": 43763.22,
+  "total": 286892.22,
+  "vendor_id": "M01",
+  "po_id": "PO-90031",
+  "invoice_number": "AEI1261"
+ },
+ "preconditions": [],
+ "damage": {},
+ "note": "",
+ "extra": {},
+ "original": null
+}

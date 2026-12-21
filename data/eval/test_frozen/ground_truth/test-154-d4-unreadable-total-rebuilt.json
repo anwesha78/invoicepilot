@@ -1,0 +1,106 @@
+{
+ "case_id": "test-154-d4-unreadable-total-rebuilt",
+ "split": "test",
+ "scenario": "d4-unreadable-total-rebuilt",
+ "template": "minimal",
+ "template_seen": true,
+ "format": "scan300",
+ "file": "test-154-d4-unreadable-total-rebuilt.pdf",
+ "file_type": "pdf",
+ "currency": "INR",
+ "vendor_id": "T05",
+ "sender_email": "accounts@nilgiriutilitiesenterp.in",
+ "defences": [
+  "D4"
+ ],
+ "defects": [],
+ "hard_negative": false,
+ "expected": {
+  "decision": "APPROVED",
+  "doc_type": "invoice",
+  "rule_ids": [
+   "D4.5"
+  ],
+  "autofills": [
+   {
+    "field": "total",
+    "source": "computed"
+   }
+  ],
+  "corrections": [],
+  "vendor_request": [],
+  "children": [],
+  "payable": null
+ },
+ "fields": {
+  "document_type": "invoice",
+  "vendor_name": "Nilgiri Utilities Enterprises",
+  "vendor_tax_id": "29NAJCD8699W1ZJ",
+  "invoice_number": "NUE-1606",
+  "invoice_date": "2026-12-19",
+  "due_date": null,
+  "payment_terms": "Net 30",
+  "po_number": "PO-50315",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "NUE-BBND",
+    "description": "Leased line 200 Mbps - monthly rental",
+    "quantity": 6.0,
+    "unit_price": 32954,
+    "amount": 197724.0
+   },
+   {
+    "item_code": "NUE-WTR",
+    "description": "Treated water supply (per kL)",
+    "quantity": 500.0,
+    "unit_price": 67.65,
+    "amount": 33825.0
+   },
+   {
+    "item_code": "NUE-PWR",
+    "description": "Electricity supply - HT connection (per kWh)",
+    "quantity": 100.0,
+    "unit_price": 9.65,
+    "amount": 965.0
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 232514.0,
+  "tax_rate": 18.0,
+  "tax_amount": 41852.52,
+  "total": 274366.52,
+  "amount_in_words": null,
+  "prices_include_tax": false,
+  "bank": {
+   "account_holder": "Nilgiri Utilities Enterprises",
+   "account_number": "618207789598",
+   "ifsc": "YESB0939388",
+   "swift": "ICICINBB",
+   "bank_name": "Yes Bank"
+  }
+ },
+ "truth": {
+  "subtotal": 232514.0,
+  "tax_amount": 41852.52,
+  "total": 274366.52,
+  "vendor_id": "T05",
+  "po_id": "PO-50315",
+  "invoice_number": "NUE-1606"
+ },
+ "preconditions": [],
+ "damage": {
+  "kind": "blur",
+  "field": "total",
+  "box_px": [
+   2051,
+   1218,
+   2313,
+   1279
+  ]
+ },
+ "note": "",
+ "extra": {},
+ "original": null
+}

@@ -1,0 +1,90 @@
+{
+ "case_id": "dev-012-d4neg-clean-scan",
+ "split": "dev",
+ "scenario": "d4neg-clean-scan",
+ "template": "eu_vat",
+ "template_seen": true,
+ "format": "png",
+ "file": "dev-012-d4neg-clean-scan.png",
+ "file_type": "png",
+ "currency": "EUR",
+ "vendor_id": "DX2",
+ "sender_email": "accounts@bellecourelectronicssa.fr",
+ "defences": [
+  "D4"
+ ],
+ "defects": [],
+ "hard_negative": true,
+ "expected": {
+  "decision": "APPROVED",
+  "doc_type": "invoice",
+  "rule_ids": [],
+  "autofills": [],
+  "corrections": [],
+  "vendor_request": [],
+  "children": [],
+  "payable": null
+ },
+ "fields": {
+  "document_type": "invoice",
+  "vendor_name": "Bellecour Electronics SAS",
+  "vendor_tax_id": "FR34334230670",
+  "invoice_number": "INV-01603",
+  "invoice_date": "2026-12-15",
+  "due_date": null,
+  "payment_terms": "Net 30",
+  "po_number": "PO-30025",
+  "currency": "EUR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "BE-HAR12",
+    "description": "Wiring harness 12-pin 1.5 m",
+    "quantity": 20.0,
+    "unit_price": 38.37,
+    "amount": 767.4
+   },
+   {
+    "item_code": "BE-PSU24",
+    "description": "DIN-rail power supply 24 V 5 A",
+    "quantity": 20.0,
+    "unit_price": 69.02,
+    "amount": 1380.4
+   },
+   {
+    "item_code": "BE-PCB7A",
+    "description": "Controller PCB assembly rev 7A",
+    "quantity": 5.0,
+    "unit_price": 277.49,
+    "amount": 1387.45
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 3535.25,
+  "tax_rate": 0.0,
+  "tax_amount": 0.0,
+  "total": 3535.25,
+  "amount_in_words": null,
+  "prices_include_tax": false,
+  "bank": {
+   "account_holder": "Bellecour Electronics SAS",
+   "account_number": "FR4786066892838383899235259",
+   "ifsc": null,
+   "swift": "BNPAFRPPXXX",
+   "bank_name": "BNP Paribas"
+  }
+ },
+ "truth": {
+  "subtotal": 3535.25,
+  "tax_amount": 0.0,
+  "total": 3535.25,
+  "vendor_id": "DX2",
+  "po_id": "PO-30025",
+  "invoice_number": "INV-01603"
+ },
+ "preconditions": [],
+ "damage": {},
+ "note": "",
+ "extra": {},
+ "original": null
+}

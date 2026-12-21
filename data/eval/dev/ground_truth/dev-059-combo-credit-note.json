@@ -1,0 +1,82 @@
+{
+ "case_id": "dev-059-combo-credit-note",
+ "split": "dev",
+ "scenario": "combo-credit-note",
+ "template": "credit_note",
+ "template_seen": true,
+ "format": "born_digital",
+ "file": "dev-059-combo-credit-note.pdf",
+ "file_type": "pdf",
+ "currency": "INR",
+ "vendor_id": "D07",
+ "sender_email": "accounts@bhoomielectricalsindus.in",
+ "defences": [
+  "D3"
+ ],
+ "defects": [],
+ "hard_negative": false,
+ "expected": {
+  "decision": "APPROVED",
+  "doc_type": "credit_note",
+  "rule_ids": [],
+  "autofills": [],
+  "corrections": [],
+  "vendor_request": [],
+  "children": [],
+  "payable": null
+ },
+ "fields": {
+  "document_type": "credit_note",
+  "vendor_name": "Bhoomi Electricals Industries",
+  "vendor_tax_id": "07BVWCC8900C1ZB",
+  "invoice_number": "CN-543",
+  "invoice_date": "2026-12-20",
+  "due_date": null,
+  "payment_terms": "Net 45",
+  "po_number": "PO-30132",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "BEI-DB8W",
+    "description": "Return: Distribution board 8-way TPN",
+    "quantity": 2.0,
+    "unit_price": 5740,
+    "amount": 11480.0
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 11480.0,
+  "tax_rate": 18.0,
+  "tax_amount": 2066.4,
+  "total": 13546.4,
+  "amount_in_words": "Rupees Thirteen Thousand Five Hundred Forty-Six and Forty Paise Only",
+  "prices_include_tax": false,
+  "bank": {
+   "account_holder": "Bhoomi Electricals Industries",
+   "account_number": "76956090804628",
+   "ifsc": "HDFC0485640",
+   "swift": "HDFCINBB",
+   "bank_name": "HDFC Bank"
+  }
+ },
+ "truth": {
+  "subtotal": 11480.0,
+  "tax_amount": 2066.4,
+  "total": 13546.4,
+  "vendor_id": "D07",
+  "po_id": "PO-30132",
+  "invoice_number": "CN-543"
+ },
+ "preconditions": [],
+ "damage": {},
+ "note": "credit note against a paid invoice -> recorded as vendor credit, no payment",
+ "extra": {},
+ "original": {
+  "invoice_no": "1685",
+  "payment_ref": "UTR202675534148",
+  "paid_date": "2026-12-12",
+  "amount": 182583.76,
+  "vendor_id": "D07"
+ }
+}

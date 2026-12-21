@@ -1,0 +1,88 @@
+{
+ "case_id": "test-011-happy-plain",
+ "split": "test",
+ "scenario": "happy-plain",
+ "template": "corporate",
+ "template_seen": true,
+ "format": "jpg",
+ "file": "test-011-happy-plain.jpg",
+ "file_type": "jpg",
+ "currency": "INR",
+ "vendor_id": "T08",
+ "sender_email": "accounts@vasudhatooling.in",
+ "defences": [],
+ "defects": [],
+ "hard_negative": false,
+ "expected": {
+  "decision": "APPROVED",
+  "doc_type": "invoice",
+  "rule_ids": [],
+  "autofills": [],
+  "corrections": [],
+  "vendor_request": [],
+  "children": [],
+  "payable": null
+ },
+ "fields": {
+  "document_type": "invoice",
+  "vendor_name": "Vasudha Tooling Pvt Ltd",
+  "vendor_tax_id": "19VBNCL4865B1ZL",
+  "invoice_number": "1667",
+  "invoice_date": "2026-12-17",
+  "due_date": null,
+  "payment_terms": "Net 30",
+  "po_number": "PO-50023",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "VTP-TAPM8",
+    "description": "Machine tap M8 (set of 3)",
+    "quantity": 8.0,
+    "unit_price": 1551,
+    "amount": 12408.0
+   },
+   {
+    "item_code": "VTP-DRL10",
+    "description": "Carbide drill 10 mm",
+    "quantity": 12.0,
+    "unit_price": 2873,
+    "amount": 34476.0
+   },
+   {
+    "item_code": "VTP-INS4",
+    "description": "Turning insert CNMG (box of 10)",
+    "quantity": 5.0,
+    "unit_price": 4589,
+    "amount": 22945.0
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 69829.0,
+  "tax_rate": 18.0,
+  "tax_amount": 12569.22,
+  "total": 82398.22,
+  "amount_in_words": "Rupees Eighty-Two Thousand Three Hundred Ninety-Eight and Twenty-Two Paise Only",
+  "prices_include_tax": false,
+  "bank": {
+   "account_holder": "Vasudha Tooling Pvt Ltd",
+   "account_number": "188469467856",
+   "ifsc": "SBIN0652802",
+   "swift": "SBININBB",
+   "bank_name": "State Bank of India"
+  }
+ },
+ "truth": {
+  "subtotal": 69829.0,
+  "tax_amount": 12569.22,
+  "total": 82398.22,
+  "vendor_id": "T08",
+  "po_id": "PO-50023",
+  "invoice_number": "1667"
+ },
+ "preconditions": [],
+ "damage": {},
+ "note": "plain",
+ "extra": {},
+ "original": null
+}

@@ -1,0 +1,92 @@
+{
+ "case_id": "demo-011-d3-unit-price-raised",
+ "split": "demo",
+ "scenario": "d3-unit-price-raised",
+ "template": "corporate",
+ "template_seen": true,
+ "format": "png",
+ "file": "demo-011-d3-unit-price-raised.png",
+ "file_type": "png",
+ "currency": "INR",
+ "vendor_id": "M01",
+ "sender_email": "accounts@aravallielectronicsind.co.in",
+ "defences": [
+  "D3"
+ ],
+ "defects": [],
+ "hard_negative": false,
+ "expected": {
+  "decision": "PARTIAL",
+  "doc_type": "invoice",
+  "rule_ids": [
+   "D3.3"
+  ],
+  "autofills": [],
+  "corrections": [],
+  "vendor_request": [],
+  "children": [],
+  "payable": 154754.64
+ },
+ "fields": {
+  "document_type": "invoice",
+  "vendor_name": "Aravalli Electronics Industries",
+  "vendor_tax_id": "29ABZCW7981J1ZU",
+  "invoice_number": "AEI-1260",
+  "invoice_date": "2026-12-20",
+  "due_date": null,
+  "payment_terms": "2/10 Net 30",
+  "po_number": "PO-90024",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "AEI-SNT3",
+    "description": "Temperature sensor T3 (PT100)",
+    "quantity": 10,
+    "unit_price": 5147,
+    "amount": 51470
+   },
+   {
+    "item_code": "AEI-PCB7A",
+    "description": "Controller PCB assembly rev 7A",
+    "quantity": 2,
+    "unit_price": 23329.54,
+    "amount": 46659.08
+   },
+   {
+    "item_code": "AEI-HAR12",
+    "description": "Wiring harness 12-pin 1.5 m",
+    "quantity": 10,
+    "unit_price": 3566,
+    "amount": 35660
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 133789.08,
+  "tax_rate": 18.0,
+  "tax_amount": 24082.03,
+  "total": 157871.11,
+  "amount_in_words": "Rupees One Lakh Fifty-Seven Thousand Eight Hundred Seventy-One and Eleven Paise Only",
+  "prices_include_tax": false,
+  "bank": {
+   "account_holder": "Aravalli Electronics Industries",
+   "account_number": "45038483420199",
+   "ifsc": "CNRB0398257",
+   "swift": "CNRBINBB",
+   "bank_name": "Canara Bank"
+  }
+ },
+ "truth": {
+  "subtotal": 133789.08,
+  "tax_amount": 24082.03,
+  "total": 157871.11,
+  "vendor_id": "M01",
+  "po_id": "PO-90024",
+  "invoice_number": "AEI-1260"
+ },
+ "preconditions": [],
+ "damage": {},
+ "note": "",
+ "extra": {},
+ "original": null
+}

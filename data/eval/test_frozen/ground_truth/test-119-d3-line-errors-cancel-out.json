@@ -1,0 +1,85 @@
+{
+ "case_id": "test-119-d3-line-errors-cancel-out",
+ "split": "test",
+ "scenario": "d3-line-errors-cancel-out",
+ "template": "freelancer",
+ "template_seen": false,
+ "format": "born_digital",
+ "file": "test-119-d3-line-errors-cancel-out.pdf",
+ "file_type": "pdf",
+ "currency": "INR",
+ "vendor_id": "TF1",
+ "sender_email": "accounts@mirakulkarnidesignstud.in",
+ "defences": [
+  "D3"
+ ],
+ "defects": [],
+ "hard_negative": false,
+ "expected": {
+  "decision": "PARTIAL",
+  "doc_type": "invoice",
+  "rule_ids": [
+   "D3.3"
+  ],
+  "autofills": [],
+  "corrections": [],
+  "vendor_request": [],
+  "children": [],
+  "payable": null
+ },
+ "fields": {
+  "document_type": "invoice",
+  "vendor_name": "Mira Kulkarni Design Studio",
+  "vendor_tax_id": "08MPCCA1341Y1ZY",
+  "invoice_number": "INV-01626",
+  "invoice_date": "2026-12-18",
+  "due_date": null,
+  "payment_terms": "Net 45",
+  "po_number": "PO-50233",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "MKD-AMCM",
+    "description": "IT support AMC - monthly fee (50 seats)",
+    "quantity": 2,
+    "unit_price": 79696.1,
+    "amount": 159392.2
+   },
+   {
+    "item_code": "MKD-LAPR",
+    "description": "Laptop refurbishment service",
+    "quantity": 8,
+    "unit_price": 1532.72,
+    "amount": 12261.76
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 171653.96,
+  "tax_rate": 18.0,
+  "tax_amount": 30897.71,
+  "total": 202551.67,
+  "amount_in_words": null,
+  "prices_include_tax": false,
+  "bank": {
+   "account_holder": "Mira Kulkarni Design Studio",
+   "account_number": "73077560557415",
+   "ifsc": "ICIC0810205",
+   "swift": "ICICINBB",
+   "bank_name": "ICICI Bank"
+  }
+ },
+ "truth": {
+  "subtotal": 171653.96,
+  "tax_amount": 30897.71,
+  "total": 202551.67,
+  "vendor_id": "TF1",
+  "po_id": "PO-50233",
+  "invoice_number": "INV-01626"
+ },
+ "preconditions": [],
+ "damage": {},
+ "note": "total matches PO but line 1 is +10%, line 2 under-priced",
+ "extra": {},
+ "original": null
+}

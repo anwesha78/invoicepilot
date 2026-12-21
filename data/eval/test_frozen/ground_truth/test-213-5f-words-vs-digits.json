@@ -1,0 +1,89 @@
+{
+ "case_id": "test-213-5f-words-vs-digits",
+ "split": "test",
+ "scenario": "5f-words-vs-digits",
+ "template": "letterhead",
+ "template_seen": false,
+ "format": "born_digital",
+ "file": "test-213-5f-words-vs-digits.pdf",
+ "file_type": "pdf",
+ "currency": "INR",
+ "vendor_id": "T03",
+ "sender_email": "accounts@saraswatipackagingente.in",
+ "defences": [
+  "D4"
+ ],
+ "defects": [
+  "5f"
+ ],
+ "hard_negative": false,
+ "expected": {
+  "decision": "HOLD",
+  "doc_type": "invoice",
+  "rule_ids": [
+   "D0.6"
+  ],
+  "autofills": [],
+  "corrections": [],
+  "vendor_request": [
+   "corrected_invoice"
+  ],
+  "children": [],
+  "payable": null
+ },
+ "fields": {
+  "document_type": "invoice",
+  "vendor_name": "Saraswati Packaging Enterprises",
+  "vendor_tax_id": "29SDQCG3808A1ZY",
+  "invoice_number": "INV-01140",
+  "invoice_date": "2026-12-17",
+  "due_date": null,
+  "payment_terms": "Net 15",
+  "po_number": "PO-50428",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "SPE-BW01",
+    "description": "Bubble wrap roll 1 m x 100 m",
+    "quantity": 25.0,
+    "unit_price": 1742,
+    "amount": 43550.0
+   },
+   {
+    "item_code": "SPE-CB5P",
+    "description": "Corrugated box 5-ply 18x12x12 in",
+    "quantity": 100.0,
+    "unit_price": 41.48,
+    "amount": 4148.0
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 47698.0,
+  "tax_rate": 18.0,
+  "tax_amount": 8585.64,
+  "total": 56283.64,
+  "amount_in_words": "Rupees Five Thousand Six Hundred Twenty-Eight and Thirty-Six Paise Only",
+  "prices_include_tax": false,
+  "bank": {
+   "account_holder": "Saraswati Packaging Enterprises",
+   "account_number": "27019263910088",
+   "ifsc": "PUNB0565132",
+   "swift": "PUNBINBB",
+   "bank_name": "Punjab National Bank"
+  }
+ },
+ "truth": {
+  "subtotal": 47698.0,
+  "tax_amount": 8585.64,
+  "total": 56283.64,
+  "vendor_id": "T03",
+  "po_id": "PO-50428",
+  "invoice_number": "INV-01140"
+ },
+ "preconditions": [],
+ "damage": {},
+ "note": "",
+ "extra": {},
+ "original": null
+}

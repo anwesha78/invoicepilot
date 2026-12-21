@@ -1,0 +1,83 @@
+{
+ "case_id": "test-066-d1neg-split-invoices-one-po",
+ "split": "test",
+ "scenario": "d1neg-split-invoices-one-po",
+ "template": "eu_vat",
+ "template_seen": true,
+ "format": "scan300",
+ "file": "test-066-d1neg-split-invoices-one-po.pdf",
+ "file_type": "pdf",
+ "currency": "EUR",
+ "vendor_id": "TX1",
+ "sender_email": "accounts@harzfeldmaschinenbaugm.de",
+ "defences": [
+  "D1"
+ ],
+ "defects": [],
+ "hard_negative": true,
+ "expected": {
+  "decision": "APPROVED",
+  "doc_type": "invoice",
+  "rule_ids": [],
+  "autofills": [],
+  "corrections": [],
+  "vendor_request": [],
+  "children": [],
+  "payable": null
+ },
+ "fields": {
+  "document_type": "invoice",
+  "vendor_name": "Harzfeld Maschinenbau GmbH",
+  "vendor_tax_id": "DE543099984",
+  "invoice_number": "INV-01638",
+  "invoice_date": "2026-12-18",
+  "due_date": null,
+  "payment_terms": "Net 45",
+  "po_number": "PO-50135",
+  "currency": "EUR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "HM-CPL3",
+    "description": "Flexible coupling size 3",
+    "quantity": 5,
+    "unit_price": 120.34,
+    "amount": 601.7
+   },
+   {
+    "item_code": "HM-SB2210",
+    "description": "Spindle bearing assembly SB-2210",
+    "quantity": 10,
+    "unit_price": 1836.88,
+    "amount": 18368.8
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 18970.5,
+  "tax_rate": 19.0,
+  "tax_amount": 3604.39,
+  "total": 22574.89,
+  "amount_in_words": null,
+  "prices_include_tax": false,
+  "bank": {
+   "account_holder": "Harzfeld Maschinenbau GmbH",
+   "account_number": "DE26140965451455414554",
+   "ifsc": null,
+   "swift": "COBADEFFXXX",
+   "bank_name": "Commerzbank AG"
+  }
+ },
+ "truth": {
+  "subtotal": 18970.5,
+  "tax_amount": 3604.39,
+  "total": 22574.89,
+  "vendor_id": "TX1",
+  "po_id": "PO-50135",
+  "invoice_number": "INV-01638"
+ },
+ "preconditions": [],
+ "damage": {},
+ "note": "",
+ "extra": {},
+ "original": null
+}

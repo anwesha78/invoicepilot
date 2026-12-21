@@ -1,0 +1,97 @@
+{
+ "case_id": "test-114-d3-unagreed-fee",
+ "split": "test",
+ "scenario": "d3-unagreed-fee",
+ "template": "eu_vat",
+ "template_seen": true,
+ "format": "scan300",
+ "file": "test-114-d3-unagreed-fee.pdf",
+ "file_type": "pdf",
+ "currency": "EUR",
+ "vendor_id": "TX1",
+ "sender_email": "accounts@harzfeldmaschinenbaugm.de",
+ "defences": [
+  "D3"
+ ],
+ "defects": [],
+ "hard_negative": false,
+ "expected": {
+  "decision": "PARTIAL",
+  "doc_type": "invoice",
+  "rule_ids": [
+   "D3.5"
+  ],
+  "autofills": [],
+  "corrections": [],
+  "vendor_request": [],
+  "children": [],
+  "payable": 53267.9
+ },
+ "fields": {
+  "document_type": "invoice",
+  "vendor_name": "Harzfeld Maschinenbau GmbH",
+  "vendor_tax_id": "DE543099984",
+  "invoice_number": "1644",
+  "invoice_date": "2026-12-19",
+  "due_date": null,
+  "payment_terms": "Net 45",
+  "po_number": "PO-50224",
+  "currency": "EUR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "HM-GR118",
+    "description": "Helical gear module 2.5, 118 T",
+    "quantity": 10.0,
+    "unit_price": 724.49,
+    "amount": 7244.9
+   },
+   {
+    "item_code": "HM-LG40",
+    "description": "Linear guide rail 40 mm x 1 m",
+    "quantity": 2.0,
+    "unit_price": 390.22,
+    "amount": 780.44
+   },
+   {
+    "item_code": "HM-SB2210",
+    "description": "Spindle bearing assembly SB-2210",
+    "quantity": 20.0,
+    "unit_price": 1836.88,
+    "amount": 36737.6
+   }
+  ],
+  "extra_charges": [
+   {
+    "description": "Documentation charges",
+    "amount": 5.0
+   }
+  ],
+  "subtotal": 44767.94,
+  "tax_rate": 19.0,
+  "tax_amount": 8505.91,
+  "total": 53273.85,
+  "amount_in_words": null,
+  "prices_include_tax": false,
+  "bank": {
+   "account_holder": "Harzfeld Maschinenbau GmbH",
+   "account_number": "DE26140965451455414554",
+   "ifsc": null,
+   "swift": "COBADEFFXXX",
+   "bank_name": "Commerzbank AG"
+  }
+ },
+ "truth": {
+  "subtotal": 44767.94,
+  "tax_amount": 8505.91,
+  "total": 53273.85,
+  "vendor_id": "TX1",
+  "po_id": "PO-50224",
+  "invoice_number": "1644"
+ },
+ "preconditions": [],
+ "damage": {},
+ "note": "",
+ "extra": {},
+ "original": null
+}

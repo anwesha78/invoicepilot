@@ -1,0 +1,102 @@
+{
+ "case_id": "test-162-combo-po-typo-plus-overbilling",
+ "split": "test",
+ "scenario": "combo-po-typo-plus-overbilling",
+ "template": "eu_vat",
+ "template_seen": true,
+ "format": "born_digital",
+ "file": "test-162-combo-po-typo-plus-overbilling.pdf",
+ "file_type": "pdf",
+ "currency": "EUR",
+ "vendor_id": "TX2",
+ "sender_email": "accounts@rhonelecelectronicssas.fr",
+ "defences": [
+  "D3",
+  "D4"
+ ],
+ "defects": [
+  "5d"
+ ],
+ "hard_negative": false,
+ "expected": {
+  "decision": "PARTIAL",
+  "doc_type": "invoice",
+  "rule_ids": [
+   "D4.6",
+   "D3.2"
+  ],
+  "autofills": [],
+  "corrections": [
+   {
+    "field": "po_number",
+    "from": "PO-50323",
+    "to": "PO-50332"
+   }
+  ],
+  "vendor_request": [],
+  "children": [],
+  "payable": null
+ },
+ "fields": {
+  "document_type": "invoice",
+  "vendor_name": "Rhonelec Electronics SAS",
+  "vendor_tax_id": "FR56119351189",
+  "invoice_number": "1389",
+  "invoice_date": "2026-12-17",
+  "due_date": null,
+  "payment_terms": "Net 30",
+  "po_number": "PO-50323",
+  "currency": "EUR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "RE-PSU24",
+    "description": "DIN-rail power supply 24 V 5 A",
+    "quantity": 2.0,
+    "unit_price": 65.08,
+    "amount": 130.16
+   },
+   {
+    "item_code": "RE-SNT3",
+    "description": "Temperature sensor T3 (PT100)",
+    "quantity": 2.0,
+    "unit_price": 53.12,
+    "amount": 106.24
+   },
+   {
+    "item_code": "RE-HAR12",
+    "description": "Wiring harness 12-pin 1.5 m",
+    "quantity": 25.0,
+    "unit_price": 36.35,
+    "amount": 908.75
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 1145.15,
+  "tax_rate": 0.0,
+  "tax_amount": 0.0,
+  "total": 1145.15,
+  "amount_in_words": null,
+  "prices_include_tax": false,
+  "bank": {
+   "account_holder": "Rhonelec Electronics SAS",
+   "account_number": "FR512742509486479330",
+   "ifsc": null,
+   "swift": "BNPAXXXX",
+   "bank_name": "BNP Paribas"
+  }
+ },
+ "truth": {
+  "subtotal": 1145.15,
+  "tax_amount": 0.0,
+  "total": 1145.15,
+  "vendor_id": "TX2",
+  "po_id": "PO-50332",
+  "invoice_number": "1389"
+ },
+ "preconditions": [],
+ "damage": {},
+ "note": "",
+ "extra": {},
+ "original": null
+}

@@ -6,17 +6,63 @@ C-WH,warehouse,Suresh Patil,warehouse,+91 80 4100 2204,
 C-PO1,po_owner,Arjun Kulkarni,po.arjun,+91 80 4100 2211,
 C-PO2,po_owner,Neha Bhatt,po.neha,+91 80 4100 2212,
 C-PO3,po_owner,Farhan Qureshi,po.farhan,+91 80 4100 2213,
-C-V001,vendor,"Anil (Accounts, Kestrel)",vendor.v001,+91 83119 92005,V001
-C-V002,vendor,"Priya (Accounts, Saraswati)",vendor.v002,+91 72757 39069,V002
-C-V003,vendor,"Rahul (Accounts, Nilgiri)",vendor.v003,+91 85716 32766,V003
-C-V004,vendor,"Sneha (Accounts, Deccan)",vendor.v004,+91 78171 39237,V004
-C-V005,vendor,"Karthik (Accounts, Brahmaputra)",vendor.v005,+91 76158 21094,V005
-C-V006,vendor,"Divya (Accounts, Vindhya)",vendor.v006,+91 76494 76682,V006
-C-V007,vendor,"Mohit (Accounts, Konark)",vendor.v007,+91 85660 75134,V007
-C-V008,vendor,"Lena (Accounts, Malabar)",vendor.v008,+91 95847 65680,V008
-C-V009,vendor,"Claire (Accounts, Aravalli)",vendor.v009,+91 85941 27898,V009
-C-V010,vendor,"Daniel (Accounts, Himalaya)",vendor.v010,+91 85761 95244,V010
-C-V011,vendor,"Ruth (Accounts, Nordhafen)",vendor.v011,+49 778 1673392,V011
-C-V012,vendor,"Omar (Accounts, Lumiere)",vendor.v012,+33 973 5174919,V012
-C-V013,vendor,"Ishaan (Accounts, Harbor)",vendor.v013,+1 374 9347851,V013
-C-V014,vendor,"Tara (Accounts, Tamsin)",vendor.v014,+44 293 5002207,V014
+C-T01,vendor,"Accounts team, Amrit IT Services Pvt Ltd",vendor.t01,+91 71815 52786,T01
+C-T02,vendor,"Accounts team, Vindhya Steel Enterprises",vendor.t02,+91 70404 85436,T02
+C-T03,vendor,"Accounts team, Saraswati Packaging Enterprises",vendor.t03,+91 75436 56819,T03
+C-T04,vendor,"Accounts team, Tungabhadra Lab Instruments Industries",vendor.t04,+91 96927 89745,T04
+C-T05,vendor,"Accounts team, Nilgiri Utilities Enterprises",vendor.t05,+91 73852 78782,T05
+C-T06,vendor,"Accounts team, Ajanta Office Supplies Industries",vendor.t06,+91 71130 75373,T06
+C-T07,vendor,"Accounts team, Yamuna Facility Pvt Ltd",vendor.t07,+91 78292 43980,T07
+C-T08,vendor,"Accounts team, Vasudha Tooling Pvt Ltd",vendor.t08,+91 76671 57449,T08
+C-T09,vendor,"Accounts team, Himalaya Electricals Industries",vendor.t09,+91 70344 41781,T09
+C-T10,vendor,"Accounts team, Meghdoot Valves Private Limited",vendor.t10,+91 94417 82902,T10
+C-T11,vendor,"Accounts team, Gomti HVAC Enterprises",vendor.t11,+91 99183 25118,T11
+C-T12,vendor,"Accounts team, Hampi Fasteners Enterprises",vendor.t12,+91 71716 41464,T12
+C-T13,vendor,"Accounts team, Sundarban Furniture LLP",vendor.t13,+91 90859 44199,T13
+C-T14,vendor,"Accounts team, Ganga Packaging Industries",vendor.t14,+91 81171 11310,T14
+C-T15,vendor,"Accounts team, Nandi Packaging Traders",vendor.t15,+91 84774 60444,T15
+C-T16,vendor,"Accounts team, Brahmaputra Safety Private Limited",vendor.t16,+91 91466 45347,T16
+C-T17,vendor,"Accounts team, Prithvi Printing Pvt Ltd",vendor.t17,+91 71978 13724,T17
+C-T18,vendor,"Accounts team, Ellora Fasteners Pvt Ltd",vendor.t18,+91 89171 97649,T18
+C-TF1,vendor,"Accounts team, Mira Kulkarni Design Studio",vendor.tf1,+91 85868 70811,TF1
+C-TF2,vendor,"Accounts team, Arnav Sethi Design Studio",vendor.tf2,+91 70413 78252,TF2
+C-TX1,vendor,"Accounts team, Harzfeld Maschinenbau GmbH",vendor.tx1,+49 343 3899463,TX1
+C-TX2,vendor,"Accounts team, Rhonelec Electronics SAS",vendor.tx2,+33 800 5694126,TX2
+C-TX3,vendor,"Accounts team, Blue Mesa Analytics Inc.",vendor.tx3,+1 127 2446171,TX3
+C-TX4,vendor,"Accounts team, Tamsin & Hale Valves Ltd",vendor.tx4,+44 463 7412432,TX4
+C-TX5,vendor,"Accounts team, Maasbrug Electronics B.V.",vendor.tx5,+31 635 4885720,TX5
+C-TX6,vendor,"Accounts team, Prairie Line Analytics Inc.",vendor.tx6,+1 746 1682929,TX6
+C-TX5D,vendor,"Accounts team, Maasbrug Electronics B.V. (Unit 2)",vendor.tx5d,+31 635 4885720,TX5D
+C-TX3D,vendor,"Accounts team, Blue Mesa Analytics Inc. (Unit 2)",vendor.tx3d,+1 127 2446171,TX3D
+C-D01,vendor,"Accounts team, Mahanadi Logistics Industries",vendor.d01,+91 70896 70808,D01
+C-D02,vendor,"Accounts team, Tirupati HVAC Ltd",vendor.d02,+91 82210 48129,D02
+C-D03,vendor,"Accounts team, Vaigai Safety Traders",vendor.d03,+91 70161 70940,D03
+C-D04,vendor,"Accounts team, Pamba Fasteners LLP",vendor.d04,+91 78109 89997,D04
+C-D05,vendor,"Accounts team, Krishna Packaging Ltd",vendor.d05,+91 76803 60883,D05
+C-D06,vendor,"Accounts team, Kanchan Fasteners Private Limited",vendor.d06,+91 72375 63926,D06
+C-D07,vendor,"Accounts team, Bhoomi Electricals Industries",vendor.d07,+91 74174 19864,D07
+C-D08,vendor,"Accounts team, Godavari Packaging Enterprises",vendor.d08,+91 99852 86146,D08
+C-D09,vendor,"Accounts team, Chilika Furniture Ltd",vendor.d09,+91 91552 75314,D09
+C-D10,vendor,"Accounts team, Trivikram Lab Instruments Traders",vendor.d10,+91 85788 51336,D10
+C-D11,vendor,"Accounts team, Tapti Packaging Industries",vendor.d11,+91 90755 58324,D11
+C-D12,vendor,"Accounts team, Lohit Chemicals Ltd",vendor.d12,+91 98106 59388,D12
+C-D13,vendor,"Accounts team, Shubh Steel LLP",vendor.d13,+91 85129 38612,D13
+C-D14,vendor,"Accounts team, Deccan Fasteners Industries",vendor.d14,+91 76411 28500,D14
+C-DX1,vendor,"Accounts team, Nordhafen Maschinenbau GmbH",vendor.dx1,+49 259 4812778,DX1
+C-DX2,vendor,"Accounts team, Bellecour Electronics SAS",vendor.dx2,+33 235 2478817,DX2
+C-DX3,vendor,"Accounts team, Harbor Point Analytics Inc.",vendor.dx3,+1 614 4171016,DX3
+C-DX4,vendor,"Accounts team, Ashby Crane Valves Ltd",vendor.dx4,+44 964 4359989,DX4
+C-D14D,vendor,"Accounts team, Deccan Fasteners Industries (Unit 2)",vendor.d14d,+91 76411 28500,D14D
+C-M01,vendor,"Accounts team, Aravalli Electronics Industries",vendor.m01,+91 94797 42193,M01
+C-M02,vendor,"Accounts team, Garuda Fasteners Traders",vendor.m02,+91 95424 10398,M02
+C-M03,vendor,"Accounts team, Brahmaputra Packaging Enterprises",vendor.m03,+91 99847 46926,M03
+C-M04,vendor,"Accounts team, Malabar IT Services Enterprises",vendor.m04,+91 97864 91928,M04
+C-M05,vendor,"Accounts team, Kestrel Electricals Ltd",vendor.m05,+91 77792 24776,M05
+C-M06,vendor,"Accounts team, Sahyadri Logistics Pvt Ltd",vendor.m06,+91 73277 64331,M06
+C-M07,vendor,"Accounts team, Konark Facility Private Limited",vendor.m07,+91 82439 41517,M07
+C-M08,vendor,"Accounts team, Suryoday Tooling Industries",vendor.m08,+91 81886 67774,M08
+C-M09,vendor,"Accounts team, Kosi Packaging Enterprises",vendor.m09,+91 75653 81259,M09
+C-M10,vendor,"Accounts team, Kaveri Lab Instruments LLP",vendor.m10,+91 93736 87335,M10
+C-MX1,vendor,"Accounts team, Elbwerk Maschinenbau GmbH",vendor.mx1,+49 834 3969814,MX1
+C-MX2,vendor,"Accounts team, Granite Peak Analytics Inc.",vendor.mx2,+1 521 5015525,MX2
+C-MX3,vendor,"Accounts team, Calder Vale Valves Ltd",vendor.mx3,+44 763 8898566,MX3

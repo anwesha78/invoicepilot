@@ -1,0 +1,96 @@
+{
+ "case_id": "test-211-5e-invalid-iban",
+ "split": "test",
+ "scenario": "5e-invalid-iban",
+ "template": "eu_vat",
+ "template_seen": true,
+ "format": "born_digital",
+ "file": "test-211-5e-invalid-iban.pdf",
+ "file_type": "pdf",
+ "currency": "EUR",
+ "vendor_id": "TX2",
+ "sender_email": "accounts@rhonelecelectronicssas.fr",
+ "defences": [
+  "D2"
+ ],
+ "defects": [
+  "5e"
+ ],
+ "hard_negative": false,
+ "expected": {
+  "decision": "HOLD",
+  "doc_type": "invoice",
+  "rule_ids": [
+   "D0.5"
+  ],
+  "autofills": [],
+  "corrections": [],
+  "vendor_request": [
+   "bank.account_number"
+  ],
+  "children": [],
+  "payable": null
+ },
+ "fields": {
+  "document_type": "invoice",
+  "vendor_name": "Rhonelec Electronics SAS",
+  "vendor_tax_id": "FR56119351189",
+  "invoice_number": "RE-1396",
+  "invoice_date": "2026-12-19",
+  "due_date": null,
+  "payment_terms": "Net 30",
+  "po_number": "PO-50423",
+  "currency": "EUR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "RE-HAR12",
+    "description": "Wiring harness 12-pin 1.5 m",
+    "quantity": 4.0,
+    "unit_price": 36.35,
+    "amount": 145.4
+   },
+   {
+    "item_code": "RE-PSU24",
+    "description": "DIN-rail power supply 24 V 5 A",
+    "quantity": 2.0,
+    "unit_price": 65.08,
+    "amount": 130.16
+   },
+   {
+    "item_code": "RE-SNT3",
+    "description": "Temperature sensor T3 (PT100)",
+    "quantity": 2.0,
+    "unit_price": 53.12,
+    "amount": 106.24
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 381.8,
+  "tax_rate": 0.0,
+  "tax_amount": 0.0,
+  "total": 381.8,
+  "amount_in_words": null,
+  "prices_include_tax": false,
+  "bank": {
+   "account_holder": "Rhonelec Electronics SAS",
+   "account_number": "FR512742509486479333",
+   "ifsc": null,
+   "swift": "BNPAXXXX",
+   "bank_name": "BNP Paribas"
+  }
+ },
+ "truth": {
+  "subtotal": 381.8,
+  "tax_amount": 0.0,
+  "total": 381.8,
+  "vendor_id": "TX2",
+  "po_id": "PO-50423",
+  "invoice_number": "RE-1396"
+ },
+ "preconditions": [],
+ "damage": {},
+ "note": "",
+ "extra": {},
+ "original": null
+}

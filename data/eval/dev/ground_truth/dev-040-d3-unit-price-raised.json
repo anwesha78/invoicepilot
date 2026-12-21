@@ -1,0 +1,92 @@
+{
+ "case_id": "dev-040-d3-unit-price-raised",
+ "split": "dev",
+ "scenario": "d3-unit-price-raised",
+ "template": "minimal",
+ "template_seen": true,
+ "format": "png",
+ "file": "dev-040-d3-unit-price-raised.png",
+ "file_type": "png",
+ "currency": "INR",
+ "vendor_id": "D10",
+ "sender_email": "accounts@trivikramlabinstrument.in",
+ "defences": [
+  "D3"
+ ],
+ "defects": [],
+ "hard_negative": false,
+ "expected": {
+  "decision": "PARTIAL",
+  "doc_type": "invoice",
+  "rule_ids": [
+   "D3.3"
+  ],
+  "autofills": [],
+  "corrections": [],
+  "vendor_request": [],
+  "children": [],
+  "payable": 560062.22
+ },
+ "fields": {
+  "document_type": "invoice",
+  "vendor_name": "Trivikram Lab Instruments Traders",
+  "vendor_tax_id": "24TQRCJ4507P1ZJ",
+  "invoice_number": "TLI-1490",
+  "invoice_date": "2026-12-19",
+  "due_date": null,
+  "payment_terms": "2/10 Net 30",
+  "po_number": "PO-30086",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "TLI-PIP3",
+    "description": "Micropipette set (3 pcs)",
+    "quantity": 20,
+    "unit_price": 13606,
+    "amount": 272120
+   },
+   {
+    "item_code": "TLI-BAL220",
+    "description": "Analytical balance 220 g / 0.1 mg",
+    "quantity": 2,
+    "unit_price": 87176.52,
+    "amount": 174353.04
+   },
+   {
+    "item_code": "TLI-BKR5",
+    "description": "Borosilicate beaker set (5 pcs)",
+    "quantity": 25,
+    "unit_price": 1521,
+    "amount": 38025
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 484498.04,
+  "tax_rate": 18.0,
+  "tax_amount": 87209.65,
+  "total": 571707.69,
+  "amount_in_words": null,
+  "prices_include_tax": false,
+  "bank": {
+   "account_holder": "Trivikram Lab Instruments Traders",
+   "account_number": "63779868524473",
+   "ifsc": "SBIN0435907",
+   "swift": "SBININBB",
+   "bank_name": "State Bank of India"
+  }
+ },
+ "truth": {
+  "subtotal": 484498.04,
+  "tax_amount": 87209.65,
+  "total": 571707.69,
+  "vendor_id": "D10",
+  "po_id": "PO-30086",
+  "invoice_number": "TLI-1490"
+ },
+ "preconditions": [],
+ "damage": {},
+ "note": "",
+ "extra": {},
+ "original": null
+}

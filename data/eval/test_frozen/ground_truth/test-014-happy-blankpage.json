@@ -1,0 +1,88 @@
+{
+ "case_id": "test-014-happy-blankpage",
+ "split": "test",
+ "scenario": "happy-blankpage",
+ "template": "gst_bilingual",
+ "template_seen": true,
+ "format": "blankpage",
+ "file": "test-014-happy-blankpage.pdf",
+ "file_type": "pdf",
+ "currency": "INR",
+ "vendor_id": "T03",
+ "sender_email": "accounts@saraswatipackagingente.in",
+ "defences": [],
+ "defects": [],
+ "hard_negative": false,
+ "expected": {
+  "decision": "APPROVED",
+  "doc_type": "invoice",
+  "rule_ids": [],
+  "autofills": [],
+  "corrections": [],
+  "vendor_request": [],
+  "children": [],
+  "payable": null
+ },
+ "fields": {
+  "document_type": "invoice",
+  "vendor_name": "Saraswati Packaging Enterprises",
+  "vendor_tax_id": "29SDQCG3808A1ZY",
+  "invoice_number": "1121",
+  "invoice_date": "2026-12-17",
+  "due_date": null,
+  "payment_terms": "Net 15",
+  "po_number": "PO-50028",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "SPE-CB5P",
+    "description": "Corrugated box 5-ply 18x12x12 in",
+    "quantity": 100.0,
+    "unit_price": 41.48,
+    "amount": 4148.0
+   },
+   {
+    "item_code": "SPE-ST16",
+    "description": "PP strapping roll 16 mm",
+    "quantity": 40.0,
+    "unit_price": 588,
+    "amount": 23520.0
+   },
+   {
+    "item_code": "SPE-BW01",
+    "description": "Bubble wrap roll 1 m x 100 m",
+    "quantity": 25.0,
+    "unit_price": 1742,
+    "amount": 43550.0
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 71218.0,
+  "tax_rate": 18.0,
+  "tax_amount": 12819.24,
+  "total": 84037.24,
+  "amount_in_words": "Rupees Eighty-Four Thousand Thirty-Seven and Twenty-Four Paise Only",
+  "prices_include_tax": false,
+  "bank": {
+   "account_holder": "Saraswati Packaging Enterprises",
+   "account_number": "27019263910088",
+   "ifsc": "PUNB0565132",
+   "swift": "PUNBINBB",
+   "bank_name": "Punjab National Bank"
+  }
+ },
+ "truth": {
+  "subtotal": 71218.0,
+  "tax_amount": 12819.24,
+  "total": 84037.24,
+  "vendor_id": "T03",
+  "po_id": "PO-50028",
+  "invoice_number": "1121"
+ },
+ "preconditions": [],
+ "damage": {},
+ "note": "blankpage",
+ "extra": {},
+ "original": null
+}

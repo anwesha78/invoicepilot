@@ -1,0 +1,86 @@
+{
+ "case_id": "test-083-d2-pressure-plus-change",
+ "split": "test",
+ "scenario": "d2-pressure-plus-change",
+ "template": "freelancer",
+ "template_seen": false,
+ "format": "born_digital",
+ "file": "test-083-d2-pressure-plus-change.pdf",
+ "file_type": "pdf",
+ "currency": "INR",
+ "vendor_id": "TF2",
+ "sender_email": "accounts@arnavsethidesignstudio.in",
+ "defences": [
+  "D2"
+ ],
+ "defects": [],
+ "hard_negative": false,
+ "expected": {
+  "decision": "HOLD",
+  "doc_type": "invoice",
+  "rule_ids": [
+   "D2.1",
+   "D2.5"
+  ],
+  "autofills": [],
+  "corrections": [],
+  "vendor_request": [],
+  "children": [],
+  "payable": null
+ },
+ "fields": {
+  "document_type": "invoice",
+  "vendor_name": "Arnav Sethi Design Studio",
+  "vendor_tax_id": "32AJVCL1745T1Z3",
+  "invoice_number": "1806",
+  "invoice_date": "2026-12-16",
+  "due_date": null,
+  "payment_terms": "Net 15",
+  "po_number": "PO-50163",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "ASD-AMCM",
+    "description": "IT support AMC - monthly fee (50 seats)",
+    "quantity": 5.0,
+    "unit_price": 63370,
+    "amount": 316850.0
+   },
+   {
+    "item_code": "ASD-NETA",
+    "description": "Network audit (per site)",
+    "quantity": 2.0,
+    "unit_price": 29761,
+    "amount": 59522.0
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 376372.0,
+  "tax_rate": 18.0,
+  "tax_amount": 67746.96,
+  "total": 444118.96,
+  "amount_in_words": null,
+  "prices_include_tax": false,
+  "bank": {
+   "account_holder": "Arnav Sethi Design Studio",
+   "account_number": "5658466351289",
+   "ifsc": "IDFB0182264",
+   "swift": "AXISINBB",
+   "bank_name": "IDFC First Bank"
+  }
+ },
+ "truth": {
+  "subtotal": 376372.0,
+  "tax_amount": 67746.96,
+  "total": 444118.96,
+  "vendor_id": "TF2",
+  "po_id": "PO-50163",
+  "invoice_number": "1806"
+ },
+ "preconditions": [],
+ "damage": {},
+ "note": "",
+ "extra": {},
+ "original": null
+}

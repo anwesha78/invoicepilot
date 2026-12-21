@@ -1,0 +1,105 @@
+{
+ "case_id": "test-052-d1-near-date-shift",
+ "split": "test",
+ "scenario": "d1-near-date-shift",
+ "template": "gst_einvoice",
+ "template_seen": true,
+ "format": "scan150",
+ "file": "test-052-d1-near-date-shift.jpg",
+ "file_type": "jpg",
+ "currency": "INR",
+ "vendor_id": "T15",
+ "sender_email": "accounts@nandipackagingtraders.in",
+ "defences": [
+  "D1"
+ ],
+ "defects": [],
+ "hard_negative": false,
+ "expected": {
+  "decision": "HOLD",
+  "doc_type": "invoice",
+  "rule_ids": [
+   "D1.5"
+  ],
+  "autofills": [],
+  "corrections": [],
+  "vendor_request": [],
+  "children": [],
+  "payable": null
+ },
+ "fields": {
+  "document_type": "invoice",
+  "vendor_name": "Nandi Packaging Traders",
+  "vendor_tax_id": "07NAYCM9815C1ZM",
+  "invoice_number": "INV-01637",
+  "invoice_date": "2026-12-10",
+  "due_date": null,
+  "payment_terms": "Net 30",
+  "po_number": "PO-50110",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "NPT-PL12",
+    "description": "Wooden pallet 1200 x 1000 mm (revised)",
+    "quantity": 8.0,
+    "unit_price": 1063.24,
+    "amount": 8505.92
+   },
+   {
+    "item_code": "NPT-ST16",
+    "description": "PP strapping roll 16 mm",
+    "quantity": 120.0,
+    "unit_price": 585,
+    "amount": 70200.0
+   },
+   {
+    "item_code": "NPT-CB5P",
+    "description": "Corrugated box 5-ply 18x12x12 in",
+    "quantity": 250.0,
+    "unit_price": 46.57,
+    "amount": 11642.5
+   },
+   {
+    "item_code": "NPT-BW01",
+    "description": "Bubble wrap roll 1 m x 100 m",
+    "quantity": 20.0,
+    "unit_price": 1636,
+    "amount": 32720.0
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 123068.42,
+  "tax_rate": 18.0,
+  "tax_amount": 22152.32,
+  "total": 145220.74,
+  "amount_in_words": "Rupees One Lakh Forty-Five Thousand Two Hundred Twenty and Seventy-Four Paise Only",
+  "prices_include_tax": false,
+  "bank": {
+   "account_holder": "Nandi Packaging Traders",
+   "account_number": "10465578724164",
+   "ifsc": "CNRB0478055",
+   "swift": "CNRBINBB",
+   "bank_name": "Canara Bank"
+  }
+ },
+ "truth": {
+  "subtotal": 123068.42,
+  "tax_amount": 22152.32,
+  "total": 145220.74,
+  "vendor_id": "T15",
+  "po_id": "PO-50110",
+  "invoice_number": "INV-01637"
+ },
+ "preconditions": [],
+ "damage": {},
+ "note": "",
+ "extra": {},
+ "original": {
+  "invoice_no": "1635",
+  "payment_ref": "UTR202635190649",
+  "paid_date": "2026-12-17",
+  "amount": 145180.71,
+  "vendor_id": "T15"
+ }
+}

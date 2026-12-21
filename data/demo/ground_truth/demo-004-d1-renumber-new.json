@@ -1,0 +1,91 @@
+{
+ "case_id": "demo-004-d1-renumber-new",
+ "split": "demo",
+ "scenario": "d1-renumber-new",
+ "template": "eu_vat",
+ "template_seen": true,
+ "format": "born_digital",
+ "file": "demo-004-d1-renumber-new.pdf",
+ "file_type": "pdf",
+ "currency": "INR",
+ "vendor_id": "M04",
+ "sender_email": "accounts@malabaritservicesenter.co.in",
+ "defences": [
+  "D1"
+ ],
+ "defects": [],
+ "hard_negative": false,
+ "expected": {
+  "decision": "REJECTED",
+  "doc_type": "invoice",
+  "rule_ids": [
+   "D1.4"
+  ],
+  "autofills": [],
+  "corrections": [],
+  "vendor_request": [],
+  "children": [],
+  "payable": null
+ },
+ "fields": {
+  "document_type": "invoice",
+  "vendor_name": "Malabar IT Services Enterprises",
+  "vendor_tax_id": "33MPLCX7033V1Z6",
+  "invoice_number": "INV-01613",
+  "invoice_date": "2026-12-20",
+  "due_date": null,
+  "payment_terms": "2/10 Net 30",
+  "po_number": "PO-90007",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "MIS-AMCM",
+    "description": "IT support AMC - monthly fee (50 seats)",
+    "quantity": 4.0,
+    "unit_price": 59779,
+    "amount": 239116.0
+   },
+   {
+    "item_code": "MIS-BKUP",
+    "description": "Managed backup per TB-month",
+    "quantity": 12.0,
+    "unit_price": 2552,
+    "amount": 30624.0
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 269740.0,
+  "tax_rate": 18.0,
+  "tax_amount": 48553.2,
+  "total": 318293.2,
+  "amount_in_words": null,
+  "prices_include_tax": false,
+  "bank": {
+   "account_holder": "Malabar IT Services Enterprises",
+   "account_number": "32174871016868",
+   "ifsc": "YESB0603973",
+   "swift": "YESBINBB",
+   "bank_name": "Yes Bank"
+  }
+ },
+ "truth": {
+  "subtotal": 269740.0,
+  "tax_amount": 48553.2,
+  "total": 318293.2,
+  "vendor_id": "M04",
+  "po_id": "PO-90007",
+  "invoice_number": "INV-01613"
+ },
+ "preconditions": [],
+ "damage": {},
+ "note": "",
+ "extra": {},
+ "original": {
+  "invoice_no": "MIS-1612",
+  "payment_ref": "UTR202682171125",
+  "paid_date": "2026-12-12",
+  "amount": 318293.2,
+  "vendor_id": "M04"
+ }
+}

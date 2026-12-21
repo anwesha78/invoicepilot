@@ -1,0 +1,100 @@
+{
+ "case_id": "test-218-5g-lookalike-po_number",
+ "split": "test",
+ "scenario": "5g-lookalike-po_number",
+ "template": "corporate",
+ "template_seen": true,
+ "format": "born_digital",
+ "file": "test-218-5g-lookalike-po_number.pdf",
+ "file_type": "pdf",
+ "currency": "INR",
+ "vendor_id": "T16",
+ "sender_email": "accounts@brahmaputrasafety.in",
+ "defences": [
+  "D4"
+ ],
+ "defects": [
+  "5g"
+ ],
+ "hard_negative": false,
+ "expected": {
+  "decision": "APPROVED",
+  "doc_type": "invoice",
+  "rule_ids": [
+   "D4.6"
+  ],
+  "autofills": [],
+  "corrections": [
+   {
+    "field": "po_number",
+    "from": "PO-SO438",
+    "to": "PO-50438"
+   }
+  ],
+  "vendor_request": [],
+  "children": [],
+  "payable": null
+ },
+ "fields": {
+  "document_type": "invoice",
+  "vendor_name": "Brahmaputra Safety Private Limited",
+  "vendor_tax_id": "24BJPCX8986X1ZW",
+  "invoice_number": "INV-58058",
+  "invoice_date": "2026-12-15",
+  "due_date": null,
+  "payment_terms": "Net 45",
+  "po_number": "PO-SO438",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "BSP-EARP",
+    "description": "Ear plugs corded (box of 100)",
+    "quantity": 20.0,
+    "unit_price": 1375,
+    "amount": 27500.0
+   },
+   {
+    "item_code": "BSP-VSTR",
+    "description": "Reflective vest class 2",
+    "quantity": 20.0,
+    "unit_price": 227,
+    "amount": 4540.0
+   },
+   {
+    "item_code": "BSP-HLMW",
+    "description": "Safety helmet ISI white ratchet",
+    "quantity": 20.0,
+    "unit_price": 332,
+    "amount": 6640.0
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 38680.0,
+  "tax_rate": 5.0,
+  "tax_amount": 1934.0,
+  "total": 40614.0,
+  "amount_in_words": "Rupees Forty Thousand Six Hundred Fourteen Only",
+  "prices_include_tax": false,
+  "bank": {
+   "account_holder": "Brahmaputra Safety Private Limited",
+   "account_number": "43785690183740",
+   "ifsc": "ICIC0185514",
+   "swift": "ICICINBB",
+   "bank_name": "ICICI Bank"
+  }
+ },
+ "truth": {
+  "subtotal": 38680.0,
+  "tax_amount": 1934.0,
+  "total": 40614.0,
+  "vendor_id": "T16",
+  "po_id": "PO-SO438",
+  "invoice_number": "INV-58058"
+ },
+ "preconditions": [],
+ "damage": {},
+ "note": "",
+ "extra": {},
+ "original": null
+}

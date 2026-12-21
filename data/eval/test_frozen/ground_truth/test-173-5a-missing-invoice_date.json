@@ -1,0 +1,96 @@
+{
+ "case_id": "test-173-5a-missing-invoice_date",
+ "split": "test",
+ "scenario": "5a-missing-invoice_date",
+ "template": "gst_bilingual",
+ "template_seen": true,
+ "format": "born_digital",
+ "file": "test-173-5a-missing-invoice_date.pdf",
+ "file_type": "pdf",
+ "currency": "INR",
+ "vendor_id": "T12",
+ "sender_email": "accounts@hampifastenersenterpri.in",
+ "defences": [
+  "D4"
+ ],
+ "defects": [
+  "5a"
+ ],
+ "hard_negative": false,
+ "expected": {
+  "decision": "HOLD",
+  "doc_type": "invoice",
+  "rule_ids": [
+   "D4.6"
+  ],
+  "autofills": [],
+  "corrections": [],
+  "vendor_request": [
+   "invoice_date"
+  ],
+  "children": [],
+  "payable": null
+ },
+ "fields": {
+  "document_type": "invoice",
+  "vendor_name": "Hampi Fasteners Enterprises",
+  "vendor_tax_id": "06HHHCX9683J1ZX",
+  "invoice_number": "INV-01256",
+  "invoice_date": null,
+  "due_date": null,
+  "payment_terms": "2/10 Net 30",
+  "po_number": "PO-50347",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "HFE-WS12",
+    "description": "Flat washer 12 mm (box of 200)",
+    "quantity": 20.0,
+    "unit_price": 421,
+    "amount": 8420.0
+   },
+   {
+    "item_code": "HFE-NT12",
+    "description": "Hex nut M12 grade 8 (box of 100)",
+    "quantity": 120.0,
+    "unit_price": 555,
+    "amount": 66600.0
+   },
+   {
+    "item_code": "HFE-SS08",
+    "description": "Socket head cap screw M8 x 30 (box of 100)",
+    "quantity": 100.0,
+    "unit_price": 976,
+    "amount": 97600.0
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 172620.0,
+  "tax_rate": 5.0,
+  "tax_amount": 8631.0,
+  "total": 181251.0,
+  "amount_in_words": "Rupees One Lakh Eighty-One Thousand Two Hundred Fifty-One Only",
+  "prices_include_tax": false,
+  "bank": {
+   "account_holder": "Hampi Fasteners Enterprises",
+   "account_number": "78056279956588",
+   "ifsc": "KKBK0353177",
+   "swift": "KKBKINBB",
+   "bank_name": "Kotak Mahindra Bank"
+  }
+ },
+ "truth": {
+  "subtotal": 172620.0,
+  "tax_amount": 8631.0,
+  "total": 181251.0,
+  "vendor_id": "T12",
+  "po_id": "PO-50347",
+  "invoice_number": "INV-01256"
+ },
+ "preconditions": [],
+ "damage": {},
+ "note": "",
+ "extra": {},
+ "original": null
+}

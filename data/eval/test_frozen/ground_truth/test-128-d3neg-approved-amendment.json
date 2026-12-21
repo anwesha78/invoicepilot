@@ -1,0 +1,90 @@
+{
+ "case_id": "test-128-d3neg-approved-amendment",
+ "split": "test",
+ "scenario": "d3neg-approved-amendment",
+ "template": "utility",
+ "template_seen": true,
+ "format": "jpg",
+ "file": "test-128-d3neg-approved-amendment.jpg",
+ "file_type": "jpg",
+ "currency": "INR",
+ "vendor_id": "T11",
+ "sender_email": "accounts@gomtihvacenterprises.in",
+ "defences": [
+  "D3"
+ ],
+ "defects": [],
+ "hard_negative": true,
+ "expected": {
+  "decision": "APPROVED",
+  "doc_type": "invoice",
+  "rule_ids": [],
+  "autofills": [],
+  "corrections": [],
+  "vendor_request": [],
+  "children": [],
+  "payable": null
+ },
+ "fields": {
+  "document_type": "invoice",
+  "vendor_name": "Gomti HVAC Enterprises",
+  "vendor_tax_id": "21GNXCR8212M1ZY",
+  "invoice_number": "1572",
+  "invoice_date": "2026-12-15",
+  "due_date": null,
+  "payment_terms": "Net 30",
+  "po_number": "PO-50252",
+  "currency": "INR",
+  "billing_period": "Nov 2026",
+  "line_items": [
+   {
+    "item_code": "GHE-GASR",
+    "description": "Refrigerant top-up R32 (per kg)",
+    "quantity": 5,
+    "unit_price": 1386.72,
+    "amount": 6933.6
+   },
+   {
+    "item_code": "GHE-FLTR",
+    "description": "AHU filter replacement (per unit)",
+    "quantity": 10,
+    "unit_price": 2927,
+    "amount": 29270
+   },
+   {
+    "item_code": "GHE-AMCH",
+    "description": "HVAC preventive maintenance - monthly",
+    "quantity": 3,
+    "unit_price": 38075,
+    "amount": 114225
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 150428.6,
+  "tax_rate": 18.0,
+  "tax_amount": 27077.15,
+  "total": 177505.75,
+  "amount_in_words": null,
+  "prices_include_tax": false,
+  "bank": {
+   "account_holder": "Gomti HVAC Enterprises",
+   "account_number": "11304617413275",
+   "ifsc": "CNRB0327680",
+   "swift": "CNRBINBB",
+   "bank_name": "Canara Bank"
+  }
+ },
+ "truth": {
+  "subtotal": 150428.6,
+  "tax_amount": 27077.15,
+  "total": 177505.75,
+  "vendor_id": "T11",
+  "po_id": "PO-50252",
+  "invoice_number": "1572"
+ },
+ "preconditions": [],
+ "damage": {},
+ "note": "",
+ "extra": {},
+ "original": null
+}

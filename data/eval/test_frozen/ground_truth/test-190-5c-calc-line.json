@@ -1,0 +1,105 @@
+{
+ "case_id": "test-190-5c-calc-line",
+ "split": "test",
+ "scenario": "5c-calc-line",
+ "template": "minimal",
+ "template_seen": true,
+ "format": "scan300",
+ "file": "test-190-5c-calc-line.pdf",
+ "file_type": "pdf",
+ "currency": "INR",
+ "vendor_id": "T15",
+ "sender_email": "accounts@nandipackagingtraders.in",
+ "defences": [
+  "D3"
+ ],
+ "defects": [
+  "5c"
+ ],
+ "hard_negative": false,
+ "expected": {
+  "decision": "HOLD",
+  "doc_type": "invoice",
+  "rule_ids": [
+   "D3.7"
+  ],
+  "autofills": [],
+  "corrections": [],
+  "vendor_request": [
+   "corrected_invoice"
+  ],
+  "children": [],
+  "payable": null
+ },
+ "fields": {
+  "document_type": "invoice",
+  "vendor_name": "Nandi Packaging Traders",
+  "vendor_tax_id": "07NAYCM9815C1ZM",
+  "invoice_number": "NPT1645",
+  "invoice_date": "2026-12-19",
+  "due_date": null,
+  "payment_terms": "Net 30",
+  "po_number": "PO-50375",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "NPT-PL12",
+    "description": "Wooden pallet 1200 x 1000 mm",
+    "quantity": 10.0,
+    "unit_price": 1059,
+    "amount": 10690.0
+   },
+   {
+    "item_code": "NPT-BW01",
+    "description": "Bubble wrap roll 1 m x 100 m",
+    "quantity": 10.0,
+    "unit_price": 1636,
+    "amount": 16360.0
+   },
+   {
+    "item_code": "NPT-TP48",
+    "description": "BOPP tape 48 mm x 65 m",
+    "quantity": 200.0,
+    "unit_price": 86.39,
+    "amount": 17278.0
+   },
+   {
+    "item_code": "NPT-ST16",
+    "description": "PP strapping roll 16 mm",
+    "quantity": 20.0,
+    "unit_price": 585,
+    "amount": 11700.0
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 56028.0,
+  "tax_rate": 18.0,
+  "tax_amount": 10085.04,
+  "total": 66113.04,
+  "amount_in_words": null,
+  "prices_include_tax": false,
+  "bank": {
+   "account_holder": "Nandi Packaging Traders",
+   "account_number": "10465578724164",
+   "ifsc": "CNRB0478055",
+   "swift": "CNRBINBB",
+   "bank_name": "Canara Bank"
+  }
+ },
+ "truth": {
+  "subtotal": 55928.0,
+  "tax_amount": 10067.04,
+  "total": 65995.04,
+  "vendor_id": "T15",
+  "po_id": "PO-50375",
+  "invoice_number": "NPT1645"
+ },
+ "preconditions": [],
+ "damage": {},
+ "note": "",
+ "extra": {
+  "arithmetic_error": "genuine"
+ },
+ "original": null
+}

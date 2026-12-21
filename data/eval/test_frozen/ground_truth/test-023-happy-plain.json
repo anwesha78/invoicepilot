@@ -1,0 +1,88 @@
+{
+ "case_id": "test-023-happy-plain",
+ "split": "test",
+ "scenario": "happy-plain",
+ "template": "gst_einvoice",
+ "template_seen": true,
+ "format": "jpg",
+ "file": "test-023-happy-plain.jpg",
+ "file_type": "jpg",
+ "currency": "INR",
+ "vendor_id": "T01",
+ "sender_email": "accounts@amrititservices.co.in",
+ "defences": [],
+ "defects": [],
+ "hard_negative": false,
+ "expected": {
+  "decision": "APPROVED",
+  "doc_type": "invoice",
+  "rule_ids": [],
+  "autofills": [],
+  "corrections": [],
+  "vendor_request": [],
+  "children": [],
+  "payable": null
+ },
+ "fields": {
+  "document_type": "invoice",
+  "vendor_name": "Amrit IT Services Pvt Ltd",
+  "vendor_tax_id": "29APGCF2827V1ZU",
+  "invoice_number": "1429",
+  "invoice_date": "2026-12-18",
+  "due_date": null,
+  "payment_terms": "Net 30",
+  "po_number": "PO-50050",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "AIS-LAPR",
+    "description": "Laptop refurbishment service",
+    "quantity": 8.0,
+    "unit_price": 3804,
+    "amount": 30432.0
+   },
+   {
+    "item_code": "AIS-BKUP",
+    "description": "Managed backup per TB-month",
+    "quantity": 5.0,
+    "unit_price": 2328,
+    "amount": 11640.0
+   },
+   {
+    "item_code": "AIS-AMCM",
+    "description": "IT support AMC - monthly fee (50 seats)",
+    "quantity": 2.0,
+    "unit_price": 64791,
+    "amount": 129582.0
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 171654.0,
+  "tax_rate": 18.0,
+  "tax_amount": 30897.72,
+  "total": 202551.72,
+  "amount_in_words": "Rupees Two Lakh Two Thousand Five Hundred Fifty-One and Seventy-Two Paise Only",
+  "prices_include_tax": false,
+  "bank": {
+   "account_holder": "Amrit IT Services Pvt Ltd",
+   "account_number": "47222716118644",
+   "ifsc": "KKBK0370963",
+   "swift": "KKBKINBB",
+   "bank_name": "Kotak Mahindra Bank"
+  }
+ },
+ "truth": {
+  "subtotal": 171654.0,
+  "tax_amount": 30897.72,
+  "total": 202551.72,
+  "vendor_id": "T01",
+  "po_id": "PO-50050",
+  "invoice_number": "1429"
+ },
+ "preconditions": [],
+ "damage": {},
+ "note": "plain",
+ "extra": {},
+ "original": null
+}

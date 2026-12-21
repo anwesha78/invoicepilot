@@ -1,4 +1,8 @@
 contract_id,vendor_id,po_id,description,billing_cycle,amount,start_date,end_date,invoice_prefix
-CT-V005,V005,PO-4627,Monthly logistics retainer - Guwahati hub,monthly,85000,2026-01-01,2026-12-31,BL
-CT-V007,V007,PO-4688,IT support AMC - monthly fee (50 seats),monthly,65000,2026-01-01,2026-12-31,KIT
-CT-V013,V013,PO-4846,Analytics dashboard subscription - monthly,monthly,4200.0,2026-01-01,2026-12-31,HPA
+CT-PO-50121,TX3,PO-50121,Analytics dashboard subscription - monthly,monthly,4285.6,2026-01-01,2026-12-31,BM
+CT-PO-50122,T11,PO-50122,Refrigerant top-up R32 (per kg),monthly,1284,2026-01-01,2026-12-31,GHE
+CT-PO-50125,T11,PO-50125,Refrigerant top-up R32 (per kg),monthly,1284,2026-01-01,2026-12-31,GHE
+CT-PO-50128,TX3,PO-50128,Analytics dashboard subscription - monthly,monthly,4285.6,2026-01-01,2026-12-31,BM
+CT-PO-30045,D01,PO-30045,LCL consolidation per CBM,monthly,4111,2026-01-01,2026-12-31,MLI
+CT-PO-30048,DX3,PO-30048,Analytics dashboard subscription - monthly,monthly,3596.26,2026-01-01,2026-12-31,HP
+CT-PO-90012,M04,PO-90012,IT support AMC - monthly fee (50 seats),monthly,59779,2026-01-01,2026-12-31,MIS

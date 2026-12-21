@@ -1,0 +1,99 @@
+{
+ "case_id": "demo-016-d4-unreadable-total-rebuilt",
+ "split": "demo",
+ "scenario": "d4-unreadable-total-rebuilt",
+ "template": "us_sales_tax",
+ "template_seen": true,
+ "format": "scan300",
+ "file": "demo-016-d4-unreadable-total-rebuilt.pdf",
+ "file_type": "pdf",
+ "currency": "USD",
+ "vendor_id": "MX2",
+ "sender_email": "accounts@granitepeakanalyticsin.com",
+ "defences": [
+  "D4"
+ ],
+ "defects": [],
+ "hard_negative": false,
+ "expected": {
+  "decision": "APPROVED",
+  "doc_type": "invoice",
+  "rule_ids": [
+   "D4.5"
+  ],
+  "autofills": [
+   {
+    "field": "total",
+    "source": "computed"
+   }
+  ],
+  "corrections": [],
+  "vendor_request": [],
+  "children": [],
+  "payable": null
+ },
+ "fields": {
+  "document_type": "invoice",
+  "vendor_name": "Granite Peak Analytics Inc.",
+  "vendor_tax_id": "50-4071546",
+  "invoice_number": "GP-1147",
+  "invoice_date": "2026-12-15",
+  "due_date": null,
+  "payment_terms": "Net 45",
+  "po_number": "PO-90037",
+  "currency": "USD",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "GP-DSHM",
+    "description": "Analytics dashboard subscription - monthly",
+    "quantity": 2.0,
+    "unit_price": 4318.05,
+    "amount": 8636.1
+   },
+   {
+    "item_code": "GP-CONH",
+    "description": "Data consulting (per hour)",
+    "quantity": 20.0,
+    "unit_price": 168.68,
+    "amount": 3373.6
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 12009.7,
+  "tax_rate": 8.25,
+  "tax_amount": 990.8,
+  "total": 13000.5,
+  "amount_in_words": null,
+  "prices_include_tax": false,
+  "bank": {
+   "account_holder": "Granite Peak Analytics Inc.",
+   "account_number": "644094071714",
+   "ifsc": null,
+   "swift": "WFBIUS6SXXX",
+   "bank_name": "Wells Fargo Bank"
+  }
+ },
+ "truth": {
+  "subtotal": 12009.7,
+  "tax_amount": 990.8,
+  "total": 13000.5,
+  "vendor_id": "MX2",
+  "po_id": "PO-90037",
+  "invoice_number": "GP-1147"
+ },
+ "preconditions": [],
+ "damage": {
+  "kind": "blur",
+  "field": "total",
+  "box_px": [
+   2147,
+   1089,
+   2383,
+   1150
+  ]
+ },
+ "note": "",
+ "extra": {},
+ "original": null
+}

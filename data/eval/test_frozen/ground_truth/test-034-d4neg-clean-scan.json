@@ -1,0 +1,83 @@
+{
+ "case_id": "test-034-d4neg-clean-scan",
+ "split": "test",
+ "scenario": "d4neg-clean-scan",
+ "template": "gst_tax",
+ "template_seen": true,
+ "format": "scan300",
+ "file": "test-034-d4neg-clean-scan.pdf",
+ "file_type": "pdf",
+ "currency": "INR",
+ "vendor_id": "T01",
+ "sender_email": "accounts@amrititservices.co.in",
+ "defences": [
+  "D4"
+ ],
+ "defects": [],
+ "hard_negative": true,
+ "expected": {
+  "decision": "APPROVED",
+  "doc_type": "invoice",
+  "rule_ids": [],
+  "autofills": [],
+  "corrections": [],
+  "vendor_request": [],
+  "children": [],
+  "payable": null
+ },
+ "fields": {
+  "document_type": "invoice",
+  "vendor_name": "Amrit IT Services Pvt Ltd",
+  "vendor_tax_id": "29APGCF2827V1ZU",
+  "invoice_number": "1433",
+  "invoice_date": "2026-12-20",
+  "due_date": null,
+  "payment_terms": "Net 30",
+  "po_number": "PO-50072",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "AIS-LAPR",
+    "description": "Laptop refurbishment service",
+    "quantity": 20.0,
+    "unit_price": 3804,
+    "amount": 76080.0
+   },
+   {
+    "item_code": "AIS-BKUP",
+    "description": "Managed backup per TB-month",
+    "quantity": 8.0,
+    "unit_price": 2328,
+    "amount": 18624.0
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 94704.0,
+  "tax_rate": 18.0,
+  "tax_amount": 17046.72,
+  "total": 111750.72,
+  "amount_in_words": "Rupees One Lakh Eleven Thousand Seven Hundred Fifty and Seventy-Two Paise Only",
+  "prices_include_tax": false,
+  "bank": {
+   "account_holder": "Amrit IT Services Pvt Ltd",
+   "account_number": "47222716118644",
+   "ifsc": "KKBK0370963",
+   "swift": "KKBKINBB",
+   "bank_name": "Kotak Mahindra Bank"
+  }
+ },
+ "truth": {
+  "subtotal": 94704.0,
+  "tax_amount": 17046.72,
+  "total": 111750.72,
+  "vendor_id": "T01",
+  "po_id": "PO-50072",
+  "invoice_number": "1433"
+ },
+ "preconditions": [],
+ "damage": {},
+ "note": "",
+ "extra": {},
+ "original": null
+}

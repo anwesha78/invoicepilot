@@ -1,0 +1,83 @@
+{
+ "case_id": "dev-026-d1neg-split-invoices-one-po",
+ "split": "dev",
+ "scenario": "d1neg-split-invoices-one-po",
+ "template": "gst_bilingual",
+ "template_seen": true,
+ "format": "born_digital",
+ "file": "dev-026-d1neg-split-invoices-one-po.pdf",
+ "file_type": "pdf",
+ "currency": "INR",
+ "vendor_id": "D14",
+ "sender_email": "accounts@deccanfastenersindustr.com",
+ "defences": [
+  "D1"
+ ],
+ "defects": [],
+ "hard_negative": true,
+ "expected": {
+  "decision": "APPROVED",
+  "doc_type": "invoice",
+  "rule_ids": [],
+  "autofills": [],
+  "corrections": [],
+  "vendor_request": [],
+  "children": [],
+  "payable": null
+ },
+ "fields": {
+  "document_type": "invoice",
+  "vendor_name": "Deccan Fasteners Industries",
+  "vendor_tax_id": "32DFSCT5202K1ZU",
+  "invoice_number": "DFI/26-27/1247",
+  "invoice_date": "2026-12-18",
+  "due_date": null,
+  "payment_terms": "Net 45",
+  "po_number": "PO-30054",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "DFI-HB12",
+    "description": "Hex bolt M12 x 50 zinc plated (box of 100)",
+    "quantity": 5,
+    "unit_price": 1255,
+    "amount": 6275
+   },
+   {
+    "item_code": "DFI-NT12",
+    "description": "Hex nut M12 grade 8 (box of 100)",
+    "quantity": 40,
+    "unit_price": 742,
+    "amount": 29680
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 35955.0,
+  "tax_rate": 5.0,
+  "tax_amount": 1797.75,
+  "total": 37752.75,
+  "amount_in_words": "Rupees Thirty-Seven Thousand Seven Hundred Fifty-Two and Seventy-Five Paise Only",
+  "prices_include_tax": false,
+  "bank": {
+   "account_holder": "Deccan Fasteners Industries",
+   "account_number": "76765030685984",
+   "ifsc": "CNRB0649690",
+   "swift": "CNRBINBB",
+   "bank_name": "Canara Bank"
+  }
+ },
+ "truth": {
+  "subtotal": 35955.0,
+  "tax_amount": 1797.75,
+  "total": 37752.75,
+  "vendor_id": "D14",
+  "po_id": "PO-30054",
+  "invoice_number": "DFI/26-27/1247"
+ },
+ "preconditions": [],
+ "damage": {},
+ "note": "",
+ "extra": {},
+ "original": null
+}

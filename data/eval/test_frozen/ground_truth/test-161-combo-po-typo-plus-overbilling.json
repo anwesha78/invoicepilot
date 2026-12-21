@@ -1,0 +1,102 @@
+{
+ "case_id": "test-161-combo-po-typo-plus-overbilling",
+ "split": "test",
+ "scenario": "combo-po-typo-plus-overbilling",
+ "template": "gst_bilingual",
+ "template_seen": true,
+ "format": "born_digital",
+ "file": "test-161-combo-po-typo-plus-overbilling.pdf",
+ "file_type": "pdf",
+ "currency": "INR",
+ "vendor_id": "T11",
+ "sender_email": "accounts@gomtihvacenterprises.in",
+ "defences": [
+  "D3",
+  "D4"
+ ],
+ "defects": [
+  "5d"
+ ],
+ "hard_negative": false,
+ "expected": {
+  "decision": "PARTIAL",
+  "doc_type": "invoice",
+  "rule_ids": [
+   "D4.6",
+   "D3.2"
+  ],
+  "autofills": [],
+  "corrections": [
+   {
+    "field": "po_number",
+    "from": "PO-50303",
+    "to": "PO-50330"
+   }
+  ],
+  "vendor_request": [],
+  "children": [],
+  "payable": null
+ },
+ "fields": {
+  "document_type": "invoice",
+  "vendor_name": "Gomti HVAC Enterprises",
+  "vendor_tax_id": "21GNXCR8212M1ZY",
+  "invoice_number": "GHE/26-27/1578",
+  "invoice_date": "2026-12-16",
+  "due_date": null,
+  "payment_terms": "Net 30",
+  "po_number": "PO-50303",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "GHE-FLTR",
+    "description": "AHU filter replacement (per unit)",
+    "quantity": 20.0,
+    "unit_price": 2927,
+    "amount": 58540.0
+   },
+   {
+    "item_code": "GHE-AMCH",
+    "description": "HVAC preventive maintenance - monthly",
+    "quantity": 5.0,
+    "unit_price": 38075,
+    "amount": 190375.0
+   },
+   {
+    "item_code": "GHE-GASR",
+    "description": "Refrigerant top-up R32 (per kg)",
+    "quantity": 5.0,
+    "unit_price": 1284,
+    "amount": 6420.0
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 255335.0,
+  "tax_rate": 18.0,
+  "tax_amount": 45960.3,
+  "total": 301295.3,
+  "amount_in_words": "Rupees Three Lakh One Thousand Two Hundred Ninety-Five and Thirty Paise Only",
+  "prices_include_tax": false,
+  "bank": {
+   "account_holder": "Gomti HVAC Enterprises",
+   "account_number": "11304617413275",
+   "ifsc": "CNRB0327680",
+   "swift": "CNRBINBB",
+   "bank_name": "Canara Bank"
+  }
+ },
+ "truth": {
+  "subtotal": 255335.0,
+  "tax_amount": 45960.3,
+  "total": 301295.3,
+  "vendor_id": "T11",
+  "po_id": "PO-50330",
+  "invoice_number": "GHE/26-27/1578"
+ },
+ "preconditions": [],
+ "damage": {},
+ "note": "",
+ "extra": {},
+ "original": null
+}

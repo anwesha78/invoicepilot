@@ -1,0 +1,88 @@
+{
+ "case_id": "test-098-d2neg-no-bank-printed",
+ "split": "test",
+ "scenario": "d2neg-no-bank-printed",
+ "template": "corporate",
+ "template_seen": true,
+ "format": "born_digital",
+ "file": "test-098-d2neg-no-bank-printed.pdf",
+ "file_type": "pdf",
+ "currency": "INR",
+ "vendor_id": "T11",
+ "sender_email": "accounts@gomtihvacenterprises.in",
+ "defences": [
+  "D2"
+ ],
+ "defects": [],
+ "hard_negative": true,
+ "expected": {
+  "decision": "APPROVED",
+  "doc_type": "invoice",
+  "rule_ids": [],
+  "autofills": [
+   {
+    "field": "bank.account_number",
+    "source": "vendor_master"
+   }
+  ],
+  "corrections": [],
+  "vendor_request": [],
+  "children": [],
+  "payable": null
+ },
+ "fields": {
+  "document_type": "invoice",
+  "vendor_name": "Gomti HVAC Enterprises",
+  "vendor_tax_id": "21GNXCR8212M1ZY",
+  "invoice_number": "INV-01568",
+  "invoice_date": "2026-12-18",
+  "due_date": null,
+  "payment_terms": "Net 30",
+  "po_number": "PO-50194",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "GHE-FLTR",
+    "description": "AHU filter replacement (per unit)",
+    "quantity": 8.0,
+    "unit_price": 2927,
+    "amount": 23416.0
+   },
+   {
+    "item_code": "GHE-GASR",
+    "description": "Refrigerant top-up R32 (per kg)",
+    "quantity": 12.0,
+    "unit_price": 1284,
+    "amount": 15408.0
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 38824.0,
+  "tax_rate": 18.0,
+  "tax_amount": 6988.32,
+  "total": 45812.32,
+  "amount_in_words": "Rupees Forty-Five Thousand Eight Hundred Twelve and Thirty-Two Paise Only",
+  "prices_include_tax": false,
+  "bank": {
+   "account_holder": null,
+   "account_number": null,
+   "ifsc": null,
+   "swift": null,
+   "bank_name": null
+  }
+ },
+ "truth": {
+  "subtotal": 38824.0,
+  "tax_amount": 6988.32,
+  "total": 45812.32,
+  "vendor_id": "T11",
+  "po_id": "PO-50194",
+  "invoice_number": "INV-01568"
+ },
+ "preconditions": [],
+ "damage": {},
+ "note": "",
+ "extra": {},
+ "original": null
+}

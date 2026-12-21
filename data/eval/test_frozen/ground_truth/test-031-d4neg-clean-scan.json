@@ -1,0 +1,90 @@
+{
+ "case_id": "test-031-d4neg-clean-scan",
+ "split": "test",
+ "scenario": "d4neg-clean-scan",
+ "template": "letterhead",
+ "template_seen": false,
+ "format": "scan300",
+ "file": "test-031-d4neg-clean-scan.pdf",
+ "file_type": "pdf",
+ "currency": "INR",
+ "vendor_id": "T04",
+ "sender_email": "accounts@tungabhadralabinstrume.com",
+ "defences": [
+  "D4"
+ ],
+ "defects": [],
+ "hard_negative": true,
+ "expected": {
+  "decision": "APPROVED",
+  "doc_type": "invoice",
+  "rule_ids": [],
+  "autofills": [],
+  "corrections": [],
+  "vendor_request": [],
+  "children": [],
+  "payable": null
+ },
+ "fields": {
+  "document_type": "invoice",
+  "vendor_name": "Tungabhadra Lab Instruments Industries",
+  "vendor_tax_id": "23TZRCS2079X1Z7",
+  "invoice_number": "TLI-1309",
+  "invoice_date": "2026-12-15",
+  "due_date": null,
+  "payment_terms": "Net 30",
+  "po_number": "PO-50067",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "TLI-BAL220",
+    "description": "Analytical balance 220 g / 0.1 mg",
+    "quantity": 5.0,
+    "unit_price": 88003,
+    "amount": 440015.0
+   },
+   {
+    "item_code": "TLI-PIP3",
+    "description": "Micropipette set (3 pcs)",
+    "quantity": 12.0,
+    "unit_price": 15444,
+    "amount": 185328.0
+   },
+   {
+    "item_code": "TLI-BKR5",
+    "description": "Borosilicate beaker set (5 pcs)",
+    "quantity": 25.0,
+    "unit_price": 1184,
+    "amount": 29600.0
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 654943.0,
+  "tax_rate": 12.0,
+  "tax_amount": 78593.16,
+  "total": 733536.16,
+  "amount_in_words": "Rupees Seven Lakh Thirty-Three Thousand Five Hundred Thirty-Six and Sixteen Paise Only",
+  "prices_include_tax": false,
+  "bank": {
+   "account_holder": "Tungabhadra Lab Instruments Industries",
+   "account_number": "2660313679382",
+   "ifsc": "KKBK0295906",
+   "swift": "KKBKINBB",
+   "bank_name": "Kotak Mahindra Bank"
+  }
+ },
+ "truth": {
+  "subtotal": 654943.0,
+  "tax_amount": 78593.16,
+  "total": 733536.16,
+  "vendor_id": "T04",
+  "po_id": "PO-50067",
+  "invoice_number": "TLI-1309"
+ },
+ "preconditions": [],
+ "damage": {},
+ "note": "",
+ "extra": {},
+ "original": null
+}

@@ -1,0 +1,102 @@
+{
+ "case_id": "dev-058-combo-po-typo-plus-overbilling",
+ "split": "dev",
+ "scenario": "combo-po-typo-plus-overbilling",
+ "template": "minimal",
+ "template_seen": true,
+ "format": "born_digital",
+ "file": "dev-058-combo-po-typo-plus-overbilling.pdf",
+ "file_type": "pdf",
+ "currency": "INR",
+ "vendor_id": "D03",
+ "sender_email": "accounts@vaigaisafetytraders.in",
+ "defences": [
+  "D3",
+  "D4"
+ ],
+ "defects": [
+  "5d"
+ ],
+ "hard_negative": false,
+ "expected": {
+  "decision": "PARTIAL",
+  "doc_type": "invoice",
+  "rule_ids": [
+   "D4.6",
+   "D3.2"
+  ],
+  "autofills": [],
+  "corrections": [
+   {
+    "field": "po_number",
+    "from": "PO-30192",
+    "to": "PO-30129"
+   }
+  ],
+  "vendor_request": [],
+  "children": [],
+  "payable": null
+ },
+ "fields": {
+  "document_type": "invoice",
+  "vendor_name": "Vaigai Safety Traders",
+  "vendor_tax_id": "36VKLCA7718D1ZH",
+  "invoice_number": "VST/26-27/1350",
+  "invoice_date": "2026-12-18",
+  "due_date": null,
+  "payment_terms": "Net 30",
+  "po_number": "PO-30192",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "VST-GOGL",
+    "description": "Safety goggles anti-fog",
+    "quantity": 50.0,
+    "unit_price": 236,
+    "amount": 11800.0
+   },
+   {
+    "item_code": "VST-GLV5",
+    "description": "Cut-resistant gloves level 5 (pair)",
+    "quantity": 50.0,
+    "unit_price": 264,
+    "amount": 13200.0
+   },
+   {
+    "item_code": "VST-VSTR",
+    "description": "Reflective vest class 2",
+    "quantity": 120.0,
+    "unit_price": 233,
+    "amount": 27960.0
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 52960.0,
+  "tax_rate": 18.0,
+  "tax_amount": 9532.8,
+  "total": 62492.8,
+  "amount_in_words": null,
+  "prices_include_tax": false,
+  "bank": {
+   "account_holder": "Vaigai Safety Traders",
+   "account_number": "68616741487134",
+   "ifsc": "YESB0286309",
+   "swift": "YESBINBB",
+   "bank_name": "Yes Bank"
+  }
+ },
+ "truth": {
+  "subtotal": 52960.0,
+  "tax_amount": 9532.8,
+  "total": 62492.8,
+  "vendor_id": "D03",
+  "po_id": "PO-30129",
+  "invoice_number": "VST/26-27/1350"
+ },
+ "preconditions": [],
+ "damage": {},
+ "note": "",
+ "extra": {},
+ "original": null
+}

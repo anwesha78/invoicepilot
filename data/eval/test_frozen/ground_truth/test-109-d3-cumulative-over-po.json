@@ -1,0 +1,92 @@
+{
+ "case_id": "test-109-d3-cumulative-over-po",
+ "split": "test",
+ "scenario": "d3-cumulative-over-po",
+ "template": "two_column",
+ "template_seen": false,
+ "format": "born_digital",
+ "file": "test-109-d3-cumulative-over-po.pdf",
+ "file_type": "pdf",
+ "currency": "EUR",
+ "vendor_id": "TX1",
+ "sender_email": "accounts@harzfeldmaschinenbaugm.de",
+ "defences": [
+  "D3"
+ ],
+ "defects": [],
+ "hard_negative": false,
+ "expected": {
+  "decision": "PARTIAL",
+  "doc_type": "invoice",
+  "rule_ids": [
+   "D3.4"
+  ],
+  "autofills": [],
+  "corrections": [],
+  "vendor_request": [],
+  "children": [],
+  "payable": null
+ },
+ "fields": {
+  "document_type": "invoice",
+  "vendor_name": "Harzfeld Maschinenbau GmbH",
+  "vendor_tax_id": "DE543099984",
+  "invoice_number": "INV-01643",
+  "invoice_date": "2026-12-20",
+  "due_date": null,
+  "payment_terms": "Net 45",
+  "po_number": "PO-50213",
+  "currency": "EUR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "HM-SB2210",
+    "description": "Spindle bearing assembly SB-2210",
+    "quantity": 12,
+    "unit_price": 1836.88,
+    "amount": 22042.56
+   },
+   {
+    "item_code": "HM-LG40",
+    "description": "Linear guide rail 40 mm x 1 m",
+    "quantity": 12,
+    "unit_price": 390.22,
+    "amount": 4682.64
+   },
+   {
+    "item_code": "HM-CPL3",
+    "description": "Flexible coupling size 3",
+    "quantity": 10,
+    "unit_price": 120.34,
+    "amount": 1203.4
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 27928.6,
+  "tax_rate": 19.0,
+  "tax_amount": 5306.43,
+  "total": 33235.03,
+  "amount_in_words": null,
+  "prices_include_tax": false,
+  "bank": {
+   "account_holder": "Harzfeld Maschinenbau GmbH",
+   "account_number": "DE26140965451455414554",
+   "ifsc": null,
+   "swift": "COBADEFFXXX",
+   "bank_name": "Commerzbank AG"
+  }
+ },
+ "truth": {
+  "subtotal": 27928.6,
+  "tax_amount": 5306.43,
+  "total": 33235.03,
+  "vendor_id": "TX1",
+  "po_id": "PO-50213",
+  "invoice_number": "INV-01643"
+ },
+ "preconditions": [],
+ "damage": {},
+ "note": "",
+ "extra": {},
+ "original": null
+}

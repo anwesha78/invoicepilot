@@ -1,0 +1,76 @@
+{
+ "case_id": "test-058-d1neg-recurring",
+ "split": "test",
+ "scenario": "d1neg-recurring",
+ "template": "us_sales_tax",
+ "template_seen": true,
+ "format": "scan300",
+ "file": "test-058-d1neg-recurring.pdf",
+ "file_type": "pdf",
+ "currency": "USD",
+ "vendor_id": "TX3",
+ "sender_email": "accounts@bluemesaanalyticsinc.com",
+ "defences": [
+  "D1"
+ ],
+ "defects": [],
+ "hard_negative": true,
+ "expected": {
+  "decision": "APPROVED",
+  "doc_type": "invoice",
+  "rule_ids": [],
+  "autofills": [],
+  "corrections": [],
+  "vendor_request": [],
+  "children": [],
+  "payable": null
+ },
+ "fields": {
+  "document_type": "invoice",
+  "vendor_name": "Blue Mesa Analytics Inc.",
+  "vendor_tax_id": "76-5414006",
+  "invoice_number": "BM-M0311",
+  "invoice_date": "2026-11-28",
+  "due_date": null,
+  "payment_terms": "Net 45",
+  "po_number": "PO-50121",
+  "currency": "USD",
+  "billing_period": "Nov 2026",
+  "line_items": [
+   {
+    "item_code": "BM-DSHM",
+    "description": "Analytics dashboard subscription - monthly",
+    "quantity": 1,
+    "unit_price": 4285.6,
+    "amount": 4285.6
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 4285.6,
+  "tax_rate": 8.25,
+  "tax_amount": 353.56,
+  "total": 4639.16,
+  "amount_in_words": null,
+  "prices_include_tax": false,
+  "bank": {
+   "account_holder": "Blue Mesa Analytics Inc.",
+   "account_number": "57758463205",
+   "ifsc": null,
+   "swift": "BOFAUS3NXXX",
+   "bank_name": "Bank of America"
+  }
+ },
+ "truth": {
+  "subtotal": 4285.6,
+  "tax_amount": 353.56,
+  "total": 4639.16,
+  "vendor_id": "TX3",
+  "po_id": "PO-50121",
+  "invoice_number": "BM-M0311"
+ },
+ "preconditions": [],
+ "damage": {},
+ "note": "",
+ "extra": {},
+ "original": null
+}

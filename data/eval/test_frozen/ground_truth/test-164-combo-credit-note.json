@@ -1,0 +1,82 @@
+{
+ "case_id": "test-164-combo-credit-note",
+ "split": "test",
+ "scenario": "combo-credit-note",
+ "template": "credit_note",
+ "template_seen": true,
+ "format": "born_digital",
+ "file": "test-164-combo-credit-note.pdf",
+ "file_type": "pdf",
+ "currency": "GBP",
+ "vendor_id": "TX4",
+ "sender_email": "accounts@tamsinandhalevalvesltd.co.uk",
+ "defences": [
+  "D3"
+ ],
+ "defects": [],
+ "hard_negative": false,
+ "expected": {
+  "decision": "APPROVED",
+  "doc_type": "credit_note",
+  "rule_ids": [],
+  "autofills": [],
+  "corrections": [],
+  "vendor_request": [],
+  "children": [],
+  "payable": null
+ },
+ "fields": {
+  "document_type": "credit_note",
+  "vendor_name": "Tamsin & Hale Valves Ltd",
+  "vendor_tax_id": "GB582816219",
+  "invoice_number": "CN-180",
+  "invoice_date": "2026-12-17",
+  "due_date": null,
+  "payment_terms": "Net 30",
+  "po_number": "PO-50337",
+  "currency": "GBP",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "T&-GSK50",
+    "description": "Return: Spiral wound gasket DN50",
+    "quantity": 1,
+    "unit_price": 9.12,
+    "amount": 9.12
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 9.12,
+  "tax_rate": 0.0,
+  "tax_amount": 0.0,
+  "total": 9.12,
+  "amount_in_words": null,
+  "prices_include_tax": false,
+  "bank": {
+   "account_holder": "Tamsin & Hale Valves Ltd",
+   "account_number": "GB86BARC31013882883192",
+   "ifsc": null,
+   "swift": "LOYDGB2LXXX",
+   "bank_name": "Lloyds Bank"
+  }
+ },
+ "truth": {
+  "subtotal": 9.12,
+  "tax_amount": 0.0,
+  "total": 9.12,
+  "vendor_id": "TX4",
+  "po_id": "PO-50337",
+  "invoice_number": "CN-180"
+ },
+ "preconditions": [],
+ "damage": {},
+ "note": "credit note against a paid invoice -> recorded as vendor credit, no payment",
+ "extra": {},
+ "original": {
+  "invoice_no": "T&-1296",
+  "payment_ref": "SWIFT202634165317",
+  "paid_date": "2026-12-12",
+  "amount": 1002.96,
+  "vendor_id": "TX4"
+ }
+}

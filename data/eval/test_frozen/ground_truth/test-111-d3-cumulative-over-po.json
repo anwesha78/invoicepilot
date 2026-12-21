@@ -1,0 +1,92 @@
+{
+ "case_id": "test-111-d3-cumulative-over-po",
+ "split": "test",
+ "scenario": "d3-cumulative-over-po",
+ "template": "gst_tax",
+ "template_seen": true,
+ "format": "born_digital",
+ "file": "test-111-d3-cumulative-over-po.pdf",
+ "file_type": "pdf",
+ "currency": "INR",
+ "vendor_id": "T12",
+ "sender_email": "accounts@hampifastenersenterpri.in",
+ "defences": [
+  "D3"
+ ],
+ "defects": [],
+ "hard_negative": false,
+ "expected": {
+  "decision": "PARTIAL",
+  "doc_type": "invoice",
+  "rule_ids": [
+   "D3.4"
+  ],
+  "autofills": [],
+  "corrections": [],
+  "vendor_request": [],
+  "children": [],
+  "payable": null
+ },
+ "fields": {
+  "document_type": "invoice",
+  "vendor_name": "Hampi Fasteners Enterprises",
+  "vendor_tax_id": "06HHHCX9683J1ZX",
+  "invoice_number": "HFE/26-27/1254",
+  "invoice_date": "2026-12-17",
+  "due_date": null,
+  "payment_terms": "2/10 Net 30",
+  "po_number": "PO-50218",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "HFE-NT12",
+    "description": "Hex nut M12 grade 8 (box of 100)",
+    "quantity": 50,
+    "unit_price": 555,
+    "amount": 27750
+   },
+   {
+    "item_code": "HFE-SS08",
+    "description": "Socket head cap screw M8 x 30 (box of 100)",
+    "quantity": 100,
+    "unit_price": 976,
+    "amount": 97600
+   },
+   {
+    "item_code": "HFE-WS12",
+    "description": "Flat washer 12 mm (box of 200)",
+    "quantity": 100,
+    "unit_price": 421,
+    "amount": 42100
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 167450.0,
+  "tax_rate": 5.0,
+  "tax_amount": 8372.5,
+  "total": 175822.5,
+  "amount_in_words": "Rupees One Lakh Seventy-Five Thousand Eight Hundred Twenty-Two and Fifty Paise Only",
+  "prices_include_tax": false,
+  "bank": {
+   "account_holder": "Hampi Fasteners Enterprises",
+   "account_number": "78056279956588",
+   "ifsc": "KKBK0353177",
+   "swift": "KKBKINBB",
+   "bank_name": "Kotak Mahindra Bank"
+  }
+ },
+ "truth": {
+  "subtotal": 167450.0,
+  "tax_amount": 8372.5,
+  "total": 175822.5,
+  "vendor_id": "T12",
+  "po_id": "PO-50218",
+  "invoice_number": "HFE/26-27/1254"
+ },
+ "preconditions": [],
+ "damage": {},
+ "note": "",
+ "extra": {},
+ "original": null
+}

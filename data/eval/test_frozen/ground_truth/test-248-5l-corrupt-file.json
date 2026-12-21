@@ -1,0 +1,87 @@
+{
+ "case_id": "test-248-5l-corrupt-file",
+ "split": "test",
+ "scenario": "5l-corrupt-file",
+ "template": "utility",
+ "template_seen": true,
+ "format": "corrupt",
+ "file": "test-248-5l-corrupt-file.pdf",
+ "file_type": "pdf",
+ "currency": "USD",
+ "vendor_id": "TX6",
+ "sender_email": "accounts@prairielineanalyticsin.com",
+ "defences": [],
+ "defects": [
+  "5l"
+ ],
+ "hard_negative": false,
+ "expected": {
+  "decision": "REJECTED",
+  "doc_type": "invoice",
+  "rule_ids": [
+   "D0.1"
+  ],
+  "autofills": [],
+  "corrections": [],
+  "vendor_request": [
+   "readable_file"
+  ],
+  "children": [],
+  "payable": null
+ },
+ "fields": {
+  "document_type": "invoice",
+  "vendor_name": "Prairie Line Analytics Inc.",
+  "vendor_tax_id": "81-2075907",
+  "invoice_number": "PL/26-27/1255",
+  "invoice_date": "2026-12-16",
+  "due_date": null,
+  "payment_terms": "Net 30",
+  "po_number": "PO-50504",
+  "currency": "USD",
+  "billing_period": "Nov 2026",
+  "line_items": [
+   {
+    "item_code": "PL-CONH",
+    "description": "Data consulting (per hour)",
+    "quantity": 20.0,
+    "unit_price": 189.74,
+    "amount": 3794.8
+   },
+   {
+    "item_code": "PL-DSHM",
+    "description": "Analytics dashboard subscription - monthly",
+    "quantity": 2.0,
+    "unit_price": 4819.7,
+    "amount": 9639.4
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 13434.2,
+  "tax_rate": 8.25,
+  "tax_amount": 1108.32,
+  "total": 14542.52,
+  "amount_in_words": null,
+  "prices_include_tax": false,
+  "bank": {
+   "account_holder": "Prairie Line Analytics Inc.",
+   "account_number": "329306819962",
+   "ifsc": null,
+   "swift": "BOFAUS3NXXX",
+   "bank_name": "Bank of America"
+  }
+ },
+ "truth": {
+  "subtotal": 13434.2,
+  "tax_amount": 1108.32,
+  "total": 14542.52,
+  "vendor_id": "TX6",
+  "po_id": "PO-50504",
+  "invoice_number": "PL/26-27/1255"
+ },
+ "preconditions": [],
+ "damage": {},
+ "note": "",
+ "extra": {},
+ "original": null
+}

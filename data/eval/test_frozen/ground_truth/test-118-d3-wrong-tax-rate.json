@@ -1,0 +1,99 @@
+{
+ "case_id": "test-118-d3-wrong-tax-rate",
+ "split": "test",
+ "scenario": "d3-wrong-tax-rate",
+ "template": "letterhead",
+ "template_seen": false,
+ "format": "jpg",
+ "file": "test-118-d3-wrong-tax-rate.jpg",
+ "file_type": "jpg",
+ "currency": "INR",
+ "vendor_id": "T04",
+ "sender_email": "accounts@tungabhadralabinstrume.com",
+ "defences": [
+  "D3"
+ ],
+ "defects": [],
+ "hard_negative": false,
+ "expected": {
+  "decision": "HOLD",
+  "doc_type": "invoice",
+  "rule_ids": [
+   "D3.6"
+  ],
+  "autofills": [],
+  "corrections": [],
+  "vendor_request": [],
+  "children": [],
+  "payable": null
+ },
+ "fields": {
+  "document_type": "invoice",
+  "vendor_name": "Tungabhadra Lab Instruments Industries",
+  "vendor_tax_id": "23TZRCS2079X1Z7",
+  "invoice_number": "TLI-1315",
+  "invoice_date": "2026-12-15",
+  "due_date": null,
+  "payment_terms": "Net 30",
+  "po_number": "PO-50231",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "TLI-BAL220",
+    "description": "Analytical balance 220 g / 0.1 mg",
+    "quantity": 3.0,
+    "unit_price": 88003,
+    "amount": 264009.0
+   },
+   {
+    "item_code": "TLI-PIP3",
+    "description": "Micropipette set (3 pcs)",
+    "quantity": 12.0,
+    "unit_price": 15444,
+    "amount": 185328.0
+   },
+   {
+    "item_code": "TLI-PHM1",
+    "description": "Benchtop pH meter with probe",
+    "quantity": 5.0,
+    "unit_price": 16873,
+    "amount": 84365.0
+   },
+   {
+    "item_code": "TLI-BKR5",
+    "description": "Borosilicate beaker set (5 pcs)",
+    "quantity": 5.0,
+    "unit_price": 1184,
+    "amount": 5920.0
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 539622.0,
+  "tax_rate": 18.0,
+  "tax_amount": 97131.96,
+  "total": 636753.96,
+  "amount_in_words": "Rupees Six Lakh Thirty-Six Thousand Seven Hundred Fifty-Three and Ninety-Six Paise Only",
+  "prices_include_tax": false,
+  "bank": {
+   "account_holder": "Tungabhadra Lab Instruments Industries",
+   "account_number": "2660313679382",
+   "ifsc": "KKBK0295906",
+   "swift": "KKBKINBB",
+   "bank_name": "Kotak Mahindra Bank"
+  }
+ },
+ "truth": {
+  "subtotal": 539622.0,
+  "tax_amount": 97131.96,
+  "total": 636753.96,
+  "vendor_id": "T04",
+  "po_id": "PO-50231",
+  "invoice_number": "TLI-1315"
+ },
+ "preconditions": [],
+ "damage": {},
+ "note": "",
+ "extra": {},
+ "original": null
+}

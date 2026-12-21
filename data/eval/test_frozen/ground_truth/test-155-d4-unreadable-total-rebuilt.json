@@ -1,0 +1,106 @@
+{
+ "case_id": "test-155-d4-unreadable-total-rebuilt",
+ "split": "test",
+ "scenario": "d4-unreadable-total-rebuilt",
+ "template": "freelancer",
+ "template_seen": false,
+ "format": "scan300",
+ "file": "test-155-d4-unreadable-total-rebuilt.pdf",
+ "file_type": "pdf",
+ "currency": "INR",
+ "vendor_id": "TF2",
+ "sender_email": "accounts@arnavsethidesignstudio.in",
+ "defences": [
+  "D4"
+ ],
+ "defects": [],
+ "hard_negative": false,
+ "expected": {
+  "decision": "APPROVED",
+  "doc_type": "invoice",
+  "rule_ids": [
+   "D4.5"
+  ],
+  "autofills": [
+   {
+    "field": "total",
+    "source": "computed"
+   }
+  ],
+  "corrections": [],
+  "vendor_request": [],
+  "children": [],
+  "payable": null
+ },
+ "fields": {
+  "document_type": "invoice",
+  "vendor_name": "Arnav Sethi Design Studio",
+  "vendor_tax_id": "32AJVCL1745T1Z3",
+  "invoice_number": "ASD/26-27/1813",
+  "invoice_date": "2026-12-19",
+  "due_date": null,
+  "payment_terms": "Net 15",
+  "po_number": "PO-50317",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "ASD-LAPR",
+    "description": "Laptop refurbishment service",
+    "quantity": 25.0,
+    "unit_price": 3512,
+    "amount": 87800.0
+   },
+   {
+    "item_code": "ASD-NETA",
+    "description": "Network audit (per site)",
+    "quantity": 2.0,
+    "unit_price": 29761,
+    "amount": 59522.0
+   },
+   {
+    "item_code": "ASD-AMCM",
+    "description": "IT support AMC - monthly fee (50 seats)",
+    "quantity": 4.0,
+    "unit_price": 63370,
+    "amount": 253480.0
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 400802.0,
+  "tax_rate": 18.0,
+  "tax_amount": 72144.36,
+  "total": 472946.36,
+  "amount_in_words": null,
+  "prices_include_tax": false,
+  "bank": {
+   "account_holder": "Arnav Sethi Design Studio",
+   "account_number": "54484495951954",
+   "ifsc": "UTIB0209080",
+   "swift": "AXISINBB",
+   "bank_name": "Axis Bank"
+  }
+ },
+ "truth": {
+  "subtotal": 400802.0,
+  "tax_amount": 72144.36,
+  "total": 472946.36,
+  "vendor_id": "TF2",
+  "po_id": "PO-50317",
+  "invoice_number": "ASD/26-27/1813"
+ },
+ "preconditions": [],
+ "damage": {
+  "kind": "blur",
+  "field": "total",
+  "box_px": [
+   2116,
+   1166,
+   2313,
+   1227
+  ]
+ },
+ "note": "",
+ "extra": {},
+ "original": null
+}

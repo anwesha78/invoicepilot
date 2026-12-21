@@ -1,0 +1,99 @@
+{
+ "case_id": "test-141-d4-phone-photo",
+ "split": "test",
+ "scenario": "d4-phone-photo",
+ "template": "handwritten",
+ "template_seen": true,
+ "format": "photo",
+ "file": "test-141-d4-phone-photo.jpg",
+ "file_type": "jpg",
+ "currency": "GBP",
+ "vendor_id": "TX4",
+ "sender_email": "accounts@tamsinandhalevalvesltd.co.uk",
+ "defences": [
+  "D4"
+ ],
+ "defects": [],
+ "hard_negative": false,
+ "expected": {
+  "decision": "APPROVED",
+  "doc_type": "invoice",
+  "rule_ids": [
+   "D4.1"
+  ],
+  "autofills": [],
+  "corrections": [],
+  "vendor_request": [],
+  "children": [],
+  "payable": null
+ },
+ "fields": {
+  "document_type": "invoice",
+  "vendor_name": "Tamsin & Hale Valves Ltd",
+  "vendor_tax_id": "GB582816219",
+  "invoice_number": "T&1292",
+  "invoice_date": "2026-12-17",
+  "due_date": null,
+  "payment_terms": "Net 30",
+  "po_number": "PO-50285",
+  "currency": "GBP",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "T&-GSK50",
+    "description": "Spiral wound gasket DN50",
+    "quantity": 4.0,
+    "unit_price": 9.12,
+    "amount": 36.48
+   },
+   {
+    "item_code": "T&-VLV25",
+    "description": "Stainless ball valve DN25",
+    "quantity": 20.0,
+    "unit_price": 70.01,
+    "amount": 1400.2
+   },
+   {
+    "item_code": "T&-FLG50",
+    "description": "Weld-neck flange DN50 PN16",
+    "quantity": 10.0,
+    "unit_price": 40.08,
+    "amount": 400.8
+   },
+   {
+    "item_code": "T&-CHK40",
+    "description": "Check valve DN40 PN16",
+    "quantity": 12.0,
+    "unit_price": 82.44,
+    "amount": 989.28
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 2826.76,
+  "tax_rate": 0.0,
+  "tax_amount": 0.0,
+  "total": 2826.76,
+  "amount_in_words": null,
+  "prices_include_tax": false,
+  "bank": {
+   "account_holder": "Tamsin & Hale Valves Ltd",
+   "account_number": "GB86BARC31013882883192",
+   "ifsc": null,
+   "swift": "LOYDGB2LXXX",
+   "bank_name": "Lloyds Bank"
+  }
+ },
+ "truth": {
+  "subtotal": 2826.76,
+  "tax_amount": 0.0,
+  "total": 2826.76,
+  "vendor_id": "TX4",
+  "po_id": "PO-50285",
+  "invoice_number": "T&1292"
+ },
+ "preconditions": [],
+ "damage": {},
+ "note": "",
+ "extra": {},
+ "original": null
+}

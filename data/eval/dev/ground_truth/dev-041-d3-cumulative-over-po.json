@@ -1,0 +1,92 @@
+{
+ "case_id": "dev-041-d3-cumulative-over-po",
+ "split": "dev",
+ "scenario": "d3-cumulative-over-po",
+ "template": "corporate",
+ "template_seen": true,
+ "format": "born_digital",
+ "file": "dev-041-d3-cumulative-over-po.pdf",
+ "file_type": "pdf",
+ "currency": "EUR",
+ "vendor_id": "DX1",
+ "sender_email": "accounts@nordhafenmaschinenbaug.de",
+ "defences": [
+  "D3"
+ ],
+ "defects": [],
+ "hard_negative": false,
+ "expected": {
+  "decision": "PARTIAL",
+  "doc_type": "invoice",
+  "rule_ids": [
+   "D3.4"
+  ],
+  "autofills": [],
+  "corrections": [],
+  "vendor_request": [],
+  "children": [],
+  "payable": null
+ },
+ "fields": {
+  "document_type": "invoice",
+  "vendor_name": "Nordhafen Maschinenbau GmbH",
+  "vendor_tax_id": "DE550476837",
+  "invoice_number": "1545",
+  "invoice_date": "2026-12-17",
+  "due_date": null,
+  "payment_terms": "Net 45",
+  "po_number": "PO-30088",
+  "currency": "EUR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "NM-CPL3",
+    "description": "Flexible coupling size 3",
+    "quantity": 2,
+    "unit_price": 94.45,
+    "amount": 188.9
+   },
+   {
+    "item_code": "NM-GR118",
+    "description": "Helical gear module 2.5, 118 T",
+    "quantity": 4,
+    "unit_price": 673.1,
+    "amount": 2692.4
+   },
+   {
+    "item_code": "NM-LG40",
+    "description": "Linear guide rail 40 mm x 1 m",
+    "quantity": 10,
+    "unit_price": 412.85,
+    "amount": 4128.5
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 7009.8,
+  "tax_rate": 19.0,
+  "tax_amount": 1331.86,
+  "total": 8341.66,
+  "amount_in_words": null,
+  "prices_include_tax": false,
+  "bank": {
+   "account_holder": "Nordhafen Maschinenbau GmbH",
+   "account_number": "DE04218766437725678513",
+   "ifsc": null,
+   "swift": "HYVEDEMMXXX",
+   "bank_name": "UniCredit Bank GmbH"
+  }
+ },
+ "truth": {
+  "subtotal": 7009.8,
+  "tax_amount": 1331.86,
+  "total": 8341.66,
+  "vendor_id": "DX1",
+  "po_id": "PO-30088",
+  "invoice_number": "1545"
+ },
+ "preconditions": [],
+ "damage": {},
+ "note": "",
+ "extra": {},
+ "original": null
+}

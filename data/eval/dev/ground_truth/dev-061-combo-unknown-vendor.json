@@ -1,0 +1,85 @@
+{
+ "case_id": "dev-061-combo-unknown-vendor",
+ "split": "dev",
+ "scenario": "combo-unknown-vendor",
+ "template": "gst_tax",
+ "template_seen": true,
+ "format": "born_digital",
+ "file": "dev-061-combo-unknown-vendor.pdf",
+ "file_type": "pdf",
+ "currency": "INR",
+ "vendor_id": "UNKNOWN-dev-0",
+ "sender_email": "accounts@penchofficesupplies.in",
+ "defences": [
+  "D4"
+ ],
+ "defects": [],
+ "hard_negative": false,
+ "expected": {
+  "decision": "HOLD",
+  "doc_type": "invoice",
+  "rule_ids": [
+   "D4.6"
+  ],
+  "autofills": [],
+  "corrections": [],
+  "vendor_request": [],
+  "children": [],
+  "payable": null
+ },
+ "fields": {
+  "document_type": "invoice",
+  "vendor_name": "Pench Office Supplies Pvt Ltd",
+  "vendor_tax_id": "33PGPCS1526P1Z5",
+  "invoice_number": "POS-1272",
+  "invoice_date": "2026-12-18",
+  "due_date": null,
+  "payment_terms": "2/10 Net 30",
+  "po_number": null,
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "POS-STPL",
+    "description": "Stapler heavy duty 24/6",
+    "quantity": 10,
+    "unit_price": 441,
+    "amount": 4410
+   },
+   {
+    "item_code": "POS-WBM4",
+    "description": "Whiteboard marker set of 4",
+    "quantity": 10,
+    "unit_price": 189,
+    "amount": 1890
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 6300.0,
+  "tax_rate": 12.0,
+  "tax_amount": 756.0,
+  "total": 7056.0,
+  "amount_in_words": "Rupees Seven Thousand Fifty-Six Only",
+  "prices_include_tax": false,
+  "bank": {
+   "account_holder": "Pench Office Supplies Pvt Ltd",
+   "account_number": "77582133209821",
+   "ifsc": "IDFB0746664",
+   "swift": "IDFBINBB",
+   "bank_name": "IDFC First Bank"
+  }
+ },
+ "truth": {
+  "subtotal": 6300.0,
+  "tax_amount": 756.0,
+  "total": 7056.0,
+  "vendor_id": "UNKNOWN-dev-0",
+  "po_id": null,
+  "invoice_number": "POS-1272"
+ },
+ "preconditions": [],
+ "damage": {},
+ "note": "vendor not in master",
+ "extra": {},
+ "original": null
+}

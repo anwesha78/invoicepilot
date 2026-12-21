@@ -1,0 +1,76 @@
+{
+ "case_id": "test-060-d1neg-recurring",
+ "split": "test",
+ "scenario": "d1neg-recurring",
+ "template": "utility",
+ "template_seen": true,
+ "format": "scan300",
+ "file": "test-060-d1neg-recurring.pdf",
+ "file_type": "pdf",
+ "currency": "INR",
+ "vendor_id": "T11",
+ "sender_email": "accounts@gomtihvacenterprises.in",
+ "defences": [
+  "D1"
+ ],
+ "defects": [],
+ "hard_negative": true,
+ "expected": {
+  "decision": "APPROVED",
+  "doc_type": "invoice",
+  "rule_ids": [],
+  "autofills": [],
+  "corrections": [],
+  "vendor_request": [],
+  "children": [],
+  "payable": null
+ },
+ "fields": {
+  "document_type": "invoice",
+  "vendor_name": "Gomti HVAC Enterprises",
+  "vendor_tax_id": "21GNXCR8212M1ZY",
+  "invoice_number": "GHE-M0351",
+  "invoice_date": "2026-11-28",
+  "due_date": null,
+  "payment_terms": "Net 30",
+  "po_number": "PO-50125",
+  "currency": "INR",
+  "billing_period": "Nov 2026",
+  "line_items": [
+   {
+    "item_code": "GHE-GASR",
+    "description": "Refrigerant top-up R32 (per kg)",
+    "quantity": 1,
+    "unit_price": 1284,
+    "amount": 1284
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 1284.0,
+  "tax_rate": 18.0,
+  "tax_amount": 231.12,
+  "total": 1515.12,
+  "amount_in_words": null,
+  "prices_include_tax": false,
+  "bank": {
+   "account_holder": "Gomti HVAC Enterprises",
+   "account_number": "11304617413275",
+   "ifsc": "CNRB0327680",
+   "swift": "CNRBINBB",
+   "bank_name": "Canara Bank"
+  }
+ },
+ "truth": {
+  "subtotal": 1284.0,
+  "tax_amount": 231.12,
+  "total": 1515.12,
+  "vendor_id": "T11",
+  "po_id": "PO-50125",
+  "invoice_number": "GHE-M0351"
+ },
+ "preconditions": [],
+ "damage": {},
+ "note": "",
+ "extra": {},
+ "original": null
+}

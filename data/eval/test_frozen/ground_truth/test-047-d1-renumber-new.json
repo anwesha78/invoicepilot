@@ -1,0 +1,91 @@
+{
+ "case_id": "test-047-d1-renumber-new",
+ "split": "test",
+ "scenario": "d1-renumber-new",
+ "template": "handwritten",
+ "template_seen": true,
+ "format": "born_digital",
+ "file": "test-047-d1-renumber-new.pdf",
+ "file_type": "pdf",
+ "currency": "INR",
+ "vendor_id": "T01",
+ "sender_email": "accounts@amrititservices.co.in",
+ "defences": [
+  "D1"
+ ],
+ "defects": [],
+ "hard_negative": false,
+ "expected": {
+  "decision": "REJECTED",
+  "doc_type": "invoice",
+  "rule_ids": [
+   "D1.4"
+  ],
+  "autofills": [],
+  "corrections": [],
+  "vendor_request": [],
+  "children": [],
+  "payable": null
+ },
+ "fields": {
+  "document_type": "invoice",
+  "vendor_name": "Amrit IT Services Pvt Ltd",
+  "vendor_tax_id": "29APGCF2827V1ZU",
+  "invoice_number": "AIS/26-27/1436",
+  "invoice_date": "2026-12-20",
+  "due_date": null,
+  "payment_terms": "Net 30",
+  "po_number": "PO-50101",
+  "currency": "INR",
+  "billing_period": "Nov 2026",
+  "line_items": [
+   {
+    "item_code": "AIS-LAPR",
+    "description": "Laptop refurbishment service",
+    "quantity": 8.0,
+    "unit_price": 3804,
+    "amount": 30432.0
+   },
+   {
+    "item_code": "AIS-AMCM",
+    "description": "IT support AMC - monthly fee (50 seats)",
+    "quantity": 6.0,
+    "unit_price": 64791,
+    "amount": 388746.0
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 419178.0,
+  "tax_rate": 18.0,
+  "tax_amount": 75452.04,
+  "total": 494630.04,
+  "amount_in_words": "Rupees Four Lakh Ninety-Four Thousand Six Hundred Thirty and Four Paise Only",
+  "prices_include_tax": false,
+  "bank": {
+   "account_holder": "Amrit IT Services Pvt Ltd",
+   "account_number": "47222716118644",
+   "ifsc": "KKBK0370963",
+   "swift": "KKBKINBB",
+   "bank_name": "Kotak Mahindra Bank"
+  }
+ },
+ "truth": {
+  "subtotal": 419178.0,
+  "tax_amount": 75452.04,
+  "total": 494630.04,
+  "vendor_id": "T01",
+  "po_id": "PO-50101",
+  "invoice_number": "AIS/26-27/1436"
+ },
+ "preconditions": [],
+ "damage": {},
+ "note": "",
+ "extra": {},
+ "original": {
+  "invoice_no": "AIS-1435",
+  "payment_ref": "UTR202616673981",
+  "paid_date": "2026-12-12",
+  "amount": 494630.04,
+  "vendor_id": "T01"
+ }
+}

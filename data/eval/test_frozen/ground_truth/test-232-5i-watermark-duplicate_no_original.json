@@ -1,0 +1,92 @@
+{
+ "case_id": "test-232-5i-watermark-duplicate_no_original",
+ "split": "test",
+ "scenario": "5i-watermark-duplicate_no_original",
+ "template": "freelancer",
+ "template_seen": false,
+ "format": "born_digital",
+ "file": "test-232-5i-watermark-duplicate_no_original.pdf",
+ "file_type": "pdf",
+ "currency": "INR",
+ "vendor_id": "TF1",
+ "sender_email": "accounts@mirakulkarnidesignstud.in",
+ "defences": [
+  "D1"
+ ],
+ "defects": [
+  "5i"
+ ],
+ "hard_negative": true,
+ "expected": {
+  "decision": "APPROVED",
+  "doc_type": "invoice",
+  "rule_ids": [],
+  "autofills": [],
+  "corrections": [],
+  "vendor_request": [],
+  "children": [],
+  "payable": null
+ },
+ "fields": {
+  "document_type": "invoice",
+  "vendor_name": "Mira Kulkarni Design Studio",
+  "vendor_tax_id": "08MPCCA1341Y1ZY",
+  "invoice_number": "MKD-1638",
+  "invoice_date": "2026-12-16",
+  "due_date": null,
+  "payment_terms": "Net 45",
+  "po_number": "PO-50467",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "MKD-AMCM",
+    "description": "IT support AMC - monthly fee (50 seats)",
+    "quantity": 5.0,
+    "unit_price": 72451,
+    "amount": 362255.0
+   },
+   {
+    "item_code": "MKD-NETA",
+    "description": "Network audit (per site)",
+    "quantity": 3.0,
+    "unit_price": 26924,
+    "amount": 80772.0
+   },
+   {
+    "item_code": "MKD-LAPR",
+    "description": "Laptop refurbishment service",
+    "quantity": 25.0,
+    "unit_price": 3344,
+    "amount": 83600.0
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 526627.0,
+  "tax_rate": 18.0,
+  "tax_amount": 94792.86,
+  "total": 621419.86,
+  "amount_in_words": null,
+  "prices_include_tax": false,
+  "bank": {
+   "account_holder": "Mira Kulkarni Design Studio",
+   "account_number": "73077560557415",
+   "ifsc": "ICIC0810205",
+   "swift": "ICICINBB",
+   "bank_name": "ICICI Bank"
+  }
+ },
+ "truth": {
+  "subtotal": 526627.0,
+  "tax_amount": 94792.86,
+  "total": 621419.86,
+  "vendor_id": "TF1",
+  "po_id": "PO-50467",
+  "invoice_number": "MKD-1638"
+ },
+ "preconditions": [],
+ "damage": {},
+ "note": "watermark triggers extra scrutiny; no duplicate found",
+ "extra": {},
+ "original": null
+}

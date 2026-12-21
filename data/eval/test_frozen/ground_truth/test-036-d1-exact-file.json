@@ -1,0 +1,105 @@
+{
+ "case_id": "test-036-d1-exact-file",
+ "split": "test",
+ "scenario": "d1-exact-file",
+ "template": "gst_bilingual",
+ "template_seen": true,
+ "format": "born_digital",
+ "file": "test-036-d1-exact-file.pdf",
+ "file_type": "pdf",
+ "currency": "INR",
+ "vendor_id": "T03",
+ "sender_email": "accounts@saraswatipackagingente.in",
+ "defences": [
+  "D1"
+ ],
+ "defects": [],
+ "hard_negative": false,
+ "expected": {
+  "decision": "REJECTED",
+  "doc_type": "invoice",
+  "rule_ids": [
+   "D1.1"
+  ],
+  "autofills": [],
+  "corrections": [],
+  "vendor_request": [],
+  "children": [],
+  "payable": null
+ },
+ "fields": {
+  "document_type": "invoice",
+  "vendor_name": "Saraswati Packaging Enterprises",
+  "vendor_tax_id": "29SDQCG3808A1ZY",
+  "invoice_number": "1130",
+  "invoice_date": "2026-11-21",
+  "due_date": null,
+  "payment_terms": "Net 15",
+  "po_number": "PO-50075",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "SPE-BW01",
+    "description": "Bubble wrap roll 1 m x 100 m",
+    "quantity": 8.0,
+    "unit_price": 1742,
+    "amount": 13936.0
+   },
+   {
+    "item_code": "SPE-CB5P",
+    "description": "Corrugated box 5-ply 18x12x12 in",
+    "quantity": 500.0,
+    "unit_price": 41.48,
+    "amount": 20740.0
+   },
+   {
+    "item_code": "SPE-ST16",
+    "description": "PP strapping roll 16 mm",
+    "quantity": 100.0,
+    "unit_price": 588,
+    "amount": 58800.0
+   },
+   {
+    "item_code": "SPE-TP48",
+    "description": "BOPP tape 48 mm x 65 m",
+    "quantity": 100.0,
+    "unit_price": 64.27,
+    "amount": 6427.0
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 99903.0,
+  "tax_rate": 18.0,
+  "tax_amount": 17982.54,
+  "total": 117885.54,
+  "amount_in_words": "Rupees One Lakh Seventeen Thousand Eight Hundred Eighty-Five and Fifty-Four Paise Only",
+  "prices_include_tax": false,
+  "bank": {
+   "account_holder": "Saraswati Packaging Enterprises",
+   "account_number": "27019263910088",
+   "ifsc": "PUNB0565132",
+   "swift": "PUNBINBB",
+   "bank_name": "Punjab National Bank"
+  }
+ },
+ "truth": {
+  "subtotal": 99903.0,
+  "tax_amount": 17982.54,
+  "total": 117885.54,
+  "vendor_id": "T03",
+  "po_id": "PO-50075",
+  "invoice_number": "1130"
+ },
+ "preconditions": [],
+ "damage": {},
+ "note": "",
+ "extra": {},
+ "original": {
+  "invoice_no": "1130",
+  "payment_ref": "UTR202630578531",
+  "paid_date": "2026-12-12",
+  "amount": 117885.54,
+  "vendor_id": "T03"
+ }
+}

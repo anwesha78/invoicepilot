@@ -1,0 +1,85 @@
+{
+ "case_id": "dev-049-d4-rotated",
+ "split": "dev",
+ "scenario": "d4-rotated",
+ "template": "minimal",
+ "template_seen": true,
+ "format": "rot180",
+ "file": "dev-049-d4-rotated.pdf",
+ "file_type": "pdf",
+ "currency": "INR",
+ "vendor_id": "D05",
+ "sender_email": "accounts@krishnapackagingltd.co.in",
+ "defences": [
+  "D4"
+ ],
+ "defects": [],
+ "hard_negative": false,
+ "expected": {
+  "decision": "APPROVED",
+  "doc_type": "invoice",
+  "rule_ids": [
+   "D4.1"
+  ],
+  "autofills": [],
+  "corrections": [],
+  "vendor_request": [],
+  "children": [],
+  "payable": null
+ },
+ "fields": {
+  "document_type": "invoice",
+  "vendor_name": "Krishna Packaging Ltd",
+  "vendor_tax_id": "19KHVCH4109F1ZN",
+  "invoice_number": "KPL1251",
+  "invoice_date": "2026-12-15",
+  "due_date": null,
+  "payment_terms": "Net 30",
+  "po_number": "PO-30107",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "KPL-ST16",
+    "description": "PP strapping roll 16 mm",
+    "quantity": 50.0,
+    "unit_price": 702,
+    "amount": 35100.0
+   },
+   {
+    "item_code": "KPL-CB5P",
+    "description": "Corrugated box 5-ply 18x12x12 in",
+    "quantity": 100.0,
+    "unit_price": 42.94,
+    "amount": 4294.0
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 39394.0,
+  "tax_rate": 5.0,
+  "tax_amount": 1969.7,
+  "total": 41363.7,
+  "amount_in_words": null,
+  "prices_include_tax": false,
+  "bank": {
+   "account_holder": "Krishna Packaging Ltd",
+   "account_number": "68011516893199",
+   "ifsc": "SBIN0732851",
+   "swift": "SBININBB",
+   "bank_name": "State Bank of India"
+  }
+ },
+ "truth": {
+  "subtotal": 39394.0,
+  "tax_amount": 1969.7,
+  "total": 41363.7,
+  "vendor_id": "D05",
+  "po_id": "PO-30107",
+  "invoice_number": "KPL1251"
+ },
+ "preconditions": [],
+ "damage": {},
+ "note": "",
+ "extra": {},
+ "original": null
+}

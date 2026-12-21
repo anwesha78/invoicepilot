@@ -1,0 +1,97 @@
+{
+ "case_id": "dev-022-d1-same-day-double",
+ "split": "dev",
+ "scenario": "d1-same-day-double",
+ "template": "minimal",
+ "template_seen": true,
+ "format": "scan300",
+ "file": "dev-022-d1-same-day-double.pdf",
+ "file_type": "pdf",
+ "currency": "GBP",
+ "vendor_id": "DX4",
+ "sender_email": "accounts@ashbycranevalvesltd.co.uk",
+ "defences": [
+  "D1"
+ ],
+ "defects": [],
+ "hard_negative": false,
+ "expected": {
+  "decision": "REJECTED",
+  "doc_type": "invoice",
+  "rule_ids": [
+   "D1.7"
+  ],
+  "autofills": [],
+  "corrections": [],
+  "vendor_request": [],
+  "children": [],
+  "payable": null
+ },
+ "fields": {
+  "document_type": "invoice",
+  "vendor_name": "Ashby Crane Valves Ltd",
+  "vendor_tax_id": "GB745243460",
+  "invoice_number": "AC-1168",
+  "invoice_date": "2026-12-21",
+  "due_date": null,
+  "payment_terms": "Net 30",
+  "po_number": "PO-30042",
+  "currency": "GBP",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "AC-VLV25",
+    "description": "Stainless ball valve DN25",
+    "quantity": 12.0,
+    "unit_price": 72.7,
+    "amount": 872.4
+   },
+   {
+    "item_code": "AC-GSK50",
+    "description": "Spiral wound gasket DN50",
+    "quantity": 2.0,
+    "unit_price": 11.51,
+    "amount": 23.02
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 895.42,
+  "tax_rate": 0.0,
+  "tax_amount": 0.0,
+  "total": 895.42,
+  "amount_in_words": null,
+  "prices_include_tax": false,
+  "bank": {
+   "account_holder": "Ashby Crane Valves Ltd",
+   "account_number": "GB96BARC22419027115676",
+   "ifsc": null,
+   "swift": "BARCGB22XXX",
+   "bank_name": "Barclays Bank UK"
+  }
+ },
+ "truth": {
+  "subtotal": 895.42,
+  "tax_amount": 0.0,
+  "total": 895.42,
+  "vendor_id": "DX4",
+  "po_id": "PO-30042",
+  "invoice_number": "AC-1168"
+ },
+ "preconditions": [
+  {
+   "type": "inflight",
+   "vendor_id": "DX4",
+   "invoice_no": "AC-1168",
+   "invoice_no_norm": "AC1168",
+   "amount": 895.42,
+   "currency": "GBP",
+   "po_id": "PO-30042",
+   "fingerprint": "71426b9cd0a6c58844ced474",
+   "submitted": "earlier today via email"
+  }
+ ],
+ "damage": {},
+ "note": "",
+ "extra": {},
+ "original": null
+}

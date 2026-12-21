@@ -1,0 +1,93 @@
+{
+ "case_id": "test-200-5d-typo-vendor_misspelled",
+ "split": "test",
+ "scenario": "5d-typo-vendor_misspelled",
+ "template": "utility",
+ "template_seen": true,
+ "format": "born_digital",
+ "file": "test-200-5d-typo-vendor_misspelled.pdf",
+ "file_type": "pdf",
+ "currency": "INR",
+ "vendor_id": "T07",
+ "sender_email": "accounts@yamunafacility.in",
+ "defences": [
+  "D4"
+ ],
+ "defects": [
+  "5d"
+ ],
+ "hard_negative": false,
+ "expected": {
+  "decision": "APPROVED",
+  "doc_type": "invoice",
+  "rule_ids": [
+   "D4.6"
+  ],
+  "autofills": [],
+  "corrections": [
+   {
+    "field": "vendor_name",
+    "from": "Yemuna Facility Pvt Ltd",
+    "to": "Yamuna Facility Pvt Ltd"
+   }
+  ],
+  "vendor_request": [],
+  "children": [],
+  "payable": null
+ },
+ "fields": {
+  "document_type": "invoice",
+  "vendor_name": "Yemuna Facility Pvt Ltd",
+  "vendor_tax_id": "23YVTCX6932J1ZT",
+  "invoice_number": "YFP-1334",
+  "invoice_date": "2026-12-15",
+  "due_date": null,
+  "payment_terms": "Net 15",
+  "po_number": "PO-50399",
+  "currency": "INR",
+  "billing_period": "Nov 2026",
+  "line_items": [
+   {
+    "item_code": "YFP-HKM",
+    "description": "Housekeeping services - monthly (12 staff)",
+    "quantity": 3.0,
+    "unit_price": 184513,
+    "amount": 553539.0
+   },
+   {
+    "item_code": "YFP-GRDN",
+    "description": "Landscaping and garden upkeep - monthly",
+    "quantity": 5.0,
+    "unit_price": 26198,
+    "amount": 130990.0
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 684529.0,
+  "tax_rate": 18.0,
+  "tax_amount": 123215.22,
+  "total": 807744.22,
+  "amount_in_words": null,
+  "prices_include_tax": false,
+  "bank": {
+   "account_holder": "Yamuna Facility Pvt Ltd",
+   "account_number": "74043349968642",
+   "ifsc": "ICIC0266857",
+   "swift": "ICICINBB",
+   "bank_name": "ICICI Bank"
+  }
+ },
+ "truth": {
+  "subtotal": 684529.0,
+  "tax_amount": 123215.22,
+  "total": 807744.22,
+  "vendor_id": "T07",
+  "po_id": "PO-50399",
+  "invoice_number": "YFP-1334"
+ },
+ "preconditions": [],
+ "damage": {},
+ "note": "",
+ "extra": {},
+ "original": null
+}

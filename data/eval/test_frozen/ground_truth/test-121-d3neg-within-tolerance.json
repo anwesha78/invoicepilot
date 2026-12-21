@@ -1,0 +1,90 @@
+{
+ "case_id": "test-121-d3neg-within-tolerance",
+ "split": "test",
+ "scenario": "d3neg-within-tolerance",
+ "template": "two_column",
+ "template_seen": false,
+ "format": "born_digital",
+ "file": "test-121-d3neg-within-tolerance.pdf",
+ "file_type": "pdf",
+ "currency": "INR",
+ "vendor_id": "T16",
+ "sender_email": "accounts@brahmaputrasafety.in",
+ "defences": [
+  "D3"
+ ],
+ "defects": [],
+ "hard_negative": true,
+ "expected": {
+  "decision": "APPROVED",
+  "doc_type": "invoice",
+  "rule_ids": [],
+  "autofills": [],
+  "corrections": [],
+  "vendor_request": [],
+  "children": [],
+  "payable": null
+ },
+ "fields": {
+  "document_type": "invoice",
+  "vendor_name": "Brahmaputra Safety Private Limited",
+  "vendor_tax_id": "24BJPCX8986X1ZW",
+  "invoice_number": "1345",
+  "invoice_date": "2026-12-17",
+  "due_date": null,
+  "payment_terms": "Net 45",
+  "po_number": "PO-50238",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "BSP-HLMW",
+    "description": "Safety helmet ISI white ratchet",
+    "quantity": 20,
+    "unit_price": 336.98,
+    "amount": 6739.6
+   },
+   {
+    "item_code": "BSP-VSTR",
+    "description": "Reflective vest class 2",
+    "quantity": 40,
+    "unit_price": 227,
+    "amount": 9080
+   },
+   {
+    "item_code": "BSP-SHS3",
+    "description": "Safety shoes S3 steel toe",
+    "quantity": 10,
+    "unit_price": 1086,
+    "amount": 10860
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 26679.6,
+  "tax_rate": 5.0,
+  "tax_amount": 1333.98,
+  "total": 28013.58,
+  "amount_in_words": null,
+  "prices_include_tax": false,
+  "bank": {
+   "account_holder": "Brahmaputra Safety Private Limited",
+   "account_number": "43785690183740",
+   "ifsc": "ICIC0185514",
+   "swift": "ICICINBB",
+   "bank_name": "ICICI Bank"
+  }
+ },
+ "truth": {
+  "subtotal": 26679.6,
+  "tax_amount": 1333.98,
+  "total": 28013.58,
+  "vendor_id": "T16",
+  "po_id": "PO-50238",
+  "invoice_number": "1345"
+ },
+ "preconditions": [],
+ "damage": {},
+ "note": "",
+ "extra": {},
+ "original": null
+}

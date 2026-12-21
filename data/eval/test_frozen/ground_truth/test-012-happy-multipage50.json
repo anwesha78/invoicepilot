@@ -1,0 +1,431 @@
+{
+ "case_id": "test-012-happy-multipage50",
+ "split": "test",
+ "scenario": "happy-multipage50",
+ "template": "gst_tax",
+ "template_seen": true,
+ "format": "scan300",
+ "file": "test-012-happy-multipage50.pdf",
+ "file_type": "pdf",
+ "currency": "INR",
+ "vendor_id": "T01",
+ "sender_email": "accounts@amrititservices.co.in",
+ "defences": [],
+ "defects": [],
+ "hard_negative": false,
+ "expected": {
+  "decision": "APPROVED",
+  "doc_type": "invoice",
+  "rule_ids": [],
+  "autofills": [],
+  "corrections": [],
+  "vendor_request": [],
+  "children": [],
+  "payable": null
+ },
+ "fields": {
+  "document_type": "invoice",
+  "vendor_name": "Amrit IT Services Pvt Ltd",
+  "vendor_tax_id": "29APGCF2827V1ZU",
+  "invoice_number": "1428",
+  "invoice_date": "2026-12-19",
+  "due_date": null,
+  "payment_terms": "Net 30",
+  "po_number": "PO-50024",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "AIS-LAPR-01",
+    "description": "Laptop refurbishment service - lot 1",
+    "quantity": 2.0,
+    "unit_price": 3804,
+    "amount": 7608.0
+   },
+   {
+    "item_code": "AIS-BKUP-01",
+    "description": "Managed backup per TB-month - lot 1",
+    "quantity": 2.0,
+    "unit_price": 2328,
+    "amount": 4656.0
+   },
+   {
+    "item_code": "AIS-NETA-01",
+    "description": "Network audit (per site) - lot 1",
+    "quantity": 10.0,
+    "unit_price": 32632,
+    "amount": 326320.0
+   },
+   {
+    "item_code": "AIS-AMCM-01",
+    "description": "IT support AMC - monthly fee (50 seats) - lot 1",
+    "quantity": 5.0,
+    "unit_price": 64791,
+    "amount": 323955.0
+   },
+   {
+    "item_code": "AIS-LAPR-02",
+    "description": "Laptop refurbishment service - lot 2",
+    "quantity": 4.0,
+    "unit_price": 3804,
+    "amount": 15216.0
+   },
+   {
+    "item_code": "AIS-BKUP-02",
+    "description": "Managed backup per TB-month - lot 2",
+    "quantity": 5.0,
+    "unit_price": 2328,
+    "amount": 11640.0
+   },
+   {
+    "item_code": "AIS-NETA-02",
+    "description": "Network audit (per site) - lot 2",
+    "quantity": 10.0,
+    "unit_price": 32632,
+    "amount": 326320.0
+   },
+   {
+    "item_code": "AIS-AMCM-02",
+    "description": "IT support AMC - monthly fee (50 seats) - lot 2",
+    "quantity": 3.0,
+    "unit_price": 64791,
+    "amount": 194373.0
+   },
+   {
+    "item_code": "AIS-LAPR-03",
+    "description": "Laptop refurbishment service - lot 3",
+    "quantity": 3.0,
+    "unit_price": 3804,
+    "amount": 11412.0
+   },
+   {
+    "item_code": "AIS-BKUP-03",
+    "description": "Managed backup per TB-month - lot 3",
+    "quantity": 5.0,
+    "unit_price": 2328,
+    "amount": 11640.0
+   },
+   {
+    "item_code": "AIS-NETA-03",
+    "description": "Network audit (per site) - lot 3",
+    "quantity": 5.0,
+    "unit_price": 32632,
+    "amount": 163160.0
+   },
+   {
+    "item_code": "AIS-AMCM-03",
+    "description": "IT support AMC - monthly fee (50 seats) - lot 3",
+    "quantity": 2.0,
+    "unit_price": 64791,
+    "amount": 129582.0
+   },
+   {
+    "item_code": "AIS-LAPR-04",
+    "description": "Laptop refurbishment service - lot 4",
+    "quantity": 2.0,
+    "unit_price": 3804,
+    "amount": 7608.0
+   },
+   {
+    "item_code": "AIS-BKUP-04",
+    "description": "Managed backup per TB-month - lot 4",
+    "quantity": 2.0,
+    "unit_price": 2328,
+    "amount": 4656.0
+   },
+   {
+    "item_code": "AIS-NETA-04",
+    "description": "Network audit (per site) - lot 4",
+    "quantity": 4.0,
+    "unit_price": 32632,
+    "amount": 130528.0
+   },
+   {
+    "item_code": "AIS-AMCM-04",
+    "description": "IT support AMC - monthly fee (50 seats) - lot 4",
+    "quantity": 5.0,
+    "unit_price": 64791,
+    "amount": 323955.0
+   },
+   {
+    "item_code": "AIS-LAPR-05",
+    "description": "Laptop refurbishment service - lot 5",
+    "quantity": 3.0,
+    "unit_price": 3804,
+    "amount": 11412.0
+   },
+   {
+    "item_code": "AIS-BKUP-05",
+    "description": "Managed backup per TB-month - lot 5",
+    "quantity": 10.0,
+    "unit_price": 2328,
+    "amount": 23280.0
+   },
+   {
+    "item_code": "AIS-NETA-05",
+    "description": "Network audit (per site) - lot 5",
+    "quantity": 2.0,
+    "unit_price": 32632,
+    "amount": 65264.0
+   },
+   {
+    "item_code": "AIS-AMCM-05",
+    "description": "IT support AMC - monthly fee (50 seats) - lot 5",
+    "quantity": 2.0,
+    "unit_price": 64791,
+    "amount": 129582.0
+   },
+   {
+    "item_code": "AIS-LAPR-06",
+    "description": "Laptop refurbishment service - lot 6",
+    "quantity": 3.0,
+    "unit_price": 3804,
+    "amount": 11412.0
+   },
+   {
+    "item_code": "AIS-BKUP-06",
+    "description": "Managed backup per TB-month - lot 6",
+    "quantity": 5.0,
+    "unit_price": 2328,
+    "amount": 11640.0
+   },
+   {
+    "item_code": "AIS-NETA-06",
+    "description": "Network audit (per site) - lot 6",
+    "quantity": 10.0,
+    "unit_price": 32632,
+    "amount": 326320.0
+   },
+   {
+    "item_code": "AIS-AMCM-06",
+    "description": "IT support AMC - monthly fee (50 seats) - lot 6",
+    "quantity": 5.0,
+    "unit_price": 64791,
+    "amount": 323955.0
+   },
+   {
+    "item_code": "AIS-LAPR-07",
+    "description": "Laptop refurbishment service - lot 7",
+    "quantity": 10.0,
+    "unit_price": 3804,
+    "amount": 38040.0
+   },
+   {
+    "item_code": "AIS-BKUP-07",
+    "description": "Managed backup per TB-month - lot 7",
+    "quantity": 10.0,
+    "unit_price": 2328,
+    "amount": 23280.0
+   },
+   {
+    "item_code": "AIS-NETA-07",
+    "description": "Network audit (per site) - lot 7",
+    "quantity": 10.0,
+    "unit_price": 32632,
+    "amount": 326320.0
+   },
+   {
+    "item_code": "AIS-AMCM-07",
+    "description": "IT support AMC - monthly fee (50 seats) - lot 7",
+    "quantity": 5.0,
+    "unit_price": 64791,
+    "amount": 323955.0
+   },
+   {
+    "item_code": "AIS-LAPR-08",
+    "description": "Laptop refurbishment service - lot 8",
+    "quantity": 3.0,
+    "unit_price": 3804,
+    "amount": 11412.0
+   },
+   {
+    "item_code": "AIS-BKUP-08",
+    "description": "Managed backup per TB-month - lot 8",
+    "quantity": 4.0,
+    "unit_price": 2328,
+    "amount": 9312.0
+   },
+   {
+    "item_code": "AIS-NETA-08",
+    "description": "Network audit (per site) - lot 8",
+    "quantity": 3.0,
+    "unit_price": 32632,
+    "amount": 97896.0
+   },
+   {
+    "item_code": "AIS-AMCM-08",
+    "description": "IT support AMC - monthly fee (50 seats) - lot 8",
+    "quantity": 2.0,
+    "unit_price": 64791,
+    "amount": 129582.0
+   },
+   {
+    "item_code": "AIS-LAPR-09",
+    "description": "Laptop refurbishment service - lot 9",
+    "quantity": 4.0,
+    "unit_price": 3804,
+    "amount": 15216.0
+   },
+   {
+    "item_code": "AIS-BKUP-09",
+    "description": "Managed backup per TB-month - lot 9",
+    "quantity": 4.0,
+    "unit_price": 2328,
+    "amount": 9312.0
+   },
+   {
+    "item_code": "AIS-NETA-09",
+    "description": "Network audit (per site) - lot 9",
+    "quantity": 5.0,
+    "unit_price": 32632,
+    "amount": 163160.0
+   },
+   {
+    "item_code": "AIS-AMCM-09",
+    "description": "IT support AMC - monthly fee (50 seats) - lot 9",
+    "quantity": 2.0,
+    "unit_price": 64791,
+    "amount": 129582.0
+   },
+   {
+    "item_code": "AIS-LAPR-10",
+    "description": "Laptop refurbishment service - lot 10",
+    "quantity": 10.0,
+    "unit_price": 3804,
+    "amount": 38040.0
+   },
+   {
+    "item_code": "AIS-BKUP-10",
+    "description": "Managed backup per TB-month - lot 10",
+    "quantity": 2.0,
+    "unit_price": 2328,
+    "amount": 4656.0
+   },
+   {
+    "item_code": "AIS-NETA-10",
+    "description": "Network audit (per site) - lot 10",
+    "quantity": 5.0,
+    "unit_price": 32632,
+    "amount": 163160.0
+   },
+   {
+    "item_code": "AIS-AMCM-10",
+    "description": "IT support AMC - monthly fee (50 seats) - lot 10",
+    "quantity": 3.0,
+    "unit_price": 64791,
+    "amount": 194373.0
+   },
+   {
+    "item_code": "AIS-LAPR-11",
+    "description": "Laptop refurbishment service - lot 11",
+    "quantity": 5.0,
+    "unit_price": 3804,
+    "amount": 19020.0
+   },
+   {
+    "item_code": "AIS-BKUP-11",
+    "description": "Managed backup per TB-month - lot 11",
+    "quantity": 2.0,
+    "unit_price": 2328,
+    "amount": 4656.0
+   },
+   {
+    "item_code": "AIS-NETA-11",
+    "description": "Network audit (per site) - lot 11",
+    "quantity": 10.0,
+    "unit_price": 32632,
+    "amount": 326320.0
+   },
+   {
+    "item_code": "AIS-AMCM-11",
+    "description": "IT support AMC - monthly fee (50 seats) - lot 11",
+    "quantity": 5.0,
+    "unit_price": 64791,
+    "amount": 323955.0
+   },
+   {
+    "item_code": "AIS-LAPR-12",
+    "description": "Laptop refurbishment service - lot 12",
+    "quantity": 2.0,
+    "unit_price": 3804,
+    "amount": 7608.0
+   },
+   {
+    "item_code": "AIS-BKUP-12",
+    "description": "Managed backup per TB-month - lot 12",
+    "quantity": 2.0,
+    "unit_price": 2328,
+    "amount": 4656.0
+   },
+   {
+    "item_code": "AIS-NETA-12",
+    "description": "Network audit (per site) - lot 12",
+    "quantity": 2.0,
+    "unit_price": 32632,
+    "amount": 65264.0
+   },
+   {
+    "item_code": "AIS-AMCM-12",
+    "description": "IT support AMC - monthly fee (50 seats) - lot 12",
+    "quantity": 3.0,
+    "unit_price": 64791,
+    "amount": 194373.0
+   },
+   {
+    "item_code": "AIS-LAPR-13",
+    "description": "Laptop refurbishment service - lot 13",
+    "quantity": 10.0,
+    "unit_price": 3804,
+    "amount": 38040.0
+   },
+   {
+    "item_code": "AIS-BKUP-13",
+    "description": "Managed backup per TB-month - lot 13",
+    "quantity": 10.0,
+    "unit_price": 2328,
+    "amount": 23280.0
+   },
+   {
+    "item_code": "AIS-NETA-13",
+    "description": "Network audit (per site) - lot 13",
+    "quantity": 5.0,
+    "unit_price": 32632,
+    "amount": 163160.0
+   },
+   {
+    "item_code": "AIS-AMCM-13",
+    "description": "IT support AMC - monthly fee (50 seats) - lot 13",
+    "quantity": 3.0,
+    "unit_price": 64791,
+    "amount": 194373.0
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 5937495.0,
+  "tax_rate": 18.0,
+  "tax_amount": 1068749.1,
+  "total": 7006244.1,
+  "amount_in_words": "Rupees Seventy Lakh Six Thousand Two Hundred Forty-Four and Ten Paise Only",
+  "prices_include_tax": false,
+  "bank": {
+   "account_holder": "Amrit IT Services Pvt Ltd",
+   "account_number": "47222716118644",
+   "ifsc": "KKBK0370963",
+   "swift": "KKBKINBB",
+   "bank_name": "Kotak Mahindra Bank"
+  }
+ },
+ "truth": {
+  "subtotal": 5937495.0,
+  "tax_amount": 1068749.1,
+  "total": 7006244.1,
+  "vendor_id": "T01",
+  "po_id": "PO-50024",
+  "invoice_number": "1428"
+ },
+ "preconditions": [],
+ "damage": {},
+ "note": "multipage50",
+ "extra": {},
+ "original": null
+}

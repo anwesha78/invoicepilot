@@ -1,0 +1,99 @@
+{
+ "case_id": "demo-003-d1-rescan",
+ "split": "demo",
+ "scenario": "d1-rescan",
+ "template": "gst_einvoice",
+ "template_seen": true,
+ "format": "scan300",
+ "file": "demo-003-d1-rescan.pdf",
+ "file_type": "pdf",
+ "currency": "INR",
+ "vendor_id": "M03",
+ "sender_email": "accounts@brahmaputrapackagingen.com",
+ "defences": [
+  "D1"
+ ],
+ "defects": [],
+ "hard_negative": false,
+ "expected": {
+  "decision": "REJECTED",
+  "doc_type": "invoice",
+  "rule_ids": [
+   "D1.2",
+   "D1.3"
+  ],
+  "autofills": [],
+  "corrections": [],
+  "vendor_request": [],
+  "children": [],
+  "payable": null
+ },
+ "fields": {
+  "document_type": "invoice",
+  "vendor_name": "Brahmaputra Packaging Enterprises",
+  "vendor_tax_id": "09BFRCW8919B1ZG",
+  "invoice_number": "INV-01158",
+  "invoice_date": "2026-11-21",
+  "due_date": null,
+  "payment_terms": "2/10 Net 30",
+  "po_number": "PO-90006",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "BPE-TP48",
+    "description": "BOPP tape 48 mm x 65 m",
+    "quantity": 500.0,
+    "unit_price": 79.13,
+    "amount": 39565.0
+   },
+   {
+    "item_code": "BPE-BW01",
+    "description": "Bubble wrap roll 1 m x 100 m",
+    "quantity": 8.0,
+    "unit_price": 1590,
+    "amount": 12720.0
+   },
+   {
+    "item_code": "BPE-CB5P",
+    "description": "Corrugated box 5-ply 18x12x12 in",
+    "quantity": 250.0,
+    "unit_price": 42.08,
+    "amount": 10520.0
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 62805.0,
+  "tax_rate": 5.0,
+  "tax_amount": 3140.25,
+  "total": 65945.25,
+  "amount_in_words": "Rupees Sixty-Five Thousand Nine Hundred Forty-Five and Twenty-Five Paise Only",
+  "prices_include_tax": false,
+  "bank": {
+   "account_holder": "Brahmaputra Packaging Enterprises",
+   "account_number": "39469657469370",
+   "ifsc": "YESB0542564",
+   "swift": "YESBINBB",
+   "bank_name": "Yes Bank"
+  }
+ },
+ "truth": {
+  "subtotal": 62805.0,
+  "tax_amount": 3140.25,
+  "total": 65945.25,
+  "vendor_id": "M03",
+  "po_id": "PO-90006",
+  "invoice_number": "INV-01158"
+ },
+ "preconditions": [],
+ "damage": {},
+ "note": "",
+ "extra": {},
+ "original": {
+  "invoice_no": "INV-01158",
+  "payment_ref": "UTR202680814182",
+  "paid_date": "2026-12-12",
+  "amount": 65945.25,
+  "vendor_id": "M03"
+ }
+}

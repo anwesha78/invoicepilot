@@ -1,0 +1,90 @@
+{
+ "case_id": "test-029-d4neg-clean-scan",
+ "split": "test",
+ "scenario": "d4neg-clean-scan",
+ "template": "minimal",
+ "template_seen": true,
+ "format": "png",
+ "file": "test-029-d4neg-clean-scan.png",
+ "file_type": "png",
+ "currency": "EUR",
+ "vendor_id": "TX1",
+ "sender_email": "accounts@harzfeldmaschinenbaugm.de",
+ "defences": [
+  "D4"
+ ],
+ "defects": [],
+ "hard_negative": true,
+ "expected": {
+  "decision": "APPROVED",
+  "doc_type": "invoice",
+  "rule_ids": [],
+  "autofills": [],
+  "corrections": [],
+  "vendor_request": [],
+  "children": [],
+  "payable": null
+ },
+ "fields": {
+  "document_type": "invoice",
+  "vendor_name": "Harzfeld Maschinenbau GmbH",
+  "vendor_tax_id": "DE543099984",
+  "invoice_number": "HM1628",
+  "invoice_date": "2026-12-19",
+  "due_date": null,
+  "payment_terms": "Net 45",
+  "po_number": "PO-50063",
+  "currency": "EUR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "HM-LG40",
+    "description": "Linear guide rail 40 mm x 1 m",
+    "quantity": 20.0,
+    "unit_price": 390.22,
+    "amount": 7804.4
+   },
+   {
+    "item_code": "HM-GR118",
+    "description": "Helical gear module 2.5, 118 T",
+    "quantity": 10.0,
+    "unit_price": 724.49,
+    "amount": 7244.9
+   },
+   {
+    "item_code": "HM-SB2210",
+    "description": "Spindle bearing assembly SB-2210",
+    "quantity": 5.0,
+    "unit_price": 1836.88,
+    "amount": 9184.4
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 24233.7,
+  "tax_rate": 19.0,
+  "tax_amount": 4604.4,
+  "total": 28838.1,
+  "amount_in_words": null,
+  "prices_include_tax": false,
+  "bank": {
+   "account_holder": "Harzfeld Maschinenbau GmbH",
+   "account_number": "DE26140965451455414554",
+   "ifsc": null,
+   "swift": "COBADEFFXXX",
+   "bank_name": "Commerzbank AG"
+  }
+ },
+ "truth": {
+  "subtotal": 24233.7,
+  "tax_amount": 4604.4,
+  "total": 28838.1,
+  "vendor_id": "TX1",
+  "po_id": "PO-50063",
+  "invoice_number": "HM1628"
+ },
+ "preconditions": [],
+ "damage": {},
+ "note": "",
+ "extra": {},
+ "original": null
+}

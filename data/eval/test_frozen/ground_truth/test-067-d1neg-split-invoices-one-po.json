@@ -1,0 +1,68 @@
+{
+ "case_id": "test-067-d1neg-split-invoices-one-po",
+ "split": "test",
+ "scenario": "d1neg-split-invoices-one-po",
+ "template": "us_sales_tax",
+ "template_seen": true,
+ "format": "born_digital",
+ "file": "test-067-d1neg-split-invoices-one-po.pdf",
+ "file_type": "pdf",
+ "currency": "USD",
+ "vendor_id": "TX3",
+ "sender_email": "accounts@bluemesaanalyticsinc.com",
+ "defences": [
+  "D1"
+ ],
+ "defects": [],
+ "hard_negative": true,
+ "expected": {
+  "decision": "APPROVED",
+  "doc_type": "invoice",
+  "rule_ids": [],
+  "autofills": [],
+  "corrections": [],
+  "vendor_request": [],
+  "children": [],
+  "payable": null
+ },
+ "fields": {
+  "document_type": "invoice",
+  "vendor_name": "Blue Mesa Analytics Inc.",
+  "vendor_tax_id": "76-5414006",
+  "invoice_number": "INV-01210",
+  "invoice_date": "2026-12-18",
+  "due_date": null,
+  "payment_terms": "Net 45",
+  "po_number": "PO-50137",
+  "currency": "USD",
+  "billing_period": null,
+  "line_items": [],
+  "extra_charges": [],
+  "subtotal": 0.0,
+  "tax_rate": 8.25,
+  "tax_amount": 0.0,
+  "total": 0.0,
+  "amount_in_words": null,
+  "prices_include_tax": false,
+  "bank": {
+   "account_holder": "Blue Mesa Analytics Inc.",
+   "account_number": "57758463205",
+   "ifsc": null,
+   "swift": "BOFAUS3NXXX",
+   "bank_name": "Bank of America"
+  }
+ },
+ "truth": {
+  "subtotal": 0.0,
+  "tax_amount": 0.0,
+  "total": 0.0,
+  "vendor_id": "TX3",
+  "po_id": "PO-50137",
+  "invoice_number": "INV-01210"
+ },
+ "preconditions": [],
+ "damage": {},
+ "note": "",
+ "extra": {},
+ "original": null
+}

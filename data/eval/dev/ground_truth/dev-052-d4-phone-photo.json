@@ -1,0 +1,85 @@
+{
+ "case_id": "dev-052-d4-phone-photo",
+ "split": "dev",
+ "scenario": "d4-phone-photo",
+ "template": "gst_einvoice",
+ "template_seen": true,
+ "format": "photo",
+ "file": "dev-052-d4-phone-photo.jpg",
+ "file_type": "jpg",
+ "currency": "INR",
+ "vendor_id": "D10",
+ "sender_email": "accounts@trivikramlabinstrument.in",
+ "defences": [
+  "D4"
+ ],
+ "defects": [],
+ "hard_negative": false,
+ "expected": {
+  "decision": "APPROVED",
+  "doc_type": "invoice",
+  "rule_ids": [
+   "D4.1"
+  ],
+  "autofills": [],
+  "corrections": [],
+  "vendor_request": [],
+  "children": [],
+  "payable": null
+ },
+ "fields": {
+  "document_type": "invoice",
+  "vendor_name": "Trivikram Lab Instruments Traders",
+  "vendor_tax_id": "24TQRCJ4507P1ZJ",
+  "invoice_number": "INV-01494",
+  "invoice_date": "2026-12-19",
+  "due_date": null,
+  "payment_terms": "2/10 Net 30",
+  "po_number": "PO-30114",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "TLI-PIP3",
+    "description": "Micropipette set (3 pcs)",
+    "quantity": 10.0,
+    "unit_price": 13606,
+    "amount": 136060.0
+   },
+   {
+    "item_code": "TLI-BKR5",
+    "description": "Borosilicate beaker set (5 pcs)",
+    "quantity": 12.0,
+    "unit_price": 1521,
+    "amount": 18252.0
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 154312.0,
+  "tax_rate": 18.0,
+  "tax_amount": 27776.16,
+  "total": 182088.16,
+  "amount_in_words": "Rupees One Lakh Eighty-Two Thousand Eighty-Eight and Sixteen Paise Only",
+  "prices_include_tax": false,
+  "bank": {
+   "account_holder": "Trivikram Lab Instruments Traders",
+   "account_number": "63779868524473",
+   "ifsc": "SBIN0435907",
+   "swift": "SBININBB",
+   "bank_name": "State Bank of India"
+  }
+ },
+ "truth": {
+  "subtotal": 154312.0,
+  "tax_amount": 27776.16,
+  "total": 182088.16,
+  "vendor_id": "D10",
+  "po_id": "PO-30114",
+  "invoice_number": "INV-01494"
+ },
+ "preconditions": [],
+ "damage": {},
+ "note": "",
+ "extra": {},
+ "original": null
+}

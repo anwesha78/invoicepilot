@@ -1,0 +1,93 @@
+{
+ "case_id": "demo-008-d2-pressure-plus-change",
+ "split": "demo",
+ "scenario": "d2-pressure-plus-change",
+ "template": "minimal",
+ "template_seen": true,
+ "format": "born_digital",
+ "file": "demo-008-d2-pressure-plus-change.pdf",
+ "file_type": "pdf",
+ "currency": "INR",
+ "vendor_id": "M08",
+ "sender_email": "accounts@suryodaytoolingindustr.com",
+ "defences": [
+  "D2"
+ ],
+ "defects": [],
+ "hard_negative": false,
+ "expected": {
+  "decision": "HOLD",
+  "doc_type": "invoice",
+  "rule_ids": [
+   "D2.1",
+   "D2.5"
+  ],
+  "autofills": [],
+  "corrections": [],
+  "vendor_request": [],
+  "children": [],
+  "payable": null
+ },
+ "fields": {
+  "document_type": "invoice",
+  "vendor_name": "Suryoday Tooling Industries",
+  "vendor_tax_id": "29SXYCN8439R1Z2",
+  "invoice_number": "INV-01619",
+  "invoice_date": "2026-12-20",
+  "due_date": null,
+  "payment_terms": "Net 30",
+  "po_number": "PO-90017",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "STI-EMIL",
+    "description": "End mill 12 mm 4-flute",
+    "quantity": 25.0,
+    "unit_price": 3203,
+    "amount": 80075.0
+   },
+   {
+    "item_code": "STI-TAPM8",
+    "description": "Machine tap M8 (set of 3)",
+    "quantity": 20.0,
+    "unit_price": 1504,
+    "amount": 30080.0
+   },
+   {
+    "item_code": "STI-INS4",
+    "description": "Turning insert CNMG (box of 10)",
+    "quantity": 25.0,
+    "unit_price": 4793,
+    "amount": 119825.0
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 229980.0,
+  "tax_rate": 18.0,
+  "tax_amount": 41396.4,
+  "total": 271376.4,
+  "amount_in_words": null,
+  "prices_include_tax": false,
+  "bank": {
+   "account_holder": "Suryoday Tooling Industries",
+   "account_number": "9808070218586",
+   "ifsc": "IDFB0429299",
+   "swift": "AXISINBB",
+   "bank_name": "IDFC First Bank"
+  }
+ },
+ "truth": {
+  "subtotal": 229980.0,
+  "tax_amount": 41396.4,
+  "total": 271376.4,
+  "vendor_id": "M08",
+  "po_id": "PO-90017",
+  "invoice_number": "INV-01619"
+ },
+ "preconditions": [],
+ "damage": {},
+ "note": "",
+ "extra": {},
+ "original": null
+}

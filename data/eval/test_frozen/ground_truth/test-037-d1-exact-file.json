@@ -1,0 +1,98 @@
+{
+ "case_id": "test-037-d1-exact-file",
+ "split": "test",
+ "scenario": "d1-exact-file",
+ "template": "eu_vat",
+ "template_seen": true,
+ "format": "born_digital",
+ "file": "test-037-d1-exact-file.pdf",
+ "file_type": "pdf",
+ "currency": "EUR",
+ "vendor_id": "TX2",
+ "sender_email": "accounts@rhonelecelectronicssas.fr",
+ "defences": [
+  "D1"
+ ],
+ "defects": [],
+ "hard_negative": false,
+ "expected": {
+  "decision": "REJECTED",
+  "doc_type": "invoice",
+  "rule_ids": [
+   "D1.1"
+  ],
+  "autofills": [],
+  "corrections": [],
+  "vendor_request": [],
+  "children": [],
+  "payable": null
+ },
+ "fields": {
+  "document_type": "invoice",
+  "vendor_name": "Rhonelec Electronics SAS",
+  "vendor_tax_id": "FR56119351189",
+  "invoice_number": "RE/26-27/1381",
+  "invoice_date": "2026-11-21",
+  "due_date": null,
+  "payment_terms": "Net 30",
+  "po_number": "PO-50078",
+  "currency": "EUR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "RE-HAR12",
+    "description": "Wiring harness 12-pin 1.5 m",
+    "quantity": 25.0,
+    "unit_price": 36.35,
+    "amount": 908.75
+   },
+   {
+    "item_code": "RE-SNT3",
+    "description": "Temperature sensor T3 (PT100)",
+    "quantity": 10.0,
+    "unit_price": 53.12,
+    "amount": 531.2
+   },
+   {
+    "item_code": "RE-PSU24",
+    "description": "DIN-rail power supply 24 V 5 A",
+    "quantity": 5.0,
+    "unit_price": 65.08,
+    "amount": 325.4
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 1765.35,
+  "tax_rate": 0.0,
+  "tax_amount": 0.0,
+  "total": 1765.35,
+  "amount_in_words": null,
+  "prices_include_tax": false,
+  "bank": {
+   "account_holder": "Rhonelec Electronics SAS",
+   "account_number": "FR5274428978479966637571749",
+   "ifsc": null,
+   "swift": "BNPAFRPPXXX",
+   "bank_name": "BNP Paribas"
+  }
+ },
+ "truth": {
+  "subtotal": 1765.35,
+  "tax_amount": 0.0,
+  "total": 1765.35,
+  "vendor_id": "TX2",
+  "po_id": "PO-50078",
+  "invoice_number": "RE/26-27/1381"
+ },
+ "preconditions": [],
+ "damage": {},
+ "note": "",
+ "extra": {},
+ "original": {
+  "invoice_no": "RE/26-27/1381",
+  "payment_ref": "SWIFT202645625997",
+  "paid_date": "2026-12-12",
+  "amount": 1765.35,
+  "vendor_id": "TX2"
+ }
+}

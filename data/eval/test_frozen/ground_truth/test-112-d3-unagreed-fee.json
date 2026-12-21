@@ -1,0 +1,97 @@
+{
+ "case_id": "test-112-d3-unagreed-fee",
+ "split": "test",
+ "scenario": "d3-unagreed-fee",
+ "template": "gst_einvoice",
+ "template_seen": true,
+ "format": "scan300",
+ "file": "test-112-d3-unagreed-fee.pdf",
+ "file_type": "pdf",
+ "currency": "INR",
+ "vendor_id": "T02",
+ "sender_email": "accounts@vindhyasteelenterprise.co.in",
+ "defences": [
+  "D3"
+ ],
+ "defects": [],
+ "hard_negative": false,
+ "expected": {
+  "decision": "PARTIAL",
+  "doc_type": "invoice",
+  "rule_ids": [
+   "D3.5"
+  ],
+  "autofills": [],
+  "corrections": [],
+  "vendor_request": [],
+  "children": [],
+  "payable": 673988.7
+ },
+ "fields": {
+  "document_type": "invoice",
+  "vendor_name": "Vindhya Steel Enterprises",
+  "vendor_tax_id": "29VNXCF6034V1ZX",
+  "invoice_number": "VSE/26-27/1642",
+  "invoice_date": "2026-12-18",
+  "due_date": null,
+  "payment_terms": "Net 15",
+  "po_number": "PO-50219",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "VSE-CHN75",
+    "description": "MS channel 75x40 (per tonne)",
+    "quantity": 4.0,
+    "unit_price": 67630,
+    "amount": 270520.0
+   },
+   {
+    "item_code": "VSE-ANG50",
+    "description": "MS angle 50x50x6 (per tonne)",
+    "quantity": 3.0,
+    "unit_price": 51262,
+    "amount": 153786.0
+   },
+   {
+    "item_code": "VSE-MS08",
+    "description": "MS plate 8 mm (per tonne)",
+    "quantity": 4.0,
+    "unit_price": 54397,
+    "amount": 217588.0
+   }
+  ],
+  "extra_charges": [
+   {
+    "description": "Handling fee",
+    "amount": 750.0
+   }
+  ],
+  "subtotal": 642644.0,
+  "tax_rate": 5.0,
+  "tax_amount": 32132.2,
+  "total": 674776.2,
+  "amount_in_words": "Rupees Six Lakh Seventy-Four Thousand Seven Hundred Seventy-Six and Twenty Paise Only",
+  "prices_include_tax": false,
+  "bank": {
+   "account_holder": "Vindhya Steel Enterprises",
+   "account_number": "79095596738659",
+   "ifsc": "CNRB0669503",
+   "swift": "CNRBINBB",
+   "bank_name": "Canara Bank"
+  }
+ },
+ "truth": {
+  "subtotal": 642644.0,
+  "tax_amount": 32132.2,
+  "total": 674776.2,
+  "vendor_id": "T02",
+  "po_id": "PO-50219",
+  "invoice_number": "VSE/26-27/1642"
+ },
+ "preconditions": [],
+ "damage": {},
+ "note": "",
+ "extra": {},
+ "original": null
+}
