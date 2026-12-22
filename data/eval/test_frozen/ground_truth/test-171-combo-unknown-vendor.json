@@ -9,7 +9,7 @@
  "file_type": "pdf",
  "currency": "INR",
  "vendor_id": "UNKNOWN-test-2",
- "sender_email": "accounts@satpuraofficesuppliest.com",
+ "sender_email": "accounts@shivalikofficesupplies.in",
  "defences": [
   "D4"
  ],
@@ -29,10 +29,10 @@
  },
  "fields": {
   "document_type": "invoice",
-  "vendor_name": "Satpura Office Supplies Traders",
-  "vendor_tax_id": "23SUSCZ1083Z1ZC",
-  "invoice_number": "INV-01700",
-  "invoice_date": "2026-12-20",
+  "vendor_name": "Shivalik Office Supplies Industries",
+  "vendor_tax_id": "32SCQCC4509R1ZI",
+  "invoice_number": "SOS/26-27/1668",
+  "invoice_date": "2026-12-19",
   "due_date": null,
   "payment_terms": "Net 30",
   "po_number": null,
@@ -43,39 +43,39 @@
     "item_code": "SOS-LAF1",
     "description": "Box file lever arch",
     "quantity": 10,
-    "unit_price": 123,
-    "amount": 1230
+    "unit_price": 163,
+    "amount": 1630
    },
    {
-    "item_code": "SOS-WBM4",
-    "description": "Whiteboard marker set of 4",
+    "item_code": "SOS-STPL",
+    "description": "Stapler heavy duty 24/6",
     "quantity": 10,
-    "unit_price": 190,
-    "amount": 1900
+    "unit_price": 475,
+    "amount": 4750
    }
   ],
   "extra_charges": [],
-  "subtotal": 3130.0,
-  "tax_rate": 18.0,
-  "tax_amount": 563.4,
-  "total": 3693.4,
+  "subtotal": 6380.0,
+  "tax_rate": 12.0,
+  "tax_amount": 765.6,
+  "total": 7145.6,
   "amount_in_words": null,
   "prices_include_tax": false,
   "bank": {
-   "account_holder": "Satpura Office Supplies Traders",
-   "account_number": "23651356297373",
-   "ifsc": "KKBK0900943",
-   "swift": "KKBKINBB",
-   "bank_name": "Kotak Mahindra Bank"
+   "account_holder": "Shivalik Office Supplies Industries",
+   "account_number": "14629747124781",
+   "ifsc": "CNRB0836065",
+   "swift": "CNRBINBB",
+   "bank_name": "Canara Bank"
   }
  },
  "truth": {
-  "subtotal": 3130.0,
-  "tax_amount": 563.4,
-  "total": 3693.4,
+  "subtotal": 6380.0,
+  "tax_amount": 765.6,
+  "total": 7145.6,
   "vendor_id": "UNKNOWN-test-2",
   "po_id": null,
-  "invoice_number": "INV-01700"
+  "invoice_number": "SOS/26-27/1668"
  },
  "preconditions": [],
  "damage": {},

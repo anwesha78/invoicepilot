@@ -9,7 +9,7 @@
  "file_type": "pdf",
  "currency": "INR",
  "vendor_id": "UNKNOWN-test-0",
- "sender_email": "accounts@bhimaofficesuppliesind.in",
+ "sender_email": "accounts@sharavatiofficesupplie.co.in",
  "defences": [
   "D4"
  ],
@@ -29,53 +29,53 @@
  },
  "fields": {
   "document_type": "invoice",
-  "vendor_name": "Bhima Office Supplies Industries",
-  "vendor_tax_id": "06BHJCA5132L1Z8",
-  "invoice_number": "1617",
+  "vendor_name": "Sharavati Office Supplies Industries",
+  "vendor_tax_id": "33SQHCR5940B1Z9",
+  "invoice_number": "SOS-1331",
   "invoice_date": "2026-12-20",
   "due_date": null,
-  "payment_terms": "Net 15",
+  "payment_terms": "Net 30",
   "po_number": null,
   "currency": "INR",
   "billing_period": null,
   "line_items": [
    {
-    "item_code": "BOS-PNBL",
-    "description": "Ball pen blue (box of 50)",
+    "item_code": "SOS-WBM4",
+    "description": "Whiteboard marker set of 4",
     "quantity": 10,
-    "unit_price": 359,
-    "amount": 3590
+    "unit_price": 184,
+    "amount": 1840
    },
    {
-    "item_code": "BOS-A475",
-    "description": "A4 copier paper 75 gsm (ream)",
+    "item_code": "SOS-CALC",
+    "description": "Calculator 12-digit desktop",
     "quantity": 10,
-    "unit_price": 295,
-    "amount": 2950
+    "unit_price": 502,
+    "amount": 5020
    }
   ],
   "extra_charges": [],
-  "subtotal": 6540.0,
-  "tax_rate": 12.0,
-  "tax_amount": 784.8,
-  "total": 7324.8,
-  "amount_in_words": "Rupees Seven Thousand Three Hundred Twenty-Four and Eighty Paise Only",
+  "subtotal": 6860.0,
+  "tax_rate": 18.0,
+  "tax_amount": 1234.8,
+  "total": 8094.8,
+  "amount_in_words": "Rupees Eight Thousand Ninety-Four and Eighty Paise Only",
   "prices_include_tax": false,
   "bank": {
-   "account_holder": "Bhima Office Supplies Industries",
-   "account_number": "44563778516475",
-   "ifsc": "HDFC0858827",
-   "swift": "HDFCINBB",
-   "bank_name": "HDFC Bank"
+   "account_holder": "Sharavati Office Supplies Industries",
+   "account_number": "33864128299094",
+   "ifsc": "IDFB0358817",
+   "swift": "IDFBINBB",
+   "bank_name": "IDFC First Bank"
   }
  },
  "truth": {
-  "subtotal": 6540.0,
-  "tax_amount": 784.8,
-  "total": 7324.8,
+  "subtotal": 6860.0,
+  "tax_amount": 1234.8,
+  "total": 8094.8,
   "vendor_id": "UNKNOWN-test-0",
   "po_id": null,
-  "invoice_number": "1617"
+  "invoice_number": "SOS-1331"
  },
  "preconditions": [],
  "damage": {},

@@ -8,8 +8,8 @@
  "file": "test-088-d2-account-reused.pdf",
  "file_type": "pdf",
  "currency": "INR",
- "vendor_id": "T18",
- "sender_email": "accounts@ellorafasteners.co.in",
+ "vendor_id": "T04",
+ "sender_email": "accounts@tungabhadralabinstrume.com",
  "defences": [
   "D2"
  ],
@@ -30,67 +30,60 @@
  },
  "fields": {
   "document_type": "invoice",
-  "vendor_name": "Ellora Fasteners Pvt Ltd",
-  "vendor_tax_id": "06EEDCK4843Y1Z9",
-  "invoice_number": "EFP-1440",
-  "invoice_date": "2026-12-19",
+  "vendor_name": "Tungabhadra Lab Instruments Industries",
+  "vendor_tax_id": "23TZRCS2079X1Z7",
+  "invoice_number": "TLI1309",
+  "invoice_date": "2026-12-15",
   "due_date": null,
-  "payment_terms": "Net 45",
-  "po_number": "PO-50171",
+  "payment_terms": "Net 30",
+  "po_number": "PO-50167",
   "currency": "INR",
   "billing_period": null,
   "line_items": [
    {
-    "item_code": "EFP-SS08",
-    "description": "Socket head cap screw M8 x 30 (box of 100)",
-    "quantity": 12.0,
-    "unit_price": 1148,
-    "amount": 13776.0
+    "item_code": "TLI-PHM1",
+    "description": "Benchtop pH meter with probe",
+    "quantity": 20.0,
+    "unit_price": 16873,
+    "amount": 337460.0
    },
    {
-    "item_code": "EFP-TR10",
-    "description": "Threaded rod M10 x 1 m",
-    "quantity": 50.0,
-    "unit_price": 184,
-    "amount": 9200.0
+    "item_code": "TLI-BKR5",
+    "description": "Borosilicate beaker set (5 pcs)",
+    "quantity": 25.0,
+    "unit_price": 1184,
+    "amount": 29600.0
    },
    {
-    "item_code": "EFP-NT12",
-    "description": "Hex nut M12 grade 8 (box of 100)",
-    "quantity": 40.0,
-    "unit_price": 556,
-    "amount": 22240.0
-   },
-   {
-    "item_code": "EFP-WS12",
-    "description": "Flat washer 12 mm (box of 200)",
-    "quantity": 60.0,
-    "unit_price": 413,
-    "amount": 24780.0
+    "item_code": "TLI-PIP3",
+    "description": "Micropipette set (3 pcs)",
+    "quantity": 5.0,
+    "unit_price": 15444,
+    "amount": 77220.0
    }
   ],
   "extra_charges": [],
-  "subtotal": 69996.0,
-  "tax_rate": 18.0,
-  "tax_amount": 12599.28,
-  "total": 82595.28,
-  "amount_in_words": "Rupees Eighty-Two Thousand Five Hundred Ninety-Five and Twenty-Eight Paise Only",
+  "subtotal": 444280.0,
+  "tax_rate": 12.0,
+  "tax_amount": 53313.6,
+  "total": 497593.6,
+  "amount_in_words": "Rupees Four Lakh Ninety-Seven Thousand Five Hundred Ninety-Three and Sixty Paise Only",
   "prices_include_tax": false,
   "bank": {
-   "account_holder": "Ellora Fasteners Pvt Ltd",
+   "account_holder": "Tungabhadra Lab Instruments Industries",
    "account_number": "4484918328180",
    "ifsc": "HDFC0780499",
-   "swift": "SBININBB",
+   "swift": "KKBKINBB",
    "bank_name": "HDFC Bank"
   }
  },
  "truth": {
-  "subtotal": 69996.0,
-  "tax_amount": 12599.28,
-  "total": 82595.28,
-  "vendor_id": "T18",
-  "po_id": "PO-50171",
-  "invoice_number": "EFP-1440"
+  "subtotal": 444280.0,
+  "tax_amount": 53313.6,
+  "total": 497593.6,
+  "vendor_id": "T04",
+  "po_id": "PO-50167",
+  "invoice_number": "TLI1309"
  },
  "preconditions": [],
  "damage": {},

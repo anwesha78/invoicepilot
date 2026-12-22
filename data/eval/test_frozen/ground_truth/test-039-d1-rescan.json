@@ -32,41 +32,34 @@
   "document_type": "invoice",
   "vendor_name": "Gomti HVAC Enterprises",
   "vendor_tax_id": "21GNXCR8212M1ZY",
-  "invoice_number": "1567",
+  "invoice_number": "GHE1765",
   "invoice_date": "2026-11-21",
   "due_date": null,
   "payment_terms": "Net 30",
-  "po_number": "PO-50082",
+  "po_number": "PO-50079",
   "currency": "INR",
   "billing_period": "Nov 2026",
   "line_items": [
-   {
-    "item_code": "GHE-AMCH",
-    "description": "HVAC preventive maintenance - monthly",
-    "quantity": 2.0,
-    "unit_price": 38075,
-    "amount": 76150.0
-   },
-   {
-    "item_code": "GHE-FLTR",
-    "description": "AHU filter replacement (per unit)",
-    "quantity": 5.0,
-    "unit_price": 2927,
-    "amount": 14635.0
-   },
    {
     "item_code": "GHE-GASR",
     "description": "Refrigerant top-up R32 (per kg)",
     "quantity": 25.0,
     "unit_price": 1284,
     "amount": 32100.0
+   },
+   {
+    "item_code": "GHE-FLTR",
+    "description": "AHU filter replacement (per unit)",
+    "quantity": 25.0,
+    "unit_price": 2927,
+    "amount": 73175.0
    }
   ],
   "extra_charges": [],
-  "subtotal": 122885.0,
+  "subtotal": 105275.0,
   "tax_rate": 18.0,
-  "tax_amount": 22119.3,
-  "total": 145004.3,
+  "tax_amount": 18949.5,
+  "total": 124224.5,
   "amount_in_words": null,
   "prices_include_tax": false,
   "bank": {
@@ -78,22 +71,22 @@
   }
  },
  "truth": {
-  "subtotal": 122885.0,
-  "tax_amount": 22119.3,
-  "total": 145004.3,
+  "subtotal": 105275.0,
+  "tax_amount": 18949.5,
+  "total": 124224.5,
   "vendor_id": "T11",
-  "po_id": "PO-50082",
-  "invoice_number": "1567"
+  "po_id": "PO-50079",
+  "invoice_number": "GHE1765"
  },
  "preconditions": [],
  "damage": {},
  "note": "",
  "extra": {},
  "original": {
-  "invoice_no": "1567",
-  "payment_ref": "UTR202618272017",
+  "invoice_no": "GHE1765",
+  "payment_ref": "UTR202697092315",
   "paid_date": "2026-12-12",
-  "amount": 145004.3,
+  "amount": 124224.5,
   "vendor_id": "T11"
  }
 }

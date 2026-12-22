@@ -29,7 +29,7 @@
   "document_type": "invoice",
   "vendor_name": "Prairie Line Analytics Inc.",
   "vendor_tax_id": "81-2075907",
-  "invoice_number": "PL/26-27/1226",
+  "invoice_number": "PL/26-27/1173",
   "invoice_date": "2026-12-19",
   "due_date": null,
   "payment_terms": "Net 30",
@@ -73,7 +73,7 @@
   "total": 106400.44,
   "vendor_id": "TX6",
   "po_id": "PO-50054",
-  "invoice_number": "PL/26-27/1226"
+  "invoice_number": "PL/26-27/1173"
  },
  "preconditions": [],
  "damage": {},

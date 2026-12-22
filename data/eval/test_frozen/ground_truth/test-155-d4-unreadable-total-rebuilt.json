@@ -36,41 +36,41 @@
   "document_type": "invoice",
   "vendor_name": "Arnav Sethi Design Studio",
   "vendor_tax_id": "32AJVCL1745T1Z3",
-  "invoice_number": "ASD/26-27/1813",
-  "invoice_date": "2026-12-19",
+  "invoice_number": "ASD-1815",
+  "invoice_date": "2026-12-16",
   "due_date": null,
   "payment_terms": "Net 15",
-  "po_number": "PO-50317",
+  "po_number": "PO-50308",
   "currency": "INR",
   "billing_period": null,
   "line_items": [
+   {
+    "item_code": "ASD-NETA",
+    "description": "Network audit (per site)",
+    "quantity": 4.0,
+    "unit_price": 29761,
+    "amount": 119044.0
+   },
+   {
+    "item_code": "ASD-AMCM",
+    "description": "IT support AMC - monthly fee (50 seats)",
+    "quantity": 5.0,
+    "unit_price": 63370,
+    "amount": 316850.0
+   },
    {
     "item_code": "ASD-LAPR",
     "description": "Laptop refurbishment service",
     "quantity": 25.0,
     "unit_price": 3512,
     "amount": 87800.0
-   },
-   {
-    "item_code": "ASD-NETA",
-    "description": "Network audit (per site)",
-    "quantity": 2.0,
-    "unit_price": 29761,
-    "amount": 59522.0
-   },
-   {
-    "item_code": "ASD-AMCM",
-    "description": "IT support AMC - monthly fee (50 seats)",
-    "quantity": 4.0,
-    "unit_price": 63370,
-    "amount": 253480.0
    }
   ],
   "extra_charges": [],
-  "subtotal": 400802.0,
+  "subtotal": 523694.0,
   "tax_rate": 18.0,
-  "tax_amount": 72144.36,
-  "total": 472946.36,
+  "tax_amount": 94264.92,
+  "total": 617958.92,
   "amount_in_words": null,
   "prices_include_tax": false,
   "bank": {
@@ -82,12 +82,12 @@
   }
  },
  "truth": {
-  "subtotal": 400802.0,
-  "tax_amount": 72144.36,
-  "total": 472946.36,
+  "subtotal": 523694.0,
+  "tax_amount": 94264.92,
+  "total": 617958.92,
   "vendor_id": "TF2",
-  "po_id": "PO-50317",
-  "invoice_number": "ASD/26-27/1813"
+  "po_id": "PO-50308",
+  "invoice_number": "ASD-1815"
  },
  "preconditions": [],
  "damage": {

@@ -8,8 +8,8 @@
  "file": "test-063-d1neg-same-amount-other-vendor.pdf",
  "file_type": "pdf",
  "currency": "INR",
- "vendor_id": "T08",
- "sender_email": "accounts@vasudhatooling.in",
+ "vendor_id": "T18",
+ "sender_email": "accounts@ellorafasteners.co.in",
  "defences": [
   "D1"
  ],
@@ -27,53 +27,60 @@
  },
  "fields": {
   "document_type": "invoice",
-  "vendor_name": "Vasudha Tooling Pvt Ltd",
-  "vendor_tax_id": "19VBNCL4865B1ZL",
-  "invoice_number": "VTP1673",
-  "invoice_date": "2026-12-17",
+  "vendor_name": "Ellora Fasteners Pvt Ltd",
+  "vendor_tax_id": "06EEDCK4843Y1Z9",
+  "invoice_number": "EFP/26-27/1728",
+  "invoice_date": "2026-12-18",
   "due_date": null,
-  "payment_terms": "Net 30",
-  "po_number": "PO-50132",
+  "payment_terms": "Net 45",
+  "po_number": "PO-50122",
   "currency": "INR",
   "billing_period": null,
   "line_items": [
    {
-    "item_code": "VTP-DRL10",
-    "description": "Carbide drill 10 mm",
-    "quantity": 20.0,
-    "unit_price": 2873,
-    "amount": 57460.0
+    "item_code": "EFP-TR10",
+    "description": "Threaded rod M10 x 1 m",
+    "quantity": 50.0,
+    "unit_price": 184,
+    "amount": 9200.0
    },
    {
-    "item_code": "VTP-TAPM8",
-    "description": "Machine tap M8 (set of 3)",
-    "quantity": 8.0,
-    "unit_price": 1551,
-    "amount": 12408.0
+    "item_code": "EFP-WS12",
+    "description": "Flat washer 12 mm (box of 200)",
+    "quantity": 100.0,
+    "unit_price": 413,
+    "amount": 41300.0
+   },
+   {
+    "item_code": "EFP-SS08",
+    "description": "Socket head cap screw M8 x 30 (box of 100)",
+    "quantity": 12.0,
+    "unit_price": 1148,
+    "amount": 13776.0
    }
   ],
   "extra_charges": [],
-  "subtotal": 69868.0,
+  "subtotal": 64276.0,
   "tax_rate": 18.0,
-  "tax_amount": 12576.24,
-  "total": 82444.24,
-  "amount_in_words": "Rupees Eighty-Two Thousand Four Hundred Forty-Four and Twenty-Four Paise Only",
+  "tax_amount": 11569.68,
+  "total": 75845.68,
+  "amount_in_words": "Rupees Seventy-Five Thousand Eight Hundred Forty-Five and Sixty-Eight Paise Only",
   "prices_include_tax": false,
   "bank": {
-   "account_holder": "Vasudha Tooling Pvt Ltd",
-   "account_number": "188469467856",
-   "ifsc": "SBIN0652802",
+   "account_holder": "Ellora Fasteners Pvt Ltd",
+   "account_number": "95234834977836",
+   "ifsc": "SBIN0511729",
    "swift": "SBININBB",
    "bank_name": "State Bank of India"
   }
  },
  "truth": {
-  "subtotal": 69868.0,
-  "tax_amount": 12576.24,
-  "total": 82444.24,
-  "vendor_id": "T08",
-  "po_id": "PO-50132",
-  "invoice_number": "VTP1673"
+  "subtotal": 64276.0,
+  "tax_amount": 11569.68,
+  "total": 75845.68,
+  "vendor_id": "T18",
+  "po_id": "PO-50122",
+  "invoice_number": "EFP/26-27/1728"
  },
  "preconditions": [],
  "damage": {},

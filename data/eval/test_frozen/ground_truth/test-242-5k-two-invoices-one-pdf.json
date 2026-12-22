@@ -7,9 +7,9 @@
  "format": "two_in_one",
  "file": "test-242-5k-two-invoices-one-pdf.pdf",
  "file_type": "pdf",
- "currency": "EUR",
- "vendor_id": "TX5",
- "sender_email": "accounts@maasbrugelectronicsbv.nl",
+ "currency": "INR",
+ "vendor_id": "T11",
+ "sender_email": "accounts@gomtihvacenterprises.in",
  "defences": [],
  "defects": [
   "5k"
@@ -26,76 +26,76 @@
   "vendor_request": [],
   "children": [
    {
-    "invoice_number": "ME1424",
+    "invoice_number": "GHE1780",
     "decision": "APPROVED",
-    "vendor_id": "TX5",
-    "total": 1121.66
+    "vendor_id": "T11",
+    "total": 260912.16
    },
    {
-    "invoice_number": "VTP/26-27/1691",
+    "invoice_number": "1717",
     "decision": "PARTIAL",
     "vendor_id": "T08",
-    "total": 31592.14
+    "total": 171647.52
    }
   ],
   "payable": null
  },
  "fields": {
   "document_type": "invoice",
-  "vendor_name": "Maasbrug Electronics B.V.",
-  "vendor_tax_id": "NL270415460B01",
-  "invoice_number": "ME1424",
-  "invoice_date": "2026-12-16",
+  "vendor_name": "Gomti HVAC Enterprises",
+  "vendor_tax_id": "21GNXCR8212M1ZY",
+  "invoice_number": "GHE1780",
+  "invoice_date": "2026-12-15",
   "due_date": null,
   "payment_terms": "Net 30",
-  "po_number": "PO-50491",
-  "currency": "EUR",
+  "po_number": "PO-50479",
+  "currency": "INR",
   "billing_period": null,
   "line_items": [
    {
-    "item_code": "ME-PSU24",
-    "description": "DIN-rail power supply 24 V 5 A",
-    "quantity": 5.0,
-    "unit_price": 74.76,
-    "amount": 373.8
+    "item_code": "GHE-GASR",
+    "description": "Refrigerant top-up R32 (per kg)",
+    "quantity": 8.0,
+    "unit_price": 1284,
+    "amount": 10272.0
    },
    {
-    "item_code": "ME-HAR12",
-    "description": "Wiring harness 12-pin 1.5 m",
-    "quantity": 2.0,
-    "unit_price": 42.88,
-    "amount": 85.76
+    "item_code": "GHE-AMCH",
+    "description": "HVAC preventive maintenance - monthly",
+    "quantity": 4.0,
+    "unit_price": 38075,
+    "amount": 152300.0
    },
    {
-    "item_code": "ME-SNT3",
-    "description": "Temperature sensor T3 (PT100)",
-    "quantity": 10.0,
-    "unit_price": 66.21,
-    "amount": 662.1
+    "item_code": "GHE-FLTR",
+    "description": "AHU filter replacement (per unit)",
+    "quantity": 20.0,
+    "unit_price": 2927,
+    "amount": 58540.0
    }
   ],
   "extra_charges": [],
-  "subtotal": 1121.66,
-  "tax_rate": 0.0,
-  "tax_amount": 0.0,
-  "total": 1121.66,
-  "amount_in_words": null,
+  "subtotal": 221112.0,
+  "tax_rate": 18.0,
+  "tax_amount": 39800.16,
+  "total": 260912.16,
+  "amount_in_words": "Rupees Two Lakh Sixty Thousand Nine Hundred Twelve and Sixteen Paise Only",
   "prices_include_tax": false,
   "bank": {
-   "account_holder": "Maasbrug Electronics B.V.",
-   "account_number": "NL0792658488197287",
-   "ifsc": null,
-   "swift": "INGBNL2AXXX",
-   "bank_name": "ING Bank N.V."
+   "account_holder": "Gomti HVAC Enterprises",
+   "account_number": "11304617413275",
+   "ifsc": "CNRB0327680",
+   "swift": "CNRBINBB",
+   "bank_name": "Canara Bank"
   }
  },
  "truth": {
-  "subtotal": 1121.66,
-  "tax_amount": 0.0,
-  "total": 1121.66,
-  "vendor_id": "TX5",
-  "po_id": "PO-50491",
-  "invoice_number": "ME1424"
+  "subtotal": 221112.0,
+  "tax_amount": 39800.16,
+  "total": 260912.16,
+  "vendor_id": "T11",
+  "po_id": "PO-50479",
+  "invoice_number": "GHE1780"
  },
  "preconditions": [],
  "damage": {},
@@ -105,85 +105,92 @@
  "children_fields": [
   {
    "document_type": "invoice",
-   "vendor_name": "Maasbrug Electronics B.V.",
-   "vendor_tax_id": "NL270415460B01",
-   "invoice_number": "ME1424",
-   "invoice_date": "2026-12-16",
+   "vendor_name": "Gomti HVAC Enterprises",
+   "vendor_tax_id": "21GNXCR8212M1ZY",
+   "invoice_number": "GHE1780",
+   "invoice_date": "2026-12-15",
    "due_date": null,
    "payment_terms": "Net 30",
-   "po_number": "PO-50491",
-   "currency": "EUR",
+   "po_number": "PO-50479",
+   "currency": "INR",
    "billing_period": null,
    "line_items": [
     {
-     "item_code": "ME-PSU24",
-     "description": "DIN-rail power supply 24 V 5 A",
-     "quantity": 5.0,
-     "unit_price": 74.76,
-     "amount": 373.8
+     "item_code": "GHE-GASR",
+     "description": "Refrigerant top-up R32 (per kg)",
+     "quantity": 8.0,
+     "unit_price": 1284,
+     "amount": 10272.0
     },
     {
-     "item_code": "ME-HAR12",
-     "description": "Wiring harness 12-pin 1.5 m",
-     "quantity": 2.0,
-     "unit_price": 42.88,
-     "amount": 85.76
+     "item_code": "GHE-AMCH",
+     "description": "HVAC preventive maintenance - monthly",
+     "quantity": 4.0,
+     "unit_price": 38075,
+     "amount": 152300.0
     },
     {
-     "item_code": "ME-SNT3",
-     "description": "Temperature sensor T3 (PT100)",
-     "quantity": 10.0,
-     "unit_price": 66.21,
-     "amount": 662.1
+     "item_code": "GHE-FLTR",
+     "description": "AHU filter replacement (per unit)",
+     "quantity": 20.0,
+     "unit_price": 2927,
+     "amount": 58540.0
     }
    ],
    "extra_charges": [],
-   "subtotal": 1121.66,
-   "tax_rate": 0.0,
-   "tax_amount": 0.0,
-   "total": 1121.66,
-   "amount_in_words": null,
+   "subtotal": 221112.0,
+   "tax_rate": 18.0,
+   "tax_amount": 39800.16,
+   "total": 260912.16,
+   "amount_in_words": "Rupees Two Lakh Sixty Thousand Nine Hundred Twelve and Sixteen Paise Only",
    "prices_include_tax": false,
    "bank": {
-    "account_holder": "Maasbrug Electronics B.V.",
-    "account_number": "NL0792658488197287",
-    "ifsc": null,
-    "swift": "INGBNL2AXXX",
-    "bank_name": "ING Bank N.V."
+    "account_holder": "Gomti HVAC Enterprises",
+    "account_number": "11304617413275",
+    "ifsc": "CNRB0327680",
+    "swift": "CNRBINBB",
+    "bank_name": "Canara Bank"
    }
   },
   {
    "document_type": "invoice",
    "vendor_name": "Vasudha Tooling Pvt Ltd",
    "vendor_tax_id": "19VBNCL4865B1ZL",
-   "invoice_number": "VTP/26-27/1691",
+   "invoice_number": "1717",
    "invoice_date": "2026-12-16",
    "due_date": null,
    "payment_terms": "Net 30",
-   "po_number": "PO-50492",
+   "po_number": "PO-50482",
    "currency": "INR",
    "billing_period": null,
    "line_items": [
     {
+     "item_code": "VTP-INS4",
+     "description": "Turning insert CNMG (box of 10)",
+     "quantity": 25.0,
+     "unit_price": 4589,
+     "amount": 114725.0
+    },
+    {
      "item_code": "VTP-DRL10",
      "description": "Carbide drill 10 mm",
-     "quantity": 5.0,
+     "quantity": 8.0,
      "unit_price": 2873,
-     "amount": 14365.0
+     "amount": 22984.0
     },
     {
      "item_code": "VTP-TAPM8",
      "description": "Machine tap M8 (set of 3)",
-     "quantity": 8.0,
+     "quantity": 5.0,
      "unit_price": 1551,
-     "amount": 12408.0
+     "amount": 7755.0
     }
    ],
    "extra_charges": [],
-   "subtotal": 26773.0,
+   "subtotal": 145464.0,
    "tax_rate": 18.0,
-   "tax_amount": 4819.14,
-   "total": 31592.14,
+   "tax_amount": 26183.52,
+   "total": 171647.52,
    "amount_in_words": null,
    "prices_include_tax": false,
    "bank": {

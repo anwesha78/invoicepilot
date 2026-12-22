@@ -195,6 +195,7 @@ def run_split(name, vendors, templates, counts, po_base, seed, employees, used):
     g = Gen(name, seed, vendors, templates, po_base)
     g.employees, g.vendor_updates, g.used_names = employees, [], used
     R = Renderer()
+    g.reserve_bank_change_vendors(counts["d2"].get("verified_change", 0))
     S.happy(g, counts["happy"], R)
     S.clean_scans(g, counts["clean_scans"], R)
     S.d1(g, counts["d1"], R)
@@ -304,6 +305,9 @@ def datasheet(test, dev, demo):
           "* Scenario labels encode our policy (e.g. a watermark alone does not block payment); another company could choose differently.",
           "* Decision ground truth depends on the master data in `data/master/`; it is part of the frozen manifest.", ""]
     (ROOT / "docs").mkdir(exist_ok=True)
+    log = ROOT / "docs" / "dataset_changelog.md"
+    if log.exists():
+        md += ["", log.read_text()]
     (ROOT / "docs" / "dataset.md").write_text("\n".join(md))
 
 

@@ -8,8 +8,8 @@
  "file": "test-195-5c-calc-stated_vs_applied.pdf",
  "file_type": "pdf",
  "currency": "INR",
- "vendor_id": "T18",
- "sender_email": "accounts@ellorafasteners.co.in",
+ "vendor_id": "T06",
+ "sender_email": "accounts@ajantaofficesuppliesin.in",
  "defences": [
   "D3"
  ],
@@ -33,60 +33,53 @@
  },
  "fields": {
   "document_type": "invoice",
-  "vendor_name": "Ellora Fasteners Pvt Ltd",
-  "vendor_tax_id": "06EEDCK4843Y1Z9",
-  "invoice_number": "EFP-1447",
-  "invoice_date": "2026-12-19",
+  "vendor_name": "Ajanta Office Supplies Industries",
+  "vendor_tax_id": "29AJCCY3585F1ZF",
+  "invoice_number": "AOS-1814",
+  "invoice_date": "2026-12-20",
   "due_date": null,
-  "payment_terms": "Net 45",
-  "po_number": "PO-50386",
+  "payment_terms": "Net 30",
+  "po_number": "PO-50380",
   "currency": "INR",
   "billing_period": null,
   "line_items": [
    {
-    "item_code": "EFP-TR10",
-    "description": "Threaded rod M10 x 1 m",
-    "quantity": 50.0,
-    "unit_price": 184,
-    "amount": 9200.0
+    "item_code": "AOS-WBM4",
+    "description": "Whiteboard marker set of 4",
+    "quantity": 100.0,
+    "unit_price": 190,
+    "amount": 19000.0
    },
    {
-    "item_code": "EFP-WS12",
-    "description": "Flat washer 12 mm (box of 200)",
-    "quantity": 60.0,
-    "unit_price": 413,
-    "amount": 24780.0
-   },
-   {
-    "item_code": "EFP-NT12",
-    "description": "Hex nut M12 grade 8 (box of 100)",
-    "quantity": 50.0,
-    "unit_price": 556,
-    "amount": 27800.0
+    "item_code": "AOS-A475",
+    "description": "A4 copier paper 75 gsm (ream)",
+    "quantity": 40.0,
+    "unit_price": 266,
+    "amount": 10640.0
    }
   ],
   "extra_charges": [],
-  "subtotal": 61780.0,
-  "tax_rate": 18.0,
-  "tax_amount": 7413.6,
-  "total": 69193.6,
-  "amount_in_words": "Rupees Sixty-Nine Thousand One Hundred Ninety-Three and Sixty Paise Only",
+  "subtotal": 29640.0,
+  "tax_rate": 5.0,
+  "tax_amount": 3556.8,
+  "total": 33196.8,
+  "amount_in_words": "Rupees Thirty-Three Thousand One Hundred Ninety-Six and Eighty Paise Only",
   "prices_include_tax": false,
   "bank": {
-   "account_holder": "Ellora Fasteners Pvt Ltd",
-   "account_number": "95234834977836",
-   "ifsc": "SBIN0511729",
-   "swift": "SBININBB",
-   "bank_name": "State Bank of India"
+   "account_holder": "Ajanta Office Supplies Industries",
+   "account_number": "85055133256662",
+   "ifsc": "UTIB0393618",
+   "swift": "AXISINBB",
+   "bank_name": "Axis Bank"
   }
  },
  "truth": {
-  "subtotal": 61780.0,
-  "tax_amount": 11120.4,
-  "total": 72900.4,
-  "vendor_id": "T18",
-  "po_id": "PO-50386",
-  "invoice_number": "EFP-1447"
+  "subtotal": 29640.0,
+  "tax_amount": 1482.0,
+  "total": 31122.0,
+  "vendor_id": "T06",
+  "po_id": "PO-50380",
+  "invoice_number": "AOS-1814"
  },
  "preconditions": [],
  "damage": {},

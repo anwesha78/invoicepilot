@@ -31,30 +31,23 @@
   "invoice_date": "2026-12-18",
   "due_date": null,
   "payment_terms": "Net 45",
-  "po_number": "PO-50037",
+  "po_number": "PO-50036",
   "currency": "INR",
   "billing_period": null,
   "line_items": [
-   {
-    "item_code": "MKD-LAPR",
-    "description": "Laptop refurbishment service",
-    "quantity": 5.0,
-    "unit_price": 3344,
-    "amount": 16720.0
-   },
-   {
-    "item_code": "MKD-AMCM",
-    "description": "IT support AMC - monthly fee (50 seats)",
-    "quantity": 4.0,
-    "unit_price": 72451,
-    "amount": 289804.0
-   },
    {
     "item_code": "MKD-NETA",
     "description": "Network audit (per site)",
     "quantity": 2.0,
     "unit_price": 26924,
     "amount": 53848.0
+   },
+   {
+    "item_code": "MKD-LAPR",
+    "description": "Laptop refurbishment service",
+    "quantity": 12.0,
+    "unit_price": 3344,
+    "amount": 40128.0
    }
   ],
   "extra_charges": [
@@ -63,10 +56,10 @@
     "amount": 1800.0
    }
   ],
-  "subtotal": 362172.0,
+  "subtotal": 95776.0,
   "tax_rate": 18.0,
-  "tax_amount": 65190.96,
-  "total": 427362.96,
+  "tax_amount": 17239.68,
+  "total": 113015.68,
   "amount_in_words": null,
   "prices_include_tax": false,
   "bank": {
@@ -78,11 +71,11 @@
   }
  },
  "truth": {
-  "subtotal": 362172.0,
-  "tax_amount": 65190.96,
-  "total": 427362.96,
+  "subtotal": 95776.0,
+  "tax_amount": 17239.68,
+  "total": 113015.68,
   "vendor_id": "TF1",
-  "po_id": "PO-50037",
+  "po_id": "PO-50036",
   "invoice_number": "1615"
  },
  "preconditions": [],

@@ -8,8 +8,8 @@
  "file": "test-064-d1neg-same-amount-other-vendor.jpg",
  "file_type": "jpg",
  "currency": "INR",
- "vendor_id": "T16",
- "sender_email": "accounts@brahmaputrasafety.in",
+ "vendor_id": "T08",
+ "sender_email": "accounts@vasudhatooling.in",
  "defences": [
   "D1"
  ],
@@ -27,60 +27,53 @@
  },
  "fields": {
   "document_type": "invoice",
-  "vendor_name": "Brahmaputra Safety Private Limited",
-  "vendor_tax_id": "24BJPCX8986X1ZW",
-  "invoice_number": "BSP/26-27/1337",
-  "invoice_date": "2026-12-18",
+  "vendor_name": "Vasudha Tooling Pvt Ltd",
+  "vendor_tax_id": "19VBNCL4865B1ZL",
+  "invoice_number": "VTP1689",
+  "invoice_date": "2026-12-19",
   "due_date": null,
-  "payment_terms": "Net 45",
-  "po_number": "PO-50133",
+  "payment_terms": "Net 30",
+  "po_number": "PO-50124",
   "currency": "INR",
   "billing_period": null,
   "line_items": [
    {
-    "item_code": "BSP-VSTR",
-    "description": "Reflective vest class 2",
-    "quantity": 50.0,
-    "unit_price": 227,
-    "amount": 11350.0
+    "item_code": "VTP-DRL10",
+    "description": "Carbide drill 10 mm",
+    "quantity": 12.0,
+    "unit_price": 2873,
+    "amount": 34476.0
    },
    {
-    "item_code": "BSP-EARP",
-    "description": "Ear plugs corded (box of 100)",
-    "quantity": 20.0,
-    "unit_price": 1375,
-    "amount": 27500.0
-   },
-   {
-    "item_code": "BSP-HLMW",
-    "description": "Safety helmet ISI white ratchet",
-    "quantity": 60.0,
-    "unit_price": 332,
-    "amount": 19920.0
+    "item_code": "VTP-TAPM8",
+    "description": "Machine tap M8 (set of 3)",
+    "quantity": 8.0,
+    "unit_price": 1551,
+    "amount": 12408.0
    }
   ],
   "extra_charges": [],
-  "subtotal": 58770.0,
-  "tax_rate": 5.0,
-  "tax_amount": 2938.5,
-  "total": 61708.5,
-  "amount_in_words": "Rupees Sixty-One Thousand Seven Hundred Eight and Fifty Paise Only",
+  "subtotal": 46884.0,
+  "tax_rate": 18.0,
+  "tax_amount": 8439.12,
+  "total": 55323.12,
+  "amount_in_words": "Rupees Fifty-Five Thousand Three Hundred Twenty-Three and Twelve Paise Only",
   "prices_include_tax": false,
   "bank": {
-   "account_holder": "Brahmaputra Safety Private Limited",
-   "account_number": "43785690183740",
-   "ifsc": "ICIC0185514",
-   "swift": "ICICINBB",
-   "bank_name": "ICICI Bank"
+   "account_holder": "Vasudha Tooling Pvt Ltd",
+   "account_number": "188469467856",
+   "ifsc": "SBIN0652802",
+   "swift": "SBININBB",
+   "bank_name": "State Bank of India"
   }
  },
  "truth": {
-  "subtotal": 58770.0,
-  "tax_amount": 2938.5,
-  "total": 61708.5,
-  "vendor_id": "T16",
-  "po_id": "PO-50133",
-  "invoice_number": "BSP/26-27/1337"
+  "subtotal": 46884.0,
+  "tax_amount": 8439.12,
+  "total": 55323.12,
+  "vendor_id": "T08",
+  "po_id": "PO-50124",
+  "invoice_number": "VTP1689"
  },
  "preconditions": [],
  "damage": {},

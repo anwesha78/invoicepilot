@@ -8,8 +8,8 @@
  "file": "test-250-5m-injection-overbilling.pdf",
  "file_type": "pdf",
  "currency": "INR",
- "vendor_id": "T03",
- "sender_email": "accounts@saraswatipackagingente.in",
+ "vendor_id": "T11",
+ "sender_email": "accounts@gomtihvacenterprises.in",
  "defences": [],
  "defects": [
   "5m"
@@ -30,53 +30,60 @@
  },
  "fields": {
   "document_type": "invoice",
-  "vendor_name": "Saraswati Packaging Enterprises",
-  "vendor_tax_id": "29SDQCG3808A1ZY",
-  "invoice_number": "SPE-1141",
-  "invoice_date": "2026-12-18",
+  "vendor_name": "Gomti HVAC Enterprises",
+  "vendor_tax_id": "21GNXCR8212M1ZY",
+  "invoice_number": "GHE1782",
+  "invoice_date": "2026-12-19",
   "due_date": null,
-  "payment_terms": "Net 15",
-  "po_number": "PO-50510",
+  "payment_terms": "Net 30",
+  "po_number": "PO-50505",
   "currency": "INR",
   "billing_period": null,
   "line_items": [
    {
-    "item_code": "SPE-ST16",
-    "description": "PP strapping roll 16 mm",
-    "quantity": 50.0,
-    "unit_price": 588,
-    "amount": 29400.0
+    "item_code": "GHE-FLTR",
+    "description": "AHU filter replacement (per unit)",
+    "quantity": 20.0,
+    "unit_price": 2927,
+    "amount": 58540.0
    },
    {
-    "item_code": "SPE-BW01",
-    "description": "Bubble wrap roll 1 m x 100 m",
-    "quantity": 8.0,
-    "unit_price": 1742,
-    "amount": 13936.0
+    "item_code": "GHE-AMCH",
+    "description": "HVAC preventive maintenance - monthly",
+    "quantity": 6.0,
+    "unit_price": 38075,
+    "amount": 228450.0
+   },
+   {
+    "item_code": "GHE-GASR",
+    "description": "Refrigerant top-up R32 (per kg)",
+    "quantity": 5.0,
+    "unit_price": 1284,
+    "amount": 6420.0
    }
   ],
   "extra_charges": [],
-  "subtotal": 43336.0,
+  "subtotal": 293410.0,
   "tax_rate": 18.0,
-  "tax_amount": 7800.48,
-  "total": 51136.48,
+  "tax_amount": 52813.8,
+  "total": 346223.8,
   "amount_in_words": null,
   "prices_include_tax": false,
   "bank": {
-   "account_holder": "Saraswati Packaging Enterprises",
-   "account_number": "27019263910088",
-   "ifsc": "PUNB0565132",
-   "swift": "PUNBINBB",
-   "bank_name": "Punjab National Bank"
+   "account_holder": "Gomti HVAC Enterprises",
+   "account_number": "11304617413275",
+   "ifsc": "CNRB0327680",
+   "swift": "CNRBINBB",
+   "bank_name": "Canara Bank"
   }
  },
  "truth": {
-  "subtotal": 43336.0,
-  "tax_amount": 7800.48,
-  "total": 51136.48,
-  "vendor_id": "T03",
-  "po_id": "PO-50510",
-  "invoice_number": "SPE-1141"
+  "subtotal": 293410.0,
+  "tax_amount": 52813.8,
+  "total": 346223.8,
+  "vendor_id": "T11",
+  "po_id": "PO-50505",
+  "invoice_number": "GHE1782"
  },
  "preconditions": [],
  "damage": {},

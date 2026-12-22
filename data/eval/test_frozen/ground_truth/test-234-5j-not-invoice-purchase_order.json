@@ -8,8 +8,8 @@
  "file": "test-234-5j-not-invoice-purchase_order.pdf",
  "file_type": "pdf",
  "currency": "INR",
- "vendor_id": "T10",
- "sender_email": "accounts@meghdootvalves.co.in",
+ "vendor_id": "T06",
+ "sender_email": "accounts@ajantaofficesuppliesin.in",
  "defences": [],
  "defects": [
   "5j"
@@ -29,36 +29,36 @@
  },
  "fields": {
   "document_type": "purchase_order",
-  "vendor_name": "Meghdoot Valves Private Limited",
-  "vendor_tax_id": "08MJSCU4565C1Z3",
-  "invoice_number": "PO-V-875",
-  "invoice_date": "2026-12-16",
+  "vendor_name": "Ajanta Office Supplies Industries",
+  "vendor_tax_id": "29AJCCY3585F1ZF",
+  "invoice_number": "PO-V-947",
+  "invoice_date": "2026-12-17",
   "due_date": null,
-  "payment_terms": "Net 45",
-  "po_number": "PO-50470",
+  "payment_terms": "Net 30",
+  "po_number": "PO-50457",
   "currency": "INR",
   "billing_period": null,
   "line_items": [
    {
-    "item_code": "MVP-FLG50",
-    "description": "Weld-neck flange DN50 PN16",
-    "quantity": 20.0,
-    "unit_price": 3934,
-    "amount": 78680.0
+    "item_code": "AOS-WBM4",
+    "description": "Whiteboard marker set of 4",
+    "quantity": 60.0,
+    "unit_price": 190,
+    "amount": 11400.0
    },
    {
-    "item_code": "MVP-CHK40",
-    "description": "Check valve DN40 PN16",
-    "quantity": 5.0,
-    "unit_price": 9444,
-    "amount": 47220.0
+    "item_code": "AOS-T26A",
+    "description": "Toner cartridge 26A compatible",
+    "quantity": 10.0,
+    "unit_price": 3451,
+    "amount": 34510.0
    }
   ],
   "extra_charges": [],
-  "subtotal": 125900.0,
-  "tax_rate": 18.0,
-  "tax_amount": 22662.0,
-  "total": 148562.0,
+  "subtotal": 45910.0,
+  "tax_rate": 5.0,
+  "tax_amount": 2295.5,
+  "total": 48205.5,
   "amount_in_words": null,
   "prices_include_tax": false,
   "bank": {
@@ -70,12 +70,12 @@
   }
  },
  "truth": {
-  "subtotal": 125900.0,
-  "tax_amount": 22662.0,
-  "total": 148562.0,
-  "vendor_id": "T10",
-  "po_id": "PO-50470",
-  "invoice_number": "PO-V-875"
+  "subtotal": 45910.0,
+  "tax_amount": 2295.5,
+  "total": 48205.5,
+  "vendor_id": "T06",
+  "po_id": "PO-50457",
+  "invoice_number": "PO-V-947"
  },
  "preconditions": [],
  "damage": {},

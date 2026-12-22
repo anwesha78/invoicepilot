@@ -32,51 +32,58 @@
   "document_type": "invoice",
   "vendor_name": "Prithvi Printing Pvt Ltd",
   "vendor_tax_id": "06PSRCG1411G1ZE",
-  "invoice_number": "PPP1193",
-  "invoice_date": "2026-12-20",
+  "invoice_number": "PPP1248",
+  "invoice_date": "2026-12-16",
   "due_date": null,
   "payment_terms": "Net 45",
-  "po_number": "PO-50166",
+  "po_number": "PO-50160",
   "currency": "INR",
   "billing_period": null,
   "line_items": [
    {
-    "item_code": "PPP-LBL4",
-    "description": "Thermal labels 100x150 (roll of 500)",
-    "quantity": 50.0,
-    "unit_price": 473,
-    "amount": 23650.0
-   },
-   {
     "item_code": "PPP-VCRD",
     "description": "Visiting cards 350 gsm (box of 100)",
-    "quantity": 50.0,
+    "quantity": 60.0,
     "unit_price": 404,
-    "amount": 20200.0
+    "amount": 24240.0
+   },
+   {
+    "item_code": "PPP-LBL4",
+    "description": "Thermal labels 100x150 (roll of 500)",
+    "quantity": 60.0,
+    "unit_price": 473,
+    "amount": 28380.0
+   },
+   {
+    "item_code": "PPP-BRO8",
+    "description": "Product brochure A4 8-page (per 100)",
+    "quantity": 25.0,
+    "unit_price": 2681,
+    "amount": 67025.0
    }
   ],
   "extra_charges": [],
-  "subtotal": 43850.0,
+  "subtotal": 119645.0,
   "tax_rate": 12.0,
-  "tax_amount": 5262.0,
-  "total": 49112.0,
+  "tax_amount": 14357.4,
+  "total": 134002.4,
   "amount_in_words": null,
   "prices_include_tax": false,
   "bank": {
    "account_holder": "Prithvi Printing Pvt Ltd",
-   "account_number": "6176277382052",
-   "ifsc": "YESB0852195",
+   "account_number": "7543375883469",
+   "ifsc": "YESB0678794",
    "swift": "CNRBINBB",
    "bank_name": "Yes Bank"
   }
  },
  "truth": {
-  "subtotal": 43850.0,
-  "tax_amount": 5262.0,
-  "total": 49112.0,
+  "subtotal": 119645.0,
+  "tax_amount": 14357.4,
+  "total": 134002.4,
   "vendor_id": "T17",
-  "po_id": "PO-50166",
-  "invoice_number": "PPP1193"
+  "po_id": "PO-50160",
+  "invoice_number": "PPP1248"
  },
  "preconditions": [],
  "damage": {},

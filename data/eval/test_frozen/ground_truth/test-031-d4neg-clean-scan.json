@@ -8,8 +8,8 @@
  "file": "test-031-d4neg-clean-scan.pdf",
  "file_type": "pdf",
  "currency": "INR",
- "vendor_id": "T04",
- "sender_email": "accounts@tungabhadralabinstrume.com",
+ "vendor_id": "T12",
+ "sender_email": "accounts@hampifastenersenterpri.in",
  "defences": [
   "D4"
  ],
@@ -27,60 +27,60 @@
  },
  "fields": {
   "document_type": "invoice",
-  "vendor_name": "Tungabhadra Lab Instruments Industries",
-  "vendor_tax_id": "23TZRCS2079X1Z7",
-  "invoice_number": "TLI-1309",
+  "vendor_name": "Hampi Fasteners Enterprises",
+  "vendor_tax_id": "06HHHCX9683J1ZX",
+  "invoice_number": "HFE-1669",
   "invoice_date": "2026-12-15",
   "due_date": null,
-  "payment_terms": "Net 30",
-  "po_number": "PO-50067",
+  "payment_terms": "2/10 Net 30",
+  "po_number": "PO-50065",
   "currency": "INR",
   "billing_period": null,
   "line_items": [
    {
-    "item_code": "TLI-BAL220",
-    "description": "Analytical balance 220 g / 0.1 mg",
-    "quantity": 5.0,
-    "unit_price": 88003,
-    "amount": 440015.0
+    "item_code": "HFE-WS12",
+    "description": "Flat washer 12 mm (box of 200)",
+    "quantity": 60.0,
+    "unit_price": 421,
+    "amount": 25260.0
    },
    {
-    "item_code": "TLI-PIP3",
-    "description": "Micropipette set (3 pcs)",
-    "quantity": 12.0,
-    "unit_price": 15444,
-    "amount": 185328.0
+    "item_code": "HFE-NT12",
+    "description": "Hex nut M12 grade 8 (box of 100)",
+    "quantity": 60.0,
+    "unit_price": 555,
+    "amount": 33300.0
    },
    {
-    "item_code": "TLI-BKR5",
-    "description": "Borosilicate beaker set (5 pcs)",
-    "quantity": 25.0,
-    "unit_price": 1184,
-    "amount": 29600.0
+    "item_code": "HFE-SS08",
+    "description": "Socket head cap screw M8 x 30 (box of 100)",
+    "quantity": 120.0,
+    "unit_price": 976,
+    "amount": 117120.0
    }
   ],
   "extra_charges": [],
-  "subtotal": 654943.0,
-  "tax_rate": 12.0,
-  "tax_amount": 78593.16,
-  "total": 733536.16,
-  "amount_in_words": "Rupees Seven Lakh Thirty-Three Thousand Five Hundred Thirty-Six and Sixteen Paise Only",
+  "subtotal": 175680.0,
+  "tax_rate": 5.0,
+  "tax_amount": 8784.0,
+  "total": 184464.0,
+  "amount_in_words": "Rupees One Lakh Eighty-Four Thousand Four Hundred Sixty-Four Only",
   "prices_include_tax": false,
   "bank": {
-   "account_holder": "Tungabhadra Lab Instruments Industries",
-   "account_number": "2660313679382",
-   "ifsc": "KKBK0295906",
+   "account_holder": "Hampi Fasteners Enterprises",
+   "account_number": "78056279956588",
+   "ifsc": "KKBK0353177",
    "swift": "KKBKINBB",
    "bank_name": "Kotak Mahindra Bank"
   }
  },
  "truth": {
-  "subtotal": 654943.0,
-  "tax_amount": 78593.16,
-  "total": 733536.16,
-  "vendor_id": "T04",
-  "po_id": "PO-50067",
-  "invoice_number": "TLI-1309"
+  "subtotal": 175680.0,
+  "tax_amount": 8784.0,
+  "total": 184464.0,
+  "vendor_id": "T12",
+  "po_id": "PO-50065",
+  "invoice_number": "HFE-1669"
  },
  "preconditions": [],
  "damage": {},

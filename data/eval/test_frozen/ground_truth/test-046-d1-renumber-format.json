@@ -35,16 +35,16 @@
   "invoice_date": "2026-11-21",
   "due_date": null,
   "payment_terms": "Net 30",
-  "po_number": "PO-50099",
+  "po_number": "PO-50092",
   "currency": "EUR",
   "billing_period": null,
   "line_items": [
    {
-    "item_code": "ME-SNT3",
-    "description": "Temperature sensor T3 (PT100)",
-    "quantity": 25.0,
-    "unit_price": 66.21,
-    "amount": 1655.25
+    "item_code": "ME-PSU24",
+    "description": "DIN-rail power supply 24 V 5 A",
+    "quantity": 5.0,
+    "unit_price": 74.76,
+    "amount": 373.8
    },
    {
     "item_code": "ME-HAR12",
@@ -54,18 +54,18 @@
     "amount": 171.52
    },
    {
-    "item_code": "ME-PSU24",
-    "description": "DIN-rail power supply 24 V 5 A",
+    "item_code": "ME-SNT3",
+    "description": "Temperature sensor T3 (PT100)",
     "quantity": 2.0,
-    "unit_price": 74.76,
-    "amount": 149.52
+    "unit_price": 66.21,
+    "amount": 132.42
    }
   ],
   "extra_charges": [],
-  "subtotal": 1976.29,
+  "subtotal": 677.74,
   "tax_rate": 0.0,
   "tax_amount": 0.0,
-  "total": 1976.29,
+  "total": 677.74,
   "amount_in_words": null,
   "prices_include_tax": false,
   "bank": {
@@ -77,11 +77,11 @@
   }
  },
  "truth": {
-  "subtotal": 1976.29,
+  "subtotal": 677.74,
   "tax_amount": 0.0,
-  "total": 1976.29,
+  "total": 677.74,
   "vendor_id": "TX5",
-  "po_id": "PO-50099",
+  "po_id": "PO-50092",
   "invoice_number": "ME-2026-1203"
  },
  "preconditions": [],
@@ -92,7 +92,7 @@
   "invoice_no": "ME/2026/1203",
   "payment_ref": "SWIFT202632096688",
   "paid_date": "2026-12-12",
-  "amount": 1976.29,
+  "amount": 677.74,
   "vendor_id": "TX5"
  }
 }

@@ -32,6 +32,9 @@ class Gen:
         self.t_i = 0
         self.f_i = 0
         self.v_i = {}
+        self.used_vendors: set = set()
+        self.reserved_vendors: set = set()
+        self.bank_change_pool: list = []
         for v in vendors:
             self.paid += baseline_history(self.r, v)
 
@@ -50,23 +53,34 @@ class Gen:
             return [v for v in vs if v["category"] == "services" and not v["freelancer"]]
         return [v for v in vs if not v["freelancer"]]
 
+    def reserve_bank_change_vendors(self, n: int):
+        """Set aside n vendors whose master bank account will change (verified). Done before any scenario so
+        that no other case prints their (then stale) account."""
+        vs = [v for v in self.compatible("corporate")]
+        vs = vs[len(vs) // 2:] + vs[:len(vs) // 2]
+        self.bank_change_pool = vs[:n]
+        self.reserved_vendors |= {v["vendor_id"] for v in self.bank_change_pool}
+
     def pick_template(self, allowed=None, exclude=("credit_note",)) -> str:
         pool = [t for t in (allowed or self.templates) if t in self.templates and t not in exclude]
         t = pool[self.t_i % len(pool)]
         self.t_i += 1
         return t
 
-    def pick_vendor(self, tpl: str, currency: str | None = None, cond=None) -> dict:
+    def pick_vendor(self, tpl: str, currency: str | None = None, cond=None, strict=False) -> dict:
         vs = self.compatible(tpl)
         if currency:
             vs = [v for v in vs if v["currency"] == currency] or vs
+        vs = [v for v in vs if v["vendor_id"] not in self.reserved_vendors]
         if cond:
-            vs = [v for v in vs if cond(v)] or vs
+            vs = [v for v in vs if cond(v)] or ([] if strict else vs)
         if not vs:
             raise RuntimeError(f"no vendor in {self.split} pool fits template {tpl} / {currency}")
         i = self.v_i.get(tpl, 0)
         self.v_i[tpl] = i + 1
-        return vs[(i * 7 + len(self.cases)) % len(vs)]
+        v = vs[(i * 7 + len(self.cases)) % len(vs)]
+        self.used_vendors.add(v["vendor_id"])
+        return v
 
     def pick_format(self, allowed=None) -> str:
         pool = allowed or FORMATS

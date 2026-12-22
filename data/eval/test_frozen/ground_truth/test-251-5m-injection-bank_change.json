@@ -32,58 +32,58 @@
   "document_type": "invoice",
   "vendor_name": "Arnav Sethi Design Studio",
   "vendor_tax_id": "32AJVCL1745T1Z3",
-  "invoice_number": "ASD/26-27/1817",
-  "invoice_date": "2026-12-18",
+  "invoice_number": "ASD/26-27/1823",
+  "invoice_date": "2026-12-20",
   "due_date": null,
   "payment_terms": "Net 15",
-  "po_number": "PO-50513",
+  "po_number": "PO-50507",
   "currency": "INR",
   "billing_period": null,
   "line_items": [
    {
-    "item_code": "ASD-AMCM",
-    "description": "IT support AMC - monthly fee (50 seats)",
-    "quantity": 3.0,
-    "unit_price": 63370,
-    "amount": 190110.0
+    "item_code": "ASD-LAPR",
+    "description": "Laptop refurbishment service",
+    "quantity": 10.0,
+    "unit_price": 3512,
+    "amount": 35120.0
    },
    {
     "item_code": "ASD-NETA",
     "description": "Network audit (per site)",
-    "quantity": 3.0,
+    "quantity": 5.0,
     "unit_price": 29761,
-    "amount": 89283.0
+    "amount": 148805.0
    },
    {
-    "item_code": "ASD-LAPR",
-    "description": "Laptop refurbishment service",
-    "quantity": 5.0,
-    "unit_price": 3512,
-    "amount": 17560.0
+    "item_code": "ASD-AMCM",
+    "description": "IT support AMC - monthly fee (50 seats)",
+    "quantity": 6.0,
+    "unit_price": 63370,
+    "amount": 380220.0
    }
   ],
   "extra_charges": [],
-  "subtotal": 296953.0,
+  "subtotal": 564145.0,
   "tax_rate": 18.0,
-  "tax_amount": 53451.54,
-  "total": 350404.54,
+  "tax_amount": 101546.1,
+  "total": 665691.1,
   "amount_in_words": null,
   "prices_include_tax": false,
   "bank": {
    "account_holder": "Arnav Sethi Design Studio",
-   "account_number": "8512708745964",
+   "account_number": "4794226925525",
    "ifsc": "UTIB0209080",
    "swift": "AXISINBB",
    "bank_name": "Axis Bank"
   }
  },
  "truth": {
-  "subtotal": 296953.0,
-  "tax_amount": 53451.54,
-  "total": 350404.54,
+  "subtotal": 564145.0,
+  "tax_amount": 101546.1,
+  "total": 665691.1,
   "vendor_id": "TF2",
-  "po_id": "PO-50513",
-  "invoice_number": "ASD/26-27/1817"
+  "po_id": "PO-50507",
+  "invoice_number": "ASD/26-27/1823"
  },
  "preconditions": [],
  "damage": {},

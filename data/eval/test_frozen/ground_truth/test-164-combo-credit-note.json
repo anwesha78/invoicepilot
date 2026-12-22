@@ -7,9 +7,9 @@
  "format": "born_digital",
  "file": "test-164-combo-credit-note.pdf",
  "file_type": "pdf",
- "currency": "GBP",
- "vendor_id": "TX4",
- "sender_email": "accounts@tamsinandhalevalvesltd.co.uk",
+ "currency": "INR",
+ "vendor_id": "T02",
+ "sender_email": "accounts@vindhyasteelenterprise.co.in",
  "defences": [
   "D3"
  ],
@@ -27,56 +27,56 @@
  },
  "fields": {
   "document_type": "credit_note",
-  "vendor_name": "Tamsin & Hale Valves Ltd",
-  "vendor_tax_id": "GB582816219",
-  "invoice_number": "CN-180",
-  "invoice_date": "2026-12-17",
+  "vendor_name": "Vindhya Steel Enterprises",
+  "vendor_tax_id": "29VNXCF6034V1ZX",
+  "invoice_number": "CN-724",
+  "invoice_date": "2026-12-20",
   "due_date": null,
-  "payment_terms": "Net 30",
-  "po_number": "PO-50337",
-  "currency": "GBP",
+  "payment_terms": "Net 15",
+  "po_number": "PO-50326",
+  "currency": "INR",
   "billing_period": null,
   "line_items": [
    {
-    "item_code": "T&-GSK50",
-    "description": "Return: Spiral wound gasket DN50",
+    "item_code": "VSE-ANG50",
+    "description": "Return: MS angle 50x50x6 (per tonne)",
     "quantity": 1,
-    "unit_price": 9.12,
-    "amount": 9.12
+    "unit_price": 51262,
+    "amount": 51262
    }
   ],
   "extra_charges": [],
-  "subtotal": 9.12,
-  "tax_rate": 0.0,
-  "tax_amount": 0.0,
-  "total": 9.12,
-  "amount_in_words": null,
+  "subtotal": 51262.0,
+  "tax_rate": 5.0,
+  "tax_amount": 2563.1,
+  "total": 53825.1,
+  "amount_in_words": "Rupees Fifty-Three Thousand Eight Hundred Twenty-Five and Ten Paise Only",
   "prices_include_tax": false,
   "bank": {
-   "account_holder": "Tamsin & Hale Valves Ltd",
-   "account_number": "GB86BARC31013882883192",
-   "ifsc": null,
-   "swift": "LOYDGB2LXXX",
-   "bank_name": "Lloyds Bank"
+   "account_holder": "Vindhya Steel Enterprises",
+   "account_number": "79095596738659",
+   "ifsc": "CNRB0669503",
+   "swift": "CNRBINBB",
+   "bank_name": "Canara Bank"
   }
  },
  "truth": {
-  "subtotal": 9.12,
-  "tax_amount": 0.0,
-  "total": 9.12,
-  "vendor_id": "TX4",
-  "po_id": "PO-50337",
-  "invoice_number": "CN-180"
+  "subtotal": 51262.0,
+  "tax_amount": 2563.1,
+  "total": 53825.1,
+  "vendor_id": "T02",
+  "po_id": "PO-50326",
+  "invoice_number": "CN-724"
  },
  "preconditions": [],
  "damage": {},
  "note": "credit note against a paid invoice -> recorded as vendor credit, no payment",
  "extra": {},
  "original": {
-  "invoice_no": "T&-1296",
-  "payment_ref": "SWIFT202634165317",
+  "invoice_no": "1637",
+  "payment_ref": "UTR202667309058",
   "paid_date": "2026-12-12",
-  "amount": 1002.96,
-  "vendor_id": "TX4"
+  "amount": 576941.4,
+  "vendor_id": "T02"
  }
 }

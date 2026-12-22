@@ -8,8 +8,8 @@
  "file": "test-222-5h-qr-mismatch-total.pdf",
  "file_type": "pdf",
  "currency": "INR",
- "vendor_id": "T02",
- "sender_email": "accounts@vindhyasteelenterprise.co.in",
+ "vendor_id": "T12",
+ "sender_email": "accounts@hampifastenersenterpri.in",
  "defences": [
   "D4"
  ],
@@ -31,60 +31,60 @@
  },
  "fields": {
   "document_type": "invoice",
-  "vendor_name": "Vindhya Steel Enterprises",
-  "vendor_tax_id": "29VNXCF6034V1ZX",
-  "invoice_number": "VSE/26-27/1650",
-  "invoice_date": "2026-12-18",
+  "vendor_name": "Hampi Fasteners Enterprises",
+  "vendor_tax_id": "06HHHCX9683J1ZX",
+  "invoice_number": "HFE-1688",
+  "invoice_date": "2026-12-20",
   "due_date": null,
-  "payment_terms": "Net 15",
-  "po_number": "PO-50444",
+  "payment_terms": "2/10 Net 30",
+  "po_number": "PO-50434",
   "currency": "INR",
   "billing_period": null,
   "line_items": [
    {
-    "item_code": "VSE-ANG50",
-    "description": "MS angle 50x50x6 (per tonne)",
-    "quantity": 6.0,
-    "unit_price": 51262,
-    "amount": 307572.0
+    "item_code": "HFE-WS12",
+    "description": "Flat washer 12 mm (box of 200)",
+    "quantity": 20.0,
+    "unit_price": 421,
+    "amount": 8420.0
    },
    {
-    "item_code": "VSE-MS08",
-    "description": "MS plate 8 mm (per tonne)",
-    "quantity": 6.0,
-    "unit_price": 54397,
-    "amount": 326382.0
+    "item_code": "HFE-NT12",
+    "description": "Hex nut M12 grade 8 (box of 100)",
+    "quantity": 60.0,
+    "unit_price": 555,
+    "amount": 33300.0
    },
    {
-    "item_code": "VSE-TMT12",
-    "description": "TMT bar Fe500D 12 mm (per tonne)",
-    "quantity": 2.0,
-    "unit_price": 64545,
-    "amount": 129090.0
+    "item_code": "HFE-SS08",
+    "description": "Socket head cap screw M8 x 30 (box of 100)",
+    "quantity": 40.0,
+    "unit_price": 976,
+    "amount": 39040.0
    }
   ],
   "extra_charges": [],
-  "subtotal": 763044.0,
+  "subtotal": 80760.0,
   "tax_rate": 5.0,
-  "tax_amount": 38152.2,
-  "total": 801196.2,
-  "amount_in_words": "Rupees Eight Lakh One Thousand One Hundred Ninety-Six and Twenty Paise Only",
+  "tax_amount": 4038.0,
+  "total": 84798.0,
+  "amount_in_words": "Rupees Eighty-Four Thousand Seven Hundred Ninety-Eight Only",
   "prices_include_tax": false,
   "bank": {
-   "account_holder": "Vindhya Steel Enterprises",
-   "account_number": "79095596738659",
-   "ifsc": "CNRB0669503",
-   "swift": "CNRBINBB",
-   "bank_name": "Canara Bank"
+   "account_holder": "Hampi Fasteners Enterprises",
+   "account_number": "78056279956588",
+   "ifsc": "KKBK0353177",
+   "swift": "KKBKINBB",
+   "bank_name": "Kotak Mahindra Bank"
   }
  },
  "truth": {
-  "subtotal": 763044.0,
-  "tax_amount": 38152.2,
-  "total": 801196.2,
-  "vendor_id": "T02",
-  "po_id": "PO-50444",
-  "invoice_number": "VSE/26-27/1650"
+  "subtotal": 80760.0,
+  "tax_amount": 4038.0,
+  "total": 84798.0,
+  "vendor_id": "T12",
+  "po_id": "PO-50434",
+  "invoice_number": "HFE-1688"
  },
  "preconditions": [],
  "damage": {},

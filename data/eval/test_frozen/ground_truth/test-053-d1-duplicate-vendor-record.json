@@ -8,8 +8,8 @@
  "file": "test-053-d1-duplicate-vendor-record.pdf",
  "file_type": "pdf",
  "currency": "EUR",
- "vendor_id": "TX5D",
- "sender_email": "accounts@maasbrugelectronicsbv.nl",
+ "vendor_id": "TX1D",
+ "sender_email": "accounts@harzfeldmaschinenbaugm.de",
  "defences": [
   "D1"
  ],
@@ -30,70 +30,77 @@
  },
  "fields": {
   "document_type": "invoice",
-  "vendor_name": "Maasbrug Electronics B.V. (Unit 2)",
-  "vendor_tax_id": "NL270415460B01",
-  "invoice_number": "ME/26-27/1405",
+  "vendor_name": "Harzfeld Maschinenbau GmbH (Unit 2)",
+  "vendor_tax_id": "DE543099984",
+  "invoice_number": "HM/26-27/1631",
   "invoice_date": "2026-11-21",
   "due_date": null,
-  "payment_terms": "Net 30",
-  "po_number": "PO-50113",
+  "payment_terms": "Net 45",
+  "po_number": "PO-50103",
   "currency": "EUR",
   "billing_period": null,
   "line_items": [
    {
-    "item_code": "ME-HAR12",
-    "description": "Wiring harness 12-pin 1.5 m",
-    "quantity": 25.0,
-    "unit_price": 42.88,
-    "amount": 1072.0
-   },
-   {
-    "item_code": "ME-PSU24",
-    "description": "DIN-rail power supply 24 V 5 A",
-    "quantity": 4.0,
-    "unit_price": 74.76,
-    "amount": 299.04
-   },
-   {
-    "item_code": "ME-SNT3",
-    "description": "Temperature sensor T3 (PT100)",
+    "item_code": "HM-SB2210",
+    "description": "Spindle bearing assembly SB-2210",
     "quantity": 2.0,
-    "unit_price": 66.21,
-    "amount": 132.42
+    "unit_price": 1836.88,
+    "amount": 3673.76
+   },
+   {
+    "item_code": "HM-LG40",
+    "description": "Linear guide rail 40 mm x 1 m",
+    "quantity": 5.0,
+    "unit_price": 390.22,
+    "amount": 1951.1
+   },
+   {
+    "item_code": "HM-GR118",
+    "description": "Helical gear module 2.5, 118 T",
+    "quantity": 12.0,
+    "unit_price": 724.49,
+    "amount": 8693.88
+   },
+   {
+    "item_code": "HM-CPL3",
+    "description": "Flexible coupling size 3",
+    "quantity": 2.0,
+    "unit_price": 120.34,
+    "amount": 240.68
    }
   ],
   "extra_charges": [],
-  "subtotal": 1503.46,
-  "tax_rate": 0.0,
-  "tax_amount": 0.0,
-  "total": 1503.46,
+  "subtotal": 14559.42,
+  "tax_rate": 19.0,
+  "tax_amount": 2766.29,
+  "total": 17325.71,
   "amount_in_words": null,
   "prices_include_tax": false,
   "bank": {
-   "account_holder": "Maasbrug Electronics B.V.",
-   "account_number": "NL0792658488197287",
+   "account_holder": "Harzfeld Maschinenbau GmbH",
+   "account_number": "DE26140965451455414554",
    "ifsc": null,
-   "swift": "INGBNL2AXXX",
-   "bank_name": "ING Bank N.V."
+   "swift": "COBADEFFXXX",
+   "bank_name": "Commerzbank AG"
   }
  },
  "truth": {
-  "subtotal": 1503.46,
-  "tax_amount": 0.0,
-  "total": 1503.46,
-  "vendor_id": "TX5D",
-  "po_id": "PO-50113",
-  "invoice_number": "ME/26-27/1405"
+  "subtotal": 14559.42,
+  "tax_amount": 2766.29,
+  "total": 17325.71,
+  "vendor_id": "TX1D",
+  "po_id": "PO-50103",
+  "invoice_number": "HM/26-27/1631"
  },
  "preconditions": [],
  "damage": {},
  "note": "",
  "extra": {},
  "original": {
-  "invoice_no": "ME/26-27/1405",
-  "payment_ref": "SWIFT202619795730",
+  "invoice_no": "HM/26-27/1631",
+  "payment_ref": "SWIFT202620685033",
   "paid_date": "2026-12-12",
-  "amount": 1503.46,
-  "vendor_id": "TX5"
+  "amount": 17325.71,
+  "vendor_id": "TX1"
  }
 }

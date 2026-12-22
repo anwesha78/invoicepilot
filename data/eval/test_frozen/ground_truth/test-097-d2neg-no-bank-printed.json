@@ -34,11 +34,11 @@
   "document_type": "invoice",
   "vendor_name": "Hampi Fasteners Enterprises",
   "vendor_tax_id": "06HHHCX9683J1ZX",
-  "invoice_number": "1250",
+  "invoice_number": "1671",
   "invoice_date": "2026-12-16",
   "due_date": null,
   "payment_terms": "2/10 Net 30",
-  "po_number": "PO-50192",
+  "po_number": "PO-50184",
   "currency": "INR",
   "billing_period": null,
   "line_items": [
@@ -84,8 +84,8 @@
   "tax_amount": 3904.0,
   "total": 81984.0,
   "vendor_id": "T12",
-  "po_id": "PO-50192",
-  "invoice_number": "1250"
+  "po_id": "PO-50184",
+  "invoice_number": "1671"
  },
  "preconditions": [],
  "damage": {},

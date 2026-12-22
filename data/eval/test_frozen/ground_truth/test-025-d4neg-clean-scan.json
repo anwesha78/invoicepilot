@@ -29,7 +29,7 @@
   "document_type": "invoice",
   "vendor_name": "Harzfeld Maschinenbau GmbH",
   "vendor_tax_id": "DE543099984",
-  "invoice_number": "HM-1627",
+  "invoice_number": "HM-1626",
   "invoice_date": "2026-12-17",
   "due_date": null,
   "payment_terms": "Net 45",
@@ -87,7 +87,7 @@
   "total": 47893.17,
   "vendor_id": "TX1",
   "po_id": "PO-50053",
-  "invoice_number": "HM-1627"
+  "invoice_number": "HM-1626"
  },
  "preconditions": [],
  "damage": {},

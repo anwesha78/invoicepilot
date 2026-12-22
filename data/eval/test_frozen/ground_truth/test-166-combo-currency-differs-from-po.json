@@ -8,8 +8,8 @@
  "file": "test-166-combo-currency-differs-from-po.pdf",
  "file_type": "pdf",
  "currency": "USD",
- "vendor_id": "T08",
- "sender_email": "accounts@vasudhatooling.in",
+ "vendor_id": "T02",
+ "sender_email": "accounts@vindhyasteelenterprise.co.in",
  "defences": [
   "D3"
  ],
@@ -29,53 +29,60 @@
  },
  "fields": {
   "document_type": "invoice",
-  "vendor_name": "Vasudha Tooling Pvt Ltd",
-  "vendor_tax_id": "19VBNCL4865B1ZL",
-  "invoice_number": "VTP1683",
-  "invoice_date": "2026-12-16",
+  "vendor_name": "Vindhya Steel Enterprises",
+  "vendor_tax_id": "29VNXCF6034V1ZX",
+  "invoice_number": "1640",
+  "invoice_date": "2026-12-19",
   "due_date": null,
-  "payment_terms": "Net 30",
-  "po_number": "PO-50339",
+  "payment_terms": "Net 15",
+  "po_number": "PO-50332",
   "currency": "USD",
   "billing_period": null,
   "line_items": [
    {
-    "item_code": "VTP-INS4",
-    "description": "Turning insert CNMG (box of 10)",
-    "quantity": 25.0,
-    "unit_price": 54.63,
-    "amount": 1365.75
+    "item_code": "VSE-CHN75",
+    "description": "MS channel 75x40 (per tonne)",
+    "quantity": 4.0,
+    "unit_price": 805.12,
+    "amount": 3220.48
    },
    {
-    "item_code": "VTP-TAPM8",
-    "description": "Machine tap M8 (set of 3)",
-    "quantity": 25.0,
-    "unit_price": 18.46,
-    "amount": 461.5
+    "item_code": "VSE-ANG50",
+    "description": "MS angle 50x50x6 (per tonne)",
+    "quantity": 3.0,
+    "unit_price": 610.26,
+    "amount": 1830.78
+   },
+   {
+    "item_code": "VSE-MS08",
+    "description": "MS plate 8 mm (per tonne)",
+    "quantity": 5.0,
+    "unit_price": 647.58,
+    "amount": 3237.9
    }
   ],
   "extra_charges": [],
-  "subtotal": 1827.25,
+  "subtotal": 8289.16,
   "tax_rate": 0.0,
   "tax_amount": 0.0,
-  "total": 1827.25,
+  "total": 8289.16,
   "amount_in_words": null,
   "prices_include_tax": false,
   "bank": {
-   "account_holder": "Vasudha Tooling Pvt Ltd",
-   "account_number": "188469467856",
-   "ifsc": "SBIN0652802",
-   "swift": "SBININBB",
-   "bank_name": "State Bank of India"
+   "account_holder": "Vindhya Steel Enterprises",
+   "account_number": "79095596738659",
+   "ifsc": "CNRB0669503",
+   "swift": "CNRBINBB",
+   "bank_name": "Canara Bank"
   }
  },
  "truth": {
-  "subtotal": 1827.25,
+  "subtotal": 8289.16,
   "tax_amount": 0.0,
-  "total": 1827.25,
-  "vendor_id": "T08",
-  "po_id": "PO-50339",
-  "invoice_number": "VTP1683"
+  "total": 8289.16,
+  "vendor_id": "T02",
+  "po_id": "PO-50332",
+  "invoice_number": "1640"
  },
  "preconditions": [],
  "damage": {},

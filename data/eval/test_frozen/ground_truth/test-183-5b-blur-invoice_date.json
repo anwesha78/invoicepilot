@@ -8,8 +8,8 @@
  "file": "test-183-5b-blur-invoice_date.pdf",
  "file_type": "pdf",
  "currency": "INR",
- "vendor_id": "T18",
- "sender_email": "accounts@ellorafasteners.co.in",
+ "vendor_id": "T08",
+ "sender_email": "accounts@vasudhatooling.in",
  "defences": [
   "D4"
  ],
@@ -33,53 +33,53 @@
  },
  "fields": {
   "document_type": "invoice",
-  "vendor_name": "Ellora Fasteners Pvt Ltd",
-  "vendor_tax_id": "06EEDCK4843Y1Z9",
-  "invoice_number": "EFP/26-27/1443",
-  "invoice_date": "2026-12-18",
+  "vendor_name": "Vasudha Tooling Pvt Ltd",
+  "vendor_tax_id": "19VBNCL4865B1ZL",
+  "invoice_number": "VTP1706",
+  "invoice_date": "2026-12-17",
   "due_date": null,
-  "payment_terms": "Net 45",
-  "po_number": "PO-50364",
+  "payment_terms": "Net 30",
+  "po_number": "PO-50359",
   "currency": "INR",
   "billing_period": null,
   "line_items": [
    {
-    "item_code": "EFP-NT12",
-    "description": "Hex nut M12 grade 8 (box of 100)",
-    "quantity": 50.0,
-    "unit_price": 556,
-    "amount": 27800.0
+    "item_code": "VTP-DRL10",
+    "description": "Carbide drill 10 mm",
+    "quantity": 8.0,
+    "unit_price": 2873,
+    "amount": 22984.0
    },
    {
-    "item_code": "EFP-WS12",
-    "description": "Flat washer 12 mm (box of 200)",
-    "quantity": 50.0,
-    "unit_price": 413,
-    "amount": 20650.0
+    "item_code": "VTP-INS4",
+    "description": "Turning insert CNMG (box of 10)",
+    "quantity": 20.0,
+    "unit_price": 4589,
+    "amount": 91780.0
    }
   ],
   "extra_charges": [],
-  "subtotal": 48450.0,
+  "subtotal": 114764.0,
   "tax_rate": 18.0,
-  "tax_amount": 8721.0,
-  "total": 57171.0,
-  "amount_in_words": "Rupees Fifty-Seven Thousand One Hundred Seventy-One Only",
+  "tax_amount": 20657.52,
+  "total": 135421.52,
+  "amount_in_words": "Rupees One Lakh Thirty-Five Thousand Four Hundred Twenty-One and Fifty-Two Paise Only",
   "prices_include_tax": false,
   "bank": {
-   "account_holder": "Ellora Fasteners Pvt Ltd",
-   "account_number": "95234834977836",
-   "ifsc": "SBIN0511729",
+   "account_holder": "Vasudha Tooling Pvt Ltd",
+   "account_number": "188469467856",
+   "ifsc": "SBIN0652802",
    "swift": "SBININBB",
    "bank_name": "State Bank of India"
   }
  },
  "truth": {
-  "subtotal": 48450.0,
-  "tax_amount": 8721.0,
-  "total": 57171.0,
-  "vendor_id": "T18",
-  "po_id": "PO-50364",
-  "invoice_number": "EFP/26-27/1443"
+  "subtotal": 114764.0,
+  "tax_amount": 20657.52,
+  "total": 135421.52,
+  "vendor_id": "T08",
+  "po_id": "PO-50359",
+  "invoice_number": "VTP1706"
  },
  "preconditions": [],
  "damage": {

@@ -8,8 +8,8 @@
  "file": "test-013-happy-landscape.pdf",
  "file_type": "pdf",
  "currency": "INR",
- "vendor_id": "T02",
- "sender_email": "accounts@vindhyasteelenterprise.co.in",
+ "vendor_id": "T06",
+ "sender_email": "accounts@ajantaofficesuppliesin.in",
  "defences": [],
  "defects": [],
  "hard_negative": false,
@@ -25,67 +25,67 @@
  },
  "fields": {
   "document_type": "invoice",
-  "vendor_name": "Vindhya Steel Enterprises",
-  "vendor_tax_id": "29VNXCF6034V1ZX",
-  "invoice_number": "INV-01631",
-  "invoice_date": "2026-12-18",
-  "due_date": "2027-01-02",
-  "payment_terms": "Net 15",
+  "vendor_name": "Ajanta Office Supplies Industries",
+  "vendor_tax_id": "29AJCCY3585F1ZF",
+  "invoice_number": "INV-01778",
+  "invoice_date": "2026-12-17",
+  "due_date": "2027-01-16",
+  "payment_terms": "Net 30",
   "po_number": "PO-50026",
   "currency": "INR",
   "billing_period": null,
   "line_items": [
    {
-    "item_code": "VSE-ANG50",
-    "description": "MS angle 50x50x6 (per tonne)",
-    "quantity": 3.0,
-    "unit_price": 51262,
-    "amount": 153786.0
+    "item_code": "AOS-NBA5",
+    "description": "Spiral notebook A5 200 pages",
+    "quantity": 200.0,
+    "unit_price": 82.82,
+    "amount": 16564.0
    },
    {
-    "item_code": "VSE-TMT12",
-    "description": "TMT bar Fe500D 12 mm (per tonne)",
-    "quantity": 3.0,
-    "unit_price": 64545,
-    "amount": 193635.0
+    "item_code": "AOS-T26A",
+    "description": "Toner cartridge 26A compatible",
+    "quantity": 12.0,
+    "unit_price": 3451,
+    "amount": 41412.0
    },
    {
-    "item_code": "VSE-MS08",
-    "description": "MS plate 8 mm (per tonne)",
-    "quantity": 5.0,
-    "unit_price": 54397,
-    "amount": 271985.0
+    "item_code": "AOS-A475",
+    "description": "A4 copier paper 75 gsm (ream)",
+    "quantity": 20.0,
+    "unit_price": 266,
+    "amount": 5320.0
    },
    {
-    "item_code": "VSE-CHN75",
-    "description": "MS channel 75x40 (per tonne)",
-    "quantity": 2.0,
-    "unit_price": 67630,
-    "amount": 135260.0
+    "item_code": "AOS-WBM4",
+    "description": "Whiteboard marker set of 4",
+    "quantity": 50.0,
+    "unit_price": 190,
+    "amount": 9500.0
    }
   ],
   "extra_charges": [],
-  "subtotal": 754666.0,
+  "subtotal": 72796.0,
   "tax_rate": 5.0,
-  "tax_amount": 37733.3,
-  "total": 792399.3,
-  "amount_in_words": "Rupees Seven Lakh Ninety-Two Thousand Three Hundred Ninety-Nine and Thirty Paise Only",
+  "tax_amount": 3639.8,
+  "total": 76435.8,
+  "amount_in_words": "Rupees Seventy-Six Thousand Four Hundred Thirty-Five and Eighty Paise Only",
   "prices_include_tax": false,
   "bank": {
-   "account_holder": "Vindhya Steel Enterprises",
-   "account_number": "79095596738659",
-   "ifsc": "CNRB0669503",
-   "swift": "CNRBINBB",
-   "bank_name": "Canara Bank"
+   "account_holder": "Ajanta Office Supplies Industries",
+   "account_number": "85055133256662",
+   "ifsc": "UTIB0393618",
+   "swift": "AXISINBB",
+   "bank_name": "Axis Bank"
   }
  },
  "truth": {
-  "subtotal": 754666.0,
-  "tax_amount": 37733.3,
-  "total": 792399.3,
-  "vendor_id": "T02",
+  "subtotal": 72796.0,
+  "tax_amount": 3639.8,
+  "total": 76435.8,
+  "vendor_id": "T06",
   "po_id": "PO-50026",
-  "invoice_number": "INV-01631"
+  "invoice_number": "INV-01778"
  },
  "preconditions": [],
  "damage": {},

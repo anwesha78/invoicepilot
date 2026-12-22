@@ -8,8 +8,8 @@
  "file": "test-226-5h-qr-mismatch-seller.pdf",
  "file_type": "pdf",
  "currency": "INR",
- "vendor_id": "T16",
- "sender_email": "accounts@brahmaputrasafety.in",
+ "vendor_id": "T02",
+ "sender_email": "accounts@vindhyasteelenterprise.co.in",
  "defences": [
   "D4"
  ],
@@ -31,53 +31,60 @@
  },
  "fields": {
   "document_type": "invoice",
-  "vendor_name": "Brahmaputra Safety Private Limited",
-  "vendor_tax_id": "24BJPCX8986X1ZW",
-  "invoice_number": "BSP/26-27/1360",
-  "invoice_date": "2026-12-20",
+  "vendor_name": "Vindhya Steel Enterprises",
+  "vendor_tax_id": "29VNXCF6034V1ZX",
+  "invoice_number": "VSE1644",
+  "invoice_date": "2026-12-18",
   "due_date": null,
-  "payment_terms": "Net 45",
-  "po_number": "PO-50454",
+  "payment_terms": "Net 15",
+  "po_number": "PO-50444",
   "currency": "INR",
   "billing_period": null,
   "line_items": [
    {
-    "item_code": "BSP-VSTR",
-    "description": "Reflective vest class 2",
-    "quantity": 20.0,
-    "unit_price": 227,
-    "amount": 4540.0
+    "item_code": "VSE-ANG50",
+    "description": "MS angle 50x50x6 (per tonne)",
+    "quantity": 4.0,
+    "unit_price": 51262,
+    "amount": 205048.0
    },
    {
-    "item_code": "BSP-EARP",
-    "description": "Ear plugs corded (box of 100)",
-    "quantity": 25.0,
-    "unit_price": 1375,
-    "amount": 34375.0
+    "item_code": "VSE-CHN75",
+    "description": "MS channel 75x40 (per tonne)",
+    "quantity": 6.0,
+    "unit_price": 67630,
+    "amount": 405780.0
+   },
+   {
+    "item_code": "VSE-MS08",
+    "description": "MS plate 8 mm (per tonne)",
+    "quantity": 5.0,
+    "unit_price": 54397,
+    "amount": 271985.0
    }
   ],
   "extra_charges": [],
-  "subtotal": 38915.0,
+  "subtotal": 882813.0,
   "tax_rate": 5.0,
-  "tax_amount": 1945.75,
-  "total": 40860.75,
-  "amount_in_words": "Rupees Forty Thousand Eight Hundred Sixty and Seventy-Five Paise Only",
+  "tax_amount": 44140.65,
+  "total": 926953.65,
+  "amount_in_words": "Rupees Nine Lakh Twenty-Six Thousand Nine Hundred Fifty-Three and Sixty-Five Paise Only",
   "prices_include_tax": false,
   "bank": {
-   "account_holder": "Brahmaputra Safety Private Limited",
-   "account_number": "43785690183740",
-   "ifsc": "ICIC0185514",
-   "swift": "ICICINBB",
-   "bank_name": "ICICI Bank"
+   "account_holder": "Vindhya Steel Enterprises",
+   "account_number": "79095596738659",
+   "ifsc": "CNRB0669503",
+   "swift": "CNRBINBB",
+   "bank_name": "Canara Bank"
   }
  },
  "truth": {
-  "subtotal": 38915.0,
-  "tax_amount": 1945.75,
-  "total": 40860.75,
-  "vendor_id": "T16",
-  "po_id": "PO-50454",
-  "invoice_number": "BSP/26-27/1360"
+  "subtotal": 882813.0,
+  "tax_amount": 44140.65,
+  "total": 926953.65,
+  "vendor_id": "T02",
+  "po_id": "PO-50444",
+  "invoice_number": "VSE1644"
  },
  "preconditions": [],
  "damage": {},

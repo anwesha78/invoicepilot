@@ -8,8 +8,8 @@
  "file": "test-158-combo-duplicate-plus-bank-change.pdf",
  "file_type": "pdf",
  "currency": "INR",
- "vendor_id": "T17",
- "sender_email": "accounts@prithviprinting.com",
+ "vendor_id": "T05",
+ "sender_email": "accounts@nilgiriutilitiesenterp.in",
  "defences": [
   "D1",
   "D2"
@@ -31,70 +31,63 @@
  },
  "fields": {
   "document_type": "invoice",
-  "vendor_name": "Prithvi Printing Pvt Ltd",
-  "vendor_tax_id": "06PSRCG1411G1ZE",
-  "invoice_number": "PPP/26-27/1205",
+  "vendor_name": "Nilgiri Utilities Enterprises",
+  "vendor_tax_id": "29NAJCD8699W1ZJ",
+  "invoice_number": "1429",
   "invoice_date": "2026-11-21",
   "due_date": null,
-  "payment_terms": "Net 45",
-  "po_number": "PO-50323",
+  "payment_terms": "Net 30",
+  "po_number": "PO-50316",
   "currency": "INR",
   "billing_period": null,
   "line_items": [
    {
-    "item_code": "PPP-BRO8",
-    "description": "Product brochure A4 8-page (per 100)",
-    "quantity": 10.0,
-    "unit_price": 2681,
-    "amount": 26810.0
+    "item_code": "NUE-WTR",
+    "description": "Treated water supply (per kL)",
+    "quantity": 100.0,
+    "unit_price": 67.65,
+    "amount": 6765.0
    },
    {
-    "item_code": "PPP-LBL4",
-    "description": "Thermal labels 100x150 (roll of 500)",
-    "quantity": 40.0,
-    "unit_price": 473,
-    "amount": 18920.0
-   },
-   {
-    "item_code": "PPP-VCRD",
-    "description": "Visiting cards 350 gsm (box of 100)",
-    "quantity": 60.0,
-    "unit_price": 404,
-    "amount": 24240.0
+    "item_code": "NUE-PWR",
+    "description": "Electricity supply - HT connection (per kWh)",
+    "quantity": 200.0,
+    "unit_price": 9.65,
+    "amount": 1930.0
    }
   ],
   "extra_charges": [],
-  "subtotal": 69970.0,
-  "tax_rate": 12.0,
-  "tax_amount": 8396.4,
-  "total": 78366.4,
-  "amount_in_words": "Rupees Seventy-Eight Thousand Three Hundred Sixty-Six and Forty Paise Only",
+  "subtotal": 8695.0,
+  "tax_rate": 18.0,
+  "tax_amount": 1565.1,
+  "total": 10260.1,
+  "amount_in_words": "Rupees Ten Thousand Two Hundred Sixty and Ten Paise Only",
   "prices_include_tax": false,
   "bank": {
-   "account_holder": "Prithvi Printing Pvt Ltd",
-   "account_number": "597238067352",
-   "ifsc": "YESB0205854",
-   "swift": "CNRBINBB",
+   "account_holder": "Nilgiri Utilities Enterprises",
+   "account_number": "4600353290952",
+   "ifsc": "YESB0628512",
+   "swift": "ICICINBB",
    "bank_name": "Yes Bank"
   }
  },
  "truth": {
-  "subtotal": 69970.0,
-  "tax_amount": 8396.4,
-  "total": 78366.4,
-  "vendor_id": "T17",
-  "po_id": "PO-50323",
-  "invoice_number": "PPP/26-27/1205"
+  "subtotal": 8695.0,
+  "tax_amount": 1565.1,
+  "total": 10260.1,
+  "vendor_id": "T05",
+  "po_id": "PO-50316",
+  "invoice_number": "1429"
  },
  "preconditions": [],
  "damage": {},
  "note": "precedence: certain duplicate -> REJECTED; bank-change alert still raised",
  "extra": {},
  "original": {
-  "invoice_no": "PPP1201",
-  "payment_ref": "UTR202695639930",
+  "invoice_no": "NUE1428",
+  "payment_ref": "UTR202683489046",
   "paid_date": "2026-12-12",
-  "amount": 78366.4,
-  "vendor_id": "T17"
+  "amount": 10260.1,
+  "vendor_id": "T05"
  }
 }

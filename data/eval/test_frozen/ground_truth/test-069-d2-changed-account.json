@@ -8,8 +8,8 @@
  "file": "test-069-d2-changed-account.pdf",
  "file_type": "pdf",
  "currency": "INR",
- "vendor_id": "T18",
- "sender_email": "accounts@ellorafasteners.co.in",
+ "vendor_id": "T10",
+ "sender_email": "accounts@meghdootvalves.co.in",
  "defences": [
   "D2"
  ],
@@ -29,67 +29,53 @@
  },
  "fields": {
   "document_type": "invoice",
-  "vendor_name": "Ellora Fasteners Pvt Ltd",
-  "vendor_tax_id": "06EEDCK4843Y1Z9",
-  "invoice_number": "EFP/26-27/1436",
-  "invoice_date": "2026-12-17",
+  "vendor_name": "Meghdoot Valves Private Limited",
+  "vendor_tax_id": "08MJSCU4565C1Z3",
+  "invoice_number": "INV-01442",
+  "invoice_date": "2026-12-15",
   "due_date": null,
   "payment_terms": "Net 45",
-  "po_number": "PO-50140",
+  "po_number": "PO-50134",
   "currency": "INR",
   "billing_period": null,
   "line_items": [
    {
-    "item_code": "EFP-SS08",
-    "description": "Socket head cap screw M8 x 30 (box of 100)",
-    "quantity": 20.0,
-    "unit_price": 1148,
-    "amount": 22960.0
+    "item_code": "MVP-VLV25",
+    "description": "Stainless ball valve DN25",
+    "quantity": 12.0,
+    "unit_price": 6685,
+    "amount": 80220.0
    },
    {
-    "item_code": "EFP-TR10",
-    "description": "Threaded rod M10 x 1 m",
-    "quantity": 40.0,
-    "unit_price": 184,
-    "amount": 7360.0
-   },
-   {
-    "item_code": "EFP-WS12",
-    "description": "Flat washer 12 mm (box of 200)",
-    "quantity": 50.0,
-    "unit_price": 413,
-    "amount": 20650.0
-   },
-   {
-    "item_code": "EFP-NT12",
-    "description": "Hex nut M12 grade 8 (box of 100)",
-    "quantity": 40.0,
-    "unit_price": 556,
-    "amount": 22240.0
+    "item_code": "MVP-CHK40",
+    "description": "Check valve DN40 PN16",
+    "quantity": 10.0,
+    "unit_price": 9444,
+    "amount": 94440.0
    }
   ],
   "extra_charges": [],
-  "subtotal": 73210.0,
+  "subtotal": 174660.0,
   "tax_rate": 18.0,
-  "tax_amount": 13177.8,
-  "total": 86387.8,
-  "amount_in_words": "Rupees Eighty-Six Thousand Three Hundred Eighty-Seven and Eighty Paise Only",
+  "tax_amount": 31438.8,
+  "total": 206098.8,
+  "amount_in_words": "Rupees Two Lakh Six Thousand Ninety-Eight and Eighty Paise Only",
   "prices_include_tax": false,
   "bank": {
-   "account_holder": "Ellora Fasteners Pvt Ltd",
-   "account_number": "3639267984761",
-   "ifsc": "IDFB0466276",
-   "swift": "SBININBB",
+   "account_holder": "Meghdoot Valves Private Limited",
+   "account_number": "2553668117835",
+   "ifsc": "IDFB0625211",
+   "swift": "HDFCINBB",
    "bank_name": "IDFC First Bank"
   }
  },
  "truth": {
-  "subtotal": 73210.0,
-  "tax_amount": 13177.8,
-  "total": 86387.8,
-  "vendor_id": "T18",
-  "po_id": "PO-50140",
-  "invoice_number": "EFP/26-27/1436"
+  "subtotal": 174660.0,
+  "tax_amount": 31438.8,
+  "total": 206098.8,
+  "vendor_id": "T10",
+  "po_id": "PO-50134",
+  "invoice_number": "INV-01442"
  },
  "preconditions": [],
  "damage": {},

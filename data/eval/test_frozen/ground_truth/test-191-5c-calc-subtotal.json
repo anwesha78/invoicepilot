@@ -35,11 +35,11 @@
   "document_type": "invoice",
   "vendor_name": "Arnav Sethi Design Studio",
   "vendor_tax_id": "32AJVCL1745T1Z3",
-  "invoice_number": "ASD-1816",
-  "invoice_date": "2026-12-17",
+  "invoice_number": "ASD-1819",
+  "invoice_date": "2026-12-15",
   "due_date": null,
   "payment_terms": "Net 15",
-  "po_number": "PO-50377",
+  "po_number": "PO-50372",
   "currency": "INR",
   "billing_period": null,
   "line_items": [
@@ -51,25 +51,18 @@
     "amount": 70240.0
    },
    {
-    "item_code": "ASD-NETA",
-    "description": "Network audit (per site)",
-    "quantity": 3.0,
-    "unit_price": 29761,
-    "amount": 89283.0
-   },
-   {
     "item_code": "ASD-AMCM",
     "description": "IT support AMC - monthly fee (50 seats)",
-    "quantity": 4.0,
+    "quantity": 5.0,
     "unit_price": 63370,
-    "amount": 253480.0
+    "amount": 316850.0
    }
   ],
   "extra_charges": [],
-  "subtotal": 414003.0,
+  "subtotal": 388090.0,
   "tax_rate": 18.0,
-  "tax_amount": 74340.54,
-  "total": 488343.54,
+  "tax_amount": 69676.2,
+  "total": 457766.2,
   "amount_in_words": null,
   "prices_include_tax": false,
   "bank": {
@@ -81,12 +74,12 @@
   }
  },
  "truth": {
-  "subtotal": 413003.0,
-  "tax_amount": 74340.54,
-  "total": 487343.54,
+  "subtotal": 387090.0,
+  "tax_amount": 69676.2,
+  "total": 456766.2,
   "vendor_id": "TF2",
-  "po_id": "PO-50377",
-  "invoice_number": "ASD-1816"
+  "po_id": "PO-50372",
+  "invoice_number": "ASD-1819"
  },
  "preconditions": [],
  "damage": {},

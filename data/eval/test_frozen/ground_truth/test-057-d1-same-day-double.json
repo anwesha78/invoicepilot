@@ -7,9 +7,9 @@
  "format": "born_digital",
  "file": "test-057-d1-same-day-double.pdf",
  "file_type": "pdf",
- "currency": "EUR",
- "vendor_id": "TX5",
- "sender_email": "accounts@maasbrugelectronicsbv.nl",
+ "currency": "INR",
+ "vendor_id": "T11",
+ "sender_email": "accounts@gomtihvacenterprises.in",
  "defences": [
   "D1"
  ],
@@ -29,64 +29,71 @@
  },
  "fields": {
   "document_type": "invoice",
-  "vendor_name": "Maasbrug Electronics B.V.",
-  "vendor_tax_id": "NL270415460B01",
-  "invoice_number": "1406",
+  "vendor_name": "Gomti HVAC Enterprises",
+  "vendor_tax_id": "21GNXCR8212M1ZY",
+  "invoice_number": "GHE/26-27/1767",
   "invoice_date": "2026-12-21",
   "due_date": null,
   "payment_terms": "Net 30",
-  "po_number": "PO-50120",
-  "currency": "EUR",
+  "po_number": "PO-50110",
+  "currency": "INR",
   "billing_period": null,
   "line_items": [
    {
-    "item_code": "ME-HAR12",
-    "description": "Wiring harness 12-pin 1.5 m",
-    "quantity": 2.0,
-    "unit_price": 42.88,
-    "amount": 85.76
+    "item_code": "GHE-GASR",
+    "description": "Refrigerant top-up R32 (per kg)",
+    "quantity": 20.0,
+    "unit_price": 1284,
+    "amount": 25680.0
    },
    {
-    "item_code": "ME-PSU24",
-    "description": "DIN-rail power supply 24 V 5 A",
-    "quantity": 25.0,
-    "unit_price": 74.76,
-    "amount": 1869.0
+    "item_code": "GHE-FLTR",
+    "description": "AHU filter replacement (per unit)",
+    "quantity": 8.0,
+    "unit_price": 2927,
+    "amount": 23416.0
+   },
+   {
+    "item_code": "GHE-AMCH",
+    "description": "HVAC preventive maintenance - monthly",
+    "quantity": 3.0,
+    "unit_price": 38075,
+    "amount": 114225.0
    }
   ],
   "extra_charges": [],
-  "subtotal": 1954.76,
-  "tax_rate": 0.0,
-  "tax_amount": 0.0,
-  "total": 1954.76,
-  "amount_in_words": null,
+  "subtotal": 163321.0,
+  "tax_rate": 18.0,
+  "tax_amount": 29397.78,
+  "total": 192718.78,
+  "amount_in_words": "Rupees One Lakh Ninety-Two Thousand Seven Hundred Eighteen and Seventy-Eight Paise Only",
   "prices_include_tax": false,
   "bank": {
-   "account_holder": "Maasbrug Electronics B.V.",
-   "account_number": "NL0792658488197287",
-   "ifsc": null,
-   "swift": "INGBNL2AXXX",
-   "bank_name": "ING Bank N.V."
+   "account_holder": "Gomti HVAC Enterprises",
+   "account_number": "11304617413275",
+   "ifsc": "CNRB0327680",
+   "swift": "CNRBINBB",
+   "bank_name": "Canara Bank"
   }
  },
  "truth": {
-  "subtotal": 1954.76,
-  "tax_amount": 0.0,
-  "total": 1954.76,
-  "vendor_id": "TX5",
-  "po_id": "PO-50120",
-  "invoice_number": "1406"
+  "subtotal": 163321.0,
+  "tax_amount": 29397.78,
+  "total": 192718.78,
+  "vendor_id": "T11",
+  "po_id": "PO-50110",
+  "invoice_number": "GHE/26-27/1767"
  },
  "preconditions": [
   {
    "type": "inflight",
-   "vendor_id": "TX5",
-   "invoice_no": "1406",
-   "invoice_no_norm": "1406",
-   "amount": 1954.76,
-   "currency": "EUR",
-   "po_id": "PO-50120",
-   "fingerprint": "acaa7a59c49285d66ad64712",
+   "vendor_id": "T11",
+   "invoice_no": "GHE/26-27/1767",
+   "invoice_no_norm": "GHE26271767",
+   "amount": 192718.78,
+   "currency": "INR",
+   "po_id": "PO-50110",
+   "fingerprint": "12fead04896080ac3accc56d",
    "submitted": "earlier today via email"
   }
  ],

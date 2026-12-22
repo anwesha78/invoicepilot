@@ -8,8 +8,8 @@
  "file": "test-086-d2-account-reused.pdf",
  "file_type": "pdf",
  "currency": "INR",
- "vendor_id": "T16",
- "sender_email": "accounts@brahmaputrasafety.in",
+ "vendor_id": "T04",
+ "sender_email": "accounts@tungabhadralabinstrume.com",
  "defences": [
   "D2"
  ],
@@ -30,54 +30,47 @@
  },
  "fields": {
   "document_type": "invoice",
-  "vendor_name": "Brahmaputra Safety Private Limited",
-  "vendor_tax_id": "24BJPCX8986X1ZW",
-  "invoice_number": "BSP-1342",
-  "invoice_date": "2026-12-20",
+  "vendor_name": "Tungabhadra Lab Instruments Industries",
+  "vendor_tax_id": "23TZRCS2079X1Z7",
+  "invoice_number": "TLI1308",
+  "invoice_date": "2026-12-17",
   "due_date": null,
-  "payment_terms": "Net 45",
-  "po_number": "PO-50168",
+  "payment_terms": "Net 30",
+  "po_number": "PO-50161",
   "currency": "INR",
   "billing_period": null,
   "line_items": [
    {
-    "item_code": "BSP-SHS3",
-    "description": "Safety shoes S3 steel toe",
-    "quantity": 20.0,
-    "unit_price": 1086,
-    "amount": 21720.0
+    "item_code": "TLI-BAL220",
+    "description": "Analytical balance 220 g / 0.1 mg",
+    "quantity": 4.0,
+    "unit_price": 88003,
+    "amount": 352012.0
    },
    {
-    "item_code": "BSP-EARP",
-    "description": "Ear plugs corded (box of 100)",
-    "quantity": 20.0,
-    "unit_price": 1375,
-    "amount": 27500.0
+    "item_code": "TLI-BKR5",
+    "description": "Borosilicate beaker set (5 pcs)",
+    "quantity": 5.0,
+    "unit_price": 1184,
+    "amount": 5920.0
    },
    {
-    "item_code": "BSP-HLMW",
-    "description": "Safety helmet ISI white ratchet",
-    "quantity": 100.0,
-    "unit_price": 332,
-    "amount": 33200.0
-   },
-   {
-    "item_code": "BSP-VSTR",
-    "description": "Reflective vest class 2",
-    "quantity": 60.0,
-    "unit_price": 227,
-    "amount": 13620.0
+    "item_code": "TLI-PHM1",
+    "description": "Benchtop pH meter with probe",
+    "quantity": 10.0,
+    "unit_price": 16873,
+    "amount": 168730.0
    }
   ],
   "extra_charges": [],
-  "subtotal": 96040.0,
-  "tax_rate": 5.0,
-  "tax_amount": 4802.0,
-  "total": 100842.0,
-  "amount_in_words": "Rupees One Lakh Eight Hundred Forty-Two Only",
+  "subtotal": 526662.0,
+  "tax_rate": 12.0,
+  "tax_amount": 63199.44,
+  "total": 589861.44,
+  "amount_in_words": "Rupees Five Lakh Eighty-Nine Thousand Eight Hundred Sixty-One and Forty-Four Paise Only",
   "prices_include_tax": false,
   "bank": {
-   "account_holder": "Brahmaputra Safety Private Limited",
+   "account_holder": "Tungabhadra Lab Instruments Industries",
    "account_number": "47222716118644",
    "ifsc": "KKBK0370963",
    "swift": "KKBKINBB",
@@ -85,12 +78,12 @@
   }
  },
  "truth": {
-  "subtotal": 96040.0,
-  "tax_amount": 4802.0,
-  "total": 100842.0,
-  "vendor_id": "T16",
-  "po_id": "PO-50168",
-  "invoice_number": "BSP-1342"
+  "subtotal": 526662.0,
+  "tax_amount": 63199.44,
+  "total": 589861.44,
+  "vendor_id": "T04",
+  "po_id": "PO-50161",
+  "invoice_number": "TLI1308"
  },
  "preconditions": [],
  "damage": {},

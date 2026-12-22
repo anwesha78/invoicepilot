@@ -585,24 +585,30 @@
 "hsn": "9983"
 }
 ],
-"TX5D": [
+"TX1D": [
 {
-"item_code": "ME-PSU24",
-"description": "DIN-rail power supply 24 V 5 A",
-"unit_price": 74.76,
-"hsn": "8504"
+"item_code": "HM-SB2210",
+"description": "Spindle bearing assembly SB-2210",
+"unit_price": 1836.88,
+"hsn": "8482"
 },
 {
-"item_code": "ME-HAR12",
-"description": "Wiring harness 12-pin 1.5 m",
-"unit_price": 42.88,
-"hsn": "8544"
+"item_code": "HM-GR118",
+"description": "Helical gear module 2.5, 118 T",
+"unit_price": 724.49,
+"hsn": "8483"
 },
 {
-"item_code": "ME-SNT3",
-"description": "Temperature sensor T3 (PT100)",
-"unit_price": 66.21,
-"hsn": "9025"
+"item_code": "HM-LG40",
+"description": "Linear guide rail 40 mm x 1 m",
+"unit_price": 390.22,
+"hsn": "8483"
+},
+{
+"item_code": "HM-CPL3",
+"description": "Flexible coupling size 3",
+"unit_price": 120.34,
+"hsn": "8483"
 }
 ],
 "TX3D": [
@@ -1063,41 +1069,29 @@
 "hsn": "8481"
 }
 ],
-"D14D": [
+"D04D": [
 {
-"item_code": "DFI-SS08",
-"description": "Socket head cap screw M8 x 30 (box of 100)",
-"unit_price": 1018,
-"hsn": "7318"
-},
-{
-"item_code": "DFI-HB12",
+"item_code": "PFL-HB12",
 "description": "Hex bolt M12 x 50 zinc plated (box of 100)",
-"unit_price": 1255,
+"unit_price": 1548,
 "hsn": "7318"
 },
 {
-"item_code": "DFI-TR10",
-"description": "Threaded rod M10 x 1 m",
-"unit_price": 246,
+"item_code": "PFL-SS08",
+"description": "Socket head cap screw M8 x 30 (box of 100)",
+"unit_price": 877,
 "hsn": "7318"
 },
 {
-"item_code": "DFI-WS12",
+"item_code": "PFL-WS12",
 "description": "Flat washer 12 mm (box of 200)",
-"unit_price": 395,
+"unit_price": 401,
 "hsn": "7318"
 },
 {
-"item_code": "DFI-NT12",
+"item_code": "PFL-NT12",
 "description": "Hex nut M12 grade 8 (box of 100)",
-"unit_price": 742,
-"hsn": "7318"
-},
-{
-"item_code": "DFI-AN10",
-"description": "Anchor fastener 10 mm (pack of 50)",
-"unit_price": 1919,
+"unit_price": 708,
 "hsn": "7318"
 }
 ],

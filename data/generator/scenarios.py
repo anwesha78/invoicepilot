@@ -189,7 +189,7 @@ def d1(g: Gen, counts: dict, render):
         v = g.pick_vendor(tpl)
         po = g.new_po(v, g.items(v))
         s = g.spec(v, tpl, po)
-        other = next(x for x in g.vendors if x["vendor_id"] != v["vendor_id"] and x["currency"] == v["currency"] and not x.get("dup_of"))
+        other = next(x for x in g.vendors if x["vendor_id"] not in g.reserved_vendors and x["vendor_id"] != v["vendor_id"] and x["currency"] == v["currency"] and not x.get("dup_of"))
         g.paid.append(dict(vendor_id=other["vendor_id"], invoice_no=f"{other['invoice_prefix']}-{g.r.randint(2000, 2999)}", invoice_date=s["invoice_date"],
                            po_id="", amount=s["total"], currency=s["currency"], payment_ref=f"UTR2026{g.r.randint(10**7, 10**8 - 1)}",
                            paid_date=d(0), bank_account=other["bank_account"], sha256="", phash="", fingerprint="", billing_period=""))
@@ -251,7 +251,7 @@ def d2(g: Gen, counts: dict, render):
     for i in range(counts.get("country", 0)):
         tpl, v, po = base(cur=["EUR", "GBP", "EUR"][i % 3])
         if v["currency"] == "INR":
-            v = next(x for x in g.vendors if x["currency"] != "INR" and x["currency"] != "USD")
+            v = next(x for x in g.vendors if x["vendor_id"] not in g.reserved_vendors and x["currency"] != "INR" and x["currency"] != "USD")
             po = g.new_po(v, g.items(v))
             tpl = "corporate" if "corporate" in g.templates else tpl
         cc = ["LT", "CY", "MT"][i % 3]
@@ -269,13 +269,17 @@ def d2(g: Gen, counts: dict, render):
             emp = g.employees[i % len(g.employees)]
             bank = dict(account_number=emp["bank_account"], ifsc=emp["ifsc"], bank_name="HDFC Bank")
         else:
-            other = next(x for x in g.vendors if x["vendor_id"] != v["vendor_id"] and x["currency"] == v["currency"] and not x.get("dup_of"))
+            other = next(x for x in g.vendors if x["vendor_id"] not in g.reserved_vendors and x["vendor_id"] != v["vendor_id"] and x["currency"] == v["currency"] and not x.get("dup_of"))
             bank = dict(account_number=other["bank_account"], ifsc=other["ifsc"] or None, swift=other["swift"], bank_name=other["bank_name"])
         s = g.spec(v, tpl, po, bank=bank)
         g.add("d2-account-reused", s, g.pick_format(["born_digital", "scan300"]), decision="HOLD", defences=["D2"], rules=["D2.7", "D2.1"])
     # ---- hard negatives
     for i in range(counts.get("verified_change", 0)):
-        tpl, v, po = base()
+        # the master bank account changes for this vendor: it must not appear in ANY other case (before or after),
+        # otherwise those cases would print a stale account (found on dev: dev-026)
+        tpl = g.pick_template(["corporate", "minimal", "letterhead", "two_column", "handwritten"])
+        v = g.bank_change_pool[i]
+        po = g.new_po(v, g.items(v))
         nb = new_acct(v, i)
         old = v["bank_account"]
         v.update(bank_account=nb["account_number"], ifsc=nb.get("ifsc") or v["ifsc"], swift=nb.get("swift") or v["swift"],

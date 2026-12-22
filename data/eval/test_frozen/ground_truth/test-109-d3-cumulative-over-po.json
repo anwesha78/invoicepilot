@@ -7,9 +7,9 @@
  "format": "born_digital",
  "file": "test-109-d3-cumulative-over-po.pdf",
  "file_type": "pdf",
- "currency": "EUR",
- "vendor_id": "TX1",
- "sender_email": "accounts@harzfeldmaschinenbaugm.de",
+ "currency": "INR",
+ "vendor_id": "T07",
+ "sender_email": "accounts@yamunafacility.in",
  "defences": [
   "D3"
  ],
@@ -29,60 +29,60 @@
  },
  "fields": {
   "document_type": "invoice",
-  "vendor_name": "Harzfeld Maschinenbau GmbH",
-  "vendor_tax_id": "DE543099984",
-  "invoice_number": "INV-01643",
+  "vendor_name": "Yamuna Facility Pvt Ltd",
+  "vendor_tax_id": "23YVTCX6932J1ZT",
+  "invoice_number": "INV-01332",
   "invoice_date": "2026-12-20",
   "due_date": null,
-  "payment_terms": "Net 45",
-  "po_number": "PO-50213",
-  "currency": "EUR",
+  "payment_terms": "Net 15",
+  "po_number": "PO-50207",
+  "currency": "INR",
   "billing_period": null,
   "line_items": [
    {
-    "item_code": "HM-SB2210",
-    "description": "Spindle bearing assembly SB-2210",
-    "quantity": 12,
-    "unit_price": 1836.88,
-    "amount": 22042.56
+    "item_code": "YFP-GRDN",
+    "description": "Landscaping and garden upkeep - monthly",
+    "quantity": 3,
+    "unit_price": 26198,
+    "amount": 78594
    },
    {
-    "item_code": "HM-LG40",
-    "description": "Linear guide rail 40 mm x 1 m",
-    "quantity": 12,
-    "unit_price": 390.22,
-    "amount": 4682.64
+    "item_code": "YFP-HKM",
+    "description": "Housekeeping services - monthly (12 staff)",
+    "quantity": 6,
+    "unit_price": 184513,
+    "amount": 1107078
    },
    {
-    "item_code": "HM-CPL3",
-    "description": "Flexible coupling size 3",
-    "quantity": 10,
-    "unit_price": 120.34,
-    "amount": 1203.4
+    "item_code": "YFP-PST",
+    "description": "Pest control quarterly visit",
+    "quantity": 12,
+    "unit_price": 13292,
+    "amount": 159504
    }
   ],
   "extra_charges": [],
-  "subtotal": 27928.6,
-  "tax_rate": 19.0,
-  "tax_amount": 5306.43,
-  "total": 33235.03,
+  "subtotal": 1345176.0,
+  "tax_rate": 18.0,
+  "tax_amount": 242131.68,
+  "total": 1587307.68,
   "amount_in_words": null,
   "prices_include_tax": false,
   "bank": {
-   "account_holder": "Harzfeld Maschinenbau GmbH",
-   "account_number": "DE26140965451455414554",
-   "ifsc": null,
-   "swift": "COBADEFFXXX",
-   "bank_name": "Commerzbank AG"
+   "account_holder": "Yamuna Facility Pvt Ltd",
+   "account_number": "74043349968642",
+   "ifsc": "ICIC0266857",
+   "swift": "ICICINBB",
+   "bank_name": "ICICI Bank"
   }
  },
  "truth": {
-  "subtotal": 27928.6,
-  "tax_amount": 5306.43,
-  "total": 33235.03,
-  "vendor_id": "TX1",
-  "po_id": "PO-50213",
-  "invoice_number": "INV-01643"
+  "subtotal": 1345176.0,
+  "tax_amount": 242131.68,
+  "total": 1587307.68,
+  "vendor_id": "T07",
+  "po_id": "PO-50207",
+  "invoice_number": "INV-01332"
  },
  "preconditions": [],
  "damage": {},

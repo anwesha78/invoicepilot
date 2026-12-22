@@ -8,8 +8,8 @@
  "file": "test-106-d3-unit-price-raised.png",
  "file_type": "png",
  "currency": "INR",
- "vendor_id": "T15",
- "sender_email": "accounts@nandipackagingtraders.in",
+ "vendor_id": "T07",
+ "sender_email": "accounts@yamunafacility.in",
  "defences": [
   "D3"
  ],
@@ -25,64 +25,64 @@
   "corrections": [],
   "vendor_request": [],
   "children": [],
-  "payable": 176100.25
+  "payable": 1883947.88
  },
  "fields": {
   "document_type": "invoice",
-  "vendor_name": "Nandi Packaging Traders",
-  "vendor_tax_id": "07NAYCM9815C1ZM",
-  "invoice_number": "NPT1640",
-  "invoice_date": "2026-12-16",
+  "vendor_name": "Yamuna Facility Pvt Ltd",
+  "vendor_tax_id": "23YVTCX6932J1ZT",
+  "invoice_number": "YFP-1330",
+  "invoice_date": "2026-12-15",
   "due_date": null,
-  "payment_terms": "Net 30",
-  "po_number": "PO-50209",
+  "payment_terms": "Net 15",
+  "po_number": "PO-50203",
   "currency": "INR",
   "billing_period": null,
   "line_items": [
    {
-    "item_code": "NPT-SW50",
-    "description": "Stretch wrap film 500 mm roll",
-    "quantity": 120,
-    "unit_price": 791,
-    "amount": 94920
+    "item_code": "YFP-PST",
+    "description": "Pest control quarterly visit",
+    "quantity": 25,
+    "unit_price": 13292,
+    "amount": 332300
    },
    {
-    "item_code": "NPT-BW01",
-    "description": "Bubble wrap roll 1 m x 100 m",
-    "quantity": 20,
-    "unit_price": 1799.6,
-    "amount": 35992.0
+    "item_code": "YFP-GRDN",
+    "description": "Landscaping and garden upkeep - monthly",
+    "quantity": 6,
+    "unit_price": 28817.8,
+    "amount": 172906.8
    },
    {
-    "item_code": "NPT-TP48",
-    "description": "BOPP tape 48 mm x 65 m",
-    "quantity": 250,
-    "unit_price": 86.39,
-    "amount": 21597.5
+    "item_code": "YFP-HKM",
+    "description": "Housekeeping services - monthly (12 staff)",
+    "quantity": 6,
+    "unit_price": 184513,
+    "amount": 1107078
    }
   ],
   "extra_charges": [],
-  "subtotal": 152509.5,
+  "subtotal": 1612284.8,
   "tax_rate": 18.0,
-  "tax_amount": 27451.71,
-  "total": 179961.21,
+  "tax_amount": 290211.26,
+  "total": 1902496.06,
   "amount_in_words": null,
   "prices_include_tax": false,
   "bank": {
-   "account_holder": "Nandi Packaging Traders",
-   "account_number": "10465578724164",
-   "ifsc": "CNRB0478055",
-   "swift": "CNRBINBB",
-   "bank_name": "Canara Bank"
+   "account_holder": "Yamuna Facility Pvt Ltd",
+   "account_number": "74043349968642",
+   "ifsc": "ICIC0266857",
+   "swift": "ICICINBB",
+   "bank_name": "ICICI Bank"
   }
  },
  "truth": {
-  "subtotal": 152509.5,
-  "tax_amount": 27451.71,
-  "total": 179961.21,
-  "vendor_id": "T15",
-  "po_id": "PO-50209",
-  "invoice_number": "NPT1640"
+  "subtotal": 1612284.8,
+  "tax_amount": 290211.26,
+  "total": 1902496.06,
+  "vendor_id": "T07",
+  "po_id": "PO-50203",
+  "invoice_number": "YFP-1330"
  },
  "preconditions": [],
  "damage": {},

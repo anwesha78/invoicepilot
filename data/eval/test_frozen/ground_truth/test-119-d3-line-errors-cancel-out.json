@@ -31,34 +31,34 @@
   "document_type": "invoice",
   "vendor_name": "Mira Kulkarni Design Studio",
   "vendor_tax_id": "08MPCCA1341Y1ZY",
-  "invoice_number": "INV-01626",
+  "invoice_number": "1631",
   "invoice_date": "2026-12-18",
   "due_date": null,
   "payment_terms": "Net 45",
-  "po_number": "PO-50233",
+  "po_number": "PO-50223",
   "currency": "INR",
   "billing_period": null,
   "line_items": [
    {
-    "item_code": "MKD-AMCM",
-    "description": "IT support AMC - monthly fee (50 seats)",
-    "quantity": 2,
-    "unit_price": 79696.1,
-    "amount": 159392.2
+    "item_code": "MKD-NETA",
+    "description": "Network audit (per site)",
+    "quantity": 4,
+    "unit_price": 29616.4,
+    "amount": 118465.6
    },
    {
     "item_code": "MKD-LAPR",
     "description": "Laptop refurbishment service",
-    "quantity": 8,
-    "unit_price": 1532.72,
-    "amount": 12261.76
+    "quantity": 25,
+    "unit_price": 2913.22,
+    "amount": 72830.5
    }
   ],
   "extra_charges": [],
-  "subtotal": 171653.96,
+  "subtotal": 191296.1,
   "tax_rate": 18.0,
-  "tax_amount": 30897.71,
-  "total": 202551.67,
+  "tax_amount": 34433.3,
+  "total": 225729.4,
   "amount_in_words": null,
   "prices_include_tax": false,
   "bank": {
@@ -70,12 +70,12 @@
   }
  },
  "truth": {
-  "subtotal": 171653.96,
-  "tax_amount": 30897.71,
-  "total": 202551.67,
+  "subtotal": 191296.1,
+  "tax_amount": 34433.3,
+  "total": 225729.4,
   "vendor_id": "TF1",
-  "po_id": "PO-50233",
-  "invoice_number": "INV-01626"
+  "po_id": "PO-50223",
+  "invoice_number": "1631"
  },
  "preconditions": [],
  "damage": {},

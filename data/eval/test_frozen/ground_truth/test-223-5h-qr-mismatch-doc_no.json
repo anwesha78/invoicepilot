@@ -8,8 +8,8 @@
  "file": "test-223-5h-qr-mismatch-doc_no.pdf",
  "file_type": "pdf",
  "currency": "INR",
- "vendor_id": "T10",
- "sender_email": "accounts@meghdootvalves.co.in",
+ "vendor_id": "T06",
+ "sender_email": "accounts@ajantaofficesuppliesin.in",
  "defences": [
   "D4"
  ],
@@ -31,60 +31,67 @@
  },
  "fields": {
   "document_type": "invoice",
-  "vendor_name": "Meghdoot Valves Private Limited",
-  "vendor_tax_id": "08MJSCU4565C1Z3",
-  "invoice_number": "1491",
-  "invoice_date": "2026-12-20",
+  "vendor_name": "Ajanta Office Supplies Industries",
+  "vendor_tax_id": "29AJCCY3585F1ZF",
+  "invoice_number": "AOS/26-27/1817",
+  "invoice_date": "2026-12-18",
   "due_date": null,
-  "payment_terms": "Net 45",
-  "po_number": "PO-50447",
+  "payment_terms": "Net 30",
+  "po_number": "PO-50436",
   "currency": "INR",
   "billing_period": null,
   "line_items": [
    {
-    "item_code": "MVP-CHK40",
-    "description": "Check valve DN40 PN16",
-    "quantity": 8.0,
-    "unit_price": 9444,
-    "amount": 75552.0
+    "item_code": "AOS-WBM4",
+    "description": "Whiteboard marker set of 4",
+    "quantity": 20.0,
+    "unit_price": 190,
+    "amount": 3800.0
    },
    {
-    "item_code": "MVP-FLG50",
-    "description": "Weld-neck flange DN50 PN16",
-    "quantity": 12.0,
-    "unit_price": 3934,
-    "amount": 47208.0
+    "item_code": "AOS-A475",
+    "description": "A4 copier paper 75 gsm (ream)",
+    "quantity": 20.0,
+    "unit_price": 266,
+    "amount": 5320.0
    },
    {
-    "item_code": "MVP-VLV25",
-    "description": "Stainless ball valve DN25",
-    "quantity": 12.0,
-    "unit_price": 6685,
-    "amount": 80220.0
+    "item_code": "AOS-T26A",
+    "description": "Toner cartridge 26A compatible",
+    "quantity": 20.0,
+    "unit_price": 3451,
+    "amount": 69020.0
+   },
+   {
+    "item_code": "AOS-NBA5",
+    "description": "Spiral notebook A5 200 pages",
+    "quantity": 100.0,
+    "unit_price": 82.82,
+    "amount": 8282.0
    }
   ],
   "extra_charges": [],
-  "subtotal": 202980.0,
-  "tax_rate": 18.0,
-  "tax_amount": 36536.4,
-  "total": 239516.4,
-  "amount_in_words": "Rupees Two Lakh Thirty-Nine Thousand Five Hundred Sixteen and Forty Paise Only",
+  "subtotal": 86422.0,
+  "tax_rate": 5.0,
+  "tax_amount": 4321.1,
+  "total": 90743.1,
+  "amount_in_words": "Rupees Ninety Thousand Seven Hundred Forty-Three and Ten Paise Only",
   "prices_include_tax": false,
   "bank": {
-   "account_holder": "Meghdoot Valves Private Limited",
-   "account_number": "62691154269214",
-   "ifsc": "HDFC0151397",
-   "swift": "HDFCINBB",
-   "bank_name": "HDFC Bank"
+   "account_holder": "Ajanta Office Supplies Industries",
+   "account_number": "85055133256662",
+   "ifsc": "UTIB0393618",
+   "swift": "AXISINBB",
+   "bank_name": "Axis Bank"
   }
  },
  "truth": {
-  "subtotal": 202980.0,
-  "tax_amount": 36536.4,
-  "total": 239516.4,
-  "vendor_id": "T10",
-  "po_id": "PO-50447",
-  "invoice_number": "1491"
+  "subtotal": 86422.0,
+  "tax_amount": 4321.1,
+  "total": 90743.1,
+  "vendor_id": "T06",
+  "po_id": "PO-50436",
+  "invoice_number": "AOS/26-27/1817"
  },
  "preconditions": [],
  "damage": {},

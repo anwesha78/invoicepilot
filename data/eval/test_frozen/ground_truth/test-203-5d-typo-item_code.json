@@ -27,8 +27,8 @@
   "corrections": [
    {
     "field": "line_items.0.item_code",
-    "from": "MKD-AMMC",
-    "to": "MKD-AMCM"
+    "from": "MKD-LARP",
+    "to": "MKD-LAPR"
    }
   ],
   "vendor_request": [],
@@ -39,41 +39,34 @@
   "document_type": "invoice",
   "vendor_name": "Mira Kulkarni Design Studio",
   "vendor_tax_id": "08MPCCA1341Y1ZY",
-  "invoice_number": "MKD1634",
-  "invoice_date": "2026-12-16",
+  "invoice_number": "MKD1639",
+  "invoice_date": "2026-12-17",
   "due_date": null,
   "payment_terms": "Net 45",
-  "po_number": "PO-50406",
+  "po_number": "PO-50396",
   "currency": "INR",
   "billing_period": null,
   "line_items": [
    {
-    "item_code": "MKD-AMMC",
+    "item_code": "MKD-LARP",
+    "description": "Laptop refurbishment service",
+    "quantity": 20.0,
+    "unit_price": 3344,
+    "amount": 66880.0
+   },
+   {
+    "item_code": "MKD-AMCM",
     "description": "IT support AMC - monthly fee (50 seats)",
     "quantity": 2.0,
     "unit_price": 72451,
     "amount": 144902.0
-   },
-   {
-    "item_code": "MKD-NETA",
-    "description": "Network audit (per site)",
-    "quantity": 3.0,
-    "unit_price": 26924,
-    "amount": 80772.0
-   },
-   {
-    "item_code": "MKD-LAPR",
-    "description": "Laptop refurbishment service",
-    "quantity": 25.0,
-    "unit_price": 3344,
-    "amount": 83600.0
    }
   ],
   "extra_charges": [],
-  "subtotal": 309274.0,
+  "subtotal": 211782.0,
   "tax_rate": 18.0,
-  "tax_amount": 55669.32,
-  "total": 364943.32,
+  "tax_amount": 38120.76,
+  "total": 249902.76,
   "amount_in_words": null,
   "prices_include_tax": false,
   "bank": {
@@ -85,12 +78,12 @@
   }
  },
  "truth": {
-  "subtotal": 309274.0,
-  "tax_amount": 55669.32,
-  "total": 364943.32,
+  "subtotal": 211782.0,
+  "tax_amount": 38120.76,
+  "total": 249902.76,
   "vendor_id": "TF1",
-  "po_id": "PO-50406",
-  "invoice_number": "MKD1634"
+  "po_id": "PO-50396",
+  "invoice_number": "MKD1639"
  },
  "preconditions": [],
  "damage": {},

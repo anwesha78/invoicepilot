@@ -8,8 +8,8 @@
  "file": "test-051-d1-near-date-shift.pdf",
  "file_type": "pdf",
  "currency": "INR",
- "vendor_id": "T07",
- "sender_email": "accounts@yamunafacility.in",
+ "vendor_id": "T09",
+ "sender_email": "accounts@himalayaelectricalsind.com",
  "defences": [
   "D1"
  ],
@@ -29,70 +29,63 @@
  },
  "fields": {
   "document_type": "invoice",
-  "vendor_name": "Yamuna Facility Pvt Ltd",
-  "vendor_tax_id": "23YVTCX6932J1ZT",
-  "invoice_number": "INV-01325",
+  "vendor_name": "Himalaya Electricals Industries",
+  "vendor_tax_id": "08HZBCH9387X1ZL",
+  "invoice_number": "INV-01431",
   "invoice_date": "2026-12-09",
   "due_date": null,
-  "payment_terms": "Net 15",
-  "po_number": "PO-50107",
+  "payment_terms": "2/10 Net 30",
+  "po_number": "PO-50100",
   "currency": "INR",
   "billing_period": null,
   "line_items": [
    {
-    "item_code": "YFP-PST",
-    "description": "Pest control quarterly visit (revised)",
-    "quantity": 5.0,
-    "unit_price": 13345.17,
-    "amount": 66725.85
+    "item_code": "HEI-MCB32",
+    "description": "MCB 32A 3-pole C-curve (revised)",
+    "quantity": 25.0,
+    "unit_price": 2222.86,
+    "amount": 55571.5
    },
    {
-    "item_code": "YFP-GRDN",
-    "description": "Landscaping and garden upkeep - monthly",
-    "quantity": 6.0,
-    "unit_price": 26198,
-    "amount": 157188.0
-   },
-   {
-    "item_code": "YFP-HKM",
-    "description": "Housekeeping services - monthly (12 staff)",
-    "quantity": 5.0,
-    "unit_price": 184513,
-    "amount": 922565.0
+    "item_code": "HEI-DB8W",
+    "description": "Distribution board 8-way TPN",
+    "quantity": 8.0,
+    "unit_price": 5073,
+    "amount": 40584.0
    }
   ],
   "extra_charges": [],
-  "subtotal": 1146478.85,
+  "subtotal": 96155.5,
   "tax_rate": 18.0,
-  "tax_amount": 206366.19,
-  "total": 1352845.04,
-  "amount_in_words": "Rupees Thirteen Lakh Fifty-Two Thousand Eight Hundred Forty-Five and Four Paise Only",
+  "tax_amount": 17307.99,
+  "total": 113463.49,
+  "amount_in_words": "Rupees One Lakh Thirteen Thousand Four Hundred Sixty-Three and Forty-Nine Paise Only",
   "prices_include_tax": false,
   "bank": {
-   "account_holder": "Yamuna Facility Pvt Ltd",
-   "account_number": "74043349968642",
-   "ifsc": "ICIC0266857",
-   "swift": "ICICINBB",
-   "bank_name": "ICICI Bank"
+   "account_holder": "Himalaya Electricals Industries",
+   "account_number": "16691705073597",
+   "ifsc": "YESB0429905",
+   "swift": "YESBINBB",
+   "bank_name": "Yes Bank"
   }
  },
  "truth": {
-  "subtotal": 1146478.85,
-  "tax_amount": 206366.19,
-  "total": 1352845.04,
-  "vendor_id": "T07",
-  "po_id": "PO-50107",
-  "invoice_number": "INV-01325"
+  "subtotal": 96155.5,
+  "tax_amount": 17307.99,
+  "total": 113463.49,
+  "vendor_id": "T09",
+  "po_id": "PO-50100",
+  "invoice_number": "INV-01431"
  },
  "preconditions": [],
  "damage": {},
  "note": "",
  "extra": {},
  "original": {
-  "invoice_no": "YFP1323",
-  "payment_ref": "UTR202667987867",
+  "invoice_no": "INV-01430",
+  "payment_ref": "UTR202675831854",
   "paid_date": "2026-12-17",
-  "amount": 1352531.34,
-  "vendor_id": "T07"
+  "amount": 113202.12,
+  "vendor_id": "T09"
  }
 }

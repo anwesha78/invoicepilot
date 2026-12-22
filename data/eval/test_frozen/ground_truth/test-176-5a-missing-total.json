@@ -7,9 +7,9 @@
  "format": "born_digital",
  "file": "test-176-5a-missing-total.pdf",
  "file_type": "pdf",
- "currency": "INR",
- "vendor_id": "T01",
- "sender_email": "accounts@amrititservices.co.in",
+ "currency": "USD",
+ "vendor_id": "TX6",
+ "sender_email": "accounts@prairielineanalyticsin.com",
  "defences": [
   "D4"
  ],
@@ -36,53 +36,53 @@
  },
  "fields": {
   "document_type": "invoice",
-  "vendor_name": "Amrit IT Services Pvt Ltd",
-  "vendor_tax_id": "29APGCF2827V1ZU",
-  "invoice_number": "AIS/26-27/1450",
-  "invoice_date": "2026-12-20",
+  "vendor_name": "Prairie Line Analytics Inc.",
+  "vendor_tax_id": "81-2075907",
+  "invoice_number": "PL-1189",
+  "invoice_date": "2026-12-15",
   "due_date": null,
   "payment_terms": "Net 30",
-  "po_number": "PO-50353",
-  "currency": "INR",
+  "po_number": "PO-50347",
+  "currency": "USD",
   "billing_period": "Nov 2026",
   "line_items": [
    {
-    "item_code": "AIS-LAPR",
-    "description": "Laptop refurbishment service",
-    "quantity": 20.0,
-    "unit_price": 3804,
-    "amount": 76080.0
+    "item_code": "PL-DSHM",
+    "description": "Analytics dashboard subscription - monthly",
+    "quantity": 5.0,
+    "unit_price": 4819.7,
+    "amount": 24098.5
    },
    {
-    "item_code": "AIS-NETA",
-    "description": "Network audit (per site)",
-    "quantity": 3.0,
-    "unit_price": 32632,
-    "amount": 97896.0
+    "item_code": "PL-CONH",
+    "description": "Data consulting (per hour)",
+    "quantity": 5.0,
+    "unit_price": 189.74,
+    "amount": 948.7
    }
   ],
   "extra_charges": [],
-  "subtotal": 173976.0,
-  "tax_rate": 18.0,
-  "tax_amount": 31315.68,
+  "subtotal": 25047.2,
+  "tax_rate": 8.25,
+  "tax_amount": 2066.39,
   "total": null,
   "amount_in_words": null,
   "prices_include_tax": false,
   "bank": {
-   "account_holder": "Amrit IT Services Pvt Ltd",
-   "account_number": "47222716118644",
-   "ifsc": "KKBK0370963",
-   "swift": "KKBKINBB",
-   "bank_name": "Kotak Mahindra Bank"
+   "account_holder": "Prairie Line Analytics Inc.",
+   "account_number": "329306819962",
+   "ifsc": null,
+   "swift": "BOFAUS3NXXX",
+   "bank_name": "Bank of America"
   }
  },
  "truth": {
-  "subtotal": 173976.0,
-  "tax_amount": 31315.68,
-  "total": 205291.68,
-  "vendor_id": "T01",
-  "po_id": "PO-50353",
-  "invoice_number": "AIS/26-27/1450"
+  "subtotal": 25047.2,
+  "tax_amount": 2066.39,
+  "total": 27113.59,
+  "vendor_id": "TX6",
+  "po_id": "PO-50347",
+  "invoice_number": "PL-1189"
  },
  "preconditions": [],
  "damage": {},

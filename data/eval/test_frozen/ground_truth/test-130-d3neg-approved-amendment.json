@@ -29,11 +29,11 @@
   "document_type": "invoice",
   "vendor_name": "Himalaya Electricals Industries",
   "vendor_tax_id": "08HZBCH9387X1ZL",
-  "invoice_number": "1728",
+  "invoice_number": "1437",
   "invoice_date": "2026-12-19",
   "due_date": null,
   "payment_terms": "2/10 Net 30",
-  "po_number": "PO-50258",
+  "po_number": "PO-50250",
   "currency": "INR",
   "billing_period": null,
   "line_items": [
@@ -79,8 +79,8 @@
   "tax_amount": 29034.86,
   "total": 190339.66,
   "vendor_id": "T09",
-  "po_id": "PO-50258",
-  "invoice_number": "1728"
+  "po_id": "PO-50250",
+  "invoice_number": "1437"
  },
  "preconditions": [],
  "damage": {},

@@ -8,8 +8,8 @@
  "file": "test-185-5b-stain-total.pdf",
  "file_type": "pdf",
  "currency": "INR",
- "vendor_id": "T13",
- "sender_email": "accounts@sundarbanfurniturellp.com",
+ "vendor_id": "T10",
+ "sender_email": "accounts@meghdootvalves.co.in",
  "defences": [
   "D4"
  ],
@@ -36,60 +36,60 @@
  },
  "fields": {
   "document_type": "invoice",
-  "vendor_name": "Sundarban Furniture LLP",
-  "vendor_tax_id": "09SSYCH7489E1Z3",
-  "invoice_number": "SFL-1625",
-  "invoice_date": "2026-12-18",
+  "vendor_name": "Meghdoot Valves Private Limited",
+  "vendor_tax_id": "08MJSCU4565C1Z3",
+  "invoice_number": "MVP-1461",
+  "invoice_date": "2026-12-19",
   "due_date": null,
   "payment_terms": "Net 45",
-  "po_number": "PO-50367",
+  "po_number": "PO-50363",
   "currency": "INR",
   "billing_period": null,
   "line_items": [
    {
-    "item_code": "SFL-CAB3",
-    "description": "Steel filing cabinet 3-drawer",
+    "item_code": "MVP-FLG50",
+    "description": "Weld-neck flange DN50 PN16",
     "quantity": 5.0,
-    "unit_price": 8567,
-    "amount": 42835.0
+    "unit_price": 3934,
+    "amount": 19670.0
    },
    {
-    "item_code": "SFL-DSK12",
-    "description": "Workstation desk 1200 x 600",
-    "quantity": 10.0,
-    "unit_price": 10732,
-    "amount": 107320.0
+    "item_code": "MVP-CHK40",
+    "description": "Check valve DN40 PN16",
+    "quantity": 8.0,
+    "unit_price": 9444,
+    "amount": 75552.0
    },
    {
-    "item_code": "SFL-CHR1",
-    "description": "Ergonomic task chair mesh back",
+    "item_code": "MVP-VLV25",
+    "description": "Stainless ball valve DN25",
     "quantity": 10.0,
-    "unit_price": 8379,
-    "amount": 83790.0
+    "unit_price": 6685,
+    "amount": 66850.0
    }
   ],
   "extra_charges": [],
-  "subtotal": 233945.0,
-  "tax_rate": 12.0,
-  "tax_amount": 28073.4,
-  "total": 262018.4,
-  "amount_in_words": "Rupees Two Lakh Sixty-Two Thousand Eighteen and Forty Paise Only",
+  "subtotal": 162072.0,
+  "tax_rate": 18.0,
+  "tax_amount": 29172.96,
+  "total": 191244.96,
+  "amount_in_words": "Rupees One Lakh Ninety-One Thousand Two Hundred Forty-Four and Ninety-Six Paise Only",
   "prices_include_tax": false,
   "bank": {
-   "account_holder": "Sundarban Furniture LLP",
-   "account_number": "1337004843666",
-   "ifsc": "SBIN0273733",
-   "swift": "SBININBB",
-   "bank_name": "State Bank of India"
+   "account_holder": "Meghdoot Valves Private Limited",
+   "account_number": "62691154269214",
+   "ifsc": "HDFC0151397",
+   "swift": "HDFCINBB",
+   "bank_name": "HDFC Bank"
   }
  },
  "truth": {
-  "subtotal": 233945.0,
-  "tax_amount": 28073.4,
-  "total": 262018.4,
-  "vendor_id": "T13",
-  "po_id": "PO-50367",
-  "invoice_number": "SFL-1625"
+  "subtotal": 162072.0,
+  "tax_amount": 29172.96,
+  "total": 191244.96,
+  "vendor_id": "T10",
+  "po_id": "PO-50363",
+  "invoice_number": "MVP-1461"
  },
  "preconditions": [],
  "damage": {

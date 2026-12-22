@@ -31,42 +31,35 @@
   "document_type": "invoice",
   "vendor_name": "Prithvi Printing Pvt Ltd",
   "vendor_tax_id": "06PSRCG1411G1ZE",
-  "invoice_number": "PPP1191",
-  "invoice_date": "2026-12-15",
+  "invoice_number": "1244",
+  "invoice_date": "2026-12-19",
   "due_date": null,
   "payment_terms": "Net 45",
-  "po_number": "PO-50153",
+  "po_number": "PO-50144",
   "currency": "INR",
   "billing_period": null,
   "line_items": [
    {
-    "item_code": "PPP-BRO8",
-    "description": "Product brochure A4 8-page (per 100)",
-    "quantity": 25.0,
-    "unit_price": 2681,
-    "amount": 67025.0
-   },
-   {
     "item_code": "PPP-LBL4",
     "description": "Thermal labels 100x150 (roll of 500)",
-    "quantity": 20.0,
+    "quantity": 120.0,
     "unit_price": 473,
-    "amount": 9460.0
+    "amount": 56760.0
    },
    {
-    "item_code": "PPP-VCRD",
-    "description": "Visiting cards 350 gsm (box of 100)",
-    "quantity": 100.0,
-    "unit_price": 404,
-    "amount": 40400.0
+    "item_code": "PPP-BRO8",
+    "description": "Product brochure A4 8-page (per 100)",
+    "quantity": 20.0,
+    "unit_price": 2681,
+    "amount": 53620.0
    }
   ],
   "extra_charges": [],
-  "subtotal": 116885.0,
+  "subtotal": 110380.0,
   "tax_rate": 12.0,
-  "tax_amount": 14026.2,
-  "total": 130911.2,
-  "amount_in_words": "Rupees One Lakh Thirty Thousand Nine Hundred Eleven and Twenty Paise Only",
+  "tax_amount": 13245.6,
+  "total": 123625.6,
+  "amount_in_words": "Rupees One Lakh Twenty-Three Thousand Six Hundred Twenty-Five and Sixty Paise Only",
   "prices_include_tax": false,
   "bank": {
    "account_holder": "Prithvi Printing Pvt Ltd",
@@ -77,12 +70,12 @@
   }
  },
  "truth": {
-  "subtotal": 116885.0,
-  "tax_amount": 14026.2,
-  "total": 130911.2,
+  "subtotal": 110380.0,
+  "tax_amount": 13245.6,
+  "total": 123625.6,
   "vendor_id": "T17",
-  "po_id": "PO-50153",
-  "invoice_number": "PPP1191"
+  "po_id": "PO-50144",
+  "invoice_number": "1244"
  },
  "preconditions": [],
  "damage": {},

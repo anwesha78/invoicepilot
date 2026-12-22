@@ -8,8 +8,8 @@
  "file": "test-167-combo-currency-differs-from-po.pdf",
  "file_type": "pdf",
  "currency": "USD",
- "vendor_id": "T17",
- "sender_email": "accounts@prithviprinting.com",
+ "vendor_id": "T04",
+ "sender_email": "accounts@tungabhadralabinstrume.com",
  "defences": [
   "D3"
  ],
@@ -29,60 +29,60 @@
  },
  "fields": {
   "document_type": "invoice",
-  "vendor_name": "Prithvi Printing Pvt Ltd",
-  "vendor_tax_id": "06PSRCG1411G1ZE",
-  "invoice_number": "INV-01209",
+  "vendor_name": "Tungabhadra Lab Instruments Industries",
+  "vendor_tax_id": "23TZRCS2079X1Z7",
+  "invoice_number": "1318",
   "invoice_date": "2026-12-15",
   "due_date": null,
-  "payment_terms": "Net 45",
-  "po_number": "PO-50341",
+  "payment_terms": "Net 30",
+  "po_number": "PO-50333",
   "currency": "USD",
   "billing_period": null,
   "line_items": [
    {
-    "item_code": "PPP-VCRD",
-    "description": "Visiting cards 350 gsm (box of 100)",
-    "quantity": 40.0,
-    "unit_price": 4.81,
-    "amount": 192.4
+    "item_code": "TLI-BKR5",
+    "description": "Borosilicate beaker set (5 pcs)",
+    "quantity": 8.0,
+    "unit_price": 14.1,
+    "amount": 112.8
    },
    {
-    "item_code": "PPP-LBL4",
-    "description": "Thermal labels 100x150 (roll of 500)",
-    "quantity": 100.0,
-    "unit_price": 5.63,
-    "amount": 563.0
+    "item_code": "TLI-PHM1",
+    "description": "Benchtop pH meter with probe",
+    "quantity": 25.0,
+    "unit_price": 200.87,
+    "amount": 5021.75
    },
    {
-    "item_code": "PPP-BRO8",
-    "description": "Product brochure A4 8-page (per 100)",
-    "quantity": 12.0,
-    "unit_price": 31.92,
-    "amount": 383.04
+    "item_code": "TLI-PIP3",
+    "description": "Micropipette set (3 pcs)",
+    "quantity": 10.0,
+    "unit_price": 183.86,
+    "amount": 1838.6
    }
   ],
   "extra_charges": [],
-  "subtotal": 1138.44,
+  "subtotal": 6973.15,
   "tax_rate": 0.0,
   "tax_amount": 0.0,
-  "total": 1138.44,
+  "total": 6973.15,
   "amount_in_words": null,
   "prices_include_tax": false,
   "bank": {
-   "account_holder": "Prithvi Printing Pvt Ltd",
-   "account_number": "69411449822636",
-   "ifsc": "CNRB0223674",
-   "swift": "CNRBINBB",
-   "bank_name": "Canara Bank"
+   "account_holder": "Tungabhadra Lab Instruments Industries",
+   "account_number": "2660313679382",
+   "ifsc": "KKBK0295906",
+   "swift": "KKBKINBB",
+   "bank_name": "Kotak Mahindra Bank"
   }
  },
  "truth": {
-  "subtotal": 1138.44,
+  "subtotal": 6973.15,
   "tax_amount": 0.0,
-  "total": 1138.44,
-  "vendor_id": "T17",
-  "po_id": "PO-50341",
-  "invoice_number": "INV-01209"
+  "total": 6973.15,
+  "vendor_id": "T04",
+  "po_id": "PO-50333",
+  "invoice_number": "1318"
  },
  "preconditions": [],
  "damage": {},

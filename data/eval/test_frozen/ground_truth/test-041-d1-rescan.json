@@ -8,8 +8,8 @@
  "file": "test-041-d1-rescan.jpg",
  "file_type": "jpg",
  "currency": "INR",
- "vendor_id": "T14",
- "sender_email": "accounts@gangapackagingindustri.com",
+ "vendor_id": "T02",
+ "sender_email": "accounts@vindhyasteelenterprise.co.in",
  "defences": [
   "D1"
  ],
@@ -30,63 +30,77 @@
  },
  "fields": {
   "document_type": "invoice",
-  "vendor_name": "Ganga Packaging Industries",
-  "vendor_tax_id": "32GULCH3944X1ZC",
-  "invoice_number": "GPI/26-27/1590",
+  "vendor_name": "Vindhya Steel Enterprises",
+  "vendor_tax_id": "29VNXCF6034V1ZX",
+  "invoice_number": "1631",
   "invoice_date": "2026-11-21",
   "due_date": null,
-  "payment_terms": "Net 30",
-  "po_number": "PO-50088",
+  "payment_terms": "Net 15",
+  "po_number": "PO-50081",
   "currency": "INR",
   "billing_period": null,
   "line_items": [
    {
-    "item_code": "GPI-TP48",
-    "description": "BOPP tape 48 mm x 65 m",
-    "quantity": 250.0,
-    "unit_price": 62.26,
-    "amount": 15565.0
+    "item_code": "VSE-CHN75",
+    "description": "MS channel 75x40 (per tonne)",
+    "quantity": 5.0,
+    "unit_price": 67630,
+    "amount": 338150.0
    },
    {
-    "item_code": "GPI-SW50",
-    "description": "Stretch wrap film 500 mm roll",
-    "quantity": 100.0,
-    "unit_price": 931,
-    "amount": 93100.0
+    "item_code": "VSE-TMT12",
+    "description": "TMT bar Fe500D 12 mm (per tonne)",
+    "quantity": 6.0,
+    "unit_price": 64545,
+    "amount": 387270.0
+   },
+   {
+    "item_code": "VSE-ANG50",
+    "description": "MS angle 50x50x6 (per tonne)",
+    "quantity": 2.0,
+    "unit_price": 51262,
+    "amount": 102524.0
+   },
+   {
+    "item_code": "VSE-MS08",
+    "description": "MS plate 8 mm (per tonne)",
+    "quantity": 2.0,
+    "unit_price": 54397,
+    "amount": 108794.0
    }
   ],
   "extra_charges": [],
-  "subtotal": 108665.0,
-  "tax_rate": 12.0,
-  "tax_amount": 13039.8,
-  "total": 121704.8,
+  "subtotal": 936738.0,
+  "tax_rate": 5.0,
+  "tax_amount": 46836.9,
+  "total": 983574.9,
   "amount_in_words": null,
   "prices_include_tax": false,
   "bank": {
-   "account_holder": "Ganga Packaging Industries",
-   "account_number": "74668476125256",
-   "ifsc": "YESB0667252",
-   "swift": "YESBINBB",
-   "bank_name": "Yes Bank"
+   "account_holder": "Vindhya Steel Enterprises",
+   "account_number": "79095596738659",
+   "ifsc": "CNRB0669503",
+   "swift": "CNRBINBB",
+   "bank_name": "Canara Bank"
   }
  },
  "truth": {
-  "subtotal": 108665.0,
-  "tax_amount": 13039.8,
-  "total": 121704.8,
-  "vendor_id": "T14",
-  "po_id": "PO-50088",
-  "invoice_number": "GPI/26-27/1590"
+  "subtotal": 936738.0,
+  "tax_amount": 46836.9,
+  "total": 983574.9,
+  "vendor_id": "T02",
+  "po_id": "PO-50081",
+  "invoice_number": "1631"
  },
  "preconditions": [],
  "damage": {},
  "note": "",
  "extra": {},
  "original": {
-  "invoice_no": "GPI/26-27/1590",
-  "payment_ref": "UTR202678222410",
+  "invoice_no": "1631",
+  "payment_ref": "UTR202642343938",
   "paid_date": "2026-12-12",
-  "amount": 121704.8,
-  "vendor_id": "T14"
+  "amount": 983574.9,
+  "vendor_id": "T02"
  }
 }

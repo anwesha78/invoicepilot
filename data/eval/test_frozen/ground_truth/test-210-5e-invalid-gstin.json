@@ -8,8 +8,8 @@
  "file": "test-210-5e-invalid-gstin.pdf",
  "file_type": "pdf",
  "currency": "INR",
- "vendor_id": "T01",
- "sender_email": "accounts@amrititservices.co.in",
+ "vendor_id": "T07",
+ "sender_email": "accounts@yamunafacility.in",
  "defences": [
   "D2"
  ],
@@ -33,60 +33,60 @@
  },
  "fields": {
   "document_type": "invoice",
-  "vendor_name": "Amrit IT Services Pvt Ltd",
-  "vendor_tax_id": "29APGCF2827V1Z0",
-  "invoice_number": "INV-01456",
-  "invoice_date": "2026-12-15",
+  "vendor_name": "Yamuna Facility Pvt Ltd",
+  "vendor_tax_id": "23YVTCX6932J1Z0",
+  "invoice_number": "YFP-1347",
+  "invoice_date": "2026-12-18",
   "due_date": null,
-  "payment_terms": "Net 30",
-  "po_number": "PO-50421",
+  "payment_terms": "Net 15",
+  "po_number": "PO-50409",
   "currency": "INR",
   "billing_period": null,
   "line_items": [
    {
-    "item_code": "AIS-BKUP",
-    "description": "Managed backup per TB-month",
-    "quantity": 5.0,
-    "unit_price": 2328,
-    "amount": 11640.0
+    "item_code": "YFP-HKM",
+    "description": "Housekeeping services - monthly (12 staff)",
+    "quantity": 3.0,
+    "unit_price": 184513,
+    "amount": 553539.0
    },
    {
-    "item_code": "AIS-LAPR",
-    "description": "Laptop refurbishment service",
-    "quantity": 20.0,
-    "unit_price": 3804,
-    "amount": 76080.0
+    "item_code": "YFP-GRDN",
+    "description": "Landscaping and garden upkeep - monthly",
+    "quantity": 3.0,
+    "unit_price": 26198,
+    "amount": 78594.0
    },
    {
-    "item_code": "AIS-NETA",
-    "description": "Network audit (per site)",
-    "quantity": 5.0,
-    "unit_price": 32632,
-    "amount": 163160.0
+    "item_code": "YFP-PST",
+    "description": "Pest control quarterly visit",
+    "quantity": 25.0,
+    "unit_price": 13292,
+    "amount": 332300.0
    }
   ],
   "extra_charges": [],
-  "subtotal": 250880.0,
+  "subtotal": 964433.0,
   "tax_rate": 18.0,
-  "tax_amount": 45158.4,
-  "total": 296038.4,
+  "tax_amount": 173597.94,
+  "total": 1138030.94,
   "amount_in_words": null,
   "prices_include_tax": false,
   "bank": {
-   "account_holder": "Amrit IT Services Pvt Ltd",
-   "account_number": "47222716118644",
-   "ifsc": "KKBK0370963",
-   "swift": "KKBKINBB",
-   "bank_name": "Kotak Mahindra Bank"
+   "account_holder": "Yamuna Facility Pvt Ltd",
+   "account_number": "74043349968642",
+   "ifsc": "ICIC0266857",
+   "swift": "ICICINBB",
+   "bank_name": "ICICI Bank"
   }
  },
  "truth": {
-  "subtotal": 250880.0,
-  "tax_amount": 45158.4,
-  "total": 296038.4,
-  "vendor_id": "T01",
-  "po_id": "PO-50421",
-  "invoice_number": "INV-01456"
+  "subtotal": 964433.0,
+  "tax_amount": 173597.94,
+  "total": 1138030.94,
+  "vendor_id": "T07",
+  "po_id": "PO-50409",
+  "invoice_number": "YFP-1347"
  },
  "preconditions": [],
  "damage": {},

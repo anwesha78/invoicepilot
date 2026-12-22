@@ -7,9 +7,9 @@
  "format": "png",
  "file": "test-029-d4neg-clean-scan.png",
  "file_type": "png",
- "currency": "EUR",
- "vendor_id": "TX1",
- "sender_email": "accounts@harzfeldmaschinenbaugm.de",
+ "currency": "INR",
+ "vendor_id": "T03",
+ "sender_email": "accounts@saraswatipackagingente.in",
  "defences": [
   "D4"
  ],
@@ -27,60 +27,60 @@
  },
  "fields": {
   "document_type": "invoice",
-  "vendor_name": "Harzfeld Maschinenbau GmbH",
-  "vendor_tax_id": "DE543099984",
-  "invoice_number": "HM1628",
+  "vendor_name": "Saraswati Packaging Enterprises",
+  "vendor_tax_id": "29SDQCG3808A1ZY",
+  "invoice_number": "SPE1121",
   "invoice_date": "2026-12-19",
   "due_date": null,
-  "payment_terms": "Net 45",
-  "po_number": "PO-50063",
-  "currency": "EUR",
+  "payment_terms": "Net 15",
+  "po_number": "PO-50061",
+  "currency": "INR",
   "billing_period": null,
   "line_items": [
    {
-    "item_code": "HM-LG40",
-    "description": "Linear guide rail 40 mm x 1 m",
-    "quantity": 20.0,
-    "unit_price": 390.22,
-    "amount": 7804.4
+    "item_code": "SPE-CB5P",
+    "description": "Corrugated box 5-ply 18x12x12 in",
+    "quantity": 250.0,
+    "unit_price": 41.48,
+    "amount": 10370.0
    },
    {
-    "item_code": "HM-GR118",
-    "description": "Helical gear module 2.5, 118 T",
-    "quantity": 10.0,
-    "unit_price": 724.49,
-    "amount": 7244.9
+    "item_code": "SPE-TP48",
+    "description": "BOPP tape 48 mm x 65 m",
+    "quantity": 500.0,
+    "unit_price": 64.27,
+    "amount": 32135.0
    },
    {
-    "item_code": "HM-SB2210",
-    "description": "Spindle bearing assembly SB-2210",
-    "quantity": 5.0,
-    "unit_price": 1836.88,
-    "amount": 9184.4
+    "item_code": "SPE-ST16",
+    "description": "PP strapping roll 16 mm",
+    "quantity": 60.0,
+    "unit_price": 588,
+    "amount": 35280.0
    }
   ],
   "extra_charges": [],
-  "subtotal": 24233.7,
-  "tax_rate": 19.0,
-  "tax_amount": 4604.4,
-  "total": 28838.1,
+  "subtotal": 77785.0,
+  "tax_rate": 18.0,
+  "tax_amount": 14001.3,
+  "total": 91786.3,
   "amount_in_words": null,
   "prices_include_tax": false,
   "bank": {
-   "account_holder": "Harzfeld Maschinenbau GmbH",
-   "account_number": "DE26140965451455414554",
-   "ifsc": null,
-   "swift": "COBADEFFXXX",
-   "bank_name": "Commerzbank AG"
+   "account_holder": "Saraswati Packaging Enterprises",
+   "account_number": "27019263910088",
+   "ifsc": "PUNB0565132",
+   "swift": "PUNBINBB",
+   "bank_name": "Punjab National Bank"
   }
  },
  "truth": {
-  "subtotal": 24233.7,
-  "tax_amount": 4604.4,
-  "total": 28838.1,
-  "vendor_id": "TX1",
-  "po_id": "PO-50063",
-  "invoice_number": "HM1628"
+  "subtotal": 77785.0,
+  "tax_amount": 14001.3,
+  "total": 91786.3,
+  "vendor_id": "T03",
+  "po_id": "PO-50061",
+  "invoice_number": "SPE1121"
  },
  "preconditions": [],
  "damage": {},

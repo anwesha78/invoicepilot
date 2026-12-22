@@ -8,8 +8,8 @@
  "file": "test-221-5g-lookalike-invoice_number.pdf",
  "file_type": "pdf",
  "currency": "INR",
- "vendor_id": "T16",
- "sender_email": "accounts@brahmaputrasafety.in",
+ "vendor_id": "T11",
+ "sender_email": "accounts@gomtihvacenterprises.in",
  "defences": [
   "D4"
  ],
@@ -27,8 +27,8 @@
   "corrections": [
    {
     "field": "invoice_number",
-    "from": "INV-ll018",
-    "to": "INV-11018"
+    "from": "INV-36O2B",
+    "to": "INV-36028"
    }
   ],
   "vendor_request": [],
@@ -37,53 +37,53 @@
  },
  "fields": {
   "document_type": "invoice",
-  "vendor_name": "Brahmaputra Safety Private Limited",
-  "vendor_tax_id": "24BJPCX8986X1ZW",
-  "invoice_number": "INV-ll018",
-  "invoice_date": "2026-12-15",
+  "vendor_name": "Gomti HVAC Enterprises",
+  "vendor_tax_id": "21GNXCR8212M1ZY",
+  "invoice_number": "INV-36O2B",
+  "invoice_date": "2026-12-19",
   "due_date": null,
-  "payment_terms": "Net 45",
-  "po_number": "PO-50442",
+  "payment_terms": "Net 30",
+  "po_number": "PO-50432",
   "currency": "INR",
   "billing_period": null,
   "line_items": [
    {
-    "item_code": "BSP-HLMW",
-    "description": "Safety helmet ISI white ratchet",
-    "quantity": 100.0,
-    "unit_price": 332,
-    "amount": 33200.0
+    "item_code": "GHE-AMCH",
+    "description": "HVAC preventive maintenance - monthly",
+    "quantity": 2.0,
+    "unit_price": 38075,
+    "amount": 76150.0
    },
    {
-    "item_code": "BSP-VSTR",
-    "description": "Reflective vest class 2",
-    "quantity": 60.0,
-    "unit_price": 227,
-    "amount": 13620.0
+    "item_code": "GHE-FLTR",
+    "description": "AHU filter replacement (per unit)",
+    "quantity": 25.0,
+    "unit_price": 2927,
+    "amount": 73175.0
    }
   ],
   "extra_charges": [],
-  "subtotal": 46820.0,
-  "tax_rate": 5.0,
-  "tax_amount": 2341.0,
-  "total": 49161.0,
-  "amount_in_words": "Rupees Forty-Nine Thousand One Hundred Sixty-One Only",
+  "subtotal": 149325.0,
+  "tax_rate": 18.0,
+  "tax_amount": 26878.5,
+  "total": 176203.5,
+  "amount_in_words": "Rupees One Lakh Seventy-Six Thousand Two Hundred Three and Fifty Paise Only",
   "prices_include_tax": false,
   "bank": {
-   "account_holder": "Brahmaputra Safety Private Limited",
-   "account_number": "43785690183740",
-   "ifsc": "ICIC0185514",
-   "swift": "ICICINBB",
-   "bank_name": "ICICI Bank"
+   "account_holder": "Gomti HVAC Enterprises",
+   "account_number": "11304617413275",
+   "ifsc": "CNRB0327680",
+   "swift": "CNRBINBB",
+   "bank_name": "Canara Bank"
   }
  },
  "truth": {
-  "subtotal": 46820.0,
-  "tax_amount": 2341.0,
-  "total": 49161.0,
-  "vendor_id": "T16",
-  "po_id": "PO-50442",
-  "invoice_number": "INV-11018"
+  "subtotal": 149325.0,
+  "tax_amount": 26878.5,
+  "total": 176203.5,
+  "vendor_id": "T11",
+  "po_id": "PO-50432",
+  "invoice_number": "INV-36028"
  },
  "preconditions": [],
  "damage": {},

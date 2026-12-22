@@ -8,8 +8,8 @@
  "file": "test-016-happy-multirate.png",
  "file_type": "png",
  "currency": "INR",
- "vendor_id": "T03",
- "sender_email": "accounts@saraswatipackagingente.in",
+ "vendor_id": "T06",
+ "sender_email": "accounts@ajantaofficesuppliesin.in",
  "defences": [],
  "defects": [],
  "hard_negative": false,
@@ -25,60 +25,60 @@
  },
  "fields": {
   "document_type": "invoice",
-  "vendor_name": "Saraswati Packaging Enterprises",
-  "vendor_tax_id": "29SDQCG3808A1ZY",
-  "invoice_number": "SPE1123",
-  "invoice_date": "2026-12-20",
-  "due_date": "2027-01-04",
-  "payment_terms": "Net 15",
-  "po_number": "PO-50034",
+  "vendor_name": "Ajanta Office Supplies Industries",
+  "vendor_tax_id": "29AJCCY3585F1ZF",
+  "invoice_number": "AOS/26-27/1781",
+  "invoice_date": "2026-12-15",
+  "due_date": "2027-01-14",
+  "payment_terms": "Net 30",
+  "po_number": "PO-50033",
   "currency": "INR",
   "billing_period": null,
   "line_items": [
    {
-    "item_code": "SPE-ST16",
-    "description": "PP strapping roll 16 mm",
+    "item_code": "AOS-NBA5",
+    "description": "Spiral notebook A5 200 pages",
+    "quantity": 500.0,
+    "unit_price": 82.82,
+    "amount": 41410.0
+   },
+   {
+    "item_code": "AOS-WBM4",
+    "description": "Whiteboard marker set of 4",
+    "quantity": 120.0,
+    "unit_price": 190,
+    "amount": 22800.0
+   },
+   {
+    "item_code": "AOS-PNBL",
+    "description": "Ball pen blue (box of 50)",
     "quantity": 50.0,
-    "unit_price": 588,
-    "amount": 29400.0
-   },
-   {
-    "item_code": "SPE-TP48",
-    "description": "BOPP tape 48 mm x 65 m",
-    "quantity": 250.0,
-    "unit_price": 64.27,
-    "amount": 16067.5
-   },
-   {
-    "item_code": "SPE-CB5P",
-    "description": "Corrugated box 5-ply 18x12x12 in",
-    "quantity": 250.0,
-    "unit_price": 41.48,
-    "amount": 10370.0
+    "unit_price": 353,
+    "amount": 17650.0
    }
   ],
   "extra_charges": [],
-  "subtotal": 55837.5,
+  "subtotal": 81860.0,
   "tax_rate": null,
-  "tax_amount": 5606.55,
-  "total": 61444.05,
-  "amount_in_words": "Rupees Sixty-One Thousand Four Hundred Forty-Four and Five Paise Only",
+  "tax_amount": 8292.5,
+  "total": 90152.5,
+  "amount_in_words": "Rupees Ninety Thousand One Hundred Fifty-Two and Fifty Paise Only",
   "prices_include_tax": false,
   "bank": {
-   "account_holder": "Saraswati Packaging Enterprises",
-   "account_number": "27019263910088",
-   "ifsc": "PUNB0565132",
-   "swift": "PUNBINBB",
-   "bank_name": "Punjab National Bank"
+   "account_holder": "Ajanta Office Supplies Industries",
+   "account_number": "85055133256662",
+   "ifsc": "UTIB0393618",
+   "swift": "AXISINBB",
+   "bank_name": "Axis Bank"
   }
  },
  "truth": {
-  "subtotal": 55837.5,
-  "tax_amount": 5606.55,
-  "total": 61444.05,
-  "vendor_id": "T03",
-  "po_id": "PO-50034",
-  "invoice_number": "SPE1123"
+  "subtotal": 81860.0,
+  "tax_amount": 8292.5,
+  "total": 90152.5,
+  "vendor_id": "T06",
+  "po_id": "PO-50033",
+  "invoice_number": "AOS/26-27/1781"
  },
  "preconditions": [],
  "damage": {},

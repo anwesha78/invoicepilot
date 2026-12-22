@@ -1,5 +1,5 @@
 amendment_id,po_id,line_no,field,old_value,new_value,approved_by,approved_date,reason
-AM-50252,PO-50252,1,unit_price,1284,1386.72,C-FC,2026-12-13,Raw material surcharge approved by procurement
-AM-50255,PO-50255,1,unit_price,2681,2895.48,C-FC,2026-12-13,Raw material surcharge approved by procurement
-AM-50258,PO-50258,1,unit_price,5073,5478.84,C-FC,2026-12-13,Raw material surcharge approved by procurement
-AM-30102,PO-30102,1,unit_price,42423,45816.84,C-FC,2026-12-13,Raw material surcharge approved by procurement
+AM-50244,PO-50244,1,unit_price,3804,4108.32,C-FC,2026-12-13,Raw material surcharge approved by procurement
+AM-50247,PO-50247,1,unit_price,1258,1358.64,C-FC,2026-12-13,Raw material surcharge approved by procurement
+AM-50250,PO-50250,1,unit_price,5073,5478.84,C-FC,2026-12-13,Raw material surcharge approved by procurement
+AM-30085,PO-30085,1,unit_price,80525,86967.0,C-FC,2026-12-13,Raw material surcharge approved by procurement

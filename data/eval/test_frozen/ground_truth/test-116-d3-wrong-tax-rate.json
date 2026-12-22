@@ -8,8 +8,8 @@
  "file": "test-116-d3-wrong-tax-rate.jpg",
  "file_type": "jpg",
  "currency": "INR",
- "vendor_id": "T01",
- "sender_email": "accounts@amrititservices.co.in",
+ "vendor_id": "T11",
+ "sender_email": "accounts@gomtihvacenterprises.in",
  "defences": [
   "D3"
  ],
@@ -29,67 +29,60 @@
  },
  "fields": {
   "document_type": "invoice",
-  "vendor_name": "Amrit IT Services Pvt Ltd",
-  "vendor_tax_id": "29APGCF2827V1ZU",
-  "invoice_number": "1449",
-  "invoice_date": "2026-12-20",
+  "vendor_name": "Gomti HVAC Enterprises",
+  "vendor_tax_id": "21GNXCR8212M1ZY",
+  "invoice_number": "GHE1768",
+  "invoice_date": "2026-12-18",
   "due_date": null,
   "payment_terms": "Net 30",
-  "po_number": "PO-50227",
+  "po_number": "PO-50220",
   "currency": "INR",
   "billing_period": null,
   "line_items": [
    {
-    "item_code": "AIS-AMCM",
-    "description": "IT support AMC - monthly fee (50 seats)",
+    "item_code": "GHE-FLTR",
+    "description": "AHU filter replacement (per unit)",
+    "quantity": 10.0,
+    "unit_price": 2927,
+    "amount": 29270.0
+   },
+   {
+    "item_code": "GHE-GASR",
+    "description": "Refrigerant top-up R32 (per kg)",
+    "quantity": 12.0,
+    "unit_price": 1284,
+    "amount": 15408.0
+   },
+   {
+    "item_code": "GHE-AMCH",
+    "description": "HVAC preventive maintenance - monthly",
     "quantity": 4.0,
-    "unit_price": 64791,
-    "amount": 259164.0
-   },
-   {
-    "item_code": "AIS-LAPR",
-    "description": "Laptop refurbishment service",
-    "quantity": 20.0,
-    "unit_price": 3804,
-    "amount": 76080.0
-   },
-   {
-    "item_code": "AIS-BKUP",
-    "description": "Managed backup per TB-month",
-    "quantity": 8.0,
-    "unit_price": 2328,
-    "amount": 18624.0
-   },
-   {
-    "item_code": "AIS-NETA",
-    "description": "Network audit (per site)",
-    "quantity": 6.0,
-    "unit_price": 32632,
-    "amount": 195792.0
+    "unit_price": 38075,
+    "amount": 152300.0
    }
   ],
   "extra_charges": [],
-  "subtotal": 549660.0,
+  "subtotal": 196978.0,
   "tax_rate": 28.0,
-  "tax_amount": 153904.8,
-  "total": 703564.8,
-  "amount_in_words": "Rupees Seven Lakh Three Thousand Five Hundred Sixty-Four and Eighty Paise Only",
+  "tax_amount": 55153.84,
+  "total": 252131.84,
+  "amount_in_words": "Rupees Two Lakh Fifty-Two Thousand One Hundred Thirty-One and Eighty-Four Paise Only",
   "prices_include_tax": false,
   "bank": {
-   "account_holder": "Amrit IT Services Pvt Ltd",
-   "account_number": "47222716118644",
-   "ifsc": "KKBK0370963",
-   "swift": "KKBKINBB",
-   "bank_name": "Kotak Mahindra Bank"
+   "account_holder": "Gomti HVAC Enterprises",
+   "account_number": "11304617413275",
+   "ifsc": "CNRB0327680",
+   "swift": "CNRBINBB",
+   "bank_name": "Canara Bank"
   }
  },
  "truth": {
-  "subtotal": 549660.0,
-  "tax_amount": 153904.8,
-  "total": 703564.8,
-  "vendor_id": "T01",
-  "po_id": "PO-50227",
-  "invoice_number": "1449"
+  "subtotal": 196978.0,
+  "tax_amount": 55153.84,
+  "total": 252131.84,
+  "vendor_id": "T11",
+  "po_id": "PO-50220",
+  "invoice_number": "GHE1768"
  },
  "preconditions": [],
  "damage": {},

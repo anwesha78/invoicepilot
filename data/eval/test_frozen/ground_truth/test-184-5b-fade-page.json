@@ -8,8 +8,8 @@
  "file": "test-184-5b-fade-page.pdf",
  "file_type": "pdf",
  "currency": "INR",
- "vendor_id": "T08",
- "sender_email": "accounts@vasudhatooling.in",
+ "vendor_id": "T02",
+ "sender_email": "accounts@vindhyasteelenterprise.co.in",
  "defences": [
   "D4"
  ],
@@ -31,53 +31,60 @@
  },
  "fields": {
   "document_type": "invoice",
-  "vendor_name": "Vasudha Tooling Pvt Ltd",
-  "vendor_tax_id": "19VBNCL4865B1ZL",
-  "invoice_number": "INV-01687",
-  "invoice_date": "2026-12-15",
+  "vendor_name": "Vindhya Steel Enterprises",
+  "vendor_tax_id": "29VNXCF6034V1ZX",
+  "invoice_number": "VSE-1642",
+  "invoice_date": "2026-12-16",
   "due_date": null,
-  "payment_terms": "Net 30",
-  "po_number": "PO-50365",
+  "payment_terms": "Net 15",
+  "po_number": "PO-50362",
   "currency": "INR",
   "billing_period": null,
   "line_items": [
    {
-    "item_code": "VTP-DRL10",
-    "description": "Carbide drill 10 mm",
-    "quantity": 8.0,
-    "unit_price": 2873,
-    "amount": 22984.0
+    "item_code": "VSE-TMT12",
+    "description": "TMT bar Fe500D 12 mm (per tonne)",
+    "quantity": 2.0,
+    "unit_price": 64545,
+    "amount": 129090.0
    },
    {
-    "item_code": "VTP-TAPM8",
-    "description": "Machine tap M8 (set of 3)",
+    "item_code": "VSE-ANG50",
+    "description": "MS angle 50x50x6 (per tonne)",
     "quantity": 5.0,
-    "unit_price": 1551,
-    "amount": 7755.0
+    "unit_price": 51262,
+    "amount": 256310.0
+   },
+   {
+    "item_code": "VSE-CHN75",
+    "description": "MS channel 75x40 (per tonne)",
+    "quantity": 2.0,
+    "unit_price": 67630,
+    "amount": 135260.0
    }
   ],
   "extra_charges": [],
-  "subtotal": 30739.0,
-  "tax_rate": 18.0,
-  "tax_amount": 5533.02,
-  "total": 36272.02,
-  "amount_in_words": "Rupees Thirty-Six Thousand Two Hundred Seventy-Two and Two Paise Only",
+  "subtotal": 520660.0,
+  "tax_rate": 5.0,
+  "tax_amount": 26033.0,
+  "total": 546693.0,
+  "amount_in_words": "Rupees Five Lakh Forty-Six Thousand Six Hundred Ninety-Three Only",
   "prices_include_tax": false,
   "bank": {
-   "account_holder": "Vasudha Tooling Pvt Ltd",
-   "account_number": "188469467856",
-   "ifsc": "SBIN0652802",
-   "swift": "SBININBB",
-   "bank_name": "State Bank of India"
+   "account_holder": "Vindhya Steel Enterprises",
+   "account_number": "79095596738659",
+   "ifsc": "CNRB0669503",
+   "swift": "CNRBINBB",
+   "bank_name": "Canara Bank"
   }
  },
  "truth": {
-  "subtotal": 30739.0,
-  "tax_amount": 5533.02,
-  "total": 36272.02,
-  "vendor_id": "T08",
-  "po_id": "PO-50365",
-  "invoice_number": "INV-01687"
+  "subtotal": 520660.0,
+  "tax_amount": 26033.0,
+  "total": 546693.0,
+  "vendor_id": "T02",
+  "po_id": "PO-50362",
+  "invoice_number": "VSE-1642"
  },
  "preconditions": [],
  "damage": {

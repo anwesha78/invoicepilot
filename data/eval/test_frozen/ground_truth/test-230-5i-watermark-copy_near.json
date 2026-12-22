@@ -8,8 +8,8 @@
  "file": "test-230-5i-watermark-copy_near.pdf",
  "file_type": "pdf",
  "currency": "INR",
- "vendor_id": "T09",
- "sender_email": "accounts@himalayaelectricalsind.com",
+ "vendor_id": "T01",
+ "sender_email": "accounts@amrititservices.co.in",
  "defences": [
   "D1"
  ],
@@ -31,63 +31,70 @@
  },
  "fields": {
   "document_type": "invoice",
-  "vendor_name": "Himalaya Electricals Industries",
-  "vendor_tax_id": "08HZBCH9387X1ZL",
-  "invoice_number": "HEI-1744",
+  "vendor_name": "Amrit IT Services Pvt Ltd",
+  "vendor_tax_id": "29APGCF2827V1ZU",
+  "invoice_number": "AIS-1457",
   "invoice_date": "2026-12-01",
   "due_date": null,
-  "payment_terms": "2/10 Net 30",
-  "po_number": "PO-50462",
+  "payment_terms": "Net 30",
+  "po_number": "PO-50452",
   "currency": "INR",
   "billing_period": null,
   "line_items": [
    {
-    "item_code": "HEI-MCB32",
-    "description": "MCB 32A 3-pole C-curve",
+    "item_code": "AIS-BKUP",
+    "description": "Managed backup per TB-month",
     "quantity": 20.0,
-    "unit_price": 2220.64,
-    "amount": 44412.8
+    "unit_price": 2334.98,
+    "amount": 46699.6
    },
    {
-    "item_code": "HEI-DB8W",
-    "description": "Distribution board 8-way TPN",
-    "quantity": 8.0,
-    "unit_price": 5088.22,
-    "amount": 40705.76
+    "item_code": "AIS-AMCM",
+    "description": "IT support AMC - monthly fee (50 seats)",
+    "quantity": 6.0,
+    "unit_price": 64985.37,
+    "amount": 389912.22
+   },
+   {
+    "item_code": "AIS-NETA",
+    "description": "Network audit (per site)",
+    "quantity": 6.0,
+    "unit_price": 32729.9,
+    "amount": 196379.4
    }
   ],
   "extra_charges": [],
-  "subtotal": 85118.56,
+  "subtotal": 632991.22,
   "tax_rate": 18.0,
-  "tax_amount": 15321.34,
-  "total": 100439.9,
-  "amount_in_words": "Rupees One Lakh Four Hundred Thirty-Nine and Ninety Paise Only",
+  "tax_amount": 113938.42,
+  "total": 746929.64,
+  "amount_in_words": "Rupees Seven Lakh Forty-Six Thousand Nine Hundred Twenty-Nine and Sixty-Four Paise Only",
   "prices_include_tax": false,
   "bank": {
-   "account_holder": "Himalaya Electricals Industries",
-   "account_number": "16691705073597",
-   "ifsc": "YESB0429905",
-   "swift": "YESBINBB",
-   "bank_name": "Yes Bank"
+   "account_holder": "Amrit IT Services Pvt Ltd",
+   "account_number": "47222716118644",
+   "ifsc": "KKBK0370963",
+   "swift": "KKBKINBB",
+   "bank_name": "Kotak Mahindra Bank"
   }
  },
  "truth": {
-  "subtotal": 85118.56,
-  "tax_amount": 15321.34,
-  "total": 100439.9,
-  "vendor_id": "T09",
-  "po_id": "PO-50462",
-  "invoice_number": "HEI-1744"
+  "subtotal": 632991.22,
+  "tax_amount": 113938.42,
+  "total": 746929.64,
+  "vendor_id": "T01",
+  "po_id": "PO-50452",
+  "invoice_number": "AIS-1457"
  },
  "preconditions": [],
  "damage": {},
  "note": "",
  "extra": {},
  "original": {
-  "invoice_no": "HEI1743",
-  "payment_ref": "UTR202662923298",
+  "invoice_no": "1453",
+  "payment_ref": "UTR202690637144",
   "paid_date": "2026-12-12",
-  "amount": 100139.52,
-  "vendor_id": "T09"
+  "amount": 744695.64,
+  "vendor_id": "T01"
  }
 }

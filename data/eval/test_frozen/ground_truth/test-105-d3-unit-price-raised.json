@@ -8,8 +8,8 @@
  "file": "test-105-d3-unit-price-raised.pdf",
  "file_type": "pdf",
  "currency": "INR",
- "vendor_id": "T08",
- "sender_email": "accounts@vasudhatooling.in",
+ "vendor_id": "T18",
+ "sender_email": "accounts@ellorafasteners.co.in",
  "defences": [
   "D3"
  ],
@@ -25,64 +25,64 @@
   "corrections": [],
   "vendor_request": [],
   "children": [],
-  "payable": 133790.76
+  "payable": 131711.6
  },
  "fields": {
   "document_type": "invoice",
-  "vendor_name": "Vasudha Tooling Pvt Ltd",
-  "vendor_tax_id": "19VBNCL4865B1ZL",
-  "invoice_number": "VTP-1676",
-  "invoice_date": "2026-12-16",
+  "vendor_name": "Ellora Fasteners Pvt Ltd",
+  "vendor_tax_id": "06EEDCK4843Y1Z9",
+  "invoice_number": "INV-01734",
+  "invoice_date": "2026-12-20",
   "due_date": null,
-  "payment_terms": "Net 30",
-  "po_number": "PO-50207",
+  "payment_terms": "Net 45",
+  "po_number": "PO-50200",
   "currency": "INR",
   "billing_period": null,
   "line_items": [
    {
-    "item_code": "VTP-DRL10",
-    "description": "Carbide drill 10 mm",
+    "item_code": "EFP-SS08",
+    "description": "Socket head cap screw M8 x 30 (box of 100)",
     "quantity": 25,
-    "unit_price": 2873,
-    "amount": 71825
+    "unit_price": 1148,
+    "amount": 28700
    },
    {
-    "item_code": "VTP-INS4",
-    "description": "Turning insert CNMG (box of 10)",
-    "quantity": 5,
-    "unit_price": 4956.12,
-    "amount": 24780.6
+    "item_code": "EFP-NT12",
+    "description": "Hex nut M12 grade 8 (box of 100)",
+    "quantity": 60,
+    "unit_price": 600.48,
+    "amount": 36028.8
    },
    {
-    "item_code": "VTP-TAPM8",
-    "description": "Machine tap M8 (set of 3)",
-    "quantity": 12,
-    "unit_price": 1551,
-    "amount": 18612
+    "item_code": "EFP-WS12",
+    "description": "Flat washer 12 mm (box of 200)",
+    "quantity": 120,
+    "unit_price": 413,
+    "amount": 49560
    }
   ],
   "extra_charges": [],
-  "subtotal": 115217.6,
+  "subtotal": 114288.8,
   "tax_rate": 18.0,
-  "tax_amount": 20739.17,
-  "total": 135956.77,
-  "amount_in_words": "Rupees One Lakh Thirty-Five Thousand Nine Hundred Fifty-Six and Seventy-Seven Paise Only",
+  "tax_amount": 20571.98,
+  "total": 134860.78,
+  "amount_in_words": "Rupees One Lakh Thirty-Four Thousand Eight Hundred Sixty and Seventy-Eight Paise Only",
   "prices_include_tax": false,
   "bank": {
-   "account_holder": "Vasudha Tooling Pvt Ltd",
-   "account_number": "188469467856",
-   "ifsc": "SBIN0652802",
+   "account_holder": "Ellora Fasteners Pvt Ltd",
+   "account_number": "95234834977836",
+   "ifsc": "SBIN0511729",
    "swift": "SBININBB",
    "bank_name": "State Bank of India"
   }
  },
  "truth": {
-  "subtotal": 115217.6,
-  "tax_amount": 20739.17,
-  "total": 135956.77,
-  "vendor_id": "T08",
-  "po_id": "PO-50207",
-  "invoice_number": "VTP-1676"
+  "subtotal": 114288.8,
+  "tax_amount": 20571.98,
+  "total": 134860.78,
+  "vendor_id": "T18",
+  "po_id": "PO-50200",
+  "invoice_number": "INV-01734"
  },
  "preconditions": [],
  "damage": {},

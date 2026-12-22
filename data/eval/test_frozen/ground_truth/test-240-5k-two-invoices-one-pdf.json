@@ -8,8 +8,8 @@
  "file": "test-240-5k-two-invoices-one-pdf.pdf",
  "file_type": "pdf",
  "currency": "INR",
- "vendor_id": "T07",
- "sender_email": "accounts@yamunafacility.in",
+ "vendor_id": "T05",
+ "sender_email": "accounts@nilgiriutilitiesenterp.in",
  "defences": [],
  "defects": [
   "5k"
@@ -26,69 +26,76 @@
   "vendor_request": [],
   "children": [
    {
-    "invoice_number": "1340",
+    "invoice_number": "1441",
     "decision": "APPROVED",
-    "vendor_id": "T07",
-    "total": 249586.52
+    "vendor_id": "T05",
+    "total": 216662.75
    },
    {
-    "invoice_number": "VSE-1651",
+    "invoice_number": "1289",
     "decision": "PARTIAL",
-    "vendor_id": "T02",
-    "total": 678113.1
+    "vendor_id": "TX4",
+    "total": 2396.09
    }
   ],
   "payable": null
  },
  "fields": {
   "document_type": "invoice",
-  "vendor_name": "Yamuna Facility Pvt Ltd",
-  "vendor_tax_id": "23YVTCX6932J1ZT",
-  "invoice_number": "1340",
-  "invoice_date": "2026-12-20",
+  "vendor_name": "Nilgiri Utilities Enterprises",
+  "vendor_tax_id": "29NAJCD8699W1ZJ",
+  "invoice_number": "1441",
+  "invoice_date": "2026-12-16",
   "due_date": null,
-  "payment_terms": "Net 15",
-  "po_number": "PO-50482",
+  "payment_terms": "Net 30",
+  "po_number": "PO-50470",
   "currency": "INR",
   "billing_period": "Nov 2026",
   "line_items": [
    {
-    "item_code": "YFP-GRDN",
-    "description": "Landscaping and garden upkeep - monthly",
-    "quantity": 3.0,
-    "unit_price": 26198,
-    "amount": 78594.0
+    "item_code": "NUE-BBND",
+    "description": "Leased line 200 Mbps - monthly rental",
+    "quantity": 5.0,
+    "unit_price": 32954,
+    "amount": 164770.0
    },
    {
-    "item_code": "YFP-PST",
-    "description": "Pest control quarterly visit",
-    "quantity": 10.0,
-    "unit_price": 13292,
-    "amount": 132920.0
+    "item_code": "NUE-PWR",
+    "description": "Electricity supply - HT connection (per kWh)",
+    "quantity": 200.0,
+    "unit_price": 9.65,
+    "amount": 1930.0
+   },
+   {
+    "item_code": "NUE-WTR",
+    "description": "Treated water supply (per kL)",
+    "quantity": 250.0,
+    "unit_price": 67.65,
+    "amount": 16912.5
    }
   ],
   "extra_charges": [],
-  "subtotal": 211514.0,
+  "subtotal": 183612.5,
   "tax_rate": 18.0,
-  "tax_amount": 38072.52,
-  "total": 249586.52,
+  "tax_amount": 33050.25,
+  "total": 216662.75,
   "amount_in_words": null,
   "prices_include_tax": false,
   "bank": {
-   "account_holder": "Yamuna Facility Pvt Ltd",
-   "account_number": "74043349968642",
-   "ifsc": "ICIC0266857",
+   "account_holder": "Nilgiri Utilities Enterprises",
+   "account_number": "25491134343416",
+   "ifsc": "ICIC0140141",
    "swift": "ICICINBB",
    "bank_name": "ICICI Bank"
   }
  },
  "truth": {
-  "subtotal": 211514.0,
-  "tax_amount": 38072.52,
-  "total": 249586.52,
-  "vendor_id": "T07",
-  "po_id": "PO-50482",
-  "invoice_number": "1340"
+  "subtotal": 183612.5,
+  "tax_amount": 33050.25,
+  "total": 216662.75,
+  "vendor_id": "T05",
+  "po_id": "PO-50470",
+  "invoice_number": "1441"
  },
  "preconditions": [],
  "damage": {},
@@ -98,100 +105,100 @@
  "children_fields": [
   {
    "document_type": "invoice",
-   "vendor_name": "Yamuna Facility Pvt Ltd",
-   "vendor_tax_id": "23YVTCX6932J1ZT",
-   "invoice_number": "1340",
-   "invoice_date": "2026-12-20",
+   "vendor_name": "Nilgiri Utilities Enterprises",
+   "vendor_tax_id": "29NAJCD8699W1ZJ",
+   "invoice_number": "1441",
+   "invoice_date": "2026-12-16",
    "due_date": null,
-   "payment_terms": "Net 15",
-   "po_number": "PO-50482",
+   "payment_terms": "Net 30",
+   "po_number": "PO-50470",
    "currency": "INR",
    "billing_period": "Nov 2026",
    "line_items": [
     {
-     "item_code": "YFP-GRDN",
-     "description": "Landscaping and garden upkeep - monthly",
-     "quantity": 3.0,
-     "unit_price": 26198,
-     "amount": 78594.0
+     "item_code": "NUE-BBND",
+     "description": "Leased line 200 Mbps - monthly rental",
+     "quantity": 5.0,
+     "unit_price": 32954,
+     "amount": 164770.0
     },
     {
-     "item_code": "YFP-PST",
-     "description": "Pest control quarterly visit",
-     "quantity": 10.0,
-     "unit_price": 13292,
-     "amount": 132920.0
+     "item_code": "NUE-PWR",
+     "description": "Electricity supply - HT connection (per kWh)",
+     "quantity": 200.0,
+     "unit_price": 9.65,
+     "amount": 1930.0
+    },
+    {
+     "item_code": "NUE-WTR",
+     "description": "Treated water supply (per kL)",
+     "quantity": 250.0,
+     "unit_price": 67.65,
+     "amount": 16912.5
     }
    ],
    "extra_charges": [],
-   "subtotal": 211514.0,
+   "subtotal": 183612.5,
    "tax_rate": 18.0,
-   "tax_amount": 38072.52,
-   "total": 249586.52,
+   "tax_amount": 33050.25,
+   "total": 216662.75,
    "amount_in_words": null,
    "prices_include_tax": false,
    "bank": {
-    "account_holder": "Yamuna Facility Pvt Ltd",
-    "account_number": "74043349968642",
-    "ifsc": "ICIC0266857",
+    "account_holder": "Nilgiri Utilities Enterprises",
+    "account_number": "25491134343416",
+    "ifsc": "ICIC0140141",
     "swift": "ICICINBB",
     "bank_name": "ICICI Bank"
    }
   },
   {
    "document_type": "invoice",
-   "vendor_name": "Vindhya Steel Enterprises",
-   "vendor_tax_id": "29VNXCF6034V1ZX",
-   "invoice_number": "VSE-1651",
-   "invoice_date": "2026-12-18",
+   "vendor_name": "Tamsin & Hale Valves Ltd",
+   "vendor_tax_id": "GB582816219",
+   "invoice_number": "1289",
+   "invoice_date": "2026-12-20",
    "due_date": null,
-   "payment_terms": "Net 15",
-   "po_number": "PO-50484",
-   "currency": "INR",
+   "payment_terms": "Net 30",
+   "po_number": "PO-50471",
+   "currency": "GBP",
    "billing_period": null,
    "line_items": [
     {
-     "item_code": "VSE-CHN75",
-     "description": "MS channel 75x40 (per tonne)",
-     "quantity": 3.0,
-     "unit_price": 67630,
-     "amount": 202890.0
+     "item_code": "T&-VLV25",
+     "description": "Stainless ball valve DN25",
+     "quantity": 25.0,
+     "unit_price": 70.01,
+     "amount": 1750.25
     },
     {
-     "item_code": "VSE-MS08",
-     "description": "MS plate 8 mm (per tonne)",
+     "item_code": "T&-FLG50",
+     "description": "Weld-neck flange DN50 PN16",
+     "quantity": 12.0,
+     "unit_price": 40.08,
+     "amount": 480.96
+    },
+    {
+     "item_code": "T&-CHK40",
+     "description": "Check valve DN40 PN16",
      "quantity": 2.0,
-     "unit_price": 54397,
-     "amount": 108794.0
-    },
-    {
-     "item_code": "VSE-ANG50",
-     "description": "MS angle 50x50x6 (per tonne)",
-     "quantity": 4.0,
-     "unit_price": 51262,
-     "amount": 205048.0
-    },
-    {
-     "item_code": "VSE-TMT12",
-     "description": "TMT bar Fe500D 12 mm (per tonne)",
-     "quantity": 2.0,
-     "unit_price": 64545,
-     "amount": 129090.0
+     "unit_price": 82.44,
+     "amount": 164.88
     }
    ],
    "extra_charges": [],
-   "subtotal": 645822.0,
-   "tax_rate": 5.0,
-   "tax_amount": 32291.1,
-   "total": 678113.1,
-   "amount_in_words": "Rupees Six Lakh Seventy-Eight Thousand One Hundred Thirteen and Ten Paise Only",
+   "subtotal": 2396.09,
+   "tax_rate": 0.0,
+   "tax_amount": 0.0,
+   "total": 2396.09,
+   "amount_in_words": null,
    "prices_include_tax": false,
    "bank": {
-    "account_holder": "Vindhya Steel Enterprises",
-    "account_number": "79095596738659",
-    "ifsc": "CNRB0669503",
-    "swift": "CNRBINBB",
-    "bank_name": "Canara Bank"
+    "account_holder": "Tamsin & Hale Valves Ltd",
+    "account_number": "GB86BARC31013882883192",
+    "ifsc": null,
+    "swift": "LOYDGB2LXXX",
+    "bank_name": "Lloyds Bank"
    }
   }
  ]

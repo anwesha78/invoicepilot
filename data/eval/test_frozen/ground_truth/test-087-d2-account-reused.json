@@ -32,42 +32,35 @@
   "document_type": "invoice",
   "vendor_name": "Meghdoot Valves Private Limited",
   "vendor_tax_id": "08MJSCU4565C1Z3",
-  "invoice_number": "INV-01478",
+  "invoice_number": "MVP-1444",
   "invoice_date": "2026-12-19",
   "due_date": null,
   "payment_terms": "Net 45",
-  "po_number": "PO-50170",
+  "po_number": "PO-50164",
   "currency": "INR",
   "billing_period": null,
   "line_items": [
    {
-    "item_code": "MVP-VLV25",
-    "description": "Stainless ball valve DN25",
-    "quantity": 12.0,
-    "unit_price": 6685,
-    "amount": 80220.0
-   },
-   {
     "item_code": "MVP-CHK40",
     "description": "Check valve DN40 PN16",
-    "quantity": 20.0,
+    "quantity": 12.0,
     "unit_price": 9444,
-    "amount": 188880.0
+    "amount": 113328.0
    },
    {
     "item_code": "MVP-FLG50",
     "description": "Weld-neck flange DN50 PN16",
-    "quantity": 10.0,
+    "quantity": 25.0,
     "unit_price": 3934,
-    "amount": 39340.0
+    "amount": 98350.0
    }
   ],
   "extra_charges": [],
-  "subtotal": 308440.0,
+  "subtotal": 211678.0,
   "tax_rate": 18.0,
-  "tax_amount": 55519.2,
-  "total": 363959.2,
-  "amount_in_words": "Rupees Three Lakh Sixty-Three Thousand Nine Hundred Fifty-Nine and Twenty Paise Only",
+  "tax_amount": 38102.04,
+  "total": 249780.04,
+  "amount_in_words": "Rupees Two Lakh Forty-Nine Thousand Seven Hundred Eighty and Four Paise Only",
   "prices_include_tax": false,
   "bank": {
    "account_holder": "Meghdoot Valves Private Limited",
@@ -78,12 +71,12 @@
   }
  },
  "truth": {
-  "subtotal": 308440.0,
-  "tax_amount": 55519.2,
-  "total": 363959.2,
+  "subtotal": 211678.0,
+  "tax_amount": 38102.04,
+  "total": 249780.04,
   "vendor_id": "T10",
-  "po_id": "PO-50170",
-  "invoice_number": "INV-01478"
+  "po_id": "PO-50164",
+  "invoice_number": "MVP-1444"
  },
  "preconditions": [],
  "damage": {},

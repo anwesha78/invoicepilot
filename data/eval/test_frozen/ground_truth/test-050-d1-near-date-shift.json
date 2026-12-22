@@ -8,8 +8,8 @@
  "file": "test-050-d1-near-date-shift.jpg",
  "file_type": "jpg",
  "currency": "INR",
- "vendor_id": "T10",
- "sender_email": "accounts@meghdootvalves.co.in",
+ "vendor_id": "T06",
+ "sender_email": "accounts@ajantaofficesuppliesin.in",
  "defences": [
   "D1"
  ],
@@ -29,63 +29,70 @@
  },
  "fields": {
   "document_type": "invoice",
-  "vendor_name": "Meghdoot Valves Private Limited",
-  "vendor_tax_id": "08MJSCU4565C1Z3",
-  "invoice_number": "INV-01474",
+  "vendor_name": "Ajanta Office Supplies Industries",
+  "vendor_tax_id": "29AJCCY3585F1ZF",
+  "invoice_number": "AOS-1792",
   "invoice_date": "2026-12-08",
   "due_date": null,
-  "payment_terms": "Net 45",
-  "po_number": "PO-50106",
+  "payment_terms": "Net 30",
+  "po_number": "PO-50098",
   "currency": "INR",
   "billing_period": null,
   "line_items": [
    {
-    "item_code": "MVP-CHK40",
-    "description": "Check valve DN40 PN16 (revised)",
-    "quantity": 20.0,
-    "unit_price": 9481.78,
-    "amount": 189635.6
+    "item_code": "AOS-WBM4",
+    "description": "Whiteboard marker set of 4 (revised)",
+    "quantity": 50.0,
+    "unit_price": 190.76,
+    "amount": 9538.0
    },
    {
-    "item_code": "MVP-FLG50",
-    "description": "Weld-neck flange DN50 PN16",
-    "quantity": 25.0,
-    "unit_price": 3934,
-    "amount": 98350.0
+    "item_code": "AOS-NBA5",
+    "description": "Spiral notebook A5 200 pages",
+    "quantity": 100.0,
+    "unit_price": 82.82,
+    "amount": 8282.0
+   },
+   {
+    "item_code": "AOS-T26A",
+    "description": "Toner cartridge 26A compatible",
+    "quantity": 8.0,
+    "unit_price": 3451,
+    "amount": 27608.0
    }
   ],
   "extra_charges": [],
-  "subtotal": 287985.6,
-  "tax_rate": 18.0,
-  "tax_amount": 51837.41,
-  "total": 339823.01,
-  "amount_in_words": "Rupees Three Lakh Thirty-Nine Thousand Eight Hundred Twenty-Three and One Paise Only",
+  "subtotal": 45428.0,
+  "tax_rate": 5.0,
+  "tax_amount": 2271.4,
+  "total": 47699.4,
+  "amount_in_words": "Rupees Forty-Seven Thousand Six Hundred Ninety-Nine and Forty Paise Only",
   "prices_include_tax": false,
   "bank": {
-   "account_holder": "Meghdoot Valves Private Limited",
-   "account_number": "62691154269214",
-   "ifsc": "HDFC0151397",
-   "swift": "HDFCINBB",
-   "bank_name": "HDFC Bank"
+   "account_holder": "Ajanta Office Supplies Industries",
+   "account_number": "85055133256662",
+   "ifsc": "UTIB0393618",
+   "swift": "AXISINBB",
+   "bank_name": "Axis Bank"
   }
  },
  "truth": {
-  "subtotal": 287985.6,
-  "tax_amount": 51837.41,
-  "total": 339823.01,
-  "vendor_id": "T10",
-  "po_id": "PO-50106",
-  "invoice_number": "INV-01474"
+  "subtotal": 45428.0,
+  "tax_amount": 2271.4,
+  "total": 47699.4,
+  "vendor_id": "T06",
+  "po_id": "PO-50098",
+  "invoice_number": "AOS-1792"
  },
  "preconditions": [],
  "damage": {},
  "note": "",
  "extra": {},
  "original": {
-  "invoice_no": "MVP/26-27/1473",
-  "payment_ref": "UTR202678793078",
+  "invoice_no": "AOS1788",
+  "payment_ref": "UTR202616630713",
   "paid_date": "2026-12-17",
-  "amount": 338931.4,
-  "vendor_id": "T10"
+  "amount": 47659.5,
+  "vendor_id": "T06"
  }
 }

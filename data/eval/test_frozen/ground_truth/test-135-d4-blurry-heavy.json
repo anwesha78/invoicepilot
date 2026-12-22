@@ -8,8 +8,8 @@
  "file": "test-135-d4-blurry-heavy.jpg",
  "file_type": "jpg",
  "currency": "INR",
- "vendor_id": "T14",
- "sender_email": "accounts@gangapackagingindustri.com",
+ "vendor_id": "T02",
+ "sender_email": "accounts@vindhyasteelenterprise.co.in",
  "defences": [
   "D4"
  ],
@@ -30,60 +30,53 @@
  },
  "fields": {
   "document_type": "invoice",
-  "vendor_name": "Ganga Packaging Industries",
-  "vendor_tax_id": "32GULCH3944X1ZC",
-  "invoice_number": "GPI/26-27/1594",
-  "invoice_date": "2026-12-15",
+  "vendor_name": "Vindhya Steel Enterprises",
+  "vendor_tax_id": "29VNXCF6034V1ZX",
+  "invoice_number": "INV-01633",
+  "invoice_date": "2026-12-20",
   "due_date": null,
-  "payment_terms": "Net 30",
-  "po_number": "PO-50270",
+  "payment_terms": "Net 15",
+  "po_number": "PO-50260",
   "currency": "INR",
   "billing_period": null,
   "line_items": [
    {
-    "item_code": "GPI-SW50",
-    "description": "Stretch wrap film 500 mm roll",
-    "quantity": 60.0,
-    "unit_price": 931,
-    "amount": 55860.0
-   },
-   {
-    "item_code": "GPI-TP48",
-    "description": "BOPP tape 48 mm x 65 m",
-    "quantity": 250.0,
-    "unit_price": 62.26,
-    "amount": 15565.0
-   },
-   {
-    "item_code": "GPI-BW01",
-    "description": "Bubble wrap roll 1 m x 100 m",
+    "item_code": "VSE-ANG50",
+    "description": "MS angle 50x50x6 (per tonne)",
     "quantity": 5.0,
-    "unit_price": 1601,
-    "amount": 8005.0
+    "unit_price": 51262,
+    "amount": 256310.0
+   },
+   {
+    "item_code": "VSE-TMT12",
+    "description": "TMT bar Fe500D 12 mm (per tonne)",
+    "quantity": 6.0,
+    "unit_price": 64545,
+    "amount": 387270.0
    }
   ],
   "extra_charges": [],
-  "subtotal": 79430.0,
-  "tax_rate": 12.0,
-  "tax_amount": 9531.6,
-  "total": 88961.6,
-  "amount_in_words": "Rupees Eighty-Eight Thousand Nine Hundred Sixty-One and Sixty Paise Only",
+  "subtotal": 643580.0,
+  "tax_rate": 5.0,
+  "tax_amount": 32179.0,
+  "total": 675759.0,
+  "amount_in_words": "Rupees Six Lakh Seventy-Five Thousand Seven Hundred Fifty-Nine Only",
   "prices_include_tax": false,
   "bank": {
-   "account_holder": "Ganga Packaging Industries",
-   "account_number": "74668476125256",
-   "ifsc": "YESB0667252",
-   "swift": "YESBINBB",
-   "bank_name": "Yes Bank"
+   "account_holder": "Vindhya Steel Enterprises",
+   "account_number": "79095596738659",
+   "ifsc": "CNRB0669503",
+   "swift": "CNRBINBB",
+   "bank_name": "Canara Bank"
   }
  },
  "truth": {
-  "subtotal": 79430.0,
-  "tax_amount": 9531.6,
-  "total": 88961.6,
-  "vendor_id": "T14",
-  "po_id": "PO-50270",
-  "invoice_number": "GPI/26-27/1594"
+  "subtotal": 643580.0,
+  "tax_amount": 32179.0,
+  "total": 675759.0,
+  "vendor_id": "T02",
+  "po_id": "PO-50260",
+  "invoice_number": "INV-01633"
  },
  "preconditions": [],
  "damage": {},

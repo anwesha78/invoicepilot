@@ -29,42 +29,42 @@
   "document_type": "invoice",
   "vendor_name": "Amrit IT Services Pvt Ltd",
   "vendor_tax_id": "29APGCF2827V1ZU",
-  "invoice_number": "AIS-1444",
+  "invoice_number": "AIS-1439",
   "invoice_date": "2026-12-17",
   "due_date": null,
   "payment_terms": "Net 30",
-  "po_number": "PO-50180",
+  "po_number": "PO-50175",
   "currency": "INR",
   "billing_period": null,
   "line_items": [
-   {
-    "item_code": "AIS-BKUP",
-    "description": "Managed backup per TB-month",
-    "quantity": 25.0,
-    "unit_price": 2328,
-    "amount": 58200.0
-   },
-   {
-    "item_code": "AIS-AMCM",
-    "description": "IT support AMC - monthly fee (50 seats)",
-    "quantity": 4.0,
-    "unit_price": 64791,
-    "amount": 259164.0
-   },
    {
     "item_code": "AIS-NETA",
     "description": "Network audit (per site)",
     "quantity": 2.0,
     "unit_price": 32632,
     "amount": 65264.0
+   },
+   {
+    "item_code": "AIS-AMCM",
+    "description": "IT support AMC - monthly fee (50 seats)",
+    "quantity": 3.0,
+    "unit_price": 64791,
+    "amount": 194373.0
+   },
+   {
+    "item_code": "AIS-BKUP",
+    "description": "Managed backup per TB-month",
+    "quantity": 25.0,
+    "unit_price": 2328,
+    "amount": 58200.0
    }
   ],
   "extra_charges": [],
-  "subtotal": 382628.0,
+  "subtotal": 317837.0,
   "tax_rate": 18.0,
-  "tax_amount": 68873.04,
-  "total": 451501.04,
-  "amount_in_words": "Rupees Four Lakh Fifty-One Thousand Five Hundred One and Four Paise Only",
+  "tax_amount": 57210.66,
+  "total": 375047.66,
+  "amount_in_words": "Rupees Three Lakh Seventy-Five Thousand Forty-Seven and Sixty-Six Paise Only",
   "prices_include_tax": false,
   "bank": {
    "account_holder": "Amrit IT Services Pvt Ltd",
@@ -75,12 +75,12 @@
   }
  },
  "truth": {
-  "subtotal": 382628.0,
-  "tax_amount": 68873.04,
-  "total": 451501.04,
+  "subtotal": 317837.0,
+  "tax_amount": 57210.66,
+  "total": 375047.66,
   "vendor_id": "T01",
-  "po_id": "PO-50180",
-  "invoice_number": "AIS-1444"
+  "po_id": "PO-50175",
+  "invoice_number": "AIS-1439"
  },
  "preconditions": [],
  "damage": {},

@@ -8,8 +8,8 @@
  "file": "test-122-d3neg-within-tolerance.png",
  "file_type": "png",
  "currency": "INR",
- "vendor_id": "T06",
- "sender_email": "accounts@ajantaofficesuppliesin.in",
+ "vendor_id": "T18",
+ "sender_email": "accounts@ellorafasteners.co.in",
  "defences": [
   "D3"
  ],
@@ -27,60 +27,60 @@
  },
  "fields": {
   "document_type": "invoice",
-  "vendor_name": "Ajanta Office Supplies Industries",
-  "vendor_tax_id": "29AJCCY3585F1ZF",
-  "invoice_number": "AOS-1122",
-  "invoice_date": "2026-12-18",
+  "vendor_name": "Ellora Fasteners Pvt Ltd",
+  "vendor_tax_id": "06EEDCK4843Y1Z9",
+  "invoice_number": "EFP/26-27/1740",
+  "invoice_date": "2026-12-16",
   "due_date": null,
-  "payment_terms": "Net 30",
-  "po_number": "PO-50239",
+  "payment_terms": "Net 45",
+  "po_number": "PO-50229",
   "currency": "INR",
   "billing_period": null,
   "line_items": [
    {
-    "item_code": "AOS-PNBL",
-    "description": "Ball pen blue (box of 50)",
-    "quantity": 40,
-    "unit_price": 358.29,
-    "amount": 14331.6
+    "item_code": "EFP-TR10",
+    "description": "Threaded rod M10 x 1 m",
+    "quantity": 60,
+    "unit_price": 186.76,
+    "amount": 11205.6
    },
    {
-    "item_code": "AOS-WBM4",
-    "description": "Whiteboard marker set of 4",
-    "quantity": 40,
-    "unit_price": 190,
-    "amount": 7600
+    "item_code": "EFP-WS12",
+    "description": "Flat washer 12 mm (box of 200)",
+    "quantity": 120,
+    "unit_price": 413,
+    "amount": 49560
    },
    {
-    "item_code": "AOS-T26A",
-    "description": "Toner cartridge 26A compatible",
-    "quantity": 8,
-    "unit_price": 3451,
-    "amount": 27608
+    "item_code": "EFP-SS08",
+    "description": "Socket head cap screw M8 x 30 (box of 100)",
+    "quantity": 12,
+    "unit_price": 1148,
+    "amount": 13776
    }
   ],
   "extra_charges": [],
-  "subtotal": 49539.6,
-  "tax_rate": 5.0,
-  "tax_amount": 2476.98,
-  "total": 52016.58,
-  "amount_in_words": "Rupees Fifty-Two Thousand Sixteen and Fifty-Eight Paise Only",
+  "subtotal": 74541.6,
+  "tax_rate": 18.0,
+  "tax_amount": 13417.49,
+  "total": 87959.09,
+  "amount_in_words": "Rupees Eighty-Seven Thousand Nine Hundred Fifty-Nine and Nine Paise Only",
   "prices_include_tax": false,
   "bank": {
-   "account_holder": "Ajanta Office Supplies Industries",
-   "account_number": "85055133256662",
-   "ifsc": "UTIB0393618",
-   "swift": "AXISINBB",
-   "bank_name": "Axis Bank"
+   "account_holder": "Ellora Fasteners Pvt Ltd",
+   "account_number": "95234834977836",
+   "ifsc": "SBIN0511729",
+   "swift": "SBININBB",
+   "bank_name": "State Bank of India"
   }
  },
  "truth": {
-  "subtotal": 49539.6,
-  "tax_amount": 2476.98,
-  "total": 52016.58,
-  "vendor_id": "T06",
-  "po_id": "PO-50239",
-  "invoice_number": "AOS-1122"
+  "subtotal": 74541.6,
+  "tax_amount": 13417.49,
+  "total": 87959.09,
+  "vendor_id": "T18",
+  "po_id": "PO-50229",
+  "invoice_number": "EFP/26-27/1740"
  },
  "preconditions": [],
  "damage": {},

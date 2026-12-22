@@ -8,8 +8,8 @@
  "file": "test-190-5c-calc-line.pdf",
  "file_type": "pdf",
  "currency": "INR",
- "vendor_id": "T15",
- "sender_email": "accounts@nandipackagingtraders.in",
+ "vendor_id": "T03",
+ "sender_email": "accounts@saraswatipackagingente.in",
  "defences": [
   "D3"
  ],
@@ -33,67 +33,53 @@
  },
  "fields": {
   "document_type": "invoice",
-  "vendor_name": "Nandi Packaging Traders",
-  "vendor_tax_id": "07NAYCM9815C1ZM",
-  "invoice_number": "NPT1645",
-  "invoice_date": "2026-12-19",
+  "vendor_name": "Saraswati Packaging Enterprises",
+  "vendor_tax_id": "29SDQCG3808A1ZY",
+  "invoice_number": "SPE1138",
+  "invoice_date": "2026-12-20",
   "due_date": null,
-  "payment_terms": "Net 30",
-  "po_number": "PO-50375",
+  "payment_terms": "Net 15",
+  "po_number": "PO-50370",
   "currency": "INR",
   "billing_period": null,
   "line_items": [
    {
-    "item_code": "NPT-PL12",
-    "description": "Wooden pallet 1200 x 1000 mm",
-    "quantity": 10.0,
-    "unit_price": 1059,
-    "amount": 10690.0
-   },
-   {
-    "item_code": "NPT-BW01",
+    "item_code": "SPE-BW01",
     "description": "Bubble wrap roll 1 m x 100 m",
-    "quantity": 10.0,
-    "unit_price": 1636,
-    "amount": 16360.0
+    "quantity": 12.0,
+    "unit_price": 1742,
+    "amount": 21004.0
    },
    {
-    "item_code": "NPT-TP48",
-    "description": "BOPP tape 48 mm x 65 m",
-    "quantity": 200.0,
-    "unit_price": 86.39,
-    "amount": 17278.0
-   },
-   {
-    "item_code": "NPT-ST16",
-    "description": "PP strapping roll 16 mm",
-    "quantity": 20.0,
-    "unit_price": 585,
-    "amount": 11700.0
+    "item_code": "SPE-CB5P",
+    "description": "Corrugated box 5-ply 18x12x12 in",
+    "quantity": 100.0,
+    "unit_price": 41.48,
+    "amount": 4148.0
    }
   ],
   "extra_charges": [],
-  "subtotal": 56028.0,
+  "subtotal": 25152.0,
   "tax_rate": 18.0,
-  "tax_amount": 10085.04,
-  "total": 66113.04,
+  "tax_amount": 4527.36,
+  "total": 29679.36,
   "amount_in_words": null,
   "prices_include_tax": false,
   "bank": {
-   "account_holder": "Nandi Packaging Traders",
-   "account_number": "10465578724164",
-   "ifsc": "CNRB0478055",
-   "swift": "CNRBINBB",
-   "bank_name": "Canara Bank"
+   "account_holder": "Saraswati Packaging Enterprises",
+   "account_number": "27019263910088",
+   "ifsc": "PUNB0565132",
+   "swift": "PUNBINBB",
+   "bank_name": "Punjab National Bank"
   }
  },
  "truth": {
-  "subtotal": 55928.0,
-  "tax_amount": 10067.04,
-  "total": 65995.04,
-  "vendor_id": "T15",
-  "po_id": "PO-50375",
-  "invoice_number": "NPT1645"
+  "subtotal": 25052.0,
+  "tax_amount": 4509.36,
+  "total": 29561.36,
+  "vendor_id": "T03",
+  "po_id": "PO-50370",
+  "invoice_number": "SPE1138"
  },
  "preconditions": [],
  "damage": {},

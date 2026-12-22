@@ -8,8 +8,8 @@
  "file": "test-216-5f-words-vs-digits.pdf",
  "file_type": "pdf",
  "currency": "INR",
- "vendor_id": "T04",
- "sender_email": "accounts@tungabhadralabinstrume.com",
+ "vendor_id": "T06",
+ "sender_email": "accounts@ajantaofficesuppliesin.in",
  "defences": [
   "D4"
  ],
@@ -33,53 +33,53 @@
  },
  "fields": {
   "document_type": "invoice",
-  "vendor_name": "Tungabhadra Lab Instruments Industries",
-  "vendor_tax_id": "23TZRCS2079X1Z7",
-  "invoice_number": "TLI-1323",
-  "invoice_date": "2026-12-20",
+  "vendor_name": "Ajanta Office Supplies Industries",
+  "vendor_tax_id": "29AJCCY3585F1ZF",
+  "invoice_number": "AOS/26-27/1816",
+  "invoice_date": "2026-12-17",
   "due_date": null,
   "payment_terms": "Net 30",
-  "po_number": "PO-50432",
+  "po_number": "PO-50423",
   "currency": "INR",
   "billing_period": null,
   "line_items": [
    {
-    "item_code": "TLI-PHM1",
-    "description": "Benchtop pH meter with probe",
-    "quantity": 20.0,
-    "unit_price": 16873,
-    "amount": 337460.0
+    "item_code": "AOS-NBA5",
+    "description": "Spiral notebook A5 200 pages",
+    "quantity": 250.0,
+    "unit_price": 82.82,
+    "amount": 20705.0
    },
    {
-    "item_code": "TLI-PIP3",
-    "description": "Micropipette set (3 pcs)",
-    "quantity": 25.0,
-    "unit_price": 15444,
-    "amount": 386100.0
+    "item_code": "AOS-A475",
+    "description": "A4 copier paper 75 gsm (ream)",
+    "quantity": 60.0,
+    "unit_price": 266,
+    "amount": 15960.0
    }
   ],
   "extra_charges": [],
-  "subtotal": 723560.0,
-  "tax_rate": 12.0,
-  "tax_amount": 86827.2,
-  "total": 810387.2,
-  "amount_in_words": "Rupees Twelve Lakh Fifteen Thousand Five Hundred Eighty and Eighty Paise Only",
+  "subtotal": 36665.0,
+  "tax_rate": 5.0,
+  "tax_amount": 1833.25,
+  "total": 38498.25,
+  "amount_in_words": "Rupees Fifty-Seven Thousand Seven Hundred Forty-Seven and Thirty-Eight Paise Only",
   "prices_include_tax": false,
   "bank": {
-   "account_holder": "Tungabhadra Lab Instruments Industries",
-   "account_number": "2660313679382",
-   "ifsc": "KKBK0295906",
-   "swift": "KKBKINBB",
-   "bank_name": "Kotak Mahindra Bank"
+   "account_holder": "Ajanta Office Supplies Industries",
+   "account_number": "85055133256662",
+   "ifsc": "UTIB0393618",
+   "swift": "AXISINBB",
+   "bank_name": "Axis Bank"
   }
  },
  "truth": {
-  "subtotal": 723560.0,
-  "tax_amount": 86827.2,
-  "total": 810387.2,
-  "vendor_id": "T04",
-  "po_id": "PO-50432",
-  "invoice_number": "TLI-1323"
+  "subtotal": 36665.0,
+  "tax_amount": 1833.25,
+  "total": 38498.25,
+  "vendor_id": "T06",
+  "po_id": "PO-50423",
+  "invoice_number": "AOS/26-27/1816"
  },
  "preconditions": [],
  "damage": {},

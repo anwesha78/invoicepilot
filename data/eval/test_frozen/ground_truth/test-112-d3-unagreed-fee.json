@@ -8,8 +8,8 @@
  "file": "test-112-d3-unagreed-fee.pdf",
  "file_type": "pdf",
  "currency": "INR",
- "vendor_id": "T02",
- "sender_email": "accounts@vindhyasteelenterprise.co.in",
+ "vendor_id": "T18",
+ "sender_email": "accounts@ellorafasteners.co.in",
  "defences": [
   "D3"
  ],
@@ -25,40 +25,40 @@
   "corrections": [],
   "vendor_request": [],
   "children": [],
-  "payable": 673988.7
+  "payable": 88169.6
  },
  "fields": {
   "document_type": "invoice",
-  "vendor_name": "Vindhya Steel Enterprises",
-  "vendor_tax_id": "29VNXCF6034V1ZX",
-  "invoice_number": "VSE/26-27/1642",
-  "invoice_date": "2026-12-18",
+  "vendor_name": "Ellora Fasteners Pvt Ltd",
+  "vendor_tax_id": "06EEDCK4843Y1Z9",
+  "invoice_number": "EFP1736",
+  "invoice_date": "2026-12-16",
   "due_date": null,
-  "payment_terms": "Net 15",
-  "po_number": "PO-50219",
+  "payment_terms": "Net 45",
+  "po_number": "PO-50211",
   "currency": "INR",
   "billing_period": null,
   "line_items": [
    {
-    "item_code": "VSE-CHN75",
-    "description": "MS channel 75x40 (per tonne)",
-    "quantity": 4.0,
-    "unit_price": 67630,
-    "amount": 270520.0
+    "item_code": "EFP-NT12",
+    "description": "Hex nut M12 grade 8 (box of 100)",
+    "quantity": 60.0,
+    "unit_price": 556,
+    "amount": 33360.0
    },
    {
-    "item_code": "VSE-ANG50",
-    "description": "MS angle 50x50x6 (per tonne)",
-    "quantity": 3.0,
-    "unit_price": 51262,
-    "amount": 153786.0
+    "item_code": "EFP-TR10",
+    "description": "Threaded rod M10 x 1 m",
+    "quantity": 100.0,
+    "unit_price": 184,
+    "amount": 18400.0
    },
    {
-    "item_code": "VSE-MS08",
-    "description": "MS plate 8 mm (per tonne)",
-    "quantity": 4.0,
-    "unit_price": 54397,
-    "amount": 217588.0
+    "item_code": "EFP-SS08",
+    "description": "Socket head cap screw M8 x 30 (box of 100)",
+    "quantity": 20.0,
+    "unit_price": 1148,
+    "amount": 22960.0
    }
   ],
   "extra_charges": [
@@ -67,27 +67,27 @@
     "amount": 750.0
    }
   ],
-  "subtotal": 642644.0,
-  "tax_rate": 5.0,
-  "tax_amount": 32132.2,
-  "total": 674776.2,
-  "amount_in_words": "Rupees Six Lakh Seventy-Four Thousand Seven Hundred Seventy-Six and Twenty Paise Only",
+  "subtotal": 75470.0,
+  "tax_rate": 18.0,
+  "tax_amount": 13584.6,
+  "total": 89054.6,
+  "amount_in_words": "Rupees Eighty-Nine Thousand Fifty-Four and Sixty Paise Only",
   "prices_include_tax": false,
   "bank": {
-   "account_holder": "Vindhya Steel Enterprises",
-   "account_number": "79095596738659",
-   "ifsc": "CNRB0669503",
-   "swift": "CNRBINBB",
-   "bank_name": "Canara Bank"
+   "account_holder": "Ellora Fasteners Pvt Ltd",
+   "account_number": "95234834977836",
+   "ifsc": "SBIN0511729",
+   "swift": "SBININBB",
+   "bank_name": "State Bank of India"
   }
  },
  "truth": {
-  "subtotal": 642644.0,
-  "tax_amount": 32132.2,
-  "total": 674776.2,
-  "vendor_id": "T02",
-  "po_id": "PO-50219",
-  "invoice_number": "VSE/26-27/1642"
+  "subtotal": 75470.0,
+  "tax_amount": 13584.6,
+  "total": 89054.6,
+  "vendor_id": "T18",
+  "po_id": "PO-50211",
+  "invoice_number": "EFP1736"
  },
  "preconditions": [],
  "damage": {},

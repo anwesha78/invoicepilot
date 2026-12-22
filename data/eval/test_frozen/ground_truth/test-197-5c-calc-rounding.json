@@ -8,8 +8,8 @@
  "file": "test-197-5c-calc-rounding.pdf",
  "file_type": "pdf",
  "currency": "INR",
- "vendor_id": "T14",
- "sender_email": "accounts@gangapackagingindustri.com",
+ "vendor_id": "T01",
+ "sender_email": "accounts@amrititservices.co.in",
  "defences": [
   "D3"
  ],
@@ -27,8 +27,8 @@
   "corrections": [
    {
     "field": "total",
-    "from": 31878.44,
-    "to": 31877.44
+    "from": 536236.66,
+    "to": 536235.66
    }
   ],
   "vendor_request": [],
@@ -37,53 +37,67 @@
  },
  "fields": {
   "document_type": "invoice",
-  "vendor_name": "Ganga Packaging Industries",
-  "vendor_tax_id": "32GULCH3944X1ZC",
-  "invoice_number": "1598",
-  "invoice_date": "2026-12-20",
+  "vendor_name": "Amrit IT Services Pvt Ltd",
+  "vendor_tax_id": "29APGCF2827V1ZU",
+  "invoice_number": "INV-01449",
+  "invoice_date": "2026-12-16",
   "due_date": null,
   "payment_terms": "Net 30",
-  "po_number": "PO-50390",
+  "po_number": "PO-50383",
   "currency": "INR",
   "billing_period": null,
   "line_items": [
    {
-    "item_code": "GPI-BW01",
-    "description": "Bubble wrap roll 1 m x 100 m",
-    "quantity": 10.0,
-    "unit_price": 1601,
-    "amount": 16010.0
+    "item_code": "AIS-LAPR",
+    "description": "Laptop refurbishment service",
+    "quantity": 12.0,
+    "unit_price": 3804,
+    "amount": 45648.0
    },
    {
-    "item_code": "GPI-TP48",
-    "description": "BOPP tape 48 mm x 65 m",
-    "quantity": 200.0,
-    "unit_price": 62.26,
-    "amount": 12452.0
+    "item_code": "AIS-NETA",
+    "description": "Network audit (per site)",
+    "quantity": 6.0,
+    "unit_price": 32632,
+    "amount": 195792.0
+   },
+   {
+    "item_code": "AIS-BKUP",
+    "description": "Managed backup per TB-month",
+    "quantity": 8.0,
+    "unit_price": 2328,
+    "amount": 18624.0
+   },
+   {
+    "item_code": "AIS-AMCM",
+    "description": "IT support AMC - monthly fee (50 seats)",
+    "quantity": 3.0,
+    "unit_price": 64791,
+    "amount": 194373.0
    }
   ],
   "extra_charges": [],
-  "subtotal": 28462.0,
-  "tax_rate": 12.0,
-  "tax_amount": 3415.44,
-  "total": 31878.44,
-  "amount_in_words": "Rupees Thirty-One Thousand Eight Hundred Seventy-Eight and Forty-Four Paise Only",
+  "subtotal": 454437.0,
+  "tax_rate": 18.0,
+  "tax_amount": 81798.66,
+  "total": 536236.66,
+  "amount_in_words": "Rupees Five Lakh Thirty-Six Thousand Two Hundred Thirty-Six and Sixty-Six Paise Only",
   "prices_include_tax": false,
   "bank": {
-   "account_holder": "Ganga Packaging Industries",
-   "account_number": "74668476125256",
-   "ifsc": "YESB0667252",
-   "swift": "YESBINBB",
-   "bank_name": "Yes Bank"
+   "account_holder": "Amrit IT Services Pvt Ltd",
+   "account_number": "47222716118644",
+   "ifsc": "KKBK0370963",
+   "swift": "KKBKINBB",
+   "bank_name": "Kotak Mahindra Bank"
   }
  },
  "truth": {
-  "subtotal": 28462.0,
-  "tax_amount": 3415.44,
-  "total": 31877.44,
-  "vendor_id": "T14",
-  "po_id": "PO-50390",
-  "invoice_number": "1598"
+  "subtotal": 454437.0,
+  "tax_amount": 81798.66,
+  "total": 536235.66,
+  "vendor_id": "T01",
+  "po_id": "PO-50383",
+  "invoice_number": "INV-01449"
  },
  "preconditions": [],
  "damage": {},

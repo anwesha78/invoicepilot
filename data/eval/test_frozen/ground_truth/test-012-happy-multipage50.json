@@ -8,8 +8,8 @@
  "file": "test-012-happy-multipage50.pdf",
  "file_type": "pdf",
  "currency": "INR",
- "vendor_id": "T01",
- "sender_email": "accounts@amrititservices.co.in",
+ "vendor_id": "T05",
+ "sender_email": "accounts@nilgiriutilitiesenterp.in",
  "defences": [],
  "defects": [],
  "hard_negative": false,
@@ -25,9 +25,9 @@
  },
  "fields": {
   "document_type": "invoice",
-  "vendor_name": "Amrit IT Services Pvt Ltd",
-  "vendor_tax_id": "29APGCF2827V1ZU",
-  "invoice_number": "1428",
+  "vendor_name": "Nilgiri Utilities Enterprises",
+  "vendor_tax_id": "29NAJCD8699W1ZJ",
+  "invoice_number": "1412",
   "invoice_date": "2026-12-19",
   "due_date": null,
   "payment_terms": "Net 30",
@@ -36,392 +36,392 @@
   "billing_period": null,
   "line_items": [
    {
-    "item_code": "AIS-LAPR-01",
-    "description": "Laptop refurbishment service - lot 1",
+    "item_code": "NUE-PWR-01",
+    "description": "Electricity supply - HT connection (per kWh) - lot 1",
     "quantity": 2.0,
-    "unit_price": 3804,
-    "amount": 7608.0
+    "unit_price": 9.65,
+    "amount": 19.3
    },
    {
-    "item_code": "AIS-BKUP-01",
-    "description": "Managed backup per TB-month - lot 1",
+    "item_code": "NUE-BBND-01",
+    "description": "Leased line 200 Mbps - monthly rental - lot 1",
     "quantity": 2.0,
-    "unit_price": 2328,
-    "amount": 4656.0
+    "unit_price": 32954,
+    "amount": 65908.0
    },
    {
-    "item_code": "AIS-NETA-01",
-    "description": "Network audit (per site) - lot 1",
+    "item_code": "NUE-WTR-01",
+    "description": "Treated water supply (per kL) - lot 1",
     "quantity": 10.0,
-    "unit_price": 32632,
-    "amount": 326320.0
+    "unit_price": 67.65,
+    "amount": 676.5
    },
    {
-    "item_code": "AIS-AMCM-01",
-    "description": "IT support AMC - monthly fee (50 seats) - lot 1",
+    "item_code": "NUE-PWR-02",
+    "description": "Electricity supply - HT connection (per kWh) - lot 2",
     "quantity": 5.0,
-    "unit_price": 64791,
-    "amount": 323955.0
+    "unit_price": 9.65,
+    "amount": 48.25
    },
    {
-    "item_code": "AIS-LAPR-02",
-    "description": "Laptop refurbishment service - lot 2",
+    "item_code": "NUE-BBND-02",
+    "description": "Leased line 200 Mbps - monthly rental - lot 2",
     "quantity": 4.0,
-    "unit_price": 3804,
-    "amount": 15216.0
+    "unit_price": 32954,
+    "amount": 131816.0
    },
    {
-    "item_code": "AIS-BKUP-02",
-    "description": "Managed backup per TB-month - lot 2",
+    "item_code": "NUE-WTR-02",
+    "description": "Treated water supply (per kL) - lot 2",
     "quantity": 5.0,
-    "unit_price": 2328,
-    "amount": 11640.0
+    "unit_price": 67.65,
+    "amount": 338.25
    },
    {
-    "item_code": "AIS-NETA-02",
-    "description": "Network audit (per site) - lot 2",
+    "item_code": "NUE-PWR-03",
+    "description": "Electricity supply - HT connection (per kWh) - lot 3",
     "quantity": 10.0,
-    "unit_price": 32632,
-    "amount": 326320.0
+    "unit_price": 9.65,
+    "amount": 96.5
    },
    {
-    "item_code": "AIS-AMCM-02",
-    "description": "IT support AMC - monthly fee (50 seats) - lot 2",
+    "item_code": "NUE-BBND-03",
+    "description": "Leased line 200 Mbps - monthly rental - lot 3",
     "quantity": 3.0,
-    "unit_price": 64791,
-    "amount": 194373.0
+    "unit_price": 32954,
+    "amount": 98862.0
    },
    {
-    "item_code": "AIS-LAPR-03",
-    "description": "Laptop refurbishment service - lot 3",
+    "item_code": "NUE-WTR-03",
+    "description": "Treated water supply (per kL) - lot 3",
     "quantity": 3.0,
-    "unit_price": 3804,
-    "amount": 11412.0
+    "unit_price": 67.65,
+    "amount": 202.95
    },
    {
-    "item_code": "AIS-BKUP-03",
-    "description": "Managed backup per TB-month - lot 3",
+    "item_code": "NUE-PWR-04",
+    "description": "Electricity supply - HT connection (per kWh) - lot 4",
     "quantity": 5.0,
-    "unit_price": 2328,
-    "amount": 11640.0
+    "unit_price": 9.65,
+    "amount": 48.25
    },
    {
-    "item_code": "AIS-NETA-03",
-    "description": "Network audit (per site) - lot 3",
+    "item_code": "NUE-BBND-04",
+    "description": "Leased line 200 Mbps - monthly rental - lot 4",
     "quantity": 5.0,
-    "unit_price": 32632,
-    "amount": 163160.0
+    "unit_price": 32954,
+    "amount": 164770.0
    },
    {
-    "item_code": "AIS-AMCM-03",
-    "description": "IT support AMC - monthly fee (50 seats) - lot 3",
+    "item_code": "NUE-WTR-04",
+    "description": "Treated water supply (per kL) - lot 4",
     "quantity": 2.0,
-    "unit_price": 64791,
-    "amount": 129582.0
+    "unit_price": 67.65,
+    "amount": 135.3
    },
    {
-    "item_code": "AIS-LAPR-04",
-    "description": "Laptop refurbishment service - lot 4",
+    "item_code": "NUE-PWR-05",
+    "description": "Electricity supply - HT connection (per kWh) - lot 5",
     "quantity": 2.0,
-    "unit_price": 3804,
-    "amount": 7608.0
+    "unit_price": 9.65,
+    "amount": 19.3
    },
    {
-    "item_code": "AIS-BKUP-04",
-    "description": "Managed backup per TB-month - lot 4",
+    "item_code": "NUE-BBND-05",
+    "description": "Leased line 200 Mbps - monthly rental - lot 5",
     "quantity": 2.0,
-    "unit_price": 2328,
-    "amount": 4656.0
+    "unit_price": 32954,
+    "amount": 65908.0
    },
    {
-    "item_code": "AIS-NETA-04",
-    "description": "Network audit (per site) - lot 4",
+    "item_code": "NUE-WTR-05",
+    "description": "Treated water supply (per kL) - lot 5",
     "quantity": 4.0,
-    "unit_price": 32632,
-    "amount": 130528.0
+    "unit_price": 67.65,
+    "amount": 270.6
    },
    {
-    "item_code": "AIS-AMCM-04",
-    "description": "IT support AMC - monthly fee (50 seats) - lot 4",
+    "item_code": "NUE-PWR-06",
+    "description": "Electricity supply - HT connection (per kWh) - lot 6",
     "quantity": 5.0,
-    "unit_price": 64791,
-    "amount": 323955.0
+    "unit_price": 9.65,
+    "amount": 48.25
    },
    {
-    "item_code": "AIS-LAPR-05",
-    "description": "Laptop refurbishment service - lot 5",
+    "item_code": "NUE-BBND-06",
+    "description": "Leased line 200 Mbps - monthly rental - lot 6",
     "quantity": 3.0,
-    "unit_price": 3804,
-    "amount": 11412.0
+    "unit_price": 32954,
+    "amount": 98862.0
    },
    {
-    "item_code": "AIS-BKUP-05",
-    "description": "Managed backup per TB-month - lot 5",
+    "item_code": "NUE-WTR-06",
+    "description": "Treated water supply (per kL) - lot 6",
     "quantity": 10.0,
-    "unit_price": 2328,
-    "amount": 23280.0
+    "unit_price": 67.65,
+    "amount": 676.5
    },
    {
-    "item_code": "AIS-NETA-05",
-    "description": "Network audit (per site) - lot 5",
+    "item_code": "NUE-PWR-07",
+    "description": "Electricity supply - HT connection (per kWh) - lot 7",
     "quantity": 2.0,
-    "unit_price": 32632,
-    "amount": 65264.0
+    "unit_price": 9.65,
+    "amount": 19.3
    },
    {
-    "item_code": "AIS-AMCM-05",
-    "description": "IT support AMC - monthly fee (50 seats) - lot 5",
+    "item_code": "NUE-BBND-07",
+    "description": "Leased line 200 Mbps - monthly rental - lot 7",
     "quantity": 2.0,
-    "unit_price": 64791,
-    "amount": 129582.0
+    "unit_price": 32954,
+    "amount": 65908.0
    },
    {
-    "item_code": "AIS-LAPR-06",
-    "description": "Laptop refurbishment service - lot 6",
+    "item_code": "NUE-WTR-07",
+    "description": "Treated water supply (per kL) - lot 7",
     "quantity": 3.0,
-    "unit_price": 3804,
-    "amount": 11412.0
+    "unit_price": 67.65,
+    "amount": 202.95
    },
    {
-    "item_code": "AIS-BKUP-06",
-    "description": "Managed backup per TB-month - lot 6",
+    "item_code": "NUE-PWR-08",
+    "description": "Electricity supply - HT connection (per kWh) - lot 8",
     "quantity": 5.0,
-    "unit_price": 2328,
-    "amount": 11640.0
+    "unit_price": 9.65,
+    "amount": 48.25
    },
    {
-    "item_code": "AIS-NETA-06",
-    "description": "Network audit (per site) - lot 6",
+    "item_code": "NUE-BBND-08",
+    "description": "Leased line 200 Mbps - monthly rental - lot 8",
     "quantity": 10.0,
-    "unit_price": 32632,
-    "amount": 326320.0
+    "unit_price": 32954,
+    "amount": 329540.0
    },
    {
-    "item_code": "AIS-AMCM-06",
-    "description": "IT support AMC - monthly fee (50 seats) - lot 6",
+    "item_code": "NUE-WTR-08",
+    "description": "Treated water supply (per kL) - lot 8",
     "quantity": 5.0,
-    "unit_price": 64791,
-    "amount": 323955.0
+    "unit_price": 67.65,
+    "amount": 338.25
    },
    {
-    "item_code": "AIS-LAPR-07",
-    "description": "Laptop refurbishment service - lot 7",
+    "item_code": "NUE-PWR-09",
+    "description": "Electricity supply - HT connection (per kWh) - lot 9",
     "quantity": 10.0,
-    "unit_price": 3804,
-    "amount": 38040.0
+    "unit_price": 9.65,
+    "amount": 96.5
    },
    {
-    "item_code": "AIS-BKUP-07",
-    "description": "Managed backup per TB-month - lot 7",
+    "item_code": "NUE-BBND-09",
+    "description": "Leased line 200 Mbps - monthly rental - lot 9",
     "quantity": 10.0,
-    "unit_price": 2328,
-    "amount": 23280.0
+    "unit_price": 32954,
+    "amount": 329540.0
    },
    {
-    "item_code": "AIS-NETA-07",
-    "description": "Network audit (per site) - lot 7",
+    "item_code": "NUE-WTR-09",
+    "description": "Treated water supply (per kL) - lot 9",
     "quantity": 10.0,
-    "unit_price": 32632,
-    "amount": 326320.0
+    "unit_price": 67.65,
+    "amount": 676.5
    },
    {
-    "item_code": "AIS-AMCM-07",
-    "description": "IT support AMC - monthly fee (50 seats) - lot 7",
+    "item_code": "NUE-PWR-10",
+    "description": "Electricity supply - HT connection (per kWh) - lot 10",
     "quantity": 5.0,
-    "unit_price": 64791,
-    "amount": 323955.0
+    "unit_price": 9.65,
+    "amount": 48.25
    },
    {
-    "item_code": "AIS-LAPR-08",
-    "description": "Laptop refurbishment service - lot 8",
+    "item_code": "NUE-BBND-10",
+    "description": "Leased line 200 Mbps - monthly rental - lot 10",
     "quantity": 3.0,
-    "unit_price": 3804,
-    "amount": 11412.0
+    "unit_price": 32954,
+    "amount": 98862.0
    },
    {
-    "item_code": "AIS-BKUP-08",
-    "description": "Managed backup per TB-month - lot 8",
+    "item_code": "NUE-WTR-10",
+    "description": "Treated water supply (per kL) - lot 10",
     "quantity": 4.0,
-    "unit_price": 2328,
-    "amount": 9312.0
+    "unit_price": 67.65,
+    "amount": 270.6
    },
    {
-    "item_code": "AIS-NETA-08",
-    "description": "Network audit (per site) - lot 8",
+    "item_code": "NUE-PWR-11",
+    "description": "Electricity supply - HT connection (per kWh) - lot 11",
     "quantity": 3.0,
-    "unit_price": 32632,
-    "amount": 97896.0
+    "unit_price": 9.65,
+    "amount": 28.95
    },
    {
-    "item_code": "AIS-AMCM-08",
-    "description": "IT support AMC - monthly fee (50 seats) - lot 8",
+    "item_code": "NUE-BBND-11",
+    "description": "Leased line 200 Mbps - monthly rental - lot 11",
     "quantity": 2.0,
-    "unit_price": 64791,
-    "amount": 129582.0
+    "unit_price": 32954,
+    "amount": 65908.0
    },
    {
-    "item_code": "AIS-LAPR-09",
-    "description": "Laptop refurbishment service - lot 9",
+    "item_code": "NUE-WTR-11",
+    "description": "Treated water supply (per kL) - lot 11",
     "quantity": 4.0,
-    "unit_price": 3804,
-    "amount": 15216.0
+    "unit_price": 67.65,
+    "amount": 270.6
    },
    {
-    "item_code": "AIS-BKUP-09",
-    "description": "Managed backup per TB-month - lot 9",
+    "item_code": "NUE-PWR-12",
+    "description": "Electricity supply - HT connection (per kWh) - lot 12",
     "quantity": 4.0,
-    "unit_price": 2328,
-    "amount": 9312.0
+    "unit_price": 9.65,
+    "amount": 38.6
    },
    {
-    "item_code": "AIS-NETA-09",
-    "description": "Network audit (per site) - lot 9",
+    "item_code": "NUE-BBND-12",
+    "description": "Leased line 200 Mbps - monthly rental - lot 12",
     "quantity": 5.0,
-    "unit_price": 32632,
-    "amount": 163160.0
+    "unit_price": 32954,
+    "amount": 164770.0
    },
    {
-    "item_code": "AIS-AMCM-09",
-    "description": "IT support AMC - monthly fee (50 seats) - lot 9",
+    "item_code": "NUE-WTR-12",
+    "description": "Treated water supply (per kL) - lot 12",
     "quantity": 2.0,
-    "unit_price": 64791,
-    "amount": 129582.0
+    "unit_price": 67.65,
+    "amount": 135.3
    },
    {
-    "item_code": "AIS-LAPR-10",
-    "description": "Laptop refurbishment service - lot 10",
+    "item_code": "NUE-PWR-13",
+    "description": "Electricity supply - HT connection (per kWh) - lot 13",
     "quantity": 10.0,
-    "unit_price": 3804,
-    "amount": 38040.0
+    "unit_price": 9.65,
+    "amount": 96.5
    },
    {
-    "item_code": "AIS-BKUP-10",
-    "description": "Managed backup per TB-month - lot 10",
+    "item_code": "NUE-BBND-13",
+    "description": "Leased line 200 Mbps - monthly rental - lot 13",
     "quantity": 2.0,
-    "unit_price": 2328,
-    "amount": 4656.0
+    "unit_price": 32954,
+    "amount": 65908.0
    },
    {
-    "item_code": "AIS-NETA-10",
-    "description": "Network audit (per site) - lot 10",
+    "item_code": "NUE-WTR-13",
+    "description": "Treated water supply (per kL) - lot 13",
     "quantity": 5.0,
-    "unit_price": 32632,
-    "amount": 163160.0
+    "unit_price": 67.65,
+    "amount": 338.25
    },
    {
-    "item_code": "AIS-AMCM-10",
-    "description": "IT support AMC - monthly fee (50 seats) - lot 10",
+    "item_code": "NUE-PWR-14",
+    "description": "Electricity supply - HT connection (per kWh) - lot 14",
     "quantity": 3.0,
-    "unit_price": 64791,
-    "amount": 194373.0
+    "unit_price": 9.65,
+    "amount": 28.95
    },
    {
-    "item_code": "AIS-LAPR-11",
-    "description": "Laptop refurbishment service - lot 11",
+    "item_code": "NUE-BBND-14",
+    "description": "Leased line 200 Mbps - monthly rental - lot 14",
     "quantity": 5.0,
-    "unit_price": 3804,
-    "amount": 19020.0
+    "unit_price": 32954,
+    "amount": 164770.0
    },
    {
-    "item_code": "AIS-BKUP-11",
-    "description": "Managed backup per TB-month - lot 11",
+    "item_code": "NUE-WTR-14",
+    "description": "Treated water supply (per kL) - lot 14",
     "quantity": 2.0,
-    "unit_price": 2328,
-    "amount": 4656.0
+    "unit_price": 67.65,
+    "amount": 135.3
    },
    {
-    "item_code": "AIS-NETA-11",
-    "description": "Network audit (per site) - lot 11",
+    "item_code": "NUE-PWR-15",
+    "description": "Electricity supply - HT connection (per kWh) - lot 15",
     "quantity": 10.0,
-    "unit_price": 32632,
-    "amount": 326320.0
+    "unit_price": 9.65,
+    "amount": 96.5
    },
    {
-    "item_code": "AIS-AMCM-11",
-    "description": "IT support AMC - monthly fee (50 seats) - lot 11",
+    "item_code": "NUE-BBND-15",
+    "description": "Leased line 200 Mbps - monthly rental - lot 15",
     "quantity": 5.0,
-    "unit_price": 64791,
-    "amount": 323955.0
+    "unit_price": 32954,
+    "amount": 164770.0
    },
    {
-    "item_code": "AIS-LAPR-12",
-    "description": "Laptop refurbishment service - lot 12",
+    "item_code": "NUE-WTR-15",
+    "description": "Treated water supply (per kL) - lot 15",
     "quantity": 2.0,
-    "unit_price": 3804,
-    "amount": 7608.0
+    "unit_price": 67.65,
+    "amount": 135.3
    },
    {
-    "item_code": "AIS-BKUP-12",
-    "description": "Managed backup per TB-month - lot 12",
+    "item_code": "NUE-PWR-16",
+    "description": "Electricity supply - HT connection (per kWh) - lot 16",
     "quantity": 2.0,
-    "unit_price": 2328,
-    "amount": 4656.0
+    "unit_price": 9.65,
+    "amount": 19.3
    },
    {
-    "item_code": "AIS-NETA-12",
-    "description": "Network audit (per site) - lot 12",
+    "item_code": "NUE-BBND-16",
+    "description": "Leased line 200 Mbps - monthly rental - lot 16",
     "quantity": 2.0,
-    "unit_price": 32632,
-    "amount": 65264.0
+    "unit_price": 32954,
+    "amount": 65908.0
    },
    {
-    "item_code": "AIS-AMCM-12",
-    "description": "IT support AMC - monthly fee (50 seats) - lot 12",
+    "item_code": "NUE-WTR-16",
+    "description": "Treated water supply (per kL) - lot 16",
     "quantity": 3.0,
-    "unit_price": 64791,
-    "amount": 194373.0
+    "unit_price": 67.65,
+    "amount": 202.95
    },
    {
-    "item_code": "AIS-LAPR-13",
-    "description": "Laptop refurbishment service - lot 13",
+    "item_code": "NUE-PWR-17",
+    "description": "Electricity supply - HT connection (per kWh) - lot 17",
     "quantity": 10.0,
-    "unit_price": 3804,
-    "amount": 38040.0
+    "unit_price": 9.65,
+    "amount": 96.5
    },
    {
-    "item_code": "AIS-BKUP-13",
-    "description": "Managed backup per TB-month - lot 13",
+    "item_code": "NUE-BBND-17",
+    "description": "Leased line 200 Mbps - monthly rental - lot 17",
     "quantity": 10.0,
-    "unit_price": 2328,
-    "amount": 23280.0
+    "unit_price": 32954,
+    "amount": 329540.0
    },
    {
-    "item_code": "AIS-NETA-13",
-    "description": "Network audit (per site) - lot 13",
+    "item_code": "NUE-WTR-17",
+    "description": "Treated water supply (per kL) - lot 17",
     "quantity": 5.0,
-    "unit_price": 32632,
-    "amount": 163160.0
+    "unit_price": 67.65,
+    "amount": 338.25
    },
    {
-    "item_code": "AIS-AMCM-13",
-    "description": "IT support AMC - monthly fee (50 seats) - lot 13",
+    "item_code": "NUE-PWR-18",
+    "description": "Electricity supply - HT connection (per kWh) - lot 18",
     "quantity": 3.0,
-    "unit_price": 64791,
-    "amount": 194373.0
+    "unit_price": 9.65,
+    "amount": 28.95
    }
   ],
   "extra_charges": [],
-  "subtotal": 5937495.0,
+  "subtotal": 2477820.75,
   "tax_rate": 18.0,
-  "tax_amount": 1068749.1,
-  "total": 7006244.1,
-  "amount_in_words": "Rupees Seventy Lakh Six Thousand Two Hundred Forty-Four and Ten Paise Only",
+  "tax_amount": 446007.73,
+  "total": 2923828.48,
+  "amount_in_words": "Rupees Twenty-Nine Lakh Twenty-Three Thousand Eight Hundred Twenty-Eight and Forty-Eight Paise Only",
   "prices_include_tax": false,
   "bank": {
-   "account_holder": "Amrit IT Services Pvt Ltd",
-   "account_number": "47222716118644",
-   "ifsc": "KKBK0370963",
-   "swift": "KKBKINBB",
-   "bank_name": "Kotak Mahindra Bank"
+   "account_holder": "Nilgiri Utilities Enterprises",
+   "account_number": "25491134343416",
+   "ifsc": "ICIC0140141",
+   "swift": "ICICINBB",
+   "bank_name": "ICICI Bank"
   }
  },
  "truth": {
-  "subtotal": 5937495.0,
-  "tax_amount": 1068749.1,
-  "total": 7006244.1,
-  "vendor_id": "T01",
+  "subtotal": 2477820.75,
+  "tax_amount": 446007.73,
+  "total": 2923828.48,
+  "vendor_id": "T05",
   "po_id": "PO-50024",
-  "invoice_number": "1428"
+  "invoice_number": "1412"
  },
  "preconditions": [],
  "damage": {},

@@ -7,9 +7,9 @@
  "format": "scan300",
  "file": "test-044-d1-renumber-format.pdf",
  "file_type": "pdf",
- "currency": "USD",
- "vendor_id": "TX3",
- "sender_email": "accounts@bluemesaanalyticsinc.com",
+ "currency": "INR",
+ "vendor_id": "T17",
+ "sender_email": "accounts@prithviprinting.com",
  "defences": [
   "D1"
  ],
@@ -29,63 +29,63 @@
  },
  "fields": {
   "document_type": "invoice",
-  "vendor_name": "Blue Mesa Analytics Inc.",
-  "vendor_tax_id": "76-5414006",
-  "invoice_number": "BM-2026-1201",
+  "vendor_name": "Prithvi Printing Pvt Ltd",
+  "vendor_tax_id": "06PSRCG1411G1ZE",
+  "invoice_number": "PPP-2026-1201",
   "invoice_date": "2026-11-21",
   "due_date": null,
   "payment_terms": "Net 45",
-  "po_number": "PO-50094",
-  "currency": "USD",
+  "po_number": "PO-50087",
+  "currency": "INR",
   "billing_period": null,
   "line_items": [
    {
-    "item_code": "BM-DSHM",
-    "description": "Analytics dashboard subscription - monthly",
-    "quantity": 4.0,
-    "unit_price": 4285.6,
-    "amount": 17142.4
+    "item_code": "PPP-BRO8",
+    "description": "Product brochure A4 8-page (per 100)",
+    "quantity": 20.0,
+    "unit_price": 2681,
+    "amount": 53620.0
    },
    {
-    "item_code": "BM-CONH",
-    "description": "Data consulting (per hour)",
-    "quantity": 5.0,
-    "unit_price": 193.33,
-    "amount": 966.65
+    "item_code": "PPP-VCRD",
+    "description": "Visiting cards 350 gsm (box of 100)",
+    "quantity": 50.0,
+    "unit_price": 404,
+    "amount": 20200.0
    }
   ],
   "extra_charges": [],
-  "subtotal": 18109.05,
-  "tax_rate": 8.25,
-  "tax_amount": 1494.0,
-  "total": 19603.05,
-  "amount_in_words": null,
+  "subtotal": 73820.0,
+  "tax_rate": 12.0,
+  "tax_amount": 8858.4,
+  "total": 82678.4,
+  "amount_in_words": "Rupees Eighty-Two Thousand Six Hundred Seventy-Eight and Forty Paise Only",
   "prices_include_tax": false,
   "bank": {
-   "account_holder": "Blue Mesa Analytics Inc.",
-   "account_number": "57758463205",
-   "ifsc": null,
-   "swift": "BOFAUS3NXXX",
-   "bank_name": "Bank of America"
+   "account_holder": "Prithvi Printing Pvt Ltd",
+   "account_number": "69411449822636",
+   "ifsc": "CNRB0223674",
+   "swift": "CNRBINBB",
+   "bank_name": "Canara Bank"
   }
  },
  "truth": {
-  "subtotal": 18109.05,
-  "tax_amount": 1494.0,
-  "total": 19603.05,
-  "vendor_id": "TX3",
-  "po_id": "PO-50094",
-  "invoice_number": "BM-2026-1201"
+  "subtotal": 73820.0,
+  "tax_amount": 8858.4,
+  "total": 82678.4,
+  "vendor_id": "T17",
+  "po_id": "PO-50087",
+  "invoice_number": "PPP-2026-1201"
  },
  "preconditions": [],
  "damage": {},
- "note": "BM/2026/1201 -> BM-2026-1201",
+ "note": "PPP/2026/1201 -> PPP-2026-1201",
  "extra": {},
  "original": {
-  "invoice_no": "BM/2026/1201",
-  "payment_ref": "SWIFT202627161250",
+  "invoice_no": "PPP/2026/1201",
+  "payment_ref": "UTR202649777339",
   "paid_date": "2026-12-12",
-  "amount": 19603.05,
-  "vendor_id": "TX3"
+  "amount": 82678.4,
+  "vendor_id": "T17"
  }
 }

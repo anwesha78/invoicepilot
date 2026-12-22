@@ -33,7 +33,7 @@
   "invoice_date": "2026-12-15",
   "due_date": null,
   "payment_terms": "Net 15",
-  "po_number": "PO-50065",
+  "po_number": "PO-50063",
   "currency": "INR",
   "billing_period": null,
   "line_items": [
@@ -79,7 +79,7 @@
   "tax_amount": 57876.66,
   "total": 379413.66,
   "vendor_id": "TF2",
-  "po_id": "PO-50065",
+  "po_id": "PO-50063",
   "invoice_number": "ASD1803"
  },
  "preconditions": [],

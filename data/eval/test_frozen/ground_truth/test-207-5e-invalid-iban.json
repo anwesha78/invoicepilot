@@ -8,8 +8,8 @@
  "file": "test-207-5e-invalid-iban.pdf",
  "file_type": "pdf",
  "currency": "EUR",
- "vendor_id": "TX5",
- "sender_email": "accounts@maasbrugelectronicsbv.nl",
+ "vendor_id": "TX2",
+ "sender_email": "accounts@rhonelecelectronicssas.fr",
  "defences": [
   "D2"
  ],
@@ -33,53 +33,60 @@
  },
  "fields": {
   "document_type": "invoice",
-  "vendor_name": "Maasbrug Electronics B.V.",
-  "vendor_tax_id": "NL270415460B01",
-  "invoice_number": "INV-01420",
+  "vendor_name": "Rhonelec Electronics SAS",
+  "vendor_tax_id": "FR56119351189",
+  "invoice_number": "RE/26-27/1401",
   "invoice_date": "2026-12-18",
   "due_date": null,
   "payment_terms": "Net 30",
-  "po_number": "PO-50415",
+  "po_number": "PO-50405",
   "currency": "EUR",
   "billing_period": null,
   "line_items": [
    {
-    "item_code": "ME-PSU24",
-    "description": "DIN-rail power supply 24 V 5 A",
-    "quantity": 20.0,
-    "unit_price": 74.76,
-    "amount": 1495.2
+    "item_code": "RE-HAR12",
+    "description": "Wiring harness 12-pin 1.5 m",
+    "quantity": 4.0,
+    "unit_price": 36.35,
+    "amount": 145.4
    },
    {
-    "item_code": "ME-SNT3",
+    "item_code": "RE-PSU24",
+    "description": "DIN-rail power supply 24 V 5 A",
+    "quantity": 5.0,
+    "unit_price": 65.08,
+    "amount": 325.4
+   },
+   {
+    "item_code": "RE-SNT3",
     "description": "Temperature sensor T3 (PT100)",
     "quantity": 25.0,
-    "unit_price": 66.21,
-    "amount": 1655.25
+    "unit_price": 53.12,
+    "amount": 1328.0
    }
   ],
   "extra_charges": [],
-  "subtotal": 3150.45,
+  "subtotal": 1798.8,
   "tax_rate": 0.0,
   "tax_amount": 0.0,
-  "total": 3150.45,
+  "total": 1798.8,
   "amount_in_words": null,
   "prices_include_tax": false,
   "bank": {
-   "account_holder": "Maasbrug Electronics B.V.",
-   "account_number": "NL0792658488197280",
+   "account_holder": "Rhonelec Electronics SAS",
+   "account_number": "FR5274428978479966637571742",
    "ifsc": null,
-   "swift": "INGBNL2AXXX",
-   "bank_name": "ING Bank N.V."
+   "swift": "BNPAFRPPXXX",
+   "bank_name": "BNP Paribas"
   }
  },
  "truth": {
-  "subtotal": 3150.45,
+  "subtotal": 1798.8,
   "tax_amount": 0.0,
-  "total": 3150.45,
-  "vendor_id": "TX5",
-  "po_id": "PO-50415",
-  "invoice_number": "INV-01420"
+  "total": 1798.8,
+  "vendor_id": "TX2",
+  "po_id": "PO-50405",
+  "invoice_number": "RE/26-27/1401"
  },
  "preconditions": [],
  "damage": {},

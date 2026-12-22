@@ -8,8 +8,8 @@
  "file": "test-217-5g-lookalike-invoice_number.pdf",
  "file_type": "pdf",
  "currency": "INR",
- "vendor_id": "T10",
- "sender_email": "accounts@meghdootvalves.co.in",
+ "vendor_id": "T02",
+ "sender_email": "accounts@vindhyasteelenterprise.co.in",
  "defences": [
   "D4"
  ],
@@ -27,8 +27,8 @@
   "corrections": [
    {
     "field": "invoice_number",
-    "from": "INV-33OS8",
-    "to": "INV-33058"
+    "from": "INV-32Ol8",
+    "to": "INV-32018"
    }
   ],
   "vendor_request": [],
@@ -37,60 +37,53 @@
  },
  "fields": {
   "document_type": "invoice",
-  "vendor_name": "Meghdoot Valves Private Limited",
-  "vendor_tax_id": "08MJSCU4565C1Z3",
-  "invoice_number": "INV-33OS8",
-  "invoice_date": "2026-12-20",
+  "vendor_name": "Vindhya Steel Enterprises",
+  "vendor_tax_id": "29VNXCF6034V1ZX",
+  "invoice_number": "INV-32Ol8",
+  "invoice_date": "2026-12-19",
   "due_date": null,
-  "payment_terms": "Net 45",
-  "po_number": "PO-50435",
+  "payment_terms": "Net 15",
+  "po_number": "PO-50426",
   "currency": "INR",
   "billing_period": null,
   "line_items": [
    {
-    "item_code": "MVP-FLG50",
-    "description": "Weld-neck flange DN50 PN16",
-    "quantity": 5.0,
-    "unit_price": 3934,
-    "amount": 19670.0
+    "item_code": "VSE-MS08",
+    "description": "MS plate 8 mm (per tonne)",
+    "quantity": 6.0,
+    "unit_price": 54397,
+    "amount": 326382.0
    },
    {
-    "item_code": "MVP-VLV25",
-    "description": "Stainless ball valve DN25",
-    "quantity": 12.0,
-    "unit_price": 6685,
-    "amount": 80220.0
-   },
-   {
-    "item_code": "MVP-CHK40",
-    "description": "Check valve DN40 PN16",
+    "item_code": "VSE-CHN75",
+    "description": "MS channel 75x40 (per tonne)",
     "quantity": 5.0,
-    "unit_price": 9444,
-    "amount": 47220.0
+    "unit_price": 67630,
+    "amount": 338150.0
    }
   ],
   "extra_charges": [],
-  "subtotal": 147110.0,
-  "tax_rate": 18.0,
-  "tax_amount": 26479.8,
-  "total": 173589.8,
+  "subtotal": 664532.0,
+  "tax_rate": 5.0,
+  "tax_amount": 33226.6,
+  "total": 697758.6,
   "amount_in_words": null,
   "prices_include_tax": false,
   "bank": {
-   "account_holder": "Meghdoot Valves Private Limited",
-   "account_number": "62691154269214",
-   "ifsc": "HDFC0151397",
-   "swift": "HDFCINBB",
-   "bank_name": "HDFC Bank"
+   "account_holder": "Vindhya Steel Enterprises",
+   "account_number": "79095596738659",
+   "ifsc": "CNRB0669503",
+   "swift": "CNRBINBB",
+   "bank_name": "Canara Bank"
   }
  },
  "truth": {
-  "subtotal": 147110.0,
-  "tax_amount": 26479.8,
-  "total": 173589.8,
-  "vendor_id": "T10",
-  "po_id": "PO-50435",
-  "invoice_number": "INV-33058"
+  "subtotal": 664532.0,
+  "tax_amount": 33226.6,
+  "total": 697758.6,
+  "vendor_id": "T02",
+  "po_id": "PO-50426",
+  "invoice_number": "INV-32018"
  },
  "preconditions": [],
  "damage": {},

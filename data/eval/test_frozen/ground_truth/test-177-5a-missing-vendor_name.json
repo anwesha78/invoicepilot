@@ -38,20 +38,20 @@
   "document_type": "invoice",
   "vendor_name": null,
   "vendor_tax_id": "81-2075907",
-  "invoice_number": "PL/26-27/1245",
-  "invoice_date": "2026-12-19",
+  "invoice_number": "PL/26-27/1192",
+  "invoice_date": "2026-12-15",
   "due_date": null,
   "payment_terms": "Net 30",
-  "po_number": "PO-50355",
+  "po_number": "PO-50348",
   "currency": "USD",
   "billing_period": null,
   "line_items": [
    {
     "item_code": "PL-CONH",
     "description": "Data consulting (per hour)",
-    "quantity": 4.0,
+    "quantity": 12.0,
     "unit_price": 189.74,
-    "amount": 758.96
+    "amount": 2276.88
    },
    {
     "item_code": "PL-DSHM",
@@ -62,10 +62,10 @@
    }
   ],
   "extra_charges": [],
-  "subtotal": 20037.76,
+  "subtotal": 21555.68,
   "tax_rate": 8.25,
-  "tax_amount": 1653.12,
-  "total": 21690.88,
+  "tax_amount": 1778.34,
+  "total": 23334.02,
   "amount_in_words": null,
   "prices_include_tax": false,
   "bank": {
@@ -77,12 +77,12 @@
   }
  },
  "truth": {
-  "subtotal": 20037.76,
-  "tax_amount": 1653.12,
-  "total": 21690.88,
+  "subtotal": 21555.68,
+  "tax_amount": 1778.34,
+  "total": 23334.02,
   "vendor_id": "TX6",
-  "po_id": "PO-50355",
-  "invoice_number": "PL/26-27/1245"
+  "po_id": "PO-50348",
+  "invoice_number": "PL/26-27/1192"
  },
  "preconditions": [],
  "damage": {},

@@ -8,8 +8,8 @@
  "file": "test-178-5a-missing-bank.png",
  "file_type": "png",
  "currency": "INR",
- "vendor_id": "T02",
- "sender_email": "accounts@vindhyasteelenterprise.co.in",
+ "vendor_id": "T10",
+ "sender_email": "accounts@meghdootvalves.co.in",
  "defences": [
   "D4"
  ],
@@ -36,50 +36,43 @@
  },
  "fields": {
   "document_type": "invoice",
-  "vendor_name": "Vindhya Steel Enterprises",
-  "vendor_tax_id": "29VNXCF6034V1ZX",
-  "invoice_number": "VSE1646",
-  "invoice_date": "2026-12-20",
+  "vendor_name": "Meghdoot Valves Private Limited",
+  "vendor_tax_id": "08MJSCU4565C1Z3",
+  "invoice_number": "MVP-1458",
+  "invoice_date": "2026-12-19",
   "due_date": null,
-  "payment_terms": "Net 15",
-  "po_number": "PO-50358",
+  "payment_terms": "Net 45",
+  "po_number": "PO-50349",
   "currency": "INR",
   "billing_period": null,
   "line_items": [
    {
-    "item_code": "VSE-MS08",
-    "description": "MS plate 8 mm (per tonne)",
-    "quantity": 4.0,
-    "unit_price": 54397,
-    "amount": 217588.0
+    "item_code": "MVP-FLG50",
+    "description": "Weld-neck flange DN50 PN16",
+    "quantity": 25.0,
+    "unit_price": 3934,
+    "amount": 98350.0
    },
    {
-    "item_code": "VSE-TMT12",
-    "description": "TMT bar Fe500D 12 mm (per tonne)",
-    "quantity": 2.0,
-    "unit_price": 64545,
-    "amount": 129090.0
+    "item_code": "MVP-VLV25",
+    "description": "Stainless ball valve DN25",
+    "quantity": 12.0,
+    "unit_price": 6685,
+    "amount": 80220.0
    },
    {
-    "item_code": "VSE-CHN75",
-    "description": "MS channel 75x40 (per tonne)",
-    "quantity": 3.0,
-    "unit_price": 67630,
-    "amount": 202890.0
-   },
-   {
-    "item_code": "VSE-ANG50",
-    "description": "MS angle 50x50x6 (per tonne)",
-    "quantity": 2.0,
-    "unit_price": 51262,
-    "amount": 102524.0
+    "item_code": "MVP-CHK40",
+    "description": "Check valve DN40 PN16",
+    "quantity": 8.0,
+    "unit_price": 9444,
+    "amount": 75552.0
    }
   ],
   "extra_charges": [],
-  "subtotal": 652092.0,
-  "tax_rate": 5.0,
-  "tax_amount": 32604.6,
-  "total": 684696.6,
+  "subtotal": 254122.0,
+  "tax_rate": 18.0,
+  "tax_amount": 45741.96,
+  "total": 299863.96,
   "amount_in_words": null,
   "prices_include_tax": false,
   "bank": {
@@ -91,12 +84,12 @@
   }
  },
  "truth": {
-  "subtotal": 652092.0,
-  "tax_amount": 32604.6,
-  "total": 684696.6,
-  "vendor_id": "T02",
-  "po_id": "PO-50358",
-  "invoice_number": "VSE1646"
+  "subtotal": 254122.0,
+  "tax_amount": 45741.96,
+  "total": 299863.96,
+  "vendor_id": "T10",
+  "po_id": "PO-50349",
+  "invoice_number": "MVP-1458"
  },
  "preconditions": [],
  "damage": {},

@@ -8,8 +8,8 @@
  "file": "test-132-d4-rotated.pdf",
  "file_type": "pdf",
  "currency": "INR",
- "vendor_id": "T14",
- "sender_email": "accounts@gangapackagingindustri.com",
+ "vendor_id": "T10",
+ "sender_email": "accounts@meghdootvalves.co.in",
  "defences": [
   "D4"
  ],
@@ -29,60 +29,60 @@
  },
  "fields": {
   "document_type": "invoice",
-  "vendor_name": "Ganga Packaging Industries",
-  "vendor_tax_id": "32GULCH3944X1ZC",
-  "invoice_number": "GPI/26-27/1593",
+  "vendor_name": "Meghdoot Valves Private Limited",
+  "vendor_tax_id": "08MJSCU4565C1Z3",
+  "invoice_number": "MVP/26-27/1450",
   "invoice_date": "2026-12-17",
   "due_date": null,
-  "payment_terms": "Net 30",
-  "po_number": "PO-50262",
+  "payment_terms": "Net 45",
+  "po_number": "PO-50254",
   "currency": "INR",
   "billing_period": null,
   "line_items": [
    {
-    "item_code": "GPI-TP48",
-    "description": "BOPP tape 48 mm x 65 m",
-    "quantity": 250.0,
-    "unit_price": 62.26,
-    "amount": 15565.0
-   },
-   {
-    "item_code": "GPI-SW50",
-    "description": "Stretch wrap film 500 mm roll",
-    "quantity": 50.0,
-    "unit_price": 931,
-    "amount": 46550.0
-   },
-   {
-    "item_code": "GPI-BW01",
-    "description": "Bubble wrap roll 1 m x 100 m",
+    "item_code": "MVP-CHK40",
+    "description": "Check valve DN40 PN16",
     "quantity": 10.0,
-    "unit_price": 1601,
-    "amount": 16010.0
+    "unit_price": 9444,
+    "amount": 94440.0
+   },
+   {
+    "item_code": "MVP-VLV25",
+    "description": "Stainless ball valve DN25",
+    "quantity": 10.0,
+    "unit_price": 6685,
+    "amount": 66850.0
+   },
+   {
+    "item_code": "MVP-FLG50",
+    "description": "Weld-neck flange DN50 PN16",
+    "quantity": 10.0,
+    "unit_price": 3934,
+    "amount": 39340.0
    }
   ],
   "extra_charges": [],
-  "subtotal": 78125.0,
-  "tax_rate": 12.0,
-  "tax_amount": 9375.0,
-  "total": 87500.0,
-  "amount_in_words": "Rupees Eighty-Seven Thousand Five Hundred Only",
+  "subtotal": 200630.0,
+  "tax_rate": 18.0,
+  "tax_amount": 36113.4,
+  "total": 236743.4,
+  "amount_in_words": "Rupees Two Lakh Thirty-Six Thousand Seven Hundred Forty-Three and Forty Paise Only",
   "prices_include_tax": false,
   "bank": {
-   "account_holder": "Ganga Packaging Industries",
-   "account_number": "74668476125256",
-   "ifsc": "YESB0667252",
-   "swift": "YESBINBB",
-   "bank_name": "Yes Bank"
+   "account_holder": "Meghdoot Valves Private Limited",
+   "account_number": "62691154269214",
+   "ifsc": "HDFC0151397",
+   "swift": "HDFCINBB",
+   "bank_name": "HDFC Bank"
   }
  },
  "truth": {
-  "subtotal": 78125.0,
-  "tax_amount": 9375.0,
-  "total": 87500.0,
-  "vendor_id": "T14",
-  "po_id": "PO-50262",
-  "invoice_number": "GPI/26-27/1593"
+  "subtotal": 200630.0,
+  "tax_amount": 36113.4,
+  "total": 236743.4,
+  "vendor_id": "T10",
+  "po_id": "PO-50254",
+  "invoice_number": "MVP/26-27/1450"
  },
  "preconditions": [],
  "damage": {},

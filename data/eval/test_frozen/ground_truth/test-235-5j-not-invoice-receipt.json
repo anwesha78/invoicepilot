@@ -8,8 +8,8 @@
  "file": "test-235-5j-not-invoice-receipt.pdf",
  "file_type": "pdf",
  "currency": "INR",
- "vendor_id": "T16",
- "sender_email": "accounts@brahmaputrasafety.in",
+ "vendor_id": "T04",
+ "sender_email": "accounts@tungabhadralabinstrume.com",
  "defences": [],
  "defects": [
   "5j"
@@ -29,51 +29,44 @@
  },
  "fields": {
   "document_type": "receipt",
-  "vendor_name": "Brahmaputra Safety Private Limited",
-  "vendor_tax_id": "24BJPCX8986X1ZW",
-  "invoice_number": "RCPT-325",
-  "invoice_date": "2026-12-20",
+  "vendor_name": "Tungabhadra Lab Instruments Industries",
+  "vendor_tax_id": "23TZRCS2079X1Z7",
+  "invoice_number": "RCPT-160",
+  "invoice_date": "2026-12-15",
   "due_date": null,
-  "payment_terms": "Net 45",
-  "po_number": "PO-50471",
+  "payment_terms": "Net 30",
+  "po_number": "PO-50460",
   "currency": "INR",
   "billing_period": null,
   "line_items": [
    {
-    "item_code": "BSP-VSTR",
-    "description": "Reflective vest class 2",
-    "quantity": 120.0,
-    "unit_price": 227,
-    "amount": 27240.0
-   },
-   {
-    "item_code": "BSP-EARP",
-    "description": "Ear plugs corded (box of 100)",
-    "quantity": 12.0,
-    "unit_price": 1375,
-    "amount": 16500.0
-   },
-   {
-    "item_code": "BSP-HLMW",
-    "description": "Safety helmet ISI white ratchet",
+    "item_code": "TLI-BKR5",
+    "description": "Borosilicate beaker set (5 pcs)",
     "quantity": 20.0,
-    "unit_price": 332,
-    "amount": 6640.0
+    "unit_price": 1184,
+    "amount": 23680.0
    },
    {
-    "item_code": "BSP-SHS3",
-    "description": "Safety shoes S3 steel toe",
+    "item_code": "TLI-PIP3",
+    "description": "Micropipette set (3 pcs)",
     "quantity": 25.0,
-    "unit_price": 1086,
-    "amount": 27150.0
+    "unit_price": 15444,
+    "amount": 386100.0
+   },
+   {
+    "item_code": "TLI-BAL220",
+    "description": "Analytical balance 220 g / 0.1 mg",
+    "quantity": 4.0,
+    "unit_price": 88003,
+    "amount": 352012.0
    }
   ],
   "extra_charges": [],
-  "subtotal": 77530.0,
-  "tax_rate": 5.0,
-  "tax_amount": 3876.5,
-  "total": 81406.5,
-  "amount_in_words": "Rupees Eighty-One Thousand Four Hundred Six and Fifty Paise Only",
+  "subtotal": 761792.0,
+  "tax_rate": 12.0,
+  "tax_amount": 91415.04,
+  "total": 853207.04,
+  "amount_in_words": "Rupees Eight Lakh Fifty-Three Thousand Two Hundred Seven and Four Paise Only",
   "prices_include_tax": false,
   "bank": {
    "account_holder": null,
@@ -84,12 +77,12 @@
   }
  },
  "truth": {
-  "subtotal": 77530.0,
-  "tax_amount": 3876.5,
-  "total": 81406.5,
-  "vendor_id": "T16",
-  "po_id": "PO-50471",
-  "invoice_number": "RCPT-325"
+  "subtotal": 761792.0,
+  "tax_amount": 91415.04,
+  "total": 853207.04,
+  "vendor_id": "T04",
+  "po_id": "PO-50460",
+  "invoice_number": "RCPT-160"
  },
  "preconditions": [],
  "damage": {},

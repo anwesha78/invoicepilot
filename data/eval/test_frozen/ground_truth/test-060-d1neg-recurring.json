@@ -33,7 +33,7 @@
   "invoice_date": "2026-11-28",
   "due_date": null,
   "payment_terms": "Net 30",
-  "po_number": "PO-50125",
+  "po_number": "PO-50117",
   "currency": "INR",
   "billing_period": "Nov 2026",
   "line_items": [
@@ -65,7 +65,7 @@
   "tax_amount": 231.12,
   "total": 1515.12,
   "vendor_id": "T11",
-  "po_id": "PO-50125",
+  "po_id": "PO-50117",
   "invoice_number": "GHE-M0351"
  },
  "preconditions": [],

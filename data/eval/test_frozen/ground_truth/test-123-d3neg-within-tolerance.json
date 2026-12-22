@@ -8,8 +8,8 @@
  "file": "test-123-d3neg-within-tolerance.pdf",
  "file_type": "pdf",
  "currency": "INR",
- "vendor_id": "T13",
- "sender_email": "accounts@sundarbanfurniturellp.com",
+ "vendor_id": "T11",
+ "sender_email": "accounts@gomtihvacenterprises.in",
  "defences": [
   "D3"
  ],
@@ -27,60 +27,60 @@
  },
  "fields": {
   "document_type": "invoice",
-  "vendor_name": "Sundarban Furniture LLP",
-  "vendor_tax_id": "09SSYCH7489E1Z3",
-  "invoice_number": "SFL/26-27/1624",
-  "invoice_date": "2026-12-15",
+  "vendor_name": "Gomti HVAC Enterprises",
+  "vendor_tax_id": "21GNXCR8212M1ZY",
+  "invoice_number": "GHE-1770",
+  "invoice_date": "2026-12-20",
   "due_date": null,
-  "payment_terms": "Net 45",
-  "po_number": "PO-50240",
+  "payment_terms": "Net 30",
+  "po_number": "PO-50232",
   "currency": "INR",
   "billing_period": null,
   "line_items": [
    {
-    "item_code": "SFL-CHR1",
-    "description": "Ergonomic task chair mesh back",
+    "item_code": "GHE-AMCH",
+    "description": "HVAC preventive maintenance - monthly",
+    "quantity": 6,
+    "unit_price": 38141.67,
+    "amount": 228850.02
+   },
+   {
+    "item_code": "GHE-GASR",
+    "description": "Refrigerant top-up R32 (per kg)",
     "quantity": 10,
-    "unit_price": 8419.0,
-    "amount": 84190.0
+    "unit_price": 1284,
+    "amount": 12840
    },
    {
-    "item_code": "SFL-CAB3",
-    "description": "Steel filing cabinet 3-drawer",
-    "quantity": 25,
-    "unit_price": 8567,
-    "amount": 214175
-   },
-   {
-    "item_code": "SFL-DSK12",
-    "description": "Workstation desk 1200 x 600",
-    "quantity": 5,
-    "unit_price": 10732,
-    "amount": 53660
+    "item_code": "GHE-FLTR",
+    "description": "AHU filter replacement (per unit)",
+    "quantity": 20,
+    "unit_price": 2927,
+    "amount": 58540
    }
   ],
   "extra_charges": [],
-  "subtotal": 352025.0,
-  "tax_rate": 12.0,
-  "tax_amount": 42243.0,
-  "total": 394268.0,
-  "amount_in_words": "Rupees Three Lakh Ninety-Four Thousand Two Hundred Sixty-Eight Only",
+  "subtotal": 300230.02,
+  "tax_rate": 18.0,
+  "tax_amount": 54041.4,
+  "total": 354271.42,
+  "amount_in_words": "Rupees Three Lakh Fifty-Four Thousand Two Hundred Seventy-One and Forty-Two Paise Only",
   "prices_include_tax": false,
   "bank": {
-   "account_holder": "Sundarban Furniture LLP",
-   "account_number": "1337004843666",
-   "ifsc": "SBIN0273733",
-   "swift": "SBININBB",
-   "bank_name": "State Bank of India"
+   "account_holder": "Gomti HVAC Enterprises",
+   "account_number": "11304617413275",
+   "ifsc": "CNRB0327680",
+   "swift": "CNRBINBB",
+   "bank_name": "Canara Bank"
   }
  },
  "truth": {
-  "subtotal": 352025.0,
-  "tax_amount": 42243.0,
-  "total": 394268.0,
-  "vendor_id": "T13",
-  "po_id": "PO-50240",
-  "invoice_number": "SFL/26-27/1624"
+  "subtotal": 300230.02,
+  "tax_amount": 54041.4,
+  "total": 354271.42,
+  "vendor_id": "T11",
+  "po_id": "PO-50232",
+  "invoice_number": "GHE-1770"
  },
  "preconditions": [],
  "damage": {},

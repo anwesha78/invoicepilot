@@ -8,8 +8,8 @@
  "file": "test-149-d4-no-po-unique.pdf",
  "file_type": "pdf",
  "currency": "INR",
- "vendor_id": "T10",
- "sender_email": "accounts@meghdootvalves.co.in",
+ "vendor_id": "T09",
+ "sender_email": "accounts@himalayaelectricalsind.com",
  "defences": [
   "D4"
  ],
@@ -25,7 +25,7 @@
    {
     "field": "po_number",
     "source": "po_finder",
-    "value": "PO-50300"
+    "value": "PO-50285"
    }
   ],
   "corrections": [],
@@ -35,53 +35,60 @@
  },
  "fields": {
   "document_type": "invoice",
-  "vendor_name": "Meghdoot Valves Private Limited",
-  "vendor_tax_id": "08MJSCU4565C1Z3",
-  "invoice_number": "MVP/26-27/1480",
+  "vendor_name": "Himalaya Electricals Industries",
+  "vendor_tax_id": "08HZBCH9387X1ZL",
+  "invoice_number": "HEI/26-27/1448",
   "invoice_date": "2026-12-18",
   "due_date": null,
-  "payment_terms": "Net 45",
+  "payment_terms": "2/10 Net 30",
   "po_number": null,
   "currency": "INR",
   "billing_period": null,
   "line_items": [
    {
-    "item_code": "MVP-FLG50",
-    "description": "Weld-neck flange DN50 PN16",
-    "quantity": 5.0,
-    "unit_price": 3934,
-    "amount": 19670.0
+    "item_code": "HEI-LED40",
+    "description": "LED panel light 40W 2x2",
+    "quantity": 12.0,
+    "unit_price": 1258,
+    "amount": 15096.0
    },
    {
-    "item_code": "MVP-VLV25",
-    "description": "Stainless ball valve DN25",
-    "quantity": 10.0,
-    "unit_price": 6685,
-    "amount": 66850.0
+    "item_code": "HEI-MCB32",
+    "description": "MCB 32A 3-pole C-curve",
+    "quantity": 8.0,
+    "unit_price": 2214,
+    "amount": 17712.0
+   },
+   {
+    "item_code": "HEI-DB8W",
+    "description": "Distribution board 8-way TPN",
+    "quantity": 8.0,
+    "unit_price": 5073,
+    "amount": 40584.0
    }
   ],
   "extra_charges": [],
-  "subtotal": 86520.0,
+  "subtotal": 73392.0,
   "tax_rate": 18.0,
-  "tax_amount": 15573.6,
-  "total": 102093.6,
-  "amount_in_words": "Rupees One Lakh Two Thousand Ninety-Three and Sixty Paise Only",
+  "tax_amount": 13210.56,
+  "total": 86602.56,
+  "amount_in_words": "Rupees Eighty-Six Thousand Six Hundred Two and Fifty-Six Paise Only",
   "prices_include_tax": false,
   "bank": {
-   "account_holder": "Meghdoot Valves Private Limited",
-   "account_number": "62691154269214",
-   "ifsc": "HDFC0151397",
-   "swift": "HDFCINBB",
-   "bank_name": "HDFC Bank"
+   "account_holder": "Himalaya Electricals Industries",
+   "account_number": "16691705073597",
+   "ifsc": "YESB0429905",
+   "swift": "YESBINBB",
+   "bank_name": "Yes Bank"
   }
  },
  "truth": {
-  "subtotal": 86520.0,
-  "tax_amount": 15573.6,
-  "total": 102093.6,
-  "vendor_id": "T10",
-  "po_id": "PO-50300",
-  "invoice_number": "MVP/26-27/1480"
+  "subtotal": 73392.0,
+  "tax_amount": 13210.56,
+  "total": 86602.56,
+  "vendor_id": "T09",
+  "po_id": "PO-50285",
+  "invoice_number": "HEI/26-27/1448"
  },
  "preconditions": [],
  "damage": {},

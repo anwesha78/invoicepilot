@@ -31,20 +31,20 @@
   "document_type": "invoice",
   "vendor_name": "Blue Mesa Analytics Inc.",
   "vendor_tax_id": "76-5414006",
-  "invoice_number": "BM/26-27/1203",
+  "invoice_number": "INV-01166",
   "invoice_date": "2026-12-21",
   "due_date": null,
   "payment_terms": "Net 45",
-  "po_number": "PO-50119",
+  "po_number": "PO-50109",
   "currency": "USD",
   "billing_period": "Nov 2026",
   "line_items": [
    {
     "item_code": "BM-DSHM",
     "description": "Analytics dashboard subscription - monthly",
-    "quantity": 5.0,
+    "quantity": 10.0,
     "unit_price": 4285.6,
-    "amount": 21428.0
+    "amount": 42856.0
    },
    {
     "item_code": "BM-CONH",
@@ -55,10 +55,10 @@
    }
   ],
   "extra_charges": [],
-  "subtotal": 21814.66,
+  "subtotal": 43242.66,
   "tax_rate": 8.25,
-  "tax_amount": 1799.71,
-  "total": 23614.37,
+  "tax_amount": 3567.52,
+  "total": 46810.18,
   "amount_in_words": null,
   "prices_include_tax": false,
   "bank": {
@@ -70,23 +70,23 @@
   }
  },
  "truth": {
-  "subtotal": 21814.66,
-  "tax_amount": 1799.71,
-  "total": 23614.37,
+  "subtotal": 43242.66,
+  "tax_amount": 3567.52,
+  "total": 46810.18,
   "vendor_id": "TX3",
-  "po_id": "PO-50119",
-  "invoice_number": "BM/26-27/1203"
+  "po_id": "PO-50109",
+  "invoice_number": "INV-01166"
  },
  "preconditions": [
   {
    "type": "inflight",
    "vendor_id": "TX3",
-   "invoice_no": "BM/26-27/1203",
-   "invoice_no_norm": "BM26271203",
-   "amount": 23614.37,
+   "invoice_no": "INV-01166",
+   "invoice_no_norm": "1166",
+   "amount": 46810.18,
    "currency": "USD",
-   "po_id": "PO-50119",
-   "fingerprint": "3284e12ab0619e3227cab531",
+   "po_id": "PO-50109",
+   "fingerprint": "bf52982cc74955d6b54812c0",
    "submitted": "earlier today via email"
   }
  ],

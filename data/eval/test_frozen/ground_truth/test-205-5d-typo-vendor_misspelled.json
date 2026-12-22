@@ -8,8 +8,8 @@
  "file": "test-205-5d-typo-vendor_misspelled.pdf",
  "file_type": "pdf",
  "currency": "INR",
- "vendor_id": "T15",
- "sender_email": "accounts@nandipackagingtraders.in",
+ "vendor_id": "T03",
+ "sender_email": "accounts@saraswatipackagingente.in",
  "defences": [
   "D4"
  ],
@@ -27,8 +27,8 @@
   "corrections": [
    {
     "field": "vendor_name",
-    "from": "Nendi Packaging Traders",
-    "to": "Nandi Packaging Traders"
+    "from": "Seraswati Packaging Enterprises",
+    "to": "Saraswati Packaging Enterprises"
    }
   ],
   "vendor_request": [],
@@ -37,60 +37,60 @@
  },
  "fields": {
   "document_type": "invoice",
-  "vendor_name": "Nendi Packaging Traders",
-  "vendor_tax_id": "07NAYCM9815C1ZM",
-  "invoice_number": "NPT-1648",
-  "invoice_date": "2026-12-17",
+  "vendor_name": "Seraswati Packaging Enterprises",
+  "vendor_tax_id": "29SDQCG3808A1ZY",
+  "invoice_number": "SPE1140",
+  "invoice_date": "2026-12-19",
   "due_date": null,
-  "payment_terms": "Net 30",
-  "po_number": "PO-50411",
+  "payment_terms": "Net 15",
+  "po_number": "PO-50401",
   "currency": "INR",
   "billing_period": null,
   "line_items": [
    {
-    "item_code": "NPT-ST16",
-    "description": "PP strapping roll 16 mm",
-    "quantity": 60.0,
-    "unit_price": 585,
-    "amount": 35100.0
-   },
-   {
-    "item_code": "NPT-TP48",
+    "item_code": "SPE-TP48",
     "description": "BOPP tape 48 mm x 65 m",
-    "quantity": 100.0,
-    "unit_price": 86.39,
-    "amount": 8639.0
+    "quantity": 500.0,
+    "unit_price": 64.27,
+    "amount": 32135.0
    },
    {
-    "item_code": "NPT-SW50",
-    "description": "Stretch wrap film 500 mm roll",
-    "quantity": 50.0,
-    "unit_price": 791,
-    "amount": 39550.0
+    "item_code": "SPE-CB5P",
+    "description": "Corrugated box 5-ply 18x12x12 in",
+    "quantity": 100.0,
+    "unit_price": 41.48,
+    "amount": 4148.0
+   },
+   {
+    "item_code": "SPE-BW01",
+    "description": "Bubble wrap roll 1 m x 100 m",
+    "quantity": 8.0,
+    "unit_price": 1742,
+    "amount": 13936.0
    }
   ],
   "extra_charges": [],
-  "subtotal": 83289.0,
+  "subtotal": 50219.0,
   "tax_rate": 18.0,
-  "tax_amount": 14992.02,
-  "total": 98281.02,
+  "tax_amount": 9039.42,
+  "total": 59258.42,
   "amount_in_words": null,
   "prices_include_tax": false,
   "bank": {
-   "account_holder": "Nandi Packaging Traders",
-   "account_number": "10465578724164",
-   "ifsc": "CNRB0478055",
-   "swift": "CNRBINBB",
-   "bank_name": "Canara Bank"
+   "account_holder": "Saraswati Packaging Enterprises",
+   "account_number": "27019263910088",
+   "ifsc": "PUNB0565132",
+   "swift": "PUNBINBB",
+   "bank_name": "Punjab National Bank"
   }
  },
  "truth": {
-  "subtotal": 83289.0,
-  "tax_amount": 14992.02,
-  "total": 98281.02,
-  "vendor_id": "T15",
-  "po_id": "PO-50411",
-  "invoice_number": "NPT-1648"
+  "subtotal": 50219.0,
+  "tax_amount": 9039.42,
+  "total": 59258.42,
+  "vendor_id": "T03",
+  "po_id": "PO-50401",
+  "invoice_number": "SPE1140"
  },
  "preconditions": [],
  "damage": {},

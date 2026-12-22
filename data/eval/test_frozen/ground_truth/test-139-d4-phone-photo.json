@@ -8,8 +8,8 @@
  "file": "test-139-d4-phone-photo.jpg",
  "file_type": "jpg",
  "currency": "USD",
- "vendor_id": "TX3",
- "sender_email": "accounts@bluemesaanalyticsinc.com",
+ "vendor_id": "TX6",
+ "sender_email": "accounts@prairielineanalyticsin.com",
  "defences": [
   "D4"
  ],
@@ -29,53 +29,53 @@
  },
  "fields": {
   "document_type": "invoice",
-  "vendor_name": "Blue Mesa Analytics Inc.",
-  "vendor_tax_id": "76-5414006",
-  "invoice_number": "BM/26-27/1222",
-  "invoice_date": "2026-12-18",
+  "vendor_name": "Prairie Line Analytics Inc.",
+  "vendor_tax_id": "81-2075907",
+  "invoice_number": "INV-01184",
+  "invoice_date": "2026-12-16",
   "due_date": null,
-  "payment_terms": "Net 45",
-  "po_number": "PO-50282",
+  "payment_terms": "Net 30",
+  "po_number": "PO-50269",
   "currency": "USD",
   "billing_period": null,
   "line_items": [
    {
-    "item_code": "BM-CONH",
+    "item_code": "PL-CONH",
     "description": "Data consulting (per hour)",
-    "quantity": 12.0,
-    "unit_price": 193.33,
-    "amount": 2319.96
+    "quantity": 5.0,
+    "unit_price": 189.74,
+    "amount": 948.7
    },
    {
-    "item_code": "BM-DSHM",
+    "item_code": "PL-DSHM",
     "description": "Analytics dashboard subscription - monthly",
-    "quantity": 10.0,
-    "unit_price": 4285.6,
-    "amount": 42856.0
+    "quantity": 4.0,
+    "unit_price": 4819.7,
+    "amount": 19278.8
    }
   ],
   "extra_charges": [],
-  "subtotal": 45175.96,
+  "subtotal": 20227.5,
   "tax_rate": 8.25,
-  "tax_amount": 3727.02,
-  "total": 48902.98,
+  "tax_amount": 1668.77,
+  "total": 21896.27,
   "amount_in_words": null,
   "prices_include_tax": false,
   "bank": {
-   "account_holder": "Blue Mesa Analytics Inc.",
-   "account_number": "63945299353",
+   "account_holder": "Prairie Line Analytics Inc.",
+   "account_number": "329306819962",
    "ifsc": null,
-   "swift": "CITIUS33XXX",
-   "bank_name": "Citibank N.A."
+   "swift": "BOFAUS3NXXX",
+   "bank_name": "Bank of America"
   }
  },
  "truth": {
-  "subtotal": 45175.96,
-  "tax_amount": 3727.02,
-  "total": 48902.98,
-  "vendor_id": "TX3",
-  "po_id": "PO-50282",
-  "invoice_number": "BM/26-27/1222"
+  "subtotal": 20227.5,
+  "tax_amount": 1668.77,
+  "total": 21896.27,
+  "vendor_id": "TX6",
+  "po_id": "PO-50269",
+  "invoice_number": "INV-01184"
  },
  "preconditions": [],
  "damage": {},

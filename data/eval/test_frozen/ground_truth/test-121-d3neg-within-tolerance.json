@@ -8,8 +8,8 @@
  "file": "test-121-d3neg-within-tolerance.pdf",
  "file_type": "pdf",
  "currency": "INR",
- "vendor_id": "T16",
- "sender_email": "accounts@brahmaputrasafety.in",
+ "vendor_id": "T08",
+ "sender_email": "accounts@vasudhatooling.in",
  "defences": [
   "D3"
  ],
@@ -27,60 +27,60 @@
  },
  "fields": {
   "document_type": "invoice",
-  "vendor_name": "Brahmaputra Safety Private Limited",
-  "vendor_tax_id": "24BJPCX8986X1ZW",
-  "invoice_number": "1345",
+  "vendor_name": "Vasudha Tooling Pvt Ltd",
+  "vendor_tax_id": "19VBNCL4865B1ZL",
+  "invoice_number": "VTP1695",
   "invoice_date": "2026-12-17",
   "due_date": null,
-  "payment_terms": "Net 45",
-  "po_number": "PO-50238",
+  "payment_terms": "Net 30",
+  "po_number": "PO-50227",
   "currency": "INR",
   "billing_period": null,
   "line_items": [
    {
-    "item_code": "BSP-HLMW",
-    "description": "Safety helmet ISI white ratchet",
-    "quantity": 20,
-    "unit_price": 336.98,
-    "amount": 6739.6
+    "item_code": "VTP-TAPM8",
+    "description": "Machine tap M8 (set of 3)",
+    "quantity": 25,
+    "unit_price": 1567.0,
+    "amount": 39175.0
    },
    {
-    "item_code": "BSP-VSTR",
-    "description": "Reflective vest class 2",
-    "quantity": 40,
-    "unit_price": 227,
-    "amount": 9080
+    "item_code": "VTP-DRL10",
+    "description": "Carbide drill 10 mm",
+    "quantity": 25,
+    "unit_price": 2873,
+    "amount": 71825
    },
    {
-    "item_code": "BSP-SHS3",
-    "description": "Safety shoes S3 steel toe",
+    "item_code": "VTP-INS4",
+    "description": "Turning insert CNMG (box of 10)",
     "quantity": 10,
-    "unit_price": 1086,
-    "amount": 10860
+    "unit_price": 4589,
+    "amount": 45890
    }
   ],
   "extra_charges": [],
-  "subtotal": 26679.6,
-  "tax_rate": 5.0,
-  "tax_amount": 1333.98,
-  "total": 28013.58,
+  "subtotal": 156890.0,
+  "tax_rate": 18.0,
+  "tax_amount": 28240.2,
+  "total": 185130.2,
   "amount_in_words": null,
   "prices_include_tax": false,
   "bank": {
-   "account_holder": "Brahmaputra Safety Private Limited",
-   "account_number": "43785690183740",
-   "ifsc": "ICIC0185514",
-   "swift": "ICICINBB",
-   "bank_name": "ICICI Bank"
+   "account_holder": "Vasudha Tooling Pvt Ltd",
+   "account_number": "188469467856",
+   "ifsc": "SBIN0652802",
+   "swift": "SBININBB",
+   "bank_name": "State Bank of India"
   }
  },
  "truth": {
-  "subtotal": 26679.6,
-  "tax_amount": 1333.98,
-  "total": 28013.58,
-  "vendor_id": "T16",
-  "po_id": "PO-50238",
-  "invoice_number": "1345"
+  "subtotal": 156890.0,
+  "tax_amount": 28240.2,
+  "total": 185130.2,
+  "vendor_id": "T08",
+  "po_id": "PO-50227",
+  "invoice_number": "VTP1695"
  },
  "preconditions": [],
  "damage": {},

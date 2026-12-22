@@ -8,8 +8,8 @@
  "file": "test-181-5a-missing-invoice_date.png",
  "file_type": "png",
  "currency": "INR",
- "vendor_id": "T01",
- "sender_email": "accounts@amrititservices.co.in",
+ "vendor_id": "T05",
+ "sender_email": "accounts@nilgiriutilitiesenterp.in",
  "defences": [
   "D4"
  ],
@@ -33,67 +33,53 @@
  },
  "fields": {
   "document_type": "invoice",
-  "vendor_name": "Amrit IT Services Pvt Ltd",
-  "vendor_tax_id": "29APGCF2827V1ZU",
-  "invoice_number": "1455",
+  "vendor_name": "Nilgiri Utilities Enterprises",
+  "vendor_tax_id": "29NAJCD8699W1ZJ",
+  "invoice_number": "NUE/26-27/1436",
   "invoice_date": null,
   "due_date": null,
   "payment_terms": "Net 30",
-  "po_number": "PO-50362",
+  "po_number": "PO-50356",
   "currency": "INR",
   "billing_period": null,
   "line_items": [
    {
-    "item_code": "AIS-AMCM",
-    "description": "IT support AMC - monthly fee (50 seats)",
-    "quantity": 4.0,
-    "unit_price": 64791,
-    "amount": 259164.0
-   },
-   {
-    "item_code": "AIS-LAPR",
-    "description": "Laptop refurbishment service",
-    "quantity": 10.0,
-    "unit_price": 3804,
-    "amount": 38040.0
-   },
-   {
-    "item_code": "AIS-BKUP",
-    "description": "Managed backup per TB-month",
-    "quantity": 12.0,
-    "unit_price": 2328,
-    "amount": 27936.0
-   },
-   {
-    "item_code": "AIS-NETA",
-    "description": "Network audit (per site)",
+    "item_code": "NUE-BBND",
+    "description": "Leased line 200 Mbps - monthly rental",
     "quantity": 5.0,
-    "unit_price": 32632,
-    "amount": 163160.0
+    "unit_price": 32954,
+    "amount": 164770.0
+   },
+   {
+    "item_code": "NUE-PWR",
+    "description": "Electricity supply - HT connection (per kWh)",
+    "quantity": 500.0,
+    "unit_price": 9.65,
+    "amount": 4825.0
    }
   ],
   "extra_charges": [],
-  "subtotal": 488300.0,
+  "subtotal": 169595.0,
   "tax_rate": 18.0,
-  "tax_amount": 87894.0,
-  "total": 576194.0,
+  "tax_amount": 30527.1,
+  "total": 200122.1,
   "amount_in_words": null,
   "prices_include_tax": false,
   "bank": {
-   "account_holder": "Amrit IT Services Pvt Ltd",
-   "account_number": "47222716118644",
-   "ifsc": "KKBK0370963",
-   "swift": "KKBKINBB",
-   "bank_name": "Kotak Mahindra Bank"
+   "account_holder": "Nilgiri Utilities Enterprises",
+   "account_number": "25491134343416",
+   "ifsc": "ICIC0140141",
+   "swift": "ICICINBB",
+   "bank_name": "ICICI Bank"
   }
  },
  "truth": {
-  "subtotal": 488300.0,
-  "tax_amount": 87894.0,
-  "total": 576194.0,
-  "vendor_id": "T01",
-  "po_id": "PO-50362",
-  "invoice_number": "1455"
+  "subtotal": 169595.0,
+  "tax_amount": 30527.1,
+  "total": 200122.1,
+  "vendor_id": "T05",
+  "po_id": "PO-50356",
+  "invoice_number": "NUE/26-27/1436"
  },
  "preconditions": [],
  "damage": {},

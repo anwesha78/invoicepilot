@@ -8,8 +8,8 @@
  "file": "test-212-5f-words-vs-digits.pdf",
  "file_type": "pdf",
  "currency": "INR",
- "vendor_id": "T18",
- "sender_email": "accounts@ellorafasteners.co.in",
+ "vendor_id": "T09",
+ "sender_email": "accounts@himalayaelectricalsind.com",
  "defences": [
   "D4"
  ],
@@ -33,53 +33,60 @@
  },
  "fields": {
   "document_type": "invoice",
-  "vendor_name": "Ellora Fasteners Pvt Ltd",
-  "vendor_tax_id": "06EEDCK4843Y1Z9",
-  "invoice_number": "1451",
-  "invoice_date": "2026-12-15",
+  "vendor_name": "Himalaya Electricals Industries",
+  "vendor_tax_id": "08HZBCH9387X1ZL",
+  "invoice_number": "HEI/26-27/1462",
+  "invoice_date": "2026-12-19",
   "due_date": null,
-  "payment_terms": "Net 45",
-  "po_number": "PO-50425",
+  "payment_terms": "2/10 Net 30",
+  "po_number": "PO-50414",
   "currency": "INR",
   "billing_period": null,
   "line_items": [
    {
-    "item_code": "EFP-NT12",
-    "description": "Hex nut M12 grade 8 (box of 100)",
-    "quantity": 100.0,
-    "unit_price": 556,
-    "amount": 55600.0
+    "item_code": "HEI-DB8W",
+    "description": "Distribution board 8-way TPN",
+    "quantity": 12.0,
+    "unit_price": 5073,
+    "amount": 60876.0
    },
    {
-    "item_code": "EFP-WS12",
-    "description": "Flat washer 12 mm (box of 200)",
-    "quantity": 20.0,
-    "unit_price": 413,
-    "amount": 8260.0
+    "item_code": "HEI-LED40",
+    "description": "LED panel light 40W 2x2",
+    "quantity": 8.0,
+    "unit_price": 1258,
+    "amount": 10064.0
+   },
+   {
+    "item_code": "HEI-MCB32",
+    "description": "MCB 32A 3-pole C-curve",
+    "quantity": 12.0,
+    "unit_price": 2214,
+    "amount": 26568.0
    }
   ],
   "extra_charges": [],
-  "subtotal": 63860.0,
+  "subtotal": 97508.0,
   "tax_rate": 18.0,
-  "tax_amount": 11494.8,
-  "total": 75354.8,
-  "amount_in_words": "Rupees Seven Lakh Fifty-Three Thousand Five Hundred Forty-Eight Only",
+  "tax_amount": 17551.44,
+  "total": 115059.44,
+  "amount_in_words": "Rupees Eleven Lakh Fifty Thousand Five Hundred Ninety-Four and Forty Paise Only",
   "prices_include_tax": false,
   "bank": {
-   "account_holder": "Ellora Fasteners Pvt Ltd",
-   "account_number": "95234834977836",
-   "ifsc": "SBIN0511729",
-   "swift": "SBININBB",
-   "bank_name": "State Bank of India"
+   "account_holder": "Himalaya Electricals Industries",
+   "account_number": "16691705073597",
+   "ifsc": "YESB0429905",
+   "swift": "YESBINBB",
+   "bank_name": "Yes Bank"
   }
  },
  "truth": {
-  "subtotal": 63860.0,
-  "tax_amount": 11494.8,
-  "total": 75354.8,
-  "vendor_id": "T18",
-  "po_id": "PO-50425",
-  "invoice_number": "1451"
+  "subtotal": 97508.0,
+  "tax_amount": 17551.44,
+  "total": 115059.44,
+  "vendor_id": "T09",
+  "po_id": "PO-50414",
+  "invoice_number": "HEI/26-27/1462"
  },
  "preconditions": [],
  "damage": {},

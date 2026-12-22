@@ -33,42 +33,42 @@
   "document_type": "invoice",
   "vendor_name": "Vasudha Tooling Pvt Ltd",
   "vendor_tax_id": "19VBNCL4865B1ZL",
-  "invoice_number": "VTP1689",
-  "invoice_date": "2026-12-18",
+  "invoice_number": "VTP-1713",
+  "invoice_date": "2026-12-15",
   "due_date": null,
   "payment_terms": "Net 30",
-  "po_number": "PO-50451",
+  "po_number": "PO-50442",
   "currency": "INR",
   "billing_period": null,
   "line_items": [
-   {
-    "item_code": "VTP-TAPM8",
-    "description": "Machine tap M8 (set of 3)",
-    "quantity": 20.0,
-    "unit_price": 1551,
-    "amount": 31020.0
-   },
-   {
-    "item_code": "VTP-DRL10",
-    "description": "Carbide drill 10 mm",
-    "quantity": 12.0,
-    "unit_price": 2873,
-    "amount": 34476.0
-   },
    {
     "item_code": "VTP-INS4",
     "description": "Turning insert CNMG (box of 10)",
     "quantity": 12.0,
     "unit_price": 4589,
     "amount": 55068.0
+   },
+   {
+    "item_code": "VTP-TAPM8",
+    "description": "Machine tap M8 (set of 3)",
+    "quantity": 5.0,
+    "unit_price": 1551,
+    "amount": 7755.0
+   },
+   {
+    "item_code": "VTP-DRL10",
+    "description": "Carbide drill 10 mm",
+    "quantity": 25.0,
+    "unit_price": 2873,
+    "amount": 71825.0
    }
   ],
   "extra_charges": [],
-  "subtotal": 120564.0,
+  "subtotal": 134648.0,
   "tax_rate": 18.0,
-  "tax_amount": 21701.52,
-  "total": 142265.52,
-  "amount_in_words": "Rupees One Lakh Forty-Two Thousand Two Hundred Sixty-Five and Fifty-Two Paise Only",
+  "tax_amount": 24236.64,
+  "total": 158884.64,
+  "amount_in_words": "Rupees One Lakh Fifty-Eight Thousand Eight Hundred Eighty-Four and Sixty-Four Paise Only",
   "prices_include_tax": false,
   "bank": {
    "account_holder": "Vasudha Tooling Pvt Ltd",
@@ -79,12 +79,12 @@
   }
  },
  "truth": {
-  "subtotal": 120564.0,
-  "tax_amount": 21701.52,
-  "total": 142265.52,
+  "subtotal": 134648.0,
+  "tax_amount": 24236.64,
+  "total": 158884.64,
   "vendor_id": "T08",
-  "po_id": "PO-50451",
-  "invoice_number": "VTP1689"
+  "po_id": "PO-50442",
+  "invoice_number": "VTP-1713"
  },
  "preconditions": [],
  "damage": {},

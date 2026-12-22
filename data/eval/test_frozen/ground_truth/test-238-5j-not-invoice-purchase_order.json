@@ -31,34 +31,34 @@
   "document_type": "purchase_order",
   "vendor_name": "Blue Mesa Analytics Inc.",
   "vendor_tax_id": "76-5414006",
-  "invoice_number": "PO-V-575",
-  "invoice_date": "2026-12-17",
+  "invoice_number": "PO-V-993",
+  "invoice_date": "2026-12-18",
   "due_date": null,
   "payment_terms": "Net 45",
-  "po_number": "PO-50476",
+  "po_number": "PO-50465",
   "currency": "USD",
   "billing_period": null,
   "line_items": [
    {
-    "item_code": "BM-DSHM",
-    "description": "Analytics dashboard subscription - monthly",
-    "quantity": 10.0,
-    "unit_price": 4285.6,
-    "amount": 42856.0
-   },
-   {
     "item_code": "BM-CONH",
     "description": "Data consulting (per hour)",
-    "quantity": 4.0,
+    "quantity": 20.0,
     "unit_price": 193.33,
-    "amount": 773.32
+    "amount": 3866.6
+   },
+   {
+    "item_code": "BM-DSHM",
+    "description": "Analytics dashboard subscription - monthly",
+    "quantity": 5.0,
+    "unit_price": 4285.6,
+    "amount": 21428.0
    }
   ],
   "extra_charges": [],
-  "subtotal": 43629.32,
+  "subtotal": 25294.6,
   "tax_rate": 8.25,
-  "tax_amount": 3599.42,
-  "total": 47228.74,
+  "tax_amount": 2086.8,
+  "total": 27381.4,
   "amount_in_words": null,
   "prices_include_tax": false,
   "bank": {
@@ -70,12 +70,12 @@
   }
  },
  "truth": {
-  "subtotal": 43629.32,
-  "tax_amount": 3599.42,
-  "total": 47228.74,
+  "subtotal": 25294.6,
+  "tax_amount": 2086.8,
+  "total": 27381.4,
   "vendor_id": "TX3",
-  "po_id": "PO-50476",
-  "invoice_number": "PO-V-575"
+  "po_id": "PO-50465",
+  "invoice_number": "PO-V-993"
  },
  "preconditions": [],
  "damage": {},

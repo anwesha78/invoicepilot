@@ -25,33 +25,33 @@
   "corrections": [],
   "vendor_request": [],
   "children": [],
-  "payable": 455758.48
+  "payable": 377448.96
  },
  "fields": {
   "document_type": "invoice",
   "vendor_name": "Arnav Sethi Design Studio",
   "vendor_tax_id": "32AJVCL1745T1Z3",
-  "invoice_number": "ASD-1807",
+  "invoice_number": "ASD-1809",
   "invoice_date": "2026-12-19",
   "due_date": null,
   "payment_terms": "Net 15",
-  "po_number": "PO-50210",
+  "po_number": "PO-50204",
   "currency": "INR",
   "billing_period": null,
   "line_items": [
    {
-    "item_code": "ASD-LAPR",
-    "description": "Laptop refurbishment service",
-    "quantity": 5,
-    "unit_price": 3512,
-    "amount": 17560
-   },
-   {
     "item_code": "ASD-NETA",
     "description": "Network audit (per site)",
-    "quantity": 6,
-    "unit_price": 31546.66,
-    "amount": 189279.96
+    "quantity": 2,
+    "unit_price": 29761,
+    "amount": 59522
+   },
+   {
+    "item_code": "ASD-LAPR",
+    "description": "Laptop refurbishment service",
+    "quantity": 20,
+    "unit_price": 3722.72,
+    "amount": 74454.4
    },
    {
     "item_code": "ASD-AMCM",
@@ -62,10 +62,10 @@
    }
   ],
   "extra_charges": [],
-  "subtotal": 396949.96,
+  "subtotal": 324086.4,
   "tax_rate": 18.0,
-  "tax_amount": 71450.99,
-  "total": 468400.95,
+  "tax_amount": 58335.55,
+  "total": 382421.95,
   "amount_in_words": null,
   "prices_include_tax": false,
   "bank": {
@@ -77,12 +77,12 @@
   }
  },
  "truth": {
-  "subtotal": 396949.96,
-  "tax_amount": 71450.99,
-  "total": 468400.95,
+  "subtotal": 324086.4,
+  "tax_amount": 58335.55,
+  "total": 382421.95,
   "vendor_id": "TF2",
-  "po_id": "PO-50210",
-  "invoice_number": "ASD-1807"
+  "po_id": "PO-50204",
+  "invoice_number": "ASD-1809"
  },
  "preconditions": [],
  "damage": {},

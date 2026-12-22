@@ -32,7 +32,7 @@ C-TX3,vendor,"Accounts team, Blue Mesa Analytics Inc.",vendor.tx3,+1 127 2446171
 C-TX4,vendor,"Accounts team, Tamsin & Hale Valves Ltd",vendor.tx4,+44 463 7412432,TX4
 C-TX5,vendor,"Accounts team, Maasbrug Electronics B.V.",vendor.tx5,+31 635 4885720,TX5
 C-TX6,vendor,"Accounts team, Prairie Line Analytics Inc.",vendor.tx6,+1 746 1682929,TX6
-C-TX5D,vendor,"Accounts team, Maasbrug Electronics B.V. (Unit 2)",vendor.tx5d,+31 635 4885720,TX5D
+C-TX1D,vendor,"Accounts team, Harzfeld Maschinenbau GmbH (Unit 2)",vendor.tx1d,+49 343 3899463,TX1D
 C-TX3D,vendor,"Accounts team, Blue Mesa Analytics Inc. (Unit 2)",vendor.tx3d,+1 127 2446171,TX3D
 C-D01,vendor,"Accounts team, Mahanadi Logistics Industries",vendor.d01,+91 70896 70808,D01
 C-D02,vendor,"Accounts team, Tirupati HVAC Ltd",vendor.d02,+91 82210 48129,D02
@@ -52,7 +52,7 @@ C-DX1,vendor,"Accounts team, Nordhafen Maschinenbau GmbH",vendor.dx1,+49 259 481
 C-DX2,vendor,"Accounts team, Bellecour Electronics SAS",vendor.dx2,+33 235 2478817,DX2
 C-DX3,vendor,"Accounts team, Harbor Point Analytics Inc.",vendor.dx3,+1 614 4171016,DX3
 C-DX4,vendor,"Accounts team, Ashby Crane Valves Ltd",vendor.dx4,+44 964 4359989,DX4
-C-D14D,vendor,"Accounts team, Deccan Fasteners Industries (Unit 2)",vendor.d14d,+91 76411 28500,D14D
+C-D04D,vendor,"Accounts team, Pamba Fasteners LLP (Unit 2)",vendor.d04d,+91 78109 89997,D04D
 C-M01,vendor,"Accounts team, Aravalli Electronics Industries",vendor.m01,+91 94797 42193,M01
 C-M02,vendor,"Accounts team, Garuda Fasteners Traders",vendor.m02,+91 95424 10398,M02
 C-M03,vendor,"Accounts team, Brahmaputra Packaging Enterprises",vendor.m03,+91 99847 46926,M03

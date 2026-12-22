@@ -8,8 +8,8 @@
  "file": "test-136-d4-blurry-mild.jpg",
  "file_type": "jpg",
  "currency": "INR",
- "vendor_id": "T04",
- "sender_email": "accounts@tungabhadralabinstrume.com",
+ "vendor_id": "T10",
+ "sender_email": "accounts@meghdootvalves.co.in",
  "defences": [
   "D4"
  ],
@@ -29,67 +29,53 @@
  },
  "fields": {
   "document_type": "invoice",
-  "vendor_name": "Tungabhadra Lab Instruments Industries",
-  "vendor_tax_id": "23TZRCS2079X1Z7",
-  "invoice_number": "TLI/26-27/1319",
-  "invoice_date": "2026-12-19",
+  "vendor_name": "Meghdoot Valves Private Limited",
+  "vendor_tax_id": "08MJSCU4565C1Z3",
+  "invoice_number": "MVP1451",
+  "invoice_date": "2026-12-20",
   "due_date": null,
-  "payment_terms": "Net 30",
-  "po_number": "PO-50273",
+  "payment_terms": "Net 45",
+  "po_number": "PO-50261",
   "currency": "INR",
   "billing_period": null,
   "line_items": [
    {
-    "item_code": "TLI-PIP3",
-    "description": "Micropipette set (3 pcs)",
-    "quantity": 5.0,
-    "unit_price": 15444,
-    "amount": 77220.0
+    "item_code": "MVP-VLV25",
+    "description": "Stainless ball valve DN25",
+    "quantity": 20.0,
+    "unit_price": 6685,
+    "amount": 133700.0
    },
    {
-    "item_code": "TLI-BAL220",
-    "description": "Analytical balance 220 g / 0.1 mg",
-    "quantity": 5.0,
-    "unit_price": 88003,
-    "amount": 440015.0
-   },
-   {
-    "item_code": "TLI-BKR5",
-    "description": "Borosilicate beaker set (5 pcs)",
-    "quantity": 10.0,
-    "unit_price": 1184,
-    "amount": 11840.0
-   },
-   {
-    "item_code": "TLI-PHM1",
-    "description": "Benchtop pH meter with probe",
-    "quantity": 10.0,
-    "unit_price": 16873,
-    "amount": 168730.0
+    "item_code": "MVP-FLG50",
+    "description": "Weld-neck flange DN50 PN16",
+    "quantity": 12.0,
+    "unit_price": 3934,
+    "amount": 47208.0
    }
   ],
   "extra_charges": [],
-  "subtotal": 697805.0,
-  "tax_rate": 12.0,
-  "tax_amount": 83736.6,
-  "total": 781541.6,
-  "amount_in_words": "Rupees Seven Lakh Eighty-One Thousand Five Hundred Forty-One and Sixty Paise Only",
+  "subtotal": 180908.0,
+  "tax_rate": 18.0,
+  "tax_amount": 32563.44,
+  "total": 213471.44,
+  "amount_in_words": "Rupees Two Lakh Thirteen Thousand Four Hundred Seventy-One and Forty-Four Paise Only",
   "prices_include_tax": false,
   "bank": {
-   "account_holder": "Tungabhadra Lab Instruments Industries",
-   "account_number": "2660313679382",
-   "ifsc": "KKBK0295906",
-   "swift": "KKBKINBB",
-   "bank_name": "Kotak Mahindra Bank"
+   "account_holder": "Meghdoot Valves Private Limited",
+   "account_number": "62691154269214",
+   "ifsc": "HDFC0151397",
+   "swift": "HDFCINBB",
+   "bank_name": "HDFC Bank"
   }
  },
  "truth": {
-  "subtotal": 697805.0,
-  "tax_amount": 83736.6,
-  "total": 781541.6,
-  "vendor_id": "T04",
-  "po_id": "PO-50273",
-  "invoice_number": "TLI/26-27/1319"
+  "subtotal": 180908.0,
+  "tax_amount": 32563.44,
+  "total": 213471.44,
+  "vendor_id": "T10",
+  "po_id": "PO-50261",
+  "invoice_number": "MVP1451"
  },
  "preconditions": [],
  "damage": {},

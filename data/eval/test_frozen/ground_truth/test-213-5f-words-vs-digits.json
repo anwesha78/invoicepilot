@@ -35,35 +35,35 @@
   "document_type": "invoice",
   "vendor_name": "Saraswati Packaging Enterprises",
   "vendor_tax_id": "29SDQCG3808A1ZY",
-  "invoice_number": "INV-01140",
-  "invoice_date": "2026-12-17",
+  "invoice_number": "SPE1142",
+  "invoice_date": "2026-12-20",
   "due_date": null,
   "payment_terms": "Net 15",
-  "po_number": "PO-50428",
+  "po_number": "PO-50416",
   "currency": "INR",
   "billing_period": null,
   "line_items": [
    {
-    "item_code": "SPE-BW01",
-    "description": "Bubble wrap roll 1 m x 100 m",
-    "quantity": 25.0,
-    "unit_price": 1742,
-    "amount": 43550.0
+    "item_code": "SPE-ST16",
+    "description": "PP strapping roll 16 mm",
+    "quantity": 40.0,
+    "unit_price": 588,
+    "amount": 23520.0
    },
    {
-    "item_code": "SPE-CB5P",
-    "description": "Corrugated box 5-ply 18x12x12 in",
-    "quantity": 100.0,
-    "unit_price": 41.48,
-    "amount": 4148.0
+    "item_code": "SPE-TP48",
+    "description": "BOPP tape 48 mm x 65 m",
+    "quantity": 200.0,
+    "unit_price": 64.27,
+    "amount": 12854.0
    }
   ],
   "extra_charges": [],
-  "subtotal": 47698.0,
+  "subtotal": 36374.0,
   "tax_rate": 18.0,
-  "tax_amount": 8585.64,
-  "total": 56283.64,
-  "amount_in_words": "Rupees Five Thousand Six Hundred Twenty-Eight and Thirty-Six Paise Only",
+  "tax_amount": 6547.32,
+  "total": 42921.32,
+  "amount_in_words": "Rupees Four Thousand Two Hundred Ninety-Two and Thirteen Paise Only",
   "prices_include_tax": false,
   "bank": {
    "account_holder": "Saraswati Packaging Enterprises",
@@ -74,12 +74,12 @@
   }
  },
  "truth": {
-  "subtotal": 47698.0,
-  "tax_amount": 8585.64,
-  "total": 56283.64,
+  "subtotal": 36374.0,
+  "tax_amount": 6547.32,
+  "total": 42921.32,
   "vendor_id": "T03",
-  "po_id": "PO-50428",
-  "invoice_number": "INV-01140"
+  "po_id": "PO-50416",
+  "invoice_number": "SPE1142"
  },
  "preconditions": [],
  "damage": {},

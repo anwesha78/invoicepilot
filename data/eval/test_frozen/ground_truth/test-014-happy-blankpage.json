@@ -8,8 +8,8 @@
  "file": "test-014-happy-blankpage.pdf",
  "file_type": "pdf",
  "currency": "INR",
- "vendor_id": "T03",
- "sender_email": "accounts@saraswatipackagingente.in",
+ "vendor_id": "T07",
+ "sender_email": "accounts@yamunafacility.in",
  "defences": [],
  "defects": [],
  "hard_negative": false,
@@ -25,9 +25,9 @@
  },
  "fields": {
   "document_type": "invoice",
-  "vendor_name": "Saraswati Packaging Enterprises",
-  "vendor_tax_id": "29SDQCG3808A1ZY",
-  "invoice_number": "1121",
+  "vendor_name": "Yamuna Facility Pvt Ltd",
+  "vendor_tax_id": "23YVTCX6932J1ZT",
+  "invoice_number": "1320",
   "invoice_date": "2026-12-17",
   "due_date": null,
   "payment_terms": "Net 15",
@@ -36,49 +36,49 @@
   "billing_period": null,
   "line_items": [
    {
-    "item_code": "SPE-CB5P",
-    "description": "Corrugated box 5-ply 18x12x12 in",
-    "quantity": 100.0,
-    "unit_price": 41.48,
-    "amount": 4148.0
+    "item_code": "YFP-PST",
+    "description": "Pest control quarterly visit",
+    "quantity": 5.0,
+    "unit_price": 13292,
+    "amount": 66460.0
    },
    {
-    "item_code": "SPE-ST16",
-    "description": "PP strapping roll 16 mm",
-    "quantity": 40.0,
-    "unit_price": 588,
-    "amount": 23520.0
+    "item_code": "YFP-GRDN",
+    "description": "Landscaping and garden upkeep - monthly",
+    "quantity": 3.0,
+    "unit_price": 26198,
+    "amount": 78594.0
    },
    {
-    "item_code": "SPE-BW01",
-    "description": "Bubble wrap roll 1 m x 100 m",
-    "quantity": 25.0,
-    "unit_price": 1742,
-    "amount": 43550.0
+    "item_code": "YFP-HKM",
+    "description": "Housekeeping services - monthly (12 staff)",
+    "quantity": 5.0,
+    "unit_price": 184513,
+    "amount": 922565.0
    }
   ],
   "extra_charges": [],
-  "subtotal": 71218.0,
+  "subtotal": 1067619.0,
   "tax_rate": 18.0,
-  "tax_amount": 12819.24,
-  "total": 84037.24,
-  "amount_in_words": "Rupees Eighty-Four Thousand Thirty-Seven and Twenty-Four Paise Only",
+  "tax_amount": 192171.42,
+  "total": 1259790.42,
+  "amount_in_words": "Rupees Twelve Lakh Fifty-Nine Thousand Seven Hundred Ninety and Forty-Two Paise Only",
   "prices_include_tax": false,
   "bank": {
-   "account_holder": "Saraswati Packaging Enterprises",
-   "account_number": "27019263910088",
-   "ifsc": "PUNB0565132",
-   "swift": "PUNBINBB",
-   "bank_name": "Punjab National Bank"
+   "account_holder": "Yamuna Facility Pvt Ltd",
+   "account_number": "74043349968642",
+   "ifsc": "ICIC0266857",
+   "swift": "ICICINBB",
+   "bank_name": "ICICI Bank"
   }
  },
  "truth": {
-  "subtotal": 71218.0,
-  "tax_amount": 12819.24,
-  "total": 84037.24,
-  "vendor_id": "T03",
+  "subtotal": 1067619.0,
+  "tax_amount": 192171.42,
+  "total": 1259790.42,
+  "vendor_id": "T07",
   "po_id": "PO-50028",
-  "invoice_number": "1121"
+  "invoice_number": "1320"
  },
  "preconditions": [],
  "damage": {},

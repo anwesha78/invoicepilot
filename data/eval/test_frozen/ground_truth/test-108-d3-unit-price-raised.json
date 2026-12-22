@@ -8,8 +8,8 @@
  "file": "test-108-d3-unit-price-raised.png",
  "file_type": "png",
  "currency": "INR",
- "vendor_id": "T09",
- "sender_email": "accounts@himalayaelectricalsind.com",
+ "vendor_id": "T05",
+ "sender_email": "accounts@nilgiriutilitiesenterp.in",
  "defences": [
   "D3"
  ],
@@ -25,64 +25,64 @@
   "corrections": [],
   "vendor_request": [],
   "children": [],
-  "payable": 93166.9
+  "payable": 100574.94
  },
  "fields": {
   "document_type": "invoice",
-  "vendor_name": "Himalaya Electricals Industries",
-  "vendor_tax_id": "08HZBCH9387X1ZL",
-  "invoice_number": "HEI-1725",
-  "invoice_date": "2026-12-16",
+  "vendor_name": "Nilgiri Utilities Enterprises",
+  "vendor_tax_id": "29NAJCD8699W1ZJ",
+  "invoice_number": "1418",
+  "invoice_date": "2026-12-18",
   "due_date": null,
-  "payment_terms": "2/10 Net 30",
-  "po_number": "PO-50212",
+  "payment_terms": "Net 30",
+  "po_number": "PO-50206",
   "currency": "INR",
   "billing_period": null,
   "line_items": [
    {
-    "item_code": "HEI-DB8W",
-    "description": "Distribution board 8-way TPN",
-    "quantity": 5,
-    "unit_price": 5073,
-    "amount": 25365
+    "item_code": "NUE-BBND",
+    "description": "Leased line 200 Mbps - monthly rental",
+    "quantity": 2,
+    "unit_price": 32954,
+    "amount": 65908
    },
    {
-    "item_code": "HEI-LED40",
-    "description": "LED panel light 40W 2x2",
-    "quantity": 25,
-    "unit_price": 1358.64,
-    "amount": 33966.0
+    "item_code": "NUE-WTR",
+    "description": "Treated water supply (per kL)",
+    "quantity": 250,
+    "unit_price": 73.06,
+    "amount": 18265.0
    },
    {
-    "item_code": "HEI-MCB32",
-    "description": "MCB 32A 3-pole C-curve",
-    "quantity": 10,
-    "unit_price": 2214,
-    "amount": 22140
+    "item_code": "NUE-PWR",
+    "description": "Electricity supply - HT connection (per kWh)",
+    "quantity": 250,
+    "unit_price": 9.65,
+    "amount": 2412.5
    }
   ],
   "extra_charges": [],
-  "subtotal": 81471.0,
+  "subtotal": 86585.5,
   "tax_rate": 18.0,
-  "tax_amount": 14664.78,
-  "total": 96135.78,
-  "amount_in_words": "Rupees Ninety-Six Thousand One Hundred Thirty-Five and Seventy-Eight Paise Only",
+  "tax_amount": 15585.39,
+  "total": 102170.89,
+  "amount_in_words": "Rupees One Lakh Two Thousand One Hundred Seventy and Eighty-Nine Paise Only",
   "prices_include_tax": false,
   "bank": {
-   "account_holder": "Himalaya Electricals Industries",
-   "account_number": "16691705073597",
-   "ifsc": "YESB0429905",
-   "swift": "YESBINBB",
-   "bank_name": "Yes Bank"
+   "account_holder": "Nilgiri Utilities Enterprises",
+   "account_number": "25491134343416",
+   "ifsc": "ICIC0140141",
+   "swift": "ICICINBB",
+   "bank_name": "ICICI Bank"
   }
  },
  "truth": {
-  "subtotal": 81471.0,
-  "tax_amount": 14664.78,
-  "total": 96135.78,
-  "vendor_id": "T09",
-  "po_id": "PO-50212",
-  "invoice_number": "HEI-1725"
+  "subtotal": 86585.5,
+  "tax_amount": 15585.39,
+  "total": 102170.89,
+  "vendor_id": "T05",
+  "po_id": "PO-50206",
+  "invoice_number": "1418"
  },
  "preconditions": [],
  "damage": {},

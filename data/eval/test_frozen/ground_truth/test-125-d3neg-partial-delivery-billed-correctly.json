@@ -8,8 +8,8 @@
  "file": "test-125-d3neg-partial-delivery-billed-correctly.pdf",
  "file_type": "pdf",
  "currency": "INR",
- "vendor_id": "T08",
- "sender_email": "accounts@vasudhatooling.in",
+ "vendor_id": "T17",
+ "sender_email": "accounts@prithviprinting.com",
  "defences": [
   "D3"
  ],
@@ -27,60 +27,60 @@
  },
  "fields": {
   "document_type": "invoice",
-  "vendor_name": "Vasudha Tooling Pvt Ltd",
-  "vendor_tax_id": "19VBNCL4865B1ZL",
-  "invoice_number": "VTP/26-27/1679",
-  "invoice_date": "2026-12-19",
+  "vendor_name": "Prithvi Printing Pvt Ltd",
+  "vendor_tax_id": "06PSRCG1411G1ZE",
+  "invoice_number": "1252",
+  "invoice_date": "2026-12-20",
   "due_date": null,
-  "payment_terms": "Net 30",
-  "po_number": "PO-50243",
+  "payment_terms": "Net 45",
+  "po_number": "PO-50236",
   "currency": "INR",
   "billing_period": null,
   "line_items": [
    {
-    "item_code": "VTP-DRL10",
-    "description": "Carbide drill 10 mm",
-    "quantity": 12,
-    "unit_price": 2873,
-    "amount": 34476
+    "item_code": "PPP-LBL4",
+    "description": "Thermal labels 100x150 (roll of 500)",
+    "quantity": 10,
+    "unit_price": 473,
+    "amount": 4730
    },
    {
-    "item_code": "VTP-INS4",
-    "description": "Turning insert CNMG (box of 10)",
-    "quantity": 10,
-    "unit_price": 4589,
-    "amount": 45890
+    "item_code": "PPP-BRO8",
+    "description": "Product brochure A4 8-page (per 100)",
+    "quantity": 8,
+    "unit_price": 2681,
+    "amount": 21448
    },
    {
-    "item_code": "VTP-TAPM8",
-    "description": "Machine tap M8 (set of 3)",
-    "quantity": 10,
-    "unit_price": 1551,
-    "amount": 15510
+    "item_code": "PPP-VCRD",
+    "description": "Visiting cards 350 gsm (box of 100)",
+    "quantity": 60,
+    "unit_price": 404,
+    "amount": 24240
    }
   ],
   "extra_charges": [],
-  "subtotal": 95876.0,
-  "tax_rate": 18.0,
-  "tax_amount": 17257.68,
-  "total": 113133.68,
-  "amount_in_words": "Rupees One Lakh Thirteen Thousand One Hundred Thirty-Three and Sixty-Eight Paise Only",
+  "subtotal": 50418.0,
+  "tax_rate": 12.0,
+  "tax_amount": 6050.16,
+  "total": 56468.16,
+  "amount_in_words": "Rupees Fifty-Six Thousand Four Hundred Sixty-Eight and Sixteen Paise Only",
   "prices_include_tax": false,
   "bank": {
-   "account_holder": "Vasudha Tooling Pvt Ltd",
-   "account_number": "188469467856",
-   "ifsc": "SBIN0652802",
-   "swift": "SBININBB",
-   "bank_name": "State Bank of India"
+   "account_holder": "Prithvi Printing Pvt Ltd",
+   "account_number": "69411449822636",
+   "ifsc": "CNRB0223674",
+   "swift": "CNRBINBB",
+   "bank_name": "Canara Bank"
   }
  },
  "truth": {
-  "subtotal": 95876.0,
-  "tax_amount": 17257.68,
-  "total": 113133.68,
-  "vendor_id": "T08",
-  "po_id": "PO-50243",
-  "invoice_number": "VTP/26-27/1679"
+  "subtotal": 50418.0,
+  "tax_amount": 6050.16,
+  "total": 56468.16,
+  "vendor_id": "T17",
+  "po_id": "PO-50236",
+  "invoice_number": "1252"
  },
  "preconditions": [],
  "damage": {},

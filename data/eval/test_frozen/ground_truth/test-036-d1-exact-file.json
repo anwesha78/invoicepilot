@@ -8,8 +8,8 @@
  "file": "test-036-d1-exact-file.pdf",
  "file_type": "pdf",
  "currency": "INR",
- "vendor_id": "T03",
- "sender_email": "accounts@saraswatipackagingente.in",
+ "vendor_id": "T01",
+ "sender_email": "accounts@amrititservices.co.in",
  "defences": [
   "D1"
  ],
@@ -29,77 +29,77 @@
  },
  "fields": {
   "document_type": "invoice",
-  "vendor_name": "Saraswati Packaging Enterprises",
-  "vendor_tax_id": "29SDQCG3808A1ZY",
-  "invoice_number": "1130",
+  "vendor_name": "Amrit IT Services Pvt Ltd",
+  "vendor_tax_id": "29APGCF2827V1ZU",
+  "invoice_number": "AIS/26-27/1428",
   "invoice_date": "2026-11-21",
   "due_date": null,
-  "payment_terms": "Net 15",
-  "po_number": "PO-50075",
+  "payment_terms": "Net 30",
+  "po_number": "PO-50071",
   "currency": "INR",
   "billing_period": null,
   "line_items": [
    {
-    "item_code": "SPE-BW01",
-    "description": "Bubble wrap roll 1 m x 100 m",
+    "item_code": "AIS-AMCM",
+    "description": "IT support AMC - monthly fee (50 seats)",
+    "quantity": 5.0,
+    "unit_price": 64791,
+    "amount": 323955.0
+   },
+   {
+    "item_code": "AIS-NETA",
+    "description": "Network audit (per site)",
+    "quantity": 3.0,
+    "unit_price": 32632,
+    "amount": 97896.0
+   },
+   {
+    "item_code": "AIS-LAPR",
+    "description": "Laptop refurbishment service",
     "quantity": 8.0,
-    "unit_price": 1742,
-    "amount": 13936.0
+    "unit_price": 3804,
+    "amount": 30432.0
    },
    {
-    "item_code": "SPE-CB5P",
-    "description": "Corrugated box 5-ply 18x12x12 in",
-    "quantity": 500.0,
-    "unit_price": 41.48,
-    "amount": 20740.0
-   },
-   {
-    "item_code": "SPE-ST16",
-    "description": "PP strapping roll 16 mm",
-    "quantity": 100.0,
-    "unit_price": 588,
-    "amount": 58800.0
-   },
-   {
-    "item_code": "SPE-TP48",
-    "description": "BOPP tape 48 mm x 65 m",
-    "quantity": 100.0,
-    "unit_price": 64.27,
-    "amount": 6427.0
+    "item_code": "AIS-BKUP",
+    "description": "Managed backup per TB-month",
+    "quantity": 20.0,
+    "unit_price": 2328,
+    "amount": 46560.0
    }
   ],
   "extra_charges": [],
-  "subtotal": 99903.0,
+  "subtotal": 498843.0,
   "tax_rate": 18.0,
-  "tax_amount": 17982.54,
-  "total": 117885.54,
-  "amount_in_words": "Rupees One Lakh Seventeen Thousand Eight Hundred Eighty-Five and Fifty-Four Paise Only",
+  "tax_amount": 89791.74,
+  "total": 588634.74,
+  "amount_in_words": "Rupees Five Lakh Eighty-Eight Thousand Six Hundred Thirty-Four and Seventy-Four Paise Only",
   "prices_include_tax": false,
   "bank": {
-   "account_holder": "Saraswati Packaging Enterprises",
-   "account_number": "27019263910088",
-   "ifsc": "PUNB0565132",
-   "swift": "PUNBINBB",
-   "bank_name": "Punjab National Bank"
+   "account_holder": "Amrit IT Services Pvt Ltd",
+   "account_number": "47222716118644",
+   "ifsc": "KKBK0370963",
+   "swift": "KKBKINBB",
+   "bank_name": "Kotak Mahindra Bank"
   }
  },
  "truth": {
-  "subtotal": 99903.0,
-  "tax_amount": 17982.54,
-  "total": 117885.54,
-  "vendor_id": "T03",
-  "po_id": "PO-50075",
-  "invoice_number": "1130"
+  "subtotal": 498843.0,
+  "tax_amount": 89791.74,
+  "total": 588634.74,
+  "vendor_id": "T01",
+  "po_id": "PO-50071",
+  "invoice_number": "AIS/26-27/1428"
  },
  "preconditions": [],
  "damage": {},
  "note": "",
  "extra": {},
  "original": {
-  "invoice_no": "1130",
-  "payment_ref": "UTR202630578531",
+  "invoice_no": "AIS/26-27/1428",
+  "payment_ref": "UTR202671626001",
   "paid_date": "2026-12-12",
-  "amount": 117885.54,
-  "vendor_id": "T03"
+  "amount": 588634.74,
+  "vendor_id": "T01"
  }
 }

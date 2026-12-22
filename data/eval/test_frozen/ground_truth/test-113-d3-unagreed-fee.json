@@ -8,8 +8,8 @@
  "file": "test-113-d3-unagreed-fee.pdf",
  "file_type": "pdf",
  "currency": "INR",
- "vendor_id": "T07",
- "sender_email": "accounts@yamunafacility.in",
+ "vendor_id": "T08",
+ "sender_email": "accounts@vasudhatooling.in",
  "defences": [
   "D3"
  ],
@@ -25,40 +25,40 @@
   "corrections": [],
   "vendor_request": [],
   "children": [],
-  "payable": 1275930.46
+  "payable": 90799.82
  },
  "fields": {
   "document_type": "invoice",
-  "vendor_name": "Yamuna Facility Pvt Ltd",
-  "vendor_tax_id": "23YVTCX6932J1ZT",
-  "invoice_number": "1326",
-  "invoice_date": "2026-12-18",
+  "vendor_name": "Vasudha Tooling Pvt Ltd",
+  "vendor_tax_id": "19VBNCL4865B1ZL",
+  "invoice_number": "VTP1692",
+  "invoice_date": "2026-12-19",
   "due_date": null,
-  "payment_terms": "Net 15",
-  "po_number": "PO-50222",
+  "payment_terms": "Net 30",
+  "po_number": "PO-50214",
   "currency": "INR",
   "billing_period": null,
   "line_items": [
    {
-    "item_code": "YFP-HKM",
-    "description": "Housekeeping services - monthly (12 staff)",
+    "item_code": "VTP-INS4",
+    "description": "Turning insert CNMG (box of 10)",
     "quantity": 5.0,
-    "unit_price": 184513,
-    "amount": 922565.0
+    "unit_price": 4589,
+    "amount": 22945.0
    },
    {
-    "item_code": "YFP-PST",
-    "description": "Pest control quarterly visit",
+    "item_code": "VTP-TAPM8",
+    "description": "Machine tap M8 (set of 3)",
+    "quantity": 20.0,
+    "unit_price": 1551,
+    "amount": 31020.0
+   },
+   {
+    "item_code": "VTP-DRL10",
+    "description": "Carbide drill 10 mm",
     "quantity": 8.0,
-    "unit_price": 13292,
-    "amount": 106336.0
-   },
-   {
-    "item_code": "YFP-GRDN",
-    "description": "Landscaping and garden upkeep - monthly",
-    "quantity": 2.0,
-    "unit_price": 26198,
-    "amount": 52396.0
+    "unit_price": 2873,
+    "amount": 22984.0
    }
   ],
   "extra_charges": [
@@ -67,27 +67,27 @@
     "amount": 1200.0
    }
   ],
-  "subtotal": 1082497.0,
+  "subtotal": 78149.0,
   "tax_rate": 18.0,
-  "tax_amount": 194849.46,
-  "total": 1277346.46,
-  "amount_in_words": "Rupees Twelve Lakh Seventy-Seven Thousand Three Hundred Forty-Six and Forty-Six Paise Only",
+  "tax_amount": 14066.82,
+  "total": 92215.82,
+  "amount_in_words": "Rupees Ninety-Two Thousand Two Hundred Fifteen and Eighty-Two Paise Only",
   "prices_include_tax": false,
   "bank": {
-   "account_holder": "Yamuna Facility Pvt Ltd",
-   "account_number": "74043349968642",
-   "ifsc": "ICIC0266857",
-   "swift": "ICICINBB",
-   "bank_name": "ICICI Bank"
+   "account_holder": "Vasudha Tooling Pvt Ltd",
+   "account_number": "188469467856",
+   "ifsc": "SBIN0652802",
+   "swift": "SBININBB",
+   "bank_name": "State Bank of India"
   }
  },
  "truth": {
-  "subtotal": 1082497.0,
-  "tax_amount": 194849.46,
-  "total": 1277346.46,
-  "vendor_id": "T07",
-  "po_id": "PO-50222",
-  "invoice_number": "1326"
+  "subtotal": 78149.0,
+  "tax_amount": 14066.82,
+  "total": 92215.82,
+  "vendor_id": "T08",
+  "po_id": "PO-50214",
+  "invoice_number": "VTP1692"
  },
  "preconditions": [],
  "damage": {},

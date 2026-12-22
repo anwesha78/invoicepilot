@@ -8,8 +8,8 @@
  "file": "test-159-combo-duplicate-plus-bank-change.pdf",
  "file_type": "pdf",
  "currency": "INR",
- "vendor_id": "T16",
- "sender_email": "accounts@brahmaputrasafety.in",
+ "vendor_id": "T12",
+ "sender_email": "accounts@hampifastenersenterpri.in",
  "defences": [
   "D1",
   "D2"
@@ -31,77 +31,63 @@
  },
  "fields": {
   "document_type": "invoice",
-  "vendor_name": "Brahmaputra Safety Private Limited",
-  "vendor_tax_id": "24BJPCX8986X1ZW",
-  "invoice_number": "BSP/26-27/1353",
+  "vendor_name": "Hampi Fasteners Enterprises",
+  "vendor_tax_id": "06HHHCX9683J1ZX",
+  "invoice_number": "HFE1679",
   "invoice_date": "2026-11-21",
   "due_date": null,
-  "payment_terms": "Net 45",
-  "po_number": "PO-50324",
+  "payment_terms": "2/10 Net 30",
+  "po_number": "PO-50317",
   "currency": "INR",
   "billing_period": null,
   "line_items": [
    {
-    "item_code": "BSP-EARP",
-    "description": "Ear plugs corded (box of 100)",
-    "quantity": 10.0,
-    "unit_price": 1375,
-    "amount": 13750.0
-   },
-   {
-    "item_code": "BSP-SHS3",
-    "description": "Safety shoes S3 steel toe",
+    "item_code": "HFE-SS08",
+    "description": "Socket head cap screw M8 x 30 (box of 100)",
     "quantity": 20.0,
-    "unit_price": 1086,
-    "amount": 21720.0
+    "unit_price": 976,
+    "amount": 19520.0
    },
    {
-    "item_code": "BSP-HLMW",
-    "description": "Safety helmet ISI white ratchet",
-    "quantity": 60.0,
-    "unit_price": 332,
-    "amount": 19920.0
-   },
-   {
-    "item_code": "BSP-VSTR",
-    "description": "Reflective vest class 2",
-    "quantity": 120.0,
-    "unit_price": 227,
-    "amount": 27240.0
+    "item_code": "HFE-WS12",
+    "description": "Flat washer 12 mm (box of 200)",
+    "quantity": 100.0,
+    "unit_price": 421,
+    "amount": 42100.0
    }
   ],
   "extra_charges": [],
-  "subtotal": 82630.0,
+  "subtotal": 61620.0,
   "tax_rate": 5.0,
-  "tax_amount": 4131.5,
-  "total": 86761.5,
-  "amount_in_words": "Rupees Eighty-Six Thousand Seven Hundred Sixty-One and Fifty Paise Only",
+  "tax_amount": 3081.0,
+  "total": 64701.0,
+  "amount_in_words": "Rupees Sixty-Four Thousand Seven Hundred One Only",
   "prices_include_tax": false,
   "bank": {
-   "account_holder": "Brahmaputra Safety Private Limited",
-   "account_number": "3201790264405",
-   "ifsc": "YESB0453910",
-   "swift": "ICICINBB",
+   "account_holder": "Hampi Fasteners Enterprises",
+   "account_number": "1933114399316",
+   "ifsc": "YESB0226112",
+   "swift": "KKBKINBB",
    "bank_name": "Yes Bank"
   }
  },
  "truth": {
-  "subtotal": 82630.0,
-  "tax_amount": 4131.5,
-  "total": 86761.5,
-  "vendor_id": "T16",
-  "po_id": "PO-50324",
-  "invoice_number": "BSP/26-27/1353"
+  "subtotal": 61620.0,
+  "tax_amount": 3081.0,
+  "total": 64701.0,
+  "vendor_id": "T12",
+  "po_id": "PO-50317",
+  "invoice_number": "HFE1679"
  },
  "preconditions": [],
  "damage": {},
  "note": "precedence: certain duplicate -> REJECTED; bank-change alert still raised",
  "extra": {},
  "original": {
-  "invoice_no": "1349",
-  "payment_ref": "UTR202659357198",
+  "invoice_no": "HFE1675",
+  "payment_ref": "UTR202663502065",
   "paid_date": "2026-12-12",
-  "amount": 86761.5,
-  "vendor_id": "T16"
+  "amount": 64701.0,
+  "vendor_id": "T12"
  }
 }

@@ -2,14 +2,14 @@
  "case_id": "test-090-d2neg-verified-bank-change",
  "split": "test",
  "scenario": "d2neg-verified-bank-change",
- "template": "eu_vat",
+ "template": "corporate",
  "template_seen": true,
  "format": "png",
  "file": "test-090-d2neg-verified-bank-change.png",
  "file_type": "png",
- "currency": "EUR",
- "vendor_id": "TX2",
- "sender_email": "accounts@rhonelecelectronicssas.fr",
+ "currency": "INR",
+ "vendor_id": "T14",
+ "sender_email": "accounts@gangapackagingindustri.com",
  "defences": [
   "D2"
  ],
@@ -27,53 +27,60 @@
  },
  "fields": {
   "document_type": "invoice",
-  "vendor_name": "Rhonelec Electronics SAS",
-  "vendor_tax_id": "FR56119351189",
-  "invoice_number": "RE/26-27/1385",
-  "invoice_date": "2026-12-16",
+  "vendor_name": "Ganga Packaging Industries",
+  "vendor_tax_id": "32GULCH3944X1ZC",
+  "invoice_number": "GPI/26-27/1435",
+  "invoice_date": "2026-12-17",
   "due_date": null,
   "payment_terms": "Net 30",
-  "po_number": "PO-50177",
-  "currency": "EUR",
+  "po_number": "PO-50169",
+  "currency": "INR",
   "billing_period": null,
   "line_items": [
    {
-    "item_code": "RE-SNT3",
-    "description": "Temperature sensor T3 (PT100)",
-    "quantity": 4.0,
-    "unit_price": 53.12,
-    "amount": 212.48
+    "item_code": "GPI-TP48",
+    "description": "BOPP tape 48 mm x 65 m",
+    "quantity": 250.0,
+    "unit_price": 62.26,
+    "amount": 15565.0
    },
    {
-    "item_code": "RE-PSU24",
-    "description": "DIN-rail power supply 24 V 5 A",
-    "quantity": 2.0,
-    "unit_price": 65.08,
-    "amount": 130.16
+    "item_code": "GPI-BW01",
+    "description": "Bubble wrap roll 1 m x 100 m",
+    "quantity": 12.0,
+    "unit_price": 1601,
+    "amount": 19212.0
+   },
+   {
+    "item_code": "GPI-SW50",
+    "description": "Stretch wrap film 500 mm roll",
+    "quantity": 100.0,
+    "unit_price": 931,
+    "amount": 93100.0
    }
   ],
   "extra_charges": [],
-  "subtotal": 342.64,
-  "tax_rate": 0.0,
-  "tax_amount": 0.0,
-  "total": 342.64,
-  "amount_in_words": null,
+  "subtotal": 127877.0,
+  "tax_rate": 12.0,
+  "tax_amount": 15345.24,
+  "total": 143222.24,
+  "amount_in_words": "Rupees One Lakh Forty-Three Thousand Two Hundred Twenty-Two and Twenty-Four Paise Only",
   "prices_include_tax": false,
   "bank": {
-   "account_holder": "Rhonelec Electronics SAS",
-   "account_number": "FR512742509486479330",
-   "ifsc": null,
-   "swift": "BNPAXXXX",
-   "bank_name": "BNP Paribas"
+   "account_holder": "Ganga Packaging Industries",
+   "account_number": "9790351354457",
+   "ifsc": "IDFB0598571",
+   "swift": "YESBINBB",
+   "bank_name": "IDFC First Bank"
   }
  },
  "truth": {
-  "subtotal": 342.64,
-  "tax_amount": 0.0,
-  "total": 342.64,
-  "vendor_id": "TX2",
-  "po_id": "PO-50177",
-  "invoice_number": "RE/26-27/1385"
+  "subtotal": 127877.0,
+  "tax_amount": 15345.24,
+  "total": 143222.24,
+  "vendor_id": "T14",
+  "po_id": "PO-50169",
+  "invoice_number": "GPI/26-27/1435"
  },
  "preconditions": [],
  "damage": {},

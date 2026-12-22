@@ -7,9 +7,9 @@
  "format": "rot90",
  "file": "test-133-d4-rotated.jpg",
  "file_type": "jpg",
- "currency": "USD",
- "vendor_id": "TX3",
- "sender_email": "accounts@bluemesaanalyticsinc.com",
+ "currency": "INR",
+ "vendor_id": "T09",
+ "sender_email": "accounts@himalayaelectricalsind.com",
  "defences": [
   "D4"
  ],
@@ -29,53 +29,53 @@
  },
  "fields": {
   "document_type": "invoice",
-  "vendor_name": "Blue Mesa Analytics Inc.",
-  "vendor_tax_id": "76-5414006",
-  "invoice_number": "INV-01218",
+  "vendor_name": "Himalaya Electricals Industries",
+  "vendor_tax_id": "08HZBCH9387X1ZL",
+  "invoice_number": "INV-01441",
   "invoice_date": "2026-12-15",
   "due_date": null,
-  "payment_terms": "Net 45",
-  "po_number": "PO-50264",
-  "currency": "USD",
+  "payment_terms": "2/10 Net 30",
+  "po_number": "PO-50256",
+  "currency": "INR",
   "billing_period": null,
   "line_items": [
    {
-    "item_code": "BM-CONH",
-    "description": "Data consulting (per hour)",
-    "quantity": 25.0,
-    "unit_price": 193.33,
-    "amount": 4833.25
+    "item_code": "HEI-DB8W",
+    "description": "Distribution board 8-way TPN",
+    "quantity": 10.0,
+    "unit_price": 5073,
+    "amount": 50730.0
    },
    {
-    "item_code": "BM-DSHM",
-    "description": "Analytics dashboard subscription - monthly",
-    "quantity": 25.0,
-    "unit_price": 4285.6,
-    "amount": 107140.0
+    "item_code": "HEI-MCB32",
+    "description": "MCB 32A 3-pole C-curve",
+    "quantity": 20.0,
+    "unit_price": 2214,
+    "amount": 44280.0
    }
   ],
   "extra_charges": [],
-  "subtotal": 111973.25,
-  "tax_rate": 8.25,
-  "tax_amount": 9237.79,
-  "total": 121211.04,
+  "subtotal": 95010.0,
+  "tax_rate": 18.0,
+  "tax_amount": 17101.8,
+  "total": 112111.8,
   "amount_in_words": null,
   "prices_include_tax": false,
   "bank": {
-   "account_holder": "Blue Mesa Analytics Inc.",
-   "account_number": "63945299353",
-   "ifsc": null,
-   "swift": "CITIUS33XXX",
-   "bank_name": "Citibank N.A."
+   "account_holder": "Himalaya Electricals Industries",
+   "account_number": "16691705073597",
+   "ifsc": "YESB0429905",
+   "swift": "YESBINBB",
+   "bank_name": "Yes Bank"
   }
  },
  "truth": {
-  "subtotal": 111973.25,
-  "tax_amount": 9237.79,
-  "total": 121211.04,
-  "vendor_id": "TX3",
-  "po_id": "PO-50264",
-  "invoice_number": "INV-01218"
+  "subtotal": 95010.0,
+  "tax_amount": 17101.8,
+  "total": 112111.8,
+  "vendor_id": "T09",
+  "po_id": "PO-50256",
+  "invoice_number": "INV-01441"
  },
  "preconditions": [],
  "damage": {},

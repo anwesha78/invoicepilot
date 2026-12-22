@@ -8,8 +8,8 @@
  "file": "test-111-d3-cumulative-over-po.pdf",
  "file_type": "pdf",
  "currency": "INR",
- "vendor_id": "T12",
- "sender_email": "accounts@hampifastenersenterpri.in",
+ "vendor_id": "T06",
+ "sender_email": "accounts@ajantaofficesuppliesin.in",
  "defences": [
   "D3"
  ],
@@ -29,60 +29,60 @@
  },
  "fields": {
   "document_type": "invoice",
-  "vendor_name": "Hampi Fasteners Enterprises",
-  "vendor_tax_id": "06HHHCX9683J1ZX",
-  "invoice_number": "HFE/26-27/1254",
-  "invoice_date": "2026-12-17",
+  "vendor_name": "Ajanta Office Supplies Industries",
+  "vendor_tax_id": "29AJCCY3585F1ZF",
+  "invoice_number": "INV-01804",
+  "invoice_date": "2026-12-15",
   "due_date": null,
-  "payment_terms": "2/10 Net 30",
-  "po_number": "PO-50218",
+  "payment_terms": "Net 30",
+  "po_number": "PO-50210",
   "currency": "INR",
   "billing_period": null,
   "line_items": [
    {
-    "item_code": "HFE-NT12",
-    "description": "Hex nut M12 grade 8 (box of 100)",
-    "quantity": 50,
-    "unit_price": 555,
-    "amount": 27750
+    "item_code": "AOS-T26A",
+    "description": "Toner cartridge 26A compatible",
+    "quantity": 6,
+    "unit_price": 3451,
+    "amount": 20706
    },
    {
-    "item_code": "HFE-SS08",
-    "description": "Socket head cap screw M8 x 30 (box of 100)",
-    "quantity": 100,
-    "unit_price": 976,
-    "amount": 97600
+    "item_code": "AOS-PNBL",
+    "description": "Ball pen blue (box of 50)",
+    "quantity": 40,
+    "unit_price": 353,
+    "amount": 14120
    },
    {
-    "item_code": "HFE-WS12",
-    "description": "Flat washer 12 mm (box of 200)",
-    "quantity": 100,
-    "unit_price": 421,
-    "amount": 42100
+    "item_code": "AOS-WBM4",
+    "description": "Whiteboard marker set of 4",
+    "quantity": 120,
+    "unit_price": 190,
+    "amount": 22800
    }
   ],
   "extra_charges": [],
-  "subtotal": 167450.0,
+  "subtotal": 57626.0,
   "tax_rate": 5.0,
-  "tax_amount": 8372.5,
-  "total": 175822.5,
-  "amount_in_words": "Rupees One Lakh Seventy-Five Thousand Eight Hundred Twenty-Two and Fifty Paise Only",
+  "tax_amount": 2881.3,
+  "total": 60507.3,
+  "amount_in_words": "Rupees Sixty Thousand Five Hundred Seven and Thirty Paise Only",
   "prices_include_tax": false,
   "bank": {
-   "account_holder": "Hampi Fasteners Enterprises",
-   "account_number": "78056279956588",
-   "ifsc": "KKBK0353177",
-   "swift": "KKBKINBB",
-   "bank_name": "Kotak Mahindra Bank"
+   "account_holder": "Ajanta Office Supplies Industries",
+   "account_number": "85055133256662",
+   "ifsc": "UTIB0393618",
+   "swift": "AXISINBB",
+   "bank_name": "Axis Bank"
   }
  },
  "truth": {
-  "subtotal": 167450.0,
-  "tax_amount": 8372.5,
-  "total": 175822.5,
-  "vendor_id": "T12",
-  "po_id": "PO-50218",
-  "invoice_number": "HFE/26-27/1254"
+  "subtotal": 57626.0,
+  "tax_amount": 2881.3,
+  "total": 60507.3,
+  "vendor_id": "T06",
+  "po_id": "PO-50210",
+  "invoice_number": "INV-01804"
  },
  "preconditions": [],
  "damage": {},

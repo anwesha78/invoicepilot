@@ -8,8 +8,8 @@
  "file": "test-011-happy-plain.jpg",
  "file_type": "jpg",
  "currency": "INR",
- "vendor_id": "T08",
- "sender_email": "accounts@vasudhatooling.in",
+ "vendor_id": "T12",
+ "sender_email": "accounts@hampifastenersenterpri.in",
  "defences": [],
  "defects": [],
  "hard_negative": false,
@@ -25,58 +25,58 @@
  },
  "fields": {
   "document_type": "invoice",
-  "vendor_name": "Vasudha Tooling Pvt Ltd",
-  "vendor_tax_id": "19VBNCL4865B1ZL",
+  "vendor_name": "Hampi Fasteners Enterprises",
+  "vendor_tax_id": "06HHHCX9683J1ZX",
   "invoice_number": "1667",
   "invoice_date": "2026-12-17",
   "due_date": null,
-  "payment_terms": "Net 30",
+  "payment_terms": "2/10 Net 30",
   "po_number": "PO-50023",
   "currency": "INR",
   "billing_period": null,
   "line_items": [
    {
-    "item_code": "VTP-TAPM8",
-    "description": "Machine tap M8 (set of 3)",
-    "quantity": 8.0,
-    "unit_price": 1551,
-    "amount": 12408.0
+    "item_code": "HFE-NT12",
+    "description": "Hex nut M12 grade 8 (box of 100)",
+    "quantity": 40.0,
+    "unit_price": 555,
+    "amount": 22200.0
    },
    {
-    "item_code": "VTP-DRL10",
-    "description": "Carbide drill 10 mm",
-    "quantity": 12.0,
-    "unit_price": 2873,
-    "amount": 34476.0
+    "item_code": "HFE-SS08",
+    "description": "Socket head cap screw M8 x 30 (box of 100)",
+    "quantity": 60.0,
+    "unit_price": 976,
+    "amount": 58560.0
    },
    {
-    "item_code": "VTP-INS4",
-    "description": "Turning insert CNMG (box of 10)",
-    "quantity": 5.0,
-    "unit_price": 4589,
-    "amount": 22945.0
+    "item_code": "HFE-WS12",
+    "description": "Flat washer 12 mm (box of 200)",
+    "quantity": 20.0,
+    "unit_price": 421,
+    "amount": 8420.0
    }
   ],
   "extra_charges": [],
-  "subtotal": 69829.0,
-  "tax_rate": 18.0,
-  "tax_amount": 12569.22,
-  "total": 82398.22,
-  "amount_in_words": "Rupees Eighty-Two Thousand Three Hundred Ninety-Eight and Twenty-Two Paise Only",
+  "subtotal": 89180.0,
+  "tax_rate": 5.0,
+  "tax_amount": 4459.0,
+  "total": 93639.0,
+  "amount_in_words": "Rupees Ninety-Three Thousand Six Hundred Thirty-Nine Only",
   "prices_include_tax": false,
   "bank": {
-   "account_holder": "Vasudha Tooling Pvt Ltd",
-   "account_number": "188469467856",
-   "ifsc": "SBIN0652802",
-   "swift": "SBININBB",
-   "bank_name": "State Bank of India"
+   "account_holder": "Hampi Fasteners Enterprises",
+   "account_number": "78056279956588",
+   "ifsc": "KKBK0353177",
+   "swift": "KKBKINBB",
+   "bank_name": "Kotak Mahindra Bank"
   }
  },
  "truth": {
-  "subtotal": 69829.0,
-  "tax_amount": 12569.22,
-  "total": 82398.22,
-  "vendor_id": "T08",
+  "subtotal": 89180.0,
+  "tax_amount": 4459.0,
+  "total": 93639.0,
+  "vendor_id": "T12",
   "po_id": "PO-50023",
   "invoice_number": "1667"
  },

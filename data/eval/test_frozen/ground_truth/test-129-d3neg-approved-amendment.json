@@ -8,8 +8,8 @@
  "file": "test-129-d3neg-approved-amendment.pdf",
  "file_type": "pdf",
  "currency": "INR",
- "vendor_id": "T17",
- "sender_email": "accounts@prithviprinting.com",
+ "vendor_id": "T09",
+ "sender_email": "accounts@himalayaelectricalsind.com",
  "defences": [
   "D3"
  ],
@@ -27,60 +27,60 @@
  },
  "fields": {
   "document_type": "invoice",
-  "vendor_name": "Prithvi Printing Pvt Ltd",
-  "vendor_tax_id": "06PSRCG1411G1ZE",
-  "invoice_number": "PPP1194",
+  "vendor_name": "Himalaya Electricals Industries",
+  "vendor_tax_id": "08HZBCH9387X1ZL",
+  "invoice_number": "HEI1434",
   "invoice_date": "2026-12-15",
   "due_date": null,
-  "payment_terms": "Net 45",
-  "po_number": "PO-50255",
+  "payment_terms": "2/10 Net 30",
+  "po_number": "PO-50247",
   "currency": "INR",
   "billing_period": null,
   "line_items": [
    {
-    "item_code": "PPP-BRO8",
-    "description": "Product brochure A4 8-page (per 100)",
+    "item_code": "HEI-LED40",
+    "description": "LED panel light 40W 2x2",
     "quantity": 20,
-    "unit_price": 2895.48,
-    "amount": 57909.6
+    "unit_price": 1358.64,
+    "amount": 27172.8
    },
    {
-    "item_code": "PPP-LBL4",
-    "description": "Thermal labels 100x150 (roll of 500)",
-    "quantity": 20,
-    "unit_price": 473,
-    "amount": 9460
+    "item_code": "HEI-DB8W",
+    "description": "Distribution board 8-way TPN",
+    "quantity": 5,
+    "unit_price": 5073,
+    "amount": 25365
    },
    {
-    "item_code": "PPP-VCRD",
-    "description": "Visiting cards 350 gsm (box of 100)",
-    "quantity": 100,
-    "unit_price": 404,
-    "amount": 40400
+    "item_code": "HEI-MCB32",
+    "description": "MCB 32A 3-pole C-curve",
+    "quantity": 20,
+    "unit_price": 2214,
+    "amount": 44280
    }
   ],
   "extra_charges": [],
-  "subtotal": 107769.6,
-  "tax_rate": 12.0,
-  "tax_amount": 12932.35,
-  "total": 120701.95,
-  "amount_in_words": "Rupees One Lakh Twenty Thousand Seven Hundred One and Ninety-Five Paise Only",
+  "subtotal": 96817.8,
+  "tax_rate": 18.0,
+  "tax_amount": 17427.2,
+  "total": 114245.0,
+  "amount_in_words": "Rupees One Lakh Fourteen Thousand Two Hundred Forty-Five Only",
   "prices_include_tax": false,
   "bank": {
-   "account_holder": "Prithvi Printing Pvt Ltd",
-   "account_number": "69411449822636",
-   "ifsc": "CNRB0223674",
-   "swift": "CNRBINBB",
-   "bank_name": "Canara Bank"
+   "account_holder": "Himalaya Electricals Industries",
+   "account_number": "16691705073597",
+   "ifsc": "YESB0429905",
+   "swift": "YESBINBB",
+   "bank_name": "Yes Bank"
   }
  },
  "truth": {
-  "subtotal": 107769.6,
-  "tax_amount": 12932.35,
-  "total": 120701.95,
-  "vendor_id": "T17",
-  "po_id": "PO-50255",
-  "invoice_number": "PPP1194"
+  "subtotal": 96817.8,
+  "tax_amount": 17427.2,
+  "total": 114245.0,
+  "vendor_id": "T09",
+  "po_id": "PO-50247",
+  "invoice_number": "HEI1434"
  },
  "preconditions": [],
  "damage": {},

@@ -8,8 +8,8 @@
  "file": "test-162-combo-po-typo-plus-overbilling.pdf",
  "file_type": "pdf",
  "currency": "EUR",
- "vendor_id": "TX2",
- "sender_email": "accounts@rhonelecelectronicssas.fr",
+ "vendor_id": "TX1",
+ "sender_email": "accounts@harzfeldmaschinenbaugm.de",
  "defences": [
   "D3",
   "D4"
@@ -29,8 +29,8 @@
   "corrections": [
    {
     "field": "po_number",
-    "from": "PO-50323",
-    "to": "PO-50332"
+    "from": "PO-5032",
+    "to": "PO-50322"
    }
   ],
   "vendor_request": [],
@@ -39,60 +39,60 @@
  },
  "fields": {
   "document_type": "invoice",
-  "vendor_name": "Rhonelec Electronics SAS",
-  "vendor_tax_id": "FR56119351189",
-  "invoice_number": "1389",
+  "vendor_name": "Harzfeld Maschinenbau GmbH",
+  "vendor_tax_id": "DE543099984",
+  "invoice_number": "1646",
   "invoice_date": "2026-12-17",
   "due_date": null,
-  "payment_terms": "Net 30",
-  "po_number": "PO-50323",
+  "payment_terms": "Net 45",
+  "po_number": "PO-5032",
   "currency": "EUR",
   "billing_period": null,
   "line_items": [
    {
-    "item_code": "RE-PSU24",
-    "description": "DIN-rail power supply 24 V 5 A",
+    "item_code": "HM-LG40",
+    "description": "Linear guide rail 40 mm x 1 m",
     "quantity": 2.0,
-    "unit_price": 65.08,
-    "amount": 130.16
+    "unit_price": 390.22,
+    "amount": 780.44
    },
    {
-    "item_code": "RE-SNT3",
-    "description": "Temperature sensor T3 (PT100)",
-    "quantity": 2.0,
-    "unit_price": 53.12,
-    "amount": 106.24
+    "item_code": "HM-CPL3",
+    "description": "Flexible coupling size 3",
+    "quantity": 5.0,
+    "unit_price": 120.34,
+    "amount": 601.7
    },
    {
-    "item_code": "RE-HAR12",
-    "description": "Wiring harness 12-pin 1.5 m",
-    "quantity": 25.0,
-    "unit_price": 36.35,
-    "amount": 908.75
+    "item_code": "HM-SB2210",
+    "description": "Spindle bearing assembly SB-2210",
+    "quantity": 12.0,
+    "unit_price": 1836.88,
+    "amount": 22042.56
    }
   ],
   "extra_charges": [],
-  "subtotal": 1145.15,
-  "tax_rate": 0.0,
-  "tax_amount": 0.0,
-  "total": 1145.15,
+  "subtotal": 23424.7,
+  "tax_rate": 19.0,
+  "tax_amount": 4450.69,
+  "total": 27875.39,
   "amount_in_words": null,
   "prices_include_tax": false,
   "bank": {
-   "account_holder": "Rhonelec Electronics SAS",
-   "account_number": "FR512742509486479330",
+   "account_holder": "Harzfeld Maschinenbau GmbH",
+   "account_number": "DE26140965451455414554",
    "ifsc": null,
-   "swift": "BNPAXXXX",
-   "bank_name": "BNP Paribas"
+   "swift": "COBADEFFXXX",
+   "bank_name": "Commerzbank AG"
   }
  },
  "truth": {
-  "subtotal": 1145.15,
-  "tax_amount": 0.0,
-  "total": 1145.15,
-  "vendor_id": "TX2",
-  "po_id": "PO-50332",
-  "invoice_number": "1389"
+  "subtotal": 23424.7,
+  "tax_amount": 4450.69,
+  "total": 27875.39,
+  "vendor_id": "TX1",
+  "po_id": "PO-50322",
+  "invoice_number": "1646"
  },
  "preconditions": [],
  "damage": {},

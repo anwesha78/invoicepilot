@@ -8,8 +8,8 @@
  "file": "test-124-d3neg-within-tolerance.png",
  "file_type": "png",
  "currency": "INR",
- "vendor_id": "T03",
- "sender_email": "accounts@saraswatipackagingente.in",
+ "vendor_id": "T05",
+ "sender_email": "accounts@nilgiriutilitiesenterp.in",
  "defences": [
   "D3"
  ],
@@ -27,60 +27,60 @@
  },
  "fields": {
   "document_type": "invoice",
-  "vendor_name": "Saraswati Packaging Enterprises",
-  "vendor_tax_id": "29SDQCG3808A1ZY",
-  "invoice_number": "SPE1137",
+  "vendor_name": "Nilgiri Utilities Enterprises",
+  "vendor_tax_id": "29NAJCD8699W1ZJ",
+  "invoice_number": "NUE/26-27/1423",
   "invoice_date": "2026-12-20",
   "due_date": null,
-  "payment_terms": "Net 15",
-  "po_number": "PO-50242",
+  "payment_terms": "Net 30",
+  "po_number": "PO-50234",
   "currency": "INR",
   "billing_period": null,
   "line_items": [
    {
-    "item_code": "SPE-ST16",
-    "description": "PP strapping roll 16 mm",
-    "quantity": 100,
-    "unit_price": 592.0,
-    "amount": 59200.0
+    "item_code": "NUE-BBND",
+    "description": "Leased line 200 Mbps - monthly rental",
+    "quantity": 6,
+    "unit_price": 33020.67,
+    "amount": 198124.02
    },
    {
-    "item_code": "SPE-TP48",
-    "description": "BOPP tape 48 mm x 65 m",
-    "quantity": 200,
-    "unit_price": 64.27,
-    "amount": 12854.0
+    "item_code": "NUE-PWR",
+    "description": "Electricity supply - HT connection (per kWh)",
+    "quantity": 500,
+    "unit_price": 9.65,
+    "amount": 4825.0
    },
    {
-    "item_code": "SPE-BW01",
-    "description": "Bubble wrap roll 1 m x 100 m",
-    "quantity": 20,
-    "unit_price": 1742,
-    "amount": 34840
+    "item_code": "NUE-WTR",
+    "description": "Treated water supply (per kL)",
+    "quantity": 500,
+    "unit_price": 67.65,
+    "amount": 33825.0
    }
   ],
   "extra_charges": [],
-  "subtotal": 106894.0,
+  "subtotal": 236774.02,
   "tax_rate": 18.0,
-  "tax_amount": 19240.92,
-  "total": 126134.92,
-  "amount_in_words": "Rupees One Lakh Twenty-Six Thousand One Hundred Thirty-Four and Ninety-Two Paise Only",
+  "tax_amount": 42619.32,
+  "total": 279393.34,
+  "amount_in_words": "Rupees Two Lakh Seventy-Nine Thousand Three Hundred Ninety-Three and Thirty-Four Paise Only",
   "prices_include_tax": false,
   "bank": {
-   "account_holder": "Saraswati Packaging Enterprises",
-   "account_number": "27019263910088",
-   "ifsc": "PUNB0565132",
-   "swift": "PUNBINBB",
-   "bank_name": "Punjab National Bank"
+   "account_holder": "Nilgiri Utilities Enterprises",
+   "account_number": "25491134343416",
+   "ifsc": "ICIC0140141",
+   "swift": "ICICINBB",
+   "bank_name": "ICICI Bank"
   }
  },
  "truth": {
-  "subtotal": 106894.0,
-  "tax_amount": 19240.92,
-  "total": 126134.92,
-  "vendor_id": "T03",
-  "po_id": "PO-50242",
-  "invoice_number": "SPE1137"
+  "subtotal": 236774.02,
+  "tax_amount": 42619.32,
+  "total": 279393.34,
+  "vendor_id": "T05",
+  "po_id": "PO-50234",
+  "invoice_number": "NUE/26-27/1423"
  },
  "preconditions": [],
  "damage": {},

@@ -31,7 +31,7 @@
   "invoice_date": "2026-12-18",
   "due_date": "2027-01-17",
   "payment_terms": "Net 30",
-  "po_number": "PO-50040",
+  "po_number": "PO-50039",
   "currency": "GBP",
   "billing_period": null,
   "line_items": [
@@ -77,7 +77,7 @@
   "tax_amount": 0.0,
   "total": 376.9,
   "vendor_id": "TX4",
-  "po_id": "PO-50040",
+  "po_id": "PO-50039",
   "invoice_number": "1279"
  },
  "preconditions": [],
