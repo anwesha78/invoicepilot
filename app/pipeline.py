@@ -254,8 +254,8 @@ def read_document(data: bytes, filename: str, opts: Options) -> dict:
     return out
 
 
-# Scan reads are cached by (file SHA-256, OCR engine): the words AND the prepared page images (lossless PNG), so a recorded
-# demo replays the exact same text and images on another machine (the LLM fixtures are keyed on them).
+# Scan reads are cached by (file SHA-256, OCR engine): the words AND the exact JPEGs sent to the vision reader, so a recorded
+# demo replays the exact same text and vision input on another machine (the LLM fixtures are keyed on them).
 _SCAN_KEYS = ("mode", "pages", "blank_pages", "quality", "error", "ocr_ms", "qr", "phash")
 
 
@@ -273,7 +273,12 @@ def _scan_cache_get(data, engine):
         return None
     try:
         j = json.loads((d / "read.json").read_text())
-        j["images"] = [cv2.imdecode(np.frombuffer((d / f"p{i}.png").read_bytes(), np.uint8), cv2.IMREAD_COLOR) for i in range(j.pop("n_images"))]
+        n = j.pop("n_images")
+        if (d / "p0.jpg").exists():      # the exact JPEG bytes the vision reader was sent
+            j["vision_jpegs"] = [(d / f"p{i}.jpg").read_bytes() for i in range(n)]
+            j["images"] = [cv2.imdecode(np.frombuffer(b, np.uint8), cv2.IMREAD_COLOR) for b in j["vision_jpegs"]]
+        else:                            # older cache entries: lossless PNG
+            j["images"] = [cv2.imdecode(np.frombuffer((d / f"p{i}.png").read_bytes(), np.uint8), cv2.IMREAD_COLOR) for i in range(n)]
         _scan_record(d, dirs)
         return j
     except Exception:  # noqa: BLE001 - a broken cache entry just means a fresh read
@@ -287,7 +292,7 @@ def _scan_cache_put(data, engine, out):
     d = dirs[0] / key
     d.mkdir(parents=True, exist_ok=True)
     for i, im in enumerate(out["images"]):
-        (d / f"p{i}.png").write_bytes(cv2.imencode(".png", im)[1].tobytes())
+        (d / f"p{i}.jpg").write_bytes(_jpeg(im))
     (d / "read.json").write_text(json.dumps({**{k: out.get(k) for k in _SCAN_KEYS}, "n_images": len(out["images"])}, default=str))
     _scan_record(d, dirs)
 
@@ -349,7 +354,8 @@ def process(db: DB, data: bytes, filename: str, sender_email: str | None = None,
         if len(groups) > 1:
             children = []
             for k, g in enumerate(groups, 1):
-                sub = dict(doc, pages=[doc["pages"][i] for i in g], images=[doc["images"][i] for i in g if i < len(doc["images"])])
+                sub = dict(doc, pages=[doc["pages"][i] for i in g], images=[doc["images"][i] for i in g if i < len(doc["images"])],
+                           vision_jpegs=[doc["vision_jpegs"][i] for i in g if i < len(doc["vision_jpegs"])] if doc.get("vision_jpegs") else None)
                 cid = f"{run_id}-{k}"
                 db.insert("runs", dict(run_id=cid, created_at=datetime.utcnow().isoformat(), filename=f"{filename} [invoice {k}/{len(groups)}]",
                                        stored_path=str(stored), view_pdf=str(config.UPLOADS / f"{run_id}_view.pdf"), sha256=sha + f"#{k}",
@@ -415,7 +421,7 @@ def _process_doc(db: DB, em: Emitter, run_id: str, doc: dict, sender_email, opts
         if doc["mode"] == "scan" and opts.use_vision:
             with ThreadPoolExecutor(2) as ex:
                 fa = ex.submit(_llm_chain, llm.extract_text, text_chain, text)
-                fb = ex.submit(_llm_chain, llm.extract_vision, vis_chain, [_jpeg(im) for im in doc["images"][:4]])
+                fb = ex.submit(_llm_chain, llm.extract_vision, vis_chain, (doc.get("vision_jpegs") or [_jpeg(im) for im in doc["images"]])[:4])
                 ra, rb = fa.result(), fb.result()
         else:
             ra, rb = _llm_chain(llm.extract_text, text_chain, text), None
