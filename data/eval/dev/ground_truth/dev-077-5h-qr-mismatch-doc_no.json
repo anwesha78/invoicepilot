@@ -8,8 +8,8 @@
  "file": "dev-077-5h-qr-mismatch-doc_no.pdf",
  "file_type": "pdf",
  "currency": "INR",
- "vendor_id": "D14",
- "sender_email": "accounts@deccanfastenersindustr.com",
+ "vendor_id": "D13",
+ "sender_email": "accounts@shubhsteelllp.com",
  "defences": [
   "D4"
  ],
@@ -31,60 +31,67 @@
  },
  "fields": {
   "document_type": "invoice",
-  "vendor_name": "Deccan Fasteners Industries",
-  "vendor_tax_id": "32DFSCT5202K1ZU",
-  "invoice_number": "1250",
-  "invoice_date": "2026-12-18",
+  "vendor_name": "Shubh Steel LLP",
+  "vendor_tax_id": "29SCBCR6604U1ZZ",
+  "invoice_number": "SSL/26-27/1609",
+  "invoice_date": "2026-12-16",
   "due_date": null,
-  "payment_terms": "Net 45",
-  "po_number": "PO-30167",
+  "payment_terms": "Net 15",
+  "po_number": "PO-30146",
   "currency": "INR",
   "billing_period": null,
   "line_items": [
    {
-    "item_code": "DFI-TR10",
-    "description": "Threaded rod M10 x 1 m",
-    "quantity": 120.0,
-    "unit_price": 246,
-    "amount": 29520.0
+    "item_code": "SSL-ANG50",
+    "description": "MS angle 50x50x6 (per tonne)",
+    "quantity": 5.0,
+    "unit_price": 69562,
+    "amount": 347810.0
    },
    {
-    "item_code": "DFI-NT12",
-    "description": "Hex nut M12 grade 8 (box of 100)",
-    "quantity": 50.0,
-    "unit_price": 742,
-    "amount": 37100.0
+    "item_code": "SSL-TMT12",
+    "description": "TMT bar Fe500D 12 mm (per tonne)",
+    "quantity": 3.0,
+    "unit_price": 49638,
+    "amount": 148914.0
    },
    {
-    "item_code": "DFI-WS12",
-    "description": "Flat washer 12 mm (box of 200)",
-    "quantity": 50.0,
-    "unit_price": 395,
-    "amount": 19750.0
+    "item_code": "SSL-MS08",
+    "description": "MS plate 8 mm (per tonne)",
+    "quantity": 6.0,
+    "unit_price": 72706,
+    "amount": 436236.0
+   },
+   {
+    "item_code": "SSL-CHN75",
+    "description": "MS channel 75x40 (per tonne)",
+    "quantity": 2.0,
+    "unit_price": 61549,
+    "amount": 123098.0
    }
   ],
   "extra_charges": [],
-  "subtotal": 86370.0,
-  "tax_rate": 5.0,
-  "tax_amount": 4318.5,
-  "total": 90688.5,
-  "amount_in_words": "Rupees Ninety Thousand Six Hundred Eighty-Eight and Fifty Paise Only",
+  "subtotal": 1056058.0,
+  "tax_rate": 18.0,
+  "tax_amount": 190090.44,
+  "total": 1246148.44,
+  "amount_in_words": "Rupees Twelve Lakh Forty-Six Thousand One Hundred Forty-Eight and Forty-Four Paise Only",
   "prices_include_tax": false,
   "bank": {
-   "account_holder": "Deccan Fasteners Industries",
-   "account_number": "5817374724724",
-   "ifsc": "IDFB0259185",
-   "swift": "CNRBINBB",
-   "bank_name": "IDFC First Bank"
+   "account_holder": "Shubh Steel LLP",
+   "account_number": "60466040467420",
+   "ifsc": "YESB0938713",
+   "swift": "YESBINBB",
+   "bank_name": "Yes Bank"
   }
  },
  "truth": {
-  "subtotal": 86370.0,
-  "tax_amount": 4318.5,
-  "total": 90688.5,
-  "vendor_id": "D14",
-  "po_id": "PO-30167",
-  "invoice_number": "1250"
+  "subtotal": 1056058.0,
+  "tax_amount": 190090.44,
+  "total": 1246148.44,
+  "vendor_id": "D13",
+  "po_id": "PO-30146",
+  "invoice_number": "SSL/26-27/1609"
  },
  "preconditions": [],
  "damage": {},

@@ -8,8 +8,8 @@
  "file": "dev-021-d1-duplicate-vendor-record.pdf",
  "file_type": "pdf",
  "currency": "INR",
- "vendor_id": "D14D",
- "sender_email": "accounts@deccanfastenersindustr.com",
+ "vendor_id": "D04D",
+ "sender_email": "accounts@pambafastenersllp.co.in",
  "defences": [
   "D1"
  ],
@@ -30,70 +30,63 @@
  },
  "fields": {
   "document_type": "invoice",
-  "vendor_name": "Deccan Fasteners Industries (Unit 2)",
-  "vendor_tax_id": "32DFSCT5202K1ZU",
-  "invoice_number": "DFI/26-27/1244",
+  "vendor_name": "Pamba Fasteners LLP (Unit 2)",
+  "vendor_tax_id": "27PVWCV2643B1ZI",
+  "invoice_number": "1190",
   "invoice_date": "2026-11-21",
   "due_date": null,
   "payment_terms": "Net 45",
-  "po_number": "PO-30041",
+  "po_number": "PO-30039",
   "currency": "INR",
   "billing_period": null,
   "line_items": [
    {
-    "item_code": "DFI-TR10",
-    "description": "Threaded rod M10 x 1 m",
-    "quantity": 120.0,
-    "unit_price": 246,
-    "amount": 29520.0
+    "item_code": "PFL-SS08",
+    "description": "Socket head cap screw M8 x 30 (box of 100)",
+    "quantity": 40.0,
+    "unit_price": 877,
+    "amount": 35080.0
    },
    {
-    "item_code": "DFI-NT12",
-    "description": "Hex nut M12 grade 8 (box of 100)",
-    "quantity": 120.0,
-    "unit_price": 742,
-    "amount": 89040.0
-   },
-   {
-    "item_code": "DFI-WS12",
+    "item_code": "PFL-WS12",
     "description": "Flat washer 12 mm (box of 200)",
     "quantity": 50.0,
-    "unit_price": 395,
-    "amount": 19750.0
+    "unit_price": 401,
+    "amount": 20050.0
    }
   ],
   "extra_charges": [],
-  "subtotal": 138310.0,
-  "tax_rate": 5.0,
-  "tax_amount": 6915.5,
-  "total": 145225.5,
-  "amount_in_words": "Rupees One Lakh Forty-Five Thousand Two Hundred Twenty-Five and Fifty Paise Only",
+  "subtotal": 55130.0,
+  "tax_rate": 18.0,
+  "tax_amount": 9923.4,
+  "total": 65053.4,
+  "amount_in_words": "Rupees Sixty-Five Thousand Fifty-Three and Forty Paise Only",
   "prices_include_tax": false,
   "bank": {
-   "account_holder": "Deccan Fasteners Industries",
-   "account_number": "76765030685984",
-   "ifsc": "CNRB0649690",
-   "swift": "CNRBINBB",
-   "bank_name": "Canara Bank"
+   "account_holder": "Pamba Fasteners LLP",
+   "account_number": "54449788868752",
+   "ifsc": "SBIN0176963",
+   "swift": "SBININBB",
+   "bank_name": "State Bank of India"
   }
  },
  "truth": {
-  "subtotal": 138310.0,
-  "tax_amount": 6915.5,
-  "total": 145225.5,
-  "vendor_id": "D14D",
-  "po_id": "PO-30041",
-  "invoice_number": "DFI/26-27/1244"
+  "subtotal": 55130.0,
+  "tax_amount": 9923.4,
+  "total": 65053.4,
+  "vendor_id": "D04D",
+  "po_id": "PO-30039",
+  "invoice_number": "1190"
  },
  "preconditions": [],
  "damage": {},
  "note": "",
  "extra": {},
  "original": {
-  "invoice_no": "DFI/26-27/1244",
-  "payment_ref": "UTR202634141825",
+  "invoice_no": "1190",
+  "payment_ref": "UTR202635321160",
   "paid_date": "2026-12-12",
-  "amount": 145225.5,
-  "vendor_id": "D14"
+  "amount": 65053.4,
+  "vendor_id": "D04"
  }
 }

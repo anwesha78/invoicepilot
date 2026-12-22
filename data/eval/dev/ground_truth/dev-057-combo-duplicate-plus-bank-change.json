@@ -8,8 +8,8 @@
  "file": "dev-057-combo-duplicate-plus-bank-change.pdf",
  "file_type": "pdf",
  "currency": "INR",
- "vendor_id": "D02",
- "sender_email": "accounts@tirupatihvacltd.co.in",
+ "vendor_id": "D14",
+ "sender_email": "accounts@deccanfastenersindustr.com",
  "defences": [
   "D1",
   "D2"
@@ -31,70 +31,77 @@
  },
  "fields": {
   "document_type": "invoice",
-  "vendor_name": "Tirupati HVAC Ltd",
-  "vendor_tax_id": "29THSCK1487C1Z8",
-  "invoice_number": "THL/26-27/1481",
+  "vendor_name": "Deccan Fasteners Industries",
+  "vendor_tax_id": "32DFSCT5202K1ZU",
+  "invoice_number": "DFI/26-27/1630",
   "invoice_date": "2026-11-21",
   "due_date": null,
-  "payment_terms": "Net 30",
-  "po_number": "PO-30126",
+  "payment_terms": "Net 45",
+  "po_number": "PO-30107",
   "currency": "INR",
   "billing_period": null,
   "line_items": [
    {
-    "item_code": "THL-AMCH",
-    "description": "HVAC preventive maintenance - monthly",
-    "quantity": 5.0,
-    "unit_price": 41219,
-    "amount": 206095.0
+    "item_code": "DFI-AN10",
+    "description": "Anchor fastener 10 mm (pack of 50)",
+    "quantity": 10.0,
+    "unit_price": 1919,
+    "amount": 19190.0
    },
    {
-    "item_code": "THL-FLTR",
-    "description": "AHU filter replacement (per unit)",
-    "quantity": 20.0,
-    "unit_price": 2592,
-    "amount": 51840.0
+    "item_code": "DFI-HB12",
+    "description": "Hex bolt M12 x 50 zinc plated (box of 100)",
+    "quantity": 12.0,
+    "unit_price": 1255,
+    "amount": 15060.0
    },
    {
-    "item_code": "THL-GASR",
-    "description": "Refrigerant top-up R32 (per kg)",
-    "quantity": 25.0,
-    "unit_price": 1263,
-    "amount": 31575.0
+    "item_code": "DFI-TR10",
+    "description": "Threaded rod M10 x 1 m",
+    "quantity": 50.0,
+    "unit_price": 246,
+    "amount": 12300.0
+   },
+   {
+    "item_code": "DFI-WS12",
+    "description": "Flat washer 12 mm (box of 200)",
+    "quantity": 120.0,
+    "unit_price": 395,
+    "amount": 47400.0
    }
   ],
   "extra_charges": [],
-  "subtotal": 289510.0,
-  "tax_rate": 18.0,
-  "tax_amount": 52111.8,
-  "total": 341621.8,
-  "amount_in_words": "Rupees Three Lakh Forty-One Thousand Six Hundred Twenty-One and Eighty Paise Only",
+  "subtotal": 93950.0,
+  "tax_rate": 5.0,
+  "tax_amount": 4697.5,
+  "total": 98647.5,
+  "amount_in_words": "Rupees Ninety-Eight Thousand Six Hundred Forty-Seven and Fifty Paise Only",
   "prices_include_tax": false,
   "bank": {
-   "account_holder": "Tirupati HVAC Ltd",
-   "account_number": "6900637118356",
-   "ifsc": "YESB0812299",
-   "swift": "KKBKINBB",
+   "account_holder": "Deccan Fasteners Industries",
+   "account_number": "7217276830564",
+   "ifsc": "YESB0446090",
+   "swift": "CNRBINBB",
    "bank_name": "Yes Bank"
   }
  },
  "truth": {
-  "subtotal": 289510.0,
-  "tax_amount": 52111.8,
-  "total": 341621.8,
-  "vendor_id": "D02",
-  "po_id": "PO-30126",
-  "invoice_number": "THL/26-27/1481"
+  "subtotal": 93950.0,
+  "tax_amount": 4697.5,
+  "total": 98647.5,
+  "vendor_id": "D14",
+  "po_id": "PO-30107",
+  "invoice_number": "DFI/26-27/1630"
  },
  "preconditions": [],
  "damage": {},
  "note": "precedence: certain duplicate -> REJECTED; bank-change alert still raised",
  "extra": {},
  "original": {
-  "invoice_no": "INV-01479",
-  "payment_ref": "UTR202643819950",
+  "invoice_no": "DFI-1629",
+  "payment_ref": "UTR202682272635",
   "paid_date": "2026-12-12",
-  "amount": 341621.8,
-  "vendor_id": "D02"
+  "amount": 98647.5,
+  "vendor_id": "D14"
  }
 }

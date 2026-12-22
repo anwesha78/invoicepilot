@@ -8,8 +8,8 @@
  "file": "dev-026-d1neg-split-invoices-one-po.pdf",
  "file_type": "pdf",
  "currency": "INR",
- "vendor_id": "D14",
- "sender_email": "accounts@deccanfastenersindustr.com",
+ "vendor_id": "D12",
+ "sender_email": "accounts@lohitchemicalsltd.in",
  "defences": [
   "D1"
  ],
@@ -27,53 +27,53 @@
  },
  "fields": {
   "document_type": "invoice",
-  "vendor_name": "Deccan Fasteners Industries",
-  "vendor_tax_id": "32DFSCT5202K1ZU",
-  "invoice_number": "DFI/26-27/1247",
+  "vendor_name": "Lohit Chemicals Ltd",
+  "vendor_tax_id": "33LPZCN3128R1ZF",
+  "invoice_number": "LCL/26-27/1308",
   "invoice_date": "2026-12-18",
   "due_date": null,
-  "payment_terms": "Net 45",
-  "po_number": "PO-30054",
+  "payment_terms": "Net 30",
+  "po_number": "PO-30050",
   "currency": "INR",
   "billing_period": null,
   "line_items": [
    {
-    "item_code": "DFI-HB12",
-    "description": "Hex bolt M12 x 50 zinc plated (box of 100)",
-    "quantity": 5,
-    "unit_price": 1255,
-    "amount": 6275
+    "item_code": "LCL-DEGR",
+    "description": "Industrial degreaser (20 L)",
+    "quantity": 12,
+    "unit_price": 3498,
+    "amount": 41976
    },
    {
-    "item_code": "DFI-NT12",
-    "description": "Hex nut M12 grade 8 (box of 100)",
-    "quantity": 40,
-    "unit_price": 742,
-    "amount": 29680
+    "item_code": "LCL-IPA35",
+    "description": "Isopropyl alcohol 99% (35 L drum)",
+    "quantity": 8,
+    "unit_price": 7301,
+    "amount": 58408
    }
   ],
   "extra_charges": [],
-  "subtotal": 35955.0,
-  "tax_rate": 5.0,
-  "tax_amount": 1797.75,
-  "total": 37752.75,
-  "amount_in_words": "Rupees Thirty-Seven Thousand Seven Hundred Fifty-Two and Seventy-Five Paise Only",
+  "subtotal": 100384.0,
+  "tax_rate": 12.0,
+  "tax_amount": 12046.08,
+  "total": 112430.08,
+  "amount_in_words": "Rupees One Lakh Twelve Thousand Four Hundred Thirty and Eight Paise Only",
   "prices_include_tax": false,
   "bank": {
-   "account_holder": "Deccan Fasteners Industries",
-   "account_number": "76765030685984",
-   "ifsc": "CNRB0649690",
-   "swift": "CNRBINBB",
-   "bank_name": "Canara Bank"
+   "account_holder": "Lohit Chemicals Ltd",
+   "account_number": "80151962750988",
+   "ifsc": "UTIB0784378",
+   "swift": "AXISINBB",
+   "bank_name": "Axis Bank"
   }
  },
  "truth": {
-  "subtotal": 35955.0,
-  "tax_amount": 1797.75,
-  "total": 37752.75,
-  "vendor_id": "D14",
-  "po_id": "PO-30054",
-  "invoice_number": "DFI/26-27/1247"
+  "subtotal": 100384.0,
+  "tax_amount": 12046.08,
+  "total": 112430.08,
+  "vendor_id": "D12",
+  "po_id": "PO-30050",
+  "invoice_number": "LCL/26-27/1308"
  },
  "preconditions": [],
  "damage": {},

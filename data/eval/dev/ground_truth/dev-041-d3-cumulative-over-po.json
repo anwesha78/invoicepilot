@@ -7,9 +7,9 @@
  "format": "born_digital",
  "file": "dev-041-d3-cumulative-over-po.pdf",
  "file_type": "pdf",
- "currency": "EUR",
- "vendor_id": "DX1",
- "sender_email": "accounts@nordhafenmaschinenbaug.de",
+ "currency": "INR",
+ "vendor_id": "D08",
+ "sender_email": "accounts@godavaripackagingenter.in",
  "defences": [
   "D3"
  ],
@@ -29,60 +29,60 @@
  },
  "fields": {
   "document_type": "invoice",
-  "vendor_name": "Nordhafen Maschinenbau GmbH",
-  "vendor_tax_id": "DE550476837",
-  "invoice_number": "1545",
+  "vendor_name": "Godavari Packaging Enterprises",
+  "vendor_tax_id": "27GCWCD5214P1ZM",
+  "invoice_number": "GPE1415",
   "invoice_date": "2026-12-17",
   "due_date": null,
-  "payment_terms": "Net 45",
-  "po_number": "PO-30088",
-  "currency": "EUR",
+  "payment_terms": "Net 15",
+  "po_number": "PO-30073",
+  "currency": "INR",
   "billing_period": null,
   "line_items": [
    {
-    "item_code": "NM-CPL3",
-    "description": "Flexible coupling size 3",
-    "quantity": 2,
-    "unit_price": 94.45,
-    "amount": 188.9
+    "item_code": "GPE-SW50",
+    "description": "Stretch wrap film 500 mm roll",
+    "quantity": 20,
+    "unit_price": 906,
+    "amount": 18120
    },
    {
-    "item_code": "NM-GR118",
-    "description": "Helical gear module 2.5, 118 T",
-    "quantity": 4,
-    "unit_price": 673.1,
-    "amount": 2692.4
+    "item_code": "GPE-PL12",
+    "description": "Wooden pallet 1200 x 1000 mm",
+    "quantity": 8,
+    "unit_price": 1070,
+    "amount": 8560
    },
    {
-    "item_code": "NM-LG40",
-    "description": "Linear guide rail 40 mm x 1 m",
-    "quantity": 10,
-    "unit_price": 412.85,
-    "amount": 4128.5
+    "item_code": "GPE-CB5P",
+    "description": "Corrugated box 5-ply 18x12x12 in",
+    "quantity": 200,
+    "unit_price": 50.34,
+    "amount": 10068.0
    }
   ],
   "extra_charges": [],
-  "subtotal": 7009.8,
-  "tax_rate": 19.0,
-  "tax_amount": 1331.86,
-  "total": 8341.66,
-  "amount_in_words": null,
+  "subtotal": 36748.0,
+  "tax_rate": 18.0,
+  "tax_amount": 6614.64,
+  "total": 43362.64,
+  "amount_in_words": "Rupees Forty-Three Thousand Three Hundred Sixty-Two and Sixty-Four Paise Only",
   "prices_include_tax": false,
   "bank": {
-   "account_holder": "Nordhafen Maschinenbau GmbH",
-   "account_number": "DE04218766437725678513",
-   "ifsc": null,
-   "swift": "HYVEDEMMXXX",
-   "bank_name": "UniCredit Bank GmbH"
+   "account_holder": "Godavari Packaging Enterprises",
+   "account_number": "62099818963929",
+   "ifsc": "ICIC0585094",
+   "swift": "ICICINBB",
+   "bank_name": "ICICI Bank"
   }
  },
  "truth": {
-  "subtotal": 7009.8,
-  "tax_amount": 1331.86,
-  "total": 8341.66,
-  "vendor_id": "DX1",
-  "po_id": "PO-30088",
-  "invoice_number": "1545"
+  "subtotal": 36748.0,
+  "tax_amount": 6614.64,
+  "total": 43362.64,
+  "vendor_id": "D08",
+  "po_id": "PO-30073",
+  "invoice_number": "GPE1415"
  },
  "preconditions": [],
  "damage": {},

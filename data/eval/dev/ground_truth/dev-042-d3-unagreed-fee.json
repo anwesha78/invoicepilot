@@ -8,8 +8,8 @@
  "file": "dev-042-d3-unagreed-fee.pdf",
  "file_type": "pdf",
  "currency": "INR",
- "vendor_id": "D14",
- "sender_email": "accounts@deccanfastenersindustr.com",
+ "vendor_id": "D12",
+ "sender_email": "accounts@lohitchemicalsltd.in",
  "defences": [
   "D3"
  ],
@@ -25,40 +25,40 @@
   "corrections": [],
   "vendor_request": [],
   "children": [],
-  "payable": 61561.5
+  "payable": 98264.32
  },
  "fields": {
   "document_type": "invoice",
-  "vendor_name": "Deccan Fasteners Industries",
-  "vendor_tax_id": "32DFSCT5202K1ZU",
-  "invoice_number": "INV-01249",
-  "invoice_date": "2026-12-20",
+  "vendor_name": "Lohit Chemicals Ltd",
+  "vendor_tax_id": "33LPZCN3128R1ZF",
+  "invoice_number": "INV-01312",
+  "invoice_date": "2026-12-16",
   "due_date": null,
-  "payment_terms": "Net 45",
-  "po_number": "PO-30091",
+  "payment_terms": "Net 30",
+  "po_number": "PO-30076",
   "currency": "INR",
   "billing_period": null,
   "line_items": [
    {
-    "item_code": "DFI-AN10",
-    "description": "Anchor fastener 10 mm (pack of 50)",
-    "quantity": 10.0,
-    "unit_price": 1919,
-    "amount": 19190.0
+    "item_code": "LCL-DEGR",
+    "description": "Industrial degreaser (20 L)",
+    "quantity": 12.0,
+    "unit_price": 3498,
+    "amount": 41976.0
    },
    {
-    "item_code": "DFI-TR10",
-    "description": "Threaded rod M10 x 1 m",
-    "quantity": 100.0,
-    "unit_price": 246,
-    "amount": 24600.0
+    "item_code": "LCL-NAOH",
+    "description": "Caustic soda flakes (25 kg bag)",
+    "quantity": 5.0,
+    "unit_price": 1851,
+    "amount": 9255.0
    },
    {
-    "item_code": "DFI-NT12",
-    "description": "Hex nut M12 grade 8 (box of 100)",
-    "quantity": 20.0,
-    "unit_price": 742,
-    "amount": 14840.0
+    "item_code": "LCL-IPA35",
+    "description": "Isopropyl alcohol 99% (35 L drum)",
+    "quantity": 5.0,
+    "unit_price": 7301,
+    "amount": 36505.0
    }
   ],
   "extra_charges": [
@@ -67,27 +67,27 @@
     "amount": 750.0
    }
   ],
-  "subtotal": 59380.0,
-  "tax_rate": 5.0,
-  "tax_amount": 2969.0,
-  "total": 62349.0,
-  "amount_in_words": "Rupees Sixty-Two Thousand Three Hundred Forty-Nine Only",
+  "subtotal": 88486.0,
+  "tax_rate": 12.0,
+  "tax_amount": 10618.32,
+  "total": 99104.32,
+  "amount_in_words": "Rupees Ninety-Nine Thousand One Hundred Four and Thirty-Two Paise Only",
   "prices_include_tax": false,
   "bank": {
-   "account_holder": "Deccan Fasteners Industries",
-   "account_number": "5817374724724",
-   "ifsc": "IDFB0259185",
-   "swift": "CNRBINBB",
-   "bank_name": "IDFC First Bank"
+   "account_holder": "Lohit Chemicals Ltd",
+   "account_number": "80151962750988",
+   "ifsc": "UTIB0784378",
+   "swift": "AXISINBB",
+   "bank_name": "Axis Bank"
   }
  },
  "truth": {
-  "subtotal": 59380.0,
-  "tax_amount": 2969.0,
-  "total": 62349.0,
-  "vendor_id": "D14",
-  "po_id": "PO-30091",
-  "invoice_number": "INV-01249"
+  "subtotal": 88486.0,
+  "tax_amount": 10618.32,
+  "total": 99104.32,
+  "vendor_id": "D12",
+  "po_id": "PO-30076",
+  "invoice_number": "INV-01312"
  },
  "preconditions": [],
  "damage": {},

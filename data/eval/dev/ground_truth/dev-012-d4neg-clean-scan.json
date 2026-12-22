@@ -29,11 +29,11 @@
   "document_type": "invoice",
   "vendor_name": "Bellecour Electronics SAS",
   "vendor_tax_id": "FR34334230670",
-  "invoice_number": "INV-01603",
+  "invoice_number": "1659",
   "invoice_date": "2026-12-15",
   "due_date": null,
   "payment_terms": "Net 30",
-  "po_number": "PO-30025",
+  "po_number": "PO-30023",
   "currency": "EUR",
   "billing_period": null,
   "line_items": [
@@ -45,25 +45,18 @@
     "amount": 767.4
    },
    {
-    "item_code": "BE-PSU24",
-    "description": "DIN-rail power supply 24 V 5 A",
-    "quantity": 20.0,
-    "unit_price": 69.02,
-    "amount": 1380.4
-   },
-   {
     "item_code": "BE-PCB7A",
     "description": "Controller PCB assembly rev 7A",
-    "quantity": 5.0,
+    "quantity": 2.0,
     "unit_price": 277.49,
-    "amount": 1387.45
+    "amount": 554.98
    }
   ],
   "extra_charges": [],
-  "subtotal": 3535.25,
+  "subtotal": 1322.38,
   "tax_rate": 0.0,
   "tax_amount": 0.0,
-  "total": 3535.25,
+  "total": 1322.38,
   "amount_in_words": null,
   "prices_include_tax": false,
   "bank": {
@@ -75,12 +68,12 @@
   }
  },
  "truth": {
-  "subtotal": 3535.25,
+  "subtotal": 1322.38,
   "tax_amount": 0.0,
-  "total": 3535.25,
+  "total": 1322.38,
   "vendor_id": "DX2",
-  "po_id": "PO-30025",
-  "invoice_number": "INV-01603"
+  "po_id": "PO-30023",
+  "invoice_number": "1659"
  },
  "preconditions": [],
  "damage": {},

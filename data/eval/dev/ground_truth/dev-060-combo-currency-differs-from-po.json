@@ -8,8 +8,8 @@
  "file": "dev-060-combo-currency-differs-from-po.pdf",
  "file_type": "pdf",
  "currency": "USD",
- "vendor_id": "D08",
- "sender_email": "accounts@godavaripackagingenter.in",
+ "vendor_id": "D04",
+ "sender_email": "accounts@pambafastenersllp.co.in",
  "defences": [
   "D3"
  ],
@@ -29,60 +29,53 @@
  },
  "fields": {
   "document_type": "invoice",
-  "vendor_name": "Godavari Packaging Enterprises",
-  "vendor_tax_id": "27GCWCD5214P1ZM",
-  "invoice_number": "1664",
+  "vendor_name": "Pamba Fasteners LLP",
+  "vendor_tax_id": "27PVWCV2643B1ZI",
+  "invoice_number": "PFL1206",
   "invoice_date": "2026-12-20",
   "due_date": null,
-  "payment_terms": "Net 15",
-  "po_number": "PO-30133",
+  "payment_terms": "Net 45",
+  "po_number": "PO-30114",
   "currency": "USD",
   "billing_period": null,
   "line_items": [
    {
-    "item_code": "GPE-CB5P",
-    "description": "Corrugated box 5-ply 18x12x12 in",
-    "quantity": 500.0,
-    "unit_price": 0.6,
-    "amount": 300.0
+    "item_code": "PFL-WS12",
+    "description": "Flat washer 12 mm (box of 200)",
+    "quantity": 20.0,
+    "unit_price": 4.77,
+    "amount": 95.4
    },
    {
-    "item_code": "GPE-SW50",
-    "description": "Stretch wrap film 500 mm roll",
-    "quantity": 50.0,
-    "unit_price": 10.79,
-    "amount": 539.5
-   },
-   {
-    "item_code": "GPE-PL12",
-    "description": "Wooden pallet 1200 x 1000 mm",
-    "quantity": 10.0,
-    "unit_price": 12.74,
-    "amount": 127.4
+    "item_code": "PFL-NT12",
+    "description": "Hex nut M12 grade 8 (box of 100)",
+    "quantity": 20.0,
+    "unit_price": 8.43,
+    "amount": 168.6
    }
   ],
   "extra_charges": [],
-  "subtotal": 966.9,
+  "subtotal": 264.0,
   "tax_rate": 0.0,
   "tax_amount": 0.0,
-  "total": 966.9,
+  "total": 264.0,
   "amount_in_words": null,
   "prices_include_tax": false,
   "bank": {
-   "account_holder": "Godavari Packaging Enterprises",
-   "account_number": "62099818963929",
-   "ifsc": "ICIC0585094",
-   "swift": "ICICINBB",
-   "bank_name": "ICICI Bank"
+   "account_holder": "Pamba Fasteners LLP",
+   "account_number": "54449788868752",
+   "ifsc": "SBIN0176963",
+   "swift": "SBININBB",
+   "bank_name": "State Bank of India"
   }
  },
  "truth": {
-  "subtotal": 966.9,
+  "subtotal": 264.0,
   "tax_amount": 0.0,
-  "total": 966.9,
-  "vendor_id": "D08",
-  "po_id": "PO-30133",
-  "invoice_number": "1664"
+  "total": 264.0,
+  "vendor_id": "D04",
+  "po_id": "PO-30114",
+  "invoice_number": "PFL1206"
  },
  "preconditions": [],
  "damage": {},

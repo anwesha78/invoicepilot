@@ -7,9 +7,9 @@
  "format": "born_digital",
  "file": "dev-058-combo-po-typo-plus-overbilling.pdf",
  "file_type": "pdf",
- "currency": "INR",
- "vendor_id": "D03",
- "sender_email": "accounts@vaigaisafetytraders.in",
+ "currency": "EUR",
+ "vendor_id": "DX1",
+ "sender_email": "accounts@nordhafenmaschinenbaug.de",
  "defences": [
   "D3",
   "D4"
@@ -29,8 +29,8 @@
   "corrections": [
    {
     "field": "po_number",
-    "from": "PO-30192",
-    "to": "PO-30129"
+    "from": "PO-30101",
+    "to": "PO-30110"
    }
   ],
   "vendor_request": [],
@@ -39,60 +39,60 @@
  },
  "fields": {
   "document_type": "invoice",
-  "vendor_name": "Vaigai Safety Traders",
-  "vendor_tax_id": "36VKLCA7718D1ZH",
-  "invoice_number": "VST/26-27/1350",
-  "invoice_date": "2026-12-18",
+  "vendor_name": "Nordhafen Maschinenbau GmbH",
+  "vendor_tax_id": "DE550476837",
+  "invoice_number": "NM/26-27/1552",
+  "invoice_date": "2026-12-17",
   "due_date": null,
-  "payment_terms": "Net 30",
-  "po_number": "PO-30192",
-  "currency": "INR",
+  "payment_terms": "Net 45",
+  "po_number": "PO-30101",
+  "currency": "EUR",
   "billing_period": null,
   "line_items": [
    {
-    "item_code": "VST-GOGL",
-    "description": "Safety goggles anti-fog",
-    "quantity": 50.0,
-    "unit_price": 236,
-    "amount": 11800.0
+    "item_code": "NM-GR118",
+    "description": "Helical gear module 2.5, 118 T",
+    "quantity": 25.0,
+    "unit_price": 673.1,
+    "amount": 16827.5
    },
    {
-    "item_code": "VST-GLV5",
-    "description": "Cut-resistant gloves level 5 (pair)",
-    "quantity": 50.0,
-    "unit_price": 264,
-    "amount": 13200.0
+    "item_code": "NM-LG40",
+    "description": "Linear guide rail 40 mm x 1 m",
+    "quantity": 5.0,
+    "unit_price": 412.85,
+    "amount": 2064.25
    },
    {
-    "item_code": "VST-VSTR",
-    "description": "Reflective vest class 2",
-    "quantity": 120.0,
-    "unit_price": 233,
-    "amount": 27960.0
+    "item_code": "NM-CPL3",
+    "description": "Flexible coupling size 3",
+    "quantity": 10.0,
+    "unit_price": 94.45,
+    "amount": 944.5
    }
   ],
   "extra_charges": [],
-  "subtotal": 52960.0,
-  "tax_rate": 18.0,
-  "tax_amount": 9532.8,
-  "total": 62492.8,
+  "subtotal": 19836.25,
+  "tax_rate": 19.0,
+  "tax_amount": 3768.89,
+  "total": 23605.14,
   "amount_in_words": null,
   "prices_include_tax": false,
   "bank": {
-   "account_holder": "Vaigai Safety Traders",
-   "account_number": "68616741487134",
-   "ifsc": "YESB0286309",
-   "swift": "YESBINBB",
-   "bank_name": "Yes Bank"
+   "account_holder": "Nordhafen Maschinenbau GmbH",
+   "account_number": "DE04218766437725678513",
+   "ifsc": null,
+   "swift": "HYVEDEMMXXX",
+   "bank_name": "UniCredit Bank GmbH"
   }
  },
  "truth": {
-  "subtotal": 52960.0,
-  "tax_amount": 9532.8,
-  "total": 62492.8,
-  "vendor_id": "D03",
-  "po_id": "PO-30129",
-  "invoice_number": "VST/26-27/1350"
+  "subtotal": 19836.25,
+  "tax_amount": 3768.89,
+  "total": 23605.14,
+  "vendor_id": "DX1",
+  "po_id": "PO-30110",
+  "invoice_number": "NM/26-27/1552"
  },
  "preconditions": [],
  "damage": {},

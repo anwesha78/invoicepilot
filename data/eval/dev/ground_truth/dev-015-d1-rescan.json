@@ -7,9 +7,9 @@
  "format": "scan300",
  "file": "dev-015-d1-rescan.pdf",
  "file_type": "pdf",
- "currency": "EUR",
- "vendor_id": "DX1",
- "sender_email": "accounts@nordhafenmaschinenbaug.de",
+ "currency": "USD",
+ "vendor_id": "DX3",
+ "sender_email": "accounts@harborpointanalyticsin.com",
  "defences": [
   "D1"
  ],
@@ -30,63 +30,63 @@
  },
  "fields": {
   "document_type": "invoice",
-  "vendor_name": "Nordhafen Maschinenbau GmbH",
-  "vendor_tax_id": "DE550476837",
-  "invoice_number": "NM-1537",
+  "vendor_name": "Harbor Point Analytics Inc.",
+  "vendor_tax_id": "55-7062000",
+  "invoice_number": "HP1313",
   "invoice_date": "2026-11-21",
   "due_date": null,
-  "payment_terms": "Net 45",
-  "po_number": "PO-30030",
-  "currency": "EUR",
+  "payment_terms": "Net 30",
+  "po_number": "PO-30026",
+  "currency": "USD",
   "billing_period": null,
   "line_items": [
    {
-    "item_code": "NM-SB2210",
-    "description": "Spindle bearing assembly SB-2210",
+    "item_code": "HP-CONH",
+    "description": "Data consulting (per hour)",
     "quantity": 4.0,
-    "unit_price": 1630.65,
-    "amount": 6522.6
+    "unit_price": 191.23,
+    "amount": 764.92
    },
    {
-    "item_code": "NM-LG40",
-    "description": "Linear guide rail 40 mm x 1 m",
-    "quantity": 12.0,
-    "unit_price": 412.85,
-    "amount": 4954.2
+    "item_code": "HP-DSHM",
+    "description": "Analytics dashboard subscription - monthly",
+    "quantity": 10.0,
+    "unit_price": 3596.26,
+    "amount": 35962.6
    }
   ],
   "extra_charges": [],
-  "subtotal": 11476.8,
-  "tax_rate": 19.0,
-  "tax_amount": 2180.59,
-  "total": 13657.39,
+  "subtotal": 36727.52,
+  "tax_rate": 8.25,
+  "tax_amount": 3030.02,
+  "total": 39757.54,
   "amount_in_words": null,
   "prices_include_tax": false,
   "bank": {
-   "account_holder": "Nordhafen Maschinenbau GmbH",
-   "account_number": "DE04218766437725678513",
+   "account_holder": "Harbor Point Analytics Inc.",
+   "account_number": "750772011572",
    "ifsc": null,
-   "swift": "HYVEDEMMXXX",
-   "bank_name": "UniCredit Bank GmbH"
+   "swift": "CHASUS33XXX",
+   "bank_name": "JPMorgan Chase Bank"
   }
  },
  "truth": {
-  "subtotal": 11476.8,
-  "tax_amount": 2180.59,
-  "total": 13657.39,
-  "vendor_id": "DX1",
-  "po_id": "PO-30030",
-  "invoice_number": "NM-1537"
+  "subtotal": 36727.52,
+  "tax_amount": 3030.02,
+  "total": 39757.54,
+  "vendor_id": "DX3",
+  "po_id": "PO-30026",
+  "invoice_number": "HP1313"
  },
  "preconditions": [],
  "damage": {},
  "note": "",
  "extra": {},
  "original": {
-  "invoice_no": "NM-1537",
-  "payment_ref": "SWIFT202670400506",
+  "invoice_no": "HP1313",
+  "payment_ref": "SWIFT202698617281",
   "paid_date": "2026-12-12",
-  "amount": 13657.39,
-  "vendor_id": "DX1"
+  "amount": 39757.54,
+  "vendor_id": "DX3"
  }
 }

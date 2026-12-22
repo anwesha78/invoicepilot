@@ -35,34 +35,41 @@
   "document_type": "invoice",
   "vendor_name": "Bellecour Electronics SAS",
   "vendor_tax_id": "FR34334230670",
-  "invoice_number": "BE/26-27/1613",
-  "invoice_date": "2026-12-15",
+  "invoice_number": "INV-01671",
+  "invoice_date": "2026-12-20",
   "due_date": null,
   "payment_terms": "Net 30",
-  "po_number": "PO-30158",
+  "po_number": "PO-30139",
   "currency": "EUR",
   "billing_period": null,
   "line_items": [
    {
-    "item_code": "BE-PCB7A",
-    "description": "Controller PCB assembly rev 7A",
-    "quantity": 2.0,
-    "unit_price": 277.49,
-    "amount": 554.98
-   },
-   {
     "item_code": "BE-HAR12",
     "description": "Wiring harness 12-pin 1.5 m",
-    "quantity": 20.0,
+    "quantity": 10.0,
     "unit_price": 38.37,
-    "amount": 767.4
+    "amount": 383.7
+   },
+   {
+    "item_code": "BE-PCB7A",
+    "description": "Controller PCB assembly rev 7A",
+    "quantity": 12.0,
+    "unit_price": 277.49,
+    "amount": 3329.88
+   },
+   {
+    "item_code": "BE-PSU24",
+    "description": "DIN-rail power supply 24 V 5 A",
+    "quantity": 2.0,
+    "unit_price": 69.02,
+    "amount": 138.04
    }
   ],
   "extra_charges": [],
-  "subtotal": 1322.38,
+  "subtotal": 3851.62,
   "tax_rate": 0.0,
   "tax_amount": 0.0,
-  "total": 1322.38,
+  "total": 3851.62,
   "amount_in_words": null,
   "prices_include_tax": false,
   "bank": {
@@ -74,12 +81,12 @@
   }
  },
  "truth": {
-  "subtotal": 1322.38,
+  "subtotal": 3851.62,
   "tax_amount": 0.0,
-  "total": 1322.38,
+  "total": 3851.62,
   "vendor_id": "DX2",
-  "po_id": "PO-30158",
-  "invoice_number": "BE/26-27/1613"
+  "po_id": "PO-30139",
+  "invoice_number": "INV-01671"
  },
  "preconditions": [],
  "damage": {},

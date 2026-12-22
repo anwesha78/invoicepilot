@@ -33,41 +33,34 @@
   "document_type": "invoice",
   "vendor_name": "Pamba Fasteners LLP",
   "vendor_tax_id": "27PVWCV2643B1ZI",
-  "invoice_number": "PFL-1197",
+  "invoice_number": "PFL1212",
   "invoice_date": "2026-11-21",
   "due_date": null,
   "payment_terms": "Net 45",
-  "po_number": "PO-30169",
+  "po_number": "PO-30149",
   "currency": "INR",
   "billing_period": null,
   "line_items": [
    {
-    "item_code": "PFL-HB12",
-    "description": "Hex bolt M12 x 50 zinc plated (box of 100)",
-    "quantity": 20.0,
-    "unit_price": 1548,
-    "amount": 30960.0
+    "item_code": "PFL-SS08",
+    "description": "Socket head cap screw M8 x 30 (box of 100)",
+    "quantity": 120.0,
+    "unit_price": 877,
+    "amount": 105240.0
    },
    {
     "item_code": "PFL-WS12",
     "description": "Flat washer 12 mm (box of 200)",
-    "quantity": 120.0,
+    "quantity": 100.0,
     "unit_price": 401,
-    "amount": 48120.0
-   },
-   {
-    "item_code": "PFL-NT12",
-    "description": "Hex nut M12 grade 8 (box of 100)",
-    "quantity": 20.0,
-    "unit_price": 708,
-    "amount": 14160.0
+    "amount": 40100.0
    }
   ],
   "extra_charges": [],
-  "subtotal": 93240.0,
+  "subtotal": 145340.0,
   "tax_rate": 18.0,
-  "tax_amount": 16783.2,
-  "total": 110023.2,
+  "tax_amount": 26161.2,
+  "total": 171501.2,
   "amount_in_words": null,
   "prices_include_tax": false,
   "bank": {
@@ -79,22 +72,22 @@
   }
  },
  "truth": {
-  "subtotal": 93240.0,
-  "tax_amount": 16783.2,
-  "total": 110023.2,
+  "subtotal": 145340.0,
+  "tax_amount": 26161.2,
+  "total": 171501.2,
   "vendor_id": "D04",
-  "po_id": "PO-30169",
-  "invoice_number": "PFL-1197"
+  "po_id": "PO-30149",
+  "invoice_number": "PFL1212"
  },
  "preconditions": [],
  "damage": {},
  "note": "",
  "extra": {},
  "original": {
-  "invoice_no": "PFL-1197",
-  "payment_ref": "UTR202613118119",
+  "invoice_no": "PFL1212",
+  "payment_ref": "UTR202659148081",
   "paid_date": "2026-12-12",
-  "amount": 110023.2,
+  "amount": 171501.2,
   "vendor_id": "D04"
  }
 }

@@ -25,26 +25,26 @@
   "corrections": [],
   "vendor_request": [],
   "children": [],
-  "payable": 849518.58
+  "payable": 593565.96
  },
  "fields": {
   "document_type": "invoice",
   "vendor_name": "Mahanadi Logistics Industries",
   "vendor_tax_id": "29MASCC1975B1Z2",
-  "invoice_number": "MLI-1588",
-  "invoice_date": "2026-12-17",
+  "invoice_number": "MLI/26-27/1582",
+  "invoice_date": "2026-12-15",
   "due_date": null,
   "payment_terms": "Net 45",
-  "po_number": "PO-30081",
+  "po_number": "PO-30069",
   "currency": "INR",
   "billing_period": "Nov 2026",
   "line_items": [
    {
-    "item_code": "MLI-LCL1",
-    "description": "LCL consolidation per CBM",
-    "quantity": 8.0,
-    "unit_price": 4111,
-    "amount": 32888.0
+    "item_code": "MLI-RETM",
+    "description": "Monthly logistics retainer - hub operations",
+    "quantity": 4.0,
+    "unit_price": 80525,
+    "amount": 322100.0
    },
    {
     "item_code": "MLI-FTL32",
@@ -54,18 +54,18 @@
     "amount": 212115.0
    },
    {
-    "item_code": "MLI-RETM",
-    "description": "Monthly logistics retainer - hub operations",
-    "quantity": 6.0,
-    "unit_price": 80525,
-    "amount": 483150.0
+    "item_code": "MLI-LCL1",
+    "description": "LCL consolidation per CBM",
+    "quantity": 12.0,
+    "unit_price": 4111,
+    "amount": 49332.0
    }
   ],
   "extra_charges": [],
-  "subtotal": 728153.0,
+  "subtotal": 583547.0,
   "tax_rate": 18.0,
-  "tax_amount": 131067.54,
-  "total": 859220.54,
+  "tax_amount": 105038.46,
+  "total": 688585.46,
   "amount_in_words": null,
   "prices_include_tax": false,
   "bank": {
@@ -77,12 +77,12 @@
   }
  },
  "truth": {
-  "subtotal": 728153.0,
-  "tax_amount": 131067.54,
-  "total": 859220.54,
+  "subtotal": 583547.0,
+  "tax_amount": 105038.46,
+  "total": 688585.46,
   "vendor_id": "D01",
-  "po_id": "PO-30081",
-  "invoice_number": "MLI-1588"
+  "po_id": "PO-30069",
+  "invoice_number": "MLI/26-27/1582"
  },
  "preconditions": [],
  "damage": {},

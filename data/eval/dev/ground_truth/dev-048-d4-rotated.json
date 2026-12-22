@@ -8,8 +8,8 @@
  "file": "dev-048-d4-rotated.jpg",
  "file_type": "jpg",
  "currency": "INR",
- "vendor_id": "D04",
- "sender_email": "accounts@pambafastenersllp.co.in",
+ "vendor_id": "D14",
+ "sender_email": "accounts@deccanfastenersindustr.com",
  "defences": [
   "D4"
  ],
@@ -29,53 +29,60 @@
  },
  "fields": {
   "document_type": "invoice",
-  "vendor_name": "Pamba Fasteners LLP",
-  "vendor_tax_id": "27PVWCV2643B1ZI",
-  "invoice_number": "PFL1195",
-  "invoice_date": "2026-12-16",
+  "vendor_name": "Deccan Fasteners Industries",
+  "vendor_tax_id": "32DFSCT5202K1ZU",
+  "invoice_number": "INV-01628",
+  "invoice_date": "2026-12-17",
   "due_date": null,
   "payment_terms": "Net 45",
-  "po_number": "PO-30105",
+  "po_number": "PO-30086",
   "currency": "INR",
   "billing_period": null,
   "line_items": [
    {
-    "item_code": "PFL-NT12",
-    "description": "Hex nut M12 grade 8 (box of 100)",
-    "quantity": 50.0,
-    "unit_price": 708,
-    "amount": 35400.0
+    "item_code": "DFI-TR10",
+    "description": "Threaded rod M10 x 1 m",
+    "quantity": 40.0,
+    "unit_price": 246,
+    "amount": 9840.0
    },
    {
-    "item_code": "PFL-HB12",
-    "description": "Hex bolt M12 x 50 zinc plated (box of 100)",
-    "quantity": 25.0,
-    "unit_price": 1548,
-    "amount": 38700.0
+    "item_code": "DFI-WS12",
+    "description": "Flat washer 12 mm (box of 200)",
+    "quantity": 40.0,
+    "unit_price": 395,
+    "amount": 15800.0
+   },
+   {
+    "item_code": "DFI-AN10",
+    "description": "Anchor fastener 10 mm (pack of 50)",
+    "quantity": 12.0,
+    "unit_price": 1919,
+    "amount": 23028.0
    }
   ],
   "extra_charges": [],
-  "subtotal": 74100.0,
-  "tax_rate": 18.0,
-  "tax_amount": 13338.0,
-  "total": 87438.0,
-  "amount_in_words": "Rupees Eighty-Seven Thousand Four Hundred Thirty-Eight Only",
+  "subtotal": 48668.0,
+  "tax_rate": 5.0,
+  "tax_amount": 2433.4,
+  "total": 51101.4,
+  "amount_in_words": "Rupees Fifty-One Thousand One Hundred One and Forty Paise Only",
   "prices_include_tax": false,
   "bank": {
-   "account_holder": "Pamba Fasteners LLP",
-   "account_number": "54449788868752",
-   "ifsc": "SBIN0176963",
-   "swift": "SBININBB",
-   "bank_name": "State Bank of India"
+   "account_holder": "Deccan Fasteners Industries",
+   "account_number": "76765030685984",
+   "ifsc": "CNRB0649690",
+   "swift": "CNRBINBB",
+   "bank_name": "Canara Bank"
   }
  },
  "truth": {
-  "subtotal": 74100.0,
-  "tax_amount": 13338.0,
-  "total": 87438.0,
-  "vendor_id": "D04",
-  "po_id": "PO-30105",
-  "invoice_number": "PFL1195"
+  "subtotal": 48668.0,
+  "tax_amount": 2433.4,
+  "total": 51101.4,
+  "vendor_id": "D14",
+  "po_id": "PO-30086",
+  "invoice_number": "INV-01628"
  },
  "preconditions": [],
  "damage": {},

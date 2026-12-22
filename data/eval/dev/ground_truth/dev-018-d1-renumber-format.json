@@ -8,8 +8,8 @@
  "file": "dev-018-d1-renumber-format.jpg",
  "file_type": "jpg",
  "currency": "INR",
- "vendor_id": "D11",
- "sender_email": "accounts@taptipackagingindustri.in",
+ "vendor_id": "D01",
+ "sender_email": "accounts@mahanadilogisticsindus.com",
  "defences": [
   "D1"
  ],
@@ -29,77 +29,63 @@
  },
  "fields": {
   "document_type": "invoice",
-  "vendor_name": "Tapti Packaging Industries",
-  "vendor_tax_id": "36TEBCX2889R1ZK",
-  "invoice_number": "TPI-2026-1201",
+  "vendor_name": "Mahanadi Logistics Industries",
+  "vendor_tax_id": "29MASCC1975B1Z2",
+  "invoice_number": "MLI-2026-1201",
   "invoice_date": "2026-11-21",
   "due_date": null,
-  "payment_terms": "Net 30",
-  "po_number": "PO-30036",
+  "payment_terms": "Net 45",
+  "po_number": "PO-30033",
   "currency": "INR",
   "billing_period": null,
   "line_items": [
    {
-    "item_code": "TPI-SW50",
-    "description": "Stretch wrap film 500 mm roll",
-    "quantity": 20.0,
-    "unit_price": 974,
-    "amount": 19480.0
+    "item_code": "MLI-LCL1",
+    "description": "LCL consolidation per CBM",
+    "quantity": 8.0,
+    "unit_price": 4111,
+    "amount": 32888.0
    },
    {
-    "item_code": "TPI-TP48",
-    "description": "BOPP tape 48 mm x 65 m",
-    "quantity": 200.0,
-    "unit_price": 65.71,
-    "amount": 13142.0
-   },
-   {
-    "item_code": "TPI-BW01",
-    "description": "Bubble wrap roll 1 m x 100 m",
-    "quantity": 12.0,
-    "unit_price": 1602,
-    "amount": 19224.0
-   },
-   {
-    "item_code": "TPI-CB5P",
-    "description": "Corrugated box 5-ply 18x12x12 in",
-    "quantity": 200.0,
-    "unit_price": 43.48,
-    "amount": 8696.0
+    "item_code": "MLI-RETM",
+    "description": "Monthly logistics retainer - hub operations",
+    "quantity": 3.0,
+    "unit_price": 80525,
+    "amount": 241575.0
    }
   ],
   "extra_charges": [],
-  "subtotal": 60542.0,
+  "subtotal": 274463.0,
   "tax_rate": 18.0,
-  "tax_amount": 10897.56,
-  "total": 71439.56,
-  "amount_in_words": "Rupees Seventy-One Thousand Four Hundred Thirty-Nine and Fifty-Six Paise Only",
+  "tax_amount": 49403.34,
+  "total": 323866.34,
+  "amount_in_words": "Rupees Three Lakh Twenty-Three Thousand Eight Hundred Sixty-Six and Thirty-Four Paise Only",
   "prices_include_tax": false,
   "bank": {
-   "account_holder": "Tapti Packaging Industries",
-   "account_number": "11073463031158",
-   "ifsc": "KKBK0817742",
-   "swift": "KKBKINBB",
-   "bank_name": "Kotak Mahindra Bank"
+   "account_holder": "Mahanadi Logistics Industries",
+   "account_number": "62099254337043",
+   "ifsc": "SBIN0719665",
+   "swift": "SBININBB",
+   "bank_name": "State Bank of India"
   }
  },
  "truth": {
-  "subtotal": 60542.0,
-  "tax_amount": 10897.56,
-  "total": 71439.56,
-  "vendor_id": "D11",
-  "po_id": "PO-30036",
-  "invoice_number": "TPI-2026-1201"
+  "subtotal": 274463.0,
+  "tax_amount": 49403.34,
+  "total": 323866.34,
+  "vendor_id": "D01",
+  "po_id": "PO-30033",
+  "invoice_number": "MLI-2026-1201"
  },
  "preconditions": [],
  "damage": {},
- "note": "TPI/2026/1201 -> TPI-2026-1201",
+ "note": "MLI/2026/1201 -> MLI-2026-1201",
  "extra": {},
  "original": {
-  "invoice_no": "TPI/2026/1201",
-  "payment_ref": "UTR202631146206",
+  "invoice_no": "MLI/2026/1201",
+  "payment_ref": "UTR202674438214",
   "paid_date": "2026-12-12",
-  "amount": 71439.56,
-  "vendor_id": "D11"
+  "amount": 323866.34,
+  "vendor_id": "D01"
  }
 }

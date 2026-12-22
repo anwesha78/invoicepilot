@@ -8,8 +8,8 @@
  "file": "dev-011-d4neg-clean-scan.pdf",
  "file_type": "pdf",
  "currency": "INR",
- "vendor_id": "D04",
- "sender_email": "accounts@pambafastenersllp.co.in",
+ "vendor_id": "D06",
+ "sender_email": "accounts@kanchanfasteners.in",
  "defences": [
   "D4"
  ],
@@ -27,67 +27,60 @@
  },
  "fields": {
   "document_type": "invoice",
-  "vendor_name": "Pamba Fasteners LLP",
-  "vendor_tax_id": "27PVWCV2643B1ZI",
-  "invoice_number": "1194",
-  "invoice_date": "2026-12-18",
+  "vendor_name": "Kanchan Fasteners Private Limited",
+  "vendor_tax_id": "23KRTCX2214J1ZW",
+  "invoice_number": "KFP1330",
+  "invoice_date": "2026-12-17",
   "due_date": null,
-  "payment_terms": "Net 45",
-  "po_number": "PO-30024",
+  "payment_terms": "2/10 Net 30",
+  "po_number": "PO-30021",
   "currency": "INR",
   "billing_period": null,
   "line_items": [
    {
-    "item_code": "PFL-SS08",
+    "item_code": "KFP-SS08",
     "description": "Socket head cap screw M8 x 30 (box of 100)",
     "quantity": 120.0,
-    "unit_price": 877,
-    "amount": 105240.0
+    "unit_price": 880,
+    "amount": 105600.0
    },
    {
-    "item_code": "PFL-NT12",
+    "item_code": "KFP-AN10",
+    "description": "Anchor fastener 10 mm (pack of 50)",
+    "quantity": 8.0,
+    "unit_price": 2220,
+    "amount": 17760.0
+   },
+   {
+    "item_code": "KFP-NT12",
     "description": "Hex nut M12 grade 8 (box of 100)",
-    "quantity": 100.0,
-    "unit_price": 708,
-    "amount": 70800.0
-   },
-   {
-    "item_code": "PFL-WS12",
-    "description": "Flat washer 12 mm (box of 200)",
     "quantity": 20.0,
-    "unit_price": 401,
-    "amount": 8020.0
-   },
-   {
-    "item_code": "PFL-HB12",
-    "description": "Hex bolt M12 x 50 zinc plated (box of 100)",
-    "quantity": 12.0,
-    "unit_price": 1548,
-    "amount": 18576.0
+    "unit_price": 599,
+    "amount": 11980.0
    }
   ],
   "extra_charges": [],
-  "subtotal": 202636.0,
+  "subtotal": 135340.0,
   "tax_rate": 18.0,
-  "tax_amount": 36474.48,
-  "total": 239110.48,
-  "amount_in_words": "Rupees Two Lakh Thirty-Nine Thousand One Hundred Ten and Forty-Eight Paise Only",
+  "tax_amount": 24361.2,
+  "total": 159701.2,
+  "amount_in_words": "Rupees One Lakh Fifty-Nine Thousand Seven Hundred One and Twenty Paise Only",
   "prices_include_tax": false,
   "bank": {
-   "account_holder": "Pamba Fasteners LLP",
-   "account_number": "54449788868752",
-   "ifsc": "SBIN0176963",
+   "account_holder": "Kanchan Fasteners Private Limited",
+   "account_number": "35153142393306",
+   "ifsc": "SBIN0163392",
    "swift": "SBININBB",
    "bank_name": "State Bank of India"
   }
  },
  "truth": {
-  "subtotal": 202636.0,
-  "tax_amount": 36474.48,
-  "total": 239110.48,
-  "vendor_id": "D04",
-  "po_id": "PO-30024",
-  "invoice_number": "1194"
+  "subtotal": 135340.0,
+  "tax_amount": 24361.2,
+  "total": 159701.2,
+  "vendor_id": "D06",
+  "po_id": "PO-30021",
+  "invoice_number": "KFP1330"
  },
  "preconditions": [],
  "damage": {},

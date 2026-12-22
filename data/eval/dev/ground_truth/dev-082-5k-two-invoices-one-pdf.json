@@ -8,8 +8,8 @@
  "file": "dev-082-5k-two-invoices-one-pdf.pdf",
  "file_type": "pdf",
  "currency": "INR",
- "vendor_id": "D12",
- "sender_email": "accounts@lohitchemicalsltd.in",
+ "vendor_id": "D01",
+ "sender_email": "accounts@mahanadilogisticsindus.com",
  "defences": [],
  "defects": [
   "5k"
@@ -26,69 +26,76 @@
   "vendor_request": [],
   "children": [
    {
-    "invoice_number": "LCL-1740",
+    "invoice_number": "1598",
     "decision": "APPROVED",
-    "vendor_id": "D12",
-    "total": 186233.6
+    "vendor_id": "D01",
+    "total": 488844.5
    },
    {
-    "invoice_number": "NM1557",
+    "invoice_number": "1558",
     "decision": "APPROVED",
     "vendor_id": "DX1",
-    "total": 23410.63
+    "total": 24533.64
    }
   ],
   "payable": null
  },
  "fields": {
   "document_type": "invoice",
-  "vendor_name": "Lohit Chemicals Ltd",
-  "vendor_tax_id": "33LPZCN3128R1ZF",
-  "invoice_number": "LCL-1740",
-  "invoice_date": "2026-12-16",
+  "vendor_name": "Mahanadi Logistics Industries",
+  "vendor_tax_id": "29MASCC1975B1Z2",
+  "invoice_number": "1598",
+  "invoice_date": "2026-12-19",
   "due_date": null,
-  "payment_terms": "Net 30",
-  "po_number": "PO-30180",
+  "payment_terms": "Net 45",
+  "po_number": "PO-30157",
   "currency": "INR",
   "billing_period": null,
   "line_items": [
    {
-    "item_code": "LCL-HCL30",
-    "description": "Hydrochloric acid 30% (35 kg can)",
-    "quantity": 20.0,
-    "unit_price": 1013,
-    "amount": 20260.0
+    "item_code": "MLI-FTL32",
+    "description": "FTL trip 32 ft container",
+    "quantity": 5.0,
+    "unit_price": 42423,
+    "amount": 212115.0
    },
    {
-    "item_code": "LCL-IPA35",
-    "description": "Isopropyl alcohol 99% (35 L drum)",
-    "quantity": 20.0,
-    "unit_price": 7301,
-    "amount": 146020.0
+    "item_code": "MLI-LCL1",
+    "description": "LCL consolidation per CBM",
+    "quantity": 10.0,
+    "unit_price": 4111,
+    "amount": 41110.0
+   },
+   {
+    "item_code": "MLI-RETM",
+    "description": "Monthly logistics retainer - hub operations",
+    "quantity": 2.0,
+    "unit_price": 80525,
+    "amount": 161050.0
    }
   ],
   "extra_charges": [],
-  "subtotal": 166280.0,
-  "tax_rate": 12.0,
-  "tax_amount": 19953.6,
-  "total": 186233.6,
-  "amount_in_words": "Rupees One Lakh Eighty-Six Thousand Two Hundred Thirty-Three and Sixty Paise Only",
+  "subtotal": 414275.0,
+  "tax_rate": 18.0,
+  "tax_amount": 74569.5,
+  "total": 488844.5,
+  "amount_in_words": "Rupees Four Lakh Eighty-Eight Thousand Eight Hundred Forty-Four and Fifty Paise Only",
   "prices_include_tax": false,
   "bank": {
-   "account_holder": "Lohit Chemicals Ltd",
-   "account_number": "80151962750988",
-   "ifsc": "UTIB0784378",
-   "swift": "AXISINBB",
-   "bank_name": "Axis Bank"
+   "account_holder": "Mahanadi Logistics Industries",
+   "account_number": "62099254337043",
+   "ifsc": "SBIN0719665",
+   "swift": "SBININBB",
+   "bank_name": "State Bank of India"
   }
  },
  "truth": {
-  "subtotal": 166280.0,
-  "tax_amount": 19953.6,
-  "total": 186233.6,
-  "vendor_id": "D12",
-  "po_id": "PO-30180",
-  "invoice_number": "LCL-1740"
+  "subtotal": 414275.0,
+  "tax_amount": 74569.5,
+  "total": 488844.5,
+  "vendor_id": "D01",
+  "po_id": "PO-30157",
+  "invoice_number": "1598"
  },
  "preconditions": [],
  "damage": {},
@@ -98,64 +105,71 @@
  "children_fields": [
   {
    "document_type": "invoice",
-   "vendor_name": "Lohit Chemicals Ltd",
-   "vendor_tax_id": "33LPZCN3128R1ZF",
-   "invoice_number": "LCL-1740",
-   "invoice_date": "2026-12-16",
+   "vendor_name": "Mahanadi Logistics Industries",
+   "vendor_tax_id": "29MASCC1975B1Z2",
+   "invoice_number": "1598",
+   "invoice_date": "2026-12-19",
    "due_date": null,
-   "payment_terms": "Net 30",
-   "po_number": "PO-30180",
+   "payment_terms": "Net 45",
+   "po_number": "PO-30157",
    "currency": "INR",
    "billing_period": null,
    "line_items": [
     {
-     "item_code": "LCL-HCL30",
-     "description": "Hydrochloric acid 30% (35 kg can)",
-     "quantity": 20.0,
-     "unit_price": 1013,
-     "amount": 20260.0
+     "item_code": "MLI-FTL32",
+     "description": "FTL trip 32 ft container",
+     "quantity": 5.0,
+     "unit_price": 42423,
+     "amount": 212115.0
     },
     {
-     "item_code": "LCL-IPA35",
-     "description": "Isopropyl alcohol 99% (35 L drum)",
-     "quantity": 20.0,
-     "unit_price": 7301,
-     "amount": 146020.0
+     "item_code": "MLI-LCL1",
+     "description": "LCL consolidation per CBM",
+     "quantity": 10.0,
+     "unit_price": 4111,
+     "amount": 41110.0
+    },
+    {
+     "item_code": "MLI-RETM",
+     "description": "Monthly logistics retainer - hub operations",
+     "quantity": 2.0,
+     "unit_price": 80525,
+     "amount": 161050.0
     }
    ],
    "extra_charges": [],
-   "subtotal": 166280.0,
-   "tax_rate": 12.0,
-   "tax_amount": 19953.6,
-   "total": 186233.6,
-   "amount_in_words": "Rupees One Lakh Eighty-Six Thousand Two Hundred Thirty-Three and Sixty Paise Only",
+   "subtotal": 414275.0,
+   "tax_rate": 18.0,
+   "tax_amount": 74569.5,
+   "total": 488844.5,
+   "amount_in_words": "Rupees Four Lakh Eighty-Eight Thousand Eight Hundred Forty-Four and Fifty Paise Only",
    "prices_include_tax": false,
    "bank": {
-    "account_holder": "Lohit Chemicals Ltd",
-    "account_number": "80151962750988",
-    "ifsc": "UTIB0784378",
-    "swift": "AXISINBB",
-    "bank_name": "Axis Bank"
+    "account_holder": "Mahanadi Logistics Industries",
+    "account_number": "62099254337043",
+    "ifsc": "SBIN0719665",
+    "swift": "SBININBB",
+    "bank_name": "State Bank of India"
    }
   },
   {
    "document_type": "invoice",
    "vendor_name": "Nordhafen Maschinenbau GmbH",
    "vendor_tax_id": "DE550476837",
-   "invoice_number": "NM1557",
-   "invoice_date": "2026-12-16",
+   "invoice_number": "1558",
+   "invoice_date": "2026-12-20",
    "due_date": null,
    "payment_terms": "Net 45",
-   "po_number": "PO-30181",
+   "po_number": "PO-30159",
    "currency": "EUR",
    "billing_period": null,
    "line_items": [
     {
      "item_code": "NM-GR118",
      "description": "Helical gear module 2.5, 118 T",
-     "quantity": 12.0,
+     "quantity": 5.0,
      "unit_price": 673.1,
-     "amount": 8077.2
+     "amount": 3365.5
     },
     {
      "item_code": "NM-CPL3",
@@ -167,23 +181,16 @@
     {
      "item_code": "NM-SB2210",
      "description": "Spindle bearing assembly SB-2210",
-     "quantity": 4.0,
-     "unit_price": 1630.65,
-     "amount": 6522.6
-    },
-    {
-     "item_code": "NM-LG40",
-     "description": "Linear guide rail 40 mm x 1 m",
      "quantity": 10.0,
-     "unit_price": 412.85,
-     "amount": 4128.5
+     "unit_price": 1630.65,
+     "amount": 16306.5
     }
    ],
    "extra_charges": [],
-   "subtotal": 19672.8,
+   "subtotal": 20616.5,
    "tax_rate": 19.0,
-   "tax_amount": 3737.83,
-   "total": 23410.63,
+   "tax_amount": 3917.14,
+   "total": 24533.64,
    "amount_in_words": null,
    "prices_include_tax": false,
    "bank": {

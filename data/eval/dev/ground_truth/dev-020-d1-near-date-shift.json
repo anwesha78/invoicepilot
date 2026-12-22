@@ -31,20 +31,20 @@
   "document_type": "invoice",
   "vendor_name": "Harbor Point Analytics Inc.",
   "vendor_tax_id": "55-7062000",
-  "invoice_number": "INV-01295",
+  "invoice_number": "HP1321",
   "invoice_date": "2026-12-08",
   "due_date": null,
   "payment_terms": "Net 30",
-  "po_number": "PO-30039",
+  "po_number": "PO-30036",
   "currency": "USD",
   "billing_period": "Nov 2026",
   "line_items": [
    {
     "item_code": "HP-CONH",
     "description": "Data consulting (per hour) (revised)",
-    "quantity": 4.0,
+    "quantity": 2.0,
     "unit_price": 191.99,
-    "amount": 767.96
+    "amount": 383.98
    },
    {
     "item_code": "HP-DSHM",
@@ -55,10 +55,10 @@
    }
   ],
   "extra_charges": [],
-  "subtotal": 15153.0,
+  "subtotal": 14769.02,
   "tax_rate": 8.25,
-  "tax_amount": 1250.12,
-  "total": 16403.12,
+  "tax_amount": 1218.44,
+  "total": 15987.46,
   "amount_in_words": null,
   "prices_include_tax": false,
   "bank": {
@@ -70,22 +70,22 @@
   }
  },
  "truth": {
-  "subtotal": 15153.0,
-  "tax_amount": 1250.12,
-  "total": 16403.12,
+  "subtotal": 14769.02,
+  "tax_amount": 1218.44,
+  "total": 15987.46,
   "vendor_id": "DX3",
-  "po_id": "PO-30039",
-  "invoice_number": "INV-01295"
+  "po_id": "PO-30036",
+  "invoice_number": "HP1321"
  },
  "preconditions": [],
  "damage": {},
  "note": "",
  "extra": {},
  "original": {
-  "invoice_no": "1291",
-  "payment_ref": "SWIFT202636836119",
+  "invoice_no": "HP-1317",
+  "payment_ref": "SWIFT202649388647",
   "paid_date": "2026-12-17",
-  "amount": 16399.83,
+  "amount": 15985.82,
   "vendor_id": "DX3"
  }
 }

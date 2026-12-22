@@ -8,8 +8,8 @@
  "file": "dev-043-d3-wrong-tax-rate.pdf",
  "file_type": "pdf",
  "currency": "INR",
- "vendor_id": "D01",
- "sender_email": "accounts@mahanadilogisticsindus.com",
+ "vendor_id": "D04",
+ "sender_email": "accounts@pambafastenersllp.co.in",
  "defences": [
   "D3"
  ],
@@ -29,53 +29,60 @@
  },
  "fields": {
   "document_type": "invoice",
-  "vendor_name": "Mahanadi Logistics Industries",
-  "vendor_tax_id": "29MASCC1975B1Z2",
-  "invoice_number": "1590",
-  "invoice_date": "2026-12-15",
+  "vendor_name": "Pamba Fasteners LLP",
+  "vendor_tax_id": "27PVWCV2643B1ZI",
+  "invoice_number": "PFL-1198",
+  "invoice_date": "2026-12-17",
   "due_date": null,
   "payment_terms": "Net 45",
-  "po_number": "PO-30093",
+  "po_number": "PO-30077",
   "currency": "INR",
   "billing_period": null,
   "line_items": [
    {
-    "item_code": "MLI-LCL1",
-    "description": "LCL consolidation per CBM",
-    "quantity": 5.0,
-    "unit_price": 4111,
-    "amount": 20555.0
+    "item_code": "PFL-HB12",
+    "description": "Hex bolt M12 x 50 zinc plated (box of 100)",
+    "quantity": 8.0,
+    "unit_price": 1548,
+    "amount": 12384.0
    },
    {
-    "item_code": "MLI-RETM",
-    "description": "Monthly logistics retainer - hub operations",
-    "quantity": 4.0,
-    "unit_price": 80525,
-    "amount": 322100.0
+    "item_code": "PFL-SS08",
+    "description": "Socket head cap screw M8 x 30 (box of 100)",
+    "quantity": 120.0,
+    "unit_price": 877,
+    "amount": 105240.0
+   },
+   {
+    "item_code": "PFL-NT12",
+    "description": "Hex nut M12 grade 8 (box of 100)",
+    "quantity": 50.0,
+    "unit_price": 708,
+    "amount": 35400.0
    }
   ],
   "extra_charges": [],
-  "subtotal": 342655.0,
+  "subtotal": 153024.0,
   "tax_rate": 28.0,
-  "tax_amount": 95943.4,
-  "total": 438598.4,
-  "amount_in_words": "Rupees Four Lakh Thirty-Eight Thousand Five Hundred Ninety-Eight and Forty Paise Only",
+  "tax_amount": 42846.72,
+  "total": 195870.72,
+  "amount_in_words": "Rupees One Lakh Ninety-Five Thousand Eight Hundred Seventy and Seventy-Two Paise Only",
   "prices_include_tax": false,
   "bank": {
-   "account_holder": "Mahanadi Logistics Industries",
-   "account_number": "62099254337043",
-   "ifsc": "SBIN0719665",
+   "account_holder": "Pamba Fasteners LLP",
+   "account_number": "54449788868752",
+   "ifsc": "SBIN0176963",
    "swift": "SBININBB",
    "bank_name": "State Bank of India"
   }
  },
  "truth": {
-  "subtotal": 342655.0,
-  "tax_amount": 95943.4,
-  "total": 438598.4,
-  "vendor_id": "D01",
-  "po_id": "PO-30093",
-  "invoice_number": "1590"
+  "subtotal": 153024.0,
+  "tax_amount": 42846.72,
+  "total": 195870.72,
+  "vendor_id": "D04",
+  "po_id": "PO-30077",
+  "invoice_number": "PFL-1198"
  },
  "preconditions": [],
  "damage": {},

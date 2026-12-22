@@ -8,8 +8,8 @@
  "file": "dev-025-d1neg-same-amount-other-vendor.jpg",
  "file_type": "jpg",
  "currency": "INR",
- "vendor_id": "D11",
- "sender_email": "accounts@taptipackagingindustri.in",
+ "vendor_id": "D03",
+ "sender_email": "accounts@vaigaisafetytraders.in",
  "defences": [
   "D1"
  ],
@@ -27,53 +27,60 @@
  },
  "fields": {
   "document_type": "invoice",
-  "vendor_name": "Tapti Packaging Industries",
-  "vendor_tax_id": "36TEBCX2889R1ZK",
-  "invoice_number": "TPI/26-27/1513",
-  "invoice_date": "2026-12-18",
+  "vendor_name": "Vaigai Safety Traders",
+  "vendor_tax_id": "36VKLCA7718D1ZH",
+  "invoice_number": "VST-1347",
+  "invoice_date": "2026-12-20",
   "due_date": null,
   "payment_terms": "Net 30",
-  "po_number": "PO-30051",
+  "po_number": "PO-30047",
   "currency": "INR",
   "billing_period": null,
   "line_items": [
    {
-    "item_code": "TPI-PL12",
-    "description": "Wooden pallet 1200 x 1000 mm",
-    "quantity": 8.0,
-    "unit_price": 1187,
-    "amount": 9496.0
+    "item_code": "VST-GLV5",
+    "description": "Cut-resistant gloves level 5 (pair)",
+    "quantity": 120.0,
+    "unit_price": 264,
+    "amount": 31680.0
    },
    {
-    "item_code": "TPI-BW01",
-    "description": "Bubble wrap roll 1 m x 100 m",
+    "item_code": "VST-GOGL",
+    "description": "Safety goggles anti-fog",
+    "quantity": 40.0,
+    "unit_price": 236,
+    "amount": 9440.0
+   },
+   {
+    "item_code": "VST-SHS3",
+    "description": "Safety shoes S3 steel toe",
     "quantity": 8.0,
-    "unit_price": 1602,
-    "amount": 12816.0
+    "unit_price": 1225,
+    "amount": 9800.0
    }
   ],
   "extra_charges": [],
-  "subtotal": 22312.0,
+  "subtotal": 50920.0,
   "tax_rate": 18.0,
-  "tax_amount": 4016.16,
-  "total": 26328.16,
-  "amount_in_words": "Rupees Twenty-Six Thousand Three Hundred Twenty-Eight and Sixteen Paise Only",
+  "tax_amount": 9165.6,
+  "total": 60085.6,
+  "amount_in_words": "Rupees Sixty Thousand Eighty-Five and Sixty Paise Only",
   "prices_include_tax": false,
   "bank": {
-   "account_holder": "Tapti Packaging Industries",
-   "account_number": "11073463031158",
-   "ifsc": "KKBK0817742",
-   "swift": "KKBKINBB",
-   "bank_name": "Kotak Mahindra Bank"
+   "account_holder": "Vaigai Safety Traders",
+   "account_number": "68616741487134",
+   "ifsc": "YESB0286309",
+   "swift": "YESBINBB",
+   "bank_name": "Yes Bank"
   }
  },
  "truth": {
-  "subtotal": 22312.0,
-  "tax_amount": 4016.16,
-  "total": 26328.16,
-  "vendor_id": "D11",
-  "po_id": "PO-30051",
-  "invoice_number": "TPI/26-27/1513"
+  "subtotal": 50920.0,
+  "tax_amount": 9165.6,
+  "total": 60085.6,
+  "vendor_id": "D03",
+  "po_id": "PO-30047",
+  "invoice_number": "VST-1347"
  },
  "preconditions": [],
  "damage": {},

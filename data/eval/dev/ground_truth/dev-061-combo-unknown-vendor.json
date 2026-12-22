@@ -9,7 +9,7 @@
  "file_type": "pdf",
  "currency": "INR",
  "vendor_id": "UNKNOWN-dev-0",
- "sender_email": "accounts@penchofficesupplies.in",
+ "sender_email": "accounts@netravatiofficesupplie.co.in",
  "defences": [
   "D4"
  ],
@@ -29,53 +29,53 @@
  },
  "fields": {
   "document_type": "invoice",
-  "vendor_name": "Pench Office Supplies Pvt Ltd",
-  "vendor_tax_id": "33PGPCS1526P1Z5",
-  "invoice_number": "POS-1272",
-  "invoice_date": "2026-12-18",
+  "vendor_name": "Netravati Office Supplies LLP",
+  "vendor_tax_id": "07NCSCR1171G1ZQ",
+  "invoice_number": "INV-01478",
+  "invoice_date": "2026-12-15",
   "due_date": null,
-  "payment_terms": "2/10 Net 30",
+  "payment_terms": "Net 30",
   "po_number": null,
   "currency": "INR",
   "billing_period": null,
   "line_items": [
    {
-    "item_code": "POS-STPL",
-    "description": "Stapler heavy duty 24/6",
+    "item_code": "NOS-T26A",
+    "description": "Toner cartridge 26A compatible",
     "quantity": 10,
-    "unit_price": 441,
-    "amount": 4410
+    "unit_price": 4018,
+    "amount": 40180
    },
    {
-    "item_code": "POS-WBM4",
-    "description": "Whiteboard marker set of 4",
+    "item_code": "NOS-PNBL",
+    "description": "Ball pen blue (box of 50)",
     "quantity": 10,
-    "unit_price": 189,
-    "amount": 1890
+    "unit_price": 401,
+    "amount": 4010
    }
   ],
   "extra_charges": [],
-  "subtotal": 6300.0,
-  "tax_rate": 12.0,
-  "tax_amount": 756.0,
-  "total": 7056.0,
-  "amount_in_words": "Rupees Seven Thousand Fifty-Six Only",
+  "subtotal": 44190.0,
+  "tax_rate": 5.0,
+  "tax_amount": 2209.5,
+  "total": 46399.5,
+  "amount_in_words": "Rupees Forty-Six Thousand Three Hundred Ninety-Nine and Fifty Paise Only",
   "prices_include_tax": false,
   "bank": {
-   "account_holder": "Pench Office Supplies Pvt Ltd",
-   "account_number": "77582133209821",
-   "ifsc": "IDFB0746664",
-   "swift": "IDFBINBB",
-   "bank_name": "IDFC First Bank"
+   "account_holder": "Netravati Office Supplies LLP",
+   "account_number": "34587771831115",
+   "ifsc": "CNRB0930775",
+   "swift": "CNRBINBB",
+   "bank_name": "Canara Bank"
   }
  },
  "truth": {
-  "subtotal": 6300.0,
-  "tax_amount": 756.0,
-  "total": 7056.0,
+  "subtotal": 44190.0,
+  "tax_amount": 2209.5,
+  "total": 46399.5,
   "vendor_id": "UNKNOWN-dev-0",
   "po_id": null,
-  "invoice_number": "POS-1272"
+  "invoice_number": "INV-01478"
  },
  "preconditions": [],
  "damage": {},

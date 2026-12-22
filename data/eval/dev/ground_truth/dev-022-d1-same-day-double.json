@@ -7,9 +7,9 @@
  "format": "scan300",
  "file": "dev-022-d1-same-day-double.pdf",
  "file_type": "pdf",
- "currency": "GBP",
- "vendor_id": "DX4",
- "sender_email": "accounts@ashbycranevalvesltd.co.uk",
+ "currency": "INR",
+ "vendor_id": "D04",
+ "sender_email": "accounts@pambafastenersllp.co.in",
  "defences": [
   "D1"
  ],
@@ -29,64 +29,64 @@
  },
  "fields": {
   "document_type": "invoice",
-  "vendor_name": "Ashby Crane Valves Ltd",
-  "vendor_tax_id": "GB745243460",
-  "invoice_number": "AC-1168",
+  "vendor_name": "Pamba Fasteners LLP",
+  "vendor_tax_id": "27PVWCV2643B1ZI",
+  "invoice_number": "PFL-1194",
   "invoice_date": "2026-12-21",
   "due_date": null,
-  "payment_terms": "Net 30",
-  "po_number": "PO-30042",
-  "currency": "GBP",
+  "payment_terms": "Net 45",
+  "po_number": "PO-30041",
+  "currency": "INR",
   "billing_period": null,
   "line_items": [
    {
-    "item_code": "AC-VLV25",
-    "description": "Stainless ball valve DN25",
-    "quantity": 12.0,
-    "unit_price": 72.7,
-    "amount": 872.4
+    "item_code": "PFL-NT12",
+    "description": "Hex nut M12 grade 8 (box of 100)",
+    "quantity": 20.0,
+    "unit_price": 708,
+    "amount": 14160.0
    },
    {
-    "item_code": "AC-GSK50",
-    "description": "Spiral wound gasket DN50",
-    "quantity": 2.0,
-    "unit_price": 11.51,
-    "amount": 23.02
+    "item_code": "PFL-WS12",
+    "description": "Flat washer 12 mm (box of 200)",
+    "quantity": 50.0,
+    "unit_price": 401,
+    "amount": 20050.0
    }
   ],
   "extra_charges": [],
-  "subtotal": 895.42,
-  "tax_rate": 0.0,
-  "tax_amount": 0.0,
-  "total": 895.42,
+  "subtotal": 34210.0,
+  "tax_rate": 18.0,
+  "tax_amount": 6157.8,
+  "total": 40367.8,
   "amount_in_words": null,
   "prices_include_tax": false,
   "bank": {
-   "account_holder": "Ashby Crane Valves Ltd",
-   "account_number": "GB96BARC22419027115676",
-   "ifsc": null,
-   "swift": "BARCGB22XXX",
-   "bank_name": "Barclays Bank UK"
+   "account_holder": "Pamba Fasteners LLP",
+   "account_number": "54449788868752",
+   "ifsc": "SBIN0176963",
+   "swift": "SBININBB",
+   "bank_name": "State Bank of India"
   }
  },
  "truth": {
-  "subtotal": 895.42,
-  "tax_amount": 0.0,
-  "total": 895.42,
-  "vendor_id": "DX4",
-  "po_id": "PO-30042",
-  "invoice_number": "AC-1168"
+  "subtotal": 34210.0,
+  "tax_amount": 6157.8,
+  "total": 40367.8,
+  "vendor_id": "D04",
+  "po_id": "PO-30041",
+  "invoice_number": "PFL-1194"
  },
  "preconditions": [
   {
    "type": "inflight",
-   "vendor_id": "DX4",
-   "invoice_no": "AC-1168",
-   "invoice_no_norm": "AC1168",
-   "amount": 895.42,
-   "currency": "GBP",
-   "po_id": "PO-30042",
-   "fingerprint": "71426b9cd0a6c58844ced474",
+   "vendor_id": "D04",
+   "invoice_no": "PFL-1194",
+   "invoice_no_norm": "PFL1194",
+   "amount": 40367.8,
+   "currency": "INR",
+   "po_id": "PO-30041",
+   "fingerprint": "f1fd02cc7d39c37b2b5aab1d",
    "submitted": "earlier today via email"
   }
  ],

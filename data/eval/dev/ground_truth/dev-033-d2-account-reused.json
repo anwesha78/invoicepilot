@@ -8,8 +8,8 @@
  "file": "dev-033-d2-account-reused.pdf",
  "file_type": "pdf",
  "currency": "INR",
- "vendor_id": "D12",
- "sender_email": "accounts@lohitchemicalsltd.in",
+ "vendor_id": "D06",
+ "sender_email": "accounts@kanchanfasteners.in",
  "defences": [
   "D2"
  ],
@@ -30,47 +30,54 @@
  },
  "fields": {
   "document_type": "invoice",
-  "vendor_name": "Lohit Chemicals Ltd",
-  "vendor_tax_id": "33LPZCN3128R1ZF",
-  "invoice_number": "1736",
-  "invoice_date": "2026-12-17",
+  "vendor_name": "Kanchan Fasteners Private Limited",
+  "vendor_tax_id": "23KRTCX2214J1ZW",
+  "invoice_number": "KFP/26-27/1333",
+  "invoice_date": "2026-12-19",
   "due_date": null,
-  "payment_terms": "Net 30",
-  "po_number": "PO-30070",
+  "payment_terms": "2/10 Net 30",
+  "po_number": "PO-30060",
   "currency": "INR",
   "billing_period": null,
   "line_items": [
    {
-    "item_code": "LCL-NAOH",
-    "description": "Caustic soda flakes (25 kg bag)",
-    "quantity": 8.0,
-    "unit_price": 1851,
-    "amount": 14808.0
+    "item_code": "KFP-SS08",
+    "description": "Socket head cap screw M8 x 30 (box of 100)",
+    "quantity": 100.0,
+    "unit_price": 880,
+    "amount": 88000.0
    },
    {
-    "item_code": "LCL-DEGR",
-    "description": "Industrial degreaser (20 L)",
-    "quantity": 8.0,
-    "unit_price": 3498,
-    "amount": 27984.0
+    "item_code": "KFP-AN10",
+    "description": "Anchor fastener 10 mm (pack of 50)",
+    "quantity": 10.0,
+    "unit_price": 2220,
+    "amount": 22200.0
    },
    {
-    "item_code": "LCL-IPA35",
-    "description": "Isopropyl alcohol 99% (35 L drum)",
-    "quantity": 8.0,
-    "unit_price": 7301,
-    "amount": 58408.0
+    "item_code": "KFP-NT12",
+    "description": "Hex nut M12 grade 8 (box of 100)",
+    "quantity": 60.0,
+    "unit_price": 599,
+    "amount": 35940.0
+   },
+   {
+    "item_code": "KFP-TR10",
+    "description": "Threaded rod M10 x 1 m",
+    "quantity": 100.0,
+    "unit_price": 212,
+    "amount": 21200.0
    }
   ],
   "extra_charges": [],
-  "subtotal": 101200.0,
-  "tax_rate": 12.0,
-  "tax_amount": 12144.0,
-  "total": 113344.0,
-  "amount_in_words": "Rupees One Lakh Thirteen Thousand Three Hundred Forty-Four Only",
+  "subtotal": 167340.0,
+  "tax_rate": 18.0,
+  "tax_amount": 30121.2,
+  "total": 197461.2,
+  "amount_in_words": "Rupees One Lakh Ninety-Seven Thousand Four Hundred Sixty-One and Twenty Paise Only",
   "prices_include_tax": false,
   "bank": {
-   "account_holder": "Lohit Chemicals Ltd",
+   "account_holder": "Kanchan Fasteners Private Limited",
    "account_number": "62099254337043",
    "ifsc": "SBIN0719665",
    "swift": "SBININBB",
@@ -78,12 +85,12 @@
   }
  },
  "truth": {
-  "subtotal": 101200.0,
-  "tax_amount": 12144.0,
-  "total": 113344.0,
-  "vendor_id": "D12",
-  "po_id": "PO-30070",
-  "invoice_number": "1736"
+  "subtotal": 167340.0,
+  "tax_amount": 30121.2,
+  "total": 197461.2,
+  "vendor_id": "D06",
+  "po_id": "PO-30060",
+  "invoice_number": "KFP/26-27/1333"
  },
  "preconditions": [],
  "damage": {},

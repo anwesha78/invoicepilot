@@ -8,8 +8,8 @@
  "file": "dev-044-d3-line-errors-cancel-out.pdf",
  "file_type": "pdf",
  "currency": "INR",
- "vendor_id": "D09",
- "sender_email": "accounts@chilikafurnitureltd.in",
+ "vendor_id": "D14",
+ "sender_email": "accounts@deccanfastenersindustr.com",
  "defences": [
   "D3"
  ],
@@ -29,53 +29,53 @@
  },
  "fields": {
   "document_type": "invoice",
-  "vendor_name": "Chilika Furniture Ltd",
-  "vendor_tax_id": "08CMKCE4318T1Z5",
-  "invoice_number": "CFL1335",
-  "invoice_date": "2026-12-17",
+  "vendor_name": "Deccan Fasteners Industries",
+  "vendor_tax_id": "32DFSCT5202K1ZU",
+  "invoice_number": "DFI-1626",
+  "invoice_date": "2026-12-19",
   "due_date": null,
   "payment_terms": "Net 45",
-  "po_number": "PO-30094",
+  "po_number": "PO-30079",
   "currency": "INR",
   "billing_period": null,
   "line_items": [
    {
-    "item_code": "CFL-DSK12",
-    "description": "Workstation desk 1200 x 600",
-    "quantity": 12,
-    "unit_price": 11986.7,
-    "amount": 143840.4
+    "item_code": "DFI-TR10",
+    "description": "Threaded rod M10 x 1 m",
+    "quantity": 100,
+    "unit_price": 270.6,
+    "amount": 27060.0
    },
    {
-    "item_code": "CFL-CHR1",
-    "description": "Ergonomic task chair mesh back",
-    "quantity": 5,
-    "unit_price": 5633.72,
-    "amount": 28168.6
+    "item_code": "DFI-WS12",
+    "description": "Flat washer 12 mm (box of 200)",
+    "quantity": 40,
+    "unit_price": 333.5,
+    "amount": 13340.0
    }
   ],
   "extra_charges": [],
-  "subtotal": 172009.0,
-  "tax_rate": 12.0,
-  "tax_amount": 20641.08,
-  "total": 192650.08,
-  "amount_in_words": "Rupees One Lakh Ninety-Two Thousand Six Hundred Fifty and Eight Paise Only",
+  "subtotal": 40400.0,
+  "tax_rate": 5.0,
+  "tax_amount": 2020.0,
+  "total": 42420.0,
+  "amount_in_words": "Rupees Forty-Two Thousand Four Hundred Twenty Only",
   "prices_include_tax": false,
   "bank": {
-   "account_holder": "Chilika Furniture Ltd",
-   "account_number": "34085611183932",
-   "ifsc": "KKBK0442843",
-   "swift": "KKBKINBB",
-   "bank_name": "Kotak Mahindra Bank"
+   "account_holder": "Deccan Fasteners Industries",
+   "account_number": "76765030685984",
+   "ifsc": "CNRB0649690",
+   "swift": "CNRBINBB",
+   "bank_name": "Canara Bank"
   }
  },
  "truth": {
-  "subtotal": 172009.0,
-  "tax_amount": 20641.08,
-  "total": 192650.08,
-  "vendor_id": "D09",
-  "po_id": "PO-30094",
-  "invoice_number": "CFL1335"
+  "subtotal": 40400.0,
+  "tax_amount": 2020.0,
+  "total": 42420.0,
+  "vendor_id": "D14",
+  "po_id": "PO-30079",
+  "invoice_number": "DFI-1626"
  },
  "preconditions": [],
  "damage": {},

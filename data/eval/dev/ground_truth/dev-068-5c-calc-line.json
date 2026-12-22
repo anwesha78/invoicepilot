@@ -8,8 +8,8 @@
  "file": "dev-068-5c-calc-line.pdf",
  "file_type": "pdf",
  "currency": "INR",
- "vendor_id": "D03",
- "sender_email": "accounts@vaigaisafetytraders.in",
+ "vendor_id": "D05",
+ "sender_email": "accounts@krishnapackagingltd.co.in",
  "defences": [
   "D3"
  ],
@@ -33,60 +33,53 @@
  },
  "fields": {
   "document_type": "invoice",
-  "vendor_name": "Vaigai Safety Traders",
-  "vendor_tax_id": "36VKLCA7718D1ZH",
-  "invoice_number": "INV-01354",
-  "invoice_date": "2026-12-18",
+  "vendor_name": "Krishna Packaging Ltd",
+  "vendor_tax_id": "19KHVCH4109F1ZN",
+  "invoice_number": "KPL1548",
+  "invoice_date": "2026-12-19",
   "due_date": null,
   "payment_terms": "Net 30",
-  "po_number": "PO-30149",
+  "po_number": "PO-30130",
   "currency": "INR",
   "billing_period": null,
   "line_items": [
    {
-    "item_code": "VST-GOGL",
-    "description": "Safety goggles anti-fog",
-    "quantity": 100.0,
-    "unit_price": 236,
-    "amount": 23700.0
+    "item_code": "KPL-CB5P",
+    "description": "Corrugated box 5-ply 18x12x12 in",
+    "quantity": 250.0,
+    "unit_price": 42.94,
+    "amount": 10835.0
    },
    {
-    "item_code": "VST-VSTR",
-    "description": "Reflective vest class 2",
-    "quantity": 120.0,
-    "unit_price": 233,
-    "amount": 27960.0
-   },
-   {
-    "item_code": "VST-GLV5",
-    "description": "Cut-resistant gloves level 5 (pair)",
-    "quantity": 60.0,
-    "unit_price": 264,
-    "amount": 15840.0
+    "item_code": "KPL-SW50",
+    "description": "Stretch wrap film 500 mm roll",
+    "quantity": 50.0,
+    "unit_price": 837,
+    "amount": 41850.0
    }
   ],
   "extra_charges": [],
-  "subtotal": 67500.0,
-  "tax_rate": 18.0,
-  "tax_amount": 12150.0,
-  "total": 79650.0,
-  "amount_in_words": "Rupees Seventy-Nine Thousand Six Hundred Fifty Only",
+  "subtotal": 52685.0,
+  "tax_rate": 5.0,
+  "tax_amount": 2634.25,
+  "total": 55319.25,
+  "amount_in_words": "Rupees Fifty-Five Thousand Three Hundred Nineteen and Twenty-Five Paise Only",
   "prices_include_tax": false,
   "bank": {
-   "account_holder": "Vaigai Safety Traders",
-   "account_number": "68616741487134",
-   "ifsc": "YESB0286309",
-   "swift": "YESBINBB",
-   "bank_name": "Yes Bank"
+   "account_holder": "Krishna Packaging Ltd",
+   "account_number": "68011516893199",
+   "ifsc": "SBIN0732851",
+   "swift": "SBININBB",
+   "bank_name": "State Bank of India"
   }
  },
  "truth": {
-  "subtotal": 67400.0,
-  "tax_amount": 12132.0,
-  "total": 79532.0,
-  "vendor_id": "D03",
-  "po_id": "PO-30149",
-  "invoice_number": "INV-01354"
+  "subtotal": 52585.0,
+  "tax_amount": 2629.25,
+  "total": 55214.25,
+  "vendor_id": "D05",
+  "po_id": "PO-30130",
+  "invoice_number": "KPL1548"
  },
  "preconditions": [],
  "damage": {},

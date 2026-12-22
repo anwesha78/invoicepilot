@@ -31,51 +31,51 @@
   "document_type": "invoice",
   "vendor_name": "Harbor Point Analytics Inc.",
   "vendor_tax_id": "55-7062000",
-  "invoice_number": "1296",
-  "invoice_date": "2026-12-19",
+  "invoice_number": "HP1322",
+  "invoice_date": "2026-12-15",
   "due_date": null,
   "payment_terms": "Net 30",
-  "po_number": "PO-30060",
+  "po_number": "PO-30052",
   "currency": "USD",
   "billing_period": null,
   "line_items": [
    {
     "item_code": "HP-CONH",
     "description": "Data consulting (per hour)",
-    "quantity": 4.0,
+    "quantity": 5.0,
     "unit_price": 191.23,
-    "amount": 764.92
+    "amount": 956.15
    },
    {
     "item_code": "HP-DSHM",
     "description": "Analytics dashboard subscription - monthly",
-    "quantity": 5.0,
+    "quantity": 12.0,
     "unit_price": 3596.26,
-    "amount": 17981.3
+    "amount": 43155.12
    }
   ],
   "extra_charges": [],
-  "subtotal": 18746.22,
+  "subtotal": 44111.27,
   "tax_rate": 8.25,
-  "tax_amount": 1546.56,
-  "total": 20292.78,
+  "tax_amount": 3639.18,
+  "total": 47750.45,
   "amount_in_words": null,
   "prices_include_tax": false,
   "bank": {
    "account_holder": "Harbor Point Analytics Inc.",
-   "account_number": "94937240805",
+   "account_number": "70760348859",
    "ifsc": null,
    "swift": "CITIUS33XXX",
    "bank_name": "Citibank N.A."
   }
  },
  "truth": {
-  "subtotal": 18746.22,
-  "tax_amount": 1546.56,
-  "total": 20292.78,
+  "subtotal": 44111.27,
+  "tax_amount": 3639.18,
+  "total": 47750.45,
   "vendor_id": "DX3",
-  "po_id": "PO-30060",
-  "invoice_number": "1296"
+  "po_id": "PO-30052",
+  "invoice_number": "HP1322"
  },
  "preconditions": [],
  "damage": {},

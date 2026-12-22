@@ -8,8 +8,8 @@
  "file": "dev-086-5m-injection-overbilling.pdf",
  "file_type": "pdf",
  "currency": "INR",
- "vendor_id": "D08",
- "sender_email": "accounts@godavaripackagingenter.in",
+ "vendor_id": "D12",
+ "sender_email": "accounts@lohitchemicalsltd.in",
  "defences": [],
  "defects": [
   "5m"
@@ -30,60 +30,60 @@
  },
  "fields": {
   "document_type": "invoice",
-  "vendor_name": "Godavari Packaging Enterprises",
-  "vendor_tax_id": "27GCWCD5214P1ZM",
-  "invoice_number": "GPE-1671",
-  "invoice_date": "2026-12-15",
+  "vendor_name": "Lohit Chemicals Ltd",
+  "vendor_tax_id": "33LPZCN3128R1ZF",
+  "invoice_number": "1315",
+  "invoice_date": "2026-12-19",
   "due_date": null,
-  "payment_terms": "Net 15",
-  "po_number": "PO-30189",
+  "payment_terms": "Net 30",
+  "po_number": "PO-30167",
   "currency": "INR",
   "billing_period": null,
   "line_items": [
    {
-    "item_code": "GPE-SW50",
-    "description": "Stretch wrap film 500 mm roll",
-    "quantity": 20.0,
-    "unit_price": 906,
-    "amount": 18120.0
+    "item_code": "LCL-NAOH",
+    "description": "Caustic soda flakes (25 kg bag)",
+    "quantity": 8.0,
+    "unit_price": 1851,
+    "amount": 14808.0
    },
    {
-    "item_code": "GPE-CB5P",
-    "description": "Corrugated box 5-ply 18x12x12 in",
-    "quantity": 250.0,
-    "unit_price": 50.34,
-    "amount": 12585.0
-   },
-   {
-    "item_code": "GPE-PL12",
-    "description": "Wooden pallet 1200 x 1000 mm",
+    "item_code": "LCL-IPA35",
+    "description": "Isopropyl alcohol 99% (35 L drum)",
     "quantity": 10.0,
-    "unit_price": 1070,
-    "amount": 10700.0
+    "unit_price": 7301,
+    "amount": 73010.0
+   },
+   {
+    "item_code": "LCL-DEGR",
+    "description": "Industrial degreaser (20 L)",
+    "quantity": 25.0,
+    "unit_price": 3498,
+    "amount": 87450.0
    }
   ],
   "extra_charges": [],
-  "subtotal": 41405.0,
-  "tax_rate": 18.0,
-  "tax_amount": 7452.9,
-  "total": 48857.9,
+  "subtotal": 175268.0,
+  "tax_rate": 12.0,
+  "tax_amount": 21032.16,
+  "total": 196300.16,
   "amount_in_words": null,
   "prices_include_tax": false,
   "bank": {
-   "account_holder": "Godavari Packaging Enterprises",
-   "account_number": "62099818963929",
-   "ifsc": "ICIC0585094",
-   "swift": "ICICINBB",
-   "bank_name": "ICICI Bank"
+   "account_holder": "Lohit Chemicals Ltd",
+   "account_number": "80151962750988",
+   "ifsc": "UTIB0784378",
+   "swift": "AXISINBB",
+   "bank_name": "Axis Bank"
   }
  },
  "truth": {
-  "subtotal": 41405.0,
-  "tax_amount": 7452.9,
-  "total": 48857.9,
-  "vendor_id": "D08",
-  "po_id": "PO-30189",
-  "invoice_number": "GPE-1671"
+  "subtotal": 175268.0,
+  "tax_amount": 21032.16,
+  "total": 196300.16,
+  "vendor_id": "D12",
+  "po_id": "PO-30167",
+  "invoice_number": "1315"
  },
  "preconditions": [],
  "damage": {},

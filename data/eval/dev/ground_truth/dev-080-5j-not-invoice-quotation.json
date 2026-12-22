@@ -7,9 +7,9 @@
  "format": "born_digital",
  "file": "dev-080-5j-not-invoice-quotation.pdf",
  "file_type": "pdf",
- "currency": "INR",
- "vendor_id": "D13",
- "sender_email": "accounts@shubhsteelllp.com",
+ "currency": "EUR",
+ "vendor_id": "DX1",
+ "sender_email": "accounts@nordhafenmaschinenbaug.de",
  "defences": [],
  "defects": [
   "5j"
@@ -29,44 +29,51 @@
  },
  "fields": {
   "document_type": "quotation",
-  "vendor_name": "Shubh Steel LLP",
-  "vendor_tax_id": "29SCBCR6604U1ZZ",
-  "invoice_number": "Q-478",
-  "invoice_date": "2026-12-19",
+  "vendor_name": "Nordhafen Maschinenbau GmbH",
+  "vendor_tax_id": "DE550476837",
+  "invoice_number": "Q-247",
+  "invoice_date": "2026-12-16",
   "due_date": null,
-  "payment_terms": "Net 15",
-  "po_number": "PO-30174",
-  "currency": "INR",
+  "payment_terms": "Net 45",
+  "po_number": "PO-30153",
+  "currency": "EUR",
   "billing_period": null,
   "line_items": [
    {
-    "item_code": "SSL-CHN75",
-    "description": "MS channel 75x40 (per tonne)",
-    "quantity": 2.0,
-    "unit_price": 61549,
-    "amount": 123098.0
+    "item_code": "NM-GR118",
+    "description": "Helical gear module 2.5, 118 T",
+    "quantity": 12.0,
+    "unit_price": 673.1,
+    "amount": 8077.2
    },
    {
-    "item_code": "SSL-MS08",
-    "description": "MS plate 8 mm (per tonne)",
-    "quantity": 2.0,
-    "unit_price": 72706,
-    "amount": 145412.0
+    "item_code": "NM-CPL3",
+    "description": "Flexible coupling size 3",
+    "quantity": 10.0,
+    "unit_price": 94.45,
+    "amount": 944.5
    },
    {
-    "item_code": "SSL-ANG50",
-    "description": "MS angle 50x50x6 (per tonne)",
-    "quantity": 5.0,
-    "unit_price": 69562,
-    "amount": 347810.0
+    "item_code": "NM-SB2210",
+    "description": "Spindle bearing assembly SB-2210",
+    "quantity": 4.0,
+    "unit_price": 1630.65,
+    "amount": 6522.6
+   },
+   {
+    "item_code": "NM-LG40",
+    "description": "Linear guide rail 40 mm x 1 m",
+    "quantity": 10.0,
+    "unit_price": 412.85,
+    "amount": 4128.5
    }
   ],
   "extra_charges": [],
-  "subtotal": 616320.0,
-  "tax_rate": 18.0,
-  "tax_amount": 110937.6,
-  "total": 727257.6,
-  "amount_in_words": "Rupees Seven Lakh Twenty-Seven Thousand Two Hundred Fifty-Seven and Sixty Paise Only",
+  "subtotal": 19672.8,
+  "tax_rate": 19.0,
+  "tax_amount": 3737.83,
+  "total": 23410.63,
+  "amount_in_words": null,
   "prices_include_tax": false,
   "bank": {
    "account_holder": null,
@@ -77,12 +84,12 @@
   }
  },
  "truth": {
-  "subtotal": 616320.0,
-  "tax_amount": 110937.6,
-  "total": 727257.6,
-  "vendor_id": "D13",
-  "po_id": "PO-30174",
-  "invoice_number": "Q-478"
+  "subtotal": 19672.8,
+  "tax_amount": 3737.83,
+  "total": 23410.63,
+  "vendor_id": "DX1",
+  "po_id": "PO-30153",
+  "invoice_number": "Q-247"
  },
  "preconditions": [],
  "damage": {},

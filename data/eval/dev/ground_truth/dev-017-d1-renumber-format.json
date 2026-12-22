@@ -7,9 +7,9 @@
  "format": "scan300",
  "file": "dev-017-d1-renumber-format.pdf",
  "file_type": "pdf",
- "currency": "INR",
- "vendor_id": "D09",
- "sender_email": "accounts@chilikafurnitureltd.in",
+ "currency": "EUR",
+ "vendor_id": "DX1",
+ "sender_email": "accounts@nordhafenmaschinenbaug.de",
  "defences": [
   "D1"
  ],
@@ -29,52 +29,52 @@
  },
  "fields": {
   "document_type": "invoice",
-  "vendor_name": "Chilika Furniture Ltd",
-  "vendor_tax_id": "08CMKCE4318T1Z5",
+  "vendor_name": "Nordhafen Maschinenbau GmbH",
+  "vendor_tax_id": "DE550476837",
   "invoice_number": "800",
   "invoice_date": "2026-11-21",
   "due_date": null,
   "payment_terms": "Net 45",
-  "po_number": "PO-30033",
-  "currency": "INR",
+  "po_number": "PO-30032",
+  "currency": "EUR",
   "billing_period": null,
   "line_items": [
    {
-    "item_code": "CFL-CHR1",
-    "description": "Ergonomic task chair mesh back",
-    "quantity": 5.0,
-    "unit_price": 8249,
-    "amount": 41245.0
+    "item_code": "NM-SB2210",
+    "description": "Spindle bearing assembly SB-2210",
+    "quantity": 4.0,
+    "unit_price": 1630.65,
+    "amount": 6522.6
    },
    {
-    "item_code": "CFL-DSK12",
-    "description": "Workstation desk 1200 x 600",
-    "quantity": 8.0,
-    "unit_price": 10897,
-    "amount": 87176.0
+    "item_code": "NM-LG40",
+    "description": "Linear guide rail 40 mm x 1 m",
+    "quantity": 25.0,
+    "unit_price": 412.85,
+    "amount": 10321.25
    }
   ],
   "extra_charges": [],
-  "subtotal": 128421.0,
-  "tax_rate": 12.0,
-  "tax_amount": 15410.52,
-  "total": 143831.52,
-  "amount_in_words": "Rupees One Lakh Forty-Three Thousand Eight Hundred Thirty-One and Fifty-Two Paise Only",
+  "subtotal": 16843.85,
+  "tax_rate": 19.0,
+  "tax_amount": 3200.33,
+  "total": 20044.18,
+  "amount_in_words": null,
   "prices_include_tax": false,
   "bank": {
-   "account_holder": "Chilika Furniture Ltd",
-   "account_number": "34085611183932",
-   "ifsc": "KKBK0442843",
-   "swift": "KKBKINBB",
-   "bank_name": "Kotak Mahindra Bank"
+   "account_holder": "Nordhafen Maschinenbau GmbH",
+   "account_number": "DE04218766437725678513",
+   "ifsc": null,
+   "swift": "HYVEDEMMXXX",
+   "bank_name": "UniCredit Bank GmbH"
   }
  },
  "truth": {
-  "subtotal": 128421.0,
-  "tax_amount": 15410.52,
-  "total": 143831.52,
-  "vendor_id": "D09",
-  "po_id": "PO-30033",
+  "subtotal": 16843.85,
+  "tax_amount": 3200.33,
+  "total": 20044.18,
+  "vendor_id": "DX1",
+  "po_id": "PO-30032",
   "invoice_number": "800"
  },
  "preconditions": [],
@@ -83,9 +83,9 @@
  "extra": {},
  "original": {
   "invoice_no": "INV-0800",
-  "payment_ref": "UTR202674438214",
+  "payment_ref": "SWIFT202630220352",
   "paid_date": "2026-12-12",
-  "amount": 143831.52,
-  "vendor_id": "D09"
+  "amount": 20044.18,
+  "vendor_id": "DX1"
  }
 }

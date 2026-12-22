@@ -29,41 +29,41 @@
   "document_type": "invoice",
   "vendor_name": "Nordhafen Maschinenbau GmbH",
   "vendor_tax_id": "DE550476837",
-  "invoice_number": "NM/26-27/1547",
-  "invoice_date": "2026-12-20",
+  "invoice_number": "NM1544",
+  "invoice_date": "2026-12-19",
   "due_date": null,
   "payment_terms": "Net 45",
-  "po_number": "PO-30097",
+  "po_number": "PO-30081",
   "currency": "EUR",
   "billing_period": null,
   "line_items": [
    {
-    "item_code": "NM-GR118",
-    "description": "Helical gear module 2.5, 118 T",
-    "quantity": 10,
-    "unit_price": 673.9,
-    "amount": 6739.0
-   },
-   {
-    "item_code": "NM-CPL3",
-    "description": "Flexible coupling size 3",
-    "quantity": 4,
-    "unit_price": 94.45,
-    "amount": 377.8
-   },
-   {
     "item_code": "NM-SB2210",
     "description": "Spindle bearing assembly SB-2210",
-    "quantity": 12,
-    "unit_price": 1630.65,
-    "amount": 19567.8
+    "quantity": 20,
+    "unit_price": 1631.05,
+    "amount": 32621.0
+   },
+   {
+    "item_code": "NM-GR118",
+    "description": "Helical gear module 2.5, 118 T",
+    "quantity": 5,
+    "unit_price": 673.1,
+    "amount": 3365.5
+   },
+   {
+    "item_code": "NM-LG40",
+    "description": "Linear guide rail 40 mm x 1 m",
+    "quantity": 20,
+    "unit_price": 412.85,
+    "amount": 8257.0
    }
   ],
   "extra_charges": [],
-  "subtotal": 26684.6,
+  "subtotal": 44243.5,
   "tax_rate": 19.0,
-  "tax_amount": 5070.07,
-  "total": 31754.67,
+  "tax_amount": 8406.26,
+  "total": 52649.76,
   "amount_in_words": null,
   "prices_include_tax": false,
   "bank": {
@@ -75,12 +75,12 @@
   }
  },
  "truth": {
-  "subtotal": 26684.6,
-  "tax_amount": 5070.07,
-  "total": 31754.67,
+  "subtotal": 44243.5,
+  "tax_amount": 8406.26,
+  "total": 52649.76,
   "vendor_id": "DX1",
-  "po_id": "PO-30097",
-  "invoice_number": "NM/26-27/1547"
+  "po_id": "PO-30081",
+  "invoice_number": "NM1544"
  },
  "preconditions": [],
  "damage": {},

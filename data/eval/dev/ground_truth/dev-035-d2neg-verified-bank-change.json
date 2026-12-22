@@ -2,14 +2,14 @@
  "case_id": "dev-035-d2neg-verified-bank-change",
  "split": "dev",
  "scenario": "d2neg-verified-bank-change",
- "template": "gst_bilingual",
+ "template": "corporate",
  "template_seen": true,
  "format": "png",
  "file": "dev-035-d2neg-verified-bank-change.png",
  "file_type": "png",
  "currency": "INR",
- "vendor_id": "D14",
- "sender_email": "accounts@deccanfastenersindustr.com",
+ "vendor_id": "D11",
+ "sender_email": "accounts@taptipackagingindustri.in",
  "defences": [
   "D2"
  ],
@@ -27,67 +27,53 @@
  },
  "fields": {
   "document_type": "invoice",
-  "vendor_name": "Deccan Fasteners Industries",
-  "vendor_tax_id": "32DFSCT5202K1ZU",
-  "invoice_number": "1248",
-  "invoice_date": "2026-12-17",
+  "vendor_name": "Tapti Packaging Industries",
+  "vendor_tax_id": "36TEBCX2889R1ZK",
+  "invoice_number": "1136",
+  "invoice_date": "2026-12-15",
   "due_date": null,
-  "payment_terms": "Net 45",
-  "po_number": "PO-30074",
+  "payment_terms": "Net 30",
+  "po_number": "PO-30062",
   "currency": "INR",
   "billing_period": null,
   "line_items": [
    {
-    "item_code": "DFI-TR10",
-    "description": "Threaded rod M10 x 1 m",
-    "quantity": 100.0,
-    "unit_price": 246,
-    "amount": 24600.0
+    "item_code": "TPI-SW50",
+    "description": "Stretch wrap film 500 mm roll",
+    "quantity": 120.0,
+    "unit_price": 974,
+    "amount": 116880.0
    },
    {
-    "item_code": "DFI-HB12",
-    "description": "Hex bolt M12 x 50 zinc plated (box of 100)",
-    "quantity": 8.0,
-    "unit_price": 1255,
-    "amount": 10040.0
-   },
-   {
-    "item_code": "DFI-AN10",
-    "description": "Anchor fastener 10 mm (pack of 50)",
-    "quantity": 20.0,
-    "unit_price": 1919,
-    "amount": 38380.0
-   },
-   {
-    "item_code": "DFI-NT12",
-    "description": "Hex nut M12 grade 8 (box of 100)",
-    "quantity": 100.0,
-    "unit_price": 742,
-    "amount": 74200.0
+    "item_code": "TPI-BW01",
+    "description": "Bubble wrap roll 1 m x 100 m",
+    "quantity": 25.0,
+    "unit_price": 1602,
+    "amount": 40050.0
    }
   ],
   "extra_charges": [],
-  "subtotal": 147220.0,
-  "tax_rate": 5.0,
-  "tax_amount": 7361.0,
-  "total": 154581.0,
-  "amount_in_words": "Rupees One Lakh Fifty-Four Thousand Five Hundred Eighty-One Only",
+  "subtotal": 156930.0,
+  "tax_rate": 18.0,
+  "tax_amount": 28247.4,
+  "total": 185177.4,
+  "amount_in_words": "Rupees One Lakh Eighty-Five Thousand One Hundred Seventy-Seven and Forty Paise Only",
   "prices_include_tax": false,
   "bank": {
-   "account_holder": "Deccan Fasteners Industries",
-   "account_number": "5817374724724",
-   "ifsc": "IDFB0259185",
-   "swift": "CNRBINBB",
+   "account_holder": "Tapti Packaging Industries",
+   "account_number": "8877209341384",
+   "ifsc": "IDFB0374031",
+   "swift": "KKBKINBB",
    "bank_name": "IDFC First Bank"
   }
  },
  "truth": {
-  "subtotal": 147220.0,
-  "tax_amount": 7361.0,
-  "total": 154581.0,
-  "vendor_id": "D14",
-  "po_id": "PO-30074",
-  "invoice_number": "1248"
+  "subtotal": 156930.0,
+  "tax_amount": 28247.4,
+  "total": 185177.4,
+  "vendor_id": "D11",
+  "po_id": "PO-30062",
+  "invoice_number": "1136"
  },
  "preconditions": [],
  "damage": {},

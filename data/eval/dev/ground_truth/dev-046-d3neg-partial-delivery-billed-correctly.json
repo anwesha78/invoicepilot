@@ -29,34 +29,34 @@
   "document_type": "invoice",
   "vendor_name": "Harbor Point Analytics Inc.",
   "vendor_tax_id": "55-7062000",
-  "invoice_number": "HP/26-27/1304",
-  "invoice_date": "2026-12-16",
+  "invoice_number": "1325",
+  "invoice_date": "2026-12-20",
   "due_date": null,
   "payment_terms": "Net 30",
-  "po_number": "PO-30100",
+  "po_number": "PO-30082",
   "currency": "USD",
   "billing_period": null,
   "line_items": [
    {
     "item_code": "HP-DSHM",
     "description": "Analytics dashboard subscription - monthly",
-    "quantity": 12,
+    "quantity": 2,
     "unit_price": 3596.26,
-    "amount": 43155.12
+    "amount": 7192.52
    },
    {
     "item_code": "HP-CONH",
     "description": "Data consulting (per hour)",
-    "quantity": 20,
+    "quantity": 12,
     "unit_price": 191.23,
-    "amount": 3824.6
+    "amount": 2294.76
    }
   ],
   "extra_charges": [],
-  "subtotal": 46979.72,
+  "subtotal": 9487.28,
   "tax_rate": 8.25,
-  "tax_amount": 3875.83,
-  "total": 50855.55,
+  "tax_amount": 782.7,
+  "total": 10269.98,
   "amount_in_words": null,
   "prices_include_tax": false,
   "bank": {
@@ -68,12 +68,12 @@
   }
  },
  "truth": {
-  "subtotal": 46979.72,
-  "tax_amount": 3875.83,
-  "total": 50855.55,
+  "subtotal": 9487.28,
+  "tax_amount": 782.7,
+  "total": 10269.98,
   "vendor_id": "DX3",
-  "po_id": "PO-30100",
-  "invoice_number": "HP/26-27/1304"
+  "po_id": "PO-30082",
+  "invoice_number": "1325"
  },
  "preconditions": [],
  "damage": {},

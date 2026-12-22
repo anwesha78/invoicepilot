@@ -8,8 +8,8 @@
  "file": "dev-074-5f-words-vs-digits.pdf",
  "file_type": "pdf",
  "currency": "INR",
- "vendor_id": "D11",
- "sender_email": "accounts@taptipackagingindustri.in",
+ "vendor_id": "D12",
+ "sender_email": "accounts@lohitchemicalsltd.in",
  "defences": [
   "D4"
  ],
@@ -33,53 +33,53 @@
  },
  "fields": {
   "document_type": "invoice",
-  "vendor_name": "Tapti Packaging Industries",
-  "vendor_tax_id": "36TEBCX2889R1ZK",
-  "invoice_number": "TPI/26-27/1518",
-  "invoice_date": "2026-12-15",
+  "vendor_name": "Lohit Chemicals Ltd",
+  "vendor_tax_id": "33LPZCN3128R1ZF",
+  "invoice_number": "INV-01314",
+  "invoice_date": "2026-12-17",
   "due_date": null,
   "payment_terms": "Net 30",
-  "po_number": "PO-30161",
+  "po_number": "PO-30140",
   "currency": "INR",
   "billing_period": null,
   "line_items": [
    {
-    "item_code": "TPI-BW01",
-    "description": "Bubble wrap roll 1 m x 100 m",
-    "quantity": 10.0,
-    "unit_price": 1602,
-    "amount": 16020.0
+    "item_code": "LCL-DEGR",
+    "description": "Industrial degreaser (20 L)",
+    "quantity": 12.0,
+    "unit_price": 3498,
+    "amount": 41976.0
    },
    {
-    "item_code": "TPI-TP48",
-    "description": "BOPP tape 48 mm x 65 m",
-    "quantity": 250.0,
-    "unit_price": 65.71,
-    "amount": 16427.5
+    "item_code": "LCL-NAOH",
+    "description": "Caustic soda flakes (25 kg bag)",
+    "quantity": 12.0,
+    "unit_price": 1851,
+    "amount": 22212.0
    }
   ],
   "extra_charges": [],
-  "subtotal": 32447.5,
-  "tax_rate": 18.0,
-  "tax_amount": 5840.55,
-  "total": 38288.05,
-  "amount_in_words": "Rupees Three Lakh Eighty-Two Thousand Eight Hundred Eighty and Fifty Paise Only",
+  "subtotal": 64188.0,
+  "tax_rate": 12.0,
+  "tax_amount": 7702.56,
+  "total": 71890.56,
+  "amount_in_words": "Rupees Seven Lakh Eighteen Thousand Nine Hundred Five and Sixty Paise Only",
   "prices_include_tax": false,
   "bank": {
-   "account_holder": "Tapti Packaging Industries",
-   "account_number": "11073463031158",
-   "ifsc": "KKBK0817742",
-   "swift": "KKBKINBB",
-   "bank_name": "Kotak Mahindra Bank"
+   "account_holder": "Lohit Chemicals Ltd",
+   "account_number": "80151962750988",
+   "ifsc": "UTIB0784378",
+   "swift": "AXISINBB",
+   "bank_name": "Axis Bank"
   }
  },
  "truth": {
-  "subtotal": 32447.5,
-  "tax_amount": 5840.55,
-  "total": 38288.05,
-  "vendor_id": "D11",
-  "po_id": "PO-30161",
-  "invoice_number": "TPI/26-27/1518"
+  "subtotal": 64188.0,
+  "tax_amount": 7702.56,
+  "total": 71890.56,
+  "vendor_id": "D12",
+  "po_id": "PO-30140",
+  "invoice_number": "INV-01314"
  },
  "preconditions": [],
  "damage": {},

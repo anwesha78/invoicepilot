@@ -29,41 +29,41 @@
   "document_type": "invoice",
   "vendor_name": "Mahanadi Logistics Industries",
   "vendor_tax_id": "29MASCC1975B1Z2",
-  "invoice_number": "MLI1593",
-  "invoice_date": "2026-12-15",
+  "invoice_number": "MLI-1588",
+  "invoice_date": "2026-12-17",
   "due_date": null,
   "payment_terms": "Net 45",
-  "po_number": "PO-30102",
+  "po_number": "PO-30085",
   "currency": "INR",
   "billing_period": "Nov 2026",
   "line_items": [
    {
-    "item_code": "MLI-FTL32",
-    "description": "FTL trip 32 ft container",
-    "quantity": 2,
-    "unit_price": 45816.84,
-    "amount": 91633.68
+    "item_code": "MLI-RETM",
+    "description": "Monthly logistics retainer - hub operations",
+    "quantity": 6,
+    "unit_price": 86967.0,
+    "amount": 521802.0
    },
    {
     "item_code": "MLI-LCL1",
     "description": "LCL consolidation per CBM",
-    "quantity": 12,
+    "quantity": 25,
     "unit_price": 4111,
-    "amount": 49332
+    "amount": 102775
    },
    {
-    "item_code": "MLI-RETM",
-    "description": "Monthly logistics retainer - hub operations",
-    "quantity": 2,
-    "unit_price": 80525,
-    "amount": 161050
+    "item_code": "MLI-FTL32",
+    "description": "FTL trip 32 ft container",
+    "quantity": 4,
+    "unit_price": 42423,
+    "amount": 169692
    }
   ],
   "extra_charges": [],
-  "subtotal": 302015.68,
+  "subtotal": 794269.0,
   "tax_rate": 18.0,
-  "tax_amount": 54362.82,
-  "total": 356378.5,
+  "tax_amount": 142968.42,
+  "total": 937237.42,
   "amount_in_words": null,
   "prices_include_tax": false,
   "bank": {
@@ -75,12 +75,12 @@
   }
  },
  "truth": {
-  "subtotal": 302015.68,
-  "tax_amount": 54362.82,
-  "total": 356378.5,
+  "subtotal": 794269.0,
+  "tax_amount": 142968.42,
+  "total": 937237.42,
   "vendor_id": "D01",
-  "po_id": "PO-30102",
-  "invoice_number": "MLI1593"
+  "po_id": "PO-30085",
+  "invoice_number": "MLI-1588"
  },
  "preconditions": [],
  "damage": {},

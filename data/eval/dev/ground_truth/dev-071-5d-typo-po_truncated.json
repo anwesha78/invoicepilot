@@ -8,8 +8,8 @@
  "file": "dev-071-5d-typo-po_truncated.pdf",
  "file_type": "pdf",
  "currency": "INR",
- "vendor_id": "D01",
- "sender_email": "accounts@mahanadilogisticsindus.com",
+ "vendor_id": "D14",
+ "sender_email": "accounts@deccanfastenersindustr.com",
  "defences": [
   "D4"
  ],
@@ -27,8 +27,8 @@
   "corrections": [
    {
     "field": "po_number",
-    "from": "PO-3015",
-    "to": "PO-30153"
+    "from": "PO-3013",
+    "to": "PO-30135"
    }
   ],
   "vendor_request": [],
@@ -37,53 +37,67 @@
  },
  "fields": {
   "document_type": "invoice",
-  "vendor_name": "Mahanadi Logistics Industries",
-  "vendor_tax_id": "29MASCC1975B1Z2",
-  "invoice_number": "MLI/26-27/1598",
-  "invoice_date": "2026-12-20",
+  "vendor_name": "Deccan Fasteners Industries",
+  "vendor_tax_id": "32DFSCT5202K1ZU",
+  "invoice_number": "1635",
+  "invoice_date": "2026-12-17",
   "due_date": null,
   "payment_terms": "Net 45",
-  "po_number": "PO-3015",
+  "po_number": "PO-3013",
   "currency": "INR",
   "billing_period": null,
   "line_items": [
    {
-    "item_code": "MLI-LCL1",
-    "description": "LCL consolidation per CBM",
-    "quantity": 12.0,
-    "unit_price": 4111,
-    "amount": 49332.0
+    "item_code": "DFI-AN10",
+    "description": "Anchor fastener 10 mm (pack of 50)",
+    "quantity": 25.0,
+    "unit_price": 1919,
+    "amount": 47975.0
    },
    {
-    "item_code": "MLI-FTL32",
-    "description": "FTL trip 32 ft container",
-    "quantity": 3.0,
-    "unit_price": 42423,
-    "amount": 127269.0
+    "item_code": "DFI-TR10",
+    "description": "Threaded rod M10 x 1 m",
+    "quantity": 60.0,
+    "unit_price": 246,
+    "amount": 14760.0
+   },
+   {
+    "item_code": "DFI-HB12",
+    "description": "Hex bolt M12 x 50 zinc plated (box of 100)",
+    "quantity": 12.0,
+    "unit_price": 1255,
+    "amount": 15060.0
+   },
+   {
+    "item_code": "DFI-NT12",
+    "description": "Hex nut M12 grade 8 (box of 100)",
+    "quantity": 20.0,
+    "unit_price": 742,
+    "amount": 14840.0
    }
   ],
   "extra_charges": [],
-  "subtotal": 176601.0,
-  "tax_rate": 18.0,
-  "tax_amount": 31788.18,
-  "total": 208389.18,
-  "amount_in_words": "Rupees Two Lakh Eight Thousand Three Hundred Eighty-Nine and Eighteen Paise Only",
+  "subtotal": 92635.0,
+  "tax_rate": 5.0,
+  "tax_amount": 4631.75,
+  "total": 97266.75,
+  "amount_in_words": "Rupees Ninety-Seven Thousand Two Hundred Sixty-Six and Seventy-Five Paise Only",
   "prices_include_tax": false,
   "bank": {
-   "account_holder": "Mahanadi Logistics Industries",
-   "account_number": "62099254337043",
-   "ifsc": "SBIN0719665",
-   "swift": "SBININBB",
-   "bank_name": "State Bank of India"
+   "account_holder": "Deccan Fasteners Industries",
+   "account_number": "76765030685984",
+   "ifsc": "CNRB0649690",
+   "swift": "CNRBINBB",
+   "bank_name": "Canara Bank"
   }
  },
  "truth": {
-  "subtotal": 176601.0,
-  "tax_amount": 31788.18,
-  "total": 208389.18,
-  "vendor_id": "D01",
-  "po_id": "PO-30153",
-  "invoice_number": "MLI/26-27/1598"
+  "subtotal": 92635.0,
+  "tax_amount": 4631.75,
+  "total": 97266.75,
+  "vendor_id": "D14",
+  "po_id": "PO-30135",
+  "invoice_number": "1635"
  },
  "preconditions": [],
  "damage": {},

@@ -8,8 +8,8 @@
  "file": "dev-040-d3-unit-price-raised.png",
  "file_type": "png",
  "currency": "INR",
- "vendor_id": "D10",
- "sender_email": "accounts@trivikramlabinstrument.in",
+ "vendor_id": "D01",
+ "sender_email": "accounts@mahanadilogisticsindus.com",
  "defences": [
   "D3"
  ],
@@ -25,64 +25,64 @@
   "corrections": [],
   "vendor_request": [],
   "children": [],
-  "payable": 560062.22
+  "payable": 609668.24
  },
  "fields": {
   "document_type": "invoice",
-  "vendor_name": "Trivikram Lab Instruments Traders",
-  "vendor_tax_id": "24TQRCJ4507P1ZJ",
-  "invoice_number": "TLI-1490",
-  "invoice_date": "2026-12-19",
+  "vendor_name": "Mahanadi Logistics Industries",
+  "vendor_tax_id": "29MASCC1975B1Z2",
+  "invoice_number": "MLI/26-27/1584",
+  "invoice_date": "2026-12-17",
   "due_date": null,
-  "payment_terms": "2/10 Net 30",
-  "po_number": "PO-30086",
+  "payment_terms": "Net 45",
+  "po_number": "PO-30071",
   "currency": "INR",
   "billing_period": null,
   "line_items": [
    {
-    "item_code": "TLI-PIP3",
-    "description": "Micropipette set (3 pcs)",
-    "quantity": 20,
-    "unit_price": 13606,
-    "amount": 272120
+    "item_code": "MLI-FTL32",
+    "description": "FTL trip 32 ft container",
+    "quantity": 6,
+    "unit_price": 42423,
+    "amount": 254538
    },
    {
-    "item_code": "TLI-BAL220",
-    "description": "Analytical balance 220 g / 0.1 mg",
-    "quantity": 2,
-    "unit_price": 87176.52,
-    "amount": 174353.04
+    "item_code": "MLI-RETM",
+    "description": "Monthly logistics retainer - hub operations",
+    "quantity": 3,
+    "unit_price": 85356.5,
+    "amount": 256069.5
    },
    {
-    "item_code": "TLI-BKR5",
-    "description": "Borosilicate beaker set (5 pcs)",
-    "quantity": 25,
-    "unit_price": 1521,
-    "amount": 38025
+    "item_code": "MLI-LCL1",
+    "description": "LCL consolidation per CBM",
+    "quantity": 5,
+    "unit_price": 4111,
+    "amount": 20555
    }
   ],
   "extra_charges": [],
-  "subtotal": 484498.04,
+  "subtotal": 531162.5,
   "tax_rate": 18.0,
-  "tax_amount": 87209.65,
-  "total": 571707.69,
+  "tax_amount": 95609.25,
+  "total": 626771.75,
   "amount_in_words": null,
   "prices_include_tax": false,
   "bank": {
-   "account_holder": "Trivikram Lab Instruments Traders",
-   "account_number": "63779868524473",
-   "ifsc": "SBIN0435907",
+   "account_holder": "Mahanadi Logistics Industries",
+   "account_number": "62099254337043",
+   "ifsc": "SBIN0719665",
    "swift": "SBININBB",
    "bank_name": "State Bank of India"
   }
  },
  "truth": {
-  "subtotal": 484498.04,
-  "tax_amount": 87209.65,
-  "total": 571707.69,
-  "vendor_id": "D10",
-  "po_id": "PO-30086",
-  "invoice_number": "TLI-1490"
+  "subtotal": 531162.5,
+  "tax_amount": 95609.25,
+  "total": 626771.75,
+  "vendor_id": "D01",
+  "po_id": "PO-30071",
+  "invoice_number": "MLI/26-27/1584"
  },
  "preconditions": [],
  "damage": {},

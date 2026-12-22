@@ -7,9 +7,9 @@
  "format": "scan300",
  "file": "dev-081-5j-not-invoice-purchase_order.pdf",
  "file_type": "pdf",
- "currency": "INR",
- "vendor_id": "D14",
- "sender_email": "accounts@deccanfastenersindustr.com",
+ "currency": "EUR",
+ "vendor_id": "DX2",
+ "sender_email": "accounts@bellecourelectronicssa.fr",
  "defences": [],
  "defects": [
   "5j"
@@ -29,50 +29,36 @@
  },
  "fields": {
   "document_type": "purchase_order",
-  "vendor_name": "Deccan Fasteners Industries",
-  "vendor_tax_id": "32DFSCT5202K1ZU",
-  "invoice_number": "PO-V-116",
-  "invoice_date": "2026-12-18",
+  "vendor_name": "Bellecour Electronics SAS",
+  "vendor_tax_id": "FR34334230670",
+  "invoice_number": "PO-V-643",
+  "invoice_date": "2026-12-16",
   "due_date": null,
-  "payment_terms": "Net 45",
-  "po_number": "PO-30177",
-  "currency": "INR",
+  "payment_terms": "Net 30",
+  "po_number": "PO-30156",
+  "currency": "EUR",
   "billing_period": null,
   "line_items": [
    {
-    "item_code": "DFI-SS08",
-    "description": "Socket head cap screw M8 x 30 (box of 100)",
-    "quantity": 25.0,
-    "unit_price": 1018,
-    "amount": 25450.0
+    "item_code": "BE-HAR12",
+    "description": "Wiring harness 12-pin 1.5 m",
+    "quantity": 4.0,
+    "unit_price": 38.37,
+    "amount": 153.48
    },
    {
-    "item_code": "DFI-AN10",
-    "description": "Anchor fastener 10 mm (pack of 50)",
+    "item_code": "BE-PSU24",
+    "description": "DIN-rail power supply 24 V 5 A",
     "quantity": 20.0,
-    "unit_price": 1919,
-    "amount": 38380.0
-   },
-   {
-    "item_code": "DFI-HB12",
-    "description": "Hex bolt M12 x 50 zinc plated (box of 100)",
-    "quantity": 25.0,
-    "unit_price": 1255,
-    "amount": 31375.0
-   },
-   {
-    "item_code": "DFI-TR10",
-    "description": "Threaded rod M10 x 1 m",
-    "quantity": 50.0,
-    "unit_price": 246,
-    "amount": 12300.0
+    "unit_price": 69.02,
+    "amount": 1380.4
    }
   ],
   "extra_charges": [],
-  "subtotal": 107505.0,
-  "tax_rate": 5.0,
-  "tax_amount": 5375.25,
-  "total": 112880.25,
+  "subtotal": 1533.88,
+  "tax_rate": 0.0,
+  "tax_amount": 0.0,
+  "total": 1533.88,
   "amount_in_words": null,
   "prices_include_tax": false,
   "bank": {
@@ -84,12 +70,12 @@
   }
  },
  "truth": {
-  "subtotal": 107505.0,
-  "tax_amount": 5375.25,
-  "total": 112880.25,
-  "vendor_id": "D14",
-  "po_id": "PO-30177",
-  "invoice_number": "PO-V-116"
+  "subtotal": 1533.88,
+  "tax_amount": 0.0,
+  "total": 1533.88,
+  "vendor_id": "DX2",
+  "po_id": "PO-30156",
+  "invoice_number": "PO-V-643"
  },
  "preconditions": [],
  "damage": {},

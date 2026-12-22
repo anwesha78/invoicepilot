@@ -7,9 +7,9 @@
  "format": "born_digital",
  "file": "dev-039-d3-qty-over-received.pdf",
  "file_type": "pdf",
- "currency": "INR",
- "vendor_id": "D09",
- "sender_email": "accounts@chilikafurnitureltd.in",
+ "currency": "GBP",
+ "vendor_id": "DX4",
+ "sender_email": "accounts@ashbycranevalvesltd.co.uk",
  "defences": [
   "D3"
  ],
@@ -25,64 +25,64 @@
   "corrections": [],
   "vendor_request": [],
   "children": [],
-  "payable": 258979.84
+  "payable": 1480.34
  },
  "fields": {
   "document_type": "invoice",
-  "vendor_name": "Chilika Furniture Ltd",
-  "vendor_tax_id": "08CMKCE4318T1Z5",
-  "invoice_number": "INV-01332",
-  "invoice_date": "2026-12-18",
+  "vendor_name": "Ashby Crane Valves Ltd",
+  "vendor_tax_id": "GB745243460",
+  "invoice_number": "AC1707",
+  "invoice_date": "2026-12-17",
   "due_date": null,
-  "payment_terms": "Net 45",
-  "po_number": "PO-30084",
-  "currency": "INR",
+  "payment_terms": "Net 30",
+  "po_number": "PO-30070",
+  "currency": "GBP",
   "billing_period": null,
   "line_items": [
    {
-    "item_code": "CFL-CHR1",
-    "description": "Ergonomic task chair mesh back",
+    "item_code": "AC-CHK40",
+    "description": "Check valve DN40 PN16",
     "quantity": 10.0,
-    "unit_price": 8249,
-    "amount": 82490.0
+    "unit_price": 91.29,
+    "amount": 912.9
    },
    {
-    "item_code": "CFL-DSK12",
-    "description": "Workstation desk 1200 x 600",
+    "item_code": "AC-VLV25",
+    "description": "Stainless ball valve DN25",
     "quantity": 10.0,
-    "unit_price": 10897,
-    "amount": 108970.0
+    "unit_price": 72.7,
+    "amount": 727.0
    },
    {
-    "item_code": "CFL-CAB3",
-    "description": "Steel filing cabinet 3-drawer",
-    "quantity": 5.0,
-    "unit_price": 11254,
-    "amount": 56270.0
+    "item_code": "AC-GSK50",
+    "description": "Spiral wound gasket DN50",
+    "quantity": 2.0,
+    "unit_price": 11.51,
+    "amount": 23.02
    }
   ],
   "extra_charges": [],
-  "subtotal": 247730.0,
-  "tax_rate": 12.0,
-  "tax_amount": 29727.6,
-  "total": 277457.6,
-  "amount_in_words": "Rupees Two Lakh Seventy-Seven Thousand Four Hundred Fifty-Seven and Sixty Paise Only",
+  "subtotal": 1662.92,
+  "tax_rate": 0.0,
+  "tax_amount": 0.0,
+  "total": 1662.92,
+  "amount_in_words": null,
   "prices_include_tax": false,
   "bank": {
-   "account_holder": "Chilika Furniture Ltd",
-   "account_number": "34085611183932",
-   "ifsc": "KKBK0442843",
-   "swift": "KKBKINBB",
-   "bank_name": "Kotak Mahindra Bank"
+   "account_holder": "Ashby Crane Valves Ltd",
+   "account_number": "GB96BARC22419027115676",
+   "ifsc": null,
+   "swift": "BARCGB22XXX",
+   "bank_name": "Barclays Bank UK"
   }
  },
  "truth": {
-  "subtotal": 247730.0,
-  "tax_amount": 29727.6,
-  "total": 277457.6,
-  "vendor_id": "D09",
-  "po_id": "PO-30084",
-  "invoice_number": "INV-01332"
+  "subtotal": 1662.92,
+  "tax_amount": 0.0,
+  "total": 1662.92,
+  "vendor_id": "DX4",
+  "po_id": "PO-30070",
+  "invoice_number": "AC1707"
  },
  "preconditions": [],
  "damage": {},

@@ -8,8 +8,8 @@
  "file": "dev-069-5c-calc-subtotal.pdf",
  "file_type": "pdf",
  "currency": "INR",
- "vendor_id": "D13",
- "sender_email": "accounts@shubhsteelllp.com",
+ "vendor_id": "D03",
+ "sender_email": "accounts@vaigaisafetytraders.in",
  "defences": [
   "D3"
  ],
@@ -33,53 +33,53 @@
  },
  "fields": {
   "document_type": "invoice",
-  "vendor_name": "Shubh Steel LLP",
-  "vendor_tax_id": "29SCBCR6604U1ZZ",
-  "invoice_number": "SSL-1153",
-  "invoice_date": "2026-12-20",
+  "vendor_name": "Vaigai Safety Traders",
+  "vendor_tax_id": "36VKLCA7718D1ZH",
+  "invoice_number": "VST/26-27/1356",
+  "invoice_date": "2026-12-18",
   "due_date": null,
-  "payment_terms": "Net 15",
-  "po_number": "PO-30150",
+  "payment_terms": "Net 30",
+  "po_number": "PO-30131",
   "currency": "INR",
   "billing_period": null,
   "line_items": [
    {
-    "item_code": "SSL-TMT12",
-    "description": "TMT bar Fe500D 12 mm (per tonne)",
-    "quantity": 5.0,
-    "unit_price": 49638,
-    "amount": 248190.0
+    "item_code": "VST-GOGL",
+    "description": "Safety goggles anti-fog",
+    "quantity": 60.0,
+    "unit_price": 236,
+    "amount": 14160.0
    },
    {
-    "item_code": "SSL-MS08",
-    "description": "MS plate 8 mm (per tonne)",
-    "quantity": 2.0,
-    "unit_price": 72706,
-    "amount": 145412.0
+    "item_code": "VST-VSTR",
+    "description": "Reflective vest class 2",
+    "quantity": 60.0,
+    "unit_price": 233,
+    "amount": 13980.0
    }
   ],
   "extra_charges": [],
-  "subtotal": 394602.0,
+  "subtotal": 29140.0,
   "tax_rate": 18.0,
-  "tax_amount": 70848.36,
-  "total": 465450.36,
-  "amount_in_words": "Rupees Four Lakh Sixty-Five Thousand Four Hundred Fifty and Thirty-Six Paise Only",
+  "tax_amount": 5065.2,
+  "total": 34205.2,
+  "amount_in_words": "Rupees Thirty-Four Thousand Two Hundred Five and Twenty Paise Only",
   "prices_include_tax": false,
   "bank": {
-   "account_holder": "Shubh Steel LLP",
-   "account_number": "9454230594587",
-   "ifsc": "YESB0282370",
+   "account_holder": "Vaigai Safety Traders",
+   "account_number": "68616741487134",
+   "ifsc": "YESB0286309",
    "swift": "YESBINBB",
    "bank_name": "Yes Bank"
   }
  },
  "truth": {
-  "subtotal": 393602.0,
-  "tax_amount": 70848.36,
-  "total": 464450.36,
-  "vendor_id": "D13",
-  "po_id": "PO-30150",
-  "invoice_number": "SSL-1153"
+  "subtotal": 28140.0,
+  "tax_amount": 5065.2,
+  "total": 33205.2,
+  "vendor_id": "D03",
+  "po_id": "PO-30131",
+  "invoice_number": "VST/26-27/1356"
  },
  "preconditions": [],
  "damage": {},
