@@ -80,3 +80,33 @@ def test_grn_watch_auto_release(db):
     out = resolve.record_grn(db, po["po_id"], po["line_no"], 5)
     assert out and db.q1("SELECT status FROM watches WHERE watch_id='W1'")["status"] == "released"
     assert db.q1("SELECT amount FROM payments WHERE kind='release'")["amount"] == 590
+
+
+def test_https_transports(db, monkeypatch):
+    calls = []
+
+    class R:
+        status_code = 201
+        def json(self): return {}
+
+    monkeypatch.setattr(mailer.httpx, "post", lambda url, **kw: calls.append((url, kw)) or R())
+    monkeypatch.setattr(config, "EMAIL_MODE", "auto")
+    monkeypatch.setattr(config, "BREVO_API_KEY", "k-test")
+    assert mailer.transport() == "brevo"
+    assert mailer.send("tester+controller@gmail.com", "s", "b") == ("sent", "brevo-api", None)
+    url, kw = calls[-1]
+    assert url.endswith("/v3/smtp/email") and kw["json"]["to"] == [{"email": "tester+controller@gmail.com"}]
+    # the guard runs before any transport: nothing is posted for a foreign address
+    n = len(calls)
+    assert mailer.send("ap@realvendor.com", "s", "b")[0] == "blocked" and len(calls) == n
+    # Resend when only its key is set; errors never echo the key
+    monkeypatch.setattr(config, "BREVO_API_KEY", "")
+    monkeypatch.setattr(config, "RESEND_API_KEY", "re-secret")
+    assert mailer.transport() == "resend"
+    R.status_code = 403
+    st, tr, err = mailer.send("tester@gmail.com", "s", "b")
+    assert st == "failed" and "re-secret" not in (err or "")
+    assert calls[-1][1]["headers"]["Authorization"] == "Bearer re-secret"
+    monkeypatch.setattr(config, "RESEND_API_KEY", "")
+    monkeypatch.setattr(config, "GMAIL_APP_PASSWORD", "")
+    assert mailer.transport() == "log"

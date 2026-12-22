@@ -8,8 +8,11 @@ from __future__ import annotations
 import base64
 import hashlib
 import json
+import os
+import threading
 import time
 from dataclasses import dataclass, field
+from pathlib import Path
 
 import instructor
 
@@ -49,6 +52,65 @@ PRICES = {"openai/gpt-oss-120b": (0.15, 0.60), "openai/gpt-oss-20b": (0.075, 0.3
           "gemini-2.5-flash-lite": (0.10, 0.40), "gemini-3.8-flash": (0.30, 2.50), "gemini-3.1-flash-lite": (0.10, 0.40)}
 
 
+# ---------------------------------------------------------------- free-tier guard: throttle + quota memory
+# Minimum seconds between calls per provider (free tiers: Groq ~30 RPM, Gemini flash ~10-15 RPM).
+MIN_INTERVAL = {"groq": float(os.getenv("GROQ_MIN_INTERVAL", "2.5")), "gemini": float(os.getenv("GEMINI_MIN_INTERVAL", "6.5"))}
+_lock = threading.Lock()
+cache_only = threading.local()      # cache_only.on = True -> _call answers from cache or returns "NotCached" (no live call)
+_last: dict[str, float] = {}
+_QUOTA_FILE = config.CACHE_DIR / "quota.json"
+
+
+def is_quota_error(msg: str | None) -> bool:
+    m = (msg or "").lower()
+    return any(k in m for k in ("429", "resource_exhausted", "rate limit", "rate_limit", "quota", "too many requests"))
+
+
+def is_transient_error(msg: str | None) -> bool:
+    """Quota or network trouble (DNS, connection, timeout): an infrastructure failure, not a reading failure."""
+    m = (msg or "").lower()
+    return is_quota_error(msg) or any(k in m for k in ("connection error", "nodename nor servname", "name or service not known",
+                                                         "timed out", "timeout", "temporary failure in name resolution",
+                                                         "connecterror", "remote end closed", "server disconnected", "503", "502"))
+
+
+def _is_daily(msg: str) -> bool:
+    m = msg.lower()
+    return any(k in m for k in ("per day", "(tpd)", "(rpd)", "perday", "daily"))
+
+
+def _quota() -> dict:
+    try:
+        return json.loads(_QUOTA_FILE.read_text())
+    except Exception:  # noqa: BLE001
+        return {}
+
+
+def exhausted_until(spec: str) -> float:
+    return float(_quota().get(spec, {}).get("until", 0))
+
+
+def _mark_exhausted(spec: str, msg: str):
+    secs = 3 * 3600 if _is_daily(msg) else 90      # daily caps: re-probe every 3 h; per-minute caps: 90 s
+    with _lock:
+        q = _quota()
+        q[spec] = dict(until=time.time() + secs, daily=_is_daily(msg), at=time.strftime("%Y-%m-%d %H:%M:%S"))
+        _QUOTA_FILE.parent.mkdir(parents=True, exist_ok=True)
+        _QUOTA_FILE.write_text(json.dumps(q, indent=1))
+
+
+def _throttle(provider: str):
+    gap = MIN_INTERVAL.get(provider, 0)
+    while True:
+        with _lock:
+            now = time.time()
+            wait = _last.get(provider, 0) + gap - now
+            if wait <= 0:
+                _last[provider] = now
+                return
+        time.sleep(min(wait, 5))
+
+
 @dataclass
 class LLMResult:
     data: InvoiceExtraction | None
@@ -66,6 +128,17 @@ def _cache_path(key: str):
     d = config.CACHE_DIR / "llm"
     d.mkdir(parents=True, exist_ok=True)
     return d / f"{key}.json"
+
+
+def _record(cp):
+    if config.LLM_RECORD_DIR:
+        d = Path(config.LLM_RECORD_DIR)
+        d.mkdir(parents=True, exist_ok=True)
+        (d / cp.name).write_bytes(cp.read_bytes())
+
+
+def is_cached(spec: str, kind: str, payload: bytes) -> bool:
+    return config.LLM_CACHE and _cache_path(_key(spec, kind, payload)).exists()
 
 
 def _key(model: str, kind: str, payload: bytes) -> str:
@@ -99,9 +172,16 @@ def _call(spec: str, messages: list, kind: str, payload: bytes) -> LLMResult:
     key = _key(spec, kind, payload)
     cp = _cache_path(key)
     if config.LLM_CACHE and cp.exists():
+        _record(cp)
         j = json.loads(cp.read_text())
         return LLMResult(InvoiceExtraction.model_validate(j["data"]), spec, j.get("ms", 0), True, j.get("in", 0), j.get("out", 0),
                          cost_usd=j.get("cost", 0.0))
+    if getattr(cache_only, "on", False):
+        return LLMResult(None, spec, 0.0, False, error="NotCached")
+    until = exhausted_until(spec)
+    if until > time.time():
+        return LLMResult(None, spec, 0.0, False, error=f"QuotaSkip: {spec} rate-limited until {time.strftime('%H:%M', time.localtime(until))}")
+    _throttle(provider)
     t = time.perf_counter()
     try:
         kwargs = dict(response_model=InvoiceExtraction if provider == "groq" else WireInvoice, messages=messages, max_retries=2)
@@ -114,12 +194,16 @@ def _call(spec: str, messages: list, kind: str, payload: bytes) -> LLMResult:
         obj, raw = _client(provider).chat.completions.create_with_completion(**kwargs)
         obj = InvoiceExtraction.model_validate(obj.model_dump())  # strict re-validation
     except Exception as e:  # network / validation failure -> caller treats as reader failure (never as approval)
+        if is_quota_error(str(e)):
+            _mark_exhausted(spec, str(e))
+            return LLMResult(None, spec, (time.perf_counter() - t) * 1000, False, error=f"Quota: {type(e).__name__}: {str(e)[:300]}")
         return LLMResult(None, spec, (time.perf_counter() - t) * 1000, False, error=f"{type(e).__name__}: {str(e)[:300]}")
     ms = (time.perf_counter() - t) * 1000
     tin, tout = _usage(raw)
     pin, pout = PRICES.get(model, (0.3, 1.0))
     cost = (tin * pin + tout * pout) / 1e6
     cp.write_text(json.dumps({"data": obj.model_dump(), "ms": ms, "in": tin, "out": tout, "cost": cost}))
+    _record(cp)
     return LLMResult(obj, spec, ms, False, tin, tout, cost_usd=cost)
 
 

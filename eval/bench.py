@@ -52,6 +52,7 @@ def main(argv=None):
         gts.append(g)
     gts = gts[: a.n]
     rows = {}
+    deferred = 0
     for g in gts:
         data = (config.EVAL_DIR / "dev" / "files" / g["file"]).read_bytes()
         for eng in a.engines.split(","):
@@ -61,12 +62,19 @@ def main(argv=None):
             if doc["error"]:
                 continue
             r = llm.extract_text(layout_text(doc["pages"]), a.text_model)
+            if r.data is None and llm.is_transient_error(r.error):
+                deferred += 1          # free-tier quota, not a reader failure: not scored, re-run later (cache keeps the rest)
+                imgs = doc["images"]
+                continue
             pred = r.data.model_dump() if r.data else {}
             key = f"OCR {eng} + {a.text_model.split(':')[-1]}"
             _acc(rows, key, g, pred, ocr_ms + (r.ms if not r.cached else 0), r.cached, ocr_ms)
             imgs = doc["images"]
         for vm in a.vision.split(","):
             r = llm.extract_vision([pipeline._jpeg(im) for im in imgs[:4]], vm)
+            if r.data is None and llm.is_transient_error(r.error):
+                deferred += 1
+                continue
             pred = r.data.model_dump() if r.data else {}
             _acc(rows, f"Vision {vm.split(':')[-1]}", g, pred, r.ms, r.cached, 0, error=r.error)
         print(".", end="", flush=True)
@@ -75,15 +83,19 @@ def main(argv=None):
     for k, v in rows.items():
         out[k] = dict(cases=v["n"], field_accuracy=round(v["ok"] / v["f"], 4) if v["f"] else None, cer=round(v["e"] / v["c"], 4) if v["c"] else None,
                       latency_p50_s=pct(v["lat"], .5), ocr_p50_s=pct(v["ocr"], .5), failures=v["fail"], cached_calls=v["cached"])
+    out["_meta"] = dict(cases=len(gts), deferred_calls=deferred, complete=deferred == 0)
     config.RESULTS.mkdir(exist_ok=True)
     (config.RESULTS / "readers.json").write_text(json.dumps(out, indent=1))
     md = ["| Reader | Cases | Field accuracy | CER (IDs, names, dates, account) | Latency p50 (live) | OCR p50 | Failures |", "|---|---|---|---|---|---|---|"]
-    for k, r in sorted(out.items(), key=lambda x: -(x[1]["field_accuracy"] or 0)):
+    for k, r in sorted(((k, v) for k, v in out.items() if k != "_meta"), key=lambda x: -(x[1]["field_accuracy"] or 0)):
         md.append(f"| {k} | {r['cases']} | {_p(r['field_accuracy'])} | {_p(r['cer'])} | {r['latency_p50_s']} s | {r['ocr_p50_s'] or '-'} s | {r['failures']} |")
     md.append(f"\nDev scans only (n = {len(gts)}: 300/150 dpi, photo, rotated, JPG/PNG, blur/fade/stain). Each OCR engine feeds the same text LLM "
               f"({a.text_model}); vision models read the page image alone. The production pipeline runs the best OCR reader AND a vision reader and "
               "reconciles them (Table 1). Latency counts live calls only.")
+    if deferred:
+        md.append(f"\n**PARTIAL: {deferred} reader calls deferred for free-tier quota; re-run `make bench` to complete.**")
     (config.RESULTS / "readers.md").write_text("\n".join(md) + "\n")
+    return out["_meta"]
     print("\n".join(md))
 
 

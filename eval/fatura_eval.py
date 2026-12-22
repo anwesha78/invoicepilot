@@ -91,10 +91,12 @@ def run(limit: int | None = None):
     from eval.metrics import same
     gts = json.loads((SUB / "ground_truth.json").read_text())
     res = {}
+    deferred = 0
     for cond in ("clean", "degraded"):
         ok = n = 0
         per = defaultdict(lambda: [0, 0])
         lat = []
+        scored = 0
         for k, (stem, gt) in enumerate(sorted(gts.items())):
             if limit and k >= limit:
                 break
@@ -103,6 +105,9 @@ def run(limit: int | None = None):
             if doc["error"]:
                 continue
             r = pipeline._llm_chain(llm.extract_text, pipeline.TEXT_FALLBACKS, layout_text(doc["pages"]))
+            if r.data is None and all(llm.is_transient_error(t.get("error")) for t in r.extra.get("tried", [])):
+                deferred += 1          # quota, not a reading error: not scored; a re-run completes it from cache
+                continue
             pred = r.data.model_dump() if r.data else {}
             if not r.cached:
                 lat.append((r.ms + doc["ocr_ms"]) / 1000)
@@ -114,19 +119,26 @@ def run(limit: int | None = None):
                 n += 1
                 per[f][0] += good
                 per[f][1] += 1
+            scored += 1
             print(".", end="", flush=True)
         res[cond] = dict(field_accuracy=round(ok / n, 4) if n else None, fields=n, per_field={f: round(a / b, 4) for f, (a, b) in per.items()},
-                         invoices=min(len(gts), limit or len(gts)), latency_p50_s=sorted(lat)[len(lat) // 2] if lat else None)
+                         invoices=scored, latency_p50_s=sorted(lat)[len(lat) // 2] if lat else None)
         print(f"\n{cond}: {res[cond]['field_accuracy']} over {n} fields")
+    res["_meta"] = dict(deferred=deferred, complete=deferred == 0)
     (config.RESULTS / "fatura.json").write_text(json.dumps(res, indent=1))
     md = ["| Condition | Invoices | Fields | Field accuracy | " + " | ".join(sorted(FIELD_MAP.values())) + " |",
           "|---|---|---|---|" + "---|" * len(FIELD_MAP)]
     for c, r in res.items():
+        if c == "_meta":
+            continue
         md.append(f"| {c} | {r['invoices']} | {r['fields']} | {r['field_accuracy']:.1%} | " +
                   " | ".join(f"{r['per_field'][f]:.0%}" if f in r["per_field"] else "-" for f in sorted(FIELD_MAP.values())) + " |")
     md.append("\nFATURA (Limam et al., 2023; CC BY 4.0): 4 invoices from each of its 50 templates (its own test split), read by the production "
               "OCR + text-LLM reader. Degraded = the same images through our Augraphy scan/low-res/fade/photocopy pipelines. FATURA has no POs, GRNs or "
               "vendor master, so **decisions are evaluated only on our synthetic set**; this table is field reading only. Ground-truth values are parsed "
               "from FATURA's annotated text (labels stripped).")
+    if deferred:
+        md.append(f"\n**PARTIAL: {deferred} invoices deferred for free-tier quota; re-run to complete.**")
     (config.RESULTS / "fatura.md").write_text("\n".join(md) + "\n")
+    return res["_meta"]
     print("\n".join(md))

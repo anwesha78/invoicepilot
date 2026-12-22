@@ -1,8 +1,11 @@
-"""Real email via Gmail SMTP - ONLY to the test inbox. Every contact maps to a plus-address on GMAIL_ADDRESS; any other
+"""Real email - ONLY to the test inbox. Pluggable transport: Brevo or Resend over HTTPS (works where SMTP ports are
+blocked, e.g. Hugging Face Spaces), Gmail SMTP, or log (in-app outbox only; the outbox records every message regardless). Every contact maps to a plus-address on GMAIL_ADDRESS; any other
 recipient is refused by the allow-list guard. Credentials come from .env and are never logged."""
 from __future__ import annotations
 
 import smtplib
+
+import httpx
 import ssl
 from email.message import EmailMessage
 
@@ -32,12 +35,67 @@ def allowed(to: str) -> bool:
     return d2 == domain and l2.split("+", 1)[0] == local
 
 
+def transport() -> str:
+    m = config.EMAIL_MODE
+    if m == "auto":
+        if config.BREVO_API_KEY:
+            return "brevo"
+        if config.RESEND_API_KEY:
+            return "resend"
+        if config.GMAIL_APP_PASSWORD:
+            return "smtp"
+        return "log"
+    return m if m in ("brevo", "resend", "smtp", "log") else "log"
+
+
 def send(to: str, subject: str, body: str, enabled: bool = True) -> tuple[str, str, str | None]:
-    """Returns (status, transport, error). status: sent | logged | blocked | failed."""
+    """Returns (status, transport, error). status: sent | logged | blocked | failed.
+    The allow-list guard runs before any transport; errors never contain credentials."""
     if not allowed(to):
         return "blocked", "guard", f"recipient {to!r} is not on the test-inbox allow-list"
-    if not enabled or config.EMAIL_MODE != "smtp" or not config.GMAIL_APP_PASSWORD:
+    t = transport()
+    if not enabled or t == "log":
         return "logged", "outbox-only", None
+    if t == "brevo":
+        return _brevo(to, subject, body)
+    if t == "resend":
+        return _resend(to, subject, body)
+    return _smtp(to, subject, body)
+
+
+def _http(name, url, headers, payload):
+    try:
+        r = httpx.post(url, headers=headers, json=payload, timeout=20)
+    except Exception as e:  # noqa: BLE001
+        return "failed", name, type(e).__name__
+    if r.status_code < 300:
+        return "sent", name, None
+    try:
+        msg = str(r.json().get("message") or r.json().get("code") or "")[:160]
+    except Exception:  # noqa: BLE001
+        msg = ""
+    return "failed", name, f"HTTP {r.status_code} {msg}".strip()
+
+
+def _brevo(to, subject, body):
+    if not config.BREVO_API_KEY:
+        return "failed", "brevo", "BREVO_API_KEY not set"
+    return _http("brevo-api", "https://api.brevo.com/v3/smtp/email",
+                 {"api-key": config.BREVO_API_KEY, "accept": "application/json"},
+                 {"sender": {"name": "InvoicePilot", "email": config.GMAIL_ADDRESS}, "to": [{"email": to}],
+                  "subject": subject, "textContent": body})
+
+
+def _resend(to, subject, body):
+    if not config.RESEND_API_KEY:
+        return "failed", "resend", "RESEND_API_KEY not set"
+    return _http("resend-api", "https://api.resend.com/emails", {"Authorization": f"Bearer {config.RESEND_API_KEY}"},
+                 {"from": config.RESEND_FROM, "to": [to], "subject": subject, "text": body})
+
+
+def _smtp(to, subject, body):
+    if not config.GMAIL_APP_PASSWORD:
+        return "failed", "gmail-smtp", "GMAIL_APP_PASSWORD not set"
     msg = EmailMessage()
     msg["From"] = f"InvoicePilot <{config.GMAIL_ADDRESS}>"
     msg["To"] = to

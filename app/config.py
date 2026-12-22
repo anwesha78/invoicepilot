@@ -31,11 +31,19 @@ VISION_LLM = os.getenv("VISION_LLM", "gemini:gemini-3.5-flash")    # set after b
 OCR_ENGINE = os.getenv("OCR_ENGINE", "doctr")                   # set after benchmark
 PROMPT_VERSION = "v4"
 LLM_CACHE = os.getenv("LLM_CACHE", "1") == "1"
+# Replay: prefer any cached answer in the fallback chain before calling a model live (used for the recorded demo fixtures)
+LLM_CACHE_FIRST = os.getenv("LLM_CACHE_FIRST", "0") == "1"
+# Record: copy every cache entry that a run uses into this folder (builds data/demo/fixtures)
+LLM_RECORD_DIR = os.getenv("LLM_RECORD_DIR", "")
 
 # --- email ---------------------------------------------------------------------
 GMAIL_ADDRESS = os.getenv("GMAIL_ADDRESS", "")
 GMAIL_APP_PASSWORD = os.getenv("GMAIL_APP_PASSWORD", "")
-EMAIL_MODE = os.getenv("EMAIL_MODE", "smtp" if GMAIL_APP_PASSWORD else "log")
+BREVO_API_KEY = os.getenv("BREVO_API_KEY", "")
+RESEND_API_KEY = os.getenv("RESEND_API_KEY", "")
+RESEND_FROM = os.getenv("RESEND_FROM", "InvoicePilot <onboarding@resend.dev>")
+# auto | brevo | resend | smtp | log.  auto = first configured of brevo -> resend -> smtp, else log (outbox only)
+EMAIL_MODE = os.getenv("EMAIL_MODE", "auto").strip().lower()
 PUBLIC_BASE_URL = os.getenv("PUBLIC_BASE_URL", "http://localhost:8000")
 
 # --- business rules --------------------------------------------------------------

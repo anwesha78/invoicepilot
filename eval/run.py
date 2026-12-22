@@ -20,7 +20,7 @@ warnings.filterwarnings("ignore")
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from app import config, pipeline  # noqa: E402
+from app import config, llm, pipeline  # noqa: E402
 from app.db import init_db, snapshot_copy  # noqa: E402
 
 SPLITS = {"dev": config.EVAL_DIR / "dev", "test": config.EVAL_DIR / "test_frozen", "demo": config.DEMO_DIR}
@@ -43,6 +43,9 @@ def apply_preconditions(db, gt):
 def run_case(gt_path: Path, split: str, clean: Path, workdir: Path, opts_kw: dict) -> dict:
     gt = json.loads(gt_path.read_text())
     cid = gt["case_id"]
+    chain = [opts_kw.get("text_model")] + pipeline.TEXT_FALLBACKS if opts_kw.get("text_model") else pipeline.TEXT_FALLBACKS
+    if all(llm.exhausted_until(s) > time.time() for s in chain if s):     # every text model is out of quota: don't even OCR
+        return dict(case_id=cid, split=split, gt=gt, ok=False, decision="DEFERRED", deferred_readers=["text"], wall_s=0)
     db = snapshot_copy(clean, workdir / f"{cid}.db")
     apply_preconditions(db, gt)
     data = (gt_path.parent.parent / "files" / gt["file"]).read_bytes()
@@ -67,6 +70,11 @@ def run_case(gt_path: Path, split: str, clean: Path, workdir: Path, opts_kw: dic
                 out["child_results"].append(row)
             for c in out["child_results"]:
                 c.pop("prov", None)
+        # a reader that failed only because of quota or network trouble is not a system decision: defer, re-run later
+        qf = [n for n, rd in (r.get("readers") or {}).items()
+              if not rd.get("ok") and rd.get("tried") and all(llm.is_transient_error(t.get("error")) for t in rd["tried"])]
+        if qf:
+            out.update(decision="DEFERRED", deferred_readers=qf)
     except Exception as e:
         out.update(ok=False, decision="ERROR", reason=f"{type(e).__name__}: {e}", trace=traceback.format_exc()[-3000:])
     out["wall_s"] = round(time.perf_counter() - t, 2)
@@ -96,9 +104,9 @@ def main(argv=None):
     init_db(clean)
     gts = [Path(p) for p in sorted(glob.glob(str(base / "ground_truth" / "*.json"))) if a.only in Path(p).name]
     if a.skip_done:
-        gts = [g for g in gts if not (outdir / g.name).exists() or json.loads((outdir / g.name).read_text()).get("decision") == "ERROR"]
+        gts = [g for g in gts if not (outdir / g.name).exists() or json.loads((outdir / g.name).read_text()).get("decision") in ("ERROR", "DEFERRED")]
     kw = dict(text_model=a.text_model, vision_model=a.vision_model, ocr_engine=a.ocr, use_vision=not a.no_vision)
-    n_ok = 0
+    n_ok = n_def = 0
 
     def one(g):
         return run_case(g, a.split, clean, work, kw)
@@ -107,11 +115,16 @@ def main(argv=None):
         for res in ex.map(one, gts):
             (outdir / f"{res['case_id']}.json").write_text(json.dumps(res, default=str, indent=1))
             exp = res["gt"]["expected"]["decision"]
+            if res["decision"] == "DEFERRED":
+                n_def += 1
+                print(f"-- {res['case_id']:<52} DEFERRED (quota/network: {','.join(res['deferred_readers'])})", flush=True)
+                continue
             good = res["decision"] == exp
             n_ok += good
             print(f"{'OK' if good else 'XX'} {res['case_id']:<52} exp {exp:<9} got {res['decision']:<9} {res['wall_s']:>6.1f}s"
                   + ("" if good else f"\n     {str(res.get('reason'))[:300]}"), flush=True)
-    print(f"\n{n_ok}/{len(gts)} decisions correct ({a.split})")
+    print(f"\n{n_ok}/{len(gts) - n_def} decisions correct ({a.split}); {n_def} deferred for quota", flush=True)
+    return dict(total=len(gts), deferred=n_def, correct=n_ok)
 
 
 if __name__ == "__main__":

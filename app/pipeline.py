@@ -6,6 +6,7 @@ All checks run BEFORE any payment record is created (resolve is the last stage).
 from __future__ import annotations
 
 import json
+from pathlib import Path
 import re
 import time
 import traceback
@@ -85,6 +86,16 @@ class Stage:
 
 # ------------------------------------------------------------------------------------------ reading
 def _llm_chain(fn, chain, *args):
+    if config.LLM_CACHE_FIRST:                       # replay: a recorded answer from any model in the chain beats a live call
+        llm.cache_only.on = True
+        try:
+            for spec in dict.fromkeys([c for c in chain if c]):
+                r = fn(*args, spec)
+                if r.data is not None:
+                    r.extra["tried"] = [dict(model=spec, ok=True, ms=round(r.ms), cached=True, error=None)]
+                    return r
+        finally:
+            llm.cache_only.on = False
     tried = []
     for spec in dict.fromkeys([c for c in chain if c]):
         r = fn(*args, spec)
@@ -208,6 +219,11 @@ def read_document(data: bytes, filename: str, opts: Options) -> dict:
             out["error"] = "Image file could not be decoded."
             return out
         raw_imgs = [img]
+    hit = _scan_cache_get(data, engine)
+    if hit:
+        out.update(hit)
+        out["view_pdf"] = _imgs_to_pdf(out["images"])
+        return out
     out["mode"] = "scan"
     conf = (lambda im: OCR.mean_conf(im, engine))
     fixed, qinfo = [], []
@@ -234,7 +250,52 @@ def read_document(data: bytes, filename: str, opts: Options) -> dict:
                           ocr_conf=round(float(np.mean([w["conf"] for p in out["pages"] for w in p["words"]] or [0])), 3))
     out["qr"] = next((q for q in (_decode_qr(im) for im in fixed[:1]) if q), None)
     out["phash"] = phash_gray(cv2.cvtColor(fixed[0], cv2.COLOR_BGR2GRAY))
+    _scan_cache_put(data, engine, out)
     return out
+
+
+# Scan reads are cached by (file SHA-256, OCR engine): the words AND the prepared page images (lossless PNG), so a recorded
+# demo replays the exact same text and images on another machine (the LLM fixtures are keyed on them).
+_SCAN_KEYS = ("mode", "pages", "blank_pages", "quality", "error", "ocr_ms", "qr", "phash")
+
+
+def _scan_dirs(data, engine):
+    key = f"{sha256_bytes(data)[:32]}_{engine}"
+    return key, [config.CACHE_DIR / "scan"] + ([Path(config.LLM_RECORD_DIR).parent / "scan"] if config.LLM_RECORD_DIR else [])
+
+
+def _scan_cache_get(data, engine):
+    if not config.LLM_CACHE:
+        return None
+    key, dirs = _scan_dirs(data, engine)
+    d = dirs[0] / key
+    if not (d / "read.json").exists():
+        return None
+    try:
+        j = json.loads((d / "read.json").read_text())
+        j["images"] = [cv2.imdecode(np.frombuffer((d / f"p{i}.png").read_bytes(), np.uint8), cv2.IMREAD_COLOR) for i in range(j.pop("n_images"))]
+        _scan_record(d, dirs)
+        return j
+    except Exception:  # noqa: BLE001 - a broken cache entry just means a fresh read
+        return None
+
+
+def _scan_cache_put(data, engine, out):
+    if not config.LLM_CACHE:
+        return
+    key, dirs = _scan_dirs(data, engine)
+    d = dirs[0] / key
+    d.mkdir(parents=True, exist_ok=True)
+    for i, im in enumerate(out["images"]):
+        (d / f"p{i}.png").write_bytes(cv2.imencode(".png", im)[1].tobytes())
+    (d / "read.json").write_text(json.dumps({**{k: out.get(k) for k in _SCAN_KEYS}, "n_images": len(out["images"])}, default=str))
+    _scan_record(d, dirs)
+
+
+def _scan_record(d, dirs):
+    if len(dirs) > 1:
+        import shutil
+        shutil.copytree(d, dirs[1] / d.name, dirs_exist_ok=True)
 
 
 PAGE_RE = re.compile(r"page\s*(\d+)\s*of\s*(\d+)", re.I)
@@ -395,6 +456,8 @@ def _process_doc(db: DB, em: Emitter, run_id: str, doc: dict, sender_email, opts
             bad = failing_fields(checks)
             rr = _llm_chain(llm.reextract, text_chain, text, bad)      # same fallback chain as the first read
             cost += rr.cost_usd
+            if rr.data is None and any(llm.is_transient_error(t.get("error")) for t in rr.extra.get("tried", [])):
+                readers["reextract"] = dict(ok=False, model=rr.model, error=rr.error, tried=rr.extra.get("tried"))
             if rr.data is not None:
                 alt = rr.data.model_dump()
                 alt_checks = arithmetic(alt)

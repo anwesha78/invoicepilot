@@ -16,7 +16,7 @@ from fastapi.responses import FileResponse, HTMLResponse, JSONResponse, Streamin
 from fastapi.staticfiles import StaticFiles
 from sse_starlette.sse import EventSourceResponse
 
-from . import config, pipeline, resolve
+from . import config, mailer, pipeline, resolve
 from .db import DB
 
 app = FastAPI(title="InvoicePilot", version="1.0")
@@ -32,7 +32,7 @@ def db() -> DB:
 
 
 def _opts():
-    return pipeline.Options(today=DEMO_TODAY, send_email=config.EMAIL_MODE == "smtp")
+    return pipeline.Options(today=DEMO_TODAY, send_email=mailer.transport() != "log")
 
 
 def _publish(run_id: str, ev: dict):
@@ -285,7 +285,7 @@ def metrics_report():
 
 @app.get("/api/config")
 def cfg():
-    return dict(text_llm=config.TEXT_LLM, vision_llm=config.VISION_LLM, ocr=config.OCR_ENGINE, email_mode=config.EMAIL_MODE,
+    return dict(text_llm=config.TEXT_LLM, vision_llm=config.VISION_LLM, ocr=config.OCR_ENGINE, email_mode=mailer.transport(),
                 inbox_configured=bool(config.GMAIL_ADDRESS), tolerance=config.TOLERANCE, today=str(DEMO_TODAY))
 
 
