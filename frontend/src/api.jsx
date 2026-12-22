@@ -64,24 +64,27 @@ export const pct = (v, d = 1) => (v === null || v === undefined ? '–' : `${(v 
 export const secs = (ms) => (ms === null || ms === undefined ? '' : ms < 1000 ? `${Math.round(ms)} ms` : `${(ms / 1000).toFixed(1)} s`)
 
 // ------------------------------------------------------------------ status UI
+// decision chips (AA: white on sage 4.8:1, ink on ochre 6.4:1, ochre-deep text 4.8:1, white on oxblood 8.3:1)
 export const DECISION_STYLE = {
-  APPROVED: 'bg-emerald-100 text-emerald-800 border-emerald-300',
-  PARTIAL: 'bg-amber-100 text-amber-800 border-amber-300',
-  HOLD: 'bg-orange-100 text-orange-800 border-orange-300',
-  REJECTED: 'bg-rose-100 text-rose-800 border-rose-300',
-  SPLIT: 'bg-sky-100 text-sky-800 border-sky-300',
-  ERROR: 'bg-slate-200 text-slate-700 border-slate-300',
+  APPROVED: 'bg-sage text-white border-sage',
+  PARTIAL: 'bg-paper text-ochre-deep border-ochre',
+  HOLD: 'bg-ochre text-ink border-ochre',
+  REJECTED: 'bg-oxblood text-white border-oxblood',
+  FROZEN: 'bg-oxblood text-white border-oxblood',
+  SPLIT: 'bg-paper text-ink-70 border-ink-20',
+  ERROR: 'bg-sand text-ink border-ink-20',
 }
 
 export const SEV_STYLE = {
-  pass: 'bg-emerald-500', info: 'bg-sky-400', signal: 'bg-yellow-400', partial: 'bg-amber-500', hold: 'bg-orange-500',
-  freeze: 'bg-rose-600', reject: 'bg-rose-700',
+  pass: 'bg-sage', info: 'bg-ink-60', signal: 'bg-ochre', partial: 'bg-ochre', hold: 'bg-ochre',
+  freeze: 'bg-oxblood', reject: 'bg-oxblood',
 }
 
 export function Badge({ d, freeze }) {
-  if (!d) return <span className="text-slate-400">running…</span>
+  if (!d) return <span className="text-ink-60">running…</span>
+  const k = freeze ? 'FROZEN' : d
   return (
-    <span className={`inline-block rounded border px-2 py-0.5 text-xs font-semibold ${DECISION_STYLE[d] || 'bg-slate-100'}`}>
+    <span className={`num inline-flex items-center rounded-[5px] border px-2 py-[3px] text-[11px] font-semibold tracking-[.08em] ${DECISION_STYLE[k] || DECISION_STYLE.SPLIT}`}>
       {d}{freeze ? ' · FROZEN' : ''}
     </span>
   )
@@ -89,8 +92,8 @@ export function Badge({ d, freeze }) {
 
 export function Loading({ label = 'Loading…', className = '' }) {
   return (
-    <div role="status" aria-live="polite" className={`flex items-center gap-2 p-4 text-sm text-slate-500 ${className}`}>
-      <span className="h-3 w-3 animate-spin rounded-full border-2 border-slate-300 border-t-slate-600" aria-hidden />
+    <div role="status" aria-live="polite" className={`flex items-center gap-2 p-4 text-sm text-ink-60 ${className}`}>
+      <span className="h-3 w-3 animate-spin rounded-full border-2 border-ink-20 border-t-terracotta" aria-hidden />
       {label}
     </div>
   )
@@ -99,19 +102,19 @@ export function Loading({ label = 'Loading…', className = '' }) {
 export function ErrorBox({ error, onRetry, title = 'Something went wrong' }) {
   if (!error) return null
   return (
-    <div role="alert" className="rounded-lg border border-rose-200 bg-rose-50 p-3 text-sm text-rose-800">
+    <div role="alert" className="rounded-md border border-oxblood/30 bg-oxblood/[.04] p-3 text-sm text-oxblood">
       <b>{title}.</b> {String(error.message || error)}
-      {onRetry && <button onClick={onRetry} className="ml-2 rounded border border-rose-300 bg-white px-2 py-0.5 text-xs">Try again</button>}
+      {onRetry && <button onClick={onRetry} className="ml-2 rounded border border-oxblood/40 bg-paper px-2 py-0.5 text-xs">Try again</button>}
     </div>
   )
 }
 
 export function Empty({ title, hint, action }) {
   return (
-    <div className="rounded-lg border border-dashed bg-white p-8 text-center">
-      <div className="text-sm font-medium text-slate-700">{title}</div>
-      {hint && <div className="mx-auto mt-1 max-w-md text-xs text-slate-500">{hint}</div>}
-      {action && <div className="mt-3">{action}</div>}
+    <div className="rounded-lg border border-dashed border-ink-20 bg-paper/60 px-6 py-10 text-center">
+      <div className="font-serif text-lg text-ink">{title}</div>
+      {hint && <div className="mx-auto mt-1.5 max-w-md text-sm text-ink-60">{hint}</div>}
+      {action && <div className="mt-4 text-sm">{action}</div>}
     </div>
   )
 }
@@ -135,7 +138,7 @@ export class ErrorBoundary extends Component {
 
 // ------------------------------------------------------------------ routing (#/page/arg)
 export function useRoute() {
-  const read = () => { const [, page = 'run', arg = null] = window.location.hash.split('/'); return { page: page || 'run', arg } }
+  const read = () => { const [, page = 'home', arg = null] = window.location.hash.split('/'); return { page: page || 'home', arg } }
   const [r, setR] = useState(read)
   useEffect(() => { const h = () => setR(read()); window.addEventListener('hashchange', h); return () => window.removeEventListener('hashchange', h) }, [])
   return r

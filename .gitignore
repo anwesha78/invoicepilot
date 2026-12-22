@@ -22,3 +22,4 @@ frontend/dist/
 augraphy_cache/
 frontend/node_modules/
 data/external/
+ui-preview/

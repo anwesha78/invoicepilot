@@ -1,7 +1,74 @@
 @import "tailwindcss";
+@import "@fontsource-variable/fraunces";
+@import "@fontsource-variable/inter";
+@import "@fontsource/jetbrains-mono/400.css";
+@import "@fontsource/jetbrains-mono/600.css";
 
-/* Tailwind v4 defaults borders to currentColor; restore a light hairline everywhere */
+/* ------------------------------------------------------------------ The Ledger: tokens
+   Contrast (WCAG AA) checked: ink 15:1 on ivory; ink-60 6.3:1; terracotta-deep 5.3:1 for small text / 6.0:1 white-on;
+   terracotta itself only for large type, icons and rules (3.9:1); white on sage 4.8:1; ink on ochre 6.4:1;
+   ochre-deep 4.8:1 for PARTIAL text; white on oxblood 8.3:1. */
+@theme {
+  --color-ivory: #F6F1E7;
+  --color-sand: #EAE2D3;
+  --color-paper: #FFFFFF;
+  --color-ink: #1E1C19;
+  --color-ink-70: #4A453E;
+  --color-ink-60: #5E584F;
+  --color-ink-20: #CFC6B6;
+  --color-ink-10: #E2D9C9;
+  --color-terracotta: #C4572F;
+  --color-terracotta-deep: #A8441F;
+  --color-sage: #5B7B57;
+  --color-sage-deep: #4A6847;
+  --color-ochre: #C8962E;
+  --color-ochre-deep: #8A6414;
+  --color-oxblood: #8C2D2D;
+
+  --font-serif: "Fraunces Variable", "Fraunces", Georgia, serif;
+  --font-sans: "Inter Variable", "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --radius-sheet: 8px;
+  --shadow-sheet: 0 1px 0 rgba(30, 28, 25, .04), 0 12px 32px -12px rgba(30, 28, 25, .22), 0 2px 6px -2px rgba(30, 28, 25, .10);
+  --shadow-lift: 0 18px 40px -16px rgba(30, 28, 25, .30);
+}
+
 @layer base {
-  *, ::after, ::before, ::backdrop, ::file-selector-button { border-color: var(--color-slate-200, #e2e8f0); }
-  :focus-visible { outline: 2px solid #0f172a; outline-offset: 2px; }
+  *, ::after, ::before, ::backdrop, ::file-selector-button { border-color: var(--color-ink-10); }
+  html { background: var(--color-ivory); color: var(--color-ink); font-family: var(--font-sans); -webkit-font-smoothing: antialiased; }
+  body {
+    min-height: 100vh;
+    /* paper grain: fractal noise, very faint */
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.12 0 0 0 0 0.11 0 0 0 0 0.1 0 0 0 .055 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  }
+  h1, h2, h3 { font-family: var(--font-serif); font-optical-sizing: auto; letter-spacing: -0.01em; }
+  :focus-visible { outline: 2px solid var(--color-terracotta-deep); outline-offset: 2px; border-radius: 4px; }
+  ::selection { background: #C4572F33; }
+}
+
+@layer components {
+  .num { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+  .sheet { background: var(--color-paper); border-radius: var(--radius-sheet); box-shadow: var(--shadow-sheet); }
+  .card { background: var(--color-paper); border: 1px solid var(--color-ink-10); border-radius: 8px; }
+  .rule { border-color: var(--color-ink); }                      /* a 1px ink ledger rule */
+  .hair { border-color: color-mix(in srgb, var(--color-ink) 14%, transparent); }
+  .eyebrow { font: 600 11px/1.2 var(--font-sans); letter-spacing: .14em; text-transform: uppercase; color: var(--color-ink-60); }
+  .btn { display: inline-flex; align-items: center; gap: .5rem; border-radius: 6px; padding: .55rem 1rem; font-weight: 500; font-size: .875rem;
+         transition: background-color .15s, color .15s, box-shadow .15s, transform .15s; }
+  .btn:disabled { opacity: .45; cursor: not-allowed; }
+  .btn-primary { background: var(--color-terracotta-deep); color: #fff; }
+  .btn-primary:hover:not(:disabled) { background: #93391A; }
+  .btn-ghost { border: 1px solid var(--color-ink); color: var(--color-ink); background: transparent; }
+  .btn-ghost:hover:not(:disabled) { background: var(--color-ink); color: var(--color-ivory); }
+  .link { color: var(--color-terracotta-deep); text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+  /* ledger table: fine ink hairlines, mono right-aligned numbers */
+  .ledger { width: 100%; border-collapse: collapse; font-size: .8125rem; }
+  .ledger th { font: 600 11px/1.2 var(--font-sans); letter-spacing: .08em; text-transform: uppercase; color: var(--color-ink-60); text-align: left; padding: .5rem .5rem; border-bottom: 1px solid var(--color-ink); }
+  .ledger td { padding: .45rem .5rem; border-bottom: 1px solid color-mix(in srgb, var(--color-ink) 12%, transparent); vertical-align: top; }
+  .ledger td.n, .ledger th.n { text-align: right; font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; scroll-behavior: auto !important; }
 }

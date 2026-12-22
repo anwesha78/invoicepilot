@@ -1,37 +1,43 @@
 import { useEffect, useState } from 'react'
+import { FileUp, RotateCcw } from 'lucide-react'
 import { Async, Badge, clickable, Empty, ErrorBoundary, ErrorBox, go, money, pct, post, useAction, useApi, useRoute } from './api.jsx'
 import RunView from './RunView.jsx'
+import Home from './Home.jsx'
 
-const PAGES = [['run', 'Run'], ['dashboard', 'Dashboard'], ['review', 'Review'], ['tasks', 'Tasks & Outbox'], ['impact', 'Impact'], ['metrics', 'Metrics']]
+const PAGES = [['home', 'Home'], ['run', 'Live run'], ['dashboard', 'Dashboard'], ['review', 'Review'], ['tasks', 'Outbox & tasks'], ['impact', 'Impact'], ['metrics', 'Metrics']]
 
 export default function App() {
   const { page, arg } = useRoute()
   const [tick, setTick] = useState(0)          // bumps after a run finishes or the demo is reset -> lists reload
   const bump = () => setTick((t) => t + 1)
   return (
-    <div className="mx-auto max-w-[1600px] p-4">
-      <header className="mb-4 flex flex-wrap items-center gap-4">
-        <a href="#/run" className="mr-2">
-          <div className="text-lg font-bold">InvoicePilot</div>
-          <div className="text-xs text-slate-500">Invoice PDF → decision. AI reads; arithmetic and grounding verify; deterministic rules decide.</div>
-        </a>
-        <nav aria-label="Main" className="flex flex-wrap gap-1">
-          {PAGES.map(([k, label]) => (
-            <a key={k} href={`#/${k}`} aria-current={page === k ? 'page' : undefined}
-              className={`rounded px-3 py-1.5 text-sm ${page === k ? 'bg-slate-900 text-white' : 'bg-white hover:bg-slate-100'}`}>{label}</a>
-          ))}
-        </nav>
-        <ResetDemo onReset={() => { bump(); if (page === 'run') go('run') }} />
+    <div className="min-h-screen">
+      <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-3 focus:z-50 focus:rounded focus:bg-paper focus:px-3 focus:py-2">Skip to content</a>
+      <header className="border-b border-ink/15">
+        <div className="mx-auto flex max-w-[1440px] flex-wrap items-center gap-x-8 gap-y-3 px-6 py-4">
+          <a href="#/" className="flex items-baseline gap-2" aria-label="InvoicePilot home">
+            <span className="font-serif text-[1.45rem] font-[560] tracking-[-0.01em]">InvoicePilot</span>
+            <span className="h-1.5 w-1.5 translate-y-[-3px] rounded-full bg-terracotta" aria-hidden />
+          </a>
+          <nav aria-label="Main" className="order-3 -mx-1 flex w-full gap-1 overflow-x-auto md:order-none md:w-auto">
+            {PAGES.map(([k, label]) => (
+              <a key={k} href={`#/${k}`} aria-current={page === k ? 'page' : undefined}
+                className={`whitespace-nowrap border-b px-2 py-1.5 text-[13.5px] transition-colors ${page === k ? 'border-ink text-ink' : 'border-transparent text-ink-60 hover:text-ink'}`}>{label}</a>
+            ))}
+          </nav>
+          <ResetDemo onReset={() => { bump(); if (page === 'run') go('run') }} />
+        </div>
       </header>
-      <main>
+      <main id="main" className={page === 'home' ? '' : 'mx-auto max-w-[1440px] px-6 py-8'}>
         <ErrorBoundary resetKey={page + arg}>
+          {page === 'home' && <Home />}
           {page === 'run' && <RunPage runId={arg} onDone={bump} />}
           {page === 'dashboard' && <Dashboard tick={tick} />}
           {page === 'review' && <Review tick={tick} />}
           {page === 'tasks' && <Tasks tick={tick} />}
           {page === 'impact' && <Impact tick={tick} />}
           {page === 'metrics' && <Metrics />}
-          {!PAGES.some(([k]) => k === page) && <Empty title="Page not found" action={<a className="underline" href="#/run">Go to Run</a>} />}
+          {!PAGES.some(([k]) => k === page) && <Empty title="Page not found" action={<a className="link" href="#/">Go home</a>} />}
         </ErrorBoundary>
       </main>
     </div>
@@ -43,14 +49,14 @@ function ResetDemo({ onReset }) {
   const [confirm, setConfirm] = useState(false)
   useEffect(() => { if (a.result) { const t = setTimeout(a.clear, 4000); return () => clearTimeout(t) } }, [a.result]) // eslint-disable-line
   return (
-    <div className="ml-auto flex items-center gap-2 text-xs">
-      {a.result && <span role="status" className="text-emerald-700">Demo reset: clean snapshot restored.</span>}
-      {a.error && <span role="alert" className="text-rose-700">Reset failed: {a.error.message}</span>}
+    <div className="ml-auto flex items-center gap-2 text-[13px]">
+      {a.result && <span role="status" className="text-sage-deep">Demo reset: clean snapshot restored.</span>}
+      {a.error && <span role="alert" className="text-oxblood">Reset failed: {a.error.message}</span>}
       {confirm ? <>
-        <span>Clear all demo runs, payments, outbox and the clock?</span>
-        <button disabled={a.busy} onClick={async () => { setConfirm(false); if (await a.run(() => post('/api/demo/reset'))) onReset() }} className="rounded bg-slate-900 px-2 py-1 text-white">Yes, reset</button>
-        <button onClick={() => setConfirm(false)} className="rounded border px-2 py-1">Cancel</button>
-      </> : <button disabled={a.busy} onClick={() => setConfirm(true)} className="rounded border bg-white px-2 py-1">{a.busy ? 'Resetting…' : 'Reset demo'}</button>}
+        <span className="hidden text-ink-70 lg:inline">Clear demo runs, payments, outbox and clock?</span>
+        <button disabled={a.busy} onClick={async () => { setConfirm(false); if (await a.run(() => post('/api/demo/reset'))) onReset() }} className="btn btn-primary !px-3 !py-1.5 text-[13px]">Yes, reset</button>
+        <button onClick={() => setConfirm(false)} className="btn btn-ghost !px-3 !py-1.5 text-[13px]">Cancel</button>
+      </> : <button disabled={a.busy} onClick={() => setConfirm(true)} className="btn btn-ghost !px-3 !py-1.5 text-[13px]"><RotateCcw size={14} strokeWidth={1.5} aria-hidden />{a.busy ? 'Resetting…' : 'Reset demo'}</button>}
     </div>
   )
 }
@@ -96,42 +102,48 @@ function RunPage({ runId, onDone }) {
   const other = list.filter((c) => !GROUPS.some(([, f]) => f(c)))
   if (other.length) grouped.push(['Other', other])
   return (
-    <div className="space-y-4">
-      <div className="grid grid-cols-12 gap-4">
-        <section aria-labelledby="up-h" className="col-span-12 rounded-lg border bg-white p-3 lg:col-span-4">
-          <h2 id="up-h" className="mb-2 text-sm font-semibold">Upload an invoice</h2>
-          <label className="block text-xs text-slate-600">File (PDF, PNG or JPG, up to 25 MB)
-            <input type="file" accept={ACCEPT.join(',')} onChange={(e) => pick(e.target.files[0])} className="mt-1 block text-xs" />
-          </label>
-          {fileErr && <div role="alert" className="mt-1 text-xs text-rose-700">{fileErr}</div>}
-          <label className="mt-2 block text-xs text-slate-600">Sender email (optional, used by the look-alike domain check D2.4)
-            <input type="email" value={sender} onChange={(e) => setSender(e.target.value)} placeholder="accounts@vendor.com" className="mt-1 w-full rounded border px-2 py-1 text-xs" />
-          </label>
-          <button onClick={upload} disabled={!file || up.busy} className="mt-2 rounded bg-slate-900 px-3 py-1.5 text-xs font-medium text-white disabled:opacity-40">{up.busy ? 'Uploading…' : 'Process'}</button>
-          {up.error && <div className="mt-2"><ErrorBox error={up.error} title="Upload failed" /></div>}
+    <div className="space-y-10">
+      <header className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_340px]">
+        <section aria-labelledby="demo-h">
+          <p className="eyebrow">Live run</p>
+          <h1 id="demo-h" className="mt-2 text-[2.1rem] leading-tight">Pick an invoice and watch it get decided.</h1>
+          <p className="mt-2 max-w-2xl text-sm text-ink-60">Sixteen demo invoices, each built to trip one defence. They are separate from the evaluation set; expected outcomes are in docs/demo_script.md.</p>
+          {demo.error && <div className="mt-3"><ErrorBox error={demo.error} title="Could not start the demo" /></div>}
+          <div className="mt-5">
+            <Async q={cases} label="Loading demo cases…">{() => list.length === 0
+              ? <Empty title="No demo invoices found" hint="data/demo/files is empty on this server. Run the generator (make data) to create them." />
+              : <dl className="border-t border-ink">
+                {grouped.filter(([, cs]) => cs.length).map(([g, cs]) => (
+                  <div key={g} className="grid gap-2 border-b border-ink/10 py-2.5 sm:grid-cols-[150px_1fr]">
+                    <dt className="pt-1 text-[13px] font-medium text-ink-70">{g}</dt>
+                    <dd className="flex flex-wrap gap-1.5">
+                      {cs.map((c) => (
+                        <button key={c.case_id} disabled={!!pending} title={`${c.template} · expected ${c.expected}`} onClick={() => runDemo(c)}
+                          className="group rounded-[6px] border border-ink-10 bg-paper px-2.5 py-1 text-[13px] text-ink transition hover:-translate-y-px hover:border-ink hover:shadow-[0_6px_14px_-10px_rgba(30,28,25,.5)] disabled:opacity-50">
+                          {pending === c.case_id ? 'Starting…' : c.scenario.replace(/^(d\d(neg)?-|happy-)/, '').replace(/-/g, ' ')}<span className="num ml-1.5 text-[11px] text-ink-60">{c.format}</span></button>
+                      ))}
+                    </dd>
+                  </div>
+                ))}
+              </dl>}
+            </Async>
+          </div>
         </section>
-        <section aria-labelledby="demo-h" className="col-span-12 rounded-lg border bg-white p-3 lg:col-span-8">
-          <h2 id="demo-h" className="mb-2 text-sm font-semibold">Demo invoices <span className="font-normal text-slate-500">(separate from the evaluation set; see docs/demo_script.md)</span></h2>
-          {demo.error && <div className="mb-2"><ErrorBox error={demo.error} title="Could not start the demo" /></div>}
-          <Async q={cases} label="Loading demo cases…">{() => list.length === 0
-            ? <Empty title="No demo invoices found" hint="data/demo/files is empty on this server. Run the generator (make data) to create them." />
-            : <div className="space-y-1.5">
-              {grouped.filter(([, cs]) => cs.length).map(([g, cs]) => (
-                <div key={g} className="flex flex-wrap items-center gap-1.5">
-                  <span className="w-28 text-xs font-semibold text-slate-500">{g}</span>
-                  {cs.map((c) => (
-                    <button key={c.case_id} disabled={!!pending} title={`${c.format} · ${c.template} · expected ${c.expected}`} onClick={() => runDemo(c)}
-                      className="rounded border bg-slate-50 px-2 py-1 text-xs hover:bg-slate-100 disabled:opacity-50">
-                      {pending === c.case_id ? 'Starting…' : c.scenario.replace(/^(d\d(neg)?-|happy-)/, '')} <span className="text-slate-500">· {c.format}</span></button>
-                  ))}
-                </div>
-              ))}
-            </div>}
-          </Async>
+        <section aria-labelledby="up-h" className="card self-start p-5">
+          <h2 id="up-h" className="flex items-center gap-2 text-lg"><FileUp size={18} strokeWidth={1.5} aria-hidden /> Your own invoice</h2>
+          <label className="mt-3 block text-[13px] text-ink-70">PDF, PNG or JPG, up to 25 MB
+            <input type="file" accept={ACCEPT.join(',')} onChange={(e) => pick(e.target.files[0])} className="mt-1.5 block w-full text-[13px] file:mr-3 file:rounded-[6px] file:border file:border-ink file:bg-transparent file:px-3 file:py-1.5 file:text-[13px] file:text-ink hover:file:bg-ink hover:file:text-ivory" />
+          </label>
+          {fileErr && <div role="alert" className="mt-1 text-[13px] text-oxblood">{fileErr}</div>}
+          <label className="mt-3 block text-[13px] text-ink-70">Sender email <span className="text-ink-60">(optional; for the look-alike domain check)</span>
+            <input type="email" value={sender} onChange={(e) => setSender(e.target.value)} placeholder="accounts@vendor.com" className="mt-1.5 w-full rounded-[6px] border border-ink-20 bg-paper px-2.5 py-1.5 text-[13px] placeholder:text-ink-60" />
+          </label>
+          <button onClick={upload} disabled={!file || up.busy} className="btn btn-primary mt-4 w-full justify-center">{up.busy ? 'Uploading…' : 'Read and decide'}</button>
+          {up.error && <div className="mt-3"><ErrorBox error={up.error} title="Upload failed" /></div>}
         </section>
-      </div>
+      </header>
       {runId ? <RunView key={runId} runId={runId} onDone={onDone} />
-        : <Empty title="No invoice selected" hint="Upload an invoice or press a demo button. The run streams here stage by stage, then shows the decision, the rules behind it and the work done." />}
+        : <Empty title="No invoice selected yet" hint="Press a demo invoice or upload your own. The run streams here stage by stage, then shows the decision, the rule behind it and the work done." />}
     </div>
   )
 }

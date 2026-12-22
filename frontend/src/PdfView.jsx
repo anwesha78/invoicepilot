@@ -15,11 +15,11 @@ export default function PdfView({ url, highlight, waiting }) {
     t.promise.then(setDoc).catch((e) => { if (e?.name !== 'AbortException') setErr(String(e.message || e)) })
     return () => t.destroy()
   }, [url])
-  if (!url) return <div className="p-6 text-sm text-slate-500">{waiting ? 'The document preview appears once the file has been read.' : 'No document to preview.'}</div>
-  if (err) return <div role="alert" className="p-6 text-sm text-slate-600">Preview unavailable: {err.includes('404') || err.includes('Missing') ? 'this file could not be rendered (corrupt, password-protected or not a PDF).' : err}</div>
-  if (!doc) return <div role="status" className="p-6 text-sm text-slate-500">Loading the document…</div>
+  if (!url) return <div className="p-10 text-center text-sm text-ink-60">{waiting ? 'The document preview appears once the file has been read.' : 'No document to preview.'}</div>
+  if (err) return <div role="alert" className="p-10 text-center text-sm text-ink-70">Preview unavailable: {err.includes('404') || err.includes('Missing') ? 'this file could not be rendered (corrupt, password-protected or not a PDF).' : err}</div>
+  if (!doc) return <div role="status" className="p-10 text-center text-sm text-ink-60">Loading the document…</div>
   return (
-    <div className="space-y-3">
+    <div className="divide-y divide-ink/10">
       {Array.from({ length: doc.numPages }, (_, i) => (
         <Page key={i} doc={doc} n={i + 1} hl={highlight && highlight.page === i + 1 ? highlight : null} />
       ))}
@@ -51,16 +51,16 @@ function Page({ doc, n, hl }) {
   }, [doc, n])
   useEffect(() => { if (hl && box.current) box.current.scrollIntoView({ behavior: 'smooth', block: 'center' }) }, [hl])
   return (
-    <div className="relative rounded border border-slate-200 bg-white shadow-sm">
+    <div className="relative bg-paper">
       <canvas ref={canvas} role="img" aria-label={`Page ${n} of the invoice`} />
       {hl && hl.bbox && size && (
-        <div ref={box} className="pointer-events-none absolute rounded-sm border-2 border-fuchsia-600 bg-fuchsia-400/20"
+        <div ref={box} data-hl className="pointer-events-none absolute rounded-[3px] border-2 border-terracotta bg-terracotta/15"
           style={{ left: `${hl.bbox[0] * 100 - 0.4}%`, top: `${hl.bbox[1] * 100 - 0.4}%`,
                    width: `${(hl.bbox[2] - hl.bbox[0]) * 100 + 0.8}%`, height: `${(hl.bbox[3] - hl.bbox[1]) * 100 + 0.8}%` }}>
-          <span className="absolute -top-5 left-0 whitespace-nowrap rounded bg-fuchsia-600 px-1 text-[10px] text-white">{hl.label}</span>
+          <span className="num absolute -top-5 left-0 whitespace-nowrap rounded-[3px] bg-terracotta-deep px-1.5 text-[10px] text-white">{hl.label}</span>
         </div>
       )}
-      <div className="absolute right-2 top-2 rounded bg-slate-800/60 px-1.5 text-[10px] text-white">p{n}</div>
+      <div className="num absolute bottom-2 right-3 text-[10px] text-ink-60">p. {n}</div>
     </div>
   )
 }
