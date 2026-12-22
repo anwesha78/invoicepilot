@@ -1,0 +1,323 @@
+{
+ "case_id": "test-063-d1neg-same-amount-other-vendor",
+ "split": "test",
+ "gt": {
+  "case_id": "test-063-d1neg-same-amount-other-vendor",
+  "split": "test",
+  "scenario": "d1neg-same-amount-other-vendor",
+  "template": "gst_tax",
+  "template_seen": true,
+  "format": "born_digital",
+  "file": "test-063-d1neg-same-amount-other-vendor.pdf",
+  "file_type": "pdf",
+  "currency": "INR",
+  "vendor_id": "T18",
+  "sender_email": "accounts@ellorafasteners.co.in",
+  "defences": [
+   "D1"
+  ],
+  "defects": [],
+  "hard_negative": true,
+  "expected": {
+   "decision": "APPROVED",
+   "doc_type": "invoice",
+   "rule_ids": [],
+   "autofills": [],
+   "corrections": [],
+   "vendor_request": [],
+   "children": [],
+   "payable": null
+  },
+  "fields": {
+   "document_type": "invoice",
+   "vendor_name": "Ellora Fasteners Pvt Ltd",
+   "vendor_tax_id": "06EEDCK4843Y1Z9",
+   "invoice_number": "EFP/26-27/1728",
+   "invoice_date": "2026-12-18",
+   "due_date": null,
+   "payment_terms": "Net 45",
+   "po_number": "PO-50122",
+   "currency": "INR",
+   "billing_period": null,
+   "line_items": [
+    {
+     "item_code": "EFP-TR10",
+     "description": "Threaded rod M10 x 1 m",
+     "quantity": 50.0,
+     "unit_price": 184,
+     "amount": 9200.0
+    },
+    {
+     "item_code": "EFP-WS12",
+     "description": "Flat washer 12 mm (box of 200)",
+     "quantity": 100.0,
+     "unit_price": 413,
+     "amount": 41300.0
+    },
+    {
+     "item_code": "EFP-SS08",
+     "description": "Socket head cap screw M8 x 30 (box of 100)",
+     "quantity": 12.0,
+     "unit_price": 1148,
+     "amount": 13776.0
+    }
+   ],
+   "extra_charges": [],
+   "subtotal": 64276.0,
+   "tax_rate": 18.0,
+   "tax_amount": 11569.68,
+   "total": 75845.68,
+   "amount_in_words": "Rupees Seventy-Five Thousand Eight Hundred Forty-Five and Sixty-Eight Paise Only",
+   "prices_include_tax": false,
+   "bank": {
+    "account_holder": "Ellora Fasteners Pvt Ltd",
+    "account_number": "95234834977836",
+    "ifsc": "SBIN0511729",
+    "swift": "SBININBB",
+    "bank_name": "State Bank of India"
+   }
+  },
+  "truth": {
+   "subtotal": 64276.0,
+   "tax_amount": 11569.68,
+   "total": 75845.68,
+   "vendor_id": "T18",
+   "po_id": "PO-50122",
+   "invoice_number": "EFP/26-27/1728"
+  },
+  "preconditions": [],
+  "damage": {},
+  "note": "",
+  "extra": {},
+  "original": null
+ },
+ "ok": true,
+ "decision": "APPROVED",
+ "reason": "All checks passed: duplicates (D1), bank (D2), 3-way match (D3) and data quality (D4). Work completed automatically: D4.6.",
+ "kind": "STRAIGHT_THROUGH",
+ "rules": [],
+ "ext": {
+  "document_type": "invoice",
+  "vendor_name": "Ellora Fasteners Pvt Ltd",
+  "vendor_tax_id": "06EEDCK4843Y1Z9",
+  "vendor_address": "91, Sector 63, Faridabad 398939, Haryana",
+  "invoice_number": "EFP/26-27/1728",
+  "invoice_date": "2026-12-18",
+  "due_date": "2027-02-01",
+  "payment_terms": "Net 45",
+  "po_number": "PO-50122",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "EFP-TR10",
+    "description": "Threaded rod M10 x 1 m",
+    "quantity": 50.0,
+    "unit_price": 184.0,
+    "amount": 9200.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "EFP-WS12",
+    "description": "Flat washer 12 mm (box of 200)",
+    "quantity": 100.0,
+    "unit_price": 413.0,
+    "amount": 41300.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "EFP-SS08",
+    "description": "Socket head cap screw M8 x 30 (box of 100)",
+    "quantity": 12.0,
+    "unit_price": 1148.0,
+    "amount": 13776.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 64276.0,
+  "tax_rate": 18.0,
+  "tax_amount": 11569.68,
+  "tax_breakdown": [
+   {
+    "rate": 18.0,
+    "taxable": 64276.0,
+    "tax": 11569.68
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 75845.68,
+  "amount_in_words": "Rupees Seventy-Five Thousand Eight Hundred Forty-Five and Sixty-Eight Paise Only",
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Ellora Fasteners Pvt Ltd",
+   "account_number": "95234834977836",
+   "ifsc": "SBIN0511729",
+   "swift": "SBININBB",
+   "bank_name": "State Bank of India"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "ext_read": {
+  "document_type": "invoice",
+  "vendor_name": "Ellora Fasteners Pvt Ltd",
+  "vendor_tax_id": "06EEDCK4843Y1Z9",
+  "vendor_address": "91, Sector 63, Faridabad 398939, Haryana",
+  "invoice_number": "EFP/26-27/1728",
+  "invoice_date": "2026-12-18",
+  "due_date": null,
+  "payment_terms": "Net 45",
+  "po_number": "PO-50122",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "EFP-TR10",
+    "description": "Threaded rod M10 x 1 m",
+    "quantity": 50.0,
+    "unit_price": 184.0,
+    "amount": 9200.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "EFP-WS12",
+    "description": "Flat washer 12 mm (box of 200)",
+    "quantity": 100.0,
+    "unit_price": 413.0,
+    "amount": 41300.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "EFP-SS08",
+    "description": "Socket head cap screw M8 x 30 (box of 100)",
+    "quantity": 12.0,
+    "unit_price": 1148.0,
+    "amount": 13776.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 64276.0,
+  "tax_rate": 18.0,
+  "tax_amount": 11569.68,
+  "tax_breakdown": [
+   {
+    "rate": 18.0,
+    "taxable": 64276.0,
+    "tax": 11569.68
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 75845.68,
+  "amount_in_words": "Rupees Seventy-Five Thousand Eight Hundred Forty-Five and Sixty-Eight Paise Only",
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Ellora Fasteners Pvt Ltd",
+   "account_number": "95234834977836",
+   "ifsc": "SBIN0511729",
+   "swift": "SBININBB",
+   "bank_name": "State Bank of India"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "fills": [
+  {
+   "field": "due_date",
+   "value": "2027-02-01",
+   "source": "terms",
+   "how": "invoice date + 'Net 45'"
+  }
+ ],
+ "corrections": [],
+ "missing": [],
+ "timings": {
+  "intake": 1.2,
+  "read": 28.3,
+  "extract": 8327.1,
+  "verify": 30.0,
+  "match": 10.3,
+  "D0": 1.3,
+  "D1": 6.5,
+  "D2": 4.4,
+  "D3": 1.0,
+  "D4": 1.0,
+  "decide": 0.9,
+  "resolve": 15.0,
+  "total": 8476.7,
+  "complete": 8476.7
+ },
+ "cost_usd": 0.0004238,
+ "cached": false,
+ "readers": {
+  "text": {
+   "ok": true,
+   "model": "gemini:gemini-3.1-flash-lite",
+   "ms": 3818,
+   "cached": false,
+   "error": null,
+   "tried": [
+    {
+     "model": "groq:openai/gpt-oss-120b",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: groq:openai/gpt-oss-120b rate-limited until 20:09"
+    },
+    {
+     "model": "gemini:gemini-3.1-flash-lite",
+     "ok": true,
+     "ms": 3818,
+     "cached": false,
+     "error": null
+    }
+   ],
+   "engine": null
+  }
+ },
+ "quality": {
+  "kind": "text"
+ },
+ "vendor_id": "T18",
+ "po_id": "PO-50122",
+ "po_source": "invoice",
+ "internal_ref": null,
+ "payable": 75845.68,
+ "children": null,
+ "audit": [
+  {
+   "event": "intake",
+   "data": "{\"filename\": \"test-063-d1neg-same-amount-other-vendor.pdf\", \"sha256\": \"203f18696c4fa2eba3ff3e215c853df9291ac44f5d18e1d6f52ede95a8be8086\", \"sender\": \"accounts@ellorafasteners.co.in\", \"bytes\": 3281}"
+  },
+  {
+   "event": "decision",
+   "data": "{\"decision\": \"APPROVED\", \"reason\": \"All checks passed: duplicates (D1), bank (D2), 3-way match (D3) and data quality (D4). Work completed automatically: D4.6.\", \"failed\": []}"
+  },
+  {
+   "event": "resolved",
+   "data": "{\"decision\": \"APPROVED\", \"payments\": [\"PAY-00001\"], \"notifications\": [], \"tasks\": []}"
+  }
+ ],
+ "notifications": [],
+ "tasks": [],
+ "wall_s": 8.48
+}

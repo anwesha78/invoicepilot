@@ -1,0 +1,344 @@
+{
+ "case_id": "test-120-d3-line-errors-cancel-out",
+ "split": "test",
+ "gt": {
+  "case_id": "test-120-d3-line-errors-cancel-out",
+  "split": "test",
+  "scenario": "d3-line-errors-cancel-out",
+  "template": "letterhead",
+  "template_seen": false,
+  "format": "born_digital",
+  "file": "test-120-d3-line-errors-cancel-out.pdf",
+  "file_type": "pdf",
+  "currency": "INR",
+  "vendor_id": "T17",
+  "sender_email": "accounts@prithviprinting.com",
+  "defences": [
+   "D3"
+  ],
+  "defects": [],
+  "hard_negative": false,
+  "expected": {
+   "decision": "PARTIAL",
+   "doc_type": "invoice",
+   "rule_ids": [
+    "D3.3"
+   ],
+   "autofills": [],
+   "corrections": [],
+   "vendor_request": [],
+   "children": [],
+   "payable": null
+  },
+  "fields": {
+   "document_type": "invoice",
+   "vendor_name": "Prithvi Printing Pvt Ltd",
+   "vendor_tax_id": "06PSRCG1411G1ZE",
+   "invoice_number": "PPP1249",
+   "invoice_date": "2026-12-17",
+   "due_date": null,
+   "payment_terms": "Net 45",
+   "po_number": "PO-50225",
+   "currency": "INR",
+   "billing_period": null,
+   "line_items": [
+    {
+     "item_code": "PPP-BRO8",
+     "description": "Product brochure A4 8-page (per 100)",
+     "quantity": 10,
+     "unit_price": 2949.1,
+     "amount": 29491.0
+    },
+    {
+     "item_code": "PPP-LBL4",
+     "description": "Thermal labels 100x150 (roll of 500)",
+     "quantity": 40,
+     "unit_price": 405.98,
+     "amount": 16239.2
+    }
+   ],
+   "extra_charges": [],
+   "subtotal": 45730.2,
+   "tax_rate": 12.0,
+   "tax_amount": 5487.62,
+   "total": 51217.82,
+   "amount_in_words": "Rupees Fifty-One Thousand Two Hundred Seventeen and Eighty-Two Paise Only",
+   "prices_include_tax": false,
+   "bank": {
+    "account_holder": "Prithvi Printing Pvt Ltd",
+    "account_number": "69411449822636",
+    "ifsc": "CNRB0223674",
+    "swift": "CNRBINBB",
+    "bank_name": "Canara Bank"
+   }
+  },
+  "truth": {
+   "subtotal": 45730.2,
+   "tax_amount": 5487.62,
+   "total": 51217.82,
+   "vendor_id": "T17",
+   "po_id": "PO-50225",
+   "invoice_number": "PPP1249"
+  },
+  "preconditions": [],
+  "damage": {},
+  "note": "total matches PO but line 1 is +10%, line 2 under-priced",
+  "extra": {},
+  "original": null
+ },
+ "ok": true,
+ "decision": "PARTIAL",
+ "reason": "Pay INR 48,215.10 for received, correctly priced lines; hold INR 3,002.72: D3.3 Line 1 (PPP-BRO8): unit price 2,949.10 vs PO 2,681.00 (+2,681.00 > tolerance 500.00). Paying PO price.",
+ "kind": "PARTIAL",
+ "rules": [
+  {
+   "rule_id": "D3.3",
+   "defence": "D3",
+   "name": "Unit price vs PO",
+   "passed": false,
+   "severity": "partial",
+   "message": "Line 1 (PPP-BRO8): unit price 2,949.10 vs PO 2,681.00 (+2,681.00 > tolerance 500.00). Paying PO price.",
+   "evidence": {
+    "issues": [
+     {
+      "line": 1,
+      "item": "PPP-BRO8",
+      "invoice_price": 2949.1,
+      "po_price": 2681.0,
+      "delta": 2681.0,
+      "allowed": 500.0
+     }
+    ],
+    "tolerance": {
+     "pct": 0.02,
+     "abs": 500.0
+    }
+   },
+   "weight": 0.0,
+   "na": false
+  }
+ ],
+ "ext": {
+  "document_type": "invoice",
+  "vendor_name": "Prithvi Printing Pvt Ltd",
+  "vendor_tax_id": "06PSRCG1411G1ZE",
+  "vendor_address": "39, Udyog Vihar Phase IV, Faridabad 435651, Haryana",
+  "invoice_number": "PPP1249",
+  "invoice_date": "2026-12-17",
+  "due_date": "2027-01-31",
+  "payment_terms": "Net 45",
+  "po_number": "PO-50225",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "PPP-BRO8",
+    "description": "Product brochure A4 8-page (per 100)",
+    "quantity": 10.0,
+    "unit_price": 2949.1,
+    "amount": 29491.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "PPP-LBL4",
+    "description": "Thermal labels 100x150 (roll of 500)",
+    "quantity": 40.0,
+    "unit_price": 405.98,
+    "amount": 16239.2,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 45730.2,
+  "tax_rate": 12.0,
+  "tax_amount": 5487.62,
+  "tax_breakdown": [
+   {
+    "rate": 12.0,
+    "taxable": 45730.2,
+    "tax": 5487.62
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 51217.82,
+  "amount_in_words": "Rupees Fifty-One Thousand Two Hundred Seventeen and Eighty-Two Paise Only",
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Prithvi Printing Pvt Ltd",
+   "account_number": "69411449822636",
+   "ifsc": "CNRB0223674",
+   "swift": "CNRBINBB",
+   "bank_name": "Canara Bank"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "ext_read": {
+  "document_type": "invoice",
+  "vendor_name": "Prithvi Printing Pvt Ltd",
+  "vendor_tax_id": "06PSRCG1411G1ZE",
+  "vendor_address": "39, Udyog Vihar Phase IV, Faridabad 435651, Haryana",
+  "invoice_number": "PPP1249",
+  "invoice_date": "2026-12-17",
+  "due_date": null,
+  "payment_terms": "Net 45",
+  "po_number": "PO-50225",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "PPP-BRO8",
+    "description": "Product brochure A4 8-page (per 100)",
+    "quantity": 10.0,
+    "unit_price": 2949.1,
+    "amount": 29491.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "PPP-LBL4",
+    "description": "Thermal labels 100x150 (roll of 500)",
+    "quantity": 40.0,
+    "unit_price": 405.98,
+    "amount": 16239.2,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 45730.2,
+  "tax_rate": 12.0,
+  "tax_amount": 5487.62,
+  "tax_breakdown": [
+   {
+    "rate": 12.0,
+    "taxable": 45730.2,
+    "tax": 5487.62
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 51217.82,
+  "amount_in_words": "Rupees Fifty-One Thousand Two Hundred Seventeen and Eighty-Two Paise Only",
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Prithvi Printing Pvt Ltd",
+   "account_number": "69411449822636",
+   "ifsc": "CNRB0223674",
+   "swift": "CNRBINBB",
+   "bank_name": "Canara Bank"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "fills": [
+  {
+   "field": "due_date",
+   "value": "2027-01-31",
+   "source": "terms",
+   "how": "invoice date + 'Net 45'"
+  }
+ ],
+ "corrections": [],
+ "missing": [],
+ "timings": {
+  "intake": 0.8,
+  "read": 15.4,
+  "extract": 16309.1,
+  "verify": 16.8,
+  "match": 9.0,
+  "D0": 1.1,
+  "D1": 7.1,
+  "D2": 2.4,
+  "D3": 1.2,
+  "D4": 1.4,
+  "decide": 1.2,
+  "resolve": 24.5,
+  "total": 16441.3,
+  "complete": 16441.3
+ },
+ "cost_usd": 0.00037030000000000006,
+ "cached": false,
+ "readers": {
+  "text": {
+   "ok": true,
+   "model": "gemini:gemini-3.1-flash-lite",
+   "ms": 9408,
+   "cached": false,
+   "error": null,
+   "tried": [
+    {
+     "model": "groq:openai/gpt-oss-120b",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: groq:openai/gpt-oss-120b rate-limited until 20:09"
+    },
+    {
+     "model": "gemini:gemini-3.1-flash-lite",
+     "ok": true,
+     "ms": 9408,
+     "cached": false,
+     "error": null
+    }
+   ],
+   "engine": null
+  }
+ },
+ "quality": {
+  "kind": "text"
+ },
+ "vendor_id": "T17",
+ "po_id": "PO-50225",
+ "po_source": "invoice",
+ "internal_ref": null,
+ "payable": 48215.1,
+ "children": null,
+ "audit": [
+  {
+   "event": "intake",
+   "data": "{\"filename\": \"test-120-d3-line-errors-cancel-out.pdf\", \"sha256\": \"37f5baa18c28b0d1b4809debceacac908c05b02a4fe5a76ec074e18d23bf5b14\", \"sender\": \"accounts@prithviprinting.com\", \"bytes\": 3342}"
+  },
+  {
+   "event": "decision",
+   "data": "{\"decision\": \"PARTIAL\", \"reason\": \"Pay INR 48,215.10 for received, correctly priced lines; hold INR 3,002.72: D3.3 Line 1 (PPP-BRO8): unit price 2,949.10 vs PO 2,681.00 (+2,681.00 > tolerance 500.00). Paying PO price.\", \"failed\": [\"D3.3\"]}"
+  },
+  {
+   "event": "resolved",
+   "data": "{\"decision\": \"PARTIAL\", \"payments\": [\"PAY-00001\"], \"notifications\": [\"N-00001\", \"N-00002\"], \"tasks\": []}"
+  }
+ ],
+ "notifications": [
+  {
+   "kind": "credit_note_request",
+   "to_role": "vendor",
+   "to_email": "meowyadav2+vendor.t17@gmail.com",
+   "subject": "Credit note request: invoice PPP1249",
+   "status": "logged"
+  },
+  {
+   "kind": "po_owner_note",
+   "to_role": "po_owner",
+   "to_email": "meowyadav2+po.farhan@gmail.com",
+   "subject": "PO PO-50225 is 94% consumed",
+   "status": "logged"
+  }
+ ],
+ "tasks": [],
+ "wall_s": 16.45
+}

@@ -1,0 +1,334 @@
+{
+ "case_id": "test-169-combo-unknown-vendor",
+ "split": "test",
+ "gt": {
+  "case_id": "test-169-combo-unknown-vendor",
+  "split": "test",
+  "scenario": "combo-unknown-vendor",
+  "template": "gst_tax",
+  "template_seen": true,
+  "format": "born_digital",
+  "file": "test-169-combo-unknown-vendor.pdf",
+  "file_type": "pdf",
+  "currency": "INR",
+  "vendor_id": "UNKNOWN-test-0",
+  "sender_email": "accounts@sharavatiofficesupplie.co.in",
+  "defences": [
+   "D4"
+  ],
+  "defects": [],
+  "hard_negative": false,
+  "expected": {
+   "decision": "HOLD",
+   "doc_type": "invoice",
+   "rule_ids": [
+    "D4.6"
+   ],
+   "autofills": [],
+   "corrections": [],
+   "vendor_request": [],
+   "children": [],
+   "payable": null
+  },
+  "fields": {
+   "document_type": "invoice",
+   "vendor_name": "Sharavati Office Supplies Industries",
+   "vendor_tax_id": "33SQHCR5940B1Z9",
+   "invoice_number": "SOS-1331",
+   "invoice_date": "2026-12-20",
+   "due_date": null,
+   "payment_terms": "Net 30",
+   "po_number": null,
+   "currency": "INR",
+   "billing_period": null,
+   "line_items": [
+    {
+     "item_code": "SOS-WBM4",
+     "description": "Whiteboard marker set of 4",
+     "quantity": 10,
+     "unit_price": 184,
+     "amount": 1840
+    },
+    {
+     "item_code": "SOS-CALC",
+     "description": "Calculator 12-digit desktop",
+     "quantity": 10,
+     "unit_price": 502,
+     "amount": 5020
+    }
+   ],
+   "extra_charges": [],
+   "subtotal": 6860.0,
+   "tax_rate": 18.0,
+   "tax_amount": 1234.8,
+   "total": 8094.8,
+   "amount_in_words": "Rupees Eight Thousand Ninety-Four and Eighty Paise Only",
+   "prices_include_tax": false,
+   "bank": {
+    "account_holder": "Sharavati Office Supplies Industries",
+    "account_number": "33864128299094",
+    "ifsc": "IDFB0358817",
+    "swift": "IDFBINBB",
+    "bank_name": "IDFC First Bank"
+   }
+  },
+  "truth": {
+   "subtotal": 6860.0,
+   "tax_amount": 1234.8,
+   "total": 8094.8,
+   "vendor_id": "UNKNOWN-test-0",
+   "po_id": null,
+   "invoice_number": "SOS-1331"
+  },
+  "preconditions": [],
+  "damage": {},
+  "note": "vendor not in master",
+  "extra": {},
+  "original": null
+ },
+ "ok": true,
+ "decision": "HOLD",
+ "reason": "Needs human review: D4.6 Vendor not found in vendor master ('Sharavati Office Supplies Industries'); cannot verify bank or tax ID.; D4.7 No PO printed and no unique match.",
+ "kind": "HUMAN_REVIEW",
+ "rules": [
+  {
+   "rule_id": "D4.6",
+   "defence": "D4",
+   "name": "Fill / correct",
+   "passed": false,
+   "severity": "hold",
+   "message": "Vendor not found in vendor master ('Sharavati Office Supplies Industries'); cannot verify bank or tax ID.",
+   "evidence": {
+    "vendor_match": {
+     "tax_id": "33SQHCR5940B1Z9",
+     "tax_match": null,
+     "name": "Sharavati Office Supplies Industries",
+     "name_match": "T06",
+     "name_score": 81.1,
+     "runner_up": 50.0,
+     "method": "none"
+    }
+   },
+   "weight": 0.0,
+   "na": false
+  },
+  {
+   "rule_id": "D4.7",
+   "defence": "D4",
+   "name": "PO",
+   "passed": false,
+   "severity": "hold",
+   "message": "No PO printed and no unique match.",
+   "evidence": {},
+   "weight": 0.0,
+   "na": false
+  }
+ ],
+ "ext": {
+  "document_type": "invoice",
+  "vendor_name": "Sharavati Office Supplies Industries",
+  "vendor_tax_id": "33SQHCR5940B1Z9",
+  "vendor_address": "162, GIDC Estate, Chennai 197910, Tamil Nadu",
+  "invoice_number": "SOS-1331",
+  "invoice_date": "2026-12-20",
+  "due_date": null,
+  "payment_terms": "Net 30",
+  "po_number": null,
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "SOS-WBM4",
+    "description": "Whiteboard marker set of 4",
+    "quantity": 10.0,
+    "unit_price": 184.0,
+    "amount": 1840.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "SOS-CALC",
+    "description": "Calculator 12-digit desktop",
+    "quantity": 10.0,
+    "unit_price": 502.0,
+    "amount": 5020.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 6860.0,
+  "tax_rate": 18.0,
+  "tax_amount": 1234.8,
+  "tax_breakdown": [
+   {
+    "rate": 18.0,
+    "taxable": 6860.0,
+    "tax": 1234.8
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 8094.8,
+  "amount_in_words": "Rupees Eight Thousand Ninety-Four and Eighty Paise Only",
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Sharavati Office Supplies Industries",
+   "account_number": "33864128299094",
+   "ifsc": "IDFB0358817",
+   "swift": "IDFBINBB",
+   "bank_name": "IDFC First Bank"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "ext_read": {
+  "document_type": "invoice",
+  "vendor_name": "Sharavati Office Supplies Industries",
+  "vendor_tax_id": "33SQHCR5940B1Z9",
+  "vendor_address": "162, GIDC Estate, Chennai 197910, Tamil Nadu",
+  "invoice_number": "SOS-1331",
+  "invoice_date": "2026-12-20",
+  "due_date": null,
+  "payment_terms": "Net 30",
+  "po_number": null,
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "SOS-WBM4",
+    "description": "Whiteboard marker set of 4",
+    "quantity": 10.0,
+    "unit_price": 184.0,
+    "amount": 1840.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "SOS-CALC",
+    "description": "Calculator 12-digit desktop",
+    "quantity": 10.0,
+    "unit_price": 502.0,
+    "amount": 5020.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 6860.0,
+  "tax_rate": 18.0,
+  "tax_amount": 1234.8,
+  "tax_breakdown": [
+   {
+    "rate": 18.0,
+    "taxable": 6860.0,
+    "tax": 1234.8
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 8094.8,
+  "amount_in_words": "Rupees Eight Thousand Ninety-Four and Eighty Paise Only",
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Sharavati Office Supplies Industries",
+   "account_number": "33864128299094",
+   "ifsc": "IDFB0358817",
+   "swift": "IDFBINBB",
+   "bank_name": "IDFC First Bank"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "fills": [],
+ "corrections": [],
+ "missing": [],
+ "timings": {
+  "intake": 0.7,
+  "read": 15.5,
+  "extract": 5752.0,
+  "verify": 26.4,
+  "match": 4.2,
+  "D0": 1.2,
+  "D1": 6.3,
+  "D2": 1.0,
+  "D3": 1.1,
+  "D4": 1.0,
+  "decide": 1.0,
+  "resolve": 5.3,
+  "total": 5863.2,
+  "complete": 5863.2
+ },
+ "cost_usd": 0.0003629,
+ "cached": false,
+ "readers": {
+  "text": {
+   "ok": true,
+   "model": "gemini:gemini-3.1-flash-lite",
+   "ms": 2178,
+   "cached": false,
+   "error": null,
+   "tried": [
+    {
+     "model": "groq:openai/gpt-oss-120b",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: groq:openai/gpt-oss-120b rate-limited until 20:09"
+    },
+    {
+     "model": "gemini:gemini-3.1-flash-lite",
+     "ok": true,
+     "ms": 2178,
+     "cached": false,
+     "error": null
+    }
+   ],
+   "engine": null
+  }
+ },
+ "quality": {
+  "kind": "text"
+ },
+ "vendor_id": null,
+ "po_id": null,
+ "po_source": "none",
+ "internal_ref": null,
+ "payable": null,
+ "children": null,
+ "audit": [
+  {
+   "event": "intake",
+   "data": "{\"filename\": \"test-169-combo-unknown-vendor.pdf\", \"sha256\": \"8cef96b05bdcba324cf70cd860cf9702db44984726f788eb6a766bbb5ddd4ab4\", \"sender\": \"accounts@sharavatiofficesupplie.co.in\", \"bytes\": 3093}"
+  },
+  {
+   "event": "decision",
+   "data": "{\"decision\": \"HOLD\", \"reason\": \"Needs human review: D4.6 Vendor not found in vendor master ('Sharavati Office Supplies Industries'); cannot verify bank or tax ID.; D4.7 No PO printed and no unique match.\", \"failed\": [\"D4.6\", \"D4.7\"]}"
+  },
+  {
+   "event": "resolved",
+   "data": "{\"decision\": \"HOLD\", \"payments\": [], \"notifications\": [], \"tasks\": [\"T-00001\"]}"
+  }
+ ],
+ "notifications": [],
+ "tasks": [
+  {
+   "type": "scan_review",
+   "title": "Review SOS-1331: Needs human review: D4.6 Vendor not found in vendor master ('Sharavati Office Supplies Industries'); cannot verify bank or tax ID.; D4.7 No ",
+   "assignee_role": "ap"
+  }
+ ],
+ "wall_s": 5.87
+}

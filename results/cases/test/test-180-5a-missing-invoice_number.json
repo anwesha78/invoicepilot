@@ -1,0 +1,399 @@
+{
+ "case_id": "test-180-5a-missing-invoice_number",
+ "split": "test",
+ "gt": {
+  "case_id": "test-180-5a-missing-invoice_number",
+  "split": "test",
+  "scenario": "5a-missing-invoice_number",
+  "template": "letterhead",
+  "template_seen": false,
+  "format": "scan300",
+  "file": "test-180-5a-missing-invoice_number.pdf",
+  "file_type": "pdf",
+  "currency": "INR",
+  "vendor_id": "T17",
+  "sender_email": "accounts@prithviprinting.com",
+  "defences": [
+   "D4"
+  ],
+  "defects": [
+   "5a"
+  ],
+  "hard_negative": false,
+  "expected": {
+   "decision": "HOLD",
+   "doc_type": "invoice",
+   "rule_ids": [
+    "D4.6"
+   ],
+   "autofills": [],
+   "corrections": [],
+   "vendor_request": [
+    "invoice_number"
+   ],
+   "children": [],
+   "payable": null
+  },
+  "fields": {
+   "document_type": "invoice",
+   "vendor_name": "Prithvi Printing Pvt Ltd",
+   "vendor_tax_id": "06PSRCG1411G1ZE",
+   "invoice_number": null,
+   "invoice_date": "2026-12-20",
+   "due_date": null,
+   "payment_terms": "Net 45",
+   "po_number": "PO-50354",
+   "currency": "INR",
+   "billing_period": null,
+   "line_items": [
+    {
+     "item_code": "PPP-VCRD",
+     "description": "Visiting cards 350 gsm (box of 100)",
+     "quantity": 40.0,
+     "unit_price": 404,
+     "amount": 16160.0
+    },
+    {
+     "item_code": "PPP-LBL4",
+     "description": "Thermal labels 100x150 (roll of 500)",
+     "quantity": 40.0,
+     "unit_price": 473,
+     "amount": 18920.0
+    }
+   ],
+   "extra_charges": [],
+   "subtotal": 35080.0,
+   "tax_rate": 12.0,
+   "tax_amount": 4209.6,
+   "total": 39289.6,
+   "amount_in_words": "Rupees Thirty-Nine Thousand Two Hundred Eighty-Nine and Sixty Paise Only",
+   "prices_include_tax": false,
+   "bank": {
+    "account_holder": "Prithvi Printing Pvt Ltd",
+    "account_number": "69411449822636",
+    "ifsc": "CNRB0223674",
+    "swift": "CNRBINBB",
+    "bank_name": "Canara Bank"
+   }
+  },
+  "truth": {
+   "subtotal": 35080.0,
+   "tax_amount": 4209.6,
+   "total": 39289.6,
+   "vendor_id": "T17",
+   "po_id": "PO-50354",
+   "invoice_number": "INV-01255"
+  },
+  "preconditions": [],
+  "damage": {},
+  "note": "",
+  "extra": {},
+  "original": null
+ },
+ "ok": true,
+ "decision": "HOLD",
+ "reason": "Needs human review: D4.6 Cannot fill from trusted data: invoice_number (not printed). Vendor request sent; internal ref IP-INT-00001.",
+ "kind": "HUMAN_REVIEW",
+ "rules": [
+  {
+   "rule_id": "D4.6",
+   "defence": "D4",
+   "name": "Fill / correct",
+   "passed": false,
+   "severity": "hold",
+   "message": "Cannot fill from trusted data: invoice_number (not printed). Vendor request sent; internal ref IP-INT-00001.",
+   "evidence": {
+    "missing": [
+     {
+      "field": "invoice_number",
+      "why": "not printed"
+     }
+    ],
+    "fills": [
+     {
+      "field": "due_date",
+      "value": "2027-02-03",
+      "source": "terms",
+      "how": "invoice date + 'Net45'"
+     }
+    ],
+    "corrections": [
+     {
+      "field": "bank.account_number",
+      "from": "69411 1449822636",
+      "to": "69411449822636",
+      "why": "readers disagreed by <=2 characters; one reads exactly the verified master value"
+     }
+    ]
+   },
+   "weight": 0.0,
+   "na": false
+  }
+ ],
+ "ext": {
+  "document_type": "invoice",
+  "vendor_name": "Prithvi Printing Pvt Ltd",
+  "vendor_tax_id": "06PSRCG1411G1ZE",
+  "vendor_address": "39, Udyog Vihar Phase IV, Faridabad 435651, Haryana",
+  "invoice_number": null,
+  "invoice_date": "2026-12-20",
+  "due_date": "2027-02-03",
+  "payment_terms": "Net45",
+  "po_number": "PO-50354",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "PPP-VCRD",
+    "description": "Visiting cards 350 gsm (box of 100)",
+    "quantity": 40.0,
+    "unit_price": 404.0,
+    "amount": 16160.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "PPP-LBL4",
+    "description": "Thermal labels 100x150 (roll of 500)",
+    "quantity": 40.0,
+    "unit_price": 473.0,
+    "amount": 18920.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 35080.0,
+  "tax_rate": null,
+  "tax_amount": 4209.6,
+  "tax_breakdown": [
+   {
+    "rate": 12.0,
+    "taxable": 35080.0,
+    "tax": 4209.6
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 39289.6,
+  "amount_in_words": "Rupees Thirty-Nine Thousand' Two Hundred Eighty-Nine and Sixty Paise Only",
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Prithvi Printing Pvt Ltd",
+   "account_number": "69411449822636",
+   "ifsc": "CNRB0223674",
+   "swift": "CNRBINBB",
+   "bank_name": "Canara Bank"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 0.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "ext_read": {
+  "document_type": "invoice",
+  "vendor_name": "Prithvi Printing Pvt Ltd",
+  "vendor_tax_id": "06PSRCG1411G1ZE",
+  "vendor_address": "39, Udyog Vihar Phase IV, Faridabad 435651, Haryana",
+  "invoice_number": null,
+  "invoice_date": "2026-12-20",
+  "due_date": null,
+  "payment_terms": "Net45",
+  "po_number": "PO-50354",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "PPP-VCRD",
+    "description": "Visiting cards 350 gsm (box of 100)",
+    "quantity": 40.0,
+    "unit_price": 404.0,
+    "amount": 16160.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "PPP-LBL4",
+    "description": "Thermal labels 100x150 (roll of 500)",
+    "quantity": 40.0,
+    "unit_price": 473.0,
+    "amount": 18920.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 35080.0,
+  "tax_rate": null,
+  "tax_amount": 4209.6,
+  "tax_breakdown": [
+   {
+    "rate": 12.0,
+    "taxable": 35080.0,
+    "tax": 4209.6
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 39289.6,
+  "amount_in_words": "Rupees Thirty-Nine Thousand' Two Hundred Eighty-Nine and Sixty Paise Only",
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Prithvi Printing Pvt Ltd",
+   "account_number": "69411 1449822636",
+   "ifsc": "CNRB0223674",
+   "swift": "CNRBINBB",
+   "bank_name": "Canara Bank"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 0.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "fills": [
+  {
+   "field": "due_date",
+   "value": "2027-02-03",
+   "source": "terms",
+   "how": "invoice date + 'Net45'"
+  }
+ ],
+ "corrections": [
+  {
+   "field": "bank.account_number",
+   "from": "69411 1449822636",
+   "to": "69411449822636",
+   "why": "readers disagreed by <=2 characters; one reads exactly the verified master value"
+  }
+ ],
+ "missing": [
+  {
+   "field": "invoice_number",
+   "why": "not printed"
+  }
+ ],
+ "timings": {
+  "intake": 0.6,
+  "read": 8897.4,
+  "extract": 23376.4,
+  "verify": 30.3,
+  "match": 11.5,
+  "D0": 1.6,
+  "D1": 7.3,
+  "D2": 2.8,
+  "D3": 1.0,
+  "D4": 0.9,
+  "decide": 0.9,
+  "resolve": 8.0,
+  "total": 32387.0,
+  "complete": 32387.0
+ },
+ "cost_usd": 0.0007868,
+ "cached": false,
+ "readers": {
+  "ocr": {
+   "ok": true,
+   "model": "gemini:gemini-3.1-flash-lite",
+   "ms": 23373,
+   "cached": false,
+   "error": null,
+   "tried": [
+    {
+     "model": "groq:openai/gpt-oss-120b",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: groq:openai/gpt-oss-120b rate-limited until 20:09"
+    },
+    {
+     "model": "gemini:gemini-3.1-flash-lite",
+     "ok": true,
+     "ms": 23373,
+     "cached": false,
+     "error": null
+    }
+   ],
+   "engine": "doctr"
+  },
+  "vision": {
+   "ok": true,
+   "model": "gemini:gemini-3.1-flash-lite",
+   "ms": 16471,
+   "cached": false,
+   "error": null,
+   "tried": [
+    {
+     "model": "gemini:gemini-3.5-flash",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: gemini:gemini-3.5-flash rate-limited until 20:29"
+    },
+    {
+     "model": "gemini:gemini-3.1-flash-lite",
+     "ok": true,
+     "ms": 16471,
+     "cached": false,
+     "error": null
+    }
+   ],
+   "engine": null
+  }
+ },
+ "quality": {
+  "kind": "scan",
+  "rotation": 0,
+  "skew": 0.6,
+  "perspective": false,
+  "blur": 746.5,
+  "usable": true,
+  "pages": 1,
+  "ocr_engine": "doctr",
+  "ocr_conf": 0.985
+ },
+ "vendor_id": "T17",
+ "po_id": "PO-50354",
+ "po_source": "invoice",
+ "internal_ref": "IP-INT-00001",
+ "payable": 39289.6,
+ "children": null,
+ "audit": [
+  {
+   "event": "intake",
+   "data": "{\"filename\": \"test-180-5a-missing-invoice_number.pdf\", \"sha256\": \"ade6de47004ecaa6a5b6ac2e77bd05d34b3d972cd07732d8c6a60d50ddba3bec\", \"sender\": \"accounts@prithviprinting.com\", \"bytes\": 596838}"
+  },
+  {
+   "event": "decision",
+   "data": "{\"decision\": \"HOLD\", \"reason\": \"Needs human review: D4.6 Cannot fill from trusted data: invoice_number (not printed). Vendor request sent; internal ref IP-INT-00001.\", \"failed\": [\"D4.6\"]}"
+  },
+  {
+   "event": "resolved",
+   "data": "{\"decision\": \"HOLD\", \"payments\": [], \"notifications\": [\"N-00001\"], \"tasks\": [\"T-00001\"]}"
+  }
+ ],
+ "notifications": [
+  {
+   "kind": "vendor_request",
+   "to_role": "vendor",
+   "to_email": "meowyadav2+vendor.t17@gmail.com",
+   "subject": "Information needed for your invoice IP-INT-00001",
+   "status": "logged"
+  }
+ ],
+ "tasks": [
+  {
+   "type": "scan_review",
+   "title": "Review IP-INT-00001: Needs human review: D4.6 Cannot fill from trusted data: invoice_number (not printed). Vendor request sent; internal ref IP-INT-00001.",
+   "assignee_role": "ap"
+  }
+ ],
+ "wall_s": 32.39
+}

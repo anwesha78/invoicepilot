@@ -1,0 +1,445 @@
+{
+ "case_id": "dev-033-d2-account-reused",
+ "split": "dev",
+ "gt": {
+  "case_id": "dev-033-d2-account-reused",
+  "split": "dev",
+  "scenario": "d2-account-reused",
+  "template": "gst_tax",
+  "template_seen": true,
+  "format": "scan300",
+  "file": "dev-033-d2-account-reused.pdf",
+  "file_type": "pdf",
+  "currency": "INR",
+  "vendor_id": "D12",
+  "sender_email": "accounts@lohitchemicalsltd.in",
+  "defences": [
+   "D2"
+  ],
+  "defects": [],
+  "hard_negative": false,
+  "expected": {
+   "decision": "HOLD",
+   "doc_type": "invoice",
+   "rule_ids": [
+    "D2.7",
+    "D2.1"
+   ],
+   "autofills": [],
+   "corrections": [],
+   "vendor_request": [],
+   "children": [],
+   "payable": null
+  },
+  "fields": {
+   "document_type": "invoice",
+   "vendor_name": "Lohit Chemicals Ltd",
+   "vendor_tax_id": "33LPZCN3128R1ZF",
+   "invoice_number": "1736",
+   "invoice_date": "2026-12-17",
+   "due_date": null,
+   "payment_terms": "Net 30",
+   "po_number": "PO-30070",
+   "currency": "INR",
+   "billing_period": null,
+   "line_items": [
+    {
+     "item_code": "LCL-NAOH",
+     "description": "Caustic soda flakes (25 kg bag)",
+     "quantity": 8.0,
+     "unit_price": 1851,
+     "amount": 14808.0
+    },
+    {
+     "item_code": "LCL-DEGR",
+     "description": "Industrial degreaser (20 L)",
+     "quantity": 8.0,
+     "unit_price": 3498,
+     "amount": 27984.0
+    },
+    {
+     "item_code": "LCL-IPA35",
+     "description": "Isopropyl alcohol 99% (35 L drum)",
+     "quantity": 8.0,
+     "unit_price": 7301,
+     "amount": 58408.0
+    }
+   ],
+   "extra_charges": [],
+   "subtotal": 101200.0,
+   "tax_rate": 12.0,
+   "tax_amount": 12144.0,
+   "total": 113344.0,
+   "amount_in_words": "Rupees One Lakh Thirteen Thousand Three Hundred Forty-Four Only",
+   "prices_include_tax": false,
+   "bank": {
+    "account_holder": "Lohit Chemicals Ltd",
+    "account_number": "62099254337043",
+    "ifsc": "SBIN0719665",
+    "swift": "SBININBB",
+    "bank_name": "State Bank of India"
+   }
+  },
+  "truth": {
+   "subtotal": 101200.0,
+   "tax_amount": 12144.0,
+   "total": 113344.0,
+   "vendor_id": "D12",
+   "po_id": "PO-30070",
+   "invoice_number": "1736"
+  },
+  "preconditions": [],
+  "damage": {},
+  "note": "",
+  "extra": {},
+  "original": null
+ },
+ "ok": true,
+ "decision": "HOLD",
+ "reason": "Payment FROZEN: D2.1 Invoice account xxxxxxxxxx7043 differs from verified master account xxxxxxxxxx0988. Payment frozen.; D2.2 IFSC SBIN0719665 != master UTIB0784378; SWIFT SBININBB != master AXISINBB; bank 'State Bank of India' != master 'Axis Bank'.; D2.7 Account xxxxxxxxxx7043 is registered to vendor Mahanadi Logistics Industries (D01). | Also: D1.6 Invoice bank account belongs to another vendor record: Mahanadi Logistics Industries (D01).",
+ "kind": "FREEZE",
+ "rules": [
+  {
+   "rule_id": "D1.6",
+   "defence": "D1",
+   "name": "Cross-vendor",
+   "passed": false,
+   "severity": "hold",
+   "message": "Invoice bank account belongs to another vendor record: Mahanadi Logistics Industries (D01).",
+   "evidence": {
+    "other_vendor": "D01",
+    "field": "bank account"
+   },
+   "weight": 0.6,
+   "na": false
+  },
+  {
+   "rule_id": "D2.1",
+   "defence": "D2",
+   "name": "Account vs master",
+   "passed": false,
+   "severity": "freeze",
+   "message": "Invoice account xxxxxxxxxx7043 differs from verified master account xxxxxxxxxx0988. Payment frozen.",
+   "evidence": {
+    "invoice": "xxxxxxxxxx7043",
+    "master": "xxxxxxxxxx0988",
+    "invoice_full": "62099254337043"
+   },
+   "weight": 0.0,
+   "na": false
+  },
+  {
+   "rule_id": "D2.2",
+   "defence": "D2",
+   "name": "Routing / bank / country",
+   "passed": false,
+   "severity": "freeze",
+   "message": "IFSC SBIN0719665 != master UTIB0784378; SWIFT SBININBB != master AXISINBB; bank 'State Bank of India' != master 'Axis Bank'.",
+   "evidence": {
+    "issues": [
+     "IFSC SBIN0719665 != master UTIB0784378",
+     "SWIFT SBININBB != master AXISINBB",
+     "bank 'State Bank of India' != master 'Axis Bank'"
+    ]
+   },
+   "weight": 0.0,
+   "na": false
+  },
+  {
+   "rule_id": "D2.6",
+   "defence": "D2",
+   "name": "Behaviour",
+   "passed": false,
+   "severity": "signal",
+   "message": "first payment to this account.",
+   "evidence": {
+    "z_score": -0.08,
+    "history": 8,
+    "signals": [
+     "first payment to this account"
+    ],
+    "verified_change": false
+   },
+   "weight": 0.3,
+   "na": false
+  },
+  {
+   "rule_id": "D2.7",
+   "defence": "D2",
+   "name": "Account reuse",
+   "passed": false,
+   "severity": "freeze",
+   "message": "Account xxxxxxxxxx7043 is registered to vendor Mahanadi Logistics Industries (D01).",
+   "evidence": {
+    "owner": "vendor Mahanadi Logistics Industries (D01)"
+   },
+   "weight": 0.0,
+   "na": false
+  }
+ ],
+ "ext": {
+  "document_type": "invoice",
+  "vendor_name": "Lohit Chemicals Ltd",
+  "vendor_tax_id": "33LPZCN3128R1ZF",
+  "vendor_address": "117, Peenya Industrial Area, Coimbatore 765935, Tamil Nadu",
+  "invoice_number": "1736",
+  "invoice_date": "2026-12-17",
+  "due_date": "2027-01-16",
+  "payment_terms": "Net 30",
+  "po_number": "PO-30070",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "LCL-NAOH",
+    "description": "Caustic soda flakes (25 kg bag)",
+    "quantity": 8.0,
+    "unit_price": 1851.0,
+    "amount": 14808.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "LCL-DEGR",
+    "description": "Industrial degreaser (201 L)",
+    "quantity": 8.0,
+    "unit_price": 3498.0,
+    "amount": 27984.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "LCL-IPA35",
+    "description": "Isopropyl alcohol 99% (35 L drum)",
+    "quantity": 8.0,
+    "unit_price": 7301.0,
+    "amount": 58408.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 101200.0,
+  "tax_rate": 12.0,
+  "tax_amount": 12144.0,
+  "tax_breakdown": [],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 113344.0,
+  "amount_in_words": "Rupees One Lakh Thirteen Thousand Three Hundred Forty-Four Only",
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Lohit Chemicals Ltd",
+   "account_number": "62099254337043",
+   "ifsc": "SBIN0719665",
+   "swift": "SBININBB",
+   "bank_name": "State Bank of India"
+  },
+  "confidence": {
+   "vendor_name": 0.99,
+   "invoice_number": 0.99,
+   "invoice_date": 0.99,
+   "po_number": 0.99,
+   "line_items": 0.98,
+   "total": 0.99,
+   "bank": 0.99
+  }
+ },
+ "ext_read": {
+  "document_type": "invoice",
+  "vendor_name": "Lohit Chemicals Ltd",
+  "vendor_tax_id": "33LPZCN3128R1ZF",
+  "vendor_address": "117, Peenya Industrial Area, Coimbatore 765935, Tamil Nadu",
+  "invoice_number": "1736",
+  "invoice_date": "2026-12-17",
+  "due_date": null,
+  "payment_terms": "Net 30",
+  "po_number": "PO-30070",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "LCL-NAOH",
+    "description": "Caustic soda flakes (25 kg bag)",
+    "quantity": 8.0,
+    "unit_price": 1851.0,
+    "amount": 14808.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "LCL-DEGR",
+    "description": "Industrial degreaser (201 L)",
+    "quantity": 8.0,
+    "unit_price": 3498.0,
+    "amount": 27984.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "LCL-IPA35",
+    "description": "Isopropyl alcohol 99% (35 L drum)",
+    "quantity": 8.0,
+    "unit_price": 7301.0,
+    "amount": 58408.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 101200.0,
+  "tax_rate": 12.0,
+  "tax_amount": 12144.0,
+  "tax_breakdown": [],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 113344.0,
+  "amount_in_words": "Rupees One Lakh Thirteen Thousand Three Hundred Forty-Four Only",
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Lohit Chemicals Ltd",
+   "account_number": "62099254337043",
+   "ifsc": "SBIN0719665",
+   "swift": "SBININBB",
+   "bank_name": "State Bank of India"
+  },
+  "confidence": {
+   "vendor_name": 0.99,
+   "invoice_number": 0.99,
+   "invoice_date": 0.99,
+   "po_number": 0.99,
+   "line_items": 0.98,
+   "total": 0.99,
+   "bank": 0.99
+  }
+ },
+ "fills": [
+  {
+   "field": "due_date",
+   "value": "2027-01-16",
+   "source": "terms",
+   "how": "invoice date + 'Net 30'"
+  }
+ ],
+ "corrections": [],
+ "missing": [],
+ "timings": {
+  "intake": 0.9,
+  "read": 19406.3,
+  "extract": 968.4,
+  "verify": 9.7,
+  "match": 8.3,
+  "D0": 1.4,
+  "D1": 7.7,
+  "D2": 1.8,
+  "D3": 1.0,
+  "D4": 1.1,
+  "decide": 0.8,
+  "resolve": 17.2,
+  "total": 20474.4,
+  "complete": 20474.4
+ },
+ "cost_usd": 0.0017561999999999999,
+ "cached": true,
+ "readers": {
+  "ocr": {
+   "ok": true,
+   "model": "groq:openai/gpt-oss-120b",
+   "ms": 27254,
+   "cached": true,
+   "error": null,
+   "tried": [
+    {
+     "model": "groq:openai/gpt-oss-120b",
+     "ok": true,
+     "ms": 27254,
+     "cached": true,
+     "error": null
+    }
+   ],
+   "engine": "doctr"
+  },
+  "vision": {
+   "ok": true,
+   "model": "gemini:gemini-3.1-flash-lite",
+   "ms": 18539,
+   "cached": true,
+   "error": null,
+   "tried": [
+    {
+     "model": "gemini:gemini-3.5-flash",
+     "ok": false,
+     "ms": 829,
+     "cached": false,
+     "error": "InstructorRetryException: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate"
+    },
+    {
+     "model": "gemini:gemini-3.1-flash-lite",
+     "ok": true,
+     "ms": 18539,
+     "cached": true,
+     "error": null
+    }
+   ],
+   "engine": null
+  }
+ },
+ "quality": {
+  "kind": "scan",
+  "rotation": 0,
+  "skew": 0.2,
+  "perspective": false,
+  "blur": 1052.0,
+  "usable": true,
+  "pages": 1,
+  "ocr_engine": "doctr",
+  "ocr_conf": 0.99
+ },
+ "vendor_id": "D12",
+ "po_id": "PO-30070",
+ "po_source": "invoice",
+ "internal_ref": null,
+ "payable": 113344.0,
+ "children": null,
+ "audit": [
+  {
+   "event": "intake",
+   "data": "{\"filename\": \"dev-033-d2-account-reused.pdf\", \"sha256\": \"00851d82f913af304e4dd3687a039fef1a5f9b5f06c25738dacd01585b148011\", \"sender\": \"accounts@lohitchemicalsltd.in\", \"bytes\": 367648}"
+  },
+  {
+   "event": "decision",
+   "data": "{\"decision\": \"HOLD\", \"reason\": \"Payment FROZEN: D2.1 Invoice account xxxxxxxxxx7043 differs from verified master account xxxxxxxxxx0988. Payment frozen.; D2.2 IFSC SBIN0719665 != master UTIB0784378; SWIFT SBININBB != master AXISINBB; bank 'State Bank of India' != master 'Axis Bank'.; D2.7 Account xxxxxxxxxx7043 is registered to vendor Mahanadi Logistics Industries (D01). | Also: D1.6 Invoice bank account belongs to another vendor record: Mahanadi Logistics Industries (D01).\", \"failed\": [\"D1.6\", \"D2.1\", \"D2.2\", \"D2.6\", \"D2.7\"]}"
+  },
+  {
+   "event": "resolved",
+   "data": "{\"decision\": \"HOLD\", \"payments\": [\"PAY-00001\"], \"notifications\": [\"N-00001\", \"N-00002\", \"N-00003\"], \"tasks\": [\"T-00001\"]}"
+  }
+ ],
+ "notifications": [
+  {
+   "kind": "fraud_alert",
+   "to_role": "finance_controller",
+   "to_email": "meowyadav2+controller@gmail.com",
+   "subject": "URGENT: payment frozen, bank details mismatch - Lohit Chemicals Ltd 1736",
+   "status": "logged"
+  },
+  {
+   "kind": "vendor_bank_verification",
+   "to_role": "vendor",
+   "to_email": "meowyadav2+vendor.d12@gmail.com",
+   "subject": "Please confirm your bank details - invoice 1736",
+   "status": "logged"
+  },
+  {
+   "kind": "po_owner_fraud_notice",
+   "to_role": "po_owner",
+   "to_email": "meowyadav2+po.neha@gmail.com",
+   "subject": "FYI: payment on PO PO-30070 frozen",
+   "status": "logged"
+  }
+ ],
+ "tasks": [
+  {
+   "type": "callback",
+   "title": "Call Lohit Chemicals Ltd on the registered number to verify bank details",
+   "assignee_role": "finance_controller"
+  }
+ ],
+ "wall_s": 20.48
+}

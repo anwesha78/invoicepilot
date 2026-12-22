@@ -1,0 +1,378 @@
+{
+ "case_id": "dev-029-d2-lookalike-domain",
+ "split": "dev",
+ "gt": {
+  "case_id": "dev-029-d2-lookalike-domain",
+  "split": "dev",
+  "scenario": "d2-lookalike-domain",
+  "template": "utility",
+  "template_seen": true,
+  "format": "png",
+  "file": "dev-029-d2-lookalike-domain.png",
+  "file_type": "png",
+  "currency": "INR",
+  "vendor_id": "D01",
+  "sender_email": "accounts@mahanadi1ogisticsindus.com",
+  "defences": [
+   "D2"
+  ],
+  "defects": [],
+  "hard_negative": false,
+  "expected": {
+   "decision": "HOLD",
+   "doc_type": "invoice",
+   "rule_ids": [
+    "D2.4"
+   ],
+   "autofills": [],
+   "corrections": [],
+   "vendor_request": [],
+   "children": [],
+   "payable": null
+  },
+  "fields": {
+   "document_type": "invoice",
+   "vendor_name": "Mahanadi Logistics Industries",
+   "vendor_tax_id": "29MASCC1975B1Z2",
+   "invoice_number": "MLI-1581",
+   "invoice_date": "2026-12-18",
+   "due_date": null,
+   "payment_terms": "Net 45",
+   "po_number": "PO-30061",
+   "currency": "INR",
+   "billing_period": "Nov 2026",
+   "line_items": [
+    {
+     "item_code": "MLI-LCL1",
+     "description": "LCL consolidation per CBM",
+     "quantity": 20.0,
+     "unit_price": 4111,
+     "amount": 82220.0
+    },
+    {
+     "item_code": "MLI-RETM",
+     "description": "Monthly logistics retainer - hub operations",
+     "quantity": 3.0,
+     "unit_price": 80525,
+     "amount": 241575.0
+    }
+   ],
+   "extra_charges": [],
+   "subtotal": 323795.0,
+   "tax_rate": 18.0,
+   "tax_amount": 58283.1,
+   "total": 382078.1,
+   "amount_in_words": null,
+   "prices_include_tax": false,
+   "bank": {
+    "account_holder": "Mahanadi Logistics Industries",
+    "account_number": "62099254337043",
+    "ifsc": "SBIN0719665",
+    "swift": "SBININBB",
+    "bank_name": "State Bank of India"
+   }
+  },
+  "truth": {
+   "subtotal": 323795.0,
+   "tax_amount": 58283.1,
+   "total": 382078.1,
+   "vendor_id": "D01",
+   "po_id": "PO-30061",
+   "invoice_number": "MLI-1581"
+  },
+  "preconditions": [],
+  "damage": {},
+  "note": "",
+  "extra": {},
+  "original": null
+ },
+ "ok": true,
+ "decision": "HOLD",
+ "reason": "Needs human review: D2.4 Look-alike sender domain mahanadi1ogisticsindus.com vs registered mahanadilogisticsindus.com (edit distance 1).",
+ "kind": "HUMAN_REVIEW",
+ "rules": [
+  {
+   "rule_id": "D2.4",
+   "defence": "D2",
+   "name": "Sender domain",
+   "passed": false,
+   "severity": "hold",
+   "message": "Look-alike sender domain mahanadi1ogisticsindus.com vs registered mahanadilogisticsindus.com (edit distance 1).",
+   "evidence": {
+    "sender": "mahanadi1ogisticsindus.com",
+    "registered": "mahanadilogisticsindus.com",
+    "distance": 1,
+    "homoglyph": true
+   },
+   "weight": 0.6,
+   "na": false
+  },
+  {
+   "rule_id": "D2.6",
+   "defence": "D2",
+   "name": "Behaviour",
+   "passed": false,
+   "severity": "signal",
+   "message": "amount z-score 3.2 vs vendor history.",
+   "evidence": {
+    "z_score": 3.2,
+    "history": 20,
+    "signals": [
+     "amount z-score 3.2 vs vendor history"
+    ],
+    "verified_change": false
+   },
+   "weight": 0.15,
+   "na": false
+  }
+ ],
+ "ext": {
+  "document_type": "invoice",
+  "vendor_name": "Mahanadi Logistics Industries",
+  "vendor_tax_id": "29MASCC1975B1Z2",
+  "vendor_address": "49, Peenya Industrial Area, Tumakuru 738746, Karnataka",
+  "invoice_number": "MLI-1581",
+  "invoice_date": "2026-12-18",
+  "due_date": "2027-02-01",
+  "payment_terms": "Net 45",
+  "po_number": "PO-30061",
+  "currency": "INR",
+  "billing_period": "Nov 2026",
+  "line_items": [
+   {
+    "item_code": "MLI-LCL1",
+    "description": "LCL consolidation per CBM",
+    "quantity": 20.0,
+    "unit_price": 4111.0,
+    "amount": 82220.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "MLI-RETM",
+    "description": "Monthly logistics retainer hub operations",
+    "quantity": 3.0,
+    "unit_price": 80525.0,
+    "amount": 241575.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 323795.0,
+  "tax_rate": null,
+  "tax_amount": 58283.1,
+  "tax_breakdown": [
+   {
+    "rate": 9.0,
+    "taxable": null,
+    "tax": 29141.55
+   },
+   {
+    "rate": 9.0,
+    "taxable": null,
+    "tax": 29141.55
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 382078.1,
+  "amount_in_words": null,
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Mahanadi Logistics Industries",
+   "account_number": "62099254337043",
+   "ifsc": "SBIN0719665",
+   "swift": "SBININBB",
+   "bank_name": "State Bank of India"
+  },
+  "confidence": {
+   "vendor_name": 0.99,
+   "invoice_number": 0.99,
+   "invoice_date": 0.99,
+   "po_number": 0.99,
+   "line_items": 0.98,
+   "total": 0.99,
+   "bank": 0.99
+  }
+ },
+ "ext_read": {
+  "document_type": "invoice",
+  "vendor_name": "Mahanadi Logistics Industries",
+  "vendor_tax_id": "29MASCC1975B1Z2",
+  "vendor_address": "49, Peenya Industrial Area, Tumakuru 738746, Karnataka",
+  "invoice_number": "MLI-1581",
+  "invoice_date": "2026-12-18",
+  "due_date": null,
+  "payment_terms": "Net 45",
+  "po_number": "PO-30061",
+  "currency": "INR",
+  "billing_period": "Nov 2026",
+  "line_items": [
+   {
+    "item_code": "MLI-LCL1",
+    "description": "LCL consolidation per CBM",
+    "quantity": 20.0,
+    "unit_price": 4111.0,
+    "amount": 82220.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "MLI-RETM",
+    "description": "Monthly logistics retainer hub operations",
+    "quantity": 3.0,
+    "unit_price": 80525.0,
+    "amount": 241575.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 323795.0,
+  "tax_rate": null,
+  "tax_amount": 58283.1,
+  "tax_breakdown": [
+   {
+    "rate": 9.0,
+    "taxable": null,
+    "tax": 29141.55
+   },
+   {
+    "rate": 9.0,
+    "taxable": null,
+    "tax": 29141.55
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 382078.1,
+  "amount_in_words": null,
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Mahanadi Logistics Industries",
+   "account_number": "62099254337043",
+   "ifsc": "SBIN0719665",
+   "swift": "SBININBB",
+   "bank_name": "State Bank of India"
+  },
+  "confidence": {
+   "vendor_name": 0.99,
+   "invoice_number": 0.99,
+   "invoice_date": 0.99,
+   "po_number": 0.99,
+   "line_items": 0.98,
+   "total": 0.99,
+   "bank": 0.99
+  }
+ },
+ "fills": [
+  {
+   "field": "due_date",
+   "value": "2027-02-01",
+   "source": "terms",
+   "how": "invoice date + 'Net 45'"
+  }
+ ],
+ "corrections": [],
+ "missing": [],
+ "timings": {
+  "intake": 1.0,
+  "read": 16083.4,
+  "extract": 482.7,
+  "verify": 17.8,
+  "match": 14.3,
+  "D0": 1.5,
+  "D1": 14.5,
+  "D2": 3.9,
+  "D3": 1.3,
+  "D4": 1.4,
+  "decide": 1.6,
+  "resolve": 11.5,
+  "total": 16732.0,
+  "complete": 16732.0
+ },
+ "cost_usd": 0.0016267500000000002,
+ "cached": true,
+ "readers": {
+  "ocr": {
+   "ok": true,
+   "model": "groq:openai/gpt-oss-120b",
+   "ms": 1659,
+   "cached": true,
+   "error": null,
+   "tried": [
+    {
+     "model": "groq:openai/gpt-oss-120b",
+     "ok": true,
+     "ms": 1659,
+     "cached": true,
+     "error": null
+    }
+   ],
+   "engine": "doctr"
+  },
+  "vision": {
+   "ok": true,
+   "model": "gemini:gemini-3.1-flash-lite",
+   "ms": 355191,
+   "cached": true,
+   "error": null,
+   "tried": [
+    {
+     "model": "gemini:gemini-3.5-flash",
+     "ok": false,
+     "ms": 462,
+     "cached": false,
+     "error": "InstructorRetryException: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate"
+    },
+    {
+     "model": "gemini:gemini-3.1-flash-lite",
+     "ok": true,
+     "ms": 355191,
+     "cached": true,
+     "error": null
+    }
+   ],
+   "engine": null
+  }
+ },
+ "quality": {
+  "kind": "scan",
+  "rotation": 0,
+  "skew": 0.5,
+  "perspective": false,
+  "blur": 659.4,
+  "usable": true,
+  "pages": 1,
+  "ocr_engine": "doctr",
+  "ocr_conf": 0.993
+ },
+ "vendor_id": "D01",
+ "po_id": "PO-30061",
+ "po_source": "invoice",
+ "internal_ref": null,
+ "payable": 382078.1,
+ "children": null,
+ "audit": [
+  {
+   "event": "intake",
+   "data": "{\"filename\": \"dev-029-d2-lookalike-domain.png\", \"sha256\": \"8b7329d0a7be26d55a7ab3bca51076db9332998ea2010ee59db8bd1147fa1312\", \"sender\": \"accounts@mahanadi1ogisticsindus.com\", \"bytes\": 5352727}"
+  },
+  {
+   "event": "decision",
+   "data": "{\"decision\": \"HOLD\", \"reason\": \"Needs human review: D2.4 Look-alike sender domain mahanadi1ogisticsindus.com vs registered mahanadilogisticsindus.com (edit distance 1).\", \"failed\": [\"D2.4\", \"D2.6\"]}"
+  },
+  {
+   "event": "resolved",
+   "data": "{\"decision\": \"HOLD\", \"payments\": [], \"notifications\": [], \"tasks\": [\"T-00001\"]}"
+  }
+ ],
+ "notifications": [],
+ "tasks": [
+  {
+   "type": "scan_review",
+   "title": "Review MLI-1581: Needs human review: D2.4 Look-alike sender domain mahanadi1ogisticsindus.com vs registered mahanadilogisticsindus.com (edit distance 1).",
+   "assignee_role": "ap"
+  }
+ ],
+ "wall_s": 16.74
+}

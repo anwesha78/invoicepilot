@@ -1,0 +1,386 @@
+{
+ "case_id": "demo-012-d3-unagreed-fee",
+ "split": "demo",
+ "gt": {
+  "case_id": "demo-012-d3-unagreed-fee",
+  "split": "demo",
+  "scenario": "d3-unagreed-fee",
+  "template": "gst_tax",
+  "template_seen": true,
+  "format": "born_digital",
+  "file": "demo-012-d3-unagreed-fee.pdf",
+  "file_type": "pdf",
+  "currency": "INR",
+  "vendor_id": "M09",
+  "sender_email": "accounts@kosipackagingenterpris.in",
+  "defences": [
+   "D3"
+  ],
+  "defects": [],
+  "hard_negative": false,
+  "expected": {
+   "decision": "PARTIAL",
+   "doc_type": "invoice",
+   "rule_ids": [
+    "D3.5"
+   ],
+   "autofills": [],
+   "corrections": [],
+   "vendor_request": [],
+   "children": [],
+   "payable": 71769.96
+  },
+  "fields": {
+   "document_type": "invoice",
+   "vendor_name": "Kosi Packaging Enterprises",
+   "vendor_tax_id": "32KUDCR9086G1ZS",
+   "invoice_number": "KPE/26-27/1116",
+   "invoice_date": "2026-12-16",
+   "due_date": null,
+   "payment_terms": "Net 30",
+   "po_number": "PO-90027",
+   "currency": "INR",
+   "billing_period": null,
+   "line_items": [
+    {
+     "item_code": "KPE-SW50",
+     "description": "Stretch wrap film 500 mm roll",
+     "quantity": 20.0,
+     "unit_price": 761,
+     "amount": 15220.0
+    },
+    {
+     "item_code": "KPE-TP48",
+     "description": "BOPP tape 48 mm x 65 m",
+     "quantity": 200.0,
+     "unit_price": 69.01,
+     "amount": 13802.0
+    },
+    {
+     "item_code": "KPE-PL12",
+     "description": "Wooden pallet 1200 x 1000 mm",
+     "quantity": 25.0,
+     "unit_price": 1272,
+     "amount": 31800.0
+    }
+   ],
+   "extra_charges": [
+    {
+     "description": "Handling fee",
+     "amount": 750.0
+    }
+   ],
+   "subtotal": 61572.0,
+   "tax_rate": 18.0,
+   "tax_amount": 11082.96,
+   "total": 72654.96,
+   "amount_in_words": "Rupees Seventy-Two Thousand Six Hundred Fifty-Four and Ninety-Six Paise Only",
+   "prices_include_tax": false,
+   "bank": {
+    "account_holder": "Kosi Packaging Enterprises",
+    "account_number": "39941975323310",
+    "ifsc": "PUNB0725210",
+    "swift": "PUNBINBB",
+    "bank_name": "Punjab National Bank"
+   }
+  },
+  "truth": {
+   "subtotal": 61572.0,
+   "tax_amount": 11082.96,
+   "total": 72654.96,
+   "vendor_id": "M09",
+   "po_id": "PO-90027",
+   "invoice_number": "KPE/26-27/1116"
+  },
+  "preconditions": [],
+  "damage": {},
+  "note": "",
+  "extra": {},
+  "original": null
+ },
+ "ok": true,
+ "decision": "PARTIAL",
+ "reason": "Pay INR 71,769.96 for received, correctly priced lines; hold INR 885.00: D3.5 Charges not on PO held: Handling fee 750.00.",
+ "kind": "PARTIAL",
+ "rules": [
+  {
+   "rule_id": "D2.6",
+   "defence": "D2",
+   "name": "Behaviour",
+   "passed": false,
+   "severity": "signal",
+   "message": "amount z-score 13.4 vs vendor history.",
+   "evidence": {
+    "z_score": 13.4,
+    "history": 7,
+    "signals": [
+     "amount z-score 13.4 vs vendor history"
+    ],
+    "verified_change": false
+   },
+   "weight": 0.15,
+   "na": false
+  },
+  {
+   "rule_id": "D3.5",
+   "defence": "D3",
+   "name": "Charges not on PO",
+   "passed": false,
+   "severity": "partial",
+   "message": "Charges not on PO held: Handling fee 750.00.",
+   "evidence": {
+    "charges": [
+     {
+      "description": "Handling fee",
+      "amount": 750.0,
+      "po_line": null
+     }
+    ]
+   },
+   "weight": 0.0,
+   "na": false
+  }
+ ],
+ "ext": {
+  "document_type": "invoice",
+  "vendor_name": "Kosi Packaging Enterprises",
+  "vendor_tax_id": "32KUDCR9086G1ZS",
+  "vendor_address": "130, Taratala Industrial Area, Thrissur 435636, Kerala",
+  "invoice_number": "KPE/26-27/1116",
+  "invoice_date": "2026-12-16",
+  "due_date": "2027-01-15",
+  "payment_terms": "Net 30",
+  "po_number": "PO-90027",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "KPE-SW50",
+    "description": "Stretch wrap film 500 mm roll",
+    "quantity": 20.0,
+    "unit_price": 761.0,
+    "amount": 15220.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "KPE-TP48",
+    "description": "BOPP tape 48 mm x 65 m",
+    "quantity": 200.0,
+    "unit_price": 69.01,
+    "amount": 13802.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "KPE-PL12",
+    "description": "Wooden pallet 1200 x 1000 mm",
+    "quantity": 25.0,
+    "unit_price": 1272.0,
+    "amount": 31800.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [
+   {
+    "description": "Handling fee",
+    "amount": 750.0
+   }
+  ],
+  "subtotal": 61572.0,
+  "tax_rate": 18.0,
+  "tax_amount": 11082.96,
+  "tax_breakdown": [
+   {
+    "rate": 18.0,
+    "taxable": 61572.0,
+    "tax": 11082.96
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 72654.96,
+  "amount_in_words": "Rupees Seventy-Two Thousand Six Hundred Fifty-Four and Ninety-Six Paise Only",
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Kosi Packaging Enterprises",
+   "account_number": "39941975323310",
+   "ifsc": "PUNB0725210",
+   "swift": "PUNBINBB",
+   "bank_name": "Punjab National Bank"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "ext_read": {
+  "document_type": "invoice",
+  "vendor_name": "Kosi Packaging Enterprises",
+  "vendor_tax_id": "32KUDCR9086G1ZS",
+  "vendor_address": "130, Taratala Industrial Area, Thrissur 435636, Kerala",
+  "invoice_number": "KPE/26-27/1116",
+  "invoice_date": "2026-12-16",
+  "due_date": null,
+  "payment_terms": "Net 30",
+  "po_number": "PO-90027",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "KPE-SW50",
+    "description": "Stretch wrap film 500 mm roll",
+    "quantity": 20.0,
+    "unit_price": 761.0,
+    "amount": 15220.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "KPE-TP48",
+    "description": "BOPP tape 48 mm x 65 m",
+    "quantity": 200.0,
+    "unit_price": 69.01,
+    "amount": 13802.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "KPE-PL12",
+    "description": "Wooden pallet 1200 x 1000 mm",
+    "quantity": 25.0,
+    "unit_price": 1272.0,
+    "amount": 31800.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [
+   {
+    "description": "Handling fee",
+    "amount": 750.0
+   }
+  ],
+  "subtotal": 61572.0,
+  "tax_rate": 18.0,
+  "tax_amount": 11082.96,
+  "tax_breakdown": [
+   {
+    "rate": 18.0,
+    "taxable": 61572.0,
+    "tax": 11082.96
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 72654.96,
+  "amount_in_words": "Rupees Seventy-Two Thousand Six Hundred Fifty-Four and Ninety-Six Paise Only",
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Kosi Packaging Enterprises",
+   "account_number": "39941975323310",
+   "ifsc": "PUNB0725210",
+   "swift": "PUNBINBB",
+   "bank_name": "Punjab National Bank"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "fills": [
+  {
+   "field": "due_date",
+   "value": "2027-01-15",
+   "source": "terms",
+   "how": "invoice date + 'Net 30'"
+  }
+ ],
+ "corrections": [],
+ "missing": [],
+ "timings": {
+  "intake": 0.7,
+  "read": 16.4,
+  "extract": 0.9,
+  "verify": 13.4,
+  "match": 13.3,
+  "D0": 1.8,
+  "D1": 20.2,
+  "D2": 2.5,
+  "D3": 1.2,
+  "D4": 1.2,
+  "decide": 1.0,
+  "resolve": 27.8,
+  "total": 155.2,
+  "complete": 155.2
+ },
+ "cost_usd": 0.0004307,
+ "cached": true,
+ "readers": {
+  "text": {
+   "ok": true,
+   "model": "gemini:gemini-3.1-flash-lite",
+   "ms": 6829,
+   "cached": true,
+   "error": null,
+   "tried": [
+    {
+     "model": "gemini:gemini-3.1-flash-lite",
+     "ok": true,
+     "ms": 6829,
+     "cached": true,
+     "error": null
+    }
+   ],
+   "engine": null
+  }
+ },
+ "quality": {
+  "kind": "text"
+ },
+ "vendor_id": "M09",
+ "po_id": "PO-90027",
+ "po_source": "invoice",
+ "internal_ref": null,
+ "payable": 71769.95999999999,
+ "children": null,
+ "audit": [
+  {
+   "event": "intake",
+   "data": "{\"filename\": \"demo-012-d3-unagreed-fee.pdf\", \"sha256\": \"ef6c14bc42a648fe2fa5089b3c2591985c55b3f605027c414d6c5bdcda5008e7\", \"sender\": \"accounts@kosipackagingenterpris.in\", \"bytes\": 3311}"
+  },
+  {
+   "event": "decision",
+   "data": "{\"decision\": \"PARTIAL\", \"reason\": \"Pay INR 71,769.96 for received, correctly priced lines; hold INR 885.00: D3.5 Charges not on PO held: Handling fee 750.00.\", \"failed\": [\"D2.6\", \"D3.5\"]}"
+  },
+  {
+   "event": "resolved",
+   "data": "{\"decision\": \"PARTIAL\", \"payments\": [\"PAY-00001\"], \"notifications\": [\"N-00001\", \"N-00002\"], \"tasks\": []}"
+  }
+ ],
+ "notifications": [
+  {
+   "kind": "credit_note_request",
+   "to_role": "vendor",
+   "to_email": "meowyadav2+vendor.m09@gmail.com",
+   "subject": "Credit note request: invoice KPE/26-27/1116",
+   "status": "logged"
+  },
+  {
+   "kind": "po_owner_note",
+   "to_role": "po_owner",
+   "to_email": "meowyadav2+po.arjun@gmail.com",
+   "subject": "PO PO-90027 is 100% consumed",
+   "status": "logged"
+  }
+ ],
+ "tasks": [],
+ "wall_s": 0.16
+}

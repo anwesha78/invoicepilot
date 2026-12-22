@@ -227,12 +227,12 @@ def compute(cases: list[dict]) -> dict:
     fa_n = sum(len(fs) for _, fs in fields_all)
     corr = [correction_eval(c) for c in cases]
     rec = [recovery_eval(c) for c in cases]
-    text_lat = [c["timings"]["total"] / 1000 for c in cases if (c.get("timings") or {}).get("total") and (c.get("quality") or {}).get("kind") in (None, "digital")
+    text_lat = [c["timings"]["total"] / 1000 for c in cases if (c.get("timings") or {}).get("total") and (c.get("quality") or {}).get("kind") in (None, "digital", "text")
                 and not c.get("cached")]
-    scan_lat = [c["timings"]["total"] / 1000 for c in cases if (c.get("timings") or {}).get("total") and (c.get("quality") or {}).get("kind") not in (None, "digital")
+    scan_lat = [c["timings"]["total"] / 1000 for c in cases if (c.get("timings") or {}).get("total") and (c.get("quality") or {}).get("kind") not in (None, "digital", "text")
                 and not c.get("cached")]
-    text_lat_all = [c["timings"]["total"] / 1000 for c in cases if (c.get("timings") or {}).get("total") and (c.get("quality") or {}).get("kind") in (None, "digital")]
-    scan_lat_all = [c["timings"]["total"] / 1000 for c in cases if (c.get("timings") or {}).get("total") and (c.get("quality") or {}).get("kind") not in (None, "digital")]
+    text_lat_all = [c["timings"]["total"] / 1000 for c in cases if (c.get("timings") or {}).get("total") and (c.get("quality") or {}).get("kind") in (None, "digital", "text")]
+    scan_lat_all = [c["timings"]["total"] / 1000 for c in cases if (c.get("timings") or {}).get("total") and (c.get("quality") or {}).get("kind") not in (None, "digital", "text")]
     stp = [c for c in cases if c["decision"] == "APPROVED"]
     cost = sum(c.get("cost_usd") or 0 for c in cases)
 
@@ -240,6 +240,14 @@ def compute(cases: list[dict]) -> dict:
         k = sum(ok for _, fs in sub for _, ok in fs)
         m = sum(len(fs) for _, fs in sub)
         return k / m if m else None
+
+    def latency_by_format(cs):
+        by: dict = {}
+        for c in cs:
+            t = (c.get("timings") or {}).get("total")
+            if t and not c.get("cached"):
+                by.setdefault(c["gt"].get("format"), []).append(t / 1000)
+        return {f: dict(p50=pct(v, .5), n=len(v)) for f, v in sorted(by.items())}
 
     t1 = dict(
         n_cases=n,
@@ -261,7 +269,8 @@ def compute(cases: list[dict]) -> dict:
         latency_s=dict(text_p50=pct(text_lat, .5), text_p95=pct(text_lat, .95), n_text_live=len(text_lat),
                        scan_p50=pct(scan_lat, .5), scan_p95=pct(scan_lat, .95), n_scan_live=len(scan_lat),
                        all_runs=dict(text_p50=pct(text_lat_all, .5), text_p95=pct(text_lat_all, .95), scan_p50=pct(scan_lat_all, .5),
-                                     scan_p95=pct(scan_lat_all, .95))),
+                                     scan_p95=pct(scan_lat_all, .95)),
+                       by_format=latency_by_format(cases)),
         cost=dict(free_tier_usd=0.0, list_price_usd_total=round(cost, 4), list_price_usd_per_invoice=round(cost / n, 5) if n else None,
                   note="Groq + Gemini free tiers; list price = public per-token prices x tokens used (live calls only; cached calls cost 0)"),
         cache=dict(cases_fully_cached=sum(1 for c in cases if c.get("cached")), cases_live=sum(1 for c in cases if not c.get("cached"))),

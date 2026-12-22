@@ -1,0 +1,337 @@
+{
+ "case_id": "dev-044-d3-line-errors-cancel-out",
+ "split": "dev",
+ "gt": {
+  "case_id": "dev-044-d3-line-errors-cancel-out",
+  "split": "dev",
+  "scenario": "d3-line-errors-cancel-out",
+  "template": "gst_bilingual",
+  "template_seen": true,
+  "format": "born_digital",
+  "file": "dev-044-d3-line-errors-cancel-out.pdf",
+  "file_type": "pdf",
+  "currency": "INR",
+  "vendor_id": "D09",
+  "sender_email": "accounts@chilikafurnitureltd.in",
+  "defences": [
+   "D3"
+  ],
+  "defects": [],
+  "hard_negative": false,
+  "expected": {
+   "decision": "PARTIAL",
+   "doc_type": "invoice",
+   "rule_ids": [
+    "D3.3"
+   ],
+   "autofills": [],
+   "corrections": [],
+   "vendor_request": [],
+   "children": [],
+   "payable": null
+  },
+  "fields": {
+   "document_type": "invoice",
+   "vendor_name": "Chilika Furniture Ltd",
+   "vendor_tax_id": "08CMKCE4318T1Z5",
+   "invoice_number": "CFL1335",
+   "invoice_date": "2026-12-17",
+   "due_date": null,
+   "payment_terms": "Net 45",
+   "po_number": "PO-30094",
+   "currency": "INR",
+   "billing_period": null,
+   "line_items": [
+    {
+     "item_code": "CFL-DSK12",
+     "description": "Workstation desk 1200 x 600",
+     "quantity": 12,
+     "unit_price": 11986.7,
+     "amount": 143840.4
+    },
+    {
+     "item_code": "CFL-CHR1",
+     "description": "Ergonomic task chair mesh back",
+     "quantity": 5,
+     "unit_price": 5633.72,
+     "amount": 28168.6
+    }
+   ],
+   "extra_charges": [],
+   "subtotal": 172009.0,
+   "tax_rate": 12.0,
+   "tax_amount": 20641.08,
+   "total": 192650.08,
+   "amount_in_words": "Rupees One Lakh Ninety-Two Thousand Six Hundred Fifty and Eight Paise Only",
+   "prices_include_tax": false,
+   "bank": {
+    "account_holder": "Chilika Furniture Ltd",
+    "account_number": "34085611183932",
+    "ifsc": "KKBK0442843",
+    "swift": "KKBKINBB",
+    "bank_name": "Kotak Mahindra Bank"
+   }
+  },
+  "truth": {
+   "subtotal": 172009.0,
+   "tax_amount": 20641.08,
+   "total": 192650.08,
+   "vendor_id": "D09",
+   "po_id": "PO-30094",
+   "invoice_number": "CFL1335"
+  },
+  "preconditions": [],
+  "damage": {},
+  "note": "total matches PO but line 1 is +10%, line 2 under-priced",
+  "extra": {},
+  "original": null
+ },
+ "ok": true,
+ "decision": "PARTIAL",
+ "reason": "Pay INR 178,004.51 for received, correctly priced lines; hold INR 14,645.57: D3.3 Line 1 (CFL-DSK12): unit price 11,986.70 vs PO 10,897.00 (+13,076.40 > tolerance 500.00). Paying PO price.",
+ "kind": "PARTIAL",
+ "rules": [
+  {
+   "rule_id": "D3.3",
+   "defence": "D3",
+   "name": "Unit price vs PO",
+   "passed": false,
+   "severity": "partial",
+   "message": "Line 1 (CFL-DSK12): unit price 11,986.70 vs PO 10,897.00 (+13,076.40 > tolerance 500.00). Paying PO price.",
+   "evidence": {
+    "issues": [
+     {
+      "line": 1,
+      "item": "CFL-DSK12",
+      "invoice_price": 11986.7,
+      "po_price": 10897.0,
+      "delta": 13076.4,
+      "allowed": 500.0
+     }
+    ],
+    "tolerance": {
+     "pct": 0.02,
+     "abs": 500.0
+    }
+   },
+   "weight": 0.0,
+   "na": false
+  }
+ ],
+ "ext": {
+  "document_type": "invoice",
+  "vendor_name": "Chilika Furniture Ltd",
+  "vendor_tax_id": "08CMKCE4318T1Z5",
+  "vendor_address": "44, Mancheswar Industrial Estate, Udaipur 469163, Rajasthan",
+  "invoice_number": "CFL1335",
+  "invoice_date": "2026-12-17",
+  "due_date": "2027-01-31",
+  "payment_terms": "Net 45",
+  "po_number": "PO-30094",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "CFL-DSK12",
+    "description": "Workstation desk 1200 x 600",
+    "quantity": 12.0,
+    "unit_price": 11986.7,
+    "amount": 143840.4,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "CFL-CHR1",
+    "description": "Ergonomic task chair mesh back",
+    "quantity": 5.0,
+    "unit_price": 5633.72,
+    "amount": 28168.6,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 172009.0,
+  "tax_rate": 12.0,
+  "tax_amount": 20641.08,
+  "tax_breakdown": [
+   {
+    "rate": 12.0,
+    "taxable": 172009.0,
+    "tax": 20641.08
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 192650.08,
+  "amount_in_words": "Rupees One Lakh Ninety-Two Thousand Six Hundred Fifty and Eight Paise Only",
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Chilika Furniture Ltd",
+   "account_number": "34085611183932",
+   "ifsc": "KKBK0442843",
+   "swift": "KKBKINBB",
+   "bank_name": "Kotak Mahindra Bank"
+  },
+  "confidence": {
+   "vendor_name": 0.99,
+   "invoice_number": 0.99,
+   "invoice_date": 0.99,
+   "po_number": 0.99,
+   "line_items": 0.99,
+   "total": 0.99,
+   "bank": 0.99
+  }
+ },
+ "ext_read": {
+  "document_type": "invoice",
+  "vendor_name": "Chilika Furniture Ltd",
+  "vendor_tax_id": "08CMKCE4318T1Z5",
+  "vendor_address": "44, Mancheswar Industrial Estate, Udaipur 469163, Rajasthan",
+  "invoice_number": "CFL1335",
+  "invoice_date": "2026-12-17",
+  "due_date": null,
+  "payment_terms": "Net 45",
+  "po_number": "PO-30094",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "CFL-DSK12",
+    "description": "Workstation desk 1200 x 600",
+    "quantity": 12.0,
+    "unit_price": 11986.7,
+    "amount": 143840.4,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "CFL-CHR1",
+    "description": "Ergonomic task chair mesh back",
+    "quantity": 5.0,
+    "unit_price": 5633.72,
+    "amount": 28168.6,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 172009.0,
+  "tax_rate": 12.0,
+  "tax_amount": 20641.08,
+  "tax_breakdown": [
+   {
+    "rate": 12.0,
+    "taxable": 172009.0,
+    "tax": 20641.08
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 192650.08,
+  "amount_in_words": "Rupees One Lakh Ninety-Two Thousand Six Hundred Fifty and Eight Paise Only",
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Chilika Furniture Ltd",
+   "account_number": "34085611183932",
+   "ifsc": "KKBK0442843",
+   "swift": "KKBKINBB",
+   "bank_name": "Kotak Mahindra Bank"
+  },
+  "confidence": {
+   "vendor_name": 0.99,
+   "invoice_number": 0.99,
+   "invoice_date": 0.99,
+   "po_number": 0.99,
+   "line_items": 0.99,
+   "total": 0.99,
+   "bank": 0.99
+  }
+ },
+ "fills": [
+  {
+   "field": "due_date",
+   "value": "2027-01-31",
+   "source": "terms",
+   "how": "invoice date + 'Net 45'"
+  }
+ ],
+ "corrections": [],
+ "missing": [],
+ "timings": {
+  "intake": 1.2,
+  "read": 21.6,
+  "extract": 1.6,
+  "verify": 10.8,
+  "match": 9.2,
+  "D0": 1.2,
+  "D1": 8.3,
+  "D2": 3.3,
+  "D3": 1.4,
+  "D4": 1.3,
+  "decide": 1.1,
+  "resolve": 34.9,
+  "total": 163.0,
+  "complete": 163.0
+ },
+ "cost_usd": 0.00118245,
+ "cached": true,
+ "readers": {
+  "text": {
+   "ok": true,
+   "model": "groq:openai/gpt-oss-120b",
+   "ms": 1430,
+   "cached": true,
+   "error": null,
+   "tried": [
+    {
+     "model": "groq:openai/gpt-oss-120b",
+     "ok": true,
+     "ms": 1430,
+     "cached": true,
+     "error": null
+    }
+   ],
+   "engine": null
+  }
+ },
+ "quality": {
+  "kind": "text"
+ },
+ "vendor_id": "D09",
+ "po_id": "PO-30094",
+ "po_source": "invoice",
+ "internal_ref": null,
+ "payable": 178004.51,
+ "children": null,
+ "audit": [
+  {
+   "event": "intake",
+   "data": "{\"filename\": \"dev-044-d3-line-errors-cancel-out.pdf\", \"sha256\": \"25824ef1fd6cccfdfa46f6a37fe9fdf64bf639d28342d55b8eca709e3ba031f4\", \"sender\": \"accounts@chilikafurnitureltd.in\", \"bytes\": 23701}"
+  },
+  {
+   "event": "decision",
+   "data": "{\"decision\": \"PARTIAL\", \"reason\": \"Pay INR 178,004.51 for received, correctly priced lines; hold INR 14,645.57: D3.3 Line 1 (CFL-DSK12): unit price 11,986.70 vs PO 10,897.00 (+13,076.40 > tolerance 500.00). Paying PO price.\", \"failed\": [\"D3.3\"]}"
+  },
+  {
+   "event": "resolved",
+   "data": "{\"decision\": \"PARTIAL\", \"payments\": [\"PAY-00001\"], \"notifications\": [\"N-00001\", \"N-00002\"], \"tasks\": []}"
+  }
+ ],
+ "notifications": [
+  {
+   "kind": "credit_note_request",
+   "to_role": "vendor",
+   "to_email": "meowyadav2+vendor.d09@gmail.com",
+   "subject": "Credit note request: invoice CFL1335",
+   "status": "logged"
+  },
+  {
+   "kind": "po_owner_note",
+   "to_role": "po_owner",
+   "to_email": "meowyadav2+po.neha@gmail.com",
+   "subject": "PO PO-30094 is 92% consumed",
+   "status": "logged"
+  }
+ ],
+ "tasks": [],
+ "wall_s": 0.17
+}

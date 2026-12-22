@@ -1,0 +1,507 @@
+{
+ "case_id": "test-055-d1-same-day-double",
+ "split": "test",
+ "gt": {
+  "case_id": "test-055-d1-same-day-double",
+  "split": "test",
+  "scenario": "d1-same-day-double",
+  "template": "us_sales_tax",
+  "template_seen": true,
+  "format": "jpg",
+  "file": "test-055-d1-same-day-double.jpg",
+  "file_type": "jpg",
+  "currency": "USD",
+  "vendor_id": "TX3",
+  "sender_email": "accounts@bluemesaanalyticsinc.com",
+  "defences": [
+   "D1"
+  ],
+  "defects": [],
+  "hard_negative": false,
+  "expected": {
+   "decision": "REJECTED",
+   "doc_type": "invoice",
+   "rule_ids": [
+    "D1.7"
+   ],
+   "autofills": [],
+   "corrections": [],
+   "vendor_request": [],
+   "children": [],
+   "payable": null
+  },
+  "fields": {
+   "document_type": "invoice",
+   "vendor_name": "Blue Mesa Analytics Inc.",
+   "vendor_tax_id": "76-5414006",
+   "invoice_number": "BM1164",
+   "invoice_date": "2026-12-21",
+   "due_date": null,
+   "payment_terms": "Net 45",
+   "po_number": "PO-50108",
+   "currency": "USD",
+   "billing_period": null,
+   "line_items": [
+    {
+     "item_code": "BM-DSHM",
+     "description": "Analytics dashboard subscription - monthly",
+     "quantity": 4.0,
+     "unit_price": 4285.6,
+     "amount": 17142.4
+    },
+    {
+     "item_code": "BM-CONH",
+     "description": "Data consulting (per hour)",
+     "quantity": 4.0,
+     "unit_price": 193.33,
+     "amount": 773.32
+    }
+   ],
+   "extra_charges": [],
+   "subtotal": 17915.72,
+   "tax_rate": 8.25,
+   "tax_amount": 1478.05,
+   "total": 19393.77,
+   "amount_in_words": null,
+   "prices_include_tax": false,
+   "bank": {
+    "account_holder": "Blue Mesa Analytics Inc.",
+    "account_number": "57758463205",
+    "ifsc": null,
+    "swift": "BOFAUS3NXXX",
+    "bank_name": "Bank of America"
+   }
+  },
+  "truth": {
+   "subtotal": 17915.72,
+   "tax_amount": 1478.05,
+   "total": 19393.77,
+   "vendor_id": "TX3",
+   "po_id": "PO-50108",
+   "invoice_number": "BM1164"
+  },
+  "preconditions": [
+   {
+    "type": "inflight",
+    "vendor_id": "TX3",
+    "invoice_no": "BM1164",
+    "invoice_no_norm": "BM1164",
+    "amount": 19393.77,
+    "currency": "USD",
+    "po_id": "PO-50108",
+    "fingerprint": "9fdab77b4514ad28b20b298d",
+    "submitted": "earlier today via email"
+   }
+  ],
+  "damage": {},
+  "note": "",
+  "extra": {},
+  "original": null
+ },
+ "ok": true,
+ "decision": "REJECTED",
+ "reason": "Duplicate of BM1164 (in review); duplicate score 1.00. D1.3 Invoice no. 'BM1164' normalises to 'BM1164', same as BM1164 from this vendor.; D1.4 Same vendor, PO, line items and total as BM1164 (renumbered duplicate).; D1.7 Same invoice is already queued for payment (PAY-PRE-BM1164, ready).",
+ "kind": "DUPLICATE",
+ "rules": [
+  {
+   "rule_id": "D1.3",
+   "defence": "D1",
+   "name": "Normalised invoice no.",
+   "passed": false,
+   "severity": "reject",
+   "message": "Invoice no. 'BM1164' normalises to 'BM1164', same as BM1164 from this vendor.",
+   "evidence": {
+    "normalised": "BM1164",
+    "original": "BM1164"
+   },
+   "weight": 1.0,
+   "na": false
+  },
+  {
+   "rule_id": "D1.4",
+   "defence": "D1",
+   "name": "Content fingerprint",
+   "passed": false,
+   "severity": "reject",
+   "message": "Same vendor, PO, line items and total as BM1164 (renumbered duplicate).",
+   "evidence": {
+    "fingerprint": "9fdab77b4514",
+    "original": "BM1164"
+   },
+   "weight": 0.95,
+   "na": false
+  },
+  {
+   "rule_id": "D1.6",
+   "defence": "D1",
+   "name": "Cross-vendor",
+   "passed": false,
+   "severity": "signal",
+   "message": "Vendor record TX3 duplicates TX3D (Blue Mesa Analytics Inc. (Unit 2)): same tax ID / bank account. (invoices are de-duplicated across both records)",
+   "evidence": {
+    "duplicate_record": "TX3",
+    "original_record": "TX3D"
+   },
+   "weight": 0.1,
+   "na": false
+  },
+  {
+   "rule_id": "D1.7",
+   "defence": "D1",
+   "name": "In-flight queue",
+   "passed": false,
+   "severity": "reject",
+   "message": "Same invoice is already queued for payment (PAY-PRE-BM1164, ready).",
+   "evidence": {
+    "payment": "PAY-PRE-BM1164",
+    "status": "ready",
+    "original": "BM1164"
+   },
+   "weight": 1.0,
+   "na": false
+  },
+  {
+   "rule_id": "D4.2",
+   "defence": "D4",
+   "name": "Dual readers",
+   "passed": false,
+   "severity": "signal",
+   "message": "Only one reader succeeded (ocr); values must be grounded.",
+   "evidence": {
+    "ocr": {
+     "ok": true,
+     "model": "gemini:gemini-3.1-flash-lite",
+     "ms": 4333,
+     "cached": false,
+     "error": null,
+     "tried": [
+      {
+       "model": "groq:openai/gpt-oss-120b",
+       "ok": false,
+       "ms": 0,
+       "cached": false,
+       "error": "QuotaSkip: groq:openai/gpt-oss-120b rate-limited until 20:09"
+      },
+      {
+       "model": "gemini:gemini-3.1-flash-lite",
+       "ok": true,
+       "ms": 4333,
+       "cached": false,
+       "error": null
+      }
+     ],
+     "engine": "doctr"
+    },
+    "vision": {
+     "ok": false,
+     "model": "groq:qwen/qwen3.8-27b",
+     "ms": 55080,
+     "cached": false,
+     "error": "Quota: InstructorRetryException: Error code: 429 - {'error': {'message': 'Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m7w6s23tewj8sd47hezgkp3v` service tier `on_demand` on input tokens per minute (ITPM): Limit 7000, Used 1848, Requested 6058. Please try again in 7.765714285s. Need more tokens? Upgrade to ",
+     "tried": [
+      {
+       "model": "gemini:gemini-3.5-flash",
+       "ok": false,
+       "ms": 0,
+       "cached": false,
+       "error": "QuotaSkip: gemini:gemini-3.5-flash rate-limited until 20:29"
+      },
+      {
+       "model": "gemini:gemini-3.1-flash-lite",
+       "ok": false,
+       "ms": 45016,
+       "cached": false,
+       "error": "InstructorRetryException: The write operation timed out"
+      },
+      {
+       "model": "gemini:gemini-3.5-flash-lite",
+       "ok": false,
+       "ms": 10615,
+       "cached": false,
+       "error": "InstructorRetryException: [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1018)"
+      },
+      {
+       "model": "groq:qwen/qwen3.8-27b",
+       "ok": false,
+       "ms": 55080,
+       "cached": false,
+       "error": "Quota: InstructorRetryException: Error code: 429 - {'error': {'message': 'Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m7w6s23tewj8sd47hezgkp3v` service tier `on_demand` on input tokens per minute (ITPM): Limit 7000, Used 1848, Requested 6058. Please try again in 7.765714285s. Need more tokens? Upgrade to "
+      }
+     ],
+     "engine": null
+    }
+   },
+   "weight": 0.0,
+   "na": false
+  }
+ ],
+ "ext": {
+  "document_type": "invoice",
+  "vendor_name": "Blue Mesa Analytics Inc.",
+  "vendor_tax_id": "76-5414006",
+  "vendor_address": "14 Industrieweg, Denver, CO",
+  "invoice_number": "BM1164",
+  "invoice_date": "2026-12-21",
+  "due_date": "2027-02-04",
+  "payment_terms": "Net 45",
+  "po_number": "PO-50108",
+  "currency": "USD",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "BM-DSHM",
+    "description": "Analytics dashboard subscription monthly",
+    "quantity": 4.0,
+    "unit_price": 4285.6,
+    "amount": 17142.4,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "BM-CONH",
+    "description": "Data consulting (per hour)",
+    "quantity": 4.0,
+    "unit_price": 193.33,
+    "amount": 773.32,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 17915.72,
+  "tax_rate": 8.25,
+  "tax_amount": 1478.05,
+  "tax_breakdown": [
+   {
+    "rate": 8.25,
+    "taxable": null,
+    "tax": 1478.05
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 19393.77,
+  "amount_in_words": null,
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Blue Mesa Analytics Inc.",
+   "account_number": "57758463205",
+   "ifsc": null,
+   "swift": "BOFAUS3NXXX",
+   "bank_name": "Bank of America"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "ext_read": {
+  "document_type": "invoice",
+  "vendor_name": "Blue Mesa Analytics Inc.",
+  "vendor_tax_id": "76-5414006",
+  "vendor_address": "14 Industrieweg, Denver, CO",
+  "invoice_number": "BM1164",
+  "invoice_date": "2026-12-21",
+  "due_date": null,
+  "payment_terms": "Net 45",
+  "po_number": "PO-50108",
+  "currency": "USD",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "BM-DSHM",
+    "description": "Analytics dashboard subscription monthly",
+    "quantity": 4.0,
+    "unit_price": 4285.6,
+    "amount": 17142.4,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "BM-CONH",
+    "description": "Data consulting (per hour)",
+    "quantity": 4.0,
+    "unit_price": 193.33,
+    "amount": 773.32,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 17915.72,
+  "tax_rate": 8.25,
+  "tax_amount": 1478.05,
+  "tax_breakdown": [
+   {
+    "rate": 8.25,
+    "taxable": null,
+    "tax": 1478.05
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 19393.77,
+  "amount_in_words": null,
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Blue Mesa Analytics Inc.",
+   "account_number": "57758463205",
+   "ifsc": null,
+   "swift": "BOFAUS3NXXX",
+   "bank_name": "Bank of America"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "fills": [
+  {
+   "field": "due_date",
+   "value": "2027-02-04",
+   "source": "terms",
+   "how": "invoice date + 'Net 45'"
+  }
+ ],
+ "corrections": [],
+ "missing": [],
+ "timings": {
+  "intake": 0.6,
+  "read": 7246.7,
+  "extract": 117218.8,
+  "verify": 45.0,
+  "match": 19.8,
+  "D0": 5.4,
+  "D1": 18.8,
+  "D2": 2.7,
+  "D3": 1.1,
+  "D4": 0.9,
+  "decide": 0.8,
+  "resolve": 8.3,
+  "total": 124627.5,
+  "complete": 124627.5
+ },
+ "cost_usd": 0.00034260000000000003,
+ "cached": false,
+ "readers": {
+  "ocr": {
+   "ok": true,
+   "model": "gemini:gemini-3.1-flash-lite",
+   "ms": 4333,
+   "cached": false,
+   "error": null,
+   "tried": [
+    {
+     "model": "groq:openai/gpt-oss-120b",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: groq:openai/gpt-oss-120b rate-limited until 20:09"
+    },
+    {
+     "model": "gemini:gemini-3.1-flash-lite",
+     "ok": true,
+     "ms": 4333,
+     "cached": false,
+     "error": null
+    }
+   ],
+   "engine": "doctr"
+  },
+  "vision": {
+   "ok": false,
+   "model": "groq:qwen/qwen3.8-27b",
+   "ms": 55080,
+   "cached": false,
+   "error": "Quota: InstructorRetryException: Error code: 429 - {'error': {'message': 'Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m7w6s23tewj8sd47hezgkp3v` service tier `on_demand` on input tokens per minute (ITPM): Limit 7000, Used 1848, Requested 6058. Please try again in 7.765714285s. Need more tokens? Upgrade to ",
+   "tried": [
+    {
+     "model": "gemini:gemini-3.5-flash",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: gemini:gemini-3.5-flash rate-limited until 20:29"
+    },
+    {
+     "model": "gemini:gemini-3.1-flash-lite",
+     "ok": false,
+     "ms": 45016,
+     "cached": false,
+     "error": "InstructorRetryException: The write operation timed out"
+    },
+    {
+     "model": "gemini:gemini-3.5-flash-lite",
+     "ok": false,
+     "ms": 10615,
+     "cached": false,
+     "error": "InstructorRetryException: [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1018)"
+    },
+    {
+     "model": "groq:qwen/qwen3.8-27b",
+     "ok": false,
+     "ms": 55080,
+     "cached": false,
+     "error": "Quota: InstructorRetryException: Error code: 429 - {'error': {'message': 'Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m7w6s23tewj8sd47hezgkp3v` service tier `on_demand` on input tokens per minute (ITPM): Limit 7000, Used 1848, Requested 6058. Please try again in 7.765714285s. Need more tokens? Upgrade to "
+    }
+   ],
+   "engine": null
+  }
+ },
+ "quality": {
+  "kind": "scan",
+  "rotation": 0,
+  "skew": 0.0,
+  "perspective": false,
+  "blur": 472.7,
+  "usable": true,
+  "pages": 1,
+  "ocr_engine": "doctr",
+  "ocr_conf": 0.994
+ },
+ "vendor_id": "TX3",
+ "po_id": "PO-50108",
+ "po_source": "invoice",
+ "internal_ref": null,
+ "payable": 19393.77,
+ "children": null,
+ "audit": [
+  {
+   "event": "intake",
+   "data": "{\"filename\": \"test-055-d1-same-day-double.jpg\", \"sha256\": \"1f05319497460c93f39edd6f6e4c5ed7853933a5400b5cb5bc54287b2b2fd3a4\", \"sender\": \"accounts@bluemesaanalyticsinc.com\", \"bytes\": 239573}"
+  },
+  {
+   "event": "decision",
+   "data": "{\"decision\": \"REJECTED\", \"reason\": \"Duplicate of BM1164 (in review); duplicate score 1.00. D1.3 Invoice no. 'BM1164' normalises to 'BM1164', same as BM1164 from this vendor.; D1.4 Same vendor, PO, line items and total as BM1164 (renumbered duplicate).; D1.7 Same invoice is already queued for payment (PAY-PRE-BM1164, ready).\", \"failed\": [\"D1.3\", \"D1.4\", \"D1.6\", \"D1.7\", \"D4.2\"]}"
+  },
+  {
+   "event": "resolved",
+   "data": "{\"decision\": \"REJECTED\", \"payments\": [], \"notifications\": [\"N-00001\", \"N-00002\"], \"tasks\": []}"
+  }
+ ],
+ "notifications": [
+  {
+   "kind": "duplicate_vendor_reply",
+   "to_role": "vendor",
+   "to_email": "meowyadav2+vendor.tx3@gmail.com",
+   "subject": "Invoice BM1164: already paid / already received",
+   "status": "logged"
+  },
+  {
+   "kind": "duplicate_ap_sidebyside",
+   "to_role": "ap",
+   "to_email": "meowyadav2+ap@gmail.com",
+   "subject": "[Duplicate blocked] BM1164 vs BM1164",
+   "status": "logged"
+  }
+ ],
+ "tasks": [],
+ "wall_s": 124.63
+}

@@ -1,0 +1,499 @@
+{
+ "case_id": "test-158-combo-duplicate-plus-bank-change",
+ "split": "test",
+ "gt": {
+  "case_id": "test-158-combo-duplicate-plus-bank-change",
+  "split": "test",
+  "scenario": "combo-duplicate-plus-bank-change",
+  "template": "corporate",
+  "template_seen": true,
+  "format": "born_digital",
+  "file": "test-158-combo-duplicate-plus-bank-change.pdf",
+  "file_type": "pdf",
+  "currency": "INR",
+  "vendor_id": "T05",
+  "sender_email": "accounts@nilgiriutilitiesenterp.in",
+  "defences": [
+   "D1",
+   "D2"
+  ],
+  "defects": [],
+  "hard_negative": false,
+  "expected": {
+   "decision": "REJECTED",
+   "doc_type": "invoice",
+   "rule_ids": [
+    "D1.4",
+    "D2.1"
+   ],
+   "autofills": [],
+   "corrections": [],
+   "vendor_request": [],
+   "children": [],
+   "payable": null
+  },
+  "fields": {
+   "document_type": "invoice",
+   "vendor_name": "Nilgiri Utilities Enterprises",
+   "vendor_tax_id": "29NAJCD8699W1ZJ",
+   "invoice_number": "1429",
+   "invoice_date": "2026-11-21",
+   "due_date": null,
+   "payment_terms": "Net 30",
+   "po_number": "PO-50316",
+   "currency": "INR",
+   "billing_period": null,
+   "line_items": [
+    {
+     "item_code": "NUE-WTR",
+     "description": "Treated water supply (per kL)",
+     "quantity": 100.0,
+     "unit_price": 67.65,
+     "amount": 6765.0
+    },
+    {
+     "item_code": "NUE-PWR",
+     "description": "Electricity supply - HT connection (per kWh)",
+     "quantity": 200.0,
+     "unit_price": 9.65,
+     "amount": 1930.0
+    }
+   ],
+   "extra_charges": [],
+   "subtotal": 8695.0,
+   "tax_rate": 18.0,
+   "tax_amount": 1565.1,
+   "total": 10260.1,
+   "amount_in_words": "Rupees Ten Thousand Two Hundred Sixty and Ten Paise Only",
+   "prices_include_tax": false,
+   "bank": {
+    "account_holder": "Nilgiri Utilities Enterprises",
+    "account_number": "4600353290952",
+    "ifsc": "YESB0628512",
+    "swift": "ICICINBB",
+    "bank_name": "Yes Bank"
+   }
+  },
+  "truth": {
+   "subtotal": 8695.0,
+   "tax_amount": 1565.1,
+   "total": 10260.1,
+   "vendor_id": "T05",
+   "po_id": "PO-50316",
+   "invoice_number": "1429"
+  },
+  "preconditions": [],
+  "damage": {},
+  "note": "precedence: certain duplicate -> REJECTED; bank-change alert still raised",
+  "extra": {},
+  "original": {
+   "invoice_no": "NUE1428",
+   "payment_ref": "UTR202683489046",
+   "paid_date": "2026-12-12",
+   "amount": 10260.1,
+   "vendor_id": "T05"
+  }
+ },
+ "ok": true,
+ "decision": "REJECTED",
+ "reason": "Duplicate of NUE1428 paid on 2026-12-12 (ref UTR202683489046); duplicate score 0.95. D1.4 Same vendor, PO, line items and total as NUE1428 (renumbered duplicate). | ALSO: D2.1 Invoice account xxxxxxxxx0952 differs from verified master account xxxxxxxxxx3416. Payment frozen.; D2.2 IFSC YESB0628512 != master ICIC0140141; bank 'Yes Bank' != master 'ICICI Bank'. (fraud alert raised).",
+ "kind": "DUPLICATE",
+ "rules": [
+  {
+   "rule_id": "D1.4",
+   "defence": "D1",
+   "name": "Content fingerprint",
+   "passed": false,
+   "severity": "reject",
+   "message": "Same vendor, PO, line items and total as NUE1428 (renumbered duplicate).",
+   "evidence": {
+    "fingerprint": "afdd86680e3a",
+    "original": "NUE1428"
+   },
+   "weight": 0.95,
+   "na": false
+  },
+  {
+   "rule_id": "D2.1",
+   "defence": "D2",
+   "name": "Account vs master",
+   "passed": false,
+   "severity": "freeze",
+   "message": "Invoice account xxxxxxxxx0952 differs from verified master account xxxxxxxxxx3416. Payment frozen.",
+   "evidence": {
+    "invoice": "xxxxxxxxx0952",
+    "master": "xxxxxxxxxx3416",
+    "invoice_full": "4600353290952"
+   },
+   "weight": 0.0,
+   "na": false
+  },
+  {
+   "rule_id": "D2.2",
+   "defence": "D2",
+   "name": "Routing / bank / country",
+   "passed": false,
+   "severity": "freeze",
+   "message": "IFSC YESB0628512 != master ICIC0140141; bank 'Yes Bank' != master 'ICICI Bank'.",
+   "evidence": {
+    "issues": [
+     "IFSC YESB0628512 != master ICIC0140141",
+     "bank 'Yes Bank' != master 'ICICI Bank'"
+    ]
+   },
+   "weight": 0.0,
+   "na": false
+  },
+  {
+   "rule_id": "D2.5",
+   "defence": "D2",
+   "name": "Pressure language",
+   "passed": false,
+   "severity": "signal",
+   "message": "Pressure wording found: bank details have changed (signal only).",
+   "evidence": {
+    "phrases": [
+     "bank details have changed"
+    ]
+   },
+   "weight": 0.2,
+   "na": false
+  },
+  {
+   "rule_id": "D2.6",
+   "defence": "D2",
+   "name": "Behaviour",
+   "passed": false,
+   "severity": "signal",
+   "message": "first payment to this account.",
+   "evidence": {
+    "z_score": -2.52,
+    "history": 11,
+    "signals": [
+     "first payment to this account"
+    ],
+    "verified_change": false
+   },
+   "weight": 0.3,
+   "na": false
+  },
+  {
+   "rule_id": "D3.2",
+   "defence": "D3",
+   "name": "Qty billed <= received",
+   "passed": false,
+   "severity": "hold",
+   "message": "Line 1 (NUE-WTR): billed 100 but only 0 received and not yet billed (GRN 100, billed before 100).",
+   "evidence": {
+    "issues": [
+     {
+      "line": 1,
+      "item": "NUE-WTR",
+      "billed": 100.0,
+      "received_unbilled": 0.0,
+      "received": 100.0,
+      "billed_before": 100.0
+     },
+     {
+      "line": 2,
+      "item": "NUE-PWR",
+      "billed": 200.0,
+      "received_unbilled": 0.0,
+      "received": 200.0,
+      "billed_before": 200.0
+     }
+    ]
+   },
+   "weight": 0.0,
+   "na": false
+  },
+  {
+   "rule_id": "D3.4",
+   "defence": "D3",
+   "name": "Cumulative <= PO",
+   "passed": false,
+   "severity": "hold",
+   "message": "Line 1 (NUE-WTR): 100 already billed of PO qty 100; billing 100 more exceeds the PO.",
+   "evidence": {
+    "issues": [
+     {
+      "line": 1,
+      "item": "NUE-WTR",
+      "billed": 100.0,
+      "po_qty": 100.0,
+      "billed_before": 100.0
+     },
+     {
+      "line": 2,
+      "item": "NUE-PWR",
+      "billed": 200.0,
+      "po_qty": 200.0,
+      "billed_before": 200.0
+     }
+    ]
+   },
+   "weight": 0.0,
+   "na": false
+  }
+ ],
+ "ext": {
+  "document_type": "invoice",
+  "vendor_name": "Nilgiri Utilities Enterprises",
+  "vendor_tax_id": "29NAJCD8699W1ZJ",
+  "vendor_address": "54, Bommasandra Industrial Area, Tumakuru 470848, Karnataka",
+  "invoice_number": "1429",
+  "invoice_date": "2026-11-21",
+  "due_date": "2026-12-21",
+  "payment_terms": "Net 30",
+  "po_number": "PO-50316",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "NUE-WTR",
+    "description": "Treated water supply (per kL)",
+    "quantity": 100.0,
+    "unit_price": 67.65,
+    "amount": 6765.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "NUE-PWR",
+    "description": "Electricity supply - HT connection (per kWh)",
+    "quantity": 200.0,
+    "unit_price": 9.65,
+    "amount": 1930.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 8695.0,
+  "tax_rate": null,
+  "tax_amount": 1565.1,
+  "tax_breakdown": [
+   {
+    "rate": 9.0,
+    "taxable": null,
+    "tax": 782.55
+   },
+   {
+    "rate": 9.0,
+    "taxable": null,
+    "tax": 782.55
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 10260.1,
+  "amount_in_words": "Rupees Ten Thousand Two Hundred Sixty and Ten Paise Only",
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Nilgiri Utilities Enterprises",
+   "account_number": "4600353290952",
+   "ifsc": "YESB0628512",
+   "swift": "ICICINBB",
+   "bank_name": "Yes Bank"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "ext_read": {
+  "document_type": "invoice",
+  "vendor_name": "Nilgiri Utilities Enterprises",
+  "vendor_tax_id": "29NAJCD8699W1ZJ",
+  "vendor_address": "54, Bommasandra Industrial Area, Tumakuru 470848, Karnataka",
+  "invoice_number": "1429",
+  "invoice_date": "2026-11-21",
+  "due_date": null,
+  "payment_terms": "Net 30",
+  "po_number": "PO-50316",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "NUE-WTR",
+    "description": "Treated water supply (per kL)",
+    "quantity": 100.0,
+    "unit_price": 67.65,
+    "amount": 6765.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "NUE-PWR",
+    "description": "Electricity supply - HT connection (per kWh)",
+    "quantity": 200.0,
+    "unit_price": 9.65,
+    "amount": 1930.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 8695.0,
+  "tax_rate": null,
+  "tax_amount": 1565.1,
+  "tax_breakdown": [
+   {
+    "rate": 9.0,
+    "taxable": null,
+    "tax": 782.55
+   },
+   {
+    "rate": 9.0,
+    "taxable": null,
+    "tax": 782.55
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 10260.1,
+  "amount_in_words": "Rupees Ten Thousand Two Hundred Sixty and Ten Paise Only",
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Nilgiri Utilities Enterprises",
+   "account_number": "4600353290952",
+   "ifsc": "YESB0628512",
+   "swift": "ICICINBB",
+   "bank_name": "Yes Bank"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "fills": [
+  {
+   "field": "due_date",
+   "value": "2026-12-21",
+   "source": "terms",
+   "how": "invoice date + 'Net 30'"
+  }
+ ],
+ "corrections": [],
+ "missing": [],
+ "timings": {
+  "intake": 0.9,
+  "read": 13.4,
+  "extract": 6620.9,
+  "verify": 29.6,
+  "match": 8.7,
+  "D0": 1.3,
+  "D1": 6.6,
+  "D2": 3.0,
+  "D3": 1.1,
+  "D4": 1.1,
+  "decide": 0.9,
+  "resolve": 21.9,
+  "total": 6756.7,
+  "complete": 6756.7
+ },
+ "cost_usd": 0.00036590000000000006,
+ "cached": false,
+ "readers": {
+  "text": {
+   "ok": true,
+   "model": "gemini:gemini-3.1-flash-lite",
+   "ms": 2553,
+   "cached": false,
+   "error": null,
+   "tried": [
+    {
+     "model": "groq:openai/gpt-oss-120b",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: groq:openai/gpt-oss-120b rate-limited until 20:09"
+    },
+    {
+     "model": "gemini:gemini-3.1-flash-lite",
+     "ok": true,
+     "ms": 2553,
+     "cached": false,
+     "error": null
+    }
+   ],
+   "engine": null
+  }
+ },
+ "quality": {
+  "kind": "text"
+ },
+ "vendor_id": "T05",
+ "po_id": "PO-50316",
+ "po_source": "invoice",
+ "internal_ref": null,
+ "payable": 0.0,
+ "children": null,
+ "audit": [
+  {
+   "event": "intake",
+   "data": "{\"filename\": \"test-158-combo-duplicate-plus-bank-change.pdf\", \"sha256\": \"cff8a04c997d7af8bb5e29cc1a2b482e8d7375d755dcdacdee3759e9c08991d8\", \"sender\": \"accounts@nilgiriutilitiesenterp.in\", \"bytes\": 3010}"
+  },
+  {
+   "event": "decision",
+   "data": "{\"decision\": \"REJECTED\", \"reason\": \"Duplicate of NUE1428 paid on 2026-12-12 (ref UTR202683489046); duplicate score 0.95. D1.4 Same vendor, PO, line items and total as NUE1428 (renumbered duplicate). | ALSO: D2.1 Invoice account xxxxxxxxx0952 differs from verified master account xxxxxxxxxx3416. Payment frozen.; D2.2 IFSC YESB0628512 != master ICIC0140141; bank 'Yes Bank' != master 'ICICI Bank'. (fraud alert raised).\", \"failed\": [\"D1.4\", \"D2.1\", \"D2.2\", \"D2.5\", \"D2.6\", \"D3.2\", \"D3.4\"]}"
+  },
+  {
+   "event": "resolved",
+   "data": "{\"decision\": \"REJECTED\", \"payments\": [\"PAY-00001\"], \"notifications\": [\"N-00001\", \"N-00002\", \"N-00003\", \"N-00004\", \"N-00005\"], \"tasks\": [\"T-00001\"]}"
+  }
+ ],
+ "notifications": [
+  {
+   "kind": "duplicate_vendor_reply",
+   "to_role": "vendor",
+   "to_email": "meowyadav2+vendor.t05@gmail.com",
+   "subject": "Invoice 1429: already paid / already received",
+   "status": "logged"
+  },
+  {
+   "kind": "duplicate_ap_sidebyside",
+   "to_role": "ap",
+   "to_email": "meowyadav2+ap@gmail.com",
+   "subject": "[Duplicate blocked] 1429 vs NUE1428",
+   "status": "logged"
+  },
+  {
+   "kind": "fraud_alert",
+   "to_role": "finance_controller",
+   "to_email": "meowyadav2+controller@gmail.com",
+   "subject": "URGENT: payment frozen, bank details mismatch - Nilgiri Utilities Enterprises 1429",
+   "status": "logged"
+  },
+  {
+   "kind": "vendor_bank_verification",
+   "to_role": "vendor",
+   "to_email": "meowyadav2+vendor.t05@gmail.com",
+   "subject": "Please confirm your bank details - invoice 1429",
+   "status": "logged"
+  },
+  {
+   "kind": "po_owner_fraud_notice",
+   "to_role": "po_owner",
+   "to_email": "meowyadav2+po.arjun@gmail.com",
+   "subject": "FYI: payment on PO PO-50316 frozen",
+   "status": "logged"
+  }
+ ],
+ "tasks": [
+  {
+   "type": "callback",
+   "title": "Call Nilgiri Utilities Enterprises on the registered number to verify bank details",
+   "assignee_role": "finance_controller"
+  }
+ ],
+ "wall_s": 6.76
+}

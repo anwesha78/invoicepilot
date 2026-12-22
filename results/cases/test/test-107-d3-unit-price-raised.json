@@ -1,0 +1,385 @@
+{
+ "case_id": "test-107-d3-unit-price-raised",
+ "split": "test",
+ "gt": {
+  "case_id": "test-107-d3-unit-price-raised",
+  "split": "test",
+  "scenario": "d3-unit-price-raised",
+  "template": "freelancer",
+  "template_seen": false,
+  "format": "born_digital",
+  "file": "test-107-d3-unit-price-raised.pdf",
+  "file_type": "pdf",
+  "currency": "INR",
+  "vendor_id": "TF2",
+  "sender_email": "accounts@arnavsethidesignstudio.in",
+  "defences": [
+   "D3"
+  ],
+  "defects": [],
+  "hard_negative": false,
+  "expected": {
+   "decision": "PARTIAL",
+   "doc_type": "invoice",
+   "rule_ids": [
+    "D3.3"
+   ],
+   "autofills": [],
+   "corrections": [],
+   "vendor_request": [],
+   "children": [],
+   "payable": 377448.96
+  },
+  "fields": {
+   "document_type": "invoice",
+   "vendor_name": "Arnav Sethi Design Studio",
+   "vendor_tax_id": "32AJVCL1745T1Z3",
+   "invoice_number": "ASD-1809",
+   "invoice_date": "2026-12-19",
+   "due_date": null,
+   "payment_terms": "Net 15",
+   "po_number": "PO-50204",
+   "currency": "INR",
+   "billing_period": null,
+   "line_items": [
+    {
+     "item_code": "ASD-NETA",
+     "description": "Network audit (per site)",
+     "quantity": 2,
+     "unit_price": 29761,
+     "amount": 59522
+    },
+    {
+     "item_code": "ASD-LAPR",
+     "description": "Laptop refurbishment service",
+     "quantity": 20,
+     "unit_price": 3722.72,
+     "amount": 74454.4
+    },
+    {
+     "item_code": "ASD-AMCM",
+     "description": "IT support AMC - monthly fee (50 seats)",
+     "quantity": 3,
+     "unit_price": 63370,
+     "amount": 190110
+    }
+   ],
+   "extra_charges": [],
+   "subtotal": 324086.4,
+   "tax_rate": 18.0,
+   "tax_amount": 58335.55,
+   "total": 382421.95,
+   "amount_in_words": null,
+   "prices_include_tax": false,
+   "bank": {
+    "account_holder": "Arnav Sethi Design Studio",
+    "account_number": "54484495951954",
+    "ifsc": "UTIB0209080",
+    "swift": "AXISINBB",
+    "bank_name": "Axis Bank"
+   }
+  },
+  "truth": {
+   "subtotal": 324086.4,
+   "tax_amount": 58335.55,
+   "total": 382421.95,
+   "vendor_id": "TF2",
+   "po_id": "PO-50204",
+   "invoice_number": "ASD-1809"
+  },
+  "preconditions": [],
+  "damage": {},
+  "note": "",
+  "extra": {},
+  "original": null
+ },
+ "ok": true,
+ "decision": "PARTIAL",
+ "reason": "Pay INR 377,448.96 for received, correctly priced lines; hold INR 4,972.99: D3.3 Line 2 (ASD-LAPR): unit price 3,722.72 vs PO 3,512.00 (+4,214.40 > tolerance 500.00). Paying PO price.",
+ "kind": "PARTIAL",
+ "rules": [
+  {
+   "rule_id": "D2.6",
+   "defence": "D2",
+   "name": "Behaviour",
+   "passed": false,
+   "severity": "signal",
+   "message": "amount z-score 13.4 vs vendor history.",
+   "evidence": {
+    "z_score": 13.4,
+    "history": 10,
+    "signals": [
+     "amount z-score 13.4 vs vendor history"
+    ],
+    "verified_change": false
+   },
+   "weight": 0.15,
+   "na": false
+  },
+  {
+   "rule_id": "D3.3",
+   "defence": "D3",
+   "name": "Unit price vs PO",
+   "passed": false,
+   "severity": "partial",
+   "message": "Line 2 (ASD-LAPR): unit price 3,722.72 vs PO 3,512.00 (+4,214.40 > tolerance 500.00). Paying PO price.",
+   "evidence": {
+    "issues": [
+     {
+      "line": 2,
+      "item": "ASD-LAPR",
+      "invoice_price": 3722.72,
+      "po_price": 3512.0,
+      "delta": 4214.4,
+      "allowed": 500.0
+     }
+    ],
+    "tolerance": {
+     "pct": 0.02,
+     "abs": 500.0
+    }
+   },
+   "weight": 0.0,
+   "na": false
+  }
+ ],
+ "ext": {
+  "document_type": "invoice",
+  "vendor_name": "Arnav Sethi Design Studio",
+  "vendor_tax_id": "32AJVCL1745T1Z3",
+  "vendor_address": "17, Sitapura Industrial Area, Thrissur 135694, Kerala",
+  "invoice_number": "ASD-1809",
+  "invoice_date": "2026-12-19",
+  "due_date": "2027-01-03",
+  "payment_terms": "Net 15",
+  "po_number": "PO-50204",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": null,
+    "description": "Network audit (per site)",
+    "quantity": 2.0,
+    "unit_price": 29761.0,
+    "amount": 59522.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": null,
+    "description": "Laptop refurbishment service",
+    "quantity": 20.0,
+    "unit_price": 3722.72,
+    "amount": 74454.4,
+    "quantity_printed": true
+   },
+   {
+    "item_code": null,
+    "description": "IT support AMC - monthly fee (50 seats)",
+    "quantity": 3.0,
+    "unit_price": 63370.0,
+    "amount": 190110.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 324086.4,
+  "tax_rate": 18.0,
+  "tax_amount": 58335.55,
+  "tax_breakdown": [
+   {
+    "rate": 18.0,
+    "taxable": 324086.4,
+    "tax": 58335.55
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 382421.95,
+  "amount_in_words": null,
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Arnav Sethi Design Studio",
+   "account_number": "54484495951954",
+   "ifsc": "UTIB0209080",
+   "swift": "AXISINBB",
+   "bank_name": "Axis Bank"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "ext_read": {
+  "document_type": "invoice",
+  "vendor_name": "Arnav Sethi Design Studio",
+  "vendor_tax_id": "32AJVCL1745T1Z3",
+  "vendor_address": "17, Sitapura Industrial Area, Thrissur 135694, Kerala",
+  "invoice_number": "ASD-1809",
+  "invoice_date": "2026-12-19",
+  "due_date": null,
+  "payment_terms": "Net 15",
+  "po_number": "PO-50204",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": null,
+    "description": "Network audit (per site)",
+    "quantity": 2.0,
+    "unit_price": 29761.0,
+    "amount": 59522.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": null,
+    "description": "Laptop refurbishment service",
+    "quantity": 20.0,
+    "unit_price": 3722.72,
+    "amount": 74454.4,
+    "quantity_printed": true
+   },
+   {
+    "item_code": null,
+    "description": "IT support AMC - monthly fee (50 seats)",
+    "quantity": 3.0,
+    "unit_price": 63370.0,
+    "amount": 190110.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 324086.4,
+  "tax_rate": 18.0,
+  "tax_amount": 58335.55,
+  "tax_breakdown": [
+   {
+    "rate": 18.0,
+    "taxable": 324086.4,
+    "tax": 58335.55
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 382421.95,
+  "amount_in_words": null,
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Arnav Sethi Design Studio",
+   "account_number": "54484495951954",
+   "ifsc": "UTIB0209080",
+   "swift": "AXISINBB",
+   "bank_name": "Axis Bank"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "fills": [
+  {
+   "field": "due_date",
+   "value": "2027-01-03",
+   "source": "terms",
+   "how": "invoice date + 'Net 15'"
+  }
+ ],
+ "corrections": [],
+ "missing": [],
+ "timings": {
+  "intake": 0.8,
+  "read": 17.1,
+  "extract": 15676.5,
+  "verify": 28.6,
+  "match": 10.2,
+  "D0": 1.2,
+  "D1": 6.4,
+  "D2": 2.6,
+  "D3": 1.1,
+  "D4": 1.0,
+  "decide": 0.8,
+  "resolve": 22.5,
+  "total": 15813.6,
+  "complete": 15813.6
+ },
+ "cost_usd": 0.0003799,
+ "cached": false,
+ "readers": {
+  "text": {
+   "ok": true,
+   "model": "gemini:gemini-3.1-flash-lite",
+   "ms": 4015,
+   "cached": false,
+   "error": null,
+   "tried": [
+    {
+     "model": "groq:openai/gpt-oss-120b",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: groq:openai/gpt-oss-120b rate-limited until 20:09"
+    },
+    {
+     "model": "gemini:gemini-3.1-flash-lite",
+     "ok": true,
+     "ms": 4015,
+     "cached": false,
+     "error": null
+    }
+   ],
+   "engine": null
+  }
+ },
+ "quality": {
+  "kind": "text"
+ },
+ "vendor_id": "TF2",
+ "po_id": "PO-50204",
+ "po_source": "invoice",
+ "internal_ref": null,
+ "payable": 377448.96,
+ "children": null,
+ "audit": [
+  {
+   "event": "intake",
+   "data": "{\"filename\": \"test-107-d3-unit-price-raised.pdf\", \"sha256\": \"77cc34db9b1f6067743e3d8b5374fc81c8a8604c90f31cb5b7282d7bf6b1f59e\", \"sender\": \"accounts@arnavsethidesignstudio.in\", \"bytes\": 2968}"
+  },
+  {
+   "event": "decision",
+   "data": "{\"decision\": \"PARTIAL\", \"reason\": \"Pay INR 377,448.96 for received, correctly priced lines; hold INR 4,972.99: D3.3 Line 2 (ASD-LAPR): unit price 3,722.72 vs PO 3,512.00 (+4,214.40 > tolerance 500.00). Paying PO price.\", \"failed\": [\"D2.6\", \"D3.3\"]}"
+  },
+  {
+   "event": "resolved",
+   "data": "{\"decision\": \"PARTIAL\", \"payments\": [\"PAY-00001\"], \"notifications\": [\"N-00001\", \"N-00002\"], \"tasks\": []}"
+  }
+ ],
+ "notifications": [
+  {
+   "kind": "credit_note_request",
+   "to_role": "vendor",
+   "to_email": "meowyadav2+vendor.tf2@gmail.com",
+   "subject": "Credit note request: invoice ASD-1809",
+   "status": "logged"
+  },
+  {
+   "kind": "po_owner_note",
+   "to_role": "po_owner",
+   "to_email": "meowyadav2+po.farhan@gmail.com",
+   "subject": "PO PO-50204 is 100% consumed",
+   "status": "logged"
+  }
+ ],
+ "tasks": [],
+ "wall_s": 15.82
+}

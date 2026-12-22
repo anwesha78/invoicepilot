@@ -1,0 +1,296 @@
+{
+ "case_id": "test-165-combo-credit-note",
+ "split": "test",
+ "gt": {
+  "case_id": "test-165-combo-credit-note",
+  "split": "test",
+  "scenario": "combo-credit-note",
+  "template": "credit_note",
+  "template_seen": true,
+  "format": "born_digital",
+  "file": "test-165-combo-credit-note.pdf",
+  "file_type": "pdf",
+  "currency": "INR",
+  "vendor_id": "T04",
+  "sender_email": "accounts@tungabhadralabinstrume.com",
+  "defences": [
+   "D3"
+  ],
+  "defects": [],
+  "hard_negative": false,
+  "expected": {
+   "decision": "APPROVED",
+   "doc_type": "credit_note",
+   "rule_ids": [],
+   "autofills": [],
+   "corrections": [],
+   "vendor_request": [],
+   "children": [],
+   "payable": null
+  },
+  "fields": {
+   "document_type": "credit_note",
+   "vendor_name": "Tungabhadra Lab Instruments Industries",
+   "vendor_tax_id": "23TZRCS2079X1Z7",
+   "invoice_number": "CN-476",
+   "invoice_date": "2026-12-19",
+   "due_date": null,
+   "payment_terms": "Net 30",
+   "po_number": "PO-50329",
+   "currency": "INR",
+   "billing_period": null,
+   "line_items": [
+    {
+     "item_code": "TLI-BKR5",
+     "description": "Return: Borosilicate beaker set (5 pcs)",
+     "quantity": 5.0,
+     "unit_price": 1184,
+     "amount": 5920.0
+    }
+   ],
+   "extra_charges": [],
+   "subtotal": 5920.0,
+   "tax_rate": 12.0,
+   "tax_amount": 710.4,
+   "total": 6630.4,
+   "amount_in_words": "Rupees Six Thousand Six Hundred Thirty and Forty Paise Only",
+   "prices_include_tax": false,
+   "bank": {
+    "account_holder": "Tungabhadra Lab Instruments Industries",
+    "account_number": "2660313679382",
+    "ifsc": "KKBK0295906",
+    "swift": "KKBKINBB",
+    "bank_name": "Kotak Mahindra Bank"
+   }
+  },
+  "truth": {
+   "subtotal": 5920.0,
+   "tax_amount": 710.4,
+   "total": 6630.4,
+   "vendor_id": "T04",
+   "po_id": "PO-50329",
+   "invoice_number": "CN-476"
+  },
+  "preconditions": [],
+  "damage": {},
+  "note": "credit note against a paid invoice -> recorded as vendor credit, no payment",
+  "extra": {},
+  "original": {
+   "invoice_no": "TLI1314",
+   "payment_ref": "UTR202633765652",
+   "paid_date": "2026-12-12",
+   "amount": 498965.6,
+   "vendor_id": "T04"
+  }
+ },
+ "ok": true,
+ "decision": "APPROVED",
+ "reason": "Credit note CN-476 against TLI1314 verified; recorded as vendor credit INR 6,630.40 (no payment).",
+ "kind": "CREDIT_NOTE",
+ "rules": [],
+ "ext": {
+  "document_type": "credit_note",
+  "vendor_name": "TL Tungabhadra Lab Instruments Industries",
+  "vendor_tax_id": "23TZRCS2079X1Z7",
+  "vendor_address": "183, Sector 63, Indore 226156, Madhya Pradesh",
+  "invoice_number": "CN-476",
+  "invoice_date": "2026-12-19",
+  "due_date": "2027-01-18",
+  "payment_terms": "Net 30",
+  "po_number": "PO-50329",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "TLI-BKR5",
+    "description": "Return: Borosilicate beaker set (5 pcs)",
+    "quantity": 5.0,
+    "unit_price": 1184.0,
+    "amount": 5920.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 5920.0,
+  "tax_rate": null,
+  "tax_amount": 710.4,
+  "tax_breakdown": [
+   {
+    "rate": 12.0,
+    "taxable": 5920.0,
+    "tax": 710.4
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 6630.4,
+  "amount_in_words": "Rupees Six Thousand Six Hundred Thirty and Forty Paise Only",
+  "original_invoice_ref": "TLI1314",
+  "irn": null,
+  "bank": {
+   "account_holder": "Tungabhadra Lab Instruments Industries",
+   "account_number": "2660313679382",
+   "ifsc": "KKBK0295906",
+   "swift": "KKBKINBB",
+   "bank_name": "Kotak Mahindra Bank"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "ext_read": {
+  "document_type": "credit_note",
+  "vendor_name": "TL Tungabhadra Lab Instruments Industries",
+  "vendor_tax_id": "23TZRCS2079X1Z7",
+  "vendor_address": "183, Sector 63, Indore 226156, Madhya Pradesh",
+  "invoice_number": "CN-476",
+  "invoice_date": "2026-12-19",
+  "due_date": null,
+  "payment_terms": "Net 30",
+  "po_number": "PO-50329",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "TLI-BKR5",
+    "description": "Return: Borosilicate beaker set (5 pcs)",
+    "quantity": 5.0,
+    "unit_price": 1184.0,
+    "amount": 5920.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 5920.0,
+  "tax_rate": null,
+  "tax_amount": 710.4,
+  "tax_breakdown": [
+   {
+    "rate": 12.0,
+    "taxable": 5920.0,
+    "tax": 710.4
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 6630.4,
+  "amount_in_words": "Rupees Six Thousand Six Hundred Thirty and Forty Paise Only",
+  "original_invoice_ref": "TLI1314",
+  "irn": null,
+  "bank": {
+   "account_holder": null,
+   "account_number": null,
+   "ifsc": null,
+   "swift": null,
+   "bank_name": null
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "fills": [
+  {
+   "field": "bank.account_number",
+   "value": "2660313679382",
+   "source": "vendor_master",
+   "how": "no bank details printed; verified master account"
+  },
+  {
+   "field": "due_date",
+   "value": "2027-01-18",
+   "source": "terms",
+   "how": "invoice date + 'Net 30'"
+  }
+ ],
+ "corrections": [],
+ "missing": [],
+ "timings": {
+  "intake": 0.7,
+  "read": 12.6,
+  "extract": 57937.2,
+  "verify": 30.7,
+  "match": 8.7,
+  "D0": 1.3,
+  "D1": 6.1,
+  "D2": 2.2,
+  "D3": 1.0,
+  "D4": 0.9,
+  "decide": 0.9,
+  "resolve": 6.7,
+  "total": 58056.2,
+  "complete": 58056.2
+ },
+ "cost_usd": 0.000329,
+ "cached": false,
+ "readers": {
+  "text": {
+   "ok": true,
+   "model": "gemini:gemini-3.5-flash-lite",
+   "ms": 2138,
+   "cached": false,
+   "error": null,
+   "tried": [
+    {
+     "model": "groq:openai/gpt-oss-120b",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: groq:openai/gpt-oss-120b rate-limited until 20:09"
+    },
+    {
+     "model": "gemini:gemini-3.1-flash-lite",
+     "ok": false,
+     "ms": 44850,
+     "cached": false,
+     "error": "InstructorRetryException: 504 DEADLINE_EXCEEDED. {'error': {'code': 504, 'message': 'Deadline expired before operation could complete.', 'status': 'DEADLINE_EXCEEDED'}}"
+    },
+    {
+     "model": "gemini:gemini-3.5-flash-lite",
+     "ok": true,
+     "ms": 2138,
+     "cached": false,
+     "error": null
+    }
+   ],
+   "engine": null
+  }
+ },
+ "quality": {
+  "kind": "text"
+ },
+ "vendor_id": "T04",
+ "po_id": "PO-50329",
+ "po_source": "invoice",
+ "internal_ref": null,
+ "payable": null,
+ "children": null,
+ "audit": [
+  {
+   "event": "intake",
+   "data": "{\"filename\": \"test-165-combo-credit-note.pdf\", \"sha256\": \"1b2d32b08e079c5c3e7d9da7eeb3334bb1c26c199b7bdaf05235da217d903ff3\", \"sender\": \"accounts@tungabhadralabinstrume.com\", \"bytes\": 2876}"
+  },
+  {
+   "event": "decision",
+   "data": "{\"decision\": \"APPROVED\", \"reason\": \"Credit note CN-476 against TLI1314 verified; recorded as vendor credit INR 6,630.40 (no payment).\", \"failed\": []}"
+  },
+  {
+   "event": "resolved",
+   "data": "{\"decision\": \"APPROVED\", \"payments\": [], \"notifications\": [], \"tasks\": []}"
+  }
+ ],
+ "notifications": [],
+ "tasks": [],
+ "wall_s": 58.06
+}

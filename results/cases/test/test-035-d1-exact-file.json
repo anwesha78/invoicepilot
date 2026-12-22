@@ -1,0 +1,532 @@
+{
+ "case_id": "test-035-d1-exact-file",
+ "split": "test",
+ "gt": {
+  "case_id": "test-035-d1-exact-file",
+  "split": "test",
+  "scenario": "d1-exact-file",
+  "template": "gst_einvoice",
+  "template_seen": true,
+  "format": "born_digital",
+  "file": "test-035-d1-exact-file.pdf",
+  "file_type": "pdf",
+  "currency": "INR",
+  "vendor_id": "T18",
+  "sender_email": "accounts@ellorafasteners.co.in",
+  "defences": [
+   "D1"
+  ],
+  "defects": [],
+  "hard_negative": false,
+  "expected": {
+   "decision": "REJECTED",
+   "doc_type": "invoice",
+   "rule_ids": [
+    "D1.1"
+   ],
+   "autofills": [],
+   "corrections": [],
+   "vendor_request": [],
+   "children": [],
+   "payable": null
+  },
+  "fields": {
+   "document_type": "invoice",
+   "vendor_name": "Ellora Fasteners Pvt Ltd",
+   "vendor_tax_id": "06EEDCK4843Y1Z9",
+   "invoice_number": "1724",
+   "invoice_date": "2026-11-21",
+   "due_date": null,
+   "payment_terms": "Net 45",
+   "po_number": "PO-50070",
+   "currency": "INR",
+   "billing_period": null,
+   "line_items": [
+    {
+     "item_code": "EFP-TR10",
+     "description": "Threaded rod M10 x 1 m",
+     "quantity": 100.0,
+     "unit_price": 184,
+     "amount": 18400.0
+    },
+    {
+     "item_code": "EFP-NT12",
+     "description": "Hex nut M12 grade 8 (box of 100)",
+     "quantity": 100.0,
+     "unit_price": 556,
+     "amount": 55600.0
+    },
+    {
+     "item_code": "EFP-SS08",
+     "description": "Socket head cap screw M8 x 30 (box of 100)",
+     "quantity": 20.0,
+     "unit_price": 1148,
+     "amount": 22960.0
+    },
+    {
+     "item_code": "EFP-WS12",
+     "description": "Flat washer 12 mm (box of 200)",
+     "quantity": 20.0,
+     "unit_price": 413,
+     "amount": 8260.0
+    }
+   ],
+   "extra_charges": [],
+   "subtotal": 105220.0,
+   "tax_rate": 18.0,
+   "tax_amount": 18939.6,
+   "total": 124159.6,
+   "amount_in_words": "Rupees One Lakh Twenty-Four Thousand One Hundred Fifty-Nine and Sixty Paise Only",
+   "prices_include_tax": false,
+   "bank": {
+    "account_holder": "Ellora Fasteners Pvt Ltd",
+    "account_number": "95234834977836",
+    "ifsc": "SBIN0511729",
+    "swift": "SBININBB",
+    "bank_name": "State Bank of India"
+   }
+  },
+  "truth": {
+   "subtotal": 105220.0,
+   "tax_amount": 18939.6,
+   "total": 124159.6,
+   "vendor_id": "T18",
+   "po_id": "PO-50070",
+   "invoice_number": "1724"
+  },
+  "preconditions": [],
+  "damage": {},
+  "note": "",
+  "extra": {},
+  "original": {
+   "invoice_no": "1724",
+   "payment_ref": "UTR202631348395",
+   "paid_date": "2026-12-12",
+   "amount": 124159.6,
+   "vendor_id": "T18"
+  }
+ },
+ "ok": true,
+ "decision": "REJECTED",
+ "reason": "Duplicate of 1724 paid on 2026-12-12 (ref UTR202631348395); duplicate score 1.00. D1.1 Identical file already received (1724).; D1.2 Page looks like a re-scan of 1724 (pHash distance 0/64, same amount).; D1.3 Invoice no. '1724' normalises to '1724', same as 1724 from this vendor.",
+ "kind": "DUPLICATE",
+ "rules": [
+  {
+   "rule_id": "D1.1",
+   "defence": "D1",
+   "name": "File SHA-256",
+   "passed": false,
+   "severity": "reject",
+   "message": "Identical file already received (1724).",
+   "evidence": {
+    "sha256": "86dfee3ec557fff2",
+    "original": "1724"
+   },
+   "weight": 1.0,
+   "na": false
+  },
+  {
+   "rule_id": "D1.2",
+   "defence": "D1",
+   "name": "Perceptual page hash",
+   "passed": false,
+   "severity": "reject",
+   "message": "Page looks like a re-scan of 1724 (pHash distance 0/64, same amount).",
+   "evidence": {
+    "distance": 0,
+    "original": "1724"
+   },
+   "weight": 0.95,
+   "na": false
+  },
+  {
+   "rule_id": "D1.3",
+   "defence": "D1",
+   "name": "Normalised invoice no.",
+   "passed": false,
+   "severity": "reject",
+   "message": "Invoice no. '1724' normalises to '1724', same as 1724 from this vendor.",
+   "evidence": {
+    "normalised": "1724",
+    "original": "1724"
+   },
+   "weight": 1.0,
+   "na": false
+  },
+  {
+   "rule_id": "D1.4",
+   "defence": "D1",
+   "name": "Content fingerprint",
+   "passed": false,
+   "severity": "reject",
+   "message": "Same vendor, PO, line items and total as 1724 (renumbered duplicate).",
+   "evidence": {
+    "fingerprint": "5c2718b219fa",
+    "original": "1724"
+   },
+   "weight": 0.95,
+   "na": false
+  },
+  {
+   "rule_id": "D2.6",
+   "defence": "D2",
+   "name": "Behaviour",
+   "passed": false,
+   "severity": "signal",
+   "message": "amount z-score 3.1 vs vendor history.",
+   "evidence": {
+    "z_score": 3.15,
+    "history": 11,
+    "signals": [
+     "amount z-score 3.1 vs vendor history"
+    ],
+    "verified_change": false
+   },
+   "weight": 0.15,
+   "na": false
+  },
+  {
+   "rule_id": "D3.2",
+   "defence": "D3",
+   "name": "Qty billed <= received",
+   "passed": false,
+   "severity": "hold",
+   "message": "Line 1 (EFP-TR10): billed 100 but only 0 received and not yet billed (GRN 100, billed before 100).",
+   "evidence": {
+    "issues": [
+     {
+      "line": 1,
+      "item": "EFP-TR10",
+      "billed": 100.0,
+      "received_unbilled": 0.0,
+      "received": 100.0,
+      "billed_before": 100.0
+     },
+     {
+      "line": 2,
+      "item": "EFP-NT12",
+      "billed": 100.0,
+      "received_unbilled": 0.0,
+      "received": 100.0,
+      "billed_before": 100.0
+     },
+     {
+      "line": 3,
+      "item": "EFP-SS08",
+      "billed": 20.0,
+      "received_unbilled": 0.0,
+      "received": 20.0,
+      "billed_before": 20.0
+     },
+     {
+      "line": 4,
+      "item": "EFP-WS12",
+      "billed": 20.0,
+      "received_unbilled": 0.0,
+      "received": 20.0,
+      "billed_before": 20.0
+     }
+    ]
+   },
+   "weight": 0.0,
+   "na": false
+  },
+  {
+   "rule_id": "D3.4",
+   "defence": "D3",
+   "name": "Cumulative <= PO",
+   "passed": false,
+   "severity": "hold",
+   "message": "Line 1 (EFP-TR10): 100 already billed of PO qty 100; billing 100 more exceeds the PO.",
+   "evidence": {
+    "issues": [
+     {
+      "line": 1,
+      "item": "EFP-TR10",
+      "billed": 100.0,
+      "po_qty": 100.0,
+      "billed_before": 100.0
+     },
+     {
+      "line": 2,
+      "item": "EFP-NT12",
+      "billed": 100.0,
+      "po_qty": 100.0,
+      "billed_before": 100.0
+     },
+     {
+      "line": 3,
+      "item": "EFP-SS08",
+      "billed": 20.0,
+      "po_qty": 20.0,
+      "billed_before": 20.0
+     },
+     {
+      "line": 4,
+      "item": "EFP-WS12",
+      "billed": 20.0,
+      "po_qty": 20.0,
+      "billed_before": 20.0
+     }
+    ]
+   },
+   "weight": 0.0,
+   "na": false
+  }
+ ],
+ "ext": {
+  "document_type": "invoice",
+  "vendor_name": "Ellora Fasteners Pvt Ltd",
+  "vendor_tax_id": "06EEDCK4843Y1Z9",
+  "vendor_address": "91, Sector 63, Faridabad 398939, Haryana",
+  "invoice_number": "1724",
+  "invoice_date": "2026-11-21",
+  "due_date": "2027-01-05",
+  "payment_terms": "Net 45",
+  "po_number": "PO-50070",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "EFP-TR10",
+    "description": "Threaded rod M10 x 1 m",
+    "quantity": 100.0,
+    "unit_price": 184.0,
+    "amount": 18400.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "EFP-NT12",
+    "description": "Hex nut M12 grade 8 (box of 100)",
+    "quantity": 100.0,
+    "unit_price": 556.0,
+    "amount": 55600.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "EFP-SS08",
+    "description": "Socket head cap screw M8 x 30 (box of 100)",
+    "quantity": 20.0,
+    "unit_price": 1148.0,
+    "amount": 22960.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "EFP-WS12",
+    "description": "Flat washer 12 mm (box of 200)",
+    "quantity": 20.0,
+    "unit_price": 413.0,
+    "amount": 8260.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 105220.0,
+  "tax_rate": 18.0,
+  "tax_amount": 18939.6,
+  "tax_breakdown": [
+   {
+    "rate": 18.0,
+    "taxable": 105220.0,
+    "tax": 18939.6
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 124159.6,
+  "amount_in_words": "Rupees One Lakh Twenty-Four Thousand One Hundred Fifty-Nine and Sixty Paise Only",
+  "original_invoice_ref": null,
+  "irn": "3fd4934f7d3cce9563714f7a181ef1b874f820541dd6d14f390f150ca6625592",
+  "bank": {
+   "account_holder": "Ellora Fasteners Pvt Ltd",
+   "account_number": "95234834977836",
+   "ifsc": "SBIN0511729",
+   "swift": "SBININBB",
+   "bank_name": "State Bank of India"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "ext_read": {
+  "document_type": "invoice",
+  "vendor_name": "Ellora Fasteners Pvt Ltd",
+  "vendor_tax_id": "06EEDCK4843Y1Z9",
+  "vendor_address": "91, Sector 63, Faridabad 398939, Haryana",
+  "invoice_number": "1724",
+  "invoice_date": "2026-11-21",
+  "due_date": null,
+  "payment_terms": "Net 45",
+  "po_number": "PO-50070",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "EFP-TR10",
+    "description": "Threaded rod M10 x 1 m",
+    "quantity": 100.0,
+    "unit_price": 184.0,
+    "amount": 18400.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "EFP-NT12",
+    "description": "Hex nut M12 grade 8 (box of 100)",
+    "quantity": 100.0,
+    "unit_price": 556.0,
+    "amount": 55600.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "EFP-SS08",
+    "description": "Socket head cap screw M8 x 30 (box of 100)",
+    "quantity": 20.0,
+    "unit_price": 1148.0,
+    "amount": 22960.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "EFP-WS12",
+    "description": "Flat washer 12 mm (box of 200)",
+    "quantity": 20.0,
+    "unit_price": 413.0,
+    "amount": 8260.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 105220.0,
+  "tax_rate": 18.0,
+  "tax_amount": 18939.6,
+  "tax_breakdown": [
+   {
+    "rate": 18.0,
+    "taxable": 105220.0,
+    "tax": 18939.6
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 124159.6,
+  "amount_in_words": "Rupees One Lakh Twenty-Four Thousand One Hundred Fifty-Nine and Sixty Paise Only",
+  "original_invoice_ref": null,
+  "irn": "3fd4934f7d3cce9563714f7a181ef1b874f820541dd6d14f390f150ca6625592",
+  "bank": {
+   "account_holder": "Ellora Fasteners Pvt Ltd",
+   "account_number": "95234834977836",
+   "ifsc": "SBIN0511729",
+   "swift": "SBININBB",
+   "bank_name": "State Bank of India"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "fills": [
+  {
+   "field": "due_date",
+   "value": "2027-01-05",
+   "source": "terms",
+   "how": "invoice date + 'Net 45'"
+  }
+ ],
+ "corrections": [],
+ "missing": [],
+ "timings": {
+  "intake": 0.7,
+  "read": 75.5,
+  "extract": 2362.7,
+  "verify": 33.1,
+  "match": 21.5,
+  "D0": 4.2,
+  "D1": 8.2,
+  "D2": 2.6,
+  "D3": 1.1,
+  "D4": 1.1,
+  "decide": 0.9,
+  "resolve": 8.1,
+  "total": 2569.7,
+  "complete": 2569.7
+ },
+ "cost_usd": 0.0004989,
+ "cached": false,
+ "readers": {
+  "text": {
+   "ok": true,
+   "model": "gemini:gemini-3.1-flash-lite",
+   "ms": 2361,
+   "cached": false,
+   "error": null,
+   "tried": [
+    {
+     "model": "groq:openai/gpt-oss-120b",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: groq:openai/gpt-oss-120b rate-limited until 20:09"
+    },
+    {
+     "model": "gemini:gemini-3.1-flash-lite",
+     "ok": true,
+     "ms": 2361,
+     "cached": false,
+     "error": null
+    }
+   ],
+   "engine": null
+  }
+ },
+ "quality": {
+  "kind": "text"
+ },
+ "vendor_id": "T18",
+ "po_id": "PO-50070",
+ "po_source": "invoice",
+ "internal_ref": null,
+ "payable": 0.0,
+ "children": null,
+ "audit": [
+  {
+   "event": "intake",
+   "data": "{\"filename\": \"test-035-d1-exact-file.pdf\", \"sha256\": \"86dfee3ec557fff2c772e940886e017a8341cabc8141258ab7d1dca676339663\", \"sender\": \"accounts@ellorafasteners.co.in\", \"bytes\": 35051}"
+  },
+  {
+   "event": "decision",
+   "data": "{\"decision\": \"REJECTED\", \"reason\": \"Duplicate of 1724 paid on 2026-12-12 (ref UTR202631348395); duplicate score 1.00. D1.1 Identical file already received (1724).; D1.2 Page looks like a re-scan of 1724 (pHash distance 0/64, same amount).; D1.3 Invoice no. '1724' normalises to '1724', same as 1724 from this vendor.\", \"failed\": [\"D1.1\", \"D1.2\", \"D1.3\", \"D1.4\", \"D2.6\", \"D3.2\", \"D3.4\"]}"
+  },
+  {
+   "event": "resolved",
+   "data": "{\"decision\": \"REJECTED\", \"payments\": [], \"notifications\": [\"N-00001\", \"N-00002\"], \"tasks\": []}"
+  }
+ ],
+ "notifications": [
+  {
+   "kind": "duplicate_vendor_reply",
+   "to_role": "vendor",
+   "to_email": "meowyadav2+vendor.t18@gmail.com",
+   "subject": "Invoice 1724: already paid / already received",
+   "status": "logged"
+  },
+  {
+   "kind": "duplicate_ap_sidebyside",
+   "to_role": "ap",
+   "to_email": "meowyadav2+ap@gmail.com",
+   "subject": "[Duplicate blocked] 1724 vs 1724",
+   "status": "logged"
+  }
+ ],
+ "tasks": [],
+ "wall_s": 2.57
+}

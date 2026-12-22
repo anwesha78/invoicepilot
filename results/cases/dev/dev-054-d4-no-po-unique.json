@@ -1,0 +1,356 @@
+{
+ "case_id": "dev-054-d4-no-po-unique",
+ "split": "dev",
+ "gt": {
+  "case_id": "dev-054-d4-no-po-unique",
+  "split": "dev",
+  "scenario": "d4-no-po-unique",
+  "template": "eu_vat",
+  "template_seen": true,
+  "format": "scan300",
+  "file": "dev-054-d4-no-po-unique.pdf",
+  "file_type": "pdf",
+  "currency": "EUR",
+  "vendor_id": "DX1",
+  "sender_email": "accounts@nordhafenmaschinenbaug.de",
+  "defences": [
+   "D4"
+  ],
+  "defects": [],
+  "hard_negative": false,
+  "expected": {
+   "decision": "APPROVED",
+   "doc_type": "invoice",
+   "rule_ids": [
+    "D4.7"
+   ],
+   "autofills": [
+    {
+     "field": "po_number",
+     "source": "po_finder",
+     "value": "PO-30118"
+    }
+   ],
+   "corrections": [],
+   "vendor_request": [],
+   "children": [],
+   "payable": null
+  },
+  "fields": {
+   "document_type": "invoice",
+   "vendor_name": "Nordhafen Maschinenbau GmbH",
+   "vendor_tax_id": "DE550476837",
+   "invoice_number": "1550",
+   "invoice_date": "2026-12-17",
+   "due_date": null,
+   "payment_terms": "Net 45",
+   "po_number": null,
+   "currency": "EUR",
+   "billing_period": null,
+   "line_items": [
+    {
+     "item_code": "NM-CPL3",
+     "description": "Flexible coupling size 3",
+     "quantity": 4.0,
+     "unit_price": 94.45,
+     "amount": 377.8
+    },
+    {
+     "item_code": "NM-GR118",
+     "description": "Helical gear module 2.5, 118 T",
+     "quantity": 4.0,
+     "unit_price": 673.1,
+     "amount": 2692.4
+    },
+    {
+     "item_code": "NM-SB2210",
+     "description": "Spindle bearing assembly SB-2210",
+     "quantity": 12.0,
+     "unit_price": 1630.65,
+     "amount": 19567.8
+    }
+   ],
+   "extra_charges": [],
+   "subtotal": 22638.0,
+   "tax_rate": 19.0,
+   "tax_amount": 4301.22,
+   "total": 26939.22,
+   "amount_in_words": null,
+   "prices_include_tax": false,
+   "bank": {
+    "account_holder": "Nordhafen Maschinenbau GmbH",
+    "account_number": "DE04218766437725678513",
+    "ifsc": null,
+    "swift": "HYVEDEMMXXX",
+    "bank_name": "UniCredit Bank GmbH"
+   }
+  },
+  "truth": {
+   "subtotal": 22638.0,
+   "tax_amount": 4301.22,
+   "total": 26939.22,
+   "vendor_id": "DX1",
+   "po_id": "PO-30118",
+   "invoice_number": "1550"
+  },
+  "preconditions": [],
+  "damage": {},
+  "note": "",
+  "extra": {},
+  "original": null
+ },
+ "ok": true,
+ "decision": "APPROVED",
+ "reason": "All checks passed: duplicates (D1), bank (D2), 3-way match (D3) and data quality (D4). Work completed automatically: D4.1, D4.6, D4.7.",
+ "kind": "STRAIGHT_THROUGH",
+ "rules": [],
+ "ext": {
+  "document_type": "invoice",
+  "vendor_name": "Nordhafen Maschinenbau GmbH",
+  "vendor_tax_id": "DE550476837",
+  "vendor_address": "7 Hafenstrasse, Bremen",
+  "invoice_number": "1550",
+  "invoice_date": "2026-12-17",
+  "due_date": "2027-01-31",
+  "payment_terms": "Net 45",
+  "po_number": null,
+  "currency": "EUR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "NM-CPL3",
+    "description": "Flexible coupling size 3",
+    "quantity": 4.0,
+    "unit_price": 94.45,
+    "amount": 377.8,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "NM-GR118",
+    "description": "Helical gear module 2.5, 118 T",
+    "quantity": 4.0,
+    "unit_price": 673.1,
+    "amount": 2692.4,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "NM-SB2210",
+    "description": "Spindle bearing assembly SB-2210",
+    "quantity": 12.0,
+    "unit_price": 1630.65,
+    "amount": 19567.8,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 22638.0,
+  "tax_rate": 19.0,
+  "tax_amount": 4301.22,
+  "tax_breakdown": [
+   {
+    "rate": 19.0,
+    "taxable": 22638.0,
+    "tax": 4301.22
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 26939.22,
+  "amount_in_words": null,
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Nordhafen Maschinenbau GmbH",
+   "account_number": "DE04218766437725678513",
+   "ifsc": null,
+   "swift": "HYVEDEMMXXX",
+   "bank_name": "UniCredit Bank GmbH"
+  },
+  "confidence": {
+   "vendor_name": 0.99,
+   "invoice_number": 0.99,
+   "invoice_date": 0.99,
+   "po_number": 0.99,
+   "line_items": 0.98,
+   "total": 0.99,
+   "bank": 0.99
+  }
+ },
+ "ext_read": {
+  "document_type": "invoice",
+  "vendor_name": "Nordhafen Maschinenbau GmbH",
+  "vendor_tax_id": "DE550476837",
+  "vendor_address": "7 Hafenstrasse, Bremen",
+  "invoice_number": "1550",
+  "invoice_date": "2026-12-17",
+  "due_date": null,
+  "payment_terms": "Net 45",
+  "po_number": null,
+  "currency": "EUR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "NM-CPL3",
+    "description": "Flexible coupling size 3",
+    "quantity": 4.0,
+    "unit_price": 94.45,
+    "amount": 377.8,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "NM-GR118",
+    "description": "Helical gear module 2.5, 118 T",
+    "quantity": 4.0,
+    "unit_price": 673.1,
+    "amount": 2692.4,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "NM-SB2210",
+    "description": "Spindle bearing assembly SB-2210",
+    "quantity": 12.0,
+    "unit_price": 1630.65,
+    "amount": 19567.8,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 22638.0,
+  "tax_rate": 19.0,
+  "tax_amount": 4301.22,
+  "tax_breakdown": [
+   {
+    "rate": 19.0,
+    "taxable": 22638.0,
+    "tax": 4301.22
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 26939.22,
+  "amount_in_words": null,
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Nordhafen Maschinenbau GmbH",
+   "account_number": "DE04218766437725678513",
+   "ifsc": null,
+   "swift": "HYVEDEMMXXX",
+   "bank_name": "UniCredit Bank GmbH"
+  },
+  "confidence": {
+   "vendor_name": 0.99,
+   "invoice_number": 0.99,
+   "invoice_date": 0.99,
+   "po_number": 0.99,
+   "line_items": 0.98,
+   "total": 0.99,
+   "bank": 0.99
+  }
+ },
+ "fills": [
+  {
+   "field": "due_date",
+   "value": "2027-01-31",
+   "source": "terms",
+   "how": "invoice date + 'Net 45'"
+  }
+ ],
+ "corrections": [],
+ "missing": [],
+ "timings": {
+  "intake": 1.0,
+  "read": 12025.8,
+  "extract": 794.6,
+  "verify": 19.7,
+  "match": 41.3,
+  "D0": 0.9,
+  "D1": 6.2,
+  "D2": 2.3,
+  "D3": 0.9,
+  "D4": 0.9,
+  "decide": 0.7,
+  "resolve": 13.8,
+  "total": 12970.0,
+  "complete": 12970.0
+ },
+ "cost_usd": 0.0015704500000000001,
+ "cached": true,
+ "readers": {
+  "ocr": {
+   "ok": true,
+   "model": "groq:openai/gpt-oss-120b",
+   "ms": 1267,
+   "cached": true,
+   "error": null,
+   "tried": [
+    {
+     "model": "groq:openai/gpt-oss-120b",
+     "ok": true,
+     "ms": 1267,
+     "cached": true,
+     "error": null
+    }
+   ],
+   "engine": "doctr"
+  },
+  "vision": {
+   "ok": true,
+   "model": "gemini:gemini-3.1-flash-lite",
+   "ms": 2788,
+   "cached": true,
+   "error": null,
+   "tried": [
+    {
+     "model": "gemini:gemini-3.5-flash",
+     "ok": false,
+     "ms": 770,
+     "cached": false,
+     "error": "InstructorRetryException: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate"
+    },
+    {
+     "model": "gemini:gemini-3.1-flash-lite",
+     "ok": true,
+     "ms": 2788,
+     "cached": true,
+     "error": null
+    }
+   ],
+   "engine": null
+  }
+ },
+ "quality": {
+  "kind": "scan",
+  "rotation": 0,
+  "skew": 0.5,
+  "perspective": false,
+  "blur": 1096.2,
+  "usable": true,
+  "pages": 1,
+  "ocr_engine": "doctr",
+  "ocr_conf": 0.987
+ },
+ "vendor_id": "DX1",
+ "po_id": "PO-30118",
+ "po_source": "inferred",
+ "internal_ref": null,
+ "payable": 26939.22,
+ "children": null,
+ "audit": [
+  {
+   "event": "intake",
+   "data": "{\"filename\": \"dev-054-d4-no-po-unique.pdf\", \"sha256\": \"4eb588fe8e0b2941622e08a9c6649b625c63409d15c6453b338e1fb537297d2b\", \"sender\": \"accounts@nordhafenmaschinenbaug.de\", \"bytes\": 544004}"
+  },
+  {
+   "event": "decision",
+   "data": "{\"decision\": \"APPROVED\", \"reason\": \"All checks passed: duplicates (D1), bank (D2), 3-way match (D3) and data quality (D4). Work completed automatically: D4.1, D4.6, D4.7.\", \"failed\": []}"
+  },
+  {
+   "event": "resolved",
+   "data": "{\"decision\": \"APPROVED\", \"payments\": [\"PAY-00001\"], \"notifications\": [], \"tasks\": []}"
+  }
+ ],
+ "notifications": [],
+ "tasks": [],
+ "wall_s": 12.97
+}

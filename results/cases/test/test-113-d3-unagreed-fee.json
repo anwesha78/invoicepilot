@@ -1,0 +1,375 @@
+{
+ "case_id": "test-113-d3-unagreed-fee",
+ "split": "test",
+ "gt": {
+  "case_id": "test-113-d3-unagreed-fee",
+  "split": "test",
+  "scenario": "d3-unagreed-fee",
+  "template": "gst_bilingual",
+  "template_seen": true,
+  "format": "born_digital",
+  "file": "test-113-d3-unagreed-fee.pdf",
+  "file_type": "pdf",
+  "currency": "INR",
+  "vendor_id": "T08",
+  "sender_email": "accounts@vasudhatooling.in",
+  "defences": [
+   "D3"
+  ],
+  "defects": [],
+  "hard_negative": false,
+  "expected": {
+   "decision": "PARTIAL",
+   "doc_type": "invoice",
+   "rule_ids": [
+    "D3.5"
+   ],
+   "autofills": [],
+   "corrections": [],
+   "vendor_request": [],
+   "children": [],
+   "payable": 90799.82
+  },
+  "fields": {
+   "document_type": "invoice",
+   "vendor_name": "Vasudha Tooling Pvt Ltd",
+   "vendor_tax_id": "19VBNCL4865B1ZL",
+   "invoice_number": "VTP1692",
+   "invoice_date": "2026-12-19",
+   "due_date": null,
+   "payment_terms": "Net 30",
+   "po_number": "PO-50214",
+   "currency": "INR",
+   "billing_period": null,
+   "line_items": [
+    {
+     "item_code": "VTP-INS4",
+     "description": "Turning insert CNMG (box of 10)",
+     "quantity": 5.0,
+     "unit_price": 4589,
+     "amount": 22945.0
+    },
+    {
+     "item_code": "VTP-TAPM8",
+     "description": "Machine tap M8 (set of 3)",
+     "quantity": 20.0,
+     "unit_price": 1551,
+     "amount": 31020.0
+    },
+    {
+     "item_code": "VTP-DRL10",
+     "description": "Carbide drill 10 mm",
+     "quantity": 8.0,
+     "unit_price": 2873,
+     "amount": 22984.0
+    }
+   ],
+   "extra_charges": [
+    {
+     "description": "Packing & forwarding",
+     "amount": 1200.0
+    }
+   ],
+   "subtotal": 78149.0,
+   "tax_rate": 18.0,
+   "tax_amount": 14066.82,
+   "total": 92215.82,
+   "amount_in_words": "Rupees Ninety-Two Thousand Two Hundred Fifteen and Eighty-Two Paise Only",
+   "prices_include_tax": false,
+   "bank": {
+    "account_holder": "Vasudha Tooling Pvt Ltd",
+    "account_number": "188469467856",
+    "ifsc": "SBIN0652802",
+    "swift": "SBININBB",
+    "bank_name": "State Bank of India"
+   }
+  },
+  "truth": {
+   "subtotal": 78149.0,
+   "tax_amount": 14066.82,
+   "total": 92215.82,
+   "vendor_id": "T08",
+   "po_id": "PO-50214",
+   "invoice_number": "VTP1692"
+  },
+  "preconditions": [],
+  "damage": {},
+  "note": "",
+  "extra": {},
+  "original": null
+ },
+ "ok": true,
+ "decision": "PARTIAL",
+ "reason": "Pay INR 90,799.82 for received, correctly priced lines; hold INR 1,416.00: D3.5 Charges not on PO held: Packing & forwarding 1,200.00.",
+ "kind": "PARTIAL",
+ "rules": [
+  {
+   "rule_id": "D3.5",
+   "defence": "D3",
+   "name": "Charges not on PO",
+   "passed": false,
+   "severity": "partial",
+   "message": "Charges not on PO held: Packing & forwarding 1,200.00.",
+   "evidence": {
+    "charges": [
+     {
+      "description": "Packing & forwarding",
+      "amount": 1200.0,
+      "po_line": null
+     }
+    ]
+   },
+   "weight": 0.0,
+   "na": false
+  }
+ ],
+ "ext": {
+  "document_type": "invoice",
+  "vendor_name": "Vasudha Tooling Pvt Ltd",
+  "vendor_tax_id": "19VBNCL4865B1ZL",
+  "vendor_address": "133, Kalamassery Development Plot, Kolkata 270293, West Bengal",
+  "invoice_number": "VTP1692",
+  "invoice_date": "2026-12-19",
+  "due_date": "2027-01-18",
+  "payment_terms": "Net 30",
+  "po_number": "PO-50214",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "VTP-INS4",
+    "description": "Turning insert CNMG (box of 10)",
+    "quantity": 5.0,
+    "unit_price": 4589.0,
+    "amount": 22945.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "VTP-TAPM8",
+    "description": "Machine tap M8 (set of 3)",
+    "quantity": 20.0,
+    "unit_price": 1551.0,
+    "amount": 31020.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "VTP-DRL10",
+    "description": "Carbide drill 10 mm",
+    "quantity": 8.0,
+    "unit_price": 2873.0,
+    "amount": 22984.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [
+   {
+    "description": "Packing & forwarding",
+    "amount": 1200.0
+   }
+  ],
+  "subtotal": 78149.0,
+  "tax_rate": 18.0,
+  "tax_amount": 14066.82,
+  "tax_breakdown": [
+   {
+    "rate": 18.0,
+    "taxable": 78149.0,
+    "tax": 14066.82
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 92215.82,
+  "amount_in_words": "Rupees Ninety-Two Thousand Two Hundred Fifteen and Eighty-Two Paise Only",
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Vasudha Tooling Pvt Ltd",
+   "account_number": "188469467856",
+   "ifsc": "SBIN0652802",
+   "swift": "SBININBB",
+   "bank_name": "State Bank of India"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "ext_read": {
+  "document_type": "invoice",
+  "vendor_name": "Vasudha Tooling Pvt Ltd",
+  "vendor_tax_id": "19VBNCL4865B1ZL",
+  "vendor_address": "133, Kalamassery Development Plot, Kolkata 270293, West Bengal",
+  "invoice_number": "VTP1692",
+  "invoice_date": "2026-12-19",
+  "due_date": null,
+  "payment_terms": "Net 30",
+  "po_number": "PO-50214",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "VTP-INS4",
+    "description": "Turning insert CNMG (box of 10)",
+    "quantity": 5.0,
+    "unit_price": 4589.0,
+    "amount": 22945.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "VTP-TAPM8",
+    "description": "Machine tap M8 (set of 3)",
+    "quantity": 20.0,
+    "unit_price": 1551.0,
+    "amount": 31020.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "VTP-DRL10",
+    "description": "Carbide drill 10 mm",
+    "quantity": 8.0,
+    "unit_price": 2873.0,
+    "amount": 22984.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [
+   {
+    "description": "Packing & forwarding",
+    "amount": 1200.0
+   }
+  ],
+  "subtotal": 78149.0,
+  "tax_rate": 18.0,
+  "tax_amount": 14066.82,
+  "tax_breakdown": [
+   {
+    "rate": 18.0,
+    "taxable": 78149.0,
+    "tax": 14066.82
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 92215.82,
+  "amount_in_words": "Rupees Ninety-Two Thousand Two Hundred Fifteen and Eighty-Two Paise Only",
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Vasudha Tooling Pvt Ltd",
+   "account_number": "188469467856",
+   "ifsc": "SBIN0652802",
+   "swift": "SBININBB",
+   "bank_name": "State Bank of India"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "fills": [
+  {
+   "field": "due_date",
+   "value": "2027-01-18",
+   "source": "terms",
+   "how": "invoice date + 'Net 30'"
+  }
+ ],
+ "corrections": [],
+ "missing": [],
+ "timings": {
+  "intake": 1.1,
+  "read": 26.3,
+  "extract": 35267.1,
+  "verify": 34.1,
+  "match": 9.6,
+  "D0": 1.2,
+  "D1": 6.4,
+  "D2": 2.7,
+  "D3": 1.0,
+  "D4": 1.0,
+  "decide": 0.8,
+  "resolve": 22.6,
+  "total": 35421.6,
+  "complete": 35421.6
+ },
+ "cost_usd": 0.00043010000000000005,
+ "cached": false,
+ "readers": {
+  "text": {
+   "ok": true,
+   "model": "gemini:gemini-3.1-flash-lite",
+   "ms": 11488,
+   "cached": false,
+   "error": null,
+   "tried": [
+    {
+     "model": "groq:openai/gpt-oss-120b",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: groq:openai/gpt-oss-120b rate-limited until 20:09"
+    },
+    {
+     "model": "gemini:gemini-3.1-flash-lite",
+     "ok": true,
+     "ms": 11488,
+     "cached": false,
+     "error": null
+    }
+   ],
+   "engine": null
+  }
+ },
+ "quality": {
+  "kind": "text"
+ },
+ "vendor_id": "T08",
+ "po_id": "PO-50214",
+ "po_source": "invoice",
+ "internal_ref": null,
+ "payable": 90799.82,
+ "children": null,
+ "audit": [
+  {
+   "event": "intake",
+   "data": "{\"filename\": \"test-113-d3-unagreed-fee.pdf\", \"sha256\": \"88b1397317a9926b757b5242262731bb2c809360c1a926abdecb830b0b52dd52\", \"sender\": \"accounts@vasudhatooling.in\", \"bytes\": 23794}"
+  },
+  {
+   "event": "decision",
+   "data": "{\"decision\": \"PARTIAL\", \"reason\": \"Pay INR 90,799.82 for received, correctly priced lines; hold INR 1,416.00: D3.5 Charges not on PO held: Packing & forwarding 1,200.00.\", \"failed\": [\"D3.5\"]}"
+  },
+  {
+   "event": "resolved",
+   "data": "{\"decision\": \"PARTIAL\", \"payments\": [\"PAY-00001\"], \"notifications\": [\"N-00001\", \"N-00002\"], \"tasks\": []}"
+  }
+ ],
+ "notifications": [
+  {
+   "kind": "credit_note_request",
+   "to_role": "vendor",
+   "to_email": "meowyadav2+vendor.t08@gmail.com",
+   "subject": "Credit note request: invoice VTP1692",
+   "status": "logged"
+  },
+  {
+   "kind": "po_owner_note",
+   "to_role": "po_owner",
+   "to_email": "meowyadav2+po.arjun@gmail.com",
+   "subject": "PO PO-50214 is 100% consumed",
+   "status": "logged"
+  }
+ ],
+ "tasks": [],
+ "wall_s": 35.43
+}

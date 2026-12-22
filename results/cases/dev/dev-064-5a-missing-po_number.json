@@ -1,0 +1,327 @@
+{
+ "case_id": "dev-064-5a-missing-po_number",
+ "split": "dev",
+ "gt": {
+  "case_id": "dev-064-5a-missing-po_number",
+  "split": "dev",
+  "scenario": "5a-missing-po_number",
+  "template": "us_sales_tax",
+  "template_seen": true,
+  "format": "born_digital",
+  "file": "dev-064-5a-missing-po_number.pdf",
+  "file_type": "pdf",
+  "currency": "USD",
+  "vendor_id": "DX3",
+  "sender_email": "accounts@harborpointanalyticsin.com",
+  "defences": [
+   "D4"
+  ],
+  "defects": [
+   "5a"
+  ],
+  "hard_negative": false,
+  "expected": {
+   "decision": "APPROVED",
+   "doc_type": "invoice",
+   "rule_ids": [
+    "D4.7"
+   ],
+   "autofills": [
+    {
+     "field": "po_number",
+     "source": "po_finder"
+    }
+   ],
+   "corrections": [],
+   "vendor_request": [],
+   "children": [],
+   "payable": null
+  },
+  "fields": {
+   "document_type": "invoice",
+   "vendor_name": "Harbor Point Analytics Inc.",
+   "vendor_tax_id": "55-7062000",
+   "invoice_number": "HP-1309",
+   "invoice_date": "2026-12-19",
+   "due_date": null,
+   "payment_terms": "Net 30",
+   "po_number": null,
+   "currency": "USD",
+   "billing_period": null,
+   "line_items": [
+    {
+     "item_code": "HP-CONH",
+     "description": "Data consulting (per hour)",
+     "quantity": 20.0,
+     "unit_price": 191.23,
+     "amount": 3824.6
+    },
+    {
+     "item_code": "HP-DSHM",
+     "description": "Analytics dashboard subscription - monthly",
+     "quantity": 4.0,
+     "unit_price": 3596.26,
+     "amount": 14385.04
+    }
+   ],
+   "extra_charges": [],
+   "subtotal": 18209.64,
+   "tax_rate": 8.25,
+   "tax_amount": 1502.3,
+   "total": 19711.94,
+   "amount_in_words": null,
+   "prices_include_tax": false,
+   "bank": {
+    "account_holder": "Harbor Point Analytics Inc.",
+    "account_number": "750772011572",
+    "ifsc": null,
+    "swift": "CHASUS33XXX",
+    "bank_name": "JPMorgan Chase Bank"
+   }
+  },
+  "truth": {
+   "subtotal": 18209.64,
+   "tax_amount": 1502.3,
+   "total": 19711.94,
+   "vendor_id": "DX3",
+   "po_id": "PO-30138",
+   "invoice_number": "HP-1309"
+  },
+  "preconditions": [],
+  "damage": {},
+  "note": "",
+  "extra": {},
+  "original": null
+ },
+ "ok": true,
+ "decision": "APPROVED",
+ "reason": "All checks passed: duplicates (D1), bank (D2), 3-way match (D3) and data quality (D4). Work completed automatically: D4.6, D4.7. Signals noted (not blocking): D2.6 amount z-score 4.9 vs vendor history.",
+ "kind": "STRAIGHT_THROUGH",
+ "rules": [
+  {
+   "rule_id": "D2.6",
+   "defence": "D2",
+   "name": "Behaviour",
+   "passed": false,
+   "severity": "signal",
+   "message": "amount z-score 4.9 vs vendor history.",
+   "evidence": {
+    "z_score": 4.9,
+    "history": 17,
+    "signals": [
+     "amount z-score 4.9 vs vendor history"
+    ],
+    "verified_change": false
+   },
+   "weight": 0.15,
+   "na": false
+  }
+ ],
+ "ext": {
+  "document_type": "invoice",
+  "vendor_name": "Harbor Point Analytics Inc.",
+  "vendor_tax_id": "EIN 86-2231457",
+  "vendor_address": "31 Mill Lane, Columbus, OH",
+  "invoice_number": "HP-1309",
+  "invoice_date": "2026-12-19",
+  "due_date": "2027-01-18",
+  "payment_terms": "Net 30",
+  "po_number": null,
+  "currency": "USD",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "HP-CONH",
+    "description": "Data consulting (per hour)",
+    "quantity": 20.0,
+    "unit_price": 191.23,
+    "amount": 3824.6,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "HP-DSHM",
+    "description": "Analytics dashboard subscription - monthly",
+    "quantity": 4.0,
+    "unit_price": 3596.26,
+    "amount": 14385.04,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 18209.64,
+  "tax_rate": null,
+  "tax_amount": 1502.3,
+  "tax_breakdown": [
+   {
+    "rate": 8.25,
+    "taxable": 18209.64,
+    "tax": 1502.3
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 19711.94,
+  "amount_in_words": null,
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Harbor Point Analytics Inc.",
+   "account_number": "750772011572",
+   "ifsc": null,
+   "swift": "CHASUS33XXX",
+   "bank_name": "JPMorgan Chase Bank"
+  },
+  "confidence": {
+   "vendor_name": 0.99,
+   "invoice_number": 1.0,
+   "invoice_date": 0.99,
+   "po_number": 1.0,
+   "line_items": 0.99,
+   "total": 0.99,
+   "bank": 0.99
+  }
+ },
+ "ext_read": {
+  "document_type": "invoice",
+  "vendor_name": "Harbor Point Analytics Inc.",
+  "vendor_tax_id": "EIN 86-2231457",
+  "vendor_address": "31 Mill Lane, Columbus, OH",
+  "invoice_number": null,
+  "invoice_date": "2026-12-19",
+  "due_date": null,
+  "payment_terms": "Net 30",
+  "po_number": null,
+  "currency": "USD",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "HP-CONH",
+    "description": "Data consulting (per hour)",
+    "quantity": 20.0,
+    "unit_price": 191.23,
+    "amount": 3824.6,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "HP-DSHM",
+    "description": "Analytics dashboard subscription - monthly",
+    "quantity": 4.0,
+    "unit_price": 3596.26,
+    "amount": 14385.04,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 18209.64,
+  "tax_rate": null,
+  "tax_amount": 1502.3,
+  "tax_breakdown": [
+   {
+    "rate": 8.25,
+    "taxable": 18209.64,
+    "tax": 1502.3
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 19711.94,
+  "amount_in_words": null,
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Harbor Point Analytics Inc.",
+   "account_number": "750772011572",
+   "ifsc": null,
+   "swift": "CHASUS33XXX",
+   "bank_name": "JPMorgan Chase Bank"
+  },
+  "confidence": {
+   "vendor_name": 0.99,
+   "invoice_number": 1.0,
+   "invoice_date": 0.99,
+   "po_number": 1.0,
+   "line_items": 0.99,
+   "total": 0.99,
+   "bank": 0.99
+  }
+ },
+ "fills": [
+  {
+   "field": "invoice_number",
+   "value": "HP-1309",
+   "source": "invoice_label",
+   "how": "printed next to an invoice-number label; reader returned null"
+  },
+  {
+   "field": "due_date",
+   "value": "2027-01-18",
+   "source": "terms",
+   "how": "invoice date + 'Net 30'"
+  }
+ ],
+ "corrections": [],
+ "missing": [],
+ "timings": {
+  "intake": 0.7,
+  "read": 16.5,
+  "extract": 1.5,
+  "verify": 6.7,
+  "match": 30.3,
+  "D0": 0.9,
+  "D1": 5.0,
+  "D2": 2.0,
+  "D3": 0.9,
+  "D4": 0.9,
+  "decide": 0.8,
+  "resolve": 11.9,
+  "total": 117.9,
+  "complete": 117.9
+ },
+ "cost_usd": 0.0011078999999999998,
+ "cached": true,
+ "readers": {
+  "text": {
+   "ok": true,
+   "model": "groq:openai/gpt-oss-120b",
+   "ms": 50704,
+   "cached": true,
+   "error": null,
+   "tried": [
+    {
+     "model": "groq:openai/gpt-oss-120b",
+     "ok": true,
+     "ms": 50704,
+     "cached": true,
+     "error": null
+    }
+   ],
+   "engine": null
+  }
+ },
+ "quality": {
+  "kind": "text"
+ },
+ "vendor_id": "DX3",
+ "po_id": "PO-30138",
+ "po_source": "inferred",
+ "internal_ref": null,
+ "payable": 19711.94,
+ "children": null,
+ "audit": [
+  {
+   "event": "intake",
+   "data": "{\"filename\": \"dev-064-5a-missing-po_number.pdf\", \"sha256\": \"773b79efef4c2c22330fcdc3b826040052898a88b561a7b428f57a0a074bd0a6\", \"sender\": \"accounts@harborpointanalyticsin.com\", \"bytes\": 2865}"
+  },
+  {
+   "event": "decision",
+   "data": "{\"decision\": \"APPROVED\", \"reason\": \"All checks passed: duplicates (D1), bank (D2), 3-way match (D3) and data quality (D4). Work completed automatically: D4.6, D4.7. Signals noted (not blocking): D2.6 amount z-score 4.9 vs vendor history.\", \"failed\": [\"D2.6\"]}"
+  },
+  {
+   "event": "resolved",
+   "data": "{\"decision\": \"APPROVED\", \"payments\": [\"PAY-00001\"], \"notifications\": [], \"tasks\": []}"
+  }
+ ],
+ "notifications": [],
+ "tasks": [],
+ "wall_s": 0.12
+}

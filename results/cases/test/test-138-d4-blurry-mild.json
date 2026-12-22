@@ -1,0 +1,334 @@
+{
+ "case_id": "test-138-d4-blurry-mild",
+ "split": "test",
+ "gt": {
+  "case_id": "test-138-d4-blurry-mild",
+  "split": "test",
+  "scenario": "d4-blurry-mild",
+  "template": "eu_vat",
+  "template_seen": true,
+  "format": "blur_mild",
+  "file": "test-138-d4-blurry-mild.jpg",
+  "file_type": "jpg",
+  "currency": "EUR",
+  "vendor_id": "TX2",
+  "sender_email": "accounts@rhonelecelectronicssas.fr",
+  "defences": [
+   "D4"
+  ],
+  "defects": [],
+  "hard_negative": false,
+  "expected": {
+   "decision": "APPROVED",
+   "doc_type": "invoice",
+   "rule_ids": [
+    "D4.1"
+   ],
+   "autofills": [],
+   "corrections": [],
+   "vendor_request": [],
+   "children": [],
+   "payable": null
+  },
+  "fields": {
+   "document_type": "invoice",
+   "vendor_name": "Rhonelec Electronics SAS",
+   "vendor_tax_id": "FR56119351189",
+   "invoice_number": "1394",
+   "invoice_date": "2026-12-20",
+   "due_date": null,
+   "payment_terms": "Net 30",
+   "po_number": "PO-50266",
+   "currency": "EUR",
+   "billing_period": null,
+   "line_items": [
+    {
+     "item_code": "RE-PSU24",
+     "description": "DIN-rail power supply 24 V 5 A",
+     "quantity": 5.0,
+     "unit_price": 65.08,
+     "amount": 325.4
+    },
+    {
+     "item_code": "RE-SNT3",
+     "description": "Temperature sensor T3 (PT100)",
+     "quantity": 25.0,
+     "unit_price": 53.12,
+     "amount": 1328.0
+    }
+   ],
+   "extra_charges": [],
+   "subtotal": 1653.4,
+   "tax_rate": 0.0,
+   "tax_amount": 0.0,
+   "total": 1653.4,
+   "amount_in_words": null,
+   "prices_include_tax": false,
+   "bank": {
+    "account_holder": "Rhonelec Electronics SAS",
+    "account_number": "FR5274428978479966637571749",
+    "ifsc": null,
+    "swift": "BNPAFRPPXXX",
+    "bank_name": "BNP Paribas"
+   }
+  },
+  "truth": {
+   "subtotal": 1653.4,
+   "tax_amount": 0.0,
+   "total": 1653.4,
+   "vendor_id": "TX2",
+   "po_id": "PO-50266",
+   "invoice_number": "1394"
+  },
+  "preconditions": [],
+  "damage": {},
+  "note": "",
+  "extra": {},
+  "original": null
+ },
+ "ok": true,
+ "decision": "APPROVED",
+ "reason": "All checks passed: duplicates (D1), bank (D2), 3-way match (D3) and data quality (D4). Work completed automatically: D4.6.",
+ "kind": "STRAIGHT_THROUGH",
+ "rules": [],
+ "ext": {
+  "document_type": "invoice",
+  "vendor_name": "Rhonelec Electronics SAS",
+  "vendor_tax_id": "FR56119351189",
+  "vendor_address": "90 Hafenstrasse, Toulouse",
+  "invoice_number": "1394",
+  "invoice_date": "2026-12-20",
+  "due_date": "2027-01-19",
+  "payment_terms": "Net 30",
+  "po_number": "PO-50266",
+  "currency": "EUR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "RE-PSU24",
+    "description": "DIN-rail power supply 24 V5A",
+    "quantity": 5.0,
+    "unit_price": 65.08,
+    "amount": 325.4,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "RE-SNT3",
+    "description": "Temperature sensor T3 (PT100)",
+    "quantity": 25.0,
+    "unit_price": 53.12,
+    "amount": 1328.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 1653.4,
+  "tax_rate": 0.0,
+  "tax_amount": 0.0,
+  "tax_breakdown": [
+   {
+    "rate": 0.0,
+    "taxable": 1653.4,
+    "tax": 0.0
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 1653.4,
+  "amount_in_words": null,
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Rhonelec Electronics SAS",
+   "account_number": "FR5274428978479966637571749",
+   "ifsc": null,
+   "swift": "BNPAFRPPXXX",
+   "bank_name": "BNP Paribas"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "ext_read": {
+  "document_type": "invoice",
+  "vendor_name": "Rhonelec Electronics SAS",
+  "vendor_tax_id": "FR56119351189",
+  "vendor_address": "90 Hafenstrasse, Toulouse",
+  "invoice_number": "1394",
+  "invoice_date": "2026-12-20",
+  "due_date": null,
+  "payment_terms": "Net 30",
+  "po_number": "PO-50266",
+  "currency": "EUR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "RE-PSU24",
+    "description": "DIN-rail power supply 24 V5A",
+    "quantity": 5.0,
+    "unit_price": 65.08,
+    "amount": 325.4,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "RE-SNT3",
+    "description": "Temperature sensor T3 (PT100)",
+    "quantity": 25.0,
+    "unit_price": 53.12,
+    "amount": 1328.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 1653.4,
+  "tax_rate": 0.0,
+  "tax_amount": 0.0,
+  "tax_breakdown": [
+   {
+    "rate": 0.0,
+    "taxable": 1653.4,
+    "tax": 0.0
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 1653.4,
+  "amount_in_words": null,
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Rhonelec Electronics SAS",
+   "account_number": "FR5274428978479966637571749",
+   "ifsc": null,
+   "swift": "BNPAFRPPXXX",
+   "bank_name": "BNP Paribas"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "fills": [
+  {
+   "field": "due_date",
+   "value": "2027-01-19",
+   "source": "terms",
+   "how": "invoice date + 'Net 30'"
+  }
+ ],
+ "corrections": [],
+ "missing": [],
+ "timings": {
+  "intake": 1.4,
+  "read": 8230.0,
+  "extract": 14726.2,
+  "verify": 30.3,
+  "match": 11.8,
+  "D0": 1.3,
+  "D1": 8.4,
+  "D2": 2.8,
+  "D3": 1.3,
+  "D4": 1.6,
+  "decide": 1.8,
+  "resolve": 12.1,
+  "total": 23081.4,
+  "complete": 23081.4
+ },
+ "cost_usd": 0.0007243,
+ "cached": false,
+ "readers": {
+  "ocr": {
+   "ok": true,
+   "model": "gemini:gemini-3.1-flash-lite",
+   "ms": 2052,
+   "cached": false,
+   "error": null,
+   "tried": [
+    {
+     "model": "groq:openai/gpt-oss-120b",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: groq:openai/gpt-oss-120b rate-limited until 20:09"
+    },
+    {
+     "model": "gemini:gemini-3.1-flash-lite",
+     "ok": true,
+     "ms": 2052,
+     "cached": false,
+     "error": null
+    }
+   ],
+   "engine": "doctr"
+  },
+  "vision": {
+   "ok": true,
+   "model": "gemini:gemini-3.1-flash-lite",
+   "ms": 8002,
+   "cached": false,
+   "error": null,
+   "tried": [
+    {
+     "model": "gemini:gemini-3.5-flash",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: gemini:gemini-3.5-flash rate-limited until 20:29"
+    },
+    {
+     "model": "gemini:gemini-3.1-flash-lite",
+     "ok": true,
+     "ms": 8002,
+     "cached": false,
+     "error": null
+    }
+   ],
+   "engine": null
+  }
+ },
+ "quality": {
+  "kind": "scan",
+  "rotation": 0,
+  "skew": 0.0,
+  "perspective": false,
+  "blur": 29.9,
+  "usable": true,
+  "pages": 1,
+  "ocr_engine": "doctr",
+  "ocr_conf": 0.972
+ },
+ "vendor_id": "TX2",
+ "po_id": "PO-50266",
+ "po_source": "invoice",
+ "internal_ref": null,
+ "payable": 1653.4,
+ "children": null,
+ "audit": [
+  {
+   "event": "intake",
+   "data": "{\"filename\": \"test-138-d4-blurry-mild.jpg\", \"sha256\": \"7965c55a27b44b46f26bad968b7fd487220dc5087313a5e64761dbcf7c8ed50a\", \"sender\": \"accounts@rhonelecelectronicssas.fr\", \"bytes\": 131521}"
+  },
+  {
+   "event": "decision",
+   "data": "{\"decision\": \"APPROVED\", \"reason\": \"All checks passed: duplicates (D1), bank (D2), 3-way match (D3) and data quality (D4). Work completed automatically: D4.6.\", \"failed\": []}"
+  },
+  {
+   "event": "resolved",
+   "data": "{\"decision\": \"APPROVED\", \"payments\": [\"PAY-00001\"], \"notifications\": [], \"tasks\": []}"
+  }
+ ],
+ "notifications": [],
+ "tasks": [],
+ "wall_s": 23.08
+}

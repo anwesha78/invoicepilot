@@ -1,0 +1,370 @@
+{
+ "case_id": "test-115-d3-unagreed-fee",
+ "split": "test",
+ "gt": {
+  "case_id": "test-115-d3-unagreed-fee",
+  "split": "test",
+  "scenario": "d3-unagreed-fee",
+  "template": "us_sales_tax",
+  "template_seen": true,
+  "format": "born_digital",
+  "file": "test-115-d3-unagreed-fee.pdf",
+  "file_type": "pdf",
+  "currency": "USD",
+  "vendor_id": "TX6",
+  "sender_email": "accounts@prairielineanalyticsin.com",
+  "defences": [
+   "D3"
+  ],
+  "defects": [],
+  "hard_negative": false,
+  "expected": {
+   "decision": "PARTIAL",
+   "doc_type": "invoice",
+   "rule_ids": [
+    "D3.5"
+   ],
+   "autofills": [],
+   "corrections": [],
+   "vendor_request": [],
+   "children": [],
+   "payable": 28551.35
+  },
+  "fields": {
+   "document_type": "invoice",
+   "vendor_name": "Prairie Line Analytics Inc.",
+   "vendor_tax_id": "81-2075907",
+   "invoice_number": "PL-1180",
+   "invoice_date": "2026-12-17",
+   "due_date": null,
+   "payment_terms": "Net 30",
+   "po_number": "PO-50219",
+   "currency": "USD",
+   "billing_period": null,
+   "line_items": [
+    {
+     "item_code": "PL-DSHM",
+     "description": "Analytics dashboard subscription - monthly",
+     "quantity": 5.0,
+     "unit_price": 4819.7,
+     "amount": 24098.5
+    },
+    {
+     "item_code": "PL-CONH",
+     "description": "Data consulting (per hour)",
+     "quantity": 12.0,
+     "unit_price": 189.74,
+     "amount": 2276.88
+    }
+   ],
+   "extra_charges": [
+    {
+     "description": "Fuel surcharge",
+     "amount": 10.89
+    }
+   ],
+   "subtotal": 26386.27,
+   "tax_rate": 8.25,
+   "tax_amount": 2176.87,
+   "total": 28563.14,
+   "amount_in_words": null,
+   "prices_include_tax": false,
+   "bank": {
+    "account_holder": "Prairie Line Analytics Inc.",
+    "account_number": "329306819962",
+    "ifsc": null,
+    "swift": "BOFAUS3NXXX",
+    "bank_name": "Bank of America"
+   }
+  },
+  "truth": {
+   "subtotal": 26386.27,
+   "tax_amount": 2176.87,
+   "total": 28563.14,
+   "vendor_id": "TX6",
+   "po_id": "PO-50219",
+   "invoice_number": "PL-1180"
+  },
+  "preconditions": [],
+  "damage": {},
+  "note": "",
+  "extra": {},
+  "original": null
+ },
+ "ok": true,
+ "decision": "PARTIAL",
+ "reason": "Pay USD 28,551.35 for received, correctly priced lines; hold USD 11.79: D3.5 Charges not on PO held: Fuel surcharge 10.89.",
+ "kind": "PARTIAL",
+ "rules": [
+  {
+   "rule_id": "D2.6",
+   "defence": "D2",
+   "name": "Behaviour",
+   "passed": false,
+   "severity": "signal",
+   "message": "amount z-score 22.9 vs vendor history.",
+   "evidence": {
+    "z_score": 22.92,
+    "history": 6,
+    "signals": [
+     "amount z-score 22.9 vs vendor history"
+    ],
+    "verified_change": false
+   },
+   "weight": 0.15,
+   "na": false
+  },
+  {
+   "rule_id": "D3.5",
+   "defence": "D3",
+   "name": "Charges not on PO",
+   "passed": false,
+   "severity": "partial",
+   "message": "Charges not on PO held: Fuel surcharge 10.89.",
+   "evidence": {
+    "charges": [
+     {
+      "description": "Fuel surcharge",
+      "amount": 10.89,
+      "po_line": null
+     }
+    ]
+   },
+   "weight": 0.0,
+   "na": false
+  }
+ ],
+ "ext": {
+  "document_type": "invoice",
+  "vendor_name": "Prairie Line Analytics Inc.",
+  "vendor_tax_id": "81-2075907",
+  "vendor_address": "87 Rue de la Gare, Columbus, OH",
+  "invoice_number": "PL-1180",
+  "invoice_date": "2026-12-17",
+  "due_date": "2027-01-16",
+  "payment_terms": "Net 30",
+  "po_number": "PO-50219",
+  "currency": "USD",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "PL-DSHM",
+    "description": "Analytics dashboard subscription - monthly",
+    "quantity": 5.0,
+    "unit_price": 4819.7,
+    "amount": 24098.5,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "PL-CONH",
+    "description": "Data consulting (per hour)",
+    "quantity": 12.0,
+    "unit_price": 189.74,
+    "amount": 2276.88,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [
+   {
+    "description": "Fuel surcharge",
+    "amount": 10.89
+   }
+  ],
+  "subtotal": 26386.27,
+  "tax_rate": 8.25,
+  "tax_amount": 2176.87,
+  "tax_breakdown": [
+   {
+    "rate": 8.25,
+    "taxable": null,
+    "tax": 2176.87
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 28563.14,
+  "amount_in_words": null,
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Prairie Line Analytics Inc.",
+   "account_number": "329306819962",
+   "ifsc": null,
+   "swift": "BOFAUS3NXXX",
+   "bank_name": "Bank of America"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "ext_read": {
+  "document_type": "invoice",
+  "vendor_name": "Prairie Line Analytics Inc.",
+  "vendor_tax_id": "81-2075907",
+  "vendor_address": "87 Rue de la Gare, Columbus, OH",
+  "invoice_number": "PL-1180",
+  "invoice_date": "2026-12-17",
+  "due_date": null,
+  "payment_terms": "Net 30",
+  "po_number": "PO-50219",
+  "currency": "USD",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "PL-DSHM",
+    "description": "Analytics dashboard subscription - monthly",
+    "quantity": 5.0,
+    "unit_price": 4819.7,
+    "amount": 24098.5,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "PL-CONH",
+    "description": "Data consulting (per hour)",
+    "quantity": 12.0,
+    "unit_price": 189.74,
+    "amount": 2276.88,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [
+   {
+    "description": "Fuel surcharge",
+    "amount": 10.89
+   }
+  ],
+  "subtotal": 26386.27,
+  "tax_rate": 8.25,
+  "tax_amount": 2176.87,
+  "tax_breakdown": [
+   {
+    "rate": 8.25,
+    "taxable": null,
+    "tax": 2176.87
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 28563.14,
+  "amount_in_words": null,
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Prairie Line Analytics Inc.",
+   "account_number": "329306819962",
+   "ifsc": null,
+   "swift": "BOFAUS3NXXX",
+   "bank_name": "Bank of America"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "fills": [
+  {
+   "field": "due_date",
+   "value": "2027-01-16",
+   "source": "terms",
+   "how": "invoice date + 'Net 30'"
+  }
+ ],
+ "corrections": [],
+ "missing": [],
+ "timings": {
+  "intake": 0.7,
+  "read": 15.5,
+  "extract": 13322.6,
+  "verify": 24.1,
+  "match": 9.5,
+  "D0": 1.3,
+  "D1": 6.6,
+  "D2": 2.3,
+  "D3": 0.9,
+  "D4": 1.0,
+  "decide": 0.7,
+  "resolve": 20.6,
+  "total": 13446.9,
+  "complete": 13446.9
+ },
+ "cost_usd": 0.00036140000000000006,
+ "cached": false,
+ "readers": {
+  "text": {
+   "ok": true,
+   "model": "gemini:gemini-3.1-flash-lite",
+   "ms": 1928,
+   "cached": false,
+   "error": null,
+   "tried": [
+    {
+     "model": "groq:openai/gpt-oss-120b",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: groq:openai/gpt-oss-120b rate-limited until 20:09"
+    },
+    {
+     "model": "gemini:gemini-3.1-flash-lite",
+     "ok": true,
+     "ms": 1928,
+     "cached": false,
+     "error": null
+    }
+   ],
+   "engine": null
+  }
+ },
+ "quality": {
+  "kind": "text"
+ },
+ "vendor_id": "TX6",
+ "po_id": "PO-50219",
+ "po_source": "invoice",
+ "internal_ref": null,
+ "payable": 28551.350000000002,
+ "children": null,
+ "audit": [
+  {
+   "event": "intake",
+   "data": "{\"filename\": \"test-115-d3-unagreed-fee.pdf\", \"sha256\": \"3bfa795d837178ecd95db38ea251eb42ce649f5500881fd6428e642e96cb898e\", \"sender\": \"accounts@prairielineanalyticsin.com\", \"bytes\": 2800}"
+  },
+  {
+   "event": "decision",
+   "data": "{\"decision\": \"PARTIAL\", \"reason\": \"Pay USD 28,551.35 for received, correctly priced lines; hold USD 11.79: D3.5 Charges not on PO held: Fuel surcharge 10.89.\", \"failed\": [\"D2.6\", \"D3.5\"]}"
+  },
+  {
+   "event": "resolved",
+   "data": "{\"decision\": \"PARTIAL\", \"payments\": [\"PAY-00001\"], \"notifications\": [\"N-00001\", \"N-00002\"], \"tasks\": []}"
+  }
+ ],
+ "notifications": [
+  {
+   "kind": "credit_note_request",
+   "to_role": "vendor",
+   "to_email": "meowyadav2+vendor.tx6@gmail.com",
+   "subject": "Credit note request: invoice PL-1180",
+   "status": "logged"
+  },
+  {
+   "kind": "po_owner_note",
+   "to_role": "po_owner",
+   "to_email": "meowyadav2+po.farhan@gmail.com",
+   "subject": "PO PO-50219 is 100% consumed",
+   "status": "logged"
+  }
+ ],
+ "tasks": [],
+ "wall_s": 13.45
+}

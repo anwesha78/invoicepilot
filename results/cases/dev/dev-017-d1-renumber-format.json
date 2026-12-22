@@ -1,0 +1,435 @@
+{
+ "case_id": "dev-017-d1-renumber-format",
+ "split": "dev",
+ "gt": {
+  "case_id": "dev-017-d1-renumber-format",
+  "split": "dev",
+  "scenario": "d1-renumber-format",
+  "template": "gst_tax",
+  "template_seen": true,
+  "format": "scan300",
+  "file": "dev-017-d1-renumber-format.pdf",
+  "file_type": "pdf",
+  "currency": "INR",
+  "vendor_id": "D09",
+  "sender_email": "accounts@chilikafurnitureltd.in",
+  "defences": [
+   "D1"
+  ],
+  "defects": [],
+  "hard_negative": false,
+  "expected": {
+   "decision": "REJECTED",
+   "doc_type": "invoice",
+   "rule_ids": [
+    "D1.3"
+   ],
+   "autofills": [],
+   "corrections": [],
+   "vendor_request": [],
+   "children": [],
+   "payable": null
+  },
+  "fields": {
+   "document_type": "invoice",
+   "vendor_name": "Chilika Furniture Ltd",
+   "vendor_tax_id": "08CMKCE4318T1Z5",
+   "invoice_number": "800",
+   "invoice_date": "2026-11-21",
+   "due_date": null,
+   "payment_terms": "Net 45",
+   "po_number": "PO-30033",
+   "currency": "INR",
+   "billing_period": null,
+   "line_items": [
+    {
+     "item_code": "CFL-CHR1",
+     "description": "Ergonomic task chair mesh back",
+     "quantity": 5.0,
+     "unit_price": 8249,
+     "amount": 41245.0
+    },
+    {
+     "item_code": "CFL-DSK12",
+     "description": "Workstation desk 1200 x 600",
+     "quantity": 8.0,
+     "unit_price": 10897,
+     "amount": 87176.0
+    }
+   ],
+   "extra_charges": [],
+   "subtotal": 128421.0,
+   "tax_rate": 12.0,
+   "tax_amount": 15410.52,
+   "total": 143831.52,
+   "amount_in_words": "Rupees One Lakh Forty-Three Thousand Eight Hundred Thirty-One and Fifty-Two Paise Only",
+   "prices_include_tax": false,
+   "bank": {
+    "account_holder": "Chilika Furniture Ltd",
+    "account_number": "34085611183932",
+    "ifsc": "KKBK0442843",
+    "swift": "KKBKINBB",
+    "bank_name": "Kotak Mahindra Bank"
+   }
+  },
+  "truth": {
+   "subtotal": 128421.0,
+   "tax_amount": 15410.52,
+   "total": 143831.52,
+   "vendor_id": "D09",
+   "po_id": "PO-30033",
+   "invoice_number": "800"
+  },
+  "preconditions": [],
+  "damage": {},
+  "note": "INV-0800 -> 800",
+  "extra": {},
+  "original": {
+   "invoice_no": "INV-0800",
+   "payment_ref": "UTR202674438214",
+   "paid_date": "2026-12-12",
+   "amount": 143831.52,
+   "vendor_id": "D09"
+  }
+ },
+ "ok": true,
+ "decision": "REJECTED",
+ "reason": "Duplicate of INV-0800 paid on 2026-12-12 (ref UTR202674438214); duplicate score 1.00. D1.3 Invoice no. '800' normalises to '800', same as INV-0800 from this vendor.; D1.4 Same vendor, PO, line items and total as INV-0800 (renumbered duplicate).",
+ "kind": "DUPLICATE",
+ "rules": [
+  {
+   "rule_id": "D1.3",
+   "defence": "D1",
+   "name": "Normalised invoice no.",
+   "passed": false,
+   "severity": "reject",
+   "message": "Invoice no. '800' normalises to '800', same as INV-0800 from this vendor.",
+   "evidence": {
+    "normalised": "800",
+    "original": "INV-0800"
+   },
+   "weight": 1.0,
+   "na": false
+  },
+  {
+   "rule_id": "D1.4",
+   "defence": "D1",
+   "name": "Content fingerprint",
+   "passed": false,
+   "severity": "reject",
+   "message": "Same vendor, PO, line items and total as INV-0800 (renumbered duplicate).",
+   "evidence": {
+    "fingerprint": "28bceea2904b",
+    "original": "INV-0800"
+   },
+   "weight": 0.95,
+   "na": false
+  },
+  {
+   "rule_id": "D3.2",
+   "defence": "D3",
+   "name": "Qty billed <= received",
+   "passed": false,
+   "severity": "hold",
+   "message": "Line 1 (CFL-CHR1): billed 5 but only 0 received and not yet billed (GRN 5, billed before 5).",
+   "evidence": {
+    "issues": [
+     {
+      "line": 1,
+      "item": "CFL-CHR1",
+      "billed": 5.0,
+      "received_unbilled": 0.0,
+      "received": 5.0,
+      "billed_before": 5.0
+     },
+     {
+      "line": 2,
+      "item": "CFL-DSK12",
+      "billed": 8.0,
+      "received_unbilled": 0.0,
+      "received": 8.0,
+      "billed_before": 8.0
+     }
+    ]
+   },
+   "weight": 0.0,
+   "na": false
+  },
+  {
+   "rule_id": "D3.4",
+   "defence": "D3",
+   "name": "Cumulative <= PO",
+   "passed": false,
+   "severity": "hold",
+   "message": "Line 1 (CFL-CHR1): 5 already billed of PO qty 5; billing 5 more exceeds the PO.",
+   "evidence": {
+    "issues": [
+     {
+      "line": 1,
+      "item": "CFL-CHR1",
+      "billed": 5.0,
+      "po_qty": 5.0,
+      "billed_before": 5.0
+     },
+     {
+      "line": 2,
+      "item": "CFL-DSK12",
+      "billed": 8.0,
+      "po_qty": 8.0,
+      "billed_before": 8.0
+     }
+    ]
+   },
+   "weight": 0.0,
+   "na": false
+  }
+ ],
+ "ext": {
+  "document_type": "invoice",
+  "vendor_name": "Chilika Furniture Ltd",
+  "vendor_tax_id": "08CMKCE4318T1Z5",
+  "vendor_address": "44, Mancheswar Industrial Estate, Udaipur 469163, Rajasthan",
+  "invoice_number": "800",
+  "invoice_date": "2026-11-21",
+  "due_date": "2027-01-05",
+  "payment_terms": "Net 45",
+  "po_number": "PO-30033",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "CFL-CHR1",
+    "description": "Ergonomic task chair mesh back",
+    "quantity": 5.0,
+    "unit_price": 8249.0,
+    "amount": 41245.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "CFL-DSK12",
+    "description": "Workstation desk 1200 x 600",
+    "quantity": 8.0,
+    "unit_price": 10897.0,
+    "amount": 87176.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 128421.0,
+  "tax_rate": 12.0,
+  "tax_amount": 15410.52,
+  "tax_breakdown": [
+   {
+    "rate": 12.0,
+    "taxable": 128421.0,
+    "tax": 15410.52
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 143831.52,
+  "amount_in_words": "Rupees One Lakh Forty-Three Thousand Eight Hundred Thirty-One and Fifty-Two Paise Only",
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Chilika Furniture Ltd",
+   "account_number": "3408561 1183932",
+   "ifsc": "KKBK0442843",
+   "swift": "KKBKINBB",
+   "bank_name": "Kotak Mahindra Bank"
+  },
+  "confidence": {
+   "vendor_name": 0.99,
+   "invoice_number": 0.99,
+   "invoice_date": 0.99,
+   "po_number": 0.99,
+   "line_items": 0.99,
+   "total": 0.99,
+   "bank": 0.99
+  }
+ },
+ "ext_read": {
+  "document_type": "invoice",
+  "vendor_name": "Chilika Furniture Ltd",
+  "vendor_tax_id": "08CMKCE4318T1Z5",
+  "vendor_address": "44, Mancheswar Industrial Estate, Udaipur 469163, Rajasthan",
+  "invoice_number": "800",
+  "invoice_date": "2026-11-21",
+  "due_date": null,
+  "payment_terms": "Net 45",
+  "po_number": "PO-30033",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "CFL-CHR1",
+    "description": "Ergonomic task chair mesh back",
+    "quantity": 5.0,
+    "unit_price": 8249.0,
+    "amount": 41245.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "CFL-DSK12",
+    "description": "Workstation desk 1200 x 600",
+    "quantity": 8.0,
+    "unit_price": 10897.0,
+    "amount": 87176.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 128421.0,
+  "tax_rate": 12.0,
+  "tax_amount": 15410.52,
+  "tax_breakdown": [
+   {
+    "rate": 12.0,
+    "taxable": 128421.0,
+    "tax": 15410.52
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 143831.52,
+  "amount_in_words": "Rupees One Lakh Forty-Three Thousand Eight Hundred Thirty-One and Fifty-Two Paise Only",
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Chilika Furniture Ltd",
+   "account_number": "3408561 1183932",
+   "ifsc": "KKBK0442843",
+   "swift": "KKBKINBB",
+   "bank_name": "Kotak Mahindra Bank"
+  },
+  "confidence": {
+   "vendor_name": 0.99,
+   "invoice_number": 0.99,
+   "invoice_date": 0.99,
+   "po_number": 0.99,
+   "line_items": 0.99,
+   "total": 0.99,
+   "bank": 0.99
+  }
+ },
+ "fills": [
+  {
+   "field": "due_date",
+   "value": "2027-01-05",
+   "source": "terms",
+   "how": "invoice date + 'Net 45'"
+  }
+ ],
+ "corrections": [],
+ "missing": [],
+ "timings": {
+  "intake": 0.8,
+  "read": 15899.3,
+  "extract": 697.4,
+  "verify": 9.0,
+  "match": 10.8,
+  "D0": 1.1,
+  "D1": 9.0,
+  "D2": 6.4,
+  "D3": 1.0,
+  "D4": 0.9,
+  "decide": 0.8,
+  "resolve": 8.9,
+  "total": 16696.2,
+  "complete": 16696.2
+ },
+ "cost_usd": 0.0016706,
+ "cached": true,
+ "readers": {
+  "ocr": {
+   "ok": true,
+   "model": "groq:openai/gpt-oss-120b",
+   "ms": 2359,
+   "cached": true,
+   "error": null,
+   "tried": [
+    {
+     "model": "groq:openai/gpt-oss-120b",
+     "ok": true,
+     "ms": 2359,
+     "cached": true,
+     "error": null
+    }
+   ],
+   "engine": "doctr"
+  },
+  "vision": {
+   "ok": true,
+   "model": "gemini:gemini-3.1-flash-lite",
+   "ms": 6328,
+   "cached": true,
+   "error": null,
+   "tried": [
+    {
+     "model": "gemini:gemini-3.5-flash",
+     "ok": false,
+     "ms": 674,
+     "cached": false,
+     "error": "InstructorRetryException: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate"
+    },
+    {
+     "model": "gemini:gemini-3.1-flash-lite",
+     "ok": true,
+     "ms": 6328,
+     "cached": true,
+     "error": null
+    }
+   ],
+   "engine": null
+  }
+ },
+ "quality": {
+  "kind": "scan",
+  "rotation": 0,
+  "skew": 0.0,
+  "perspective": false,
+  "blur": 1294.5,
+  "usable": true,
+  "pages": 1,
+  "ocr_engine": "doctr",
+  "ocr_conf": 0.987
+ },
+ "vendor_id": "D09",
+ "po_id": "PO-30033",
+ "po_source": "invoice",
+ "internal_ref": null,
+ "payable": 0.0,
+ "children": null,
+ "audit": [
+  {
+   "event": "intake",
+   "data": "{\"filename\": \"dev-017-d1-renumber-format.pdf\", \"sha256\": \"844aeafb3aed0cdc2b30add8384a39fe07b5e9ede1de1e9e6976946d5ebca52f\", \"sender\": \"accounts@chilikafurnitureltd.in\", \"bytes\": 527398}"
+  },
+  {
+   "event": "decision",
+   "data": "{\"decision\": \"REJECTED\", \"reason\": \"Duplicate of INV-0800 paid on 2026-12-12 (ref UTR202674438214); duplicate score 1.00. D1.3 Invoice no. '800' normalises to '800', same as INV-0800 from this vendor.; D1.4 Same vendor, PO, line items and total as INV-0800 (renumbered duplicate).\", \"failed\": [\"D1.3\", \"D1.4\", \"D3.2\", \"D3.4\"]}"
+  },
+  {
+   "event": "resolved",
+   "data": "{\"decision\": \"REJECTED\", \"payments\": [], \"notifications\": [\"N-00001\", \"N-00002\"], \"tasks\": []}"
+  }
+ ],
+ "notifications": [
+  {
+   "kind": "duplicate_vendor_reply",
+   "to_role": "vendor",
+   "to_email": "meowyadav2+vendor.d09@gmail.com",
+   "subject": "Invoice 800: already paid / already received",
+   "status": "logged"
+  },
+  {
+   "kind": "duplicate_ap_sidebyside",
+   "to_role": "ap",
+   "to_email": "meowyadav2+ap@gmail.com",
+   "subject": "[Duplicate blocked] 800 vs INV-0800",
+   "status": "logged"
+  }
+ ],
+ "tasks": [],
+ "wall_s": 16.7
+}

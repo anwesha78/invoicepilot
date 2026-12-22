@@ -1,0 +1,349 @@
+{
+ "case_id": "test-188-5b-handwritten_correction-total",
+ "split": "test",
+ "gt": {
+  "case_id": "test-188-5b-handwritten_correction-total",
+  "split": "test",
+  "scenario": "5b-handwritten_correction-total",
+  "template": "utility",
+  "template_seen": true,
+  "format": "scan300",
+  "file": "test-188-5b-handwritten_correction-total.pdf",
+  "file_type": "pdf",
+  "currency": "INR",
+  "vendor_id": "T01",
+  "sender_email": "accounts@amrititservices.co.in",
+  "defences": [
+   "D4"
+  ],
+  "defects": [
+   "5b"
+  ],
+  "hard_negative": false,
+  "expected": {
+   "decision": "HOLD",
+   "doc_type": "invoice",
+   "rule_ids": [
+    "D4.3"
+   ],
+   "autofills": [],
+   "corrections": [],
+   "vendor_request": [],
+   "children": [],
+   "payable": null
+  },
+  "fields": {
+   "document_type": "invoice",
+   "vendor_name": "Amrit IT Services Pvt Ltd",
+   "vendor_tax_id": "29APGCF2827V1ZU",
+   "invoice_number": "1446",
+   "invoice_date": "2026-12-17",
+   "due_date": null,
+   "payment_terms": "Net 30",
+   "po_number": "PO-50368",
+   "currency": "INR",
+   "billing_period": "Nov 2026",
+   "line_items": [
+    {
+     "item_code": "AIS-NETA",
+     "description": "Network audit (per site)",
+     "quantity": 2.0,
+     "unit_price": 32632,
+     "amount": 65264.0
+    },
+    {
+     "item_code": "AIS-BKUP",
+     "description": "Managed backup per TB-month",
+     "quantity": 20.0,
+     "unit_price": 2328,
+     "amount": 46560.0
+    }
+   ],
+   "extra_charges": [],
+   "subtotal": 111824.0,
+   "tax_rate": 18.0,
+   "tax_amount": 20128.32,
+   "total": 131952.32,
+   "amount_in_words": null,
+   "prices_include_tax": false,
+   "bank": {
+    "account_holder": "Amrit IT Services Pvt Ltd",
+    "account_number": "47222716118644",
+    "ifsc": "KKBK0370963",
+    "swift": "KKBKINBB",
+    "bank_name": "Kotak Mahindra Bank"
+   }
+  },
+  "truth": {
+   "subtotal": 111824.0,
+   "tax_amount": 20128.32,
+   "total": 131952.32,
+   "vendor_id": "T01",
+   "po_id": "PO-50368",
+   "invoice_number": "1446"
+  },
+  "preconditions": [],
+  "damage": {
+   "kind": "handwritten_correction",
+   "field": "total"
+  },
+  "note": "",
+  "extra": {},
+  "original": null
+ },
+ "ok": true,
+ "decision": "APPROVED",
+ "reason": "All checks passed: duplicates (D1), bank (D2), 3-way match (D3) and data quality (D4). Work completed automatically: D4.1, D4.6.",
+ "kind": "STRAIGHT_THROUGH",
+ "rules": [],
+ "ext": {
+  "document_type": "invoice",
+  "vendor_name": "Amrit IT Services Pvt Ltd",
+  "vendor_tax_id": "29APGCF2827V1ZU",
+  "vendor_address": null,
+  "invoice_number": "1446",
+  "invoice_date": "2026-12-17",
+  "due_date": "2027-01-16",
+  "payment_terms": "Net 30",
+  "po_number": "PO-50368",
+  "currency": "INR",
+  "billing_period": "Nov 2026",
+  "line_items": [
+   {
+    "item_code": "AIS-NETA",
+    "description": "Network audit (per site)",
+    "quantity": 2.0,
+    "unit_price": 32632.0,
+    "amount": 65264.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "AIS-BKUP",
+    "description": "Managed backup per TB-month",
+    "quantity": 20.0,
+    "unit_price": 2328.0,
+    "amount": 46560.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 111824.0,
+  "tax_rate": 18.0,
+  "tax_amount": 20128.32,
+  "tax_breakdown": [
+   {
+    "rate": 9.0,
+    "taxable": null,
+    "tax": 10064.16
+   },
+   {
+    "rate": 9.0,
+    "taxable": null,
+    "tax": 10064.16
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 131952.32,
+  "amount_in_words": null,
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Amrit IT Services Pvt Ltd",
+   "account_number": "47222716118644",
+   "ifsc": "KKBK0370963",
+   "swift": "KKBKINBB",
+   "bank_name": "Kotak Mahindra Bank"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "ext_read": {
+  "document_type": "invoice",
+  "vendor_name": "Amrit IT Services Pvt Ltd",
+  "vendor_tax_id": "29APGCF2827V1ZU",
+  "vendor_address": null,
+  "invoice_number": "1446",
+  "invoice_date": "2026-12-17",
+  "due_date": null,
+  "payment_terms": "Net 30",
+  "po_number": "PO-50368",
+  "currency": "INR",
+  "billing_period": "Nov 2026",
+  "line_items": [
+   {
+    "item_code": "AIS-NETA",
+    "description": "Network audit (per site)",
+    "quantity": 2.0,
+    "unit_price": 32632.0,
+    "amount": 65264.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "AIS-BKUP",
+    "description": "Managed backup per TB-month",
+    "quantity": 20.0,
+    "unit_price": 2328.0,
+    "amount": 46560.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 111824.0,
+  "tax_rate": 18.0,
+  "tax_amount": 20128.32,
+  "tax_breakdown": [
+   {
+    "rate": 9.0,
+    "taxable": null,
+    "tax": 10064.16
+   },
+   {
+    "rate": 9.0,
+    "taxable": null,
+    "tax": 10064.16
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 131952.32,
+  "amount_in_words": null,
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Amrit IT Services Pvt Ltd",
+   "account_number": "47222716118644",
+   "ifsc": "KKBK0370963",
+   "swift": "KKBKINBB",
+   "bank_name": "Kotak Mahindra Bank"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "fills": [
+  {
+   "field": "due_date",
+   "value": "2027-01-16",
+   "source": "terms",
+   "how": "invoice date + 'Net 30'"
+  }
+ ],
+ "corrections": [],
+ "missing": [],
+ "timings": {
+  "intake": 0.9,
+  "read": 9384.8,
+  "extract": 17824.9,
+  "verify": 7.6,
+  "match": 10.2,
+  "D0": 1.1,
+  "D1": 5.8,
+  "D2": 2.3,
+  "D3": 1.2,
+  "D4": 0.9,
+  "decide": 0.9,
+  "resolve": 13.1,
+  "total": 27301.4,
+  "complete": 27301.4
+ },
+ "cost_usd": 0.0007947,
+ "cached": false,
+ "readers": {
+  "ocr": {
+   "ok": true,
+   "model": "gemini:gemini-3.1-flash-lite",
+   "ms": 3451,
+   "cached": false,
+   "error": null,
+   "tried": [
+    {
+     "model": "groq:openai/gpt-oss-120b",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: groq:openai/gpt-oss-120b rate-limited until 20:09"
+    },
+    {
+     "model": "gemini:gemini-3.1-flash-lite",
+     "ok": true,
+     "ms": 3451,
+     "cached": false,
+     "error": null
+    }
+   ],
+   "engine": "doctr"
+  },
+  "vision": {
+   "ok": true,
+   "model": "gemini:gemini-3.1-flash-lite",
+   "ms": 11317,
+   "cached": false,
+   "error": null,
+   "tried": [
+    {
+     "model": "gemini:gemini-3.5-flash",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: gemini:gemini-3.5-flash rate-limited until 20:29"
+    },
+    {
+     "model": "gemini:gemini-3.1-flash-lite",
+     "ok": true,
+     "ms": 11317,
+     "cached": false,
+     "error": null
+    }
+   ],
+   "engine": null
+  }
+ },
+ "quality": {
+  "kind": "scan",
+  "rotation": 0,
+  "skew": 0.0,
+  "perspective": true,
+  "blur": 1047.7,
+  "usable": true,
+  "pages": 1,
+  "ocr_engine": "doctr",
+  "ocr_conf": 0.997
+ },
+ "vendor_id": "T01",
+ "po_id": "PO-50368",
+ "po_source": "invoice",
+ "internal_ref": null,
+ "payable": 131952.32,
+ "children": null,
+ "audit": [
+  {
+   "event": "intake",
+   "data": "{\"filename\": \"test-188-5b-handwritten_correction-total.pdf\", \"sha256\": \"60eba7a200def27ff81017f61d20f7149ef5e735551e12109df30003c83df98d\", \"sender\": \"accounts@amrititservices.co.in\", \"bytes\": 468590}"
+  },
+  {
+   "event": "decision",
+   "data": "{\"decision\": \"APPROVED\", \"reason\": \"All checks passed: duplicates (D1), bank (D2), 3-way match (D3) and data quality (D4). Work completed automatically: D4.1, D4.6.\", \"failed\": []}"
+  },
+  {
+   "event": "resolved",
+   "data": "{\"decision\": \"APPROVED\", \"payments\": [\"PAY-00001\"], \"notifications\": [], \"tasks\": []}"
+  }
+ ],
+ "notifications": [],
+ "tasks": [],
+ "wall_s": 27.31
+}

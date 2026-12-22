@@ -1,0 +1,386 @@
+{
+ "case_id": "dev-022-d1-same-day-double",
+ "split": "dev",
+ "gt": {
+  "case_id": "dev-022-d1-same-day-double",
+  "split": "dev",
+  "scenario": "d1-same-day-double",
+  "template": "minimal",
+  "template_seen": true,
+  "format": "scan300",
+  "file": "dev-022-d1-same-day-double.pdf",
+  "file_type": "pdf",
+  "currency": "GBP",
+  "vendor_id": "DX4",
+  "sender_email": "accounts@ashbycranevalvesltd.co.uk",
+  "defences": [
+   "D1"
+  ],
+  "defects": [],
+  "hard_negative": false,
+  "expected": {
+   "decision": "REJECTED",
+   "doc_type": "invoice",
+   "rule_ids": [
+    "D1.7"
+   ],
+   "autofills": [],
+   "corrections": [],
+   "vendor_request": [],
+   "children": [],
+   "payable": null
+  },
+  "fields": {
+   "document_type": "invoice",
+   "vendor_name": "Ashby Crane Valves Ltd",
+   "vendor_tax_id": "GB745243460",
+   "invoice_number": "AC-1168",
+   "invoice_date": "2026-12-21",
+   "due_date": null,
+   "payment_terms": "Net 30",
+   "po_number": "PO-30042",
+   "currency": "GBP",
+   "billing_period": null,
+   "line_items": [
+    {
+     "item_code": "AC-VLV25",
+     "description": "Stainless ball valve DN25",
+     "quantity": 12.0,
+     "unit_price": 72.7,
+     "amount": 872.4
+    },
+    {
+     "item_code": "AC-GSK50",
+     "description": "Spiral wound gasket DN50",
+     "quantity": 2.0,
+     "unit_price": 11.51,
+     "amount": 23.02
+    }
+   ],
+   "extra_charges": [],
+   "subtotal": 895.42,
+   "tax_rate": 0.0,
+   "tax_amount": 0.0,
+   "total": 895.42,
+   "amount_in_words": null,
+   "prices_include_tax": false,
+   "bank": {
+    "account_holder": "Ashby Crane Valves Ltd",
+    "account_number": "GB96BARC22419027115676",
+    "ifsc": null,
+    "swift": "BARCGB22XXX",
+    "bank_name": "Barclays Bank UK"
+   }
+  },
+  "truth": {
+   "subtotal": 895.42,
+   "tax_amount": 0.0,
+   "total": 895.42,
+   "vendor_id": "DX4",
+   "po_id": "PO-30042",
+   "invoice_number": "AC-1168"
+  },
+  "preconditions": [
+   {
+    "type": "inflight",
+    "vendor_id": "DX4",
+    "invoice_no": "AC-1168",
+    "invoice_no_norm": "AC1168",
+    "amount": 895.42,
+    "currency": "GBP",
+    "po_id": "PO-30042",
+    "fingerprint": "71426b9cd0a6c58844ced474",
+    "submitted": "earlier today via email"
+   }
+  ],
+  "damage": {},
+  "note": "",
+  "extra": {},
+  "original": null
+ },
+ "ok": true,
+ "decision": "REJECTED",
+ "reason": "Duplicate of AC-1168 (in review); duplicate score 1.00. D1.3 Invoice no. 'AC-1168' normalises to 'AC1168', same as AC-1168 from this vendor.; D1.4 Same vendor, PO, line items and total as AC-1168 (renumbered duplicate).; D1.7 Same invoice is already queued for payment (PAY-PRE-AC1168, ready).",
+ "kind": "DUPLICATE",
+ "rules": [
+  {
+   "rule_id": "D1.3",
+   "defence": "D1",
+   "name": "Normalised invoice no.",
+   "passed": false,
+   "severity": "reject",
+   "message": "Invoice no. 'AC-1168' normalises to 'AC1168', same as AC-1168 from this vendor.",
+   "evidence": {
+    "normalised": "AC1168",
+    "original": "AC-1168"
+   },
+   "weight": 1.0,
+   "na": false
+  },
+  {
+   "rule_id": "D1.4",
+   "defence": "D1",
+   "name": "Content fingerprint",
+   "passed": false,
+   "severity": "reject",
+   "message": "Same vendor, PO, line items and total as AC-1168 (renumbered duplicate).",
+   "evidence": {
+    "fingerprint": "71426b9cd0a6",
+    "original": "AC-1168"
+   },
+   "weight": 0.95,
+   "na": false
+  },
+  {
+   "rule_id": "D1.7",
+   "defence": "D1",
+   "name": "In-flight queue",
+   "passed": false,
+   "severity": "reject",
+   "message": "Same invoice is already queued for payment (PAY-PRE-AC1168, ready).",
+   "evidence": {
+    "payment": "PAY-PRE-AC1168",
+    "status": "ready",
+    "original": "AC-1168"
+   },
+   "weight": 1.0,
+   "na": false
+  }
+ ],
+ "ext": {
+  "document_type": "invoice",
+  "vendor_name": "ASHBY CRANE VALVES LTD",
+  "vendor_tax_id": "GB745243460",
+  "vendor_address": "97 Hafenstrasse, Leeds",
+  "invoice_number": "AC-1168",
+  "invoice_date": "2026-12-21",
+  "due_date": "2027-01-20",
+  "payment_terms": "Net 30",
+  "po_number": "PO-30042",
+  "currency": "GBP",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "AC-VLV25",
+    "description": "Stainless ball valve DN25",
+    "quantity": 12.0,
+    "unit_price": 72.7,
+    "amount": 872.4,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "AC-GSK50",
+    "description": "Spiral wound gasket DN50",
+    "quantity": 2.0,
+    "unit_price": 11.51,
+    "amount": 23.02,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 895.42,
+  "tax_rate": 0.0,
+  "tax_amount": 0.0,
+  "tax_breakdown": [],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 895.42,
+  "amount_in_words": null,
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Ashby Crane Valves Ltd",
+   "account_number": "GB96BARC22419027115676",
+   "ifsc": null,
+   "swift": "BARCGB22XXX",
+   "bank_name": "Barclays Bank UK"
+  },
+  "confidence": {
+   "vendor_name": 0.99,
+   "invoice_number": 0.99,
+   "invoice_date": 0.99,
+   "po_number": 0.99,
+   "line_items": 0.99,
+   "total": 0.99,
+   "bank": 0.99
+  }
+ },
+ "ext_read": {
+  "document_type": "invoice",
+  "vendor_name": "ASHBY CRANE VALVES LTD",
+  "vendor_tax_id": "GB745243460",
+  "vendor_address": "97 Hafenstrasse, Leeds",
+  "invoice_number": "AC-1168",
+  "invoice_date": "2026-12-21",
+  "due_date": null,
+  "payment_terms": "Net 30",
+  "po_number": "PO-30042",
+  "currency": "GBP",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "AC-VLV25",
+    "description": "Stainless ball valve DN25",
+    "quantity": 12.0,
+    "unit_price": 72.7,
+    "amount": 872.4,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "AC-GSK50",
+    "description": "Spiral wound gasket DN50",
+    "quantity": 2.0,
+    "unit_price": 11.51,
+    "amount": 23.02,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 895.42,
+  "tax_rate": 0.0,
+  "tax_amount": 0.0,
+  "tax_breakdown": [],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 895.42,
+  "amount_in_words": null,
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Ashby Crane Valves Ltd",
+   "account_number": "GB96BARC22419027115676",
+   "ifsc": null,
+   "swift": "BARCGB22XXX",
+   "bank_name": "Barclays Bank UK"
+  },
+  "confidence": {
+   "vendor_name": 0.99,
+   "invoice_number": 0.99,
+   "invoice_date": 0.99,
+   "po_number": 0.99,
+   "line_items": 0.99,
+   "total": 0.99,
+   "bank": 0.99
+  }
+ },
+ "fills": [
+  {
+   "field": "due_date",
+   "value": "2027-01-20",
+   "source": "terms",
+   "how": "invoice date + 'Net 30'"
+  }
+ ],
+ "corrections": [],
+ "missing": [],
+ "timings": {
+  "intake": 0.9,
+  "read": 17438.3,
+  "extract": 792.3,
+  "verify": 8.7,
+  "match": 11.5,
+  "D0": 1.4,
+  "D1": 10.7,
+  "D2": 4.2,
+  "D3": 1.3,
+  "D4": 1.2,
+  "decide": 1.1,
+  "resolve": 10.6,
+  "total": 18336.9,
+  "complete": 18336.9
+ },
+ "cost_usd": 0.00144435,
+ "cached": true,
+ "readers": {
+  "ocr": {
+   "ok": true,
+   "model": "groq:openai/gpt-oss-120b",
+   "ms": 5556,
+   "cached": true,
+   "error": null,
+   "tried": [
+    {
+     "model": "groq:openai/gpt-oss-120b",
+     "ok": true,
+     "ms": 5556,
+     "cached": true,
+     "error": null
+    }
+   ],
+   "engine": "doctr"
+  },
+  "vision": {
+   "ok": true,
+   "model": "gemini:gemini-3.1-flash-lite",
+   "ms": 3162,
+   "cached": true,
+   "error": null,
+   "tried": [
+    {
+     "model": "gemini:gemini-3.5-flash",
+     "ok": false,
+     "ms": 770,
+     "cached": false,
+     "error": "InstructorRetryException: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate"
+    },
+    {
+     "model": "gemini:gemini-3.1-flash-lite",
+     "ok": true,
+     "ms": 3162,
+     "cached": true,
+     "error": null
+    }
+   ],
+   "engine": null
+  }
+ },
+ "quality": {
+  "kind": "scan",
+  "rotation": 0,
+  "skew": 0.0,
+  "perspective": false,
+  "blur": 1039.8,
+  "usable": true,
+  "pages": 1,
+  "ocr_engine": "doctr",
+  "ocr_conf": 0.979
+ },
+ "vendor_id": "DX4",
+ "po_id": "PO-30042",
+ "po_source": "invoice",
+ "internal_ref": null,
+ "payable": 895.42,
+ "children": null,
+ "audit": [
+  {
+   "event": "intake",
+   "data": "{\"filename\": \"dev-022-d1-same-day-double.pdf\", \"sha256\": \"6afb794e1f794b0e8f0ae94f477857272d89e4a431f99e1702b094946b0f3f9a\", \"sender\": \"accounts@ashbycranevalvesltd.co.uk\", \"bytes\": 464454}"
+  },
+  {
+   "event": "decision",
+   "data": "{\"decision\": \"REJECTED\", \"reason\": \"Duplicate of AC-1168 (in review); duplicate score 1.00. D1.3 Invoice no. 'AC-1168' normalises to 'AC1168', same as AC-1168 from this vendor.; D1.4 Same vendor, PO, line items and total as AC-1168 (renumbered duplicate).; D1.7 Same invoice is already queued for payment (PAY-PRE-AC1168, ready).\", \"failed\": [\"D1.3\", \"D1.4\", \"D1.7\"]}"
+  },
+  {
+   "event": "resolved",
+   "data": "{\"decision\": \"REJECTED\", \"payments\": [], \"notifications\": [\"N-00001\", \"N-00002\"], \"tasks\": []}"
+  }
+ ],
+ "notifications": [
+  {
+   "kind": "duplicate_vendor_reply",
+   "to_role": "vendor",
+   "to_email": "meowyadav2+vendor.dx4@gmail.com",
+   "subject": "Invoice AC-1168: already paid / already received",
+   "status": "logged"
+  },
+  {
+   "kind": "duplicate_ap_sidebyside",
+   "to_role": "ap",
+   "to_email": "meowyadav2+ap@gmail.com",
+   "subject": "[Duplicate blocked] AC-1168 vs AC-1168",
+   "status": "logged"
+  }
+ ],
+ "tasks": [],
+ "wall_s": 18.34
+}

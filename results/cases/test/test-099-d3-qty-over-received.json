@@ -1,0 +1,405 @@
+{
+ "case_id": "test-099-d3-qty-over-received",
+ "split": "test",
+ "gt": {
+  "case_id": "test-099-d3-qty-over-received",
+  "split": "test",
+  "scenario": "d3-qty-over-received",
+  "template": "gst_tax",
+  "template_seen": true,
+  "format": "scan300",
+  "file": "test-099-d3-qty-over-received.pdf",
+  "file_type": "pdf",
+  "currency": "INR",
+  "vendor_id": "T01",
+  "sender_email": "accounts@amrititservices.co.in",
+  "defences": [
+   "D3"
+  ],
+  "defects": [],
+  "hard_negative": false,
+  "expected": {
+   "decision": "PARTIAL",
+   "doc_type": "invoice",
+   "rule_ids": [
+    "D3.2"
+   ],
+   "autofills": [],
+   "corrections": [],
+   "vendor_request": [],
+   "children": [],
+   "payable": 207040.44
+  },
+  "fields": {
+   "document_type": "invoice",
+   "vendor_name": "Amrit IT Services Pvt Ltd",
+   "vendor_tax_id": "29APGCF2827V1ZU",
+   "invoice_number": "INV-01440",
+   "invoice_date": "2026-12-18",
+   "due_date": null,
+   "payment_terms": "Net 30",
+   "po_number": "PO-50188",
+   "currency": "INR",
+   "billing_period": null,
+   "line_items": [
+    {
+     "item_code": "AIS-LAPR",
+     "description": "Laptop refurbishment service",
+     "quantity": 12.0,
+     "unit_price": 3804,
+     "amount": 45648.0
+    },
+    {
+     "item_code": "AIS-BKUP",
+     "description": "Managed backup per TB-month",
+     "quantity": 5.0,
+     "unit_price": 2328,
+     "amount": 11640.0
+    },
+    {
+     "item_code": "AIS-AMCM",
+     "description": "IT support AMC - monthly fee (50 seats)",
+     "quantity": 2.0,
+     "unit_price": 64791,
+     "amount": 129582.0
+    }
+   ],
+   "extra_charges": [],
+   "subtotal": 186870.0,
+   "tax_rate": 18.0,
+   "tax_amount": 33636.6,
+   "total": 220506.6,
+   "amount_in_words": "Rupees Two Lakh Twenty Thousand Five Hundred Six and Sixty Paise Only",
+   "prices_include_tax": false,
+   "bank": {
+    "account_holder": "Amrit IT Services Pvt Ltd",
+    "account_number": "47222716118644",
+    "ifsc": "KKBK0370963",
+    "swift": "KKBKINBB",
+    "bank_name": "Kotak Mahindra Bank"
+   }
+  },
+  "truth": {
+   "subtotal": 186870.0,
+   "tax_amount": 33636.6,
+   "total": 220506.6,
+   "vendor_id": "T01",
+   "po_id": "PO-50188",
+   "invoice_number": "INV-01440"
+  },
+  "preconditions": [],
+  "damage": {},
+  "note": "",
+  "extra": {},
+  "original": null
+ },
+ "ok": true,
+ "decision": "PARTIAL",
+ "reason": "Pay INR 207,040.44 for received, correctly priced lines; hold INR 13,466.16: D3.2 Line 1 (AIS-LAPR): billed 12 but only 9 received and not yet billed (GRN 9, billed before 0).",
+ "kind": "PARTIAL",
+ "rules": [
+  {
+   "rule_id": "D3.2",
+   "defence": "D3",
+   "name": "Qty billed <= received",
+   "passed": false,
+   "severity": "partial",
+   "message": "Line 1 (AIS-LAPR): billed 12 but only 9 received and not yet billed (GRN 9, billed before 0).",
+   "evidence": {
+    "issues": [
+     {
+      "line": 1,
+      "item": "AIS-LAPR",
+      "billed": 12.0,
+      "received_unbilled": 9.0,
+      "received": 9.0,
+      "billed_before": 0.0
+     }
+    ]
+   },
+   "weight": 0.0,
+   "na": false
+  }
+ ],
+ "ext": {
+  "document_type": "invoice",
+  "vendor_name": "Amrit IT Services Pvt Ltd",
+  "vendor_tax_id": "29APGCF2827V1ZU",
+  "vendor_address": "136, Udyog Vihar Phase IV, Bengaluru 703823, Karnataka",
+  "invoice_number": "INV-01440",
+  "invoice_date": "2026-12-18",
+  "due_date": "2027-01-17",
+  "payment_terms": "Net 30",
+  "po_number": "PO-50188",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "AIS-LAPR",
+    "description": "Laptop refurbishment service",
+    "quantity": 12.0,
+    "unit_price": 3804.0,
+    "amount": 45648.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "AIS-BKUP",
+    "description": "Managed backup per TB-month",
+    "quantity": 5.0,
+    "unit_price": 2328.0,
+    "amount": 11640.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "AIS-AMCM",
+    "description": "IT support AMC - monthly fee (50 seats)",
+    "quantity": 2.0,
+    "unit_price": 64791.0,
+    "amount": 129582.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 186870.0,
+  "tax_rate": null,
+  "tax_amount": 33636.6,
+  "tax_breakdown": [
+   {
+    "rate": 9.0,
+    "taxable": null,
+    "tax": 16818.3
+   },
+   {
+    "rate": 9.0,
+    "taxable": null,
+    "tax": 16818.3
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 220506.6,
+  "amount_in_words": "Rupees Two Lakh Twenty Thousand Five Hundred Six and Sixty Paise Only",
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Amrit IT Services Pvt Ltd",
+   "account_number": "47222716118644",
+   "ifsc": "KKBK0370963",
+   "swift": "KKBKINBB",
+   "bank_name": "Kotak Mahindra Bank"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "ext_read": {
+  "document_type": "invoice",
+  "vendor_name": "Amrit IT Services Pvt Ltd",
+  "vendor_tax_id": "29APGCF2827V1ZU",
+  "vendor_address": "136, Udyog Vihar Phase IV, Bengaluru 703823, Karnataka",
+  "invoice_number": "INV-01440",
+  "invoice_date": "2026-12-18",
+  "due_date": null,
+  "payment_terms": "Net 30",
+  "po_number": "PO-50188",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "AIS-LAPR",
+    "description": "Laptop refurbishment service",
+    "quantity": 12.0,
+    "unit_price": 3804.0,
+    "amount": 45648.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "AIS-BKUP",
+    "description": "Managed backup per TB-month",
+    "quantity": 5.0,
+    "unit_price": 2328.0,
+    "amount": 11640.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "AIS-AMCM",
+    "description": "IT support AMC - monthly fee (50 seats)",
+    "quantity": 2.0,
+    "unit_price": 64791.0,
+    "amount": 129582.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 186870.0,
+  "tax_rate": null,
+  "tax_amount": 33636.6,
+  "tax_breakdown": [
+   {
+    "rate": 9.0,
+    "taxable": null,
+    "tax": 16818.3
+   },
+   {
+    "rate": 9.0,
+    "taxable": null,
+    "tax": 16818.3
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 220506.6,
+  "amount_in_words": "Rupees Two Lakh Twenty Thousand Five Hundred Six and Sixty Paise Only",
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Amrit IT Services Pvt Ltd",
+   "account_number": "47222716118644",
+   "ifsc": "KKBK0370963",
+   "swift": "KKBKINBB",
+   "bank_name": "Kotak Mahindra Bank"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "fills": [
+  {
+   "field": "due_date",
+   "value": "2027-01-17",
+   "source": "terms",
+   "how": "invoice date + 'Net 30'"
+  }
+ ],
+ "corrections": [],
+ "missing": [],
+ "timings": {
+  "intake": 0.9,
+  "read": 9794.5,
+  "extract": 16918.1,
+  "verify": 30.4,
+  "match": 8.6,
+  "D0": 1.3,
+  "D1": 7.0,
+  "D2": 2.8,
+  "D3": 1.1,
+  "D4": 0.9,
+  "decide": 3.9,
+  "resolve": 25.9,
+  "total": 26860.2,
+  "complete": 26860.2
+ },
+ "cost_usd": 0.0008864000000000001,
+ "cached": false,
+ "readers": {
+  "ocr": {
+   "ok": true,
+   "model": "gemini:gemini-3.1-flash-lite",
+   "ms": 2924,
+   "cached": false,
+   "error": null,
+   "tried": [
+    {
+     "model": "groq:openai/gpt-oss-120b",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: groq:openai/gpt-oss-120b rate-limited until 20:09"
+    },
+    {
+     "model": "gemini:gemini-3.1-flash-lite",
+     "ok": true,
+     "ms": 2924,
+     "cached": false,
+     "error": null
+    }
+   ],
+   "engine": "doctr"
+  },
+  "vision": {
+   "ok": true,
+   "model": "gemini:gemini-3.1-flash-lite",
+   "ms": 4401,
+   "cached": false,
+   "error": null,
+   "tried": [
+    {
+     "model": "gemini:gemini-3.5-flash",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: gemini:gemini-3.5-flash rate-limited until 20:29"
+    },
+    {
+     "model": "gemini:gemini-3.1-flash-lite",
+     "ok": true,
+     "ms": 4401,
+     "cached": false,
+     "error": null
+    }
+   ],
+   "engine": null
+  }
+ },
+ "quality": {
+  "kind": "scan",
+  "rotation": 0,
+  "skew": -0.5,
+  "perspective": false,
+  "blur": 1188.0,
+  "usable": true,
+  "pages": 1,
+  "ocr_engine": "doctr",
+  "ocr_conf": 0.991
+ },
+ "vendor_id": "T01",
+ "po_id": "PO-50188",
+ "po_source": "invoice",
+ "internal_ref": null,
+ "payable": 207040.44,
+ "children": null,
+ "audit": [
+  {
+   "event": "intake",
+   "data": "{\"filename\": \"test-099-d3-qty-over-received.pdf\", \"sha256\": \"0625ce51b17bd2edd0b2ae407e4ffbfa68f4f15141f9a7ea64292e2f24985e0e\", \"sender\": \"accounts@amrititservices.co.in\", \"bytes\": 471419}"
+  },
+  {
+   "event": "decision",
+   "data": "{\"decision\": \"PARTIAL\", \"reason\": \"Pay INR 207,040.44 for received, correctly priced lines; hold INR 13,466.16: D3.2 Line 1 (AIS-LAPR): billed 12 but only 9 received and not yet billed (GRN 9, billed before 0).\", \"failed\": [\"D3.2\"]}"
+  },
+  {
+   "event": "resolved",
+   "data": "{\"decision\": \"PARTIAL\", \"payments\": [\"PAY-00001\"], \"notifications\": [\"N-00001\", \"N-00002\"], \"tasks\": []}"
+  }
+ ],
+ "notifications": [
+  {
+   "kind": "warehouse_check",
+   "to_role": "warehouse",
+   "to_email": "meowyadav2+warehouse@gmail.com",
+   "subject": "GRN check: PO PO-50188 / invoice INV-01440",
+   "status": "logged"
+  },
+  {
+   "kind": "po_owner_note",
+   "to_role": "po_owner",
+   "to_email": "meowyadav2+po.neha@gmail.com",
+   "subject": "PO PO-50188 is 94% consumed",
+   "status": "logged"
+  }
+ ],
+ "tasks": [],
+ "wall_s": 26.86
+}

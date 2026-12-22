@@ -23,3 +23,5 @@ augraphy_cache/
 frontend/node_modules/
 data/external/
 ui-preview/
+results/campaign.pid
+results/campaign.log

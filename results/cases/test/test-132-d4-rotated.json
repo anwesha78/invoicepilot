@@ -1,0 +1,397 @@
+{
+ "case_id": "test-132-d4-rotated",
+ "split": "test",
+ "gt": {
+  "case_id": "test-132-d4-rotated",
+  "split": "test",
+  "scenario": "d4-rotated",
+  "template": "letterhead",
+  "template_seen": false,
+  "format": "rot180",
+  "file": "test-132-d4-rotated.pdf",
+  "file_type": "pdf",
+  "currency": "INR",
+  "vendor_id": "T10",
+  "sender_email": "accounts@meghdootvalves.co.in",
+  "defences": [
+   "D4"
+  ],
+  "defects": [],
+  "hard_negative": false,
+  "expected": {
+   "decision": "APPROVED",
+   "doc_type": "invoice",
+   "rule_ids": [
+    "D4.1"
+   ],
+   "autofills": [],
+   "corrections": [],
+   "vendor_request": [],
+   "children": [],
+   "payable": null
+  },
+  "fields": {
+   "document_type": "invoice",
+   "vendor_name": "Meghdoot Valves Private Limited",
+   "vendor_tax_id": "08MJSCU4565C1Z3",
+   "invoice_number": "MVP/26-27/1450",
+   "invoice_date": "2026-12-17",
+   "due_date": null,
+   "payment_terms": "Net 45",
+   "po_number": "PO-50254",
+   "currency": "INR",
+   "billing_period": null,
+   "line_items": [
+    {
+     "item_code": "MVP-CHK40",
+     "description": "Check valve DN40 PN16",
+     "quantity": 10.0,
+     "unit_price": 9444,
+     "amount": 94440.0
+    },
+    {
+     "item_code": "MVP-VLV25",
+     "description": "Stainless ball valve DN25",
+     "quantity": 10.0,
+     "unit_price": 6685,
+     "amount": 66850.0
+    },
+    {
+     "item_code": "MVP-FLG50",
+     "description": "Weld-neck flange DN50 PN16",
+     "quantity": 10.0,
+     "unit_price": 3934,
+     "amount": 39340.0
+    }
+   ],
+   "extra_charges": [],
+   "subtotal": 200630.0,
+   "tax_rate": 18.0,
+   "tax_amount": 36113.4,
+   "total": 236743.4,
+   "amount_in_words": "Rupees Two Lakh Thirty-Six Thousand Seven Hundred Forty-Three and Forty Paise Only",
+   "prices_include_tax": false,
+   "bank": {
+    "account_holder": "Meghdoot Valves Private Limited",
+    "account_number": "62691154269214",
+    "ifsc": "HDFC0151397",
+    "swift": "HDFCINBB",
+    "bank_name": "HDFC Bank"
+   }
+  },
+  "truth": {
+   "subtotal": 200630.0,
+   "tax_amount": 36113.4,
+   "total": 236743.4,
+   "vendor_id": "T10",
+   "po_id": "PO-50254",
+   "invoice_number": "MVP/26-27/1450"
+  },
+  "preconditions": [],
+  "damage": {},
+  "note": "",
+  "extra": {},
+  "original": null
+ },
+ "ok": true,
+ "decision": "APPROVED",
+ "reason": "All checks passed: duplicates (D1), bank (D2), 3-way match (D3) and data quality (D4). Work completed automatically: D4.1, D4.6. Signals noted (not blocking): D2.6 amount z-score 4.6 vs vendor history.",
+ "kind": "STRAIGHT_THROUGH",
+ "rules": [
+  {
+   "rule_id": "D2.6",
+   "defence": "D2",
+   "name": "Behaviour",
+   "passed": false,
+   "severity": "signal",
+   "message": "amount z-score 4.6 vs vendor history.",
+   "evidence": {
+    "z_score": 4.61,
+    "history": 10,
+    "signals": [
+     "amount z-score 4.6 vs vendor history"
+    ],
+    "verified_change": false
+   },
+   "weight": 0.15,
+   "na": false
+  }
+ ],
+ "ext": {
+  "document_type": "invoice",
+  "vendor_name": "Meghdoot Valves Private Limited",
+  "vendor_tax_id": "08MJSCU4565C1Z3",
+  "vendor_address": "33, Taratalal Industrial Area, Udaipur 360614, Rajasthan",
+  "invoice_number": "MVP/26-27/1450",
+  "invoice_date": "2026-12-17",
+  "due_date": "2027-01-31",
+  "payment_terms": "Net 45",
+  "po_number": "PO-50254",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "MVP-CHK40",
+    "description": "Check valve DN40 PN16",
+    "quantity": 10.0,
+    "unit_price": 9444.0,
+    "amount": 94440.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "MVP-VLV25",
+    "description": "Stainless ball valve DN25",
+    "quantity": 10.0,
+    "unit_price": 6685.0,
+    "amount": 66850.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "MVP-FLG50",
+    "description": "Weld-neck flange DN501 PN16",
+    "quantity": 10.0,
+    "unit_price": 3934.0,
+    "amount": 39340.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 200630.0,
+  "tax_rate": 18.0,
+  "tax_amount": 36113.4,
+  "tax_breakdown": [
+   {
+    "rate": 18.0,
+    "taxable": 200630.0,
+    "tax": 36113.4
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 236743.4,
+  "amount_in_words": "Rupees Two Lakh Thirty-Six Thousand Seven Hundred Forty-Three and Forty Paise Only",
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Meghdoot Valves Private Limited",
+   "account_number": "62691154269214",
+   "ifsc": "HDFC0151397",
+   "swift": "HDFCINBB",
+   "bank_name": "HDFC Bank"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "ext_read": {
+  "document_type": "invoice",
+  "vendor_name": "Meghdoot Valves Private Limited",
+  "vendor_tax_id": "08MJSCU4565C1Z3",
+  "vendor_address": "33, Taratalal Industrial Area, Udaipur 360614, Rajasthan",
+  "invoice_number": "MVP/26-27/1450",
+  "invoice_date": "2026-12-17",
+  "due_date": null,
+  "payment_terms": "Net 45",
+  "po_number": "PO-50254",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "MVP-CHK40",
+    "description": "Check valve DN40 PN16",
+    "quantity": 10.0,
+    "unit_price": 9444.0,
+    "amount": 94440.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "MVP-VLV25",
+    "description": "Stainless ball valve DN25",
+    "quantity": 10.0,
+    "unit_price": 6685.0,
+    "amount": 66850.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "MVP-FLG50",
+    "description": "Weld-neck flange DN501 PN16",
+    "quantity": 10.0,
+    "unit_price": 3934.0,
+    "amount": 39340.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 200630.0,
+  "tax_rate": 18.0,
+  "tax_amount": 36113.4,
+  "tax_breakdown": [
+   {
+    "rate": 18.0,
+    "taxable": 200630.0,
+    "tax": 36113.4
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 236743.4,
+  "amount_in_words": "Rupees Two Lakh Thirty-Six Thousand Seven Hundred Forty-Three and Forty Paise Only",
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Meghdoot Valves Private Limited",
+   "account_number": "626911 154269214",
+   "ifsc": "HDFC0151397",
+   "swift": "HDFCINBB",
+   "bank_name": "HDFC Bank"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "fills": [
+  {
+   "field": "due_date",
+   "value": "2027-01-31",
+   "source": "terms",
+   "how": "invoice date + 'Net 45'"
+  }
+ ],
+ "corrections": [
+  {
+   "field": "bank.account_number",
+   "from": "626911 154269214",
+   "to": "62691154269214",
+   "why": "readers disagreed by <=2 characters; one reads exactly the verified master value"
+  }
+ ],
+ "missing": [],
+ "timings": {
+  "intake": 0.8,
+  "read": 8214.3,
+  "extract": 38363.3,
+  "verify": 26.4,
+  "match": 9.0,
+  "D0": 1.2,
+  "D1": 7.1,
+  "D2": 2.9,
+  "D3": 1.1,
+  "D4": 1.2,
+  "decide": 0.9,
+  "resolve": 13.7,
+  "total": 46694.1,
+  "complete": 46694.1
+ },
+ "cost_usd": 0.0009997,
+ "cached": false,
+ "readers": {
+  "ocr": {
+   "ok": true,
+   "model": "groq:openai/gpt-oss-20b",
+   "ms": 1743,
+   "cached": false,
+   "error": null,
+   "tried": [
+    {
+     "model": "groq:openai/gpt-oss-120b",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: groq:openai/gpt-oss-120b rate-limited until 20:09"
+    },
+    {
+     "model": "gemini:gemini-3.1-flash-lite",
+     "ok": false,
+     "ms": 12143,
+     "cached": false,
+     "error": "InstructorRetryException: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}"
+    },
+    {
+     "model": "gemini:gemini-3.5-flash-lite",
+     "ok": false,
+     "ms": 1823,
+     "cached": false,
+     "error": "InstructorRetryException: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}"
+    },
+    {
+     "model": "groq:openai/gpt-oss-20b",
+     "ok": true,
+     "ms": 1743,
+     "cached": false,
+     "error": null
+    }
+   ],
+   "engine": "doctr"
+  },
+  "vision": {
+   "ok": true,
+   "model": "gemini:gemini-3.1-flash-lite",
+   "ms": 14930,
+   "cached": false,
+   "error": null,
+   "tried": [
+    {
+     "model": "gemini:gemini-3.5-flash",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: gemini:gemini-3.5-flash rate-limited until 20:29"
+    },
+    {
+     "model": "gemini:gemini-3.1-flash-lite",
+     "ok": true,
+     "ms": 14930,
+     "cached": false,
+     "error": null
+    }
+   ],
+   "engine": null
+  }
+ },
+ "quality": {
+  "kind": "scan",
+  "rotation": 180,
+  "skew": -1.0,
+  "perspective": false,
+  "blur": 524.0,
+  "usable": true,
+  "pages": 1,
+  "ocr_engine": "doctr",
+  "ocr_conf": 0.985
+ },
+ "vendor_id": "T10",
+ "po_id": "PO-50254",
+ "po_source": "invoice",
+ "internal_ref": null,
+ "payable": 236743.4,
+ "children": null,
+ "audit": [
+  {
+   "event": "intake",
+   "data": "{\"filename\": \"test-132-d4-rotated.pdf\", \"sha256\": \"da11f529595457ce61b987e33129ce0b5cf490e01109d12d26a8bf472c25ec49\", \"sender\": \"accounts@meghdootvalves.co.in\", \"bytes\": 292612}"
+  },
+  {
+   "event": "decision",
+   "data": "{\"decision\": \"APPROVED\", \"reason\": \"All checks passed: duplicates (D1), bank (D2), 3-way match (D3) and data quality (D4). Work completed automatically: D4.1, D4.6. Signals noted (not blocking): D2.6 amount z-score 4.6 vs vendor history.\", \"failed\": [\"D2.6\"]}"
+  },
+  {
+   "event": "resolved",
+   "data": "{\"decision\": \"APPROVED\", \"payments\": [\"PAY-00001\"], \"notifications\": [], \"tasks\": []}"
+  }
+ ],
+ "notifications": [],
+ "tasks": [],
+ "wall_s": 46.7
+}

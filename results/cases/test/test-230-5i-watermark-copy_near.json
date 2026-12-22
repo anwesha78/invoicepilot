@@ -1,0 +1,482 @@
+{
+ "case_id": "test-230-5i-watermark-copy_near",
+ "split": "test",
+ "gt": {
+  "case_id": "test-230-5i-watermark-copy_near",
+  "split": "test",
+  "scenario": "5i-watermark-copy_near",
+  "template": "handwritten",
+  "template_seen": true,
+  "format": "born_digital",
+  "file": "test-230-5i-watermark-copy_near.pdf",
+  "file_type": "pdf",
+  "currency": "INR",
+  "vendor_id": "T01",
+  "sender_email": "accounts@amrititservices.co.in",
+  "defences": [
+   "D1"
+  ],
+  "defects": [
+   "5i"
+  ],
+  "hard_negative": false,
+  "expected": {
+   "decision": "HOLD",
+   "doc_type": "invoice",
+   "rule_ids": [
+    "D1.5"
+   ],
+   "autofills": [],
+   "corrections": [],
+   "vendor_request": [],
+   "children": [],
+   "payable": null
+  },
+  "fields": {
+   "document_type": "invoice",
+   "vendor_name": "Amrit IT Services Pvt Ltd",
+   "vendor_tax_id": "29APGCF2827V1ZU",
+   "invoice_number": "AIS-1457",
+   "invoice_date": "2026-12-01",
+   "due_date": null,
+   "payment_terms": "Net 30",
+   "po_number": "PO-50452",
+   "currency": "INR",
+   "billing_period": null,
+   "line_items": [
+    {
+     "item_code": "AIS-BKUP",
+     "description": "Managed backup per TB-month",
+     "quantity": 20.0,
+     "unit_price": 2334.98,
+     "amount": 46699.6
+    },
+    {
+     "item_code": "AIS-AMCM",
+     "description": "IT support AMC - monthly fee (50 seats)",
+     "quantity": 6.0,
+     "unit_price": 64985.37,
+     "amount": 389912.22
+    },
+    {
+     "item_code": "AIS-NETA",
+     "description": "Network audit (per site)",
+     "quantity": 6.0,
+     "unit_price": 32729.9,
+     "amount": 196379.4
+    }
+   ],
+   "extra_charges": [],
+   "subtotal": 632991.22,
+   "tax_rate": 18.0,
+   "tax_amount": 113938.42,
+   "total": 746929.64,
+   "amount_in_words": "Rupees Seven Lakh Forty-Six Thousand Nine Hundred Twenty-Nine and Sixty-Four Paise Only",
+   "prices_include_tax": false,
+   "bank": {
+    "account_holder": "Amrit IT Services Pvt Ltd",
+    "account_number": "47222716118644",
+    "ifsc": "KKBK0370963",
+    "swift": "KKBKINBB",
+    "bank_name": "Kotak Mahindra Bank"
+   }
+  },
+  "truth": {
+   "subtotal": 632991.22,
+   "tax_amount": 113938.42,
+   "total": 746929.64,
+   "vendor_id": "T01",
+   "po_id": "PO-50452",
+   "invoice_number": "AIS-1457"
+  },
+  "preconditions": [],
+  "damage": {},
+  "note": "",
+  "extra": {},
+  "original": {
+   "invoice_no": "1453",
+   "payment_ref": "UTR202690637144",
+   "paid_date": "2026-12-12",
+   "amount": 744695.64,
+   "vendor_id": "T01"
+  }
+ },
+ "ok": true,
+ "decision": "HOLD",
+ "reason": "Needs human review: D1.5 Similar to 1453: same PO, amount within 1% (744,695.64 vs 746,929.64), dated 2026-11-21. Watermark 'DUPLICATE' -> extra scrutiny applied.; D3.2 Line 1 (AIS-BKUP): billed 20 but only 0 received and not yet billed (GRN 20, billed before 20).; D3.3 Line 2 (AIS-AMCM): unit price 64,985.37 vs PO 64,791.00 (+1,166.22 > tolerance 500.00). Paying PO price.; D3.4 Line 1 (AIS-BKUP): 20 already billed of PO qty 20; billing 20 more exceeds the PO.",
+ "kind": "HUMAN_REVIEW",
+ "rules": [
+  {
+   "rule_id": "D1.5",
+   "defence": "D1",
+   "name": "Near-match",
+   "passed": false,
+   "severity": "hold",
+   "message": "Similar to 1453: same PO, amount within 1% (744,695.64 vs 746,929.64), dated 2026-11-21. Watermark 'DUPLICATE' -> extra scrutiny applied.",
+   "evidence": {
+    "original": "1453",
+    "their_amount": 744695.64,
+    "our_amount": 746929.64,
+    "their_date": "2026-11-21",
+    "watermark": "DUPLICATE"
+   },
+   "weight": 0.6,
+   "na": false
+  },
+  {
+   "rule_id": "D3.2",
+   "defence": "D3",
+   "name": "Qty billed <= received",
+   "passed": false,
+   "severity": "hold",
+   "message": "Line 1 (AIS-BKUP): billed 20 but only 0 received and not yet billed (GRN 20, billed before 20).",
+   "evidence": {
+    "issues": [
+     {
+      "line": 1,
+      "item": "AIS-BKUP",
+      "billed": 20.0,
+      "received_unbilled": 0.0,
+      "received": 20.0,
+      "billed_before": 20.0
+     },
+     {
+      "line": 2,
+      "item": "AIS-AMCM",
+      "billed": 6.0,
+      "received_unbilled": 0.0,
+      "received": 6.0,
+      "billed_before": 6.0
+     },
+     {
+      "line": 3,
+      "item": "AIS-NETA",
+      "billed": 6.0,
+      "received_unbilled": 0.0,
+      "received": 6.0,
+      "billed_before": 6.0
+     }
+    ]
+   },
+   "weight": 0.0,
+   "na": false
+  },
+  {
+   "rule_id": "D3.3",
+   "defence": "D3",
+   "name": "Unit price vs PO",
+   "passed": false,
+   "severity": "hold",
+   "message": "Line 2 (AIS-AMCM): unit price 64,985.37 vs PO 64,791.00 (+1,166.22 > tolerance 500.00). Paying PO price.",
+   "evidence": {
+    "issues": [
+     {
+      "line": 2,
+      "item": "AIS-AMCM",
+      "invoice_price": 64985.37,
+      "po_price": 64791.0,
+      "delta": 1166.22,
+      "allowed": 500.0
+     },
+     {
+      "line": 3,
+      "item": "AIS-NETA",
+      "invoice_price": 32729.9,
+      "po_price": 32632.0,
+      "delta": 587.4,
+      "allowed": 500.0
+     }
+    ],
+    "tolerance": {
+     "pct": 0.02,
+     "abs": 500.0
+    }
+   },
+   "weight": 0.0,
+   "na": false
+  },
+  {
+   "rule_id": "D3.4",
+   "defence": "D3",
+   "name": "Cumulative <= PO",
+   "passed": false,
+   "severity": "hold",
+   "message": "Line 1 (AIS-BKUP): 20 already billed of PO qty 20; billing 20 more exceeds the PO.",
+   "evidence": {
+    "issues": [
+     {
+      "line": 1,
+      "item": "AIS-BKUP",
+      "billed": 20.0,
+      "po_qty": 20.0,
+      "billed_before": 20.0
+     },
+     {
+      "line": 2,
+      "item": "AIS-AMCM",
+      "billed": 6.0,
+      "po_qty": 6.0,
+      "billed_before": 6.0
+     },
+     {
+      "line": 3,
+      "item": "AIS-NETA",
+      "billed": 6.0,
+      "po_qty": 6.0,
+      "billed_before": 6.0
+     }
+    ]
+   },
+   "weight": 0.0,
+   "na": false
+  }
+ ],
+ "ext": {
+  "document_type": "invoice",
+  "vendor_name": "Amrit IT Services Pvt Ltd",
+  "vendor_tax_id": "29APGCF2827V1ZU",
+  "vendor_address": "136, Udyog Vihar Phase IV, Bengaluru 703823, Karnataka",
+  "invoice_number": "AIS-1457",
+  "invoice_date": "2026-12-01",
+  "due_date": "2026-12-31",
+  "payment_terms": "Net 30",
+  "po_number": "PO-50452",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "AIS-BKUP",
+    "description": "Managed backup per TB-month",
+    "quantity": 20.0,
+    "unit_price": 2334.98,
+    "amount": 46699.6,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "AIS-AMCM",
+    "description": "IT support AMC - monthly fee (50 seats)",
+    "quantity": 6.0,
+    "unit_price": 64985.37,
+    "amount": 389912.22,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "AIS-NETA",
+    "description": "Network audit (per site)",
+    "quantity": 6.0,
+    "unit_price": 32729.9,
+    "amount": 196379.4,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 632991.22,
+  "tax_rate": 18.0,
+  "tax_amount": 113938.42,
+  "tax_breakdown": [
+   {
+    "rate": 9.0,
+    "taxable": null,
+    "tax": 56969.21
+   },
+   {
+    "rate": 9.0,
+    "taxable": null,
+    "tax": 56969.21
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 746929.64,
+  "amount_in_words": "Rupees Seven Lakh Forty-Six Thousand Nine Hundred Twenty-Nine and Sixty-Four Paise Only",
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Amrit IT Services Pvt Ltd",
+   "account_number": "47222716118644",
+   "ifsc": "KKBK0370963",
+   "swift": "KKBKINBB",
+   "bank_name": "Kotak Mahindra DUPLICATE Bank"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "ext_read": {
+  "document_type": "invoice",
+  "vendor_name": "Amrit IT Services Pvt Ltd",
+  "vendor_tax_id": "29APGCF2827V1ZU",
+  "vendor_address": "136, Udyog Vihar Phase IV, Bengaluru 703823, Karnataka",
+  "invoice_number": "AIS-1457",
+  "invoice_date": "2026-12-01",
+  "due_date": null,
+  "payment_terms": "Net 30",
+  "po_number": "PO-50452",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "AIS-BKUP",
+    "description": "Managed backup per TB-month",
+    "quantity": 20.0,
+    "unit_price": 2334.98,
+    "amount": 46699.6,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "AIS-AMCM",
+    "description": "IT support AMC - monthly fee (50 seats)",
+    "quantity": 6.0,
+    "unit_price": 64985.37,
+    "amount": 389912.22,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "AIS-NETA",
+    "description": "Network audit (per site)",
+    "quantity": 6.0,
+    "unit_price": 32729.9,
+    "amount": 196379.4,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 632991.22,
+  "tax_rate": 18.0,
+  "tax_amount": 113938.42,
+  "tax_breakdown": [
+   {
+    "rate": 9.0,
+    "taxable": null,
+    "tax": 56969.21
+   },
+   {
+    "rate": 9.0,
+    "taxable": null,
+    "tax": 56969.21
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 746929.64,
+  "amount_in_words": "Rupees Seven Lakh Forty-Six Thousand Nine Hundred Twenty-Nine and Sixty-Four Paise Only",
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Amrit IT Services Pvt Ltd",
+   "account_number": "47222716118644",
+   "ifsc": "KKBK0370963",
+   "swift": "KKBKINBB",
+   "bank_name": "Kotak Mahindra DUPLICATE Bank"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "fills": [
+  {
+   "field": "due_date",
+   "value": "2026-12-31",
+   "source": "terms",
+   "how": "invoice date + 'Net 30'"
+  }
+ ],
+ "corrections": [],
+ "missing": [],
+ "timings": {
+  "intake": 0.8,
+  "read": 16.8,
+  "extract": 7119.3,
+  "verify": 30.1,
+  "match": 10.5,
+  "D0": 1.4,
+  "D1": 7.2,
+  "D2": 7.8,
+  "D3": 1.2,
+  "D4": 1.2,
+  "decide": 1.1,
+  "resolve": 15.0,
+  "total": 7295.0,
+  "complete": 7295.0
+ },
+ "cost_usd": 0.00042140000000000005,
+ "cached": false,
+ "readers": {
+  "text": {
+   "ok": true,
+   "model": "gemini:gemini-3.1-flash-lite",
+   "ms": 3357,
+   "cached": false,
+   "error": null,
+   "tried": [
+    {
+     "model": "groq:openai/gpt-oss-120b",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: groq:openai/gpt-oss-120b rate-limited until 20:09"
+    },
+    {
+     "model": "gemini:gemini-3.1-flash-lite",
+     "ok": true,
+     "ms": 3357,
+     "cached": false,
+     "error": null
+    }
+   ],
+   "engine": null
+  }
+ },
+ "quality": {
+  "kind": "text"
+ },
+ "vendor_id": "T01",
+ "po_id": "PO-50452",
+ "po_source": "invoice",
+ "internal_ref": null,
+ "payable": 0.0,
+ "children": null,
+ "audit": [
+  {
+   "event": "intake",
+   "data": "{\"filename\": \"test-230-5i-watermark-copy_near.pdf\", \"sha256\": \"52631520145b6ed4f41a7f5fb5530d656d911a84937d0991a4a53564d924fdba\", \"sender\": \"accounts@amrititservices.co.in\", \"bytes\": 3214}"
+  },
+  {
+   "event": "decision",
+   "data": "{\"decision\": \"HOLD\", \"reason\": \"Needs human review: D1.5 Similar to 1453: same PO, amount within 1% (744,695.64 vs 746,929.64), dated 2026-11-21. Watermark 'DUPLICATE' -> extra scrutiny applied.; D3.2 Line 1 (AIS-BKUP): billed 20 but only 0 received and not yet billed (GRN 20, billed before 20).; D3.3 Line 2 (AIS-AMCM): unit price 64,985.37 vs PO 64,791.00 (+1,166.22 > tolerance 500.00). Paying PO price.; D3.4 Line 1 (AIS-BKUP): 20 already billed of PO qty 20; billing 20 more exceeds the PO.\", \"failed\": [\"D1.5\", \"D3.2\", \"D3.3\", \"D3.4\"]}"
+  },
+  {
+   "event": "resolved",
+   "data": "{\"decision\": \"HOLD\", \"payments\": [], \"notifications\": [\"N-00001\"], \"tasks\": [\"T-00001\"]}"
+  }
+ ],
+ "notifications": [
+  {
+   "kind": "duplicate_ap_sidebyside",
+   "to_role": "ap",
+   "to_email": "meowyadav2+ap@gmail.com",
+   "subject": "[Possible duplicate] AIS-1457 vs 1453",
+   "status": "logged"
+  }
+ ],
+ "tasks": [
+  {
+   "type": "scan_review",
+   "title": "Review AIS-1457: Needs human review: D1.5 Similar to 1453: same PO, amount within 1% (744,695.64 vs 746,929.64), dated 2026-11-21. Watermark 'DUPLICATE' -> e",
+   "assignee_role": "ap"
+  }
+ ],
+ "wall_s": 7.3
+}

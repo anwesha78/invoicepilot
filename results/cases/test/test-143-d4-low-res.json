@@ -1,0 +1,416 @@
+{
+ "case_id": "test-143-d4-low-res",
+ "split": "test",
+ "gt": {
+  "case_id": "test-143-d4-low-res",
+  "split": "test",
+  "scenario": "d4-low-res",
+  "template": "freelancer",
+  "template_seen": false,
+  "format": "scan150",
+  "file": "test-143-d4-low-res.jpg",
+  "file_type": "jpg",
+  "currency": "INR",
+  "vendor_id": "TF1",
+  "sender_email": "accounts@mirakulkarnidesignstud.in",
+  "defences": [
+   "D4"
+  ],
+  "defects": [],
+  "hard_negative": false,
+  "expected": {
+   "decision": "APPROVED",
+   "doc_type": "invoice",
+   "rule_ids": [],
+   "autofills": [],
+   "corrections": [],
+   "vendor_request": [],
+   "children": [],
+   "payable": null
+  },
+  "fields": {
+   "document_type": "invoice",
+   "vendor_name": "Mira Kulkarni Design Studio",
+   "vendor_tax_id": "08MPCCA1341Y1ZY",
+   "invoice_number": "MKD/26-27/1634",
+   "invoice_date": "2026-12-18",
+   "due_date": null,
+   "payment_terms": "Net 45",
+   "po_number": "PO-50274",
+   "currency": "INR",
+   "billing_period": null,
+   "line_items": [
+    {
+     "item_code": "MKD-LAPR",
+     "description": "Laptop refurbishment service",
+     "quantity": 8.0,
+     "unit_price": 3344,
+     "amount": 26752.0
+    },
+    {
+     "item_code": "MKD-NETA",
+     "description": "Network audit (per site)",
+     "quantity": 4.0,
+     "unit_price": 26924,
+     "amount": 107696.0
+    }
+   ],
+   "extra_charges": [],
+   "subtotal": 134448.0,
+   "tax_rate": 18.0,
+   "tax_amount": 24200.64,
+   "total": 158648.64,
+   "amount_in_words": null,
+   "prices_include_tax": false,
+   "bank": {
+    "account_holder": "Mira Kulkarni Design Studio",
+    "account_number": "73077560557415",
+    "ifsc": "ICIC0810205",
+    "swift": "ICICINBB",
+    "bank_name": "ICICI Bank"
+   }
+  },
+  "truth": {
+   "subtotal": 134448.0,
+   "tax_amount": 24200.64,
+   "total": 158648.64,
+   "vendor_id": "TF1",
+   "po_id": "PO-50274",
+   "invoice_number": "MKD/26-27/1634"
+  },
+  "preconditions": [],
+  "damage": {},
+  "note": "",
+  "extra": {},
+  "original": null
+ },
+ "ok": true,
+ "decision": "HOLD",
+ "reason": "Payment FROZEN: D2.1 Invoice account xxxxxxx8576 differs from verified master account xxxxxxxxxx7415. Payment frozen. | Also: D0.5 GSTIN ORMPCCAI34IYIZY fails its check character. Never paid; vendor asked to confirm.; D4.3 5 value(s) not found on the page: line_items.0.quantity, line_items.0.amount, line_items.1.quantity, line_items.1.unit_price, line_items.1.amount.",
+ "kind": "FREEZE",
+ "rules": [
+  {
+   "rule_id": "D0.5",
+   "defence": "D0",
+   "name": "ID check digits",
+   "passed": false,
+   "severity": "hold",
+   "message": "GSTIN ORMPCCAI34IYIZY fails its check character. Never paid; vendor asked to confirm.",
+   "evidence": {
+    "issues": [
+     "GSTIN ORMPCCAI34IYIZY fails its check character"
+    ]
+   },
+   "weight": 0.0,
+   "na": false
+  },
+  {
+   "rule_id": "D2.1",
+   "defence": "D2",
+   "name": "Account vs master",
+   "passed": false,
+   "severity": "freeze",
+   "message": "Invoice account xxxxxxx8576 differs from verified master account xxxxxxxxxx7415. Payment frozen.",
+   "evidence": {
+    "invoice": "xxxxxxx8576",
+    "master": "xxxxxxxxxx7415",
+    "invoice_full": "30775608576"
+   },
+   "weight": 0.0,
+   "na": false
+  },
+  {
+   "rule_id": "D2.6",
+   "defence": "D2",
+   "name": "Behaviour",
+   "passed": false,
+   "severity": "signal",
+   "message": "first payment to this account.",
+   "evidence": {
+    "z_score": -0.24,
+    "history": 11,
+    "signals": [
+     "first payment to this account"
+    ],
+    "verified_change": false
+   },
+   "weight": 0.3,
+   "na": false
+  },
+  {
+   "rule_id": "D4.3",
+   "defence": "D4",
+   "name": "Grounding",
+   "passed": false,
+   "severity": "hold",
+   "message": "5 value(s) not found on the page: line_items.0.quantity, line_items.0.amount, line_items.1.quantity, line_items.1.unit_price, line_items.1.amount.",
+   "evidence": {
+    "ungrounded": [
+     "line_items.0.quantity",
+     "line_items.0.amount",
+     "line_items.1.quantity",
+     "line_items.1.unit_price",
+     "line_items.1.amount"
+    ]
+   },
+   "weight": 0.0,
+   "na": false
+  }
+ ],
+ "ext": {
+  "document_type": "invoice",
+  "vendor_name": "Mira Kulkarni Design Studio",
+  "vendor_tax_id": "ORMPCCAI34IYIZY",
+  "vendor_address": "Manchesw EstE ajasthan",
+  "invoice_number": "MKD/26-27/1634",
+  "invoice_date": "2026-12-18",
+  "due_date": "2027-01-17",
+  "payment_terms": "NTeS a BN #",
+  "po_number": "PO-50274",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": null,
+    "description": "Laptop refurbishment service",
+    "quantity": 8.0,
+    "unit_price": 3344.0,
+    "amount": 26752.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": null,
+    "description": "Network audit (per site)",
+    "quantity": 4.0,
+    "unit_price": 26924.0,
+    "amount": 107696.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 134448.0,
+  "tax_rate": 18.0,
+  "tax_amount": 24200.64,
+  "tax_breakdown": [],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 158648.64,
+  "amount_in_words": null,
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Mira Kulkarnil Design Studio",
+   "account_number": "30775608576",
+   "ifsc": "ICIC0810205",
+   "swift": "ICICINBB",
+   "bank_name": "ICICI"
+  },
+  "confidence": {
+   "vendor_name": 0.9,
+   "invoice_number": 1.0,
+   "invoice_date": 0.9,
+   "po_number": 1.0,
+   "line_items": 0.8,
+   "total": 0.9,
+   "bank": 0.9
+  }
+ },
+ "ext_read": {
+  "document_type": "invoice",
+  "vendor_name": "Mira Kulkarni Design Studio",
+  "vendor_tax_id": "ORMPCCAI34IYIZY",
+  "vendor_address": "Manchesw EstE ajasthan",
+  "invoice_number": "MKD/26-27/1634",
+  "invoice_date": "2026-12-18",
+  "due_date": null,
+  "payment_terms": "NTeS a BN #",
+  "po_number": "PO-50274",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": null,
+    "description": "Laptop refurbishment service",
+    "quantity": 8.0,
+    "unit_price": 3344.0,
+    "amount": 26752.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": null,
+    "description": "Network audit (per site)",
+    "quantity": 4.0,
+    "unit_price": 26924.0,
+    "amount": 107696.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 134448.0,
+  "tax_rate": 18.0,
+  "tax_amount": 24200.64,
+  "tax_breakdown": [],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 158648.64,
+  "amount_in_words": null,
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Mira Kulkarnil Design Studio",
+   "account_number": "30775608576",
+   "ifsc": "ICIC0810205",
+   "swift": "ICICINBB",
+   "bank_name": "ICICI"
+  },
+  "confidence": {
+   "vendor_name": 0.9,
+   "invoice_number": 1.0,
+   "invoice_date": 0.9,
+   "po_number": 1.0,
+   "line_items": 0.8,
+   "total": 0.9,
+   "bank": 0.9
+  }
+ },
+ "fills": [
+  {
+   "field": "due_date",
+   "value": "2027-01-17",
+   "source": "terms",
+   "how": "invoice date + 'NTeS a BN #'"
+  }
+ ],
+ "corrections": [],
+ "missing": [],
+ "timings": {
+  "intake": 0.8,
+  "read": 6837.2,
+  "extract": 16351.3,
+  "verify": 35.9,
+  "match": 7.3,
+  "D0": 1.1,
+  "D1": 5.4,
+  "D2": 2.3,
+  "D3": 0.9,
+  "D4": 1.0,
+  "decide": 0.8,
+  "resolve": 16.5,
+  "total": 23306.0,
+  "complete": 23306.0
+ },
+ "cost_usd": 0.0007247,
+ "cached": false,
+ "readers": {
+  "ocr": {
+   "ok": true,
+   "model": "gemini:gemini-3.1-flash-lite",
+   "ms": 6531,
+   "cached": false,
+   "error": null,
+   "tried": [
+    {
+     "model": "groq:openai/gpt-oss-120b",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: groq:openai/gpt-oss-120b rate-limited until 20:09"
+    },
+    {
+     "model": "gemini:gemini-3.1-flash-lite",
+     "ok": true,
+     "ms": 6531,
+     "cached": false,
+     "error": null
+    }
+   ],
+   "engine": "doctr"
+  },
+  "vision": {
+   "ok": true,
+   "model": "gemini:gemini-3.1-flash-lite",
+   "ms": 9840,
+   "cached": false,
+   "error": null,
+   "tried": [
+    {
+     "model": "gemini:gemini-3.5-flash",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: gemini:gemini-3.5-flash rate-limited until 20:29"
+    },
+    {
+     "model": "gemini:gemini-3.1-flash-lite",
+     "ok": true,
+     "ms": 9840,
+     "cached": false,
+     "error": null
+    }
+   ],
+   "engine": null
+  }
+ },
+ "quality": {
+  "kind": "scan",
+  "rotation": 0,
+  "skew": 0.5,
+  "perspective": false,
+  "blur": 346.0,
+  "usable": true,
+  "pages": 1,
+  "ocr_engine": "doctr",
+  "ocr_conf": 0.831
+ },
+ "vendor_id": "TF1",
+ "po_id": "PO-50274",
+ "po_source": "invoice",
+ "internal_ref": null,
+ "payable": 158648.64,
+ "children": null,
+ "audit": [
+  {
+   "event": "intake",
+   "data": "{\"filename\": \"test-143-d4-low-res.jpg\", \"sha256\": \"c4ec240042a9fadaab1e0ab84f2207dfc638a80f7762a32a98442f89dfc46e4c\", \"sender\": \"accounts@mirakulkarnidesignstud.in\", \"bytes\": 250425}"
+  },
+  {
+   "event": "decision",
+   "data": "{\"decision\": \"HOLD\", \"reason\": \"Payment FROZEN: D2.1 Invoice account xxxxxxx8576 differs from verified master account xxxxxxxxxx7415. Payment frozen. | Also: D0.5 GSTIN ORMPCCAI34IYIZY fails its check character. Never paid; vendor asked to confirm.; D4.3 5 value(s) not found on the page: line_items.0.quantity, line_items.0.amount, line_items.1.quantity, line_items.1.unit_price, line_items.1.amount.\", \"failed\": [\"D0.5\", \"D2.1\", \"D2.6\", \"D4.3\"]}"
+  },
+  {
+   "event": "resolved",
+   "data": "{\"decision\": \"HOLD\", \"payments\": [\"PAY-00001\"], \"notifications\": [\"N-00001\", \"N-00002\", \"N-00003\"], \"tasks\": [\"T-00001\"]}"
+  }
+ ],
+ "notifications": [
+  {
+   "kind": "fraud_alert",
+   "to_role": "finance_controller",
+   "to_email": "meowyadav2+controller@gmail.com",
+   "subject": "URGENT: payment frozen, bank details mismatch - Mira Kulkarni Design Studio MKD/26-27/1634",
+   "status": "logged"
+  },
+  {
+   "kind": "vendor_bank_verification",
+   "to_role": "vendor",
+   "to_email": "meowyadav2+vendor.tf1@gmail.com",
+   "subject": "Please confirm your bank details - invoice MKD/26-27/1634",
+   "status": "logged"
+  },
+  {
+   "kind": "po_owner_fraud_notice",
+   "to_role": "po_owner",
+   "to_email": "meowyadav2+po.arjun@gmail.com",
+   "subject": "FYI: payment on PO PO-50274 frozen",
+   "status": "logged"
+  }
+ ],
+ "tasks": [
+  {
+   "type": "callback",
+   "title": "Call Mira Kulkarni Design Studio on the registered number to verify bank details",
+   "assignee_role": "finance_controller"
+  }
+ ],
+ "wall_s": 23.31
+}

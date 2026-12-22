@@ -1,0 +1,364 @@
+{
+ "case_id": "test-166-combo-currency-differs-from-po",
+ "split": "test",
+ "gt": {
+  "case_id": "test-166-combo-currency-differs-from-po",
+  "split": "test",
+  "scenario": "combo-currency-differs-from-po",
+  "template": "minimal",
+  "template_seen": true,
+  "format": "born_digital",
+  "file": "test-166-combo-currency-differs-from-po.pdf",
+  "file_type": "pdf",
+  "currency": "USD",
+  "vendor_id": "T02",
+  "sender_email": "accounts@vindhyasteelenterprise.co.in",
+  "defences": [
+   "D3"
+  ],
+  "defects": [],
+  "hard_negative": false,
+  "expected": {
+   "decision": "HOLD",
+   "doc_type": "invoice",
+   "rule_ids": [
+    "D3.7"
+   ],
+   "autofills": [],
+   "corrections": [],
+   "vendor_request": [],
+   "children": [],
+   "payable": null
+  },
+  "fields": {
+   "document_type": "invoice",
+   "vendor_name": "Vindhya Steel Enterprises",
+   "vendor_tax_id": "29VNXCF6034V1ZX",
+   "invoice_number": "1640",
+   "invoice_date": "2026-12-19",
+   "due_date": null,
+   "payment_terms": "Net 15",
+   "po_number": "PO-50332",
+   "currency": "USD",
+   "billing_period": null,
+   "line_items": [
+    {
+     "item_code": "VSE-CHN75",
+     "description": "MS channel 75x40 (per tonne)",
+     "quantity": 4.0,
+     "unit_price": 805.12,
+     "amount": 3220.48
+    },
+    {
+     "item_code": "VSE-ANG50",
+     "description": "MS angle 50x50x6 (per tonne)",
+     "quantity": 3.0,
+     "unit_price": 610.26,
+     "amount": 1830.78
+    },
+    {
+     "item_code": "VSE-MS08",
+     "description": "MS plate 8 mm (per tonne)",
+     "quantity": 5.0,
+     "unit_price": 647.58,
+     "amount": 3237.9
+    }
+   ],
+   "extra_charges": [],
+   "subtotal": 8289.16,
+   "tax_rate": 0.0,
+   "tax_amount": 0.0,
+   "total": 8289.16,
+   "amount_in_words": null,
+   "prices_include_tax": false,
+   "bank": {
+    "account_holder": "Vindhya Steel Enterprises",
+    "account_number": "79095596738659",
+    "ifsc": "CNRB0669503",
+    "swift": "CNRBINBB",
+    "bank_name": "Canara Bank"
+   }
+  },
+  "truth": {
+   "subtotal": 8289.16,
+   "tax_amount": 0.0,
+   "total": 8289.16,
+   "vendor_id": "T02",
+   "po_id": "PO-50332",
+   "invoice_number": "1640"
+  },
+  "preconditions": [],
+  "damage": {},
+  "note": "",
+  "extra": {},
+  "original": null
+ },
+ "ok": true,
+ "decision": "HOLD",
+ "reason": "Needs human review: D3.6 Tax rate [0.0]% differs from the rate expected on the PO (5%).; D3.7 Invoice currency USD differs from PO currency INR.",
+ "kind": "HUMAN_REVIEW",
+ "rules": [
+  {
+   "rule_id": "D3.6",
+   "defence": "D3",
+   "name": "Tax rate",
+   "passed": false,
+   "severity": "hold",
+   "message": "Tax rate [0.0]% differs from the rate expected on the PO (5%).",
+   "evidence": {
+    "invoice": [
+     0.0
+    ],
+    "expected": [
+     5.0
+    ]
+   },
+   "weight": 0.0,
+   "na": false
+  },
+  {
+   "rule_id": "D3.7",
+   "defence": "D3",
+   "name": "Arithmetic + currency",
+   "passed": false,
+   "severity": "hold",
+   "message": "Invoice currency USD differs from PO currency INR.",
+   "evidence": {
+    "invoice": "USD",
+    "po": "INR"
+   },
+   "weight": 0.0,
+   "na": false
+  }
+ ],
+ "ext": {
+  "document_type": "invoice",
+  "vendor_name": "VINDHYA STEEL ENTERPRISES",
+  "vendor_tax_id": "29VNXCF6034V1ZX",
+  "vendor_address": "96, Bommasandra Industrial Area, Hubballi 720894, Karnataka",
+  "invoice_number": "1640",
+  "invoice_date": "2026-12-19",
+  "due_date": "2027-01-03",
+  "payment_terms": "Net 15",
+  "po_number": "PO-50332",
+  "currency": "USD",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "VSE-CHN75",
+    "description": "MS channel 75x40 (per tonne)",
+    "quantity": 4.0,
+    "unit_price": 805.12,
+    "amount": 3220.48,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "VSE-ANG50",
+    "description": "MS angle 50x50x6 (per tonne)",
+    "quantity": 3.0,
+    "unit_price": 610.26,
+    "amount": 1830.78,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "VSE-MS08",
+    "description": "MS plate 8 mm (per tonne)",
+    "quantity": 5.0,
+    "unit_price": 647.58,
+    "amount": 3237.9,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 8289.16,
+  "tax_rate": 0.0,
+  "tax_amount": 0.0,
+  "tax_breakdown": [
+   {
+    "rate": 0.0,
+    "taxable": null,
+    "tax": 0.0
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 8289.16,
+  "amount_in_words": null,
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Vindhya Steel Enterprises",
+   "account_number": "79095596738659",
+   "ifsc": "CNRB0669503",
+   "swift": "CNRBINBB",
+   "bank_name": "Canara Bank"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "ext_read": {
+  "document_type": "invoice",
+  "vendor_name": "VINDHYA STEEL ENTERPRISES",
+  "vendor_tax_id": "29VNXCF6034V1ZX",
+  "vendor_address": "96, Bommasandra Industrial Area, Hubballi 720894, Karnataka",
+  "invoice_number": "1640",
+  "invoice_date": "2026-12-19",
+  "due_date": null,
+  "payment_terms": "Net 15",
+  "po_number": "PO-50332",
+  "currency": "USD",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "VSE-CHN75",
+    "description": "MS channel 75x40 (per tonne)",
+    "quantity": 4.0,
+    "unit_price": 805.12,
+    "amount": 3220.48,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "VSE-ANG50",
+    "description": "MS angle 50x50x6 (per tonne)",
+    "quantity": 3.0,
+    "unit_price": 610.26,
+    "amount": 1830.78,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "VSE-MS08",
+    "description": "MS plate 8 mm (per tonne)",
+    "quantity": 5.0,
+    "unit_price": 647.58,
+    "amount": 3237.9,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 8289.16,
+  "tax_rate": 0.0,
+  "tax_amount": 0.0,
+  "tax_breakdown": [
+   {
+    "rate": 0.0,
+    "taxable": null,
+    "tax": 0.0
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 8289.16,
+  "amount_in_words": null,
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Vindhya Steel Enterprises",
+   "account_number": "79095596738659",
+   "ifsc": "CNRB0669503",
+   "swift": "CNRBINBB",
+   "bank_name": "Canara Bank"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "fills": [
+  {
+   "field": "due_date",
+   "value": "2027-01-03",
+   "source": "terms",
+   "how": "invoice date + 'Net 15'"
+  }
+ ],
+ "corrections": [],
+ "missing": [],
+ "timings": {
+  "intake": 0.8,
+  "read": 14.7,
+  "extract": 13548.1,
+  "verify": 24.3,
+  "match": 8.4,
+  "D0": 1.2,
+  "D1": 6.0,
+  "D2": 2.4,
+  "D3": 1.1,
+  "D4": 1.0,
+  "decide": 1.0,
+  "resolve": 5.0,
+  "total": 13668.5,
+  "complete": 13668.5
+ },
+ "cost_usd": 0.00037989999999999996,
+ "cached": false,
+ "readers": {
+  "text": {
+   "ok": true,
+   "model": "gemini:gemini-3.1-flash-lite",
+   "ms": 2496,
+   "cached": false,
+   "error": null,
+   "tried": [
+    {
+     "model": "groq:openai/gpt-oss-120b",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: groq:openai/gpt-oss-120b rate-limited until 20:09"
+    },
+    {
+     "model": "gemini:gemini-3.1-flash-lite",
+     "ok": true,
+     "ms": 2496,
+     "cached": false,
+     "error": null
+    }
+   ],
+   "engine": null
+  }
+ },
+ "quality": {
+  "kind": "text"
+ },
+ "vendor_id": "T02",
+ "po_id": "PO-50332",
+ "po_source": "invoice",
+ "internal_ref": null,
+ "payable": 8703.619999999999,
+ "children": null,
+ "audit": [
+  {
+   "event": "intake",
+   "data": "{\"filename\": \"test-166-combo-currency-differs-from-po.pdf\", \"sha256\": \"872772b00649f72d1a878b9786ec0777e2cd2bedab66b8dfc1d7f7eddde96bc7\", \"sender\": \"accounts@vindhyasteelenterprise.co.in\", \"bytes\": 2899}"
+  },
+  {
+   "event": "decision",
+   "data": "{\"decision\": \"HOLD\", \"reason\": \"Needs human review: D3.6 Tax rate [0.0]% differs from the rate expected on the PO (5%).; D3.7 Invoice currency USD differs from PO currency INR.\", \"failed\": [\"D3.6\", \"D3.7\"]}"
+  },
+  {
+   "event": "resolved",
+   "data": "{\"decision\": \"HOLD\", \"payments\": [], \"notifications\": [], \"tasks\": [\"T-00001\"]}"
+  }
+ ],
+ "notifications": [],
+ "tasks": [
+  {
+   "type": "scan_review",
+   "title": "Review 1640: Needs human review: D3.6 Tax rate [0.0]% differs from the rate expected on the PO (5%).; D3.7 Invoice currency USD differs from PO currency ",
+   "assignee_role": "ap"
+  }
+ ],
+ "wall_s": 13.67
+}

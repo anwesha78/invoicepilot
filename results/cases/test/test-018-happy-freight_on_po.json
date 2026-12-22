@@ -1,0 +1,306 @@
+{
+ "case_id": "test-018-happy-freight_on_po",
+ "split": "test",
+ "gt": {
+  "case_id": "test-018-happy-freight_on_po",
+  "split": "test",
+  "scenario": "happy-freight_on_po",
+  "template": "freelancer",
+  "template_seen": false,
+  "format": "landscape",
+  "file": "test-018-happy-freight_on_po.pdf",
+  "file_type": "pdf",
+  "currency": "INR",
+  "vendor_id": "TF1",
+  "sender_email": "accounts@mirakulkarnidesignstud.in",
+  "defences": [],
+  "defects": [],
+  "hard_negative": false,
+  "expected": {
+   "decision": "APPROVED",
+   "doc_type": "invoice",
+   "rule_ids": [],
+   "autofills": [],
+   "corrections": [],
+   "vendor_request": [],
+   "children": [],
+   "payable": null
+  },
+  "fields": {
+   "document_type": "invoice",
+   "vendor_name": "Mira Kulkarni Design Studio",
+   "vendor_tax_id": "08MPCCA1341Y1ZY",
+   "invoice_number": "1615",
+   "invoice_date": "2026-12-18",
+   "due_date": null,
+   "payment_terms": "Net 45",
+   "po_number": "PO-50036",
+   "currency": "INR",
+   "billing_period": null,
+   "line_items": [
+    {
+     "item_code": "MKD-NETA",
+     "description": "Network audit (per site)",
+     "quantity": 2.0,
+     "unit_price": 26924,
+     "amount": 53848.0
+    },
+    {
+     "item_code": "MKD-LAPR",
+     "description": "Laptop refurbishment service",
+     "quantity": 12.0,
+     "unit_price": 3344,
+     "amount": 40128.0
+    }
+   ],
+   "extra_charges": [
+    {
+     "description": "Freight charges",
+     "amount": 1800.0
+    }
+   ],
+   "subtotal": 95776.0,
+   "tax_rate": 18.0,
+   "tax_amount": 17239.68,
+   "total": 113015.68,
+   "amount_in_words": null,
+   "prices_include_tax": false,
+   "bank": {
+    "account_holder": "Mira Kulkarni Design Studio",
+    "account_number": "73077560557415",
+    "ifsc": "ICIC0810205",
+    "swift": "ICICINBB",
+    "bank_name": "ICICI Bank"
+   }
+  },
+  "truth": {
+   "subtotal": 95776.0,
+   "tax_amount": 17239.68,
+   "total": 113015.68,
+   "vendor_id": "TF1",
+   "po_id": "PO-50036",
+   "invoice_number": "1615"
+  },
+  "preconditions": [],
+  "damage": {},
+  "note": "freight_on_po",
+  "extra": {},
+  "original": null
+ },
+ "ok": true,
+ "decision": "APPROVED",
+ "reason": "All checks passed: duplicates (D1), bank (D2), 3-way match (D3) and data quality (D4). Work completed automatically: D4.6.",
+ "kind": "STRAIGHT_THROUGH",
+ "rules": [],
+ "ext": {
+  "document_type": "invoice",
+  "vendor_name": "Mira Kulkarni Design Studio",
+  "vendor_tax_id": "08MPCCA1341Y1ZY",
+  "vendor_address": "163, Mancheswar Industrial Estate, Udaipur 756119, Rajasthan",
+  "invoice_number": "1615",
+  "invoice_date": "2026-12-18",
+  "due_date": "2027-02-01",
+  "payment_terms": "Net 45",
+  "po_number": "PO-50036",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": null,
+    "description": "Network audit (per site)",
+    "quantity": 2.0,
+    "unit_price": 26924.0,
+    "amount": 53848.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": null,
+    "description": "Laptop refurbishment service",
+    "quantity": 12.0,
+    "unit_price": 3344.0,
+    "amount": 40128.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [
+   {
+    "description": "Freight charges",
+    "amount": 1800.0
+   }
+  ],
+  "subtotal": 95776.0,
+  "tax_rate": null,
+  "tax_amount": 17239.68,
+  "tax_breakdown": [
+   {
+    "rate": 18.0,
+    "taxable": 95776.0,
+    "tax": 17239.68
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 113015.68,
+  "amount_in_words": null,
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Mira Kulkarni Design Studio",
+   "account_number": "73077560557415",
+   "ifsc": "ICIC0810205",
+   "swift": "ICICINBB",
+   "bank_name": "ICICI Bank"
+  },
+  "confidence": {
+   "vendor_name": 0.99,
+   "invoice_number": 0.99,
+   "invoice_date": 0.99,
+   "po_number": 0.99,
+   "line_items": 0.98,
+   "total": 0.99,
+   "bank": 0.99
+  }
+ },
+ "ext_read": {
+  "document_type": "invoice",
+  "vendor_name": "Mira Kulkarni Design Studio",
+  "vendor_tax_id": "08MPCCA1341Y1ZY",
+  "vendor_address": "163, Mancheswar Industrial Estate, Udaipur 756119, Rajasthan",
+  "invoice_number": "1615",
+  "invoice_date": "2026-12-18",
+  "due_date": null,
+  "payment_terms": "Net 45",
+  "po_number": "PO-50036",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": null,
+    "description": "Network audit (per site)",
+    "quantity": 2.0,
+    "unit_price": 26924.0,
+    "amount": 53848.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": null,
+    "description": "Laptop refurbishment service",
+    "quantity": 12.0,
+    "unit_price": 3344.0,
+    "amount": 40128.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [
+   {
+    "description": "Freight charges",
+    "amount": 1800.0
+   }
+  ],
+  "subtotal": 95776.0,
+  "tax_rate": null,
+  "tax_amount": 17239.68,
+  "tax_breakdown": [
+   {
+    "rate": 18.0,
+    "taxable": 95776.0,
+    "tax": 17239.68
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 113015.68,
+  "amount_in_words": null,
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Mira Kulkarni Design Studio",
+   "account_number": "73077560557415",
+   "ifsc": "ICIC0810205",
+   "swift": "ICICINBB",
+   "bank_name": "ICICI Bank"
+  },
+  "confidence": {
+   "vendor_name": 0.99,
+   "invoice_number": 0.99,
+   "invoice_date": 0.99,
+   "po_number": 0.99,
+   "line_items": 0.98,
+   "total": 0.99,
+   "bank": 0.99
+  }
+ },
+ "fills": [
+  {
+   "field": "due_date",
+   "value": "2027-02-01",
+   "source": "terms",
+   "how": "invoice date + 'Net 45'"
+  }
+ ],
+ "corrections": [],
+ "missing": [],
+ "timings": {
+  "intake": 0.9,
+  "read": 14.7,
+  "extract": 3784.7,
+  "verify": 37.0,
+  "match": 8.4,
+  "D0": 1.1,
+  "D1": 5.9,
+  "D2": 2.2,
+  "D3": 0.9,
+  "D4": 0.9,
+  "decide": 0.8,
+  "resolve": 13.0,
+  "total": 3914.6,
+  "complete": 3914.6
+ },
+ "cost_usd": 0.0011118,
+ "cached": false,
+ "readers": {
+  "text": {
+   "ok": true,
+   "model": "groq:openai/gpt-oss-120b",
+   "ms": 3783,
+   "cached": false,
+   "error": null,
+   "tried": [
+    {
+     "model": "groq:openai/gpt-oss-120b",
+     "ok": true,
+     "ms": 3783,
+     "cached": false,
+     "error": null
+    }
+   ],
+   "engine": null
+  }
+ },
+ "quality": {
+  "kind": "text"
+ },
+ "vendor_id": "TF1",
+ "po_id": "PO-50036",
+ "po_source": "invoice",
+ "internal_ref": null,
+ "payable": 113015.68,
+ "children": null,
+ "audit": [
+  {
+   "event": "intake",
+   "data": "{\"filename\": \"test-018-happy-freight_on_po.pdf\", \"sha256\": \"736a6cd647a6157596780fba4bc740b46f01daa3336b8adfb6ba1cfd2f27eb93\", \"sender\": \"accounts@mirakulkarnidesignstud.in\", \"bytes\": 2895}"
+  },
+  {
+   "event": "decision",
+   "data": "{\"decision\": \"APPROVED\", \"reason\": \"All checks passed: duplicates (D1), bank (D2), 3-way match (D3) and data quality (D4). Work completed automatically: D4.6.\", \"failed\": []}"
+  },
+  {
+   "event": "resolved",
+   "data": "{\"decision\": \"APPROVED\", \"payments\": [\"PAY-00001\"], \"notifications\": [], \"tasks\": []}"
+  }
+ ],
+ "notifications": [],
+ "tasks": [],
+ "wall_s": 3.92
+}

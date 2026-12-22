@@ -1,0 +1,1509 @@
+{
+ "case_id": "test-012-happy-multipage50",
+ "split": "test",
+ "gt": {
+  "case_id": "test-012-happy-multipage50",
+  "split": "test",
+  "scenario": "happy-multipage50",
+  "template": "gst_tax",
+  "template_seen": true,
+  "format": "scan300",
+  "file": "test-012-happy-multipage50.pdf",
+  "file_type": "pdf",
+  "currency": "INR",
+  "vendor_id": "T05",
+  "sender_email": "accounts@nilgiriutilitiesenterp.in",
+  "defences": [],
+  "defects": [],
+  "hard_negative": false,
+  "expected": {
+   "decision": "APPROVED",
+   "doc_type": "invoice",
+   "rule_ids": [],
+   "autofills": [],
+   "corrections": [],
+   "vendor_request": [],
+   "children": [],
+   "payable": null
+  },
+  "fields": {
+   "document_type": "invoice",
+   "vendor_name": "Nilgiri Utilities Enterprises",
+   "vendor_tax_id": "29NAJCD8699W1ZJ",
+   "invoice_number": "1412",
+   "invoice_date": "2026-12-19",
+   "due_date": null,
+   "payment_terms": "Net 30",
+   "po_number": "PO-50024",
+   "currency": "INR",
+   "billing_period": null,
+   "line_items": [
+    {
+     "item_code": "NUE-PWR-01",
+     "description": "Electricity supply - HT connection (per kWh) - lot 1",
+     "quantity": 2.0,
+     "unit_price": 9.65,
+     "amount": 19.3
+    },
+    {
+     "item_code": "NUE-BBND-01",
+     "description": "Leased line 200 Mbps - monthly rental - lot 1",
+     "quantity": 2.0,
+     "unit_price": 32954,
+     "amount": 65908.0
+    },
+    {
+     "item_code": "NUE-WTR-01",
+     "description": "Treated water supply (per kL) - lot 1",
+     "quantity": 10.0,
+     "unit_price": 67.65,
+     "amount": 676.5
+    },
+    {
+     "item_code": "NUE-PWR-02",
+     "description": "Electricity supply - HT connection (per kWh) - lot 2",
+     "quantity": 5.0,
+     "unit_price": 9.65,
+     "amount": 48.25
+    },
+    {
+     "item_code": "NUE-BBND-02",
+     "description": "Leased line 200 Mbps - monthly rental - lot 2",
+     "quantity": 4.0,
+     "unit_price": 32954,
+     "amount": 131816.0
+    },
+    {
+     "item_code": "NUE-WTR-02",
+     "description": "Treated water supply (per kL) - lot 2",
+     "quantity": 5.0,
+     "unit_price": 67.65,
+     "amount": 338.25
+    },
+    {
+     "item_code": "NUE-PWR-03",
+     "description": "Electricity supply - HT connection (per kWh) - lot 3",
+     "quantity": 10.0,
+     "unit_price": 9.65,
+     "amount": 96.5
+    },
+    {
+     "item_code": "NUE-BBND-03",
+     "description": "Leased line 200 Mbps - monthly rental - lot 3",
+     "quantity": 3.0,
+     "unit_price": 32954,
+     "amount": 98862.0
+    },
+    {
+     "item_code": "NUE-WTR-03",
+     "description": "Treated water supply (per kL) - lot 3",
+     "quantity": 3.0,
+     "unit_price": 67.65,
+     "amount": 202.95
+    },
+    {
+     "item_code": "NUE-PWR-04",
+     "description": "Electricity supply - HT connection (per kWh) - lot 4",
+     "quantity": 5.0,
+     "unit_price": 9.65,
+     "amount": 48.25
+    },
+    {
+     "item_code": "NUE-BBND-04",
+     "description": "Leased line 200 Mbps - monthly rental - lot 4",
+     "quantity": 5.0,
+     "unit_price": 32954,
+     "amount": 164770.0
+    },
+    {
+     "item_code": "NUE-WTR-04",
+     "description": "Treated water supply (per kL) - lot 4",
+     "quantity": 2.0,
+     "unit_price": 67.65,
+     "amount": 135.3
+    },
+    {
+     "item_code": "NUE-PWR-05",
+     "description": "Electricity supply - HT connection (per kWh) - lot 5",
+     "quantity": 2.0,
+     "unit_price": 9.65,
+     "amount": 19.3
+    },
+    {
+     "item_code": "NUE-BBND-05",
+     "description": "Leased line 200 Mbps - monthly rental - lot 5",
+     "quantity": 2.0,
+     "unit_price": 32954,
+     "amount": 65908.0
+    },
+    {
+     "item_code": "NUE-WTR-05",
+     "description": "Treated water supply (per kL) - lot 5",
+     "quantity": 4.0,
+     "unit_price": 67.65,
+     "amount": 270.6
+    },
+    {
+     "item_code": "NUE-PWR-06",
+     "description": "Electricity supply - HT connection (per kWh) - lot 6",
+     "quantity": 5.0,
+     "unit_price": 9.65,
+     "amount": 48.25
+    },
+    {
+     "item_code": "NUE-BBND-06",
+     "description": "Leased line 200 Mbps - monthly rental - lot 6",
+     "quantity": 3.0,
+     "unit_price": 32954,
+     "amount": 98862.0
+    },
+    {
+     "item_code": "NUE-WTR-06",
+     "description": "Treated water supply (per kL) - lot 6",
+     "quantity": 10.0,
+     "unit_price": 67.65,
+     "amount": 676.5
+    },
+    {
+     "item_code": "NUE-PWR-07",
+     "description": "Electricity supply - HT connection (per kWh) - lot 7",
+     "quantity": 2.0,
+     "unit_price": 9.65,
+     "amount": 19.3
+    },
+    {
+     "item_code": "NUE-BBND-07",
+     "description": "Leased line 200 Mbps - monthly rental - lot 7",
+     "quantity": 2.0,
+     "unit_price": 32954,
+     "amount": 65908.0
+    },
+    {
+     "item_code": "NUE-WTR-07",
+     "description": "Treated water supply (per kL) - lot 7",
+     "quantity": 3.0,
+     "unit_price": 67.65,
+     "amount": 202.95
+    },
+    {
+     "item_code": "NUE-PWR-08",
+     "description": "Electricity supply - HT connection (per kWh) - lot 8",
+     "quantity": 5.0,
+     "unit_price": 9.65,
+     "amount": 48.25
+    },
+    {
+     "item_code": "NUE-BBND-08",
+     "description": "Leased line 200 Mbps - monthly rental - lot 8",
+     "quantity": 10.0,
+     "unit_price": 32954,
+     "amount": 329540.0
+    },
+    {
+     "item_code": "NUE-WTR-08",
+     "description": "Treated water supply (per kL) - lot 8",
+     "quantity": 5.0,
+     "unit_price": 67.65,
+     "amount": 338.25
+    },
+    {
+     "item_code": "NUE-PWR-09",
+     "description": "Electricity supply - HT connection (per kWh) - lot 9",
+     "quantity": 10.0,
+     "unit_price": 9.65,
+     "amount": 96.5
+    },
+    {
+     "item_code": "NUE-BBND-09",
+     "description": "Leased line 200 Mbps - monthly rental - lot 9",
+     "quantity": 10.0,
+     "unit_price": 32954,
+     "amount": 329540.0
+    },
+    {
+     "item_code": "NUE-WTR-09",
+     "description": "Treated water supply (per kL) - lot 9",
+     "quantity": 10.0,
+     "unit_price": 67.65,
+     "amount": 676.5
+    },
+    {
+     "item_code": "NUE-PWR-10",
+     "description": "Electricity supply - HT connection (per kWh) - lot 10",
+     "quantity": 5.0,
+     "unit_price": 9.65,
+     "amount": 48.25
+    },
+    {
+     "item_code": "NUE-BBND-10",
+     "description": "Leased line 200 Mbps - monthly rental - lot 10",
+     "quantity": 3.0,
+     "unit_price": 32954,
+     "amount": 98862.0
+    },
+    {
+     "item_code": "NUE-WTR-10",
+     "description": "Treated water supply (per kL) - lot 10",
+     "quantity": 4.0,
+     "unit_price": 67.65,
+     "amount": 270.6
+    },
+    {
+     "item_code": "NUE-PWR-11",
+     "description": "Electricity supply - HT connection (per kWh) - lot 11",
+     "quantity": 3.0,
+     "unit_price": 9.65,
+     "amount": 28.95
+    },
+    {
+     "item_code": "NUE-BBND-11",
+     "description": "Leased line 200 Mbps - monthly rental - lot 11",
+     "quantity": 2.0,
+     "unit_price": 32954,
+     "amount": 65908.0
+    },
+    {
+     "item_code": "NUE-WTR-11",
+     "description": "Treated water supply (per kL) - lot 11",
+     "quantity": 4.0,
+     "unit_price": 67.65,
+     "amount": 270.6
+    },
+    {
+     "item_code": "NUE-PWR-12",
+     "description": "Electricity supply - HT connection (per kWh) - lot 12",
+     "quantity": 4.0,
+     "unit_price": 9.65,
+     "amount": 38.6
+    },
+    {
+     "item_code": "NUE-BBND-12",
+     "description": "Leased line 200 Mbps - monthly rental - lot 12",
+     "quantity": 5.0,
+     "unit_price": 32954,
+     "amount": 164770.0
+    },
+    {
+     "item_code": "NUE-WTR-12",
+     "description": "Treated water supply (per kL) - lot 12",
+     "quantity": 2.0,
+     "unit_price": 67.65,
+     "amount": 135.3
+    },
+    {
+     "item_code": "NUE-PWR-13",
+     "description": "Electricity supply - HT connection (per kWh) - lot 13",
+     "quantity": 10.0,
+     "unit_price": 9.65,
+     "amount": 96.5
+    },
+    {
+     "item_code": "NUE-BBND-13",
+     "description": "Leased line 200 Mbps - monthly rental - lot 13",
+     "quantity": 2.0,
+     "unit_price": 32954,
+     "amount": 65908.0
+    },
+    {
+     "item_code": "NUE-WTR-13",
+     "description": "Treated water supply (per kL) - lot 13",
+     "quantity": 5.0,
+     "unit_price": 67.65,
+     "amount": 338.25
+    },
+    {
+     "item_code": "NUE-PWR-14",
+     "description": "Electricity supply - HT connection (per kWh) - lot 14",
+     "quantity": 3.0,
+     "unit_price": 9.65,
+     "amount": 28.95
+    },
+    {
+     "item_code": "NUE-BBND-14",
+     "description": "Leased line 200 Mbps - monthly rental - lot 14",
+     "quantity": 5.0,
+     "unit_price": 32954,
+     "amount": 164770.0
+    },
+    {
+     "item_code": "NUE-WTR-14",
+     "description": "Treated water supply (per kL) - lot 14",
+     "quantity": 2.0,
+     "unit_price": 67.65,
+     "amount": 135.3
+    },
+    {
+     "item_code": "NUE-PWR-15",
+     "description": "Electricity supply - HT connection (per kWh) - lot 15",
+     "quantity": 10.0,
+     "unit_price": 9.65,
+     "amount": 96.5
+    },
+    {
+     "item_code": "NUE-BBND-15",
+     "description": "Leased line 200 Mbps - monthly rental - lot 15",
+     "quantity": 5.0,
+     "unit_price": 32954,
+     "amount": 164770.0
+    },
+    {
+     "item_code": "NUE-WTR-15",
+     "description": "Treated water supply (per kL) - lot 15",
+     "quantity": 2.0,
+     "unit_price": 67.65,
+     "amount": 135.3
+    },
+    {
+     "item_code": "NUE-PWR-16",
+     "description": "Electricity supply - HT connection (per kWh) - lot 16",
+     "quantity": 2.0,
+     "unit_price": 9.65,
+     "amount": 19.3
+    },
+    {
+     "item_code": "NUE-BBND-16",
+     "description": "Leased line 200 Mbps - monthly rental - lot 16",
+     "quantity": 2.0,
+     "unit_price": 32954,
+     "amount": 65908.0
+    },
+    {
+     "item_code": "NUE-WTR-16",
+     "description": "Treated water supply (per kL) - lot 16",
+     "quantity": 3.0,
+     "unit_price": 67.65,
+     "amount": 202.95
+    },
+    {
+     "item_code": "NUE-PWR-17",
+     "description": "Electricity supply - HT connection (per kWh) - lot 17",
+     "quantity": 10.0,
+     "unit_price": 9.65,
+     "amount": 96.5
+    },
+    {
+     "item_code": "NUE-BBND-17",
+     "description": "Leased line 200 Mbps - monthly rental - lot 17",
+     "quantity": 10.0,
+     "unit_price": 32954,
+     "amount": 329540.0
+    },
+    {
+     "item_code": "NUE-WTR-17",
+     "description": "Treated water supply (per kL) - lot 17",
+     "quantity": 5.0,
+     "unit_price": 67.65,
+     "amount": 338.25
+    },
+    {
+     "item_code": "NUE-PWR-18",
+     "description": "Electricity supply - HT connection (per kWh) - lot 18",
+     "quantity": 3.0,
+     "unit_price": 9.65,
+     "amount": 28.95
+    }
+   ],
+   "extra_charges": [],
+   "subtotal": 2477820.75,
+   "tax_rate": 18.0,
+   "tax_amount": 446007.73,
+   "total": 2923828.48,
+   "amount_in_words": "Rupees Twenty-Nine Lakh Twenty-Three Thousand Eight Hundred Twenty-Eight and Forty-Eight Paise Only",
+   "prices_include_tax": false,
+   "bank": {
+    "account_holder": "Nilgiri Utilities Enterprises",
+    "account_number": "25491134343416",
+    "ifsc": "ICIC0140141",
+    "swift": "ICICINBB",
+    "bank_name": "ICICI Bank"
+   }
+  },
+  "truth": {
+   "subtotal": 2477820.75,
+   "tax_amount": 446007.73,
+   "total": 2923828.48,
+   "vendor_id": "T05",
+   "po_id": "PO-50024",
+   "invoice_number": "1412"
+  },
+  "preconditions": [],
+  "damage": {},
+  "note": "multipage50",
+  "extra": {},
+  "original": null
+ },
+ "ok": true,
+ "decision": "APPROVED",
+ "reason": "All checks passed: duplicates (D1), bank (D2), 3-way match (D3) and data quality (D4). Work completed automatically: D4.1, D4.6. Signals noted (not blocking): D2.6 amount z-score 232.6 vs vendor history.",
+ "kind": "STRAIGHT_THROUGH",
+ "rules": [
+  {
+   "rule_id": "D2.6",
+   "defence": "D2",
+   "name": "Behaviour",
+   "passed": false,
+   "severity": "signal",
+   "message": "amount z-score 232.6 vs vendor history.",
+   "evidence": {
+    "z_score": 232.62,
+    "history": 11,
+    "signals": [
+     "amount z-score 232.6 vs vendor history"
+    ],
+    "verified_change": false
+   },
+   "weight": 0.15,
+   "na": false
+  }
+ ],
+ "ext": {
+  "document_type": "invoice",
+  "vendor_name": "Nilgiri Utilities Enterprises",
+  "vendor_tax_id": "29NAJCD8699W1ZJ",
+  "vendor_address": "54, Bommasandra Industrial Area, Tumakuru 470848, Karnataka",
+  "invoice_number": "1412",
+  "invoice_date": "2026-12-19",
+  "due_date": "2027-01-18",
+  "payment_terms": "Net 30",
+  "po_number": "PO-50024",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "NUE-PWR-01",
+    "description": "Electricity supply HT connection (per kWh) 1 otl",
+    "quantity": 2.0,
+    "unit_price": 9.65,
+    "amount": 19.3,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "NUE-BBND-01",
+    "description": "Leased line 200 Mbps monthly rental lot 1",
+    "quantity": 2.0,
+    "unit_price": 32954.0,
+    "amount": 65908.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "NUE-WTR-01",
+    "description": "Treated water supply (per KL) lot 1",
+    "quantity": 10.0,
+    "unit_price": 67.65,
+    "amount": 676.5,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "NUE-PWR-02",
+    "description": "Electricity supply HT connection (per kWh) -1 ot 2",
+    "quantity": 5.0,
+    "unit_price": 9.65,
+    "amount": 48.25,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "NUE-BBND-02",
+    "description": "Leased line 200 Mbps monthly rental lot 2",
+    "quantity": 4.0,
+    "unit_price": 32954.0,
+    "amount": 131816.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "NUE-WTR-02",
+    "description": "Treated water supply (per kL) lot 2",
+    "quantity": 5.0,
+    "unit_price": 67.65,
+    "amount": 338.25,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "NUE-PWR-03",
+    "description": "Electricity supply HT connection (per kWh) -1 ot 3",
+    "quantity": 10.0,
+    "unit_price": 9.65,
+    "amount": 96.5,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "NUE-BBND-03",
+    "description": "Leased line 200 Mbps monthly rental lot 3",
+    "quantity": 3.0,
+    "unit_price": 32954.0,
+    "amount": 98862.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "NUE-WTR-03",
+    "description": "Treated water supply (per KL) lot 3",
+    "quantity": 3.0,
+    "unit_price": 67.65,
+    "amount": 202.95,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "NUE-PWR-04",
+    "description": "Electricity supply HT connection (per kWh) -1 ot 4",
+    "quantity": 5.0,
+    "unit_price": 9.65,
+    "amount": 48.25,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "NUE-BBND-04",
+    "description": "Leased line 200 Mbps monthly rental lot 4",
+    "quantity": 5.0,
+    "unit_price": 32954.0,
+    "amount": 164770.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "NUE-WTR-04",
+    "description": "Treated water supply (per KL) lot 4",
+    "quantity": 2.0,
+    "unit_price": 67.65,
+    "amount": 135.3,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "NUE-PWR-05",
+    "description": "Electricity supply HT connection (per kWh) 1 ot5",
+    "quantity": 2.0,
+    "unit_price": 9.65,
+    "amount": 19.3,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "NUE-BBND-05",
+    "description": "Leased line 200 Mbps monthly rental lot 5",
+    "quantity": 2.0,
+    "unit_price": 32954.0,
+    "amount": 65908.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "NUE-WTR-05",
+    "description": "Treated water supply (per KL) lot: 5",
+    "quantity": 4.0,
+    "unit_price": 67.65,
+    "amount": 270.6,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "NUE-PWR-06",
+    "description": "Electricity supply HT connection (per kWh) -1 ot6",
+    "quantity": 5.0,
+    "unit_price": 9.65,
+    "amount": 48.25,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "NUE-BBND-06",
+    "description": "Leased line 200 Mbps monthly rental lot 6",
+    "quantity": 3.0,
+    "unit_price": 32954.0,
+    "amount": 98862.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "NUE-WTR-06",
+    "description": "Treated water supply (per kL) lot 6",
+    "quantity": 10.0,
+    "unit_price": 67.65,
+    "amount": 676.5,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "NUE-PWR-07",
+    "description": "Electricity supply HT connection (per kWh) -1 ot7",
+    "quantity": 2.0,
+    "unit_price": 9.65,
+    "amount": 19.3,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "NUE-BBND-07",
+    "description": "Leased line 200 Mbps monthly rental lot 7",
+    "quantity": 2.0,
+    "unit_price": 32954.0,
+    "amount": 65908.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "NUE-WTR-07",
+    "description": "Treated water supply (per kL) - lot 7",
+    "quantity": 3.0,
+    "unit_price": 67.65,
+    "amount": 202.95,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "NUE-PWR-08",
+    "description": "Electricity supply HT connection (per kWh) -1 ot 8",
+    "quantity": 5.0,
+    "unit_price": 9.65,
+    "amount": 48.25,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "NUE-BBND-08",
+    "description": "Leased line 200 Mbps monthly rental lot 8",
+    "quantity": 10.0,
+    "unit_price": 32954.0,
+    "amount": 329540.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "NUE-WTR-08",
+    "description": "Treated water supply (per KL) lot 8",
+    "quantity": 5.0,
+    "unit_price": 67.65,
+    "amount": 338.25,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "NUE-PWR-09",
+    "description": "Electricity supply HT connection (per kWh) 1 ot9",
+    "quantity": 10.0,
+    "unit_price": 9.65,
+    "amount": 96.5,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "NUE-BBND-09",
+    "description": "Leased line 200 Mbps monthly rental lot 9",
+    "quantity": 10.0,
+    "unit_price": 32954.0,
+    "amount": 329540.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "NUE-WTR-09",
+    "description": "Treated water supply (per KL) lot 9",
+    "quantity": 10.0,
+    "unit_price": 67.65,
+    "amount": 676.5,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "NUE-PWR-10",
+    "description": "Electricity supply HT connection (per kWh) 1 ot 10",
+    "quantity": 5.0,
+    "unit_price": 9.65,
+    "amount": 48.25,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "NUE-BBND-10",
+    "description": "Leased line 200 Mbps monthly rental lot 10",
+    "quantity": 3.0,
+    "unit_price": 32954.0,
+    "amount": 98862.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "NUE-WTR-10",
+    "description": "Treated water supply (per KL) lot 10",
+    "quantity": 4.0,
+    "unit_price": 67.65,
+    "amount": 270.6,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "NUE-PWR-11",
+    "description": "Electricity supply HT connection (per kWh) 1 ot 11",
+    "quantity": 3.0,
+    "unit_price": 9.65,
+    "amount": 28.95,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "NUE-BBND-11",
+    "description": "Leased line 200 Mbps monthly rental lot 11",
+    "quantity": 2.0,
+    "unit_price": 32954.0,
+    "amount": 65908.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "NUE-WTR-11",
+    "description": "Treated water supply (per KL) lot 11",
+    "quantity": 4.0,
+    "unit_price": 67.65,
+    "amount": 270.6,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "NUE-PWR-12",
+    "description": "Electricity supply HT connection (per kWh) 1 ot 12",
+    "quantity": 4.0,
+    "unit_price": 9.65,
+    "amount": 38.6,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "NUE-BBND-12",
+    "description": "Leased line 200 Mbps monthly rental lot 12",
+    "quantity": 5.0,
+    "unit_price": 32954.0,
+    "amount": 164770.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "NUE-WTR-12",
+    "description": "Treated water supply (per kL) lot 12",
+    "quantity": 2.0,
+    "unit_price": 67.65,
+    "amount": 135.3,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "NUE-PWR-13",
+    "description": "Electricity supply HT connection (per kWh) -1 ot 13",
+    "quantity": 10.0,
+    "unit_price": 9.65,
+    "amount": 96.5,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "NUE-BBND-13",
+    "description": "Leased line 200 Mbps monthly rental lot 13",
+    "quantity": 2.0,
+    "unit_price": 32954.0,
+    "amount": 65908.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "NUE-WTR-13",
+    "description": "Treated water supply (per kL) lot 13",
+    "quantity": 5.0,
+    "unit_price": 67.65,
+    "amount": 338.25,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "NUE-PWR-14",
+    "description": "Electricity supply HT connection (per kWh) -1 ot14",
+    "quantity": 3.0,
+    "unit_price": 9.65,
+    "amount": 28.95,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "NUE-BBND-14",
+    "description": "Leased line 200 Mbps monthly rental lot 14",
+    "quantity": 5.0,
+    "unit_price": 32954.0,
+    "amount": 164770.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "NUE-WTR-14",
+    "description": "Treated water supply (per kL) lot 14",
+    "quantity": 2.0,
+    "unit_price": 67.65,
+    "amount": 135.3,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "NUE-PWR-15",
+    "description": "Electricity supply HT connection (per kWh) -1 ot 15",
+    "quantity": 10.0,
+    "unit_price": 9.65,
+    "amount": 96.5,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "NUE-BBND-15",
+    "description": "Leased line 200 Mbps monthly rental lot 15",
+    "quantity": 5.0,
+    "unit_price": 32954.0,
+    "amount": 164770.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "NUE-WTR-15",
+    "description": "Treated water supply (per KL) lot 15",
+    "quantity": 2.0,
+    "unit_price": 67.65,
+    "amount": 135.3,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "NUE-PWR-16",
+    "description": "Electricity supply HT connection (per kWh) -1 ot 16",
+    "quantity": 2.0,
+    "unit_price": 9.65,
+    "amount": 19.3,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "NUE-BBND-16",
+    "description": "Leased line 200 Mbps monthly rental lot 16",
+    "quantity": 2.0,
+    "unit_price": 32954.0,
+    "amount": 65908.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "NUE-WTR-16",
+    "description": "Treated water supply (per kL) lot 16",
+    "quantity": 3.0,
+    "unit_price": 67.65,
+    "amount": 202.95,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "NUE-PWR-17",
+    "description": "Electricity supply HT connection (per kWh) -1 ot 17",
+    "quantity": 10.0,
+    "unit_price": 9.65,
+    "amount": 96.5,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "NUE-BBND-17",
+    "description": "Leased line 200 Mbps monthly rental lot 17",
+    "quantity": 10.0,
+    "unit_price": 32954.0,
+    "amount": 329540.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "NUE-WTR-17",
+    "description": "Treated water supply (per kL) lot 17",
+    "quantity": 5.0,
+    "unit_price": 67.65,
+    "amount": 338.25,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "NUE-PWR-18",
+    "description": "Electricity supply HT connection (per kWh) -1 ot 18",
+    "quantity": 3.0,
+    "unit_price": 9.65,
+    "amount": 28.95,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 2477820.75,
+  "tax_rate": null,
+  "tax_amount": 446007.73,
+  "tax_breakdown": [
+   {
+    "rate": 9.0,
+    "taxable": null,
+    "tax": 223003.86
+   },
+   {
+    "rate": 9.0,
+    "taxable": null,
+    "tax": 223003.87
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 2923828.48,
+  "amount_in_words": "Rupees Twenty-Ninel Lakh Twenty-Three Thousand Eight Hundred Twenty-Eight and Forty-Eight Paise Only",
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Nilgiri Utilities Enterprises",
+   "account_number": "25491134343416",
+   "ifsc": "ICIC0140141",
+   "swift": "ICICINBB",
+   "bank_name": "ICICI Bank"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "ext_read": {
+  "document_type": "invoice",
+  "vendor_name": "Nilgiri Utilities Enterprises",
+  "vendor_tax_id": "29NAJCD8699W1ZJ",
+  "vendor_address": "54, Bommasandra Industrial Area, Tumakuru 470848, Karnataka",
+  "invoice_number": "1412",
+  "invoice_date": "2026-12-19",
+  "due_date": null,
+  "payment_terms": "Net 30",
+  "po_number": "PO-50024",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "NUE-PWR-01",
+    "description": "Electricity supply HT connection (per kWh) 1 otl",
+    "quantity": 2.0,
+    "unit_price": 9.65,
+    "amount": 19.3,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "NUE-BBND-01",
+    "description": "Leased line 200 Mbps monthly rental lot 1",
+    "quantity": 2.0,
+    "unit_price": 32954.0,
+    "amount": 65908.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "NUE-WTR-01",
+    "description": "Treated water supply (per KL) lot 1",
+    "quantity": 10.0,
+    "unit_price": 67.65,
+    "amount": 676.5,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "NUE-PWR-02",
+    "description": "Electricity supply HT connection (per kWh) -1 ot 2",
+    "quantity": 5.0,
+    "unit_price": 9.65,
+    "amount": 48.25,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "NUE-BBND-02",
+    "description": "Leased line 200 Mbps monthly rental lot 2",
+    "quantity": 4.0,
+    "unit_price": 32954.0,
+    "amount": 131816.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "NUE-WTR-02",
+    "description": "Treated water supply (per kL) lot 2",
+    "quantity": 5.0,
+    "unit_price": 67.65,
+    "amount": 338.25,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "NUE-PWR-03",
+    "description": "Electricity supply HT connection (per kWh) -1 ot 3",
+    "quantity": 10.0,
+    "unit_price": 9.65,
+    "amount": 96.5,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "NUE-BBND-03",
+    "description": "Leased line 200 Mbps monthly rental lot 3",
+    "quantity": 3.0,
+    "unit_price": 32954.0,
+    "amount": 98862.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "NUE-WTR-03",
+    "description": "Treated water supply (per KL) lot 3",
+    "quantity": 3.0,
+    "unit_price": 67.65,
+    "amount": 202.95,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "NUE-PWR-04",
+    "description": "Electricity supply HT connection (per kWh) -1 ot 4",
+    "quantity": 5.0,
+    "unit_price": 9.65,
+    "amount": 48.25,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "NUE-BBND-04",
+    "description": "Leased line 200 Mbps monthly rental lot 4",
+    "quantity": 5.0,
+    "unit_price": 32954.0,
+    "amount": 164770.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "NUE-WTR-04",
+    "description": "Treated water supply (per KL) lot 4",
+    "quantity": 2.0,
+    "unit_price": 67.65,
+    "amount": 135.3,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "NUE-PWR-05",
+    "description": "Electricity supply HT connection (per kWh) 1 ot5",
+    "quantity": 2.0,
+    "unit_price": 9.65,
+    "amount": 19.3,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "NUE-BBND-05",
+    "description": "Leased line 200 Mbps monthly rental lot 5",
+    "quantity": 2.0,
+    "unit_price": 32954.0,
+    "amount": 65908.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "NUE-WTR-05",
+    "description": "Treated water supply (per KL) lot: 5",
+    "quantity": 4.0,
+    "unit_price": 67.65,
+    "amount": 270.6,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "NUE-PWR-06",
+    "description": "Electricity supply HT connection (per kWh) -1 ot6",
+    "quantity": 5.0,
+    "unit_price": 9.65,
+    "amount": 48.25,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "NUE-BBND-06",
+    "description": "Leased line 200 Mbps monthly rental lot 6",
+    "quantity": 3.0,
+    "unit_price": 32954.0,
+    "amount": 98862.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "NUE-WTR-06",
+    "description": "Treated water supply (per kL) lot 6",
+    "quantity": 10.0,
+    "unit_price": 67.65,
+    "amount": 676.5,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "NUE-PWR-07",
+    "description": "Electricity supply HT connection (per kWh) -1 ot7",
+    "quantity": 2.0,
+    "unit_price": 9.65,
+    "amount": 19.3,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "NUE-BBND-07",
+    "description": "Leased line 200 Mbps monthly rental lot 7",
+    "quantity": 2.0,
+    "unit_price": 32954.0,
+    "amount": 65908.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "NUE-WTR-07",
+    "description": "Treated water supply (per kL) - lot 7",
+    "quantity": 3.0,
+    "unit_price": 67.65,
+    "amount": 202.95,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "NUE-PWR-08",
+    "description": "Electricity supply HT connection (per kWh) -1 ot 8",
+    "quantity": 5.0,
+    "unit_price": 9.65,
+    "amount": 48.25,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "NUE-BBND-08",
+    "description": "Leased line 200 Mbps monthly rental lot 8",
+    "quantity": 10.0,
+    "unit_price": 32954.0,
+    "amount": 329540.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "NUE-WTR-08",
+    "description": "Treated water supply (per KL) lot 8",
+    "quantity": 5.0,
+    "unit_price": 67.65,
+    "amount": 338.25,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "NUE-PWR-09",
+    "description": "Electricity supply HT connection (per kWh) 1 ot9",
+    "quantity": 10.0,
+    "unit_price": 9.65,
+    "amount": 96.5,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "NUE-BBND-09",
+    "description": "Leased line 200 Mbps monthly rental lot 9",
+    "quantity": 10.0,
+    "unit_price": 32954.0,
+    "amount": 329540.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "NUE-WTR-09",
+    "description": "Treated water supply (per KL) lot 9",
+    "quantity": 10.0,
+    "unit_price": 67.65,
+    "amount": 676.5,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "NUE-PWR-10",
+    "description": "Electricity supply HT connection (per kWh) 1 ot 10",
+    "quantity": 5.0,
+    "unit_price": 9.65,
+    "amount": 48.25,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "NUE-BBND-10",
+    "description": "Leased line 200 Mbps monthly rental lot 10",
+    "quantity": 3.0,
+    "unit_price": 32954.0,
+    "amount": 98862.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "NUE-WTR-10",
+    "description": "Treated water supply (per KL) lot 10",
+    "quantity": 4.0,
+    "unit_price": 67.65,
+    "amount": 270.6,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "NUE-PWR-11",
+    "description": "Electricity supply HT connection (per kWh) 1 ot 11",
+    "quantity": 3.0,
+    "unit_price": 9.65,
+    "amount": 28.95,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "NUE-BBND-11",
+    "description": "Leased line 200 Mbps monthly rental lot 11",
+    "quantity": 2.0,
+    "unit_price": 32954.0,
+    "amount": 65908.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "NUE-WTR-11",
+    "description": "Treated water supply (per KL) lot 11",
+    "quantity": 4.0,
+    "unit_price": 67.65,
+    "amount": 270.6,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "NUE-PWR-12",
+    "description": "Electricity supply HT connection (per kWh) 1 ot 12",
+    "quantity": 4.0,
+    "unit_price": 9.65,
+    "amount": 38.6,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "NUE-BBND-12",
+    "description": "Leased line 200 Mbps monthly rental lot 12",
+    "quantity": 5.0,
+    "unit_price": 32954.0,
+    "amount": 164770.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "NUE-WTR-12",
+    "description": "Treated water supply (per kL) lot 12",
+    "quantity": 2.0,
+    "unit_price": 67.65,
+    "amount": 135.3,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "NUE-PWR-13",
+    "description": "Electricity supply HT connection (per kWh) -1 ot 13",
+    "quantity": 10.0,
+    "unit_price": 9.65,
+    "amount": 96.5,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "NUE-BBND-13",
+    "description": "Leased line 200 Mbps monthly rental lot 13",
+    "quantity": 2.0,
+    "unit_price": 32954.0,
+    "amount": 65908.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "NUE-WTR-13",
+    "description": "Treated water supply (per kL) lot 13",
+    "quantity": 5.0,
+    "unit_price": 67.65,
+    "amount": 338.25,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "NUE-PWR-14",
+    "description": "Electricity supply HT connection (per kWh) -1 ot14",
+    "quantity": 3.0,
+    "unit_price": 9.65,
+    "amount": 28.95,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "NUE-BBND-14",
+    "description": "Leased line 200 Mbps monthly rental lot 14",
+    "quantity": 5.0,
+    "unit_price": 32954.0,
+    "amount": 164770.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "NUE-WTR-14",
+    "description": "Treated water supply (per kL) lot 14",
+    "quantity": 2.0,
+    "unit_price": 67.65,
+    "amount": 135.3,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "NUE-PWR-15",
+    "description": "Electricity supply HT connection (per kWh) -1 ot 15",
+    "quantity": 10.0,
+    "unit_price": 9.65,
+    "amount": 96.5,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "NUE-BBND-15",
+    "description": "Leased line 200 Mbps monthly rental lot 15",
+    "quantity": 5.0,
+    "unit_price": 32954.0,
+    "amount": 164770.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "NUE-WTR-15",
+    "description": "Treated water supply (per KL) lot 15",
+    "quantity": 2.0,
+    "unit_price": 67.65,
+    "amount": 135.3,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "NUE-PWR-16",
+    "description": "Electricity supply HT connection (per kWh) -1 ot 16",
+    "quantity": 2.0,
+    "unit_price": 9.65,
+    "amount": 19.3,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "NUE-BBND-16",
+    "description": "Leased line 200 Mbps monthly rental lot 16",
+    "quantity": 2.0,
+    "unit_price": 32954.0,
+    "amount": 65908.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "NUE-WTR-16",
+    "description": "Treated water supply (per kL) lot 16",
+    "quantity": 3.0,
+    "unit_price": 67.65,
+    "amount": 202.95,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "NUE-PWR-17",
+    "description": "Electricity supply HT connection (per kWh) -1 ot 17",
+    "quantity": 10.0,
+    "unit_price": 9.65,
+    "amount": 96.5,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "NUE-BBND-17",
+    "description": "Leased line 200 Mbps monthly rental lot 17",
+    "quantity": 10.0,
+    "unit_price": 32954.0,
+    "amount": 329540.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "NUE-WTR-17",
+    "description": "Treated water supply (per kL) lot 17",
+    "quantity": 5.0,
+    "unit_price": 67.65,
+    "amount": 338.25,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "NUE-PWR-18",
+    "description": "Electricity supply HT connection (per kWh) -1 ot 18",
+    "quantity": 3.0,
+    "unit_price": 9.65,
+    "amount": 28.95,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 2477820.75,
+  "tax_rate": null,
+  "tax_amount": 446007.73,
+  "tax_breakdown": [
+   {
+    "rate": 9.0,
+    "taxable": null,
+    "tax": 223003.86
+   },
+   {
+    "rate": 9.0,
+    "taxable": null,
+    "tax": 223003.87
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 2923828.48,
+  "amount_in_words": "Rupees Twenty-Ninel Lakh Twenty-Three Thousand Eight Hundred Twenty-Eight and Forty-Eight Paise Only",
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Nilgiri Utilities Enterprises",
+   "account_number": "25491134343416",
+   "ifsc": "ICIC0140141",
+   "swift": "ICICINBB",
+   "bank_name": "ICICI Bank"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "fills": [
+  {
+   "field": "due_date",
+   "value": "2027-01-18",
+   "source": "terms",
+   "how": "invoice date + 'Net 30'"
+  }
+ ],
+ "corrections": [],
+ "missing": [],
+ "timings": {
+  "intake": 0.6,
+  "read": 89698.6,
+  "extract": 17817.5,
+  "verify": 106.0,
+  "match": 8.5,
+  "D0": 1.1,
+  "D1": 5.4,
+  "D2": 2.9,
+  "D3": 1.8,
+  "D4": 1.0,
+  "decide": 1.0,
+  "resolve": 80.6,
+  "total": 107783.4,
+  "complete": 107783.4
+ },
+ "cost_usd": 0.0047889000000000004,
+ "cached": false,
+ "readers": {
+  "ocr": {
+   "ok": true,
+   "model": "gemini:gemini-3.1-flash-lite",
+   "ms": 11178,
+   "cached": false,
+   "error": null,
+   "tried": [
+    {
+     "model": "groq:openai/gpt-oss-120b",
+     "ok": false,
+     "ms": 4244,
+     "cached": false,
+     "error": "IncompleteOutputException: The output is incomplete due to a max_tokens length limit."
+    },
+    {
+     "model": "gemini:gemini-3.1-flash-lite",
+     "ok": true,
+     "ms": 11178,
+     "cached": false,
+     "error": null
+    }
+   ],
+   "engine": "doctr"
+  },
+  "vision": {
+   "ok": true,
+   "model": "gemini:gemini-3.1-flash-lite",
+   "ms": 13488,
+   "cached": false,
+   "error": null,
+   "tried": [
+    {
+     "model": "gemini:gemini-3.5-flash",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: gemini:gemini-3.5-flash rate-limited until 10:40"
+    },
+    {
+     "model": "gemini:gemini-3.1-flash-lite",
+     "ok": true,
+     "ms": 13488,
+     "cached": false,
+     "error": null
+    }
+   ],
+   "engine": null
+  }
+ },
+ "quality": {
+  "kind": "scan",
+  "rotation": 0,
+  "skew": 0.5,
+  "perspective": false,
+  "blur": 1332.1,
+  "usable": true,
+  "pages": 3,
+  "ocr_engine": "doctr",
+  "ocr_conf": 0.983
+ },
+ "vendor_id": "T05",
+ "po_id": "PO-50024",
+ "po_source": "invoice",
+ "internal_ref": null,
+ "payable": 2923828.49,
+ "children": null,
+ "audit": [
+  {
+   "event": "intake",
+   "data": "{\"filename\": \"test-012-happy-multipage50.pdf\", \"sha256\": \"b98c547a73c99454cf23f27276982020d0ccd5ac05193457da08213c2a2a7b74\", \"sender\": \"accounts@nilgiriutilitiesenterp.in\", \"bytes\": 2133605}"
+  },
+  {
+   "event": "decision",
+   "data": "{\"decision\": \"APPROVED\", \"reason\": \"All checks passed: duplicates (D1), bank (D2), 3-way match (D3) and data quality (D4). Work completed automatically: D4.1, D4.6. Signals noted (not blocking): D2.6 amount z-score 232.6 vs vendor history.\", \"failed\": [\"D2.6\"]}"
+  },
+  {
+   "event": "resolved",
+   "data": "{\"decision\": \"APPROVED\", \"payments\": [\"PAY-00001\"], \"notifications\": [], \"tasks\": []}"
+  }
+ ],
+ "notifications": [],
+ "tasks": [],
+ "wall_s": 107.79
+}

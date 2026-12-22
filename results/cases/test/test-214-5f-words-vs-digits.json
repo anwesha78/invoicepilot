@@ -1,0 +1,396 @@
+{
+ "case_id": "test-214-5f-words-vs-digits",
+ "split": "test",
+ "gt": {
+  "case_id": "test-214-5f-words-vs-digits",
+  "split": "test",
+  "scenario": "5f-words-vs-digits",
+  "template": "handwritten",
+  "template_seen": true,
+  "format": "scan300",
+  "file": "test-214-5f-words-vs-digits.pdf",
+  "file_type": "pdf",
+  "currency": "INR",
+  "vendor_id": "T04",
+  "sender_email": "accounts@tungabhadralabinstrume.com",
+  "defences": [
+   "D4"
+  ],
+  "defects": [
+   "5f"
+  ],
+  "hard_negative": false,
+  "expected": {
+   "decision": "HOLD",
+   "doc_type": "invoice",
+   "rule_ids": [
+    "D0.6"
+   ],
+   "autofills": [],
+   "corrections": [],
+   "vendor_request": [
+    "corrected_invoice"
+   ],
+   "children": [],
+   "payable": null
+  },
+  "fields": {
+   "document_type": "invoice",
+   "vendor_name": "Tungabhadra Lab Instruments Industries",
+   "vendor_tax_id": "23TZRCS2079X1Z7",
+   "invoice_number": "TLI1320",
+   "invoice_date": "2026-12-15",
+   "due_date": null,
+   "payment_terms": "Net 30",
+   "po_number": "PO-50419",
+   "currency": "INR",
+   "billing_period": null,
+   "line_items": [
+    {
+     "item_code": "TLI-BKR5",
+     "description": "Borosilicate beaker set (5 pcs)",
+     "quantity": 20.0,
+     "unit_price": 1184,
+     "amount": 23680.0
+    },
+    {
+     "item_code": "TLI-BAL220",
+     "description": "Analytical balance 220 g / 0.1 mg",
+     "quantity": 6.0,
+     "unit_price": 88003,
+     "amount": 528018.0
+    },
+    {
+     "item_code": "TLI-PHM1",
+     "description": "Benchtop pH meter with probe",
+     "quantity": 12.0,
+     "unit_price": 16873,
+     "amount": 202476.0
+    }
+   ],
+   "extra_charges": [],
+   "subtotal": 754174.0,
+   "tax_rate": 12.0,
+   "tax_amount": 90500.88,
+   "total": 844674.88,
+   "amount_in_words": "Rupees Nine Lakh Twenty Thousand Six Hundred Ninety-Five and Sixty-Two Paise Only",
+   "prices_include_tax": false,
+   "bank": {
+    "account_holder": "Tungabhadra Lab Instruments Industries",
+    "account_number": "2660313679382",
+    "ifsc": "KKBK0295906",
+    "swift": "KKBKINBB",
+    "bank_name": "Kotak Mahindra Bank"
+   }
+  },
+  "truth": {
+   "subtotal": 754174.0,
+   "tax_amount": 90500.88,
+   "total": 844674.88,
+   "vendor_id": "T04",
+   "po_id": "PO-50419",
+   "invoice_number": "TLI1320"
+  },
+  "preconditions": [],
+  "damage": {},
+  "note": "",
+  "extra": {},
+  "original": null
+ },
+ "ok": true,
+ "decision": "HOLD",
+ "reason": "Needs human review: D0.6 Amount in words = 920,695.62 but total in digits = 844,674.88.",
+ "kind": "HUMAN_REVIEW",
+ "rules": [
+  {
+   "rule_id": "D0.6",
+   "defence": "D0",
+   "name": "Amount in words",
+   "passed": false,
+   "severity": "hold",
+   "message": "Amount in words = 920,695.62 but total in digits = 844,674.88.",
+   "evidence": {
+    "words": 920695.62,
+    "digits": 844674.88
+   },
+   "weight": 0.0,
+   "na": false
+  }
+ ],
+ "ext": {
+  "document_type": "invoice",
+  "vendor_name": "Tungabhadra Lab Instruments Industries",
+  "vendor_tax_id": "23TZRCS2079X1Z7",
+  "vendor_address": "183, Sector 63, Indore 226156, Madhya Pradesh",
+  "invoice_number": "TLI1320",
+  "invoice_date": "2026-12-15",
+  "due_date": "2027-01-14",
+  "payment_terms": "Net 30",
+  "po_number": "PO-50419",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "TLI-BKR5",
+    "description": "Borosilicate beaker set (5 pcs)",
+    "quantity": 20.0,
+    "unit_price": 1184.0,
+    "amount": 23680.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "TLI-BAL220",
+    "description": "Analytical balance 220 g/0.1 mg",
+    "quantity": 6.0,
+    "unit_price": 88003.0,
+    "amount": 528018.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "TLI-PHM1",
+    "description": "Benchtop pH meter with probe",
+    "quantity": 12.0,
+    "unit_price": 16873.0,
+    "amount": 202476.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 754174.0,
+  "tax_rate": 12.0,
+  "tax_amount": 90500.88,
+  "tax_breakdown": [
+   {
+    "rate": 12.0,
+    "taxable": 754174.0,
+    "tax": 90500.88
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 844674.88,
+  "amount_in_words": "Rupees Nine Lakh Twenty Thousand Six Hundred Ninety-Five and Sixty-Two Paise Only",
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Tungabhadra Lab Instruments Industries",
+   "account_number": "2660313679382",
+   "ifsc": "KKBK0295906",
+   "swift": "KKBKINBB",
+   "bank_name": "Kotak Mahindra Bank"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "ext_read": {
+  "document_type": "invoice",
+  "vendor_name": "Tungabhadra Lab Instruments Industries",
+  "vendor_tax_id": "23TZRCS2079X1Z7",
+  "vendor_address": "183, Sector 63, Indore 226156, Madhya Pradesh",
+  "invoice_number": "TLI1320",
+  "invoice_date": "2026-12-15",
+  "due_date": null,
+  "payment_terms": "Net 30",
+  "po_number": "PO-50419",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "TLI-BKR5",
+    "description": "Borosilicate beaker set (5 pcs)",
+    "quantity": 20.0,
+    "unit_price": 1184.0,
+    "amount": 23680.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "TLI-BAL220",
+    "description": "Analytical balance 220 g/0.1 mg",
+    "quantity": 6.0,
+    "unit_price": 88003.0,
+    "amount": 528018.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "TLI-PHM1",
+    "description": "Benchtop pH meter with probe",
+    "quantity": 12.0,
+    "unit_price": 16873.0,
+    "amount": 202476.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 754174.0,
+  "tax_rate": 12.0,
+  "tax_amount": 90500.88,
+  "tax_breakdown": [
+   {
+    "rate": 12.0,
+    "taxable": 754174.0,
+    "tax": 90500.88
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 844674.88,
+  "amount_in_words": "Rupees Nine Lakh Twenty Thousand Six Hundred Ninety-Five and Sixty-Two Paise Only",
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Tungabhadra Lab Instruments Industries",
+   "account_number": "2660313679382",
+   "ifsc": "KKBK0295906",
+   "swift": "KKBKINBB",
+   "bank_name": "Kotak Mahindra Bank"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "fills": [
+  {
+   "field": "due_date",
+   "value": "2027-01-14",
+   "source": "terms",
+   "how": "invoice date + 'Net 30'"
+  }
+ ],
+ "corrections": [],
+ "missing": [],
+ "timings": {
+  "intake": 1.0,
+  "read": 9292.8,
+  "extract": 75966.9,
+  "verify": 31.5,
+  "match": 10.1,
+  "D0": 1.2,
+  "D1": 6.7,
+  "D2": 2.8,
+  "D3": 1.0,
+  "D4": 1.2,
+  "decide": 0.9,
+  "resolve": 5.6,
+  "total": 85376.9,
+  "complete": 85376.9
+ },
+ "cost_usd": 0.0025431599999999996,
+ "cached": false,
+ "readers": {
+  "ocr": {
+   "ok": true,
+   "model": "gemini:gemini-3.1-flash-lite",
+   "ms": 2190,
+   "cached": false,
+   "error": null,
+   "tried": [
+    {
+     "model": "groq:openai/gpt-oss-120b",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: groq:openai/gpt-oss-120b rate-limited until 20:09"
+    },
+    {
+     "model": "gemini:gemini-3.1-flash-lite",
+     "ok": true,
+     "ms": 2190,
+     "cached": false,
+     "error": null
+    }
+   ],
+   "engine": "doctr"
+  },
+  "vision": {
+   "ok": true,
+   "model": "groq:qwen/qwen3.8-27b",
+   "ms": 6914,
+   "cached": false,
+   "error": null,
+   "tried": [
+    {
+     "model": "gemini:gemini-3.5-flash",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: gemini:gemini-3.5-flash rate-limited until 20:29"
+    },
+    {
+     "model": "gemini:gemini-3.1-flash-lite",
+     "ok": false,
+     "ms": 45021,
+     "cached": false,
+     "error": "InstructorRetryException: The read operation timed out"
+    },
+    {
+     "model": "gemini:gemini-3.5-flash-lite",
+     "ok": false,
+     "ms": 5967,
+     "cached": false,
+     "error": "InstructorRetryException: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}"
+    },
+    {
+     "model": "groq:qwen/qwen3.8-27b",
+     "ok": true,
+     "ms": 6914,
+     "cached": false,
+     "error": null
+    }
+   ],
+   "engine": null
+  }
+ },
+ "quality": {
+  "kind": "scan",
+  "rotation": 0,
+  "skew": 0.0,
+  "perspective": false,
+  "blur": 1408.3,
+  "usable": true,
+  "pages": 1,
+  "ocr_engine": "doctr",
+  "ocr_conf": 0.995
+ },
+ "vendor_id": "T04",
+ "po_id": "PO-50419",
+ "po_source": "invoice",
+ "internal_ref": null,
+ "payable": 844674.88,
+ "children": null,
+ "audit": [
+  {
+   "event": "intake",
+   "data": "{\"filename\": \"test-214-5f-words-vs-digits.pdf\", \"sha256\": \"48dd7d177f3d95291b9affc4bb7c6c6ba8fd1ffef7c9633d0995e0ef2e6cf891\", \"sender\": \"accounts@tungabhadralabinstrume.com\", \"bytes\": 609613}"
+  },
+  {
+   "event": "decision",
+   "data": "{\"decision\": \"HOLD\", \"reason\": \"Needs human review: D0.6 Amount in words = 920,695.62 but total in digits = 844,674.88.\", \"failed\": [\"D0.6\"]}"
+  },
+  {
+   "event": "resolved",
+   "data": "{\"decision\": \"HOLD\", \"payments\": [], \"notifications\": [], \"tasks\": [\"T-00001\"]}"
+  }
+ ],
+ "notifications": [],
+ "tasks": [
+  {
+   "type": "scan_review",
+   "title": "Review TLI1320: Needs human review: D0.6 Amount in words = 920,695.62 but total in digits = 844,674.88.",
+   "assignee_role": "ap"
+  }
+ ],
+ "wall_s": 85.38
+}

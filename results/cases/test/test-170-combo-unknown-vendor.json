@@ -1,0 +1,341 @@
+{
+ "case_id": "test-170-combo-unknown-vendor",
+ "split": "test",
+ "gt": {
+  "case_id": "test-170-combo-unknown-vendor",
+  "split": "test",
+  "scenario": "combo-unknown-vendor",
+  "template": "corporate",
+  "template_seen": true,
+  "format": "born_digital",
+  "file": "test-170-combo-unknown-vendor.pdf",
+  "file_type": "pdf",
+  "currency": "INR",
+  "vendor_id": "UNKNOWN-test-1",
+  "sender_email": "accounts@kanchanofficesupplies.co.in",
+  "defences": [
+   "D4"
+  ],
+  "defects": [],
+  "hard_negative": false,
+  "expected": {
+   "decision": "HOLD",
+   "doc_type": "invoice",
+   "rule_ids": [
+    "D4.6"
+   ],
+   "autofills": [],
+   "corrections": [],
+   "vendor_request": [],
+   "children": [],
+   "payable": null
+  },
+  "fields": {
+   "document_type": "invoice",
+   "vendor_name": "Kanchan Office Supplies Private Limited",
+   "vendor_tax_id": "09KGMCP9979F1ZV",
+   "invoice_number": "KOS1270",
+   "invoice_date": "2026-12-16",
+   "due_date": null,
+   "payment_terms": "Net 15",
+   "po_number": null,
+   "currency": "INR",
+   "billing_period": null,
+   "line_items": [
+    {
+     "item_code": "KOS-CALC",
+     "description": "Calculator 12-digit desktop",
+     "quantity": 10,
+     "unit_price": 570,
+     "amount": 5700
+    },
+    {
+     "item_code": "KOS-WBM4",
+     "description": "Whiteboard marker set of 4",
+     "quantity": 10,
+     "unit_price": 152,
+     "amount": 1520
+    }
+   ],
+   "extra_charges": [],
+   "subtotal": 7220.0,
+   "tax_rate": 5.0,
+   "tax_amount": 361.0,
+   "total": 7581.0,
+   "amount_in_words": "Rupees Seven Thousand Five Hundred Eighty-One Only",
+   "prices_include_tax": false,
+   "bank": {
+    "account_holder": "Kanchan Office Supplies Private Limited",
+    "account_number": "36937764150342",
+    "ifsc": "YESB0376382",
+    "swift": "YESBINBB",
+    "bank_name": "Yes Bank"
+   }
+  },
+  "truth": {
+   "subtotal": 7220.0,
+   "tax_amount": 361.0,
+   "total": 7581.0,
+   "vendor_id": "UNKNOWN-test-1",
+   "po_id": null,
+   "invoice_number": "KOS1270"
+  },
+  "preconditions": [],
+  "damage": {},
+  "note": "vendor not in master",
+  "extra": {},
+  "original": null
+ },
+ "ok": true,
+ "decision": "HOLD",
+ "reason": "Needs human review: D4.6 Vendor not found in vendor master ('Kanchan Office Supplies Private Limited'); cannot verify bank or tax ID.; D4.7 No PO printed and no unique match.",
+ "kind": "HUMAN_REVIEW",
+ "rules": [
+  {
+   "rule_id": "D4.6",
+   "defence": "D4",
+   "name": "Fill / correct",
+   "passed": false,
+   "severity": "hold",
+   "message": "Vendor not found in vendor master ('Kanchan Office Supplies Private Limited'); cannot verify bank or tax ID.",
+   "evidence": {
+    "vendor_match": {
+     "tax_id": "09KGMCP9979F1ZV",
+     "tax_match": null,
+     "name": "Kanchan Office Supplies Private Limited",
+     "name_match": "T06",
+     "name_score": 84.4,
+     "runner_up": 60.0,
+     "method": "none"
+    }
+   },
+   "weight": 0.0,
+   "na": false
+  },
+  {
+   "rule_id": "D4.7",
+   "defence": "D4",
+   "name": "PO",
+   "passed": false,
+   "severity": "hold",
+   "message": "No PO printed and no unique match.",
+   "evidence": {},
+   "weight": 0.0,
+   "na": false
+  }
+ ],
+ "ext": {
+  "document_type": "invoice",
+  "vendor_name": "Kanchan Office Supplies Private Limited",
+  "vendor_tax_id": "09KGMCP9979F1ZV",
+  "vendor_address": "149, Sitapura Industrial Area, Kanpur 633789, Uttar Pradesh",
+  "invoice_number": "KOS1270",
+  "invoice_date": "2026-12-16",
+  "due_date": null,
+  "payment_terms": "Net 15",
+  "po_number": null,
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "KOS-CALC",
+    "description": "Calculator 12-digit desktop",
+    "quantity": 10.0,
+    "unit_price": 570.0,
+    "amount": 5700.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "KOS-WBM4",
+    "description": "Whiteboard marker set of 4",
+    "quantity": 10.0,
+    "unit_price": 152.0,
+    "amount": 1520.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 7220.0,
+  "tax_rate": null,
+  "tax_amount": 361.0,
+  "tax_breakdown": [
+   {
+    "rate": 5.0,
+    "taxable": 7220.0,
+    "tax": 361.0
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 7581.0,
+  "amount_in_words": "Rupees Seven Thousand Five Hundred Eighty-One Only",
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Kanchan Office Supplies Private Limited",
+   "account_number": "36937764150342",
+   "ifsc": "YESB0376382",
+   "swift": "YESBINBB",
+   "bank_name": "Yes Bank"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "ext_read": {
+  "document_type": "invoice",
+  "vendor_name": "Kanchan Office Supplies Private Limited",
+  "vendor_tax_id": "09KGMCP9979F1ZV",
+  "vendor_address": "149, Sitapura Industrial Area, Kanpur 633789, Uttar Pradesh",
+  "invoice_number": "KOS1270",
+  "invoice_date": "2026-12-16",
+  "due_date": null,
+  "payment_terms": "Net 15",
+  "po_number": null,
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "KOS-CALC",
+    "description": "Calculator 12-digit desktop",
+    "quantity": 10.0,
+    "unit_price": 570.0,
+    "amount": 5700.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "KOS-WBM4",
+    "description": "Whiteboard marker set of 4",
+    "quantity": 10.0,
+    "unit_price": 152.0,
+    "amount": 1520.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 7220.0,
+  "tax_rate": null,
+  "tax_amount": 361.0,
+  "tax_breakdown": [
+   {
+    "rate": 5.0,
+    "taxable": 7220.0,
+    "tax": 361.0
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 7581.0,
+  "amount_in_words": "Rupees Seven Thousand Five Hundred Eighty-One Only",
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Kanchan Office Supplies Private Limited",
+   "account_number": "36937764150342",
+   "ifsc": "YESB0376382",
+   "swift": "YESBINBB",
+   "bank_name": "Yes Bank"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "fills": [],
+ "corrections": [],
+ "missing": [],
+ "timings": {
+  "intake": 0.8,
+  "read": 13.3,
+  "extract": 19572.5,
+  "verify": 23.9,
+  "match": 3.2,
+  "D0": 1.4,
+  "D1": 6.5,
+  "D2": 1.0,
+  "D3": 1.0,
+  "D4": 1.0,
+  "decide": 0.8,
+  "resolve": 6.0,
+  "total": 19676.8,
+  "complete": 19676.8
+ },
+ "cost_usd": 0.00037590000000000003,
+ "cached": false,
+ "readers": {
+  "text": {
+   "ok": true,
+   "model": "gemini:gemini-3.5-flash-lite",
+   "ms": 2354,
+   "cached": false,
+   "error": null,
+   "tried": [
+    {
+     "model": "groq:openai/gpt-oss-120b",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: groq:openai/gpt-oss-120b rate-limited until 20:09"
+    },
+    {
+     "model": "gemini:gemini-3.1-flash-lite",
+     "ok": false,
+     "ms": 1690,
+     "cached": false,
+     "error": "InstructorRetryException: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}"
+    },
+    {
+     "model": "gemini:gemini-3.5-flash-lite",
+     "ok": true,
+     "ms": 2354,
+     "cached": false,
+     "error": null
+    }
+   ],
+   "engine": null
+  }
+ },
+ "quality": {
+  "kind": "text"
+ },
+ "vendor_id": null,
+ "po_id": null,
+ "po_source": "none",
+ "internal_ref": null,
+ "payable": null,
+ "children": null,
+ "audit": [
+  {
+   "event": "intake",
+   "data": "{\"filename\": \"test-170-combo-unknown-vendor.pdf\", \"sha256\": \"fe0ee0278586cee423dba6d04f14a227a0bdb77c74c1d3860ca5cac14eadcabd\", \"sender\": \"accounts@kanchanofficesupplies.co.in\", \"bytes\": 2898}"
+  },
+  {
+   "event": "decision",
+   "data": "{\"decision\": \"HOLD\", \"reason\": \"Needs human review: D4.6 Vendor not found in vendor master ('Kanchan Office Supplies Private Limited'); cannot verify bank or tax ID.; D4.7 No PO printed and no unique match.\", \"failed\": [\"D4.6\", \"D4.7\"]}"
+  },
+  {
+   "event": "resolved",
+   "data": "{\"decision\": \"HOLD\", \"payments\": [], \"notifications\": [], \"tasks\": [\"T-00001\"]}"
+  }
+ ],
+ "notifications": [],
+ "tasks": [
+  {
+   "type": "scan_review",
+   "title": "Review KOS1270: Needs human review: D4.6 Vendor not found in vendor master ('Kanchan Office Supplies Private Limited'); cannot verify bank or tax ID.; D4.7 ",
+   "assignee_role": "ap"
+  }
+ ],
+ "wall_s": 19.68
+}

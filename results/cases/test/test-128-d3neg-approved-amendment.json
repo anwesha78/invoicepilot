@@ -1,0 +1,372 @@
+{
+ "case_id": "test-128-d3neg-approved-amendment",
+ "split": "test",
+ "gt": {
+  "case_id": "test-128-d3neg-approved-amendment",
+  "split": "test",
+  "scenario": "d3neg-approved-amendment",
+  "template": "utility",
+  "template_seen": true,
+  "format": "jpg",
+  "file": "test-128-d3neg-approved-amendment.jpg",
+  "file_type": "jpg",
+  "currency": "INR",
+  "vendor_id": "T01",
+  "sender_email": "accounts@amrititservices.co.in",
+  "defences": [
+   "D3"
+  ],
+  "defects": [],
+  "hard_negative": true,
+  "expected": {
+   "decision": "APPROVED",
+   "doc_type": "invoice",
+   "rule_ids": [],
+   "autofills": [],
+   "corrections": [],
+   "vendor_request": [],
+   "children": [],
+   "payable": null
+  },
+  "fields": {
+   "document_type": "invoice",
+   "vendor_name": "Amrit IT Services Pvt Ltd",
+   "vendor_tax_id": "29APGCF2827V1ZU",
+   "invoice_number": "1441",
+   "invoice_date": "2026-12-15",
+   "due_date": null,
+   "payment_terms": "Net 30",
+   "po_number": "PO-50244",
+   "currency": "INR",
+   "billing_period": "Nov 2026",
+   "line_items": [
+    {
+     "item_code": "AIS-LAPR",
+     "description": "Laptop refurbishment service",
+     "quantity": 5,
+     "unit_price": 4108.32,
+     "amount": 20541.6
+    },
+    {
+     "item_code": "AIS-AMCM",
+     "description": "IT support AMC - monthly fee (50 seats)",
+     "quantity": 4,
+     "unit_price": 64791,
+     "amount": 259164
+    },
+    {
+     "item_code": "AIS-NETA",
+     "description": "Network audit (per site)",
+     "quantity": 3,
+     "unit_price": 32632,
+     "amount": 97896
+    }
+   ],
+   "extra_charges": [],
+   "subtotal": 377601.6,
+   "tax_rate": 18.0,
+   "tax_amount": 67968.29,
+   "total": 445569.89,
+   "amount_in_words": null,
+   "prices_include_tax": false,
+   "bank": {
+    "account_holder": "Amrit IT Services Pvt Ltd",
+    "account_number": "47222716118644",
+    "ifsc": "KKBK0370963",
+    "swift": "KKBKINBB",
+    "bank_name": "Kotak Mahindra Bank"
+   }
+  },
+  "truth": {
+   "subtotal": 377601.6,
+   "tax_amount": 67968.29,
+   "total": 445569.89,
+   "vendor_id": "T01",
+   "po_id": "PO-50244",
+   "invoice_number": "1441"
+  },
+  "preconditions": [],
+  "damage": {},
+  "note": "",
+  "extra": {},
+  "original": null
+ },
+ "ok": true,
+ "decision": "APPROVED",
+ "reason": "All checks passed: duplicates (D1), bank (D2), 3-way match (D3) and data quality (D4). Work completed automatically: D4.1, D4.6.",
+ "kind": "STRAIGHT_THROUGH",
+ "rules": [],
+ "ext": {
+  "document_type": "invoice",
+  "vendor_name": "Amrit IT Services Pvt Ltd",
+  "vendor_tax_id": "29APGCF2827V1ZU",
+  "vendor_address": "136, Udyog Vihar Phase IV, Bengaluru 703823, Karnataka",
+  "invoice_number": "1441",
+  "invoice_date": "2026-12-15",
+  "due_date": "2027-01-14",
+  "payment_terms": "Net 30",
+  "po_number": "PO-50244",
+  "currency": "INR",
+  "billing_period": "Nov 2026",
+  "line_items": [
+   {
+    "item_code": "AIS-LAPR",
+    "description": "Laptop refurbishment service",
+    "quantity": 5.0,
+    "unit_price": 4108.32,
+    "amount": 20541.6,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "AIS-AMCM",
+    "description": "IT support AMC monthly fee (50 seats)",
+    "quantity": 4.0,
+    "unit_price": 64791.0,
+    "amount": 259164.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "AIS-NETA",
+    "description": "Network audit (per site)",
+    "quantity": 3.0,
+    "unit_price": 32632.0,
+    "amount": 97896.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 377601.6,
+  "tax_rate": null,
+  "tax_amount": 67968.29,
+  "tax_breakdown": [
+   {
+    "rate": 9.0,
+    "taxable": 377601.6,
+    "tax": 33984.14
+   },
+   {
+    "rate": 9.0,
+    "taxable": 377601.6,
+    "tax": 33984.15
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 445569.89,
+  "amount_in_words": null,
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Amrit IT Services Pvt Ltd",
+   "account_number": "47222716118644",
+   "ifsc": "KKBK0370963",
+   "swift": "KKBKINBB",
+   "bank_name": "Kotak Mahindra Bank"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "ext_read": {
+  "document_type": "invoice",
+  "vendor_name": "Amrit IT Services Pvt Ltd",
+  "vendor_tax_id": "29APGCF2827V1ZU",
+  "vendor_address": "136, Udyog Vihar Phase IV, Bengaluru 703823, Karnataka",
+  "invoice_number": "1441",
+  "invoice_date": "2026-12-15",
+  "due_date": null,
+  "payment_terms": "Net 30",
+  "po_number": "PO-50244",
+  "currency": "INR",
+  "billing_period": "Nov 2026",
+  "line_items": [
+   {
+    "item_code": "AIS-LAPR",
+    "description": "Laptop refurbishment service",
+    "quantity": 5.0,
+    "unit_price": 4108.32,
+    "amount": 20541.6,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "AIS-AMCM",
+    "description": "IT support AMC monthly fee (50 seats)",
+    "quantity": 4.0,
+    "unit_price": 64791.0,
+    "amount": 259164.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "AIS-NETA",
+    "description": "Network audit (per site)",
+    "quantity": 3.0,
+    "unit_price": 32632.0,
+    "amount": 97896.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 377601.6,
+  "tax_rate": null,
+  "tax_amount": 67968.29,
+  "tax_breakdown": [
+   {
+    "rate": 9.0,
+    "taxable": 377601.6,
+    "tax": 33984.14
+   },
+   {
+    "rate": 9.0,
+    "taxable": 377601.6,
+    "tax": 33984.15
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 445569.89,
+  "amount_in_words": null,
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Amrit IT Services Pvt Ltd",
+   "account_number": "47222716118644",
+   "ifsc": "KKBK0370963",
+   "swift": "KKBKINBB",
+   "bank_name": "Kotak Mahindra Bank"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "fills": [
+  {
+   "field": "due_date",
+   "value": "2027-01-14",
+   "source": "terms",
+   "how": "invoice date + 'Net 30'"
+  }
+ ],
+ "corrections": [],
+ "missing": [],
+ "timings": {
+  "intake": 4.3,
+  "read": 9371.8,
+  "extract": 27959.6,
+  "verify": 14.0,
+  "match": 7.6,
+  "D0": 1.1,
+  "D1": 5.5,
+  "D2": 2.6,
+  "D3": 0.9,
+  "D4": 1.1,
+  "decide": 0.9,
+  "resolve": 17.3,
+  "total": 37464.1,
+  "complete": 37464.1
+ },
+ "cost_usd": 0.0009197000000000001,
+ "cached": false,
+ "readers": {
+  "ocr": {
+   "ok": true,
+   "model": "gemini:gemini-3.5-flash-lite",
+   "ms": 2426,
+   "cached": false,
+   "error": null,
+   "tried": [
+    {
+     "model": "groq:openai/gpt-oss-120b",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: groq:openai/gpt-oss-120b rate-limited until 20:09"
+    },
+    {
+     "model": "gemini:gemini-3.1-flash-lite",
+     "ok": false,
+     "ms": 25526,
+     "cached": false,
+     "error": "InstructorRetryException: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}"
+    },
+    {
+     "model": "gemini:gemini-3.5-flash-lite",
+     "ok": true,
+     "ms": 2426,
+     "cached": false,
+     "error": null
+    }
+   ],
+   "engine": "doctr"
+  },
+  "vision": {
+   "ok": true,
+   "model": "gemini:gemini-3.1-flash-lite",
+   "ms": 4756,
+   "cached": false,
+   "error": null,
+   "tried": [
+    {
+     "model": "gemini:gemini-3.5-flash",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: gemini:gemini-3.5-flash rate-limited until 20:29"
+    },
+    {
+     "model": "gemini:gemini-3.1-flash-lite",
+     "ok": true,
+     "ms": 4756,
+     "cached": false,
+     "error": null
+    }
+   ],
+   "engine": null
+  }
+ },
+ "quality": {
+  "kind": "scan",
+  "rotation": 0,
+  "skew": 0.5,
+  "perspective": false,
+  "blur": 611.4,
+  "usable": true,
+  "pages": 1,
+  "ocr_engine": "doctr",
+  "ocr_conf": 0.997
+ },
+ "vendor_id": "T01",
+ "po_id": "PO-50244",
+ "po_source": "invoice",
+ "internal_ref": null,
+ "payable": 445569.88999999996,
+ "children": null,
+ "audit": [
+  {
+   "event": "intake",
+   "data": "{\"filename\": \"test-128-d3neg-approved-amendment.jpg\", \"sha256\": \"3be1bba3a15de976c7b07ea417b7086894db188243f5c3e26d3983a11e65075f\", \"sender\": \"accounts@amrititservices.co.in\", \"bytes\": 280801}"
+  },
+  {
+   "event": "decision",
+   "data": "{\"decision\": \"APPROVED\", \"reason\": \"All checks passed: duplicates (D1), bank (D2), 3-way match (D3) and data quality (D4). Work completed automatically: D4.1, D4.6.\", \"failed\": []}"
+  },
+  {
+   "event": "resolved",
+   "data": "{\"decision\": \"APPROVED\", \"payments\": [\"PAY-00001\"], \"notifications\": [], \"tasks\": []}"
+  }
+ ],
+ "notifications": [],
+ "tasks": [],
+ "wall_s": 37.47
+}

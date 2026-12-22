@@ -1,0 +1,1533 @@
+{
+ "case_id": "demo-002-happy-multipage50",
+ "split": "demo",
+ "gt": {
+  "case_id": "demo-002-happy-multipage50",
+  "split": "demo",
+  "scenario": "happy-multipage50",
+  "template": "gst_tax",
+  "template_seen": true,
+  "format": "scan300",
+  "file": "demo-002-happy-multipage50.pdf",
+  "file_type": "pdf",
+  "currency": "INR",
+  "vendor_id": "M02",
+  "sender_email": "accounts@garudafastenerstraders.co.in",
+  "defences": [],
+  "defects": [],
+  "hard_negative": false,
+  "expected": {
+   "decision": "APPROVED",
+   "doc_type": "invoice",
+   "rule_ids": [],
+   "autofills": [],
+   "corrections": [],
+   "vendor_request": [],
+   "children": [],
+   "payable": null
+  },
+  "fields": {
+   "document_type": "invoice",
+   "vendor_name": "Garuda Fasteners Traders",
+   "vendor_tax_id": "29GWZCY3029C1ZF",
+   "invoice_number": "GFT/26-27/1725",
+   "invoice_date": "2026-12-16",
+   "due_date": null,
+   "payment_terms": "Net 45",
+   "po_number": "PO-90004",
+   "currency": "INR",
+   "billing_period": null,
+   "line_items": [
+    {
+     "item_code": "GFT-AN10-01",
+     "description": "Anchor fastener 10 mm (pack of 50) - lot 1",
+     "quantity": 10.0,
+     "unit_price": 2193,
+     "amount": 21930.0
+    },
+    {
+     "item_code": "GFT-SS08-01",
+     "description": "Socket head cap screw M8 x 30 (box of 100) - lot 1",
+     "quantity": 2.0,
+     "unit_price": 836,
+     "amount": 1672.0
+    },
+    {
+     "item_code": "GFT-TR10-01",
+     "description": "Threaded rod M10 x 1 m - lot 1",
+     "quantity": 2.0,
+     "unit_price": 206,
+     "amount": 412.0
+    },
+    {
+     "item_code": "GFT-NT12-01",
+     "description": "Hex nut M12 grade 8 (box of 100) - lot 1",
+     "quantity": 2.0,
+     "unit_price": 691,
+     "amount": 1382.0
+    },
+    {
+     "item_code": "GFT-WS12-01",
+     "description": "Flat washer 12 mm (box of 200) - lot 1",
+     "quantity": 4.0,
+     "unit_price": 371,
+     "amount": 1484.0
+    },
+    {
+     "item_code": "GFT-HB12-01",
+     "description": "Hex bolt M12 x 50 zinc plated (box of 100) - lot 1",
+     "quantity": 2.0,
+     "unit_price": 1571,
+     "amount": 3142.0
+    },
+    {
+     "item_code": "GFT-AN10-02",
+     "description": "Anchor fastener 10 mm (pack of 50) - lot 2",
+     "quantity": 3.0,
+     "unit_price": 2193,
+     "amount": 6579.0
+    },
+    {
+     "item_code": "GFT-SS08-02",
+     "description": "Socket head cap screw M8 x 30 (box of 100) - lot 2",
+     "quantity": 5.0,
+     "unit_price": 836,
+     "amount": 4180.0
+    },
+    {
+     "item_code": "GFT-TR10-02",
+     "description": "Threaded rod M10 x 1 m - lot 2",
+     "quantity": 2.0,
+     "unit_price": 206,
+     "amount": 412.0
+    },
+    {
+     "item_code": "GFT-NT12-02",
+     "description": "Hex nut M12 grade 8 (box of 100) - lot 2",
+     "quantity": 4.0,
+     "unit_price": 691,
+     "amount": 2764.0
+    },
+    {
+     "item_code": "GFT-WS12-02",
+     "description": "Flat washer 12 mm (box of 200) - lot 2",
+     "quantity": 3.0,
+     "unit_price": 371,
+     "amount": 1113.0
+    },
+    {
+     "item_code": "GFT-HB12-02",
+     "description": "Hex bolt M12 x 50 zinc plated (box of 100) - lot 2",
+     "quantity": 10.0,
+     "unit_price": 1571,
+     "amount": 15710.0
+    },
+    {
+     "item_code": "GFT-AN10-03",
+     "description": "Anchor fastener 10 mm (pack of 50) - lot 3",
+     "quantity": 3.0,
+     "unit_price": 2193,
+     "amount": 6579.0
+    },
+    {
+     "item_code": "GFT-SS08-03",
+     "description": "Socket head cap screw M8 x 30 (box of 100) - lot 3",
+     "quantity": 3.0,
+     "unit_price": 836,
+     "amount": 2508.0
+    },
+    {
+     "item_code": "GFT-TR10-03",
+     "description": "Threaded rod M10 x 1 m - lot 3",
+     "quantity": 2.0,
+     "unit_price": 206,
+     "amount": 412.0
+    },
+    {
+     "item_code": "GFT-NT12-03",
+     "description": "Hex nut M12 grade 8 (box of 100) - lot 3",
+     "quantity": 2.0,
+     "unit_price": 691,
+     "amount": 1382.0
+    },
+    {
+     "item_code": "GFT-WS12-03",
+     "description": "Flat washer 12 mm (box of 200) - lot 3",
+     "quantity": 4.0,
+     "unit_price": 371,
+     "amount": 1484.0
+    },
+    {
+     "item_code": "GFT-HB12-03",
+     "description": "Hex bolt M12 x 50 zinc plated (box of 100) - lot 3",
+     "quantity": 3.0,
+     "unit_price": 1571,
+     "amount": 4713.0
+    },
+    {
+     "item_code": "GFT-AN10-04",
+     "description": "Anchor fastener 10 mm (pack of 50) - lot 4",
+     "quantity": 2.0,
+     "unit_price": 2193,
+     "amount": 4386.0
+    },
+    {
+     "item_code": "GFT-SS08-04",
+     "description": "Socket head cap screw M8 x 30 (box of 100) - lot 4",
+     "quantity": 2.0,
+     "unit_price": 836,
+     "amount": 1672.0
+    },
+    {
+     "item_code": "GFT-TR10-04",
+     "description": "Threaded rod M10 x 1 m - lot 4",
+     "quantity": 5.0,
+     "unit_price": 206,
+     "amount": 1030.0
+    },
+    {
+     "item_code": "GFT-NT12-04",
+     "description": "Hex nut M12 grade 8 (box of 100) - lot 4",
+     "quantity": 5.0,
+     "unit_price": 691,
+     "amount": 3455.0
+    },
+    {
+     "item_code": "GFT-WS12-04",
+     "description": "Flat washer 12 mm (box of 200) - lot 4",
+     "quantity": 4.0,
+     "unit_price": 371,
+     "amount": 1484.0
+    },
+    {
+     "item_code": "GFT-HB12-04",
+     "description": "Hex bolt M12 x 50 zinc plated (box of 100) - lot 4",
+     "quantity": 10.0,
+     "unit_price": 1571,
+     "amount": 15710.0
+    },
+    {
+     "item_code": "GFT-AN10-05",
+     "description": "Anchor fastener 10 mm (pack of 50) - lot 5",
+     "quantity": 4.0,
+     "unit_price": 2193,
+     "amount": 8772.0
+    },
+    {
+     "item_code": "GFT-SS08-05",
+     "description": "Socket head cap screw M8 x 30 (box of 100) - lot 5",
+     "quantity": 3.0,
+     "unit_price": 836,
+     "amount": 2508.0
+    },
+    {
+     "item_code": "GFT-TR10-05",
+     "description": "Threaded rod M10 x 1 m - lot 5",
+     "quantity": 3.0,
+     "unit_price": 206,
+     "amount": 618.0
+    },
+    {
+     "item_code": "GFT-NT12-05",
+     "description": "Hex nut M12 grade 8 (box of 100) - lot 5",
+     "quantity": 2.0,
+     "unit_price": 691,
+     "amount": 1382.0
+    },
+    {
+     "item_code": "GFT-WS12-05",
+     "description": "Flat washer 12 mm (box of 200) - lot 5",
+     "quantity": 5.0,
+     "unit_price": 371,
+     "amount": 1855.0
+    },
+    {
+     "item_code": "GFT-HB12-05",
+     "description": "Hex bolt M12 x 50 zinc plated (box of 100) - lot 5",
+     "quantity": 2.0,
+     "unit_price": 1571,
+     "amount": 3142.0
+    },
+    {
+     "item_code": "GFT-AN10-06",
+     "description": "Anchor fastener 10 mm (pack of 50) - lot 6",
+     "quantity": 3.0,
+     "unit_price": 2193,
+     "amount": 6579.0
+    },
+    {
+     "item_code": "GFT-SS08-06",
+     "description": "Socket head cap screw M8 x 30 (box of 100) - lot 6",
+     "quantity": 3.0,
+     "unit_price": 836,
+     "amount": 2508.0
+    },
+    {
+     "item_code": "GFT-TR10-06",
+     "description": "Threaded rod M10 x 1 m - lot 6",
+     "quantity": 4.0,
+     "unit_price": 206,
+     "amount": 824.0
+    },
+    {
+     "item_code": "GFT-NT12-06",
+     "description": "Hex nut M12 grade 8 (box of 100) - lot 6",
+     "quantity": 3.0,
+     "unit_price": 691,
+     "amount": 2073.0
+    },
+    {
+     "item_code": "GFT-WS12-06",
+     "description": "Flat washer 12 mm (box of 200) - lot 6",
+     "quantity": 2.0,
+     "unit_price": 371,
+     "amount": 742.0
+    },
+    {
+     "item_code": "GFT-HB12-06",
+     "description": "Hex bolt M12 x 50 zinc plated (box of 100) - lot 6",
+     "quantity": 3.0,
+     "unit_price": 1571,
+     "amount": 4713.0
+    },
+    {
+     "item_code": "GFT-AN10-07",
+     "description": "Anchor fastener 10 mm (pack of 50) - lot 7",
+     "quantity": 3.0,
+     "unit_price": 2193,
+     "amount": 6579.0
+    },
+    {
+     "item_code": "GFT-SS08-07",
+     "description": "Socket head cap screw M8 x 30 (box of 100) - lot 7",
+     "quantity": 5.0,
+     "unit_price": 836,
+     "amount": 4180.0
+    },
+    {
+     "item_code": "GFT-TR10-07",
+     "description": "Threaded rod M10 x 1 m - lot 7",
+     "quantity": 2.0,
+     "unit_price": 206,
+     "amount": 412.0
+    },
+    {
+     "item_code": "GFT-NT12-07",
+     "description": "Hex nut M12 grade 8 (box of 100) - lot 7",
+     "quantity": 5.0,
+     "unit_price": 691,
+     "amount": 3455.0
+    },
+    {
+     "item_code": "GFT-WS12-07",
+     "description": "Flat washer 12 mm (box of 200) - lot 7",
+     "quantity": 2.0,
+     "unit_price": 371,
+     "amount": 742.0
+    },
+    {
+     "item_code": "GFT-HB12-07",
+     "description": "Hex bolt M12 x 50 zinc plated (box of 100) - lot 7",
+     "quantity": 10.0,
+     "unit_price": 1571,
+     "amount": 15710.0
+    },
+    {
+     "item_code": "GFT-AN10-08",
+     "description": "Anchor fastener 10 mm (pack of 50) - lot 8",
+     "quantity": 5.0,
+     "unit_price": 2193,
+     "amount": 10965.0
+    },
+    {
+     "item_code": "GFT-SS08-08",
+     "description": "Socket head cap screw M8 x 30 (box of 100) - lot 8",
+     "quantity": 3.0,
+     "unit_price": 836,
+     "amount": 2508.0
+    },
+    {
+     "item_code": "GFT-TR10-08",
+     "description": "Threaded rod M10 x 1 m - lot 8",
+     "quantity": 4.0,
+     "unit_price": 206,
+     "amount": 824.0
+    },
+    {
+     "item_code": "GFT-NT12-08",
+     "description": "Hex nut M12 grade 8 (box of 100) - lot 8",
+     "quantity": 4.0,
+     "unit_price": 691,
+     "amount": 2764.0
+    },
+    {
+     "item_code": "GFT-WS12-08",
+     "description": "Flat washer 12 mm (box of 200) - lot 8",
+     "quantity": 4.0,
+     "unit_price": 371,
+     "amount": 1484.0
+    },
+    {
+     "item_code": "GFT-HB12-08",
+     "description": "Hex bolt M12 x 50 zinc plated (box of 100) - lot 8",
+     "quantity": 4.0,
+     "unit_price": 1571,
+     "amount": 6284.0
+    },
+    {
+     "item_code": "GFT-AN10-09",
+     "description": "Anchor fastener 10 mm (pack of 50) - lot 9",
+     "quantity": 10.0,
+     "unit_price": 2193,
+     "amount": 21930.0
+    },
+    {
+     "item_code": "GFT-SS08-09",
+     "description": "Socket head cap screw M8 x 30 (box of 100) - lot 9",
+     "quantity": 4.0,
+     "unit_price": 836,
+     "amount": 3344.0
+    },
+    {
+     "item_code": "GFT-TR10-09",
+     "description": "Threaded rod M10 x 1 m - lot 9",
+     "quantity": 3.0,
+     "unit_price": 206,
+     "amount": 618.0
+    },
+    {
+     "item_code": "GFT-NT12-09",
+     "description": "Hex nut M12 grade 8 (box of 100) - lot 9",
+     "quantity": 2.0,
+     "unit_price": 691,
+     "amount": 1382.0
+    }
+   ],
+   "extra_charges": [],
+   "subtotal": 224492.0,
+   "tax_rate": 18.0,
+   "tax_amount": 40408.56,
+   "total": 264900.56,
+   "amount_in_words": "Rupees Two Lakh Sixty-Four Thousand Nine Hundred and Fifty-Six Paise Only",
+   "prices_include_tax": false,
+   "bank": {
+    "account_holder": "Garuda Fasteners Traders",
+    "account_number": "57798838032095",
+    "ifsc": "HDFC0388782",
+    "swift": "HDFCINBB",
+    "bank_name": "HDFC Bank"
+   }
+  },
+  "truth": {
+   "subtotal": 224492.0,
+   "tax_amount": 40408.56,
+   "total": 264900.56,
+   "vendor_id": "M02",
+   "po_id": "PO-90004",
+   "invoice_number": "GFT/26-27/1725"
+  },
+  "preconditions": [],
+  "damage": {},
+  "note": "multipage50",
+  "extra": {},
+  "original": null
+ },
+ "ok": true,
+ "decision": "APPROVED",
+ "reason": "All checks passed: duplicates (D1), bank (D2), 3-way match (D3) and data quality (D4). Work completed automatically: D4.1, D4.6. Signals noted (not blocking): D2.6 amount z-score 29.2 vs vendor history.",
+ "kind": "STRAIGHT_THROUGH",
+ "rules": [
+  {
+   "rule_id": "D2.6",
+   "defence": "D2",
+   "name": "Behaviour",
+   "passed": false,
+   "severity": "signal",
+   "message": "amount z-score 29.2 vs vendor history.",
+   "evidence": {
+    "z_score": 29.16,
+    "history": 9,
+    "signals": [
+     "amount z-score 29.2 vs vendor history"
+    ],
+    "verified_change": false
+   },
+   "weight": 0.15,
+   "na": false
+  }
+ ],
+ "ext": {
+  "document_type": "invoice",
+  "vendor_name": "Garuda Fasteners Traders",
+  "vendor_tax_id": "29GWZCY3029C1ZF",
+  "vendor_address": "39, GIDC Estate, Bengaluru 235466, Karnataka",
+  "invoice_number": "GFT/26-27/1725",
+  "invoice_date": "2026-12-16",
+  "due_date": "2027-01-30",
+  "payment_terms": "Net 45",
+  "po_number": "PO-90004",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "GFT-AN10-01",
+    "description": "Anchor fastener 10 mm (pack of 50) lot 1",
+    "quantity": 10.0,
+    "unit_price": 2193.0,
+    "amount": 21930.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "GFT-SS08-01",
+    "description": "Socket head cap screw M8 X 30 (box of 100) lot 1",
+    "quantity": 2.0,
+    "unit_price": 836.0,
+    "amount": 1672.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "GFT-TR10-01",
+    "description": "Threaded rod M10 x 1 m lot 1",
+    "quantity": 2.0,
+    "unit_price": 206.0,
+    "amount": 412.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "GFT-NT12-01",
+    "description": "Hex nut M12 grade 8 (box of 100) lot 1",
+    "quantity": 2.0,
+    "unit_price": 691.0,
+    "amount": 1382.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "GFT-WS12-01",
+    "description": "Flat washer 12 mm (box of 200) lot 1",
+    "quantity": 4.0,
+    "unit_price": 371.0,
+    "amount": 1484.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "GFT-HB12-01",
+    "description": "Hex bolt M12: X. 50 zinc plated (box of 100) lot 1",
+    "quantity": 2.0,
+    "unit_price": 1571.0,
+    "amount": 3142.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "GFT-AN10-02",
+    "description": "Anchor fastener 10 mm (pack of 50) lot 2",
+    "quantity": 3.0,
+    "unit_price": 2193.0,
+    "amount": 6579.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "GFT-SS08-02",
+    "description": "Socket head caps screw M8 X 30 (box of 100) lot 2",
+    "quantity": 5.0,
+    "unit_price": 836.0,
+    "amount": 4180.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "GFT-TR10-02",
+    "description": "Threaded rod M10 X 1 m lot 2",
+    "quantity": 2.0,
+    "unit_price": 206.0,
+    "amount": 412.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "GFT-NT12-02",
+    "description": "Hex nut M12 grade 8 (box of 100) lot 2",
+    "quantity": 4.0,
+    "unit_price": 691.0,
+    "amount": 2764.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "GFT-WS12-02",
+    "description": "Flat washer 12 mm (box of 200) lot 2",
+    "quantity": 3.0,
+    "unit_price": 371.0,
+    "amount": 1113.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "GFT-HB12-02",
+    "description": "Hex bolt M12, x 50 zinc plated (box of 100) - lot 2",
+    "quantity": 10.0,
+    "unit_price": 1571.0,
+    "amount": 15710.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "GFT-AN10-03",
+    "description": "Anchor fastener 10 mm (pack of 50) lot 3",
+    "quantity": 3.0,
+    "unit_price": 2193.0,
+    "amount": 6579.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "GFT-SS08-03",
+    "description": "Socket head cap screw M8 X 30 (box of 100) lot 3",
+    "quantity": 3.0,
+    "unit_price": 836.0,
+    "amount": 2508.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "GFT-TR10-03",
+    "description": "Threaded rod M10x1m-lot 3",
+    "quantity": 2.0,
+    "unit_price": 206.0,
+    "amount": 412.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "GFT-NT12-03",
+    "description": "Hex nut M12 grade 8 (box of 100) lot 3",
+    "quantity": 2.0,
+    "unit_price": 691.0,
+    "amount": 1382.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "GFT-WS12-03",
+    "description": "Flat washer 12 mm (box of 200) lot 3",
+    "quantity": 4.0,
+    "unit_price": 371.0,
+    "amount": 1484.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "GFT-HB12-03",
+    "description": "Hex bolt M12 X 50 zinc plated (box of 100) lot 3",
+    "quantity": 3.0,
+    "unit_price": 1571.0,
+    "amount": 4713.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "GFT-AN10-04",
+    "description": "Anchor fastener 10 mm (pack of 50) lot 4",
+    "quantity": 2.0,
+    "unit_price": 2193.0,
+    "amount": 4386.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "GFT-SS08-04",
+    "description": "Socket head cap: screw M8 X 30 (box of 100) lot 4",
+    "quantity": 2.0,
+    "unit_price": 836.0,
+    "amount": 1672.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "GFT-TR10-04",
+    "description": "Threaded rod M10 x1 m- lot 4",
+    "quantity": 5.0,
+    "unit_price": 206.0,
+    "amount": 1030.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "GFT-NT12-04",
+    "description": "Hex nut M12 grade 8 (box of 100) lot 4",
+    "quantity": 5.0,
+    "unit_price": 691.0,
+    "amount": 3455.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "GFT-WS12-04",
+    "description": "Flat washer 12 mm (box of 200) lot 4",
+    "quantity": 4.0,
+    "unit_price": 371.0,
+    "amount": 1484.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "GFT-HB12-04",
+    "description": "Hex bolt M12: x 50 zinc plated (box of 100) lot 4",
+    "quantity": 10.0,
+    "unit_price": 1571.0,
+    "amount": 15710.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "GFT-AN10-05",
+    "description": "Anchor fastener 10 mm (pack of 50) lot 5",
+    "quantity": 4.0,
+    "unit_price": 2193.0,
+    "amount": 8772.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "GFT-SS08-05",
+    "description": "Socket head cap screw M8 x 30 (box of 100) lot 5",
+    "quantity": 3.0,
+    "unit_price": 836.0,
+    "amount": 2508.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "GFT-TR10-05",
+    "description": "Threaded rod M10 x1 m- lot: 5",
+    "quantity": 3.0,
+    "unit_price": 206.0,
+    "amount": 618.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "GFT-NT12-05",
+    "description": "Hex nut M12 grade 8 (box of 100) lot 5",
+    "quantity": 2.0,
+    "unit_price": 691.0,
+    "amount": 1382.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "GFT-WS12-05",
+    "description": "Flat washer 12 mm (box of 200) lot 5",
+    "quantity": 5.0,
+    "unit_price": 371.0,
+    "amount": 1855.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "GFT-HB12-05",
+    "description": "Hex bolt M12: x 50 zinc plated (box of 100) lot 5",
+    "quantity": 2.0,
+    "unit_price": 1571.0,
+    "amount": 3142.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "GFT-AN10-06",
+    "description": "Anchor fastener 10 mm (pack of 50) lot 6",
+    "quantity": 3.0,
+    "unit_price": 2193.0,
+    "amount": 6579.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "GFT-SS08-06",
+    "description": "Socket head cap screw M8 x 30 (box of 100) lot 6",
+    "quantity": 3.0,
+    "unit_price": 836.0,
+    "amount": 2508.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "GFT-TR10-06",
+    "description": "Threaded rod M10 X 1 m- lot 6",
+    "quantity": 4.0,
+    "unit_price": 206.0,
+    "amount": 824.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "GFT-NT12-06",
+    "description": "Hex nut M12 grade 8 (box of 100) lot 6",
+    "quantity": 3.0,
+    "unit_price": 691.0,
+    "amount": 2073.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "GFT-WS12-06",
+    "description": "Flat washer 12 mm (box of 200) lot 6",
+    "quantity": 2.0,
+    "unit_price": 371.0,
+    "amount": 742.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "GFT-HB12-06",
+    "description": "Hex bolt M12x 50 zinc plated (box of 100) lot 6",
+    "quantity": 3.0,
+    "unit_price": 1571.0,
+    "amount": 4713.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "GFT-AN10-07",
+    "description": "Anchor fastener 101 mm (pack of 50) lot 7",
+    "quantity": 3.0,
+    "unit_price": 2193.0,
+    "amount": 6579.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "GFT-SS08-07",
+    "description": "Socket head cap screw M8 X 30 (box of 100) lot 7",
+    "quantity": 5.0,
+    "unit_price": 836.0,
+    "amount": 4180.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "GFT-TR10-07",
+    "description": "Threaded rod M10 x 1 m lot 7",
+    "quantity": 2.0,
+    "unit_price": 206.0,
+    "amount": 412.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "GFT-NT12-07",
+    "description": "Hex nut M12 grade 8 (box of 100) lot 7",
+    "quantity": 5.0,
+    "unit_price": 691.0,
+    "amount": 3455.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "GFT-WS12-07",
+    "description": "Flat washer 12: mm (box of 200) - lot 7",
+    "quantity": 2.0,
+    "unit_price": 371.0,
+    "amount": 742.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "GFT-HB12-07",
+    "description": "Hex bolt M12x 50 zinc plated (box of 100) lot 7",
+    "quantity": 10.0,
+    "unit_price": 1571.0,
+    "amount": 15710.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "GFT-AN10-08",
+    "description": "Anchor fastener 10 mm (pack of 50) lot 8",
+    "quantity": 5.0,
+    "unit_price": 2193.0,
+    "amount": 10965.0,
+    "quantity_printed": false
+   },
+   {
+    "item_code": "GFT-SS08-08",
+    "description": "Sockethead cap screw M8 x 30 (box of 100) -lot 8",
+    "quantity": 3.0,
+    "unit_price": 836.0,
+    "amount": 2508.0,
+    "quantity_printed": false
+   },
+   {
+    "item_code": "GFT-TR10-08",
+    "description": "Threaded rod M10 X 1m- lot 8",
+    "quantity": 4.0,
+    "unit_price": 206.0,
+    "amount": 824.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "GFT-NT12-08",
+    "description": "Hex nut M12 grade 8 (box of 100) lot 8",
+    "quantity": 4.0,
+    "unit_price": 691.0,
+    "amount": 2764.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "GFT-WS12-08",
+    "description": "Flat washer 12 mm (box of 200) lot8,",
+    "quantity": 4.0,
+    "unit_price": 371.0,
+    "amount": 1484.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "GFT-HB12-08.",
+    "description": "Hex bolt M12x 50: zinc plated (box of 100) lot 8",
+    "quantity": 4.0,
+    "unit_price": 1571.0,
+    "amount": 6284.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "GFT-AN10-09",
+    "description": "Anchor fastener 10 mm (pack of 50) lot 9",
+    "quantity": 10.0,
+    "unit_price": 2193.0,
+    "amount": 21930.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "GFT-SS08-09",
+    "description": "Socket head cap.screw M8 X 30 (box of100) lot 9",
+    "quantity": 4.0,
+    "unit_price": 836.0,
+    "amount": 3344.0,
+    "quantity_printed": false
+   },
+   {
+    "item_code": "GFT-TR10-09",
+    "description": "Threaded rodM10x1m-) lot 9",
+    "quantity": 3.0,
+    "unit_price": 206.0,
+    "amount": 618.0,
+    "quantity_printed": false
+   },
+   {
+    "item_code": "GFT-NT12-09",
+    "description": "Hex nut M12 grade 8 (box of100)- lot 9.",
+    "quantity": 2.0,
+    "unit_price": 691.0,
+    "amount": 1382.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 224492.0,
+  "tax_rate": null,
+  "tax_amount": 40408.56,
+  "tax_breakdown": [
+   {
+    "rate": 9.0,
+    "taxable": null,
+    "tax": 20204.28
+   },
+   {
+    "rate": 9.0,
+    "taxable": null,
+    "tax": 20204.28
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 264900.56,
+  "amount_in_words": "Rupees Two Lakh Sixty-Four Thousand Nine Hundred and Fifty-Six Paise Only",
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Garuda Fasteners' Traders",
+   "account_number": "57798838032095",
+   "ifsc": "HDFC0388782",
+   "swift": "HDFCINBB",
+   "bank_name": "HDFC Bank"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 0.95,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "ext_read": {
+  "document_type": "invoice",
+  "vendor_name": "Garuda Fasteners Traders",
+  "vendor_tax_id": "29GWZCY3029C1ZF",
+  "vendor_address": "39, GIDC Estate, Bengaluru 235466, Karnataka",
+  "invoice_number": "GFT/26-27/1725",
+  "invoice_date": "2026-12-16",
+  "due_date": null,
+  "payment_terms": "Net 45",
+  "po_number": "PO-90004",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "GFT-AN10-01",
+    "description": "Anchor fastener 10 mm (pack of 50) lot 1",
+    "quantity": 10.0,
+    "unit_price": 2193.0,
+    "amount": 21930.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "GFT-SS08-01",
+    "description": "Socket head cap screw M8 X 30 (box of 100) lot 1",
+    "quantity": 2.0,
+    "unit_price": 836.0,
+    "amount": 1672.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "GFT-TR10-01",
+    "description": "Threaded rod M10 x 1 m lot 1",
+    "quantity": 2.0,
+    "unit_price": 206.0,
+    "amount": 412.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "GFT-NT12-01",
+    "description": "Hex nut M12 grade 8 (box of 100) lot 1",
+    "quantity": 2.0,
+    "unit_price": 691.0,
+    "amount": 1382.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "GFT-WS12-01",
+    "description": "Flat washer 12 mm (box of 200) lot 1",
+    "quantity": 4.0,
+    "unit_price": 371.0,
+    "amount": 1484.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "GFT-HB12-01",
+    "description": "Hex bolt M12: X. 50 zinc plated (box of 100) lot 1",
+    "quantity": 2.0,
+    "unit_price": 1571.0,
+    "amount": 3142.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "GFT-AN10-02",
+    "description": "Anchor fastener 10 mm (pack of 50) lot 2",
+    "quantity": 3.0,
+    "unit_price": 2193.0,
+    "amount": 6579.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "GFT-SS08-02",
+    "description": "Socket head caps screw M8 X 30 (box of 100) lot 2",
+    "quantity": 5.0,
+    "unit_price": 836.0,
+    "amount": 4180.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "GFT-TR10-02",
+    "description": "Threaded rod M10 X 1 m lot 2",
+    "quantity": 2.0,
+    "unit_price": 206.0,
+    "amount": 412.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "GFT-NT12-02",
+    "description": "Hex nut M12 grade 8 (box of 100) lot 2",
+    "quantity": 4.0,
+    "unit_price": 691.0,
+    "amount": 2764.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "GFT-WS12-02",
+    "description": "Flat washer 12 mm (box of 200) lot 2",
+    "quantity": 3.0,
+    "unit_price": 371.0,
+    "amount": 1113.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "GFT-HB12-02",
+    "description": "Hex bolt M12, x 50 zinc plated (box of 100) - lot 2",
+    "quantity": 10.0,
+    "unit_price": 1571.0,
+    "amount": 15710.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "GFT-AN10-03",
+    "description": "Anchor fastener 10 mm (pack of 50) lot 3",
+    "quantity": 3.0,
+    "unit_price": 2193.0,
+    "amount": 6579.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "GFT-SS08-03",
+    "description": "Socket head cap screw M8 X 30 (box of 100) lot 3",
+    "quantity": 3.0,
+    "unit_price": 836.0,
+    "amount": 2508.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "GFT-TR10-03",
+    "description": "Threaded rod M10x1m-lot 3",
+    "quantity": 2.0,
+    "unit_price": 206.0,
+    "amount": 412.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "GFT-NT12-03",
+    "description": "Hex nut M12 grade 8 (box of 100) lot 3",
+    "quantity": 2.0,
+    "unit_price": 691.0,
+    "amount": 1382.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "GFT-WS12-03",
+    "description": "Flat washer 12 mm (box of 200) lot 3",
+    "quantity": 4.0,
+    "unit_price": 371.0,
+    "amount": 1484.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "GFT-HB12-03",
+    "description": "Hex bolt M12 X 50 zinc plated (box of 100) lot 3",
+    "quantity": 3.0,
+    "unit_price": 1571.0,
+    "amount": 4713.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "GFT-AN10-04",
+    "description": "Anchor fastener 10 mm (pack of 50) lot 4",
+    "quantity": 2.0,
+    "unit_price": 2193.0,
+    "amount": 4386.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "GFT-SS08-04",
+    "description": "Socket head cap: screw M8 X 30 (box of 100) lot 4",
+    "quantity": 2.0,
+    "unit_price": 836.0,
+    "amount": 1672.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "GFT-TR10-04",
+    "description": "Threaded rod M10 x1 m- lot 4",
+    "quantity": 5.0,
+    "unit_price": 206.0,
+    "amount": 1030.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "GFT-NT12-04",
+    "description": "Hex nut M12 grade 8 (box of 100) lot 4",
+    "quantity": 5.0,
+    "unit_price": 691.0,
+    "amount": 3455.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "GFT-WS12-04",
+    "description": "Flat washer 12 mm (box of 200) lot 4",
+    "quantity": 4.0,
+    "unit_price": 371.0,
+    "amount": 1484.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "GFT-HB12-04",
+    "description": "Hex bolt M12: x 50 zinc plated (box of 100) lot 4",
+    "quantity": 10.0,
+    "unit_price": 1571.0,
+    "amount": 15710.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "GFT-AN10-05",
+    "description": "Anchor fastener 10 mm (pack of 50) lot 5",
+    "quantity": 4.0,
+    "unit_price": 2193.0,
+    "amount": 8772.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "GFT-SS08-05",
+    "description": "Socket head cap screw M8 x 30 (box of 100) lot 5",
+    "quantity": 3.0,
+    "unit_price": 836.0,
+    "amount": 2508.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "GFT-TR10-05",
+    "description": "Threaded rod M10 x1 m- lot: 5",
+    "quantity": 3.0,
+    "unit_price": 206.0,
+    "amount": 618.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "GFT-NT12-05",
+    "description": "Hex nut M12 grade 8 (box of 100) lot 5",
+    "quantity": 2.0,
+    "unit_price": 691.0,
+    "amount": 1382.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "GFT-WS12-05",
+    "description": "Flat washer 12 mm (box of 200) lot 5",
+    "quantity": 5.0,
+    "unit_price": 371.0,
+    "amount": 1855.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "GFT-HB12-05",
+    "description": "Hex bolt M12: x 50 zinc plated (box of 100) lot 5",
+    "quantity": 2.0,
+    "unit_price": 1571.0,
+    "amount": 3142.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "GFT-AN10-06",
+    "description": "Anchor fastener 10 mm (pack of 50) lot 6",
+    "quantity": 3.0,
+    "unit_price": 2193.0,
+    "amount": 6579.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "GFT-SS08-06",
+    "description": "Socket head cap screw M8 x 30 (box of 100) lot 6",
+    "quantity": 3.0,
+    "unit_price": 836.0,
+    "amount": 2508.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "GFT-TR10-06",
+    "description": "Threaded rod M10 X 1 m- lot 6",
+    "quantity": 4.0,
+    "unit_price": 206.0,
+    "amount": 824.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "GFT-NT12-06",
+    "description": "Hex nut M12 grade 8 (box of 100) lot 6",
+    "quantity": 3.0,
+    "unit_price": 691.0,
+    "amount": 2073.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "GFT-WS12-06",
+    "description": "Flat washer 12 mm (box of 200) lot 6",
+    "quantity": 2.0,
+    "unit_price": 371.0,
+    "amount": 742.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "GFT-HB12-06",
+    "description": "Hex bolt M12x 50 zinc plated (box of 100) lot 6",
+    "quantity": 3.0,
+    "unit_price": 1571.0,
+    "amount": 4713.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "GFT-AN10-07",
+    "description": "Anchor fastener 101 mm (pack of 50) lot 7",
+    "quantity": 3.0,
+    "unit_price": 2193.0,
+    "amount": 6579.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "GFT-SS08-07",
+    "description": "Socket head cap screw M8 X 30 (box of 100) lot 7",
+    "quantity": 5.0,
+    "unit_price": 836.0,
+    "amount": 4180.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "GFT-TR10-07",
+    "description": "Threaded rod M10 x 1 m lot 7",
+    "quantity": 2.0,
+    "unit_price": 206.0,
+    "amount": 412.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "GFT-NT12-07",
+    "description": "Hex nut M12 grade 8 (box of 100) lot 7",
+    "quantity": 5.0,
+    "unit_price": 691.0,
+    "amount": 3455.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "GFT-WS12-07",
+    "description": "Flat washer 12: mm (box of 200) - lot 7",
+    "quantity": 2.0,
+    "unit_price": 371.0,
+    "amount": 742.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "GFT-HB12-07",
+    "description": "Hex bolt M12x 50 zinc plated (box of 100) lot 7",
+    "quantity": 10.0,
+    "unit_price": 1571.0,
+    "amount": 15710.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "GFT-AN10-08",
+    "description": "Anchor fastener 10 mm (pack of 50) lot 8",
+    "quantity": 5.0,
+    "unit_price": 2193.0,
+    "amount": 10965.0,
+    "quantity_printed": false
+   },
+   {
+    "item_code": "GFT-SS08-08",
+    "description": "Sockethead cap screw M8 x 30 (box of 100) -lot 8",
+    "quantity": 3.0,
+    "unit_price": 836.0,
+    "amount": 2508.0,
+    "quantity_printed": false
+   },
+   {
+    "item_code": "GFT-TR10-08",
+    "description": "Threaded rod M10 X 1m- lot 8",
+    "quantity": 4.0,
+    "unit_price": 206.0,
+    "amount": 824.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "GFT-NT12-08",
+    "description": "Hex nut M12 grade 8 (box of 100) lot 8",
+    "quantity": 4.0,
+    "unit_price": 691.0,
+    "amount": 2764.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "GFT-WS12-08",
+    "description": "Flat washer 12 mm (box of 200) lot8,",
+    "quantity": 4.0,
+    "unit_price": 371.0,
+    "amount": 1484.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "GFT-HB12-08.",
+    "description": "Hex bolt M12x 50: zinc plated (box of 100) lot 8",
+    "quantity": 4.0,
+    "unit_price": 1571.0,
+    "amount": 6284.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "GFT-AN10-09",
+    "description": "Anchor fastener 10 mm (pack of 50) lot 9",
+    "quantity": 10.0,
+    "unit_price": 2193.0,
+    "amount": 21930.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "GFT-SS08-09",
+    "description": "Socket head cap.screw M8 X 30 (box of100) lot 9",
+    "quantity": 4.0,
+    "unit_price": 836.0,
+    "amount": 3344.0,
+    "quantity_printed": false
+   },
+   {
+    "item_code": "GFT-TR10-09",
+    "description": "Threaded rodM10x1m-) lot 9",
+    "quantity": 3.0,
+    "unit_price": 206.0,
+    "amount": 618.0,
+    "quantity_printed": false
+   },
+   {
+    "item_code": "GFT-NT12-09",
+    "description": "Hex nut M12 grade 8 (box of100)- lot 9.",
+    "quantity": 2.0,
+    "unit_price": 691.0,
+    "amount": 1382.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 224492.0,
+  "tax_rate": null,
+  "tax_amount": 40408.56,
+  "tax_breakdown": [
+   {
+    "rate": 9.0,
+    "taxable": null,
+    "tax": 20204.28
+   },
+   {
+    "rate": 9.0,
+    "taxable": null,
+    "tax": 20204.28
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 264900.56,
+  "amount_in_words": "Rupees Two Lakh Sixty-Four Thousand Nine Hundred and Fifty-Six Paise Only",
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Garuda Fasteners' Traders",
+   "account_number": "57798838032095",
+   "ifsc": "HDFC0388782",
+   "swift": "HDFCINBB",
+   "bank_name": "HDFC Bank"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 0.95,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "fills": [
+  {
+   "field": "due_date",
+   "value": "2027-01-30",
+   "source": "terms",
+   "how": "invoice date + 'Net 45'"
+  },
+  {
+   "field": "line_items.42.quantity",
+   "value": 5.0,
+   "source": "computed",
+   "how": "amount / unit price (exact)"
+  },
+  {
+   "field": "line_items.43.quantity",
+   "value": 3.0,
+   "source": "computed",
+   "how": "amount / unit price (exact)"
+  },
+  {
+   "field": "line_items.49.quantity",
+   "value": 4.0,
+   "source": "computed",
+   "how": "amount / unit price (exact)"
+  },
+  {
+   "field": "line_items.50.quantity",
+   "value": 3.0,
+   "source": "computed",
+   "how": "amount / unit price (exact)"
+  }
+ ],
+ "corrections": [],
+ "missing": [],
+ "timings": {
+  "intake": 9.0,
+  "read": 46588.3,
+  "extract": 406320.4,
+  "verify": 120.8,
+  "match": 8.0,
+  "D0": 1.0,
+  "D1": 5.4,
+  "D2": 2.2,
+  "D3": 1.8,
+  "D4": 0.9,
+  "decide": 0.7,
+  "resolve": 78.5,
+  "total": 453191.6,
+  "complete": 453191.6
+ },
+ "cost_usd": 0.0050866,
+ "cached": true,
+ "readers": {
+  "ocr": {
+   "ok": true,
+   "model": "gemini:gemini-3.1-flash-lite",
+   "ms": 13060,
+   "cached": true,
+   "error": null,
+   "tried": [
+    {
+     "model": "groq:openai/gpt-oss-120b",
+     "ok": false,
+     "ms": 49467,
+     "cached": false,
+     "error": "IncompleteOutputException: The output is incomplete due to a max_tokens length limit."
+    },
+    {
+     "model": "gemini:gemini-3.1-flash-lite",
+     "ok": true,
+     "ms": 13060,
+     "cached": true,
+     "error": null
+    }
+   ],
+   "engine": "doctr"
+  },
+  "vision": {
+   "ok": true,
+   "model": "gemini:gemini-3.1-flash-lite",
+   "ms": 14079,
+   "cached": true,
+   "error": null,
+   "tried": [
+    {
+     "model": "gemini:gemini-3.5-flash",
+     "ok": false,
+     "ms": 406248,
+     "cached": false,
+     "error": "InstructorRetryException: The read operation timed out"
+    },
+    {
+     "model": "gemini:gemini-3.1-flash-lite",
+     "ok": true,
+     "ms": 14079,
+     "cached": true,
+     "error": null
+    }
+   ],
+   "engine": null
+  }
+ },
+ "quality": {
+  "kind": "scan",
+  "rotation": 0,
+  "skew": 0.3,
+  "perspective": false,
+  "blur": 1288.3,
+  "usable": true,
+  "pages": 3,
+  "ocr_engine": "doctr",
+  "ocr_conf": 0.986
+ },
+ "vendor_id": "M02",
+ "po_id": "PO-90004",
+ "po_source": "invoice",
+ "internal_ref": null,
+ "payable": 264900.56,
+ "children": null,
+ "audit": [
+  {
+   "event": "intake",
+   "data": "{\"filename\": \"demo-002-happy-multipage50.pdf\", \"sha256\": \"dd7a9bf1786d09e25dbe69160eeb7588d25ec1aec90b68cae4bb9c512aa9aef1\", \"sender\": \"accounts@garudafastenerstraders.co.in\", \"bytes\": 2272504}"
+  },
+  {
+   "event": "decision",
+   "data": "{\"decision\": \"APPROVED\", \"reason\": \"All checks passed: duplicates (D1), bank (D2), 3-way match (D3) and data quality (D4). Work completed automatically: D4.1, D4.6. Signals noted (not blocking): D2.6 amount z-score 29.2 vs vendor history.\", \"failed\": [\"D2.6\"]}"
+  },
+  {
+   "event": "resolved",
+   "data": "{\"decision\": \"APPROVED\", \"payments\": [\"PAY-00001\"], \"notifications\": [], \"tasks\": []}"
+  }
+ ],
+ "notifications": [],
+ "tasks": [],
+ "wall_s": 453.2
+}

@@ -1,0 +1,772 @@
+{
+ "case_id": "test-243-5k-two-invoices-one-pdf",
+ "split": "test",
+ "gt": {
+  "case_id": "test-243-5k-two-invoices-one-pdf",
+  "split": "test",
+  "scenario": "5k-two-invoices-one-pdf",
+  "template": "corporate",
+  "template_seen": true,
+  "format": "two_in_one",
+  "file": "test-243-5k-two-invoices-one-pdf.pdf",
+  "file_type": "pdf",
+  "currency": "EUR",
+  "vendor_id": "TX5",
+  "sender_email": "accounts@maasbrugelectronicsbv.nl",
+  "defences": [],
+  "defects": [
+   "5k"
+  ],
+  "hard_negative": false,
+  "expected": {
+   "decision": "SPLIT",
+   "doc_type": "invoice",
+   "rule_ids": [
+    "D0.3"
+   ],
+   "autofills": [],
+   "corrections": [],
+   "vendor_request": [],
+   "children": [
+    {
+     "invoice_number": "ME-1419",
+     "decision": "APPROVED",
+     "vendor_id": "TX5",
+     "total": 1691.64
+    },
+    {
+     "invoice_number": "1444",
+     "decision": "APPROVED",
+     "vendor_id": "T05",
+     "total": 239007.82
+    }
+   ],
+   "payable": null
+  },
+  "fields": {
+   "document_type": "invoice",
+   "vendor_name": "Maasbrug Electronics B.V.",
+   "vendor_tax_id": "NL270415460B01",
+   "invoice_number": "ME-1419",
+   "invoice_date": "2026-12-20",
+   "due_date": null,
+   "payment_terms": "Net 30",
+   "po_number": "PO-50485",
+   "currency": "EUR",
+   "billing_period": null,
+   "line_items": [
+    {
+     "item_code": "ME-PSU24",
+     "description": "DIN-rail power supply 24 V 5 A",
+     "quantity": 12.0,
+     "unit_price": 74.76,
+     "amount": 897.12
+    },
+    {
+     "item_code": "ME-SNT3",
+     "description": "Temperature sensor T3 (PT100)",
+     "quantity": 12.0,
+     "unit_price": 66.21,
+     "amount": 794.52
+    }
+   ],
+   "extra_charges": [],
+   "subtotal": 1691.64,
+   "tax_rate": 0.0,
+   "tax_amount": 0.0,
+   "total": 1691.64,
+   "amount_in_words": null,
+   "prices_include_tax": false,
+   "bank": {
+    "account_holder": "Maasbrug Electronics B.V.",
+    "account_number": "NL0792658488197287",
+    "ifsc": null,
+    "swift": "INGBNL2AXXX",
+    "bank_name": "ING Bank N.V."
+   }
+  },
+  "truth": {
+   "subtotal": 1691.64,
+   "tax_amount": 0.0,
+   "total": 1691.64,
+   "vendor_id": "TX5",
+   "po_id": "PO-50485",
+   "invoice_number": "ME-1419"
+  },
+  "preconditions": [],
+  "damage": {},
+  "note": "",
+  "extra": {},
+  "original": null,
+  "children_fields": [
+   {
+    "document_type": "invoice",
+    "vendor_name": "Maasbrug Electronics B.V.",
+    "vendor_tax_id": "NL270415460B01",
+    "invoice_number": "ME-1419",
+    "invoice_date": "2026-12-20",
+    "due_date": null,
+    "payment_terms": "Net 30",
+    "po_number": "PO-50485",
+    "currency": "EUR",
+    "billing_period": null,
+    "line_items": [
+     {
+      "item_code": "ME-PSU24",
+      "description": "DIN-rail power supply 24 V 5 A",
+      "quantity": 12.0,
+      "unit_price": 74.76,
+      "amount": 897.12
+     },
+     {
+      "item_code": "ME-SNT3",
+      "description": "Temperature sensor T3 (PT100)",
+      "quantity": 12.0,
+      "unit_price": 66.21,
+      "amount": 794.52
+     }
+    ],
+    "extra_charges": [],
+    "subtotal": 1691.64,
+    "tax_rate": 0.0,
+    "tax_amount": 0.0,
+    "total": 1691.64,
+    "amount_in_words": null,
+    "prices_include_tax": false,
+    "bank": {
+     "account_holder": "Maasbrug Electronics B.V.",
+     "account_number": "NL0792658488197287",
+     "ifsc": null,
+     "swift": "INGBNL2AXXX",
+     "bank_name": "ING Bank N.V."
+    }
+   },
+   {
+    "document_type": "invoice",
+    "vendor_name": "Nilgiri Utilities Enterprises",
+    "vendor_tax_id": "29NAJCD8699W1ZJ",
+    "invoice_number": "1444",
+    "invoice_date": "2026-12-20",
+    "due_date": null,
+    "payment_terms": "Net 30",
+    "po_number": "PO-50488",
+    "currency": "INR",
+    "billing_period": null,
+    "line_items": [
+     {
+      "item_code": "NUE-PWR",
+      "description": "Electricity supply - HT connection (per kWh)",
+      "quantity": 500.0,
+      "unit_price": 9.65,
+      "amount": 4825.0
+     },
+     {
+      "item_code": "NUE-BBND",
+      "description": "Leased line 200 Mbps - monthly rental",
+      "quantity": 6.0,
+      "unit_price": 32954,
+      "amount": 197724.0
+     }
+    ],
+    "extra_charges": [],
+    "subtotal": 202549.0,
+    "tax_rate": 18.0,
+    "tax_amount": 36458.82,
+    "total": 239007.82,
+    "amount_in_words": "Rupees Two Lakh Thirty-Nine Thousand Seven and Eighty-Two Paise Only",
+    "prices_include_tax": false,
+    "bank": {
+     "account_holder": "Nilgiri Utilities Enterprises",
+     "account_number": "25491134343416",
+     "ifsc": "ICIC0140141",
+     "swift": "ICICINBB",
+     "bank_name": "ICICI Bank"
+    }
+   }
+  ]
+ },
+ "ok": true,
+ "decision": "SPLIT",
+ "reason": "File contained 2 invoices; split and processed separately: ME-1419 -> APPROVED; 1444 -> APPROVED",
+ "kind": null,
+ "rules": [],
+ "ext": {},
+ "ext_read": null,
+ "fills": null,
+ "corrections": null,
+ "missing": null,
+ "timings": {
+  "intake": 0.9,
+  "read": 16.6,
+  "decide": 0,
+  "complete": 16388.4
+ },
+ "cost_usd": 0,
+ "cached": null,
+ "readers": null,
+ "quality": null,
+ "vendor_id": null,
+ "po_id": null,
+ "po_source": null,
+ "internal_ref": null,
+ "payable": null,
+ "children": [
+  {
+   "run_id": "E-test-243-5k-two-invoices-one-pdf-1",
+   "decision": "APPROVED",
+   "invoice_number": "ME-1419",
+   "vendor": "ME Maasbrug Electronics B.V.",
+   "total": 1691.64,
+   "reason": "All checks passed: duplicates (D1), bank (D2), 3-way match (D3) and data quality (D4). Work completed automatically: D4.6."
+  },
+  {
+   "run_id": "E-test-243-5k-two-invoices-one-pdf-2",
+   "decision": "APPROVED",
+   "invoice_number": "1444",
+   "vendor": "Nilgiri Utilities Enterprises",
+   "total": 239007.82,
+   "reason": "All checks passed: duplicates (D1), bank (D2), 3-way match (D3) and data quality (D4). Work completed automatically: D4.6. Signals noted (not blocking): D2.4 Unknown sender domain maasbrugelectronicsbv.nl (registered nilgiriutilitiesenterp.in).; D2.6 amount z-score 15.9 vs vendor history."
+  }
+ ],
+ "audit": [
+  {
+   "event": "intake",
+   "data": "{\"filename\": \"test-243-5k-two-invoices-one-pdf.pdf\", \"sha256\": \"061846f94a6d974483eba8e6dd4f45e2f85479c4ff8ab49a052bf8f765e3573e\", \"sender\": \"accounts@maasbrugelectronicsbv.nl\", \"bytes\": 5231}"
+  },
+  {
+   "event": "decision",
+   "data": "{\"decision\": \"APPROVED\", \"reason\": \"All checks passed: duplicates (D1), bank (D2), 3-way match (D3) and data quality (D4). Work completed automatically: D4.6.\", \"failed\": []}"
+  },
+  {
+   "event": "resolved",
+   "data": "{\"decision\": \"APPROVED\", \"payments\": [\"PAY-00001\"], \"notifications\": [], \"tasks\": []}"
+  },
+  {
+   "event": "decision",
+   "data": "{\"decision\": \"APPROVED\", \"reason\": \"All checks passed: duplicates (D1), bank (D2), 3-way match (D3) and data quality (D4). Work completed automatically: D4.6. Signals noted (not blocking): D2.4 Unknown sender domain maasbrugelectronicsbv.nl (registered nilgiriutilitiesenterp.in).; D2.6 amount z-score 15.9 vs vendor history.\", \"failed\": [\"D2.4\", \"D2.6\"]}"
+  },
+  {
+   "event": "resolved",
+   "data": "{\"decision\": \"APPROVED\", \"payments\": [\"PAY-00002\"], \"notifications\": [], \"tasks\": []}"
+  }
+ ],
+ "notifications": [],
+ "tasks": [],
+ "child_results": [
+  {
+   "ext": {
+    "document_type": "invoice",
+    "vendor_name": "ME Maasbrug Electronics B.V.",
+    "vendor_tax_id": "NL270415460B01",
+    "vendor_address": "6 Hafenstrasse, Tilburg",
+    "invoice_number": "ME-1419",
+    "invoice_date": "2026-12-20",
+    "due_date": "2027-01-19",
+    "payment_terms": "Net 30",
+    "po_number": "PO-50485",
+    "currency": "EUR",
+    "billing_period": null,
+    "line_items": [
+     {
+      "item_code": "ME-PSU24",
+      "description": "DIN-rail power supply 24 V 5 A",
+      "quantity": 12.0,
+      "unit_price": 74.76,
+      "amount": 897.12,
+      "quantity_printed": true
+     },
+     {
+      "item_code": "ME-SNT3",
+      "description": "Temperature sensor T3 (PT100)",
+      "quantity": 12.0,
+      "unit_price": 66.21,
+      "amount": 794.52,
+      "quantity_printed": true
+     }
+    ],
+    "extra_charges": [],
+    "subtotal": 1691.64,
+    "tax_rate": 0.0,
+    "tax_amount": 0.0,
+    "tax_breakdown": [
+     {
+      "rate": 0.0,
+      "taxable": 1691.64,
+      "tax": 0.0
+     }
+    ],
+    "prices_include_tax": false,
+    "discount": null,
+    "total": 1691.64,
+    "amount_in_words": null,
+    "original_invoice_ref": null,
+    "irn": null,
+    "bank": {
+     "account_holder": "Maasbrug Electronics B.V.",
+     "account_number": "NL0792658488197287",
+     "ifsc": null,
+     "swift": "INGBNL2AXXX",
+     "bank_name": "ING Bank N.V."
+    },
+    "confidence": {
+     "vendor_name": 1.0,
+     "invoice_number": 1.0,
+     "invoice_date": 1.0,
+     "po_number": 1.0,
+     "line_items": 1.0,
+     "total": 1.0,
+     "bank": 1.0
+    }
+   },
+   "ext_read": {
+    "document_type": "invoice",
+    "vendor_name": "ME Maasbrug Electronics B.V.",
+    "vendor_tax_id": "NL270415460B01",
+    "vendor_address": "6 Hafenstrasse, Tilburg",
+    "invoice_number": "ME-1419",
+    "invoice_date": "2026-12-20",
+    "due_date": null,
+    "payment_terms": "Net 30",
+    "po_number": "PO-50485",
+    "currency": "EUR",
+    "billing_period": null,
+    "line_items": [
+     {
+      "item_code": "ME-PSU24",
+      "description": "DIN-rail power supply 24 V 5 A",
+      "quantity": 12.0,
+      "unit_price": 74.76,
+      "amount": 897.12,
+      "quantity_printed": true
+     },
+     {
+      "item_code": "ME-SNT3",
+      "description": "Temperature sensor T3 (PT100)",
+      "quantity": 12.0,
+      "unit_price": 66.21,
+      "amount": 794.52,
+      "quantity_printed": true
+     }
+    ],
+    "extra_charges": [],
+    "subtotal": 1691.64,
+    "tax_rate": 0.0,
+    "tax_amount": 0.0,
+    "tax_breakdown": [
+     {
+      "rate": 0.0,
+      "taxable": 1691.64,
+      "tax": 0.0
+     }
+    ],
+    "prices_include_tax": false,
+    "discount": null,
+    "total": 1691.64,
+    "amount_in_words": null,
+    "original_invoice_ref": null,
+    "irn": null,
+    "bank": {
+     "account_holder": "Maasbrug Electronics B.V.",
+     "account_number": "NL0792658488197287",
+     "ifsc": null,
+     "swift": "INGBNL2AXXX",
+     "bank_name": "ING Bank N.V."
+    },
+    "confidence": {
+     "vendor_name": 1.0,
+     "invoice_number": 1.0,
+     "invoice_date": 1.0,
+     "po_number": 1.0,
+     "line_items": 1.0,
+     "total": 1.0,
+     "bank": 1.0
+    }
+   },
+   "fills": [
+    {
+     "field": "due_date",
+     "value": "2027-01-19",
+     "source": "terms",
+     "how": "invoice date + 'Net 30'"
+    }
+   ],
+   "corrections": [],
+   "missing": [],
+   "internal_ref": null,
+   "readers": {
+    "text": {
+     "ok": true,
+     "model": "gemini:gemini-3.1-flash-lite",
+     "ms": 2537,
+     "cached": false,
+     "error": null,
+     "tried": [
+      {
+       "model": "groq:openai/gpt-oss-120b",
+       "ok": false,
+       "ms": 0,
+       "cached": false,
+       "error": "QuotaSkip: groq:openai/gpt-oss-120b rate-limited until 20:09"
+      },
+      {
+       "model": "gemini:gemini-3.1-flash-lite",
+       "ok": true,
+       "ms": 2537,
+       "cached": false,
+       "error": null
+      }
+     ],
+     "engine": null
+    }
+   },
+   "quality": {
+    "kind": "text"
+   },
+   "agreement": {},
+   "decision": "APPROVED",
+   "d1": {
+    "score": 0.0,
+    "level": "none",
+    "original": null
+   },
+   "d2": {
+    "freeze": false,
+    "risk": 0
+   },
+   "d3": {
+    "lines": [
+     {
+      "inv_line": 1,
+      "po_line": 1,
+      "item_code": "ME-PSU24",
+      "match": "item_code",
+      "match_score": 100.0,
+      "status": "ok",
+      "qty_billed": 12.0,
+      "qty_received": 12.0,
+      "billed_before": 0.0,
+      "payable_qty": 12.0,
+      "invoice_price": 74.76,
+      "po_price": 74.76,
+      "accepted_price": 74.76,
+      "payable_net": 897.12,
+      "held_net": 0.0,
+      "tax_rate": 0.0,
+      "amended": false,
+      "reason": ""
+     },
+     {
+      "inv_line": 2,
+      "po_line": 2,
+      "item_code": "ME-SNT3",
+      "match": "item_code",
+      "match_score": 100.0,
+      "status": "ok",
+      "qty_billed": 12.0,
+      "qty_received": 12.0,
+      "billed_before": 0.0,
+      "payable_qty": 12.0,
+      "invoice_price": 66.21,
+      "po_price": 66.21,
+      "accepted_price": 66.21,
+      "payable_net": 794.52,
+      "held_net": 0.0,
+      "tax_rate": 0.0,
+      "amended": false,
+      "reason": ""
+     }
+    ],
+    "payable_net": 1691.64,
+    "payable_tax": 0.0,
+    "held_net": 0.0,
+    "held_tax": 0.0,
+    "watches": [],
+    "partial": false,
+    "applicable": true,
+    "po_id": "PO-50485",
+    "tolerance": {
+     "pct": 0.02,
+     "abs": 10.0
+    }
+   },
+   "po_finder": {},
+   "po_source": "invoice",
+   "vendor_match": {
+    "tax_id": "NL270415460B01",
+    "tax_match": "TX5",
+    "name": "ME Maasbrug Electronics B.V.",
+    "name_match": "TX5",
+    "name_score": 100.0,
+    "runner_up": 71.0,
+    "method": "tax_id"
+   },
+   "fingerprint": "70e0bbd20d4a08e9fe974e0c",
+   "page_count": 1,
+   "blank_pages": 0,
+   "run_id": "E-test-243-5k-two-invoices-one-pdf-1"
+  },
+  {
+   "ext": {
+    "document_type": "invoice",
+    "vendor_name": "Nilgiri Utilities Enterprises",
+    "vendor_tax_id": "29NAJCD8699W1ZJ",
+    "vendor_address": "54, Bommasandra Industrial Area, Tumakuru 470848, Karnataka",
+    "invoice_number": "1444",
+    "invoice_date": "2026-12-20",
+    "due_date": "2027-01-19",
+    "payment_terms": "Net 30",
+    "po_number": "PO-50488",
+    "currency": "INR",
+    "billing_period": null,
+    "line_items": [
+     {
+      "item_code": "NUE-PWR",
+      "description": "Electricity supply - HT connection (per kWh)",
+      "quantity": 500.0,
+      "unit_price": 9.65,
+      "amount": 4825.0,
+      "quantity_printed": true
+     },
+     {
+      "item_code": "NUE-BBND",
+      "description": "Leased line 200 Mbps - monthly rental",
+      "quantity": 6.0,
+      "unit_price": 32954.0,
+      "amount": 197724.0,
+      "quantity_printed": true
+     }
+    ],
+    "extra_charges": [],
+    "subtotal": 202549.0,
+    "tax_rate": null,
+    "tax_amount": 36458.82,
+    "tax_breakdown": [
+     {
+      "rate": 9.0,
+      "taxable": null,
+      "tax": 18229.41
+     },
+     {
+      "rate": 9.0,
+      "taxable": null,
+      "tax": 18229.41
+     }
+    ],
+    "prices_include_tax": false,
+    "discount": null,
+    "total": 239007.82,
+    "amount_in_words": "Rupees Two Lakh Thirty-Nine Thousand Seven and Eighty-Two Paise Only",
+    "original_invoice_ref": null,
+    "irn": null,
+    "bank": {
+     "account_holder": "Nilgiri Utilities Enterprises",
+     "account_number": "25491134343416",
+     "ifsc": "ICIC0140141",
+     "swift": "ICICINBB",
+     "bank_name": "ICICI Bank"
+    },
+    "confidence": {
+     "vendor_name": 1.0,
+     "invoice_number": 1.0,
+     "invoice_date": 1.0,
+     "po_number": 1.0,
+     "line_items": 1.0,
+     "total": 1.0,
+     "bank": 1.0
+    }
+   },
+   "ext_read": {
+    "document_type": "invoice",
+    "vendor_name": "Nilgiri Utilities Enterprises",
+    "vendor_tax_id": "29NAJCD8699W1ZJ",
+    "vendor_address": "54, Bommasandra Industrial Area, Tumakuru 470848, Karnataka",
+    "invoice_number": "1444",
+    "invoice_date": "2026-12-20",
+    "due_date": null,
+    "payment_terms": "Net 30",
+    "po_number": "PO-50488",
+    "currency": "INR",
+    "billing_period": null,
+    "line_items": [
+     {
+      "item_code": "NUE-PWR",
+      "description": "Electricity supply - HT connection (per kWh)",
+      "quantity": 500.0,
+      "unit_price": 9.65,
+      "amount": 4825.0,
+      "quantity_printed": true
+     },
+     {
+      "item_code": "NUE-BBND",
+      "description": "Leased line 200 Mbps - monthly rental",
+      "quantity": 6.0,
+      "unit_price": 32954.0,
+      "amount": 197724.0,
+      "quantity_printed": true
+     }
+    ],
+    "extra_charges": [],
+    "subtotal": 202549.0,
+    "tax_rate": null,
+    "tax_amount": 36458.82,
+    "tax_breakdown": [
+     {
+      "rate": 9.0,
+      "taxable": null,
+      "tax": 18229.41
+     },
+     {
+      "rate": 9.0,
+      "taxable": null,
+      "tax": 18229.41
+     }
+    ],
+    "prices_include_tax": false,
+    "discount": null,
+    "total": 239007.82,
+    "amount_in_words": "Rupees Two Lakh Thirty-Nine Thousand Seven and Eighty-Two Paise Only",
+    "original_invoice_ref": null,
+    "irn": null,
+    "bank": {
+     "account_holder": "Nilgiri Utilities Enterprises",
+     "account_number": "25491134343416",
+     "ifsc": "ICIC0140141",
+     "swift": "ICICINBB",
+     "bank_name": "ICICI Bank"
+    },
+    "confidence": {
+     "vendor_name": 1.0,
+     "invoice_number": 1.0,
+     "invoice_date": 1.0,
+     "po_number": 1.0,
+     "line_items": 1.0,
+     "total": 1.0,
+     "bank": 1.0
+    }
+   },
+   "fills": [
+    {
+     "field": "due_date",
+     "value": "2027-01-19",
+     "source": "terms",
+     "how": "invoice date + 'Net 30'"
+    }
+   ],
+   "corrections": [],
+   "missing": [],
+   "internal_ref": null,
+   "readers": {
+    "text": {
+     "ok": true,
+     "model": "gemini:gemini-3.1-flash-lite",
+     "ms": 5078,
+     "cached": false,
+     "error": null,
+     "tried": [
+      {
+       "model": "groq:openai/gpt-oss-120b",
+       "ok": false,
+       "ms": 0,
+       "cached": false,
+       "error": "QuotaSkip: groq:openai/gpt-oss-120b rate-limited until 20:09"
+      },
+      {
+       "model": "gemini:gemini-3.1-flash-lite",
+       "ok": true,
+       "ms": 5078,
+       "cached": false,
+       "error": null
+      }
+     ],
+     "engine": null
+    }
+   },
+   "quality": {
+    "kind": "text"
+   },
+   "agreement": {},
+   "decision": "APPROVED",
+   "d1": {
+    "score": 0.0,
+    "level": "none",
+    "original": null
+   },
+   "d2": {
+    "freeze": false,
+    "risk": 0.45
+   },
+   "d3": {
+    "lines": [
+     {
+      "inv_line": 1,
+      "po_line": 1,
+      "item_code": "NUE-PWR",
+      "match": "item_code",
+      "match_score": 100.0,
+      "status": "ok",
+      "qty_billed": 500.0,
+      "qty_received": 500.0,
+      "billed_before": 0.0,
+      "payable_qty": 500.0,
+      "invoice_price": 9.65,
+      "po_price": 9.65,
+      "accepted_price": 9.65,
+      "payable_net": 4825.0,
+      "held_net": 0.0,
+      "tax_rate": 18.0,
+      "amended": false,
+      "reason": ""
+     },
+     {
+      "inv_line": 2,
+      "po_line": 2,
+      "item_code": "NUE-BBND",
+      "match": "item_code",
+      "match_score": 100.0,
+      "status": "ok",
+      "qty_billed": 6.0,
+      "qty_received": 6.0,
+      "billed_before": 0.0,
+      "payable_qty": 6.0,
+      "invoice_price": 32954.0,
+      "po_price": 32954.0,
+      "accepted_price": 32954.0,
+      "payable_net": 197724.0,
+      "held_net": 0.0,
+      "tax_rate": 18.0,
+      "amended": false,
+      "reason": ""
+     }
+    ],
+    "payable_net": 202549.0,
+    "payable_tax": 36458.82,
+    "held_net": 0.0,
+    "held_tax": 0.0,
+    "watches": [],
+    "partial": false,
+    "applicable": true,
+    "po_id": "PO-50488",
+    "tolerance": {
+     "pct": 0.02,
+     "abs": 500.0
+    }
+   },
+   "po_finder": {},
+   "po_source": "invoice",
+   "vendor_match": {
+    "tax_id": "29NAJCD8699W1ZJ",
+    "tax_match": "T05",
+    "name": "Nilgiri Utilities Enterprises",
+    "name_match": "T05",
+    "name_score": 100.0,
+    "runner_up": 66.7,
+    "method": "tax_id"
+   },
+   "fingerprint": "070f593761fd431a3efd2383",
+   "page_count": 1,
+   "blank_pages": 0,
+   "run_id": "E-test-243-5k-two-invoices-one-pdf-2"
+  }
+ ],
+ "wall_s": 16.39
+}

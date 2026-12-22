@@ -1,0 +1,382 @@
+{
+ "case_id": "test-212-5f-words-vs-digits",
+ "split": "test",
+ "gt": {
+  "case_id": "test-212-5f-words-vs-digits",
+  "split": "test",
+  "scenario": "5f-words-vs-digits",
+  "template": "gst_bilingual",
+  "template_seen": true,
+  "format": "scan300",
+  "file": "test-212-5f-words-vs-digits.pdf",
+  "file_type": "pdf",
+  "currency": "INR",
+  "vendor_id": "T09",
+  "sender_email": "accounts@himalayaelectricalsind.com",
+  "defences": [
+   "D4"
+  ],
+  "defects": [
+   "5f"
+  ],
+  "hard_negative": false,
+  "expected": {
+   "decision": "HOLD",
+   "doc_type": "invoice",
+   "rule_ids": [
+    "D0.6"
+   ],
+   "autofills": [],
+   "corrections": [],
+   "vendor_request": [
+    "corrected_invoice"
+   ],
+   "children": [],
+   "payable": null
+  },
+  "fields": {
+   "document_type": "invoice",
+   "vendor_name": "Himalaya Electricals Industries",
+   "vendor_tax_id": "08HZBCH9387X1ZL",
+   "invoice_number": "HEI/26-27/1462",
+   "invoice_date": "2026-12-19",
+   "due_date": null,
+   "payment_terms": "2/10 Net 30",
+   "po_number": "PO-50414",
+   "currency": "INR",
+   "billing_period": null,
+   "line_items": [
+    {
+     "item_code": "HEI-DB8W",
+     "description": "Distribution board 8-way TPN",
+     "quantity": 12.0,
+     "unit_price": 5073,
+     "amount": 60876.0
+    },
+    {
+     "item_code": "HEI-LED40",
+     "description": "LED panel light 40W 2x2",
+     "quantity": 8.0,
+     "unit_price": 1258,
+     "amount": 10064.0
+    },
+    {
+     "item_code": "HEI-MCB32",
+     "description": "MCB 32A 3-pole C-curve",
+     "quantity": 12.0,
+     "unit_price": 2214,
+     "amount": 26568.0
+    }
+   ],
+   "extra_charges": [],
+   "subtotal": 97508.0,
+   "tax_rate": 18.0,
+   "tax_amount": 17551.44,
+   "total": 115059.44,
+   "amount_in_words": "Rupees Eleven Lakh Fifty Thousand Five Hundred Ninety-Four and Forty Paise Only",
+   "prices_include_tax": false,
+   "bank": {
+    "account_holder": "Himalaya Electricals Industries",
+    "account_number": "16691705073597",
+    "ifsc": "YESB0429905",
+    "swift": "YESBINBB",
+    "bank_name": "Yes Bank"
+   }
+  },
+  "truth": {
+   "subtotal": 97508.0,
+   "tax_amount": 17551.44,
+   "total": 115059.44,
+   "vendor_id": "T09",
+   "po_id": "PO-50414",
+   "invoice_number": "HEI/26-27/1462"
+  },
+  "preconditions": [],
+  "damage": {},
+  "note": "",
+  "extra": {},
+  "original": null
+ },
+ "ok": true,
+ "decision": "HOLD",
+ "reason": "Needs human review: D0.6 Amount in words = 1,150,594.40 but total in digits = 115,059.44.",
+ "kind": "HUMAN_REVIEW",
+ "rules": [
+  {
+   "rule_id": "D0.6",
+   "defence": "D0",
+   "name": "Amount in words",
+   "passed": false,
+   "severity": "hold",
+   "message": "Amount in words = 1,150,594.40 but total in digits = 115,059.44.",
+   "evidence": {
+    "words": 1150594.4,
+    "digits": 115059.44
+   },
+   "weight": 0.0,
+   "na": false
+  }
+ ],
+ "ext": {
+  "document_type": "invoice",
+  "vendor_name": "Himalaya Electricals Industries",
+  "vendor_tax_id": "08HZBCH9387X1ZL",
+  "vendor_address": "83, Pithampur Sector 3, Udaipur 405042, Rajasthan",
+  "invoice_number": "HEI/26-27/1462",
+  "invoice_date": "2026-12-19",
+  "due_date": "2027-01-18",
+  "payment_terms": "2/10 Net 30",
+  "po_number": "PO-50414",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "HEI-DB8W",
+    "description": "Distribution board 8-wayTPN",
+    "quantity": 12.0,
+    "unit_price": 5073.0,
+    "amount": 60876.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "HEI-LED40",
+    "description": "LED panel light 40W 2x2",
+    "quantity": 8.0,
+    "unit_price": 1258.0,
+    "amount": 10064.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "HEI-MCB32",
+    "description": "MCB 32A 3-pole C-curve",
+    "quantity": 12.0,
+    "unit_price": 2214.0,
+    "amount": 26568.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 97508.0,
+  "tax_rate": 18.0,
+  "tax_amount": 17551.44,
+  "tax_breakdown": [
+   {
+    "rate": 18.0,
+    "taxable": 97508.0,
+    "tax": 17551.44
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 115059.44,
+  "amount_in_words": "Rupees Eleven Lakh Fifty Thousand Five Hundred Ninety-Four and Forty Paise Only",
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Himalaya Electricals Industries",
+   "account_number": "16691705073597",
+   "ifsc": "YESB0429905",
+   "swift": "YESBINBB",
+   "bank_name": "Yes Bank"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "ext_read": {
+  "document_type": "invoice",
+  "vendor_name": "Himalaya Electricals Industries",
+  "vendor_tax_id": "08HZBCH9387X1ZL",
+  "vendor_address": "83, Pithampur Sector 3, Udaipur 405042, Rajasthan",
+  "invoice_number": "HEI/26-27/1462",
+  "invoice_date": "2026-12-19",
+  "due_date": null,
+  "payment_terms": "2/10 Net 30",
+  "po_number": "PO-50414",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "HEI-DB8W",
+    "description": "Distribution board 8-wayTPN",
+    "quantity": 12.0,
+    "unit_price": 5073.0,
+    "amount": 60876.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "HEI-LED40",
+    "description": "LED panel light 40W 2x2",
+    "quantity": 8.0,
+    "unit_price": 1258.0,
+    "amount": 10064.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "HEI-MCB32",
+    "description": "MCB 32A 3-pole C-curve",
+    "quantity": 12.0,
+    "unit_price": 2214.0,
+    "amount": 26568.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 97508.0,
+  "tax_rate": 18.0,
+  "tax_amount": 17551.44,
+  "tax_breakdown": [
+   {
+    "rate": 18.0,
+    "taxable": 97508.0,
+    "tax": 17551.44
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 115059.44,
+  "amount_in_words": "Rupees Eleven Lakh Fifty Thousand Five Hundred Ninety-Four and Forty Paise Only",
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Himalaya Electricals Industries",
+   "account_number": "16691705073597",
+   "ifsc": "YESB0429905",
+   "swift": "YESBINBB",
+   "bank_name": "Yes Bank"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "fills": [
+  {
+   "field": "due_date",
+   "value": "2027-01-18",
+   "source": "terms",
+   "how": "invoice date + '2/10 Net 30'"
+  }
+ ],
+ "corrections": [],
+ "missing": [],
+ "timings": {
+  "intake": 0.9,
+  "read": 9902.5,
+  "extract": 14210.9,
+  "verify": 16.1,
+  "match": 7.4,
+  "D0": 1.8,
+  "D1": 8.5,
+  "D2": 2.6,
+  "D3": 1.1,
+  "D4": 0.9,
+  "decide": 0.8,
+  "resolve": 5.4,
+  "total": 24204.6,
+  "complete": 24204.6
+ },
+ "cost_usd": 0.0008705,
+ "cached": false,
+ "readers": {
+  "ocr": {
+   "ok": true,
+   "model": "gemini:gemini-3.1-flash-lite",
+   "ms": 1790,
+   "cached": false,
+   "error": null,
+   "tried": [
+    {
+     "model": "groq:openai/gpt-oss-120b",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: groq:openai/gpt-oss-120b rate-limited until 20:09"
+    },
+    {
+     "model": "gemini:gemini-3.1-flash-lite",
+     "ok": true,
+     "ms": 1790,
+     "cached": false,
+     "error": null
+    }
+   ],
+   "engine": "doctr"
+  },
+  "vision": {
+   "ok": true,
+   "model": "gemini:gemini-3.1-flash-lite",
+   "ms": 5864,
+   "cached": false,
+   "error": null,
+   "tried": [
+    {
+     "model": "gemini:gemini-3.5-flash",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: gemini:gemini-3.5-flash rate-limited until 20:29"
+    },
+    {
+     "model": "gemini:gemini-3.1-flash-lite",
+     "ok": true,
+     "ms": 5864,
+     "cached": false,
+     "error": null
+    }
+   ],
+   "engine": null
+  }
+ },
+ "quality": {
+  "kind": "scan",
+  "rotation": 0,
+  "skew": -0.6,
+  "perspective": false,
+  "blur": 1349.4,
+  "usable": true,
+  "pages": 1,
+  "ocr_engine": "doctr",
+  "ocr_conf": 0.952
+ },
+ "vendor_id": "T09",
+ "po_id": "PO-50414",
+ "po_source": "invoice",
+ "internal_ref": null,
+ "payable": 115059.44,
+ "children": null,
+ "audit": [
+  {
+   "event": "intake",
+   "data": "{\"filename\": \"test-212-5f-words-vs-digits.pdf\", \"sha256\": \"7f0ba02f1f61bb50d5329847eaf75382c5431323c6daf68187b4ba396b9a97ab\", \"sender\": \"accounts@himalayaelectricalsind.com\", \"bytes\": 664269}"
+  },
+  {
+   "event": "decision",
+   "data": "{\"decision\": \"HOLD\", \"reason\": \"Needs human review: D0.6 Amount in words = 1,150,594.40 but total in digits = 115,059.44.\", \"failed\": [\"D0.6\"]}"
+  },
+  {
+   "event": "resolved",
+   "data": "{\"decision\": \"HOLD\", \"payments\": [], \"notifications\": [], \"tasks\": [\"T-00001\"]}"
+  }
+ ],
+ "notifications": [],
+ "tasks": [
+  {
+   "type": "scan_review",
+   "title": "Review HEI/26-27/1462: Needs human review: D0.6 Amount in words = 1,150,594.40 but total in digits = 115,059.44.",
+   "assignee_role": "ap"
+  }
+ ],
+ "wall_s": 24.21
+}

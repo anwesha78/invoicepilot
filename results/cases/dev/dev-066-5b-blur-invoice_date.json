@@ -1,0 +1,416 @@
+{
+ "case_id": "dev-066-5b-blur-invoice_date",
+ "split": "dev",
+ "gt": {
+  "case_id": "dev-066-5b-blur-invoice_date",
+  "split": "dev",
+  "scenario": "5b-blur-invoice_date",
+  "template": "handwritten",
+  "template_seen": true,
+  "format": "scan300",
+  "file": "dev-066-5b-blur-invoice_date.pdf",
+  "file_type": "pdf",
+  "currency": "GBP",
+  "vendor_id": "DX4",
+  "sender_email": "accounts@ashbycranevalvesltd.co.uk",
+  "defences": [
+   "D4"
+  ],
+  "defects": [
+   "5b"
+  ],
+  "hard_negative": false,
+  "expected": {
+   "decision": "HOLD",
+   "doc_type": "invoice",
+   "rule_ids": [
+    "D4.3"
+   ],
+   "autofills": [],
+   "corrections": [],
+   "vendor_request": [
+    "invoice_date"
+   ],
+   "children": [],
+   "payable": null
+  },
+  "fields": {
+   "document_type": "invoice",
+   "vendor_name": "Ashby Crane Valves Ltd",
+   "vendor_tax_id": "GB745243460",
+   "invoice_number": "AC/26-27/1172",
+   "invoice_date": "2026-12-15",
+   "due_date": null,
+   "payment_terms": "Net 30",
+   "po_number": "PO-30144",
+   "currency": "GBP",
+   "billing_period": null,
+   "line_items": [
+    {
+     "item_code": "AC-VLV25",
+     "description": "Stainless ball valve DN25",
+     "quantity": 25.0,
+     "unit_price": 72.7,
+     "amount": 1817.5
+    },
+    {
+     "item_code": "AC-GSK50",
+     "description": "Spiral wound gasket DN50",
+     "quantity": 25.0,
+     "unit_price": 11.51,
+     "amount": 287.75
+    },
+    {
+     "item_code": "AC-CHK40",
+     "description": "Check valve DN40 PN16",
+     "quantity": 2.0,
+     "unit_price": 91.29,
+     "amount": 182.58
+    }
+   ],
+   "extra_charges": [],
+   "subtotal": 2287.83,
+   "tax_rate": 0.0,
+   "tax_amount": 0.0,
+   "total": 2287.83,
+   "amount_in_words": null,
+   "prices_include_tax": false,
+   "bank": {
+    "account_holder": "Ashby Crane Valves Ltd",
+    "account_number": "GB96BARC22419027115676",
+    "ifsc": null,
+    "swift": "BARCGB22XXX",
+    "bank_name": "Barclays Bank UK"
+   }
+  },
+  "truth": {
+   "subtotal": 2287.83,
+   "tax_amount": 0.0,
+   "total": 2287.83,
+   "vendor_id": "DX4",
+   "po_id": "PO-30144",
+   "invoice_number": "AC/26-27/1172"
+  },
+  "preconditions": [],
+  "damage": {
+   "kind": "blur",
+   "field": "invoice_date",
+   "box_px": [
+    1871,
+    503,
+    2049,
+    552
+   ]
+  },
+  "note": "",
+  "extra": {},
+  "original": null
+ },
+ "ok": true,
+ "decision": "HOLD",
+ "reason": "Needs human review: D4.4 Readers disagree on invoice_date; cannot pick a value safely.; D4.6 Cannot fill from trusted data: invoice_date (missing). Vendor request sent.",
+ "kind": "HUMAN_REVIEW",
+ "rules": [
+  {
+   "rule_id": "D4.4",
+   "defence": "D4",
+   "name": "Reader agreement",
+   "passed": false,
+   "severity": "hold",
+   "message": "Readers disagree on invoice_date; cannot pick a value safely.",
+   "evidence": {
+    "disagree": [
+     "invoice_date"
+    ],
+    "alternatives": {
+     "invoice_date": "2026-12-15"
+    }
+   },
+   "weight": 0.0,
+   "na": false
+  },
+  {
+   "rule_id": "D4.6",
+   "defence": "D4",
+   "name": "Fill / correct",
+   "passed": false,
+   "severity": "hold",
+   "message": "Cannot fill from trusted data: invoice_date (missing). Vendor request sent.",
+   "evidence": {
+    "missing": [
+     {
+      "field": "invoice_date",
+      "why": "missing"
+     }
+    ],
+    "fills": [],
+    "corrections": []
+   },
+   "weight": 0.0,
+   "na": false
+  }
+ ],
+ "ext": {
+  "document_type": "invoice",
+  "vendor_name": "Ashby Crane Valves Ltd",
+  "vendor_tax_id": "GB745243460",
+  "vendor_address": "97 Hafenstrasse, Leeds",
+  "invoice_number": "AC/26-27/1172",
+  "invoice_date": null,
+  "due_date": null,
+  "payment_terms": "Net 30",
+  "po_number": "PO-30144",
+  "currency": "GBP",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "AC-VLV25",
+    "description": "Stainless ball valve DN25",
+    "quantity": 25.0,
+    "unit_price": 72.7,
+    "amount": 1817.5,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "AC-GSK50",
+    "description": "Spiral wound gasket DN50",
+    "quantity": 25.0,
+    "unit_price": 11.51,
+    "amount": 287.75,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "AC-CHK40",
+    "description": "Check valve DN40 PN16",
+    "quantity": 2.0,
+    "unit_price": 91.29,
+    "amount": 182.58,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 2287.83,
+  "tax_rate": 0.0,
+  "tax_amount": 0.0,
+  "tax_breakdown": [],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 2287.83,
+  "amount_in_words": null,
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Ashby Crane Valves Ltd",
+   "account_number": "GB96BARC22419027115676",
+   "ifsc": null,
+   "swift": "BARCGB22XXX",
+   "bank_name": "Barclays Bank UK"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 0.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "ext_read": {
+  "document_type": "invoice",
+  "vendor_name": "Ashby Crane Valves Ltd",
+  "vendor_tax_id": "GB745243460",
+  "vendor_address": "97 Hafenstrasse, Leeds",
+  "invoice_number": "AC/26-27/1172",
+  "invoice_date": null,
+  "due_date": null,
+  "payment_terms": "Net 30",
+  "po_number": "PO-30144",
+  "currency": "GBP",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "AC-VLV25",
+    "description": "Stainless ball valve DN25",
+    "quantity": 25.0,
+    "unit_price": 72.7,
+    "amount": 1817.5,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "AC-GSK50",
+    "description": "Spiral wound gasket DN50",
+    "quantity": 25.0,
+    "unit_price": 11.51,
+    "amount": 287.75,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "AC-CHK40",
+    "description": "Check valve DN40 PN16",
+    "quantity": 2.0,
+    "unit_price": 91.29,
+    "amount": 182.58,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 2287.83,
+  "tax_rate": 0.0,
+  "tax_amount": 0.0,
+  "tax_breakdown": [],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 2287.83,
+  "amount_in_words": null,
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Ashby Crane Valves Ltd",
+   "account_number": "GB96BARC22419027115676",
+   "ifsc": null,
+   "swift": "BARCGB22XXX",
+   "bank_name": "Barclays Bank UK"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 0.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "fills": [],
+ "corrections": [],
+ "missing": [
+  {
+   "field": "invoice_date",
+   "why": "missing"
+  }
+ ],
+ "timings": {
+  "intake": 1.1,
+  "read": 15673.1,
+  "extract": 10236.5,
+  "verify": 44.5,
+  "match": 8.9,
+  "D0": 1.1,
+  "D1": 7.5,
+  "D2": 2.5,
+  "D3": 0.8,
+  "D4": 0.9,
+  "decide": 0.7,
+  "resolve": 8.3,
+  "total": 26036.5,
+  "complete": 26036.5
+ },
+ "cost_usd": 0.0008606,
+ "cached": false,
+ "readers": {
+  "ocr": {
+   "ok": true,
+   "model": "gemini:gemini-3.5-flash-lite",
+   "ms": 8532,
+   "cached": false,
+   "error": null,
+   "tried": [
+    {
+     "model": "groq:openai/gpt-oss-120b",
+     "ok": false,
+     "ms": 282,
+     "cached": false,
+     "error": "InstructorRetryException: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m7w6s23tewj8sd47hezgkp3v` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 197420, Requested 4263. Please try again in 12m7.056s. Need more tokens? Upgrade to Dev Ti"
+    },
+    {
+     "model": "gemini:gemini-3.1-flash-lite",
+     "ok": false,
+     "ms": 1419,
+     "cached": false,
+     "error": "InstructorRetryException: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}"
+    },
+    {
+     "model": "gemini:gemini-3.5-flash-lite",
+     "ok": true,
+     "ms": 8532,
+     "cached": false,
+     "error": null
+    }
+   ],
+   "engine": "doctr"
+  },
+  "vision": {
+   "ok": true,
+   "model": "gemini:gemini-3.1-flash-lite",
+   "ms": 4857,
+   "cached": true,
+   "error": null,
+   "tried": [
+    {
+     "model": "gemini:gemini-3.5-flash",
+     "ok": false,
+     "ms": 881,
+     "cached": false,
+     "error": "InstructorRetryException: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate"
+    },
+    {
+     "model": "gemini:gemini-3.1-flash-lite",
+     "ok": true,
+     "ms": 4857,
+     "cached": true,
+     "error": null
+    }
+   ],
+   "engine": null
+  }
+ },
+ "quality": {
+  "kind": "scan",
+  "rotation": 0,
+  "skew": 0.0,
+  "perspective": false,
+  "blur": 957.0,
+  "usable": true,
+  "pages": 1,
+  "ocr_engine": "doctr",
+  "ocr_conf": 0.989
+ },
+ "vendor_id": "DX4",
+ "po_id": "PO-30144",
+ "po_source": "invoice",
+ "internal_ref": null,
+ "payable": 2287.83,
+ "children": null,
+ "audit": [
+  {
+   "event": "intake",
+   "data": "{\"filename\": \"dev-066-5b-blur-invoice_date.pdf\", \"sha256\": \"bb28088f96228e4bae84a7249c6e5922e3259ac588463901941e76347a2237d0\", \"sender\": \"accounts@ashbycranevalvesltd.co.uk\", \"bytes\": 589246}"
+  },
+  {
+   "event": "decision",
+   "data": "{\"decision\": \"HOLD\", \"reason\": \"Needs human review: D4.4 Readers disagree on invoice_date; cannot pick a value safely.; D4.6 Cannot fill from trusted data: invoice_date (missing). Vendor request sent.\", \"failed\": [\"D4.4\", \"D4.6\"]}"
+  },
+  {
+   "event": "resolved",
+   "data": "{\"decision\": \"HOLD\", \"payments\": [], \"notifications\": [\"N-00001\"], \"tasks\": [\"T-00001\"]}"
+  }
+ ],
+ "notifications": [
+  {
+   "kind": "vendor_request",
+   "to_role": "vendor",
+   "to_email": "meowyadav2+vendor.dx4@gmail.com",
+   "subject": "Information needed for your invoice AC/26-27/1172",
+   "status": "logged"
+  }
+ ],
+ "tasks": [
+  {
+   "type": "scan_review",
+   "title": "Review AC/26-27/1172: Needs human review: D4.4 Readers disagree on invoice_date; cannot pick a value safely.; D4.6 Cannot fill from trusted data: invoice_date (mi",
+   "assignee_role": "ap"
+  }
+ ],
+ "wall_s": 26.04
+}

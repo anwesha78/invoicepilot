@@ -1,0 +1,341 @@
+{
+ "case_id": "test-140-d4-phone-photo",
+ "split": "test",
+ "gt": {
+  "case_id": "test-140-d4-phone-photo",
+  "split": "test",
+  "scenario": "d4-phone-photo",
+  "template": "utility",
+  "template_seen": true,
+  "format": "photo",
+  "file": "test-140-d4-phone-photo.jpg",
+  "file_type": "jpg",
+  "currency": "INR",
+  "vendor_id": "T11",
+  "sender_email": "accounts@gomtihvacenterprises.in",
+  "defences": [
+   "D4"
+  ],
+  "defects": [],
+  "hard_negative": false,
+  "expected": {
+   "decision": "APPROVED",
+   "doc_type": "invoice",
+   "rule_ids": [
+    "D4.1"
+   ],
+   "autofills": [],
+   "corrections": [],
+   "vendor_request": [],
+   "children": [],
+   "payable": null
+  },
+  "fields": {
+   "document_type": "invoice",
+   "vendor_name": "Gomti HVAC Enterprises",
+   "vendor_tax_id": "21GNXCR8212M1ZY",
+   "invoice_number": "GHE1772",
+   "invoice_date": "2026-12-20",
+   "due_date": null,
+   "payment_terms": "Net 30",
+   "po_number": "PO-50270",
+   "currency": "INR",
+   "billing_period": "Nov 2026",
+   "line_items": [
+    {
+     "item_code": "GHE-FLTR",
+     "description": "AHU filter replacement (per unit)",
+     "quantity": 10.0,
+     "unit_price": 2927,
+     "amount": 29270.0
+    },
+    {
+     "item_code": "GHE-GASR",
+     "description": "Refrigerant top-up R32 (per kg)",
+     "quantity": 5.0,
+     "unit_price": 1284,
+     "amount": 6420.0
+    }
+   ],
+   "extra_charges": [],
+   "subtotal": 35690.0,
+   "tax_rate": 18.0,
+   "tax_amount": 6424.2,
+   "total": 42114.2,
+   "amount_in_words": null,
+   "prices_include_tax": false,
+   "bank": {
+    "account_holder": "Gomti HVAC Enterprises",
+    "account_number": "11304617413275",
+    "ifsc": "CNRB0327680",
+    "swift": "CNRBINBB",
+    "bank_name": "Canara Bank"
+   }
+  },
+  "truth": {
+   "subtotal": 35690.0,
+   "tax_amount": 6424.2,
+   "total": 42114.2,
+   "vendor_id": "T11",
+   "po_id": "PO-50270",
+   "invoice_number": "GHE1772"
+  },
+  "preconditions": [],
+  "damage": {},
+  "note": "",
+  "extra": {},
+  "original": null
+ },
+ "ok": true,
+ "decision": "APPROVED",
+ "reason": "All checks passed: duplicates (D1), bank (D2), 3-way match (D3) and data quality (D4). Work completed automatically: D4.1, D4.6.",
+ "kind": "STRAIGHT_THROUGH",
+ "rules": [],
+ "ext": {
+  "document_type": "invoice",
+  "vendor_name": "Gomti HVAC Enterprises",
+  "vendor_tax_id": "21GNXCR8212M1ZY",
+  "vendor_address": "54, Okhla Phase III, Cuttack 120645, Odisha",
+  "invoice_number": "GHE1772",
+  "invoice_date": "2026-12-20",
+  "due_date": "2027-01-19",
+  "payment_terms": "Net 30",
+  "po_number": "PO-50270",
+  "currency": "INR",
+  "billing_period": "Nov 2026",
+  "line_items": [
+   {
+    "item_code": "GHE-FLTR",
+    "description": "AHU filter replacement (per unit)",
+    "quantity": 10.0,
+    "unit_price": 2927.0,
+    "amount": 29270.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "GHE-GASR",
+    "description": "Refrigerant top-up R32 (per kg)",
+    "quantity": 5.0,
+    "unit_price": 1284.0,
+    "amount": 6420.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 35690.0,
+  "tax_rate": 18.0,
+  "tax_amount": 6424.2,
+  "tax_breakdown": [
+   {
+    "rate": 18.0,
+    "taxable": 35690.0,
+    "tax": 6424.2
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 42114.2,
+  "amount_in_words": null,
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Gomti HVAC Enterprises",
+   "account_number": "11304617413275",
+   "ifsc": "CNRB0327680",
+   "swift": "CNRBINBB",
+   "bank_name": "Canara Bank"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "ext_read": {
+  "document_type": "invoice",
+  "vendor_name": "Gomti HVAC Enterprises",
+  "vendor_tax_id": "21GNXCR8212M1ZY",
+  "vendor_address": "54, Okhla Phase III, Cuttack 120645, Odisha",
+  "invoice_number": "GHE1772",
+  "invoice_date": "2026-12-20",
+  "due_date": null,
+  "payment_terms": "Net 30",
+  "po_number": "PO-50270",
+  "currency": "INR",
+  "billing_period": "Nov 2026",
+  "line_items": [
+   {
+    "item_code": "GHE-FLTR",
+    "description": "AHU filter replacement (per unit)",
+    "quantity": 10.0,
+    "unit_price": 2927.0,
+    "amount": 29270.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "GHE-GASR",
+    "description": "Refrigerant top-up R32 (per kg)",
+    "quantity": 5.0,
+    "unit_price": 1284.0,
+    "amount": 6420.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 35690.0,
+  "tax_rate": 18.0,
+  "tax_amount": 6424.2,
+  "tax_breakdown": [
+   {
+    "rate": 18.0,
+    "taxable": 35690.0,
+    "tax": 6424.2
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 42114.2,
+  "amount_in_words": null,
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Gomti HVAC Enterprises",
+   "account_number": "11304617413275",
+   "ifsc": "CNRB0327680",
+   "swift": "CNRBINBB",
+   "bank_name": "Canara Bank"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "fills": [
+  {
+   "field": "due_date",
+   "value": "2027-01-19",
+   "source": "terms",
+   "how": "invoice date + 'Net 30'"
+  }
+ ],
+ "corrections": [],
+ "missing": [],
+ "timings": {
+  "intake": 0.8,
+  "read": 10391.9,
+  "extract": 59331.1,
+  "verify": 24.4,
+  "match": 9.5,
+  "D0": 1.3,
+  "D1": 7.6,
+  "D2": 2.6,
+  "D3": 1.1,
+  "D4": 1.3,
+  "decide": 0.8,
+  "resolve": 12.6,
+  "total": 69835.0,
+  "complete": 69835.0
+ },
+ "cost_usd": 0.0008108,
+ "cached": false,
+ "readers": {
+  "ocr": {
+   "ok": true,
+   "model": "gemini:gemini-3.1-flash-lite",
+   "ms": 2823,
+   "cached": false,
+   "error": null,
+   "tried": [
+    {
+     "model": "groq:openai/gpt-oss-120b",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: groq:openai/gpt-oss-120b rate-limited until 20:09"
+    },
+    {
+     "model": "gemini:gemini-3.1-flash-lite",
+     "ok": true,
+     "ms": 2823,
+     "cached": false,
+     "error": null
+    }
+   ],
+   "engine": "doctr"
+  },
+  "vision": {
+   "ok": true,
+   "model": "gemini:gemini-3.5-flash-lite",
+   "ms": 4955,
+   "cached": false,
+   "error": null,
+   "tried": [
+    {
+     "model": "gemini:gemini-3.5-flash",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: gemini:gemini-3.5-flash rate-limited until 20:29"
+    },
+    {
+     "model": "gemini:gemini-3.1-flash-lite",
+     "ok": false,
+     "ms": 45031,
+     "cached": false,
+     "error": "InstructorRetryException: The read operation timed out"
+    },
+    {
+     "model": "gemini:gemini-3.5-flash-lite",
+     "ok": true,
+     "ms": 4955,
+     "cached": false,
+     "error": null
+    }
+   ],
+   "engine": null
+  }
+ },
+ "quality": {
+  "kind": "scan",
+  "rotation": 0,
+  "skew": -0.3,
+  "perspective": false,
+  "blur": 281.9,
+  "usable": true,
+  "pages": 1,
+  "ocr_engine": "doctr",
+  "ocr_conf": 0.989
+ },
+ "vendor_id": "T11",
+ "po_id": "PO-50270",
+ "po_source": "invoice",
+ "internal_ref": null,
+ "payable": 42114.2,
+ "children": null,
+ "audit": [
+  {
+   "event": "intake",
+   "data": "{\"filename\": \"test-140-d4-phone-photo.jpg\", \"sha256\": \"44b92cd8846b6e155a8fcac1919031f2e6b01b9df302e5a4f07c98989c7c26e9\", \"sender\": \"accounts@gomtihvacenterprises.in\", \"bytes\": 224287}"
+  },
+  {
+   "event": "decision",
+   "data": "{\"decision\": \"APPROVED\", \"reason\": \"All checks passed: duplicates (D1), bank (D2), 3-way match (D3) and data quality (D4). Work completed automatically: D4.1, D4.6.\", \"failed\": []}"
+  },
+  {
+   "event": "resolved",
+   "data": "{\"decision\": \"APPROVED\", \"payments\": [\"PAY-00001\"], \"notifications\": [], \"tasks\": []}"
+  }
+ ],
+ "notifications": [],
+ "tasks": [],
+ "wall_s": 69.84
+}

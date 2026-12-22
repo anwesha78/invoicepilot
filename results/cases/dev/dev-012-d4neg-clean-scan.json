@@ -1,0 +1,348 @@
+{
+ "case_id": "dev-012-d4neg-clean-scan",
+ "split": "dev",
+ "gt": {
+  "case_id": "dev-012-d4neg-clean-scan",
+  "split": "dev",
+  "scenario": "d4neg-clean-scan",
+  "template": "eu_vat",
+  "template_seen": true,
+  "format": "png",
+  "file": "dev-012-d4neg-clean-scan.png",
+  "file_type": "png",
+  "currency": "EUR",
+  "vendor_id": "DX2",
+  "sender_email": "accounts@bellecourelectronicssa.fr",
+  "defences": [
+   "D4"
+  ],
+  "defects": [],
+  "hard_negative": true,
+  "expected": {
+   "decision": "APPROVED",
+   "doc_type": "invoice",
+   "rule_ids": [],
+   "autofills": [],
+   "corrections": [],
+   "vendor_request": [],
+   "children": [],
+   "payable": null
+  },
+  "fields": {
+   "document_type": "invoice",
+   "vendor_name": "Bellecour Electronics SAS",
+   "vendor_tax_id": "FR34334230670",
+   "invoice_number": "INV-01603",
+   "invoice_date": "2026-12-15",
+   "due_date": null,
+   "payment_terms": "Net 30",
+   "po_number": "PO-30025",
+   "currency": "EUR",
+   "billing_period": null,
+   "line_items": [
+    {
+     "item_code": "BE-HAR12",
+     "description": "Wiring harness 12-pin 1.5 m",
+     "quantity": 20.0,
+     "unit_price": 38.37,
+     "amount": 767.4
+    },
+    {
+     "item_code": "BE-PSU24",
+     "description": "DIN-rail power supply 24 V 5 A",
+     "quantity": 20.0,
+     "unit_price": 69.02,
+     "amount": 1380.4
+    },
+    {
+     "item_code": "BE-PCB7A",
+     "description": "Controller PCB assembly rev 7A",
+     "quantity": 5.0,
+     "unit_price": 277.49,
+     "amount": 1387.45
+    }
+   ],
+   "extra_charges": [],
+   "subtotal": 3535.25,
+   "tax_rate": 0.0,
+   "tax_amount": 0.0,
+   "total": 3535.25,
+   "amount_in_words": null,
+   "prices_include_tax": false,
+   "bank": {
+    "account_holder": "Bellecour Electronics SAS",
+    "account_number": "FR4786066892838383899235259",
+    "ifsc": null,
+    "swift": "BNPAFRPPXXX",
+    "bank_name": "BNP Paribas"
+   }
+  },
+  "truth": {
+   "subtotal": 3535.25,
+   "tax_amount": 0.0,
+   "total": 3535.25,
+   "vendor_id": "DX2",
+   "po_id": "PO-30025",
+   "invoice_number": "INV-01603"
+  },
+  "preconditions": [],
+  "damage": {},
+  "note": "",
+  "extra": {},
+  "original": null
+ },
+ "ok": true,
+ "decision": "APPROVED",
+ "reason": "All checks passed: duplicates (D1), bank (D2), 3-way match (D3) and data quality (D4). Work completed automatically: D4.1, D4.6.",
+ "kind": "STRAIGHT_THROUGH",
+ "rules": [],
+ "ext": {
+  "document_type": "invoice",
+  "vendor_name": "Bellecour Electronics SAS",
+  "vendor_tax_id": "FR34334230670",
+  "vendor_address": "26 Rue de la Gare, Lille",
+  "invoice_number": "INV-01603",
+  "invoice_date": "2026-12-15",
+  "due_date": "2027-01-14",
+  "payment_terms": "Net 30",
+  "po_number": "PO-30025",
+  "currency": "EUR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "BE-HAR12",
+    "description": "Wiring harness 12-pin 1.5 m",
+    "quantity": 20.0,
+    "unit_price": 38.37,
+    "amount": 767.4,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "BE-PSU24",
+    "description": "DIN-rail power supply 24 V 5 A",
+    "quantity": 20.0,
+    "unit_price": 69.02,
+    "amount": 1380.4,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "BE-PCB7A",
+    "description": "Controller PCB assembly rev 7A",
+    "quantity": 5.0,
+    "unit_price": 277.49,
+    "amount": 1387.45,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 3535.25,
+  "tax_rate": 0.0,
+  "tax_amount": 0.0,
+  "tax_breakdown": [
+   {
+    "rate": 0.0,
+    "taxable": 3535.25,
+    "tax": 0.0
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 3535.25,
+  "amount_in_words": null,
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Bellecour Electronics SAS",
+   "account_number": "FR4786066892838383899235259",
+   "ifsc": null,
+   "swift": "BNPAFRPPXXX",
+   "bank_name": "BNP Paribas"
+  },
+  "confidence": {
+   "vendor_name": 0.99,
+   "invoice_number": 0.99,
+   "invoice_date": 0.99,
+   "po_number": 0.99,
+   "line_items": 0.98,
+   "total": 0.99,
+   "bank": 0.99
+  }
+ },
+ "ext_read": {
+  "document_type": "invoice",
+  "vendor_name": "Bellecour Electronics SAS",
+  "vendor_tax_id": "FR34334230670",
+  "vendor_address": "26 Rue de la Gare, Lille",
+  "invoice_number": "INV-01603",
+  "invoice_date": "2026-12-15",
+  "due_date": null,
+  "payment_terms": "Net 30",
+  "po_number": "PO-30025",
+  "currency": "EUR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "BE-HAR12",
+    "description": "Wiring harness 12-pin 1.5 m",
+    "quantity": 20.0,
+    "unit_price": 38.37,
+    "amount": 767.4,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "BE-PSU24",
+    "description": "DIN-rail power supply 24 V 5 A",
+    "quantity": 20.0,
+    "unit_price": 69.02,
+    "amount": 1380.4,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "BE-PCB7A",
+    "description": "Controller PCB assembly rev 7A",
+    "quantity": 5.0,
+    "unit_price": 277.49,
+    "amount": 1387.45,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 3535.25,
+  "tax_rate": 0.0,
+  "tax_amount": 0.0,
+  "tax_breakdown": [
+   {
+    "rate": 0.0,
+    "taxable": 3535.25,
+    "tax": 0.0
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 3535.25,
+  "amount_in_words": null,
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Bellecour Electronics SAS",
+   "account_number": "FR4786066892838383899235259",
+   "ifsc": null,
+   "swift": "BNPAFRPPXXX",
+   "bank_name": "BNP Paribas"
+  },
+  "confidence": {
+   "vendor_name": 0.99,
+   "invoice_number": 0.99,
+   "invoice_date": 0.99,
+   "po_number": 0.99,
+   "line_items": 0.98,
+   "total": 0.99,
+   "bank": 0.99
+  }
+ },
+ "fills": [
+  {
+   "field": "due_date",
+   "value": "2027-01-14",
+   "source": "terms",
+   "how": "invoice date + 'Net 30'"
+  }
+ ],
+ "corrections": [],
+ "missing": [],
+ "timings": {
+  "intake": 1.3,
+  "read": 13412.6,
+  "extract": 848.6,
+  "verify": 15.1,
+  "match": 9.9,
+  "D0": 1.1,
+  "D1": 6.8,
+  "D2": 2.8,
+  "D3": 0.9,
+  "D4": 1.0,
+  "decide": 0.8,
+  "resolve": 12.0,
+  "total": 14368.9,
+  "complete": 14368.9
+ },
+ "cost_usd": 0.0015775999999999997,
+ "cached": true,
+ "readers": {
+  "ocr": {
+   "ok": true,
+   "model": "groq:openai/gpt-oss-120b",
+   "ms": 1653,
+   "cached": true,
+   "error": null,
+   "tried": [
+    {
+     "model": "groq:openai/gpt-oss-120b",
+     "ok": true,
+     "ms": 1653,
+     "cached": true,
+     "error": null
+    }
+   ],
+   "engine": "doctr"
+  },
+  "vision": {
+   "ok": true,
+   "model": "gemini:gemini-3.1-flash-lite",
+   "ms": 4493,
+   "cached": true,
+   "error": null,
+   "tried": [
+    {
+     "model": "gemini:gemini-3.5-flash",
+     "ok": false,
+     "ms": 796,
+     "cached": false,
+     "error": "InstructorRetryException: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate"
+    },
+    {
+     "model": "gemini:gemini-3.1-flash-lite",
+     "ok": true,
+     "ms": 4493,
+     "cached": true,
+     "error": null
+    }
+   ],
+   "engine": null
+  }
+ },
+ "quality": {
+  "kind": "scan",
+  "rotation": 0,
+  "skew": -0.4,
+  "perspective": false,
+  "blur": 632.9,
+  "usable": true,
+  "pages": 1,
+  "ocr_engine": "doctr",
+  "ocr_conf": 0.983
+ },
+ "vendor_id": "DX2",
+ "po_id": "PO-30025",
+ "po_source": "invoice",
+ "internal_ref": null,
+ "payable": 3535.25,
+ "children": null,
+ "audit": [
+  {
+   "event": "intake",
+   "data": "{\"filename\": \"dev-012-d4neg-clean-scan.png\", \"sha256\": \"6a906389694f73de2049558e8bfff3b005ed5b0e299f851a8d6cd601fc46967e\", \"sender\": \"accounts@bellecourelectronicssa.fr\", \"bytes\": 391761}"
+  },
+  {
+   "event": "decision",
+   "data": "{\"decision\": \"APPROVED\", \"reason\": \"All checks passed: duplicates (D1), bank (D2), 3-way match (D3) and data quality (D4). Work completed automatically: D4.1, D4.6.\", \"failed\": []}"
+  },
+  {
+   "event": "resolved",
+   "data": "{\"decision\": \"APPROVED\", \"payments\": [\"PAY-00001\"], \"notifications\": [], \"tasks\": []}"
+  }
+ ],
+ "notifications": [],
+ "tasks": [],
+ "wall_s": 14.37
+}

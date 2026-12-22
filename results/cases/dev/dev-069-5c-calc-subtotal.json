@@ -1,0 +1,342 @@
+{
+ "case_id": "dev-069-5c-calc-subtotal",
+ "split": "dev",
+ "gt": {
+  "case_id": "dev-069-5c-calc-subtotal",
+  "split": "dev",
+  "scenario": "5c-calc-subtotal",
+  "template": "gst_tax",
+  "template_seen": true,
+  "format": "born_digital",
+  "file": "dev-069-5c-calc-subtotal.pdf",
+  "file_type": "pdf",
+  "currency": "INR",
+  "vendor_id": "D13",
+  "sender_email": "accounts@shubhsteelllp.com",
+  "defences": [
+   "D3"
+  ],
+  "defects": [
+   "5c"
+  ],
+  "hard_negative": false,
+  "expected": {
+   "decision": "HOLD",
+   "doc_type": "invoice",
+   "rule_ids": [
+    "D3.7"
+   ],
+   "autofills": [],
+   "corrections": [],
+   "vendor_request": [
+    "corrected_invoice"
+   ],
+   "children": [],
+   "payable": null
+  },
+  "fields": {
+   "document_type": "invoice",
+   "vendor_name": "Shubh Steel LLP",
+   "vendor_tax_id": "29SCBCR6604U1ZZ",
+   "invoice_number": "SSL-1153",
+   "invoice_date": "2026-12-20",
+   "due_date": null,
+   "payment_terms": "Net 15",
+   "po_number": "PO-30150",
+   "currency": "INR",
+   "billing_period": null,
+   "line_items": [
+    {
+     "item_code": "SSL-TMT12",
+     "description": "TMT bar Fe500D 12 mm (per tonne)",
+     "quantity": 5.0,
+     "unit_price": 49638,
+     "amount": 248190.0
+    },
+    {
+     "item_code": "SSL-MS08",
+     "description": "MS plate 8 mm (per tonne)",
+     "quantity": 2.0,
+     "unit_price": 72706,
+     "amount": 145412.0
+    }
+   ],
+   "extra_charges": [],
+   "subtotal": 394602.0,
+   "tax_rate": 18.0,
+   "tax_amount": 70848.36,
+   "total": 465450.36,
+   "amount_in_words": "Rupees Four Lakh Sixty-Five Thousand Four Hundred Fifty and Thirty-Six Paise Only",
+   "prices_include_tax": false,
+   "bank": {
+    "account_holder": "Shubh Steel LLP",
+    "account_number": "9454230594587",
+    "ifsc": "YESB0282370",
+    "swift": "YESBINBB",
+    "bank_name": "Yes Bank"
+   }
+  },
+  "truth": {
+   "subtotal": 393602.0,
+   "tax_amount": 70848.36,
+   "total": 464450.36,
+   "vendor_id": "D13",
+   "po_id": "PO-30150",
+   "invoice_number": "SSL-1153"
+  },
+  "preconditions": [],
+  "damage": {},
+  "note": "",
+  "extra": {
+   "arithmetic_error": "genuine"
+  },
+  "original": null
+ },
+ "ok": true,
+ "decision": "HOLD",
+ "reason": "Needs human review: D3.7 Vendor arithmetic error (confirmed on re-read): sum(lines) + charges - discount = subtotal: printed 394,602.00, should be 393,602.00. Corrected invoice requested.",
+ "kind": "HUMAN_REVIEW",
+ "rules": [
+  {
+   "rule_id": "D3.7",
+   "defence": "D3",
+   "name": "Arithmetic + currency",
+   "passed": false,
+   "severity": "hold",
+   "message": "Vendor arithmetic error (confirmed on re-read): sum(lines) + charges - discount = subtotal: printed 394,602.00, should be 393,602.00. Corrected invoice requested.",
+   "evidence": {
+    "checks": [
+     {
+      "check": "sum(lines) + charges - discount = subtotal",
+      "ok": false,
+      "expected": 393602.0,
+      "got": 394602.0,
+      "fields": [
+       "subtotal",
+       "line_items"
+      ]
+     }
+    ]
+   },
+   "weight": 0.0,
+   "na": false
+  }
+ ],
+ "ext": {
+  "document_type": "invoice",
+  "vendor_name": "Shubh Steel LLP",
+  "vendor_tax_id": "29SCBCR6604U1ZZ",
+  "vendor_address": "108, Mancheswar Industrial Estate, Bengaluru 398628, Karnataka",
+  "invoice_number": "SSL-1153",
+  "invoice_date": "2026-12-20",
+  "due_date": "2027-01-04",
+  "payment_terms": "Net 15",
+  "po_number": "PO-30150",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "SSL-TMT12",
+    "description": "TMT bar Fe500D 12 mm (per tonne)",
+    "quantity": 5.0,
+    "unit_price": 49638.0,
+    "amount": 248190.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "SSL-MS08",
+    "description": "MS plate 8 mm (per tonne)",
+    "quantity": 2.0,
+    "unit_price": 72706.0,
+    "amount": 145412.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 394602.0,
+  "tax_rate": null,
+  "tax_amount": 70848.36,
+  "tax_breakdown": [
+   {
+    "rate": 9.0,
+    "taxable": null,
+    "tax": 35424.18
+   },
+   {
+    "rate": 9.0,
+    "taxable": null,
+    "tax": 35424.18
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 465450.36,
+  "amount_in_words": "Rupees Four Lakh Sixty-Five Thousand Four Hundred Fifty and Thirty-Six Paise Only",
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Shubh Steel LLP",
+   "account_number": "9454230594587",
+   "ifsc": "YESB0282370",
+   "swift": "YESBINBB",
+   "bank_name": "Yes Bank"
+  },
+  "confidence": {
+   "vendor_name": 0.99,
+   "invoice_number": 0.99,
+   "invoice_date": 0.99,
+   "po_number": 0.99,
+   "line_items": 0.98,
+   "total": 0.99,
+   "bank": 0.99
+  }
+ },
+ "ext_read": {
+  "document_type": "invoice",
+  "vendor_name": "Shubh Steel LLP",
+  "vendor_tax_id": "29SCBCR6604U1ZZ",
+  "vendor_address": "108, Mancheswar Industrial Estate, Bengaluru 398628, Karnataka",
+  "invoice_number": "SSL-1153",
+  "invoice_date": "2026-12-20",
+  "due_date": null,
+  "payment_terms": "Net 15",
+  "po_number": "PO-30150",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "SSL-TMT12",
+    "description": "TMT bar Fe500D 12 mm (per tonne)",
+    "quantity": 5.0,
+    "unit_price": 49638.0,
+    "amount": 248190.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "SSL-MS08",
+    "description": "MS plate 8 mm (per tonne)",
+    "quantity": 2.0,
+    "unit_price": 72706.0,
+    "amount": 145412.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 394602.0,
+  "tax_rate": null,
+  "tax_amount": 70848.36,
+  "tax_breakdown": [
+   {
+    "rate": 9.0,
+    "taxable": null,
+    "tax": 35424.18
+   },
+   {
+    "rate": 9.0,
+    "taxable": null,
+    "tax": 35424.18
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 465450.36,
+  "amount_in_words": "Rupees Four Lakh Sixty-Five Thousand Four Hundred Fifty and Thirty-Six Paise Only",
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Shubh Steel LLP",
+   "account_number": "9454230594587",
+   "ifsc": "YESB0282370",
+   "swift": "YESBINBB",
+   "bank_name": "Yes Bank"
+  },
+  "confidence": {
+   "vendor_name": 0.99,
+   "invoice_number": 0.99,
+   "invoice_date": 0.99,
+   "po_number": 0.99,
+   "line_items": 0.98,
+   "total": 0.99,
+   "bank": 0.99
+  }
+ },
+ "fills": [
+  {
+   "field": "due_date",
+   "value": "2027-01-04",
+   "source": "terms",
+   "how": "invoice date + 'Net 15'"
+  }
+ ],
+ "corrections": [],
+ "missing": [],
+ "timings": {
+  "intake": 0.7,
+  "read": 16.7,
+  "extract": 1.2,
+  "verify": 8.0,
+  "match": 5.3,
+  "D0": 0.9,
+  "D1": 5.2,
+  "D2": 1.9,
+  "D3": 0.7,
+  "D4": 0.7,
+  "decide": 0.7,
+  "resolve": 5.1,
+  "total": 84.0,
+  "complete": 84.0
+ },
+ "cost_usd": 0.00244095,
+ "cached": true,
+ "readers": {
+  "text": {
+   "ok": true,
+   "model": "groq:openai/gpt-oss-120b",
+   "ms": 1399,
+   "cached": true,
+   "error": null,
+   "tried": [
+    {
+     "model": "groq:openai/gpt-oss-120b",
+     "ok": true,
+     "ms": 1399,
+     "cached": true,
+     "error": null
+    }
+   ],
+   "engine": null
+  }
+ },
+ "quality": {
+  "kind": "text"
+ },
+ "vendor_id": "D13",
+ "po_id": "PO-30150",
+ "po_source": "invoice",
+ "internal_ref": null,
+ "payable": 464450.36,
+ "children": null,
+ "audit": [
+  {
+   "event": "intake",
+   "data": "{\"filename\": \"dev-069-5c-calc-subtotal.pdf\", \"sha256\": \"d6815958047fa4d82508453ec63c537b666c73ebf194e7a2644368bce8f8553c\", \"sender\": \"accounts@shubhsteelllp.com\", \"bytes\": 3180}"
+  },
+  {
+   "event": "decision",
+   "data": "{\"decision\": \"HOLD\", \"reason\": \"Needs human review: D3.7 Vendor arithmetic error (confirmed on re-read): sum(lines) + charges - discount = subtotal: printed 394,602.00, should be 393,602.00. Corrected invoice requested.\", \"failed\": [\"D3.7\"]}"
+  },
+  {
+   "event": "resolved",
+   "data": "{\"decision\": \"HOLD\", \"payments\": [], \"notifications\": [], \"tasks\": [\"T-00001\"]}"
+  }
+ ],
+ "notifications": [],
+ "tasks": [
+  {
+   "type": "scan_review",
+   "title": "Review SSL-1153: Needs human review: D3.7 Vendor arithmetic error (confirmed on re-read): sum(lines) + charges - discount = subtotal: printed 394,602.00, sho",
+   "assignee_role": "ap"
+  }
+ ],
+ "wall_s": 0.09
+}

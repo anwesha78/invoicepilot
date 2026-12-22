@@ -1,0 +1,373 @@
+{
+ "case_id": "test-220-5g-lookalike-po_number",
+ "split": "test",
+ "gt": {
+  "case_id": "test-220-5g-lookalike-po_number",
+  "split": "test",
+  "scenario": "5g-lookalike-po_number",
+  "template": "gst_einvoice",
+  "template_seen": true,
+  "format": "born_digital",
+  "file": "test-220-5g-lookalike-po_number.pdf",
+  "file_type": "pdf",
+  "currency": "INR",
+  "vendor_id": "T03",
+  "sender_email": "accounts@saraswatipackagingente.in",
+  "defences": [
+   "D4"
+  ],
+  "defects": [
+   "5g"
+  ],
+  "hard_negative": false,
+  "expected": {
+   "decision": "APPROVED",
+   "doc_type": "invoice",
+   "rule_ids": [
+    "D4.6"
+   ],
+   "autofills": [],
+   "corrections": [
+    {
+     "field": "po_number",
+     "from": "PO-SO430",
+     "to": "PO-50430"
+    }
+   ],
+   "vendor_request": [],
+   "children": [],
+   "payable": null
+  },
+  "fields": {
+   "document_type": "invoice",
+   "vendor_name": "Saraswati Packaging Enterprises",
+   "vendor_tax_id": "29SDQCG3808A1ZY",
+   "invoice_number": "INV-23018",
+   "invoice_date": "2026-12-20",
+   "due_date": null,
+   "payment_terms": "Net 15",
+   "po_number": "PO-SO430",
+   "currency": "INR",
+   "billing_period": null,
+   "line_items": [
+    {
+     "item_code": "SPE-ST16",
+     "description": "PP strapping roll 16 mm",
+     "quantity": 50.0,
+     "unit_price": 588,
+     "amount": 29400.0
+    },
+    {
+     "item_code": "SPE-BW01",
+     "description": "Bubble wrap roll 1 m x 100 m",
+     "quantity": 25.0,
+     "unit_price": 1742,
+     "amount": 43550.0
+    },
+    {
+     "item_code": "SPE-TP48",
+     "description": "BOPP tape 48 mm x 65 m",
+     "quantity": 200.0,
+     "unit_price": 64.27,
+     "amount": 12854.0
+    },
+    {
+     "item_code": "SPE-CB5P",
+     "description": "Corrugated box 5-ply 18x12x12 in",
+     "quantity": 500.0,
+     "unit_price": 41.48,
+     "amount": 20740.0
+    }
+   ],
+   "extra_charges": [],
+   "subtotal": 106544.0,
+   "tax_rate": 18.0,
+   "tax_amount": 19177.92,
+   "total": 125721.92,
+   "amount_in_words": "Rupees One Lakh Twenty-Five Thousand Seven Hundred Twenty-One and Ninety-Two Paise Only",
+   "prices_include_tax": false,
+   "bank": {
+    "account_holder": "Saraswati Packaging Enterprises",
+    "account_number": "27019263910088",
+    "ifsc": "PUNB0565132",
+    "swift": "PUNBINBB",
+    "bank_name": "Punjab National Bank"
+   }
+  },
+  "truth": {
+   "subtotal": 106544.0,
+   "tax_amount": 19177.92,
+   "total": 125721.92,
+   "vendor_id": "T03",
+   "po_id": "PO-SO430",
+   "invoice_number": "INV-23018"
+  },
+  "preconditions": [],
+  "damage": {},
+  "note": "",
+  "extra": {},
+  "original": null
+ },
+ "ok": true,
+ "decision": "APPROVED",
+ "reason": "All checks passed: duplicates (D1), bank (D2), 3-way match (D3) and data quality (D4). Work completed automatically: D4.6, D4.7.",
+ "kind": "STRAIGHT_THROUGH",
+ "rules": [],
+ "ext": {
+  "document_type": "invoice",
+  "vendor_name": "Saraswati Packaging Enterprises",
+  "vendor_tax_id": "29SDQCG3808A1ZY",
+  "vendor_address": "140, Bommasandra Industrial Area, Mysuru 476099, Karnataka",
+  "invoice_number": "INV-23018",
+  "invoice_date": "2026-12-20",
+  "due_date": "2027-01-04",
+  "payment_terms": "Net 15",
+  "po_number": "PO-SO430",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "SPE-ST16",
+    "description": "PP strapping roll 16 mm",
+    "quantity": 50.0,
+    "unit_price": 588.0,
+    "amount": 29400.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "SPE-BW01",
+    "description": "Bubble wrap roll 1 m x 100 m",
+    "quantity": 25.0,
+    "unit_price": 1742.0,
+    "amount": 43550.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "SPE-TP48",
+    "description": "BOPP tape 48 mm x 65 m",
+    "quantity": 200.0,
+    "unit_price": 64.27,
+    "amount": 12854.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "SPE-CB5P",
+    "description": "Corrugated box 5-ply 18x12x12 in",
+    "quantity": 500.0,
+    "unit_price": 41.48,
+    "amount": 20740.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 106544.0,
+  "tax_rate": null,
+  "tax_amount": 19177.92,
+  "tax_breakdown": [
+   {
+    "rate": 9.0,
+    "taxable": null,
+    "tax": 9588.96
+   },
+   {
+    "rate": 9.0,
+    "taxable": null,
+    "tax": 9588.96
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 125721.92,
+  "amount_in_words": "Rupees One Lakh Twenty-Five Thousand Seven Hundred Twenty-One and Ninety-Two Paise Only",
+  "original_invoice_ref": null,
+  "irn": "d047901eb4f9d132e3f56b61afab71a3b020c1eab539ccef318f5723d49ce56b",
+  "bank": {
+   "account_holder": "Saraswati Packaging Enterprises",
+   "account_number": "27019263910088",
+   "ifsc": "PUNB0565132",
+   "swift": "PUNBINBB",
+   "bank_name": "Punjab National Bank"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "ext_read": {
+  "document_type": "invoice",
+  "vendor_name": "Saraswati Packaging Enterprises",
+  "vendor_tax_id": "29SDQCG3808A1ZY",
+  "vendor_address": "140, Bommasandra Industrial Area, Mysuru 476099, Karnataka",
+  "invoice_number": "INV-23018",
+  "invoice_date": "2026-12-20",
+  "due_date": null,
+  "payment_terms": "Net 15",
+  "po_number": "PO-SO430",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "SPE-ST16",
+    "description": "PP strapping roll 16 mm",
+    "quantity": 50.0,
+    "unit_price": 588.0,
+    "amount": 29400.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "SPE-BW01",
+    "description": "Bubble wrap roll 1 m x 100 m",
+    "quantity": 25.0,
+    "unit_price": 1742.0,
+    "amount": 43550.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "SPE-TP48",
+    "description": "BOPP tape 48 mm x 65 m",
+    "quantity": 200.0,
+    "unit_price": 64.27,
+    "amount": 12854.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "SPE-CB5P",
+    "description": "Corrugated box 5-ply 18x12x12 in",
+    "quantity": 500.0,
+    "unit_price": 41.48,
+    "amount": 20740.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 106544.0,
+  "tax_rate": null,
+  "tax_amount": 19177.92,
+  "tax_breakdown": [
+   {
+    "rate": 9.0,
+    "taxable": null,
+    "tax": 9588.96
+   },
+   {
+    "rate": 9.0,
+    "taxable": null,
+    "tax": 9588.96
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 125721.92,
+  "amount_in_words": "Rupees One Lakh Twenty-Five Thousand Seven Hundred Twenty-One and Ninety-Two Paise Only",
+  "original_invoice_ref": null,
+  "irn": "d047901eb4f9d132e3f56b61afab71a3b020c1eab539ccef318f5723d49ce56b",
+  "bank": {
+   "account_holder": "Saraswati Packaging Enterprises",
+   "account_number": "27019263910088",
+   "ifsc": "PUNB0565132",
+   "swift": "PUNBINBB",
+   "bank_name": "Punjab National Bank"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "fills": [
+  {
+   "field": "due_date",
+   "value": "2027-01-04",
+   "source": "terms",
+   "how": "invoice date + 'Net 15'"
+  }
+ ],
+ "corrections": [
+  {
+   "field": "po_number",
+   "from": "PO-SO430",
+   "to": "PO-50430",
+   "why": "lookalike; unique candidate, lines match"
+  }
+ ],
+ "missing": [],
+ "timings": {
+  "intake": 0.8,
+  "read": 76.1,
+  "extract": 6043.0,
+  "verify": 34.4,
+  "match": 10.2,
+  "D0": 2.7,
+  "D1": 6.1,
+  "D2": 2.5,
+  "D3": 1.1,
+  "D4": 1.0,
+  "decide": 1.0,
+  "resolve": 20.0,
+  "total": 6258.7,
+  "complete": 6258.7
+ },
+ "cost_usd": 0.0004961,
+ "cached": false,
+ "readers": {
+  "text": {
+   "ok": true,
+   "model": "gemini:gemini-3.1-flash-lite",
+   "ms": 2664,
+   "cached": false,
+   "error": null,
+   "tried": [
+    {
+     "model": "groq:openai/gpt-oss-120b",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: groq:openai/gpt-oss-120b rate-limited until 20:09"
+    },
+    {
+     "model": "gemini:gemini-3.1-flash-lite",
+     "ok": true,
+     "ms": 2664,
+     "cached": false,
+     "error": null
+    }
+   ],
+   "engine": null
+  }
+ },
+ "quality": {
+  "kind": "text"
+ },
+ "vendor_id": "T03",
+ "po_id": "PO-50430",
+ "po_source": "corrected",
+ "internal_ref": null,
+ "payable": 125721.92,
+ "children": null,
+ "audit": [
+  {
+   "event": "intake",
+   "data": "{\"filename\": \"test-220-5g-lookalike-po_number.pdf\", \"sha256\": \"7ef0b31daddeb164959845f76266f237c597003fc2a271b2f9e2521f695224c7\", \"sender\": \"accounts@saraswatipackagingente.in\", \"bytes\": 35118}"
+  },
+  {
+   "event": "decision",
+   "data": "{\"decision\": \"APPROVED\", \"reason\": \"All checks passed: duplicates (D1), bank (D2), 3-way match (D3) and data quality (D4). Work completed automatically: D4.6, D4.7.\", \"failed\": []}"
+  },
+  {
+   "event": "resolved",
+   "data": "{\"decision\": \"APPROVED\", \"payments\": [\"PAY-00001\"], \"notifications\": [], \"tasks\": []}"
+  }
+ ],
+ "notifications": [],
+ "tasks": [],
+ "wall_s": 6.26
+}

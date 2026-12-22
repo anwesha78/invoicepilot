@@ -1,0 +1,350 @@
+{
+ "case_id": "test-148-d4-no-po-unique",
+ "split": "test",
+ "gt": {
+  "case_id": "test-148-d4-no-po-unique",
+  "split": "test",
+  "scenario": "d4-no-po-unique",
+  "template": "gst_einvoice",
+  "template_seen": true,
+  "format": "photo",
+  "file": "test-148-d4-no-po-unique.jpg",
+  "file_type": "jpg",
+  "currency": "INR",
+  "vendor_id": "T01",
+  "sender_email": "accounts@amrititservices.co.in",
+  "defences": [
+   "D4"
+  ],
+  "defects": [],
+  "hard_negative": false,
+  "expected": {
+   "decision": "APPROVED",
+   "doc_type": "invoice",
+   "rule_ids": [
+    "D4.7"
+   ],
+   "autofills": [
+    {
+     "field": "po_number",
+     "source": "po_finder",
+     "value": "PO-50283"
+    }
+   ],
+   "corrections": [],
+   "vendor_request": [],
+   "children": [],
+   "payable": null
+  },
+  "fields": {
+   "document_type": "invoice",
+   "vendor_name": "Amrit IT Services Pvt Ltd",
+   "vendor_tax_id": "29APGCF2827V1ZU",
+   "invoice_number": "AIS1442",
+   "invoice_date": "2026-12-15",
+   "due_date": null,
+   "payment_terms": "Net 30",
+   "po_number": null,
+   "currency": "INR",
+   "billing_period": null,
+   "line_items": [
+    {
+     "item_code": "AIS-NETA",
+     "description": "Network audit (per site)",
+     "quantity": 6.0,
+     "unit_price": 32632,
+     "amount": 195792.0
+    },
+    {
+     "item_code": "AIS-LAPR",
+     "description": "Laptop refurbishment service",
+     "quantity": 20.0,
+     "unit_price": 3804,
+     "amount": 76080.0
+    }
+   ],
+   "extra_charges": [],
+   "subtotal": 271872.0,
+   "tax_rate": 18.0,
+   "tax_amount": 48936.96,
+   "total": 320808.96,
+   "amount_in_words": "Rupees Three Lakh Twenty Thousand Eight Hundred Eight and Ninety-Six Paise Only",
+   "prices_include_tax": false,
+   "bank": {
+    "account_holder": "Amrit IT Services Pvt Ltd",
+    "account_number": "47222716118644",
+    "ifsc": "KKBK0370963",
+    "swift": "KKBKINBB",
+    "bank_name": "Kotak Mahindra Bank"
+   }
+  },
+  "truth": {
+   "subtotal": 271872.0,
+   "tax_amount": 48936.96,
+   "total": 320808.96,
+   "vendor_id": "T01",
+   "po_id": "PO-50283",
+   "invoice_number": "AIS1442"
+  },
+  "preconditions": [],
+  "damage": {},
+  "note": "",
+  "extra": {},
+  "original": null
+ },
+ "ok": true,
+ "decision": "APPROVED",
+ "reason": "All checks passed: duplicates (D1), bank (D2), 3-way match (D3) and data quality (D4). Work completed automatically: D4.1, D4.6, D4.7.",
+ "kind": "STRAIGHT_THROUGH",
+ "rules": [],
+ "ext": {
+  "document_type": "invoice",
+  "vendor_name": "Amrit IT Services Pvt Ltd",
+  "vendor_tax_id": "29APGCF2827V1ZU",
+  "vendor_address": "136, Udyog Vihar Phase IV, Bengaluru 703823, Karnataka",
+  "invoice_number": "AIS1442",
+  "invoice_date": "2026-12-15",
+  "due_date": "2027-01-14",
+  "payment_terms": "Net 30",
+  "po_number": null,
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "AIS-NETA",
+    "description": "Network audit (per site)",
+    "quantity": 6.0,
+    "unit_price": 32632.0,
+    "amount": 195792.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "AIS-LAPR",
+    "description": "Laptop refurbishment service",
+    "quantity": 20.0,
+    "unit_price": 3804.0,
+    "amount": 76080.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 271872.0,
+  "tax_rate": null,
+  "tax_amount": 48936.96,
+  "tax_breakdown": [
+   {
+    "rate": 9.0,
+    "taxable": null,
+    "tax": 24468.48
+   },
+   {
+    "rate": 9.0,
+    "taxable": null,
+    "tax": 24468.48
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 320808.96,
+  "amount_in_words": "Rupees Three Lakh Twenty Thousand Eight Hundred Eight and Ninety-Six Paise Only",
+  "original_invoice_ref": null,
+  "irn": "1b9dce79cbed0416347a3961c6151c39/2854ea7dbd735ed411868e05506845",
+  "bank": {
+   "account_holder": "Amrit IT Services Pvt Ltd",
+   "account_number": "47222716118644",
+   "ifsc": "KKBK0370963",
+   "swift": "KKBKINBB",
+   "bank_name": "Kotak Mahindral Bank"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "ext_read": {
+  "document_type": "invoice",
+  "vendor_name": "Amrit IT Services Pvt Ltd",
+  "vendor_tax_id": "29APGCF2827V1ZU",
+  "vendor_address": "136, Udyog Vihar Phase IV, Bengaluru 703823, Karnataka",
+  "invoice_number": "AIS1442",
+  "invoice_date": "2026-12-15",
+  "due_date": null,
+  "payment_terms": "Net 30",
+  "po_number": null,
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "AIS-NETA",
+    "description": "Network audit (per site)",
+    "quantity": 6.0,
+    "unit_price": 32632.0,
+    "amount": 195792.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "AIS-LAPR",
+    "description": "Laptop refurbishment service",
+    "quantity": 20.0,
+    "unit_price": 3804.0,
+    "amount": 76080.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 271872.0,
+  "tax_rate": null,
+  "tax_amount": 48936.96,
+  "tax_breakdown": [
+   {
+    "rate": 9.0,
+    "taxable": null,
+    "tax": 24468.48
+   },
+   {
+    "rate": 9.0,
+    "taxable": null,
+    "tax": 24468.48
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 320808.96,
+  "amount_in_words": "Rupees Three Lakh Twenty Thousand Eight Hundred Eight and Ninety-Six Paise Only",
+  "original_invoice_ref": null,
+  "irn": "1b9dce79cbed0416347a3961c6151c39/2854ea7dbd735ed411868e05506845",
+  "bank": {
+   "account_holder": "Amrit IT Services Pvt Ltd",
+   "account_number": "47222716118644",
+   "ifsc": "KKBK0370963",
+   "swift": "KKBKINBB",
+   "bank_name": "Kotak Mahindral Bank"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "fills": [
+  {
+   "field": "due_date",
+   "value": "2027-01-14",
+   "source": "terms",
+   "how": "invoice date + 'Net 30'"
+  }
+ ],
+ "corrections": [],
+ "missing": [],
+ "timings": {
+  "intake": 1.8,
+  "read": 11411.1,
+  "extract": 26299.6,
+  "verify": 15.1,
+  "match": 33.3,
+  "D0": 2.2,
+  "D1": 9.0,
+  "D2": 2.5,
+  "D3": 0.8,
+  "D4": 1.0,
+  "decide": 1.0,
+  "resolve": 12.2,
+  "total": 37845.6,
+  "complete": 37845.6
+ },
+ "cost_usd": 0.0008619000000000001,
+ "cached": false,
+ "readers": {
+  "ocr": {
+   "ok": true,
+   "model": "gemini:gemini-3.1-flash-lite",
+   "ms": 1983,
+   "cached": false,
+   "error": null,
+   "tried": [
+    {
+     "model": "groq:openai/gpt-oss-120b",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: groq:openai/gpt-oss-120b rate-limited until 20:09"
+    },
+    {
+     "model": "gemini:gemini-3.1-flash-lite",
+     "ok": true,
+     "ms": 1983,
+     "cached": false,
+     "error": null
+    }
+   ],
+   "engine": "doctr"
+  },
+  "vision": {
+   "ok": true,
+   "model": "gemini:gemini-3.1-flash-lite",
+   "ms": 6784,
+   "cached": false,
+   "error": null,
+   "tried": [
+    {
+     "model": "gemini:gemini-3.5-flash",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: gemini:gemini-3.5-flash rate-limited until 20:29"
+    },
+    {
+     "model": "gemini:gemini-3.1-flash-lite",
+     "ok": true,
+     "ms": 6784,
+     "cached": false,
+     "error": null
+    }
+   ],
+   "engine": null
+  }
+ },
+ "quality": {
+  "kind": "scan",
+  "rotation": 0,
+  "skew": 0.8,
+  "perspective": false,
+  "blur": 598.3,
+  "usable": true,
+  "pages": 1,
+  "ocr_engine": "doctr",
+  "ocr_conf": 0.99
+ },
+ "vendor_id": "T01",
+ "po_id": "PO-50283",
+ "po_source": "inferred",
+ "internal_ref": null,
+ "payable": 320808.96,
+ "children": null,
+ "audit": [
+  {
+   "event": "intake",
+   "data": "{\"filename\": \"test-148-d4-no-po-unique.jpg\", \"sha256\": \"01dfeaba04f285631d72287890f51fa7d8790a604e3a870a27355c944ece6b90\", \"sender\": \"accounts@amrititservices.co.in\", \"bytes\": 249009}"
+  },
+  {
+   "event": "decision",
+   "data": "{\"decision\": \"APPROVED\", \"reason\": \"All checks passed: duplicates (D1), bank (D2), 3-way match (D3) and data quality (D4). Work completed automatically: D4.1, D4.6, D4.7.\", \"failed\": []}"
+  },
+  {
+   "event": "resolved",
+   "data": "{\"decision\": \"APPROVED\", \"payments\": [\"PAY-00001\"], \"notifications\": [], \"tasks\": []}"
+  }
+ ],
+ "notifications": [],
+ "tasks": [],
+ "wall_s": 37.85
+}

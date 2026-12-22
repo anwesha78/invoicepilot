@@ -1,0 +1,370 @@
+{
+ "case_id": "test-189-5b-stain-invoice_number",
+ "split": "test",
+ "gt": {
+  "case_id": "test-189-5b-stain-invoice_number",
+  "split": "test",
+  "scenario": "5b-stain-invoice_number",
+  "template": "handwritten",
+  "template_seen": true,
+  "format": "scan300",
+  "file": "test-189-5b-stain-invoice_number.pdf",
+  "file_type": "pdf",
+  "currency": "EUR",
+  "vendor_id": "TX5",
+  "sender_email": "accounts@maasbrugelectronicsbv.nl",
+  "defences": [
+   "D4"
+  ],
+  "defects": [
+   "5b"
+  ],
+  "hard_negative": false,
+  "expected": {
+   "decision": "HOLD",
+   "doc_type": "invoice",
+   "rule_ids": [
+    "D4.6"
+   ],
+   "autofills": [],
+   "corrections": [],
+   "vendor_request": [
+    "invoice_number"
+   ],
+   "children": [],
+   "payable": null
+  },
+  "fields": {
+   "document_type": "invoice",
+   "vendor_name": "Maasbrug Electronics B.V.",
+   "vendor_tax_id": "NL270415460B01",
+   "invoice_number": "ME1414",
+   "invoice_date": "2026-12-20",
+   "due_date": null,
+   "payment_terms": "Net 30",
+   "po_number": "PO-50369",
+   "currency": "EUR",
+   "billing_period": null,
+   "line_items": [
+    {
+     "item_code": "ME-PSU24",
+     "description": "DIN-rail power supply 24 V 5 A",
+     "quantity": 4.0,
+     "unit_price": 74.76,
+     "amount": 299.04
+    },
+    {
+     "item_code": "ME-SNT3",
+     "description": "Temperature sensor T3 (PT100)",
+     "quantity": 5.0,
+     "unit_price": 66.21,
+     "amount": 331.05
+    },
+    {
+     "item_code": "ME-HAR12",
+     "description": "Wiring harness 12-pin 1.5 m",
+     "quantity": 4.0,
+     "unit_price": 42.88,
+     "amount": 171.52
+    }
+   ],
+   "extra_charges": [],
+   "subtotal": 801.61,
+   "tax_rate": 0.0,
+   "tax_amount": 0.0,
+   "total": 801.61,
+   "amount_in_words": null,
+   "prices_include_tax": false,
+   "bank": {
+    "account_holder": "Maasbrug Electronics B.V.",
+    "account_number": "NL0792658488197287",
+    "ifsc": null,
+    "swift": "INGBNL2AXXX",
+    "bank_name": "ING Bank N.V."
+   }
+  },
+  "truth": {
+   "subtotal": 801.61,
+   "tax_amount": 0.0,
+   "total": 801.61,
+   "vendor_id": "TX5",
+   "po_id": "PO-50369",
+   "invoice_number": "ME1414"
+  },
+  "preconditions": [],
+  "damage": {
+   "kind": "stain",
+   "field": "invoice_number",
+   "box_px": [
+    1871,
+    449,
+    2003,
+    498
+   ]
+  },
+  "note": "",
+  "extra": {},
+  "original": null
+ },
+ "ok": true,
+ "decision": "APPROVED",
+ "reason": "All checks passed: duplicates (D1), bank (D2), 3-way match (D3) and data quality (D4). Work completed automatically: D4.6.",
+ "kind": "STRAIGHT_THROUGH",
+ "rules": [],
+ "ext": {
+  "document_type": "invoice",
+  "vendor_name": "Maasbrug Electronics B.V.",
+  "vendor_tax_id": "NL270415460B01",
+  "vendor_address": "6 Hafenstrasse, Tilburg",
+  "invoice_number": "ME1414",
+  "invoice_date": "2026-12-20",
+  "due_date": "2027-01-19",
+  "payment_terms": "Net 30",
+  "po_number": "PO-50369",
+  "currency": "EUR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "ME-PSU24",
+    "description": "DIN-rail power supply 24 V5 A",
+    "quantity": 4.0,
+    "unit_price": 74.76,
+    "amount": 299.04,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "ME-SNT3",
+    "description": "Temperature sensor T3 (PT100)",
+    "quantity": 5.0,
+    "unit_price": 66.21,
+    "amount": 331.05,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "ME-HAR12",
+    "description": "Wiring harness 12-pin 1.5 m",
+    "quantity": 4.0,
+    "unit_price": 42.88,
+    "amount": 171.52,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 801.61,
+  "tax_rate": 0.0,
+  "tax_amount": 0.0,
+  "tax_breakdown": [
+   {
+    "rate": 0.0,
+    "taxable": 801.61,
+    "tax": 0.0
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 801.61,
+  "amount_in_words": null,
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Maasbrug Electronics B.V.",
+   "account_number": "NL0792658488197287",
+   "ifsc": null,
+   "swift": "INGBNL2AXXX",
+   "bank_name": "ING Bank N.V."
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "ext_read": {
+  "document_type": "invoice",
+  "vendor_name": "Maasbrug Electronics B.V.",
+  "vendor_tax_id": "NL270415460B01",
+  "vendor_address": "6 Hafenstrasse, Tilburg",
+  "invoice_number": "ME1414",
+  "invoice_date": "2026-12-20",
+  "due_date": null,
+  "payment_terms": "Net 30",
+  "po_number": "PO-50369",
+  "currency": "EUR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "ME-PSU24",
+    "description": "DIN-rail power supply 24 V5 A",
+    "quantity": 4.0,
+    "unit_price": 74.76,
+    "amount": 299.04,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "ME-SNT3",
+    "description": "Temperature sensor T3 (PT100)",
+    "quantity": 5.0,
+    "unit_price": 66.21,
+    "amount": 331.05,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "ME-HAR12",
+    "description": "Wiring harness 12-pin 1.5 m",
+    "quantity": 4.0,
+    "unit_price": 42.88,
+    "amount": 171.52,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 801.61,
+  "tax_rate": 0.0,
+  "tax_amount": 0.0,
+  "tax_breakdown": [
+   {
+    "rate": 0.0,
+    "taxable": 801.61,
+    "tax": 0.0
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 801.61,
+  "amount_in_words": null,
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Maasbrug Electronics B.V.",
+   "account_number": "NL0792658488197287",
+   "ifsc": null,
+   "swift": "INGBNL2AXXX",
+   "bank_name": "ING Bank N.V."
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "fills": [
+  {
+   "field": "due_date",
+   "value": "2027-01-19",
+   "source": "terms",
+   "how": "invoice date + 'Net 30'"
+  }
+ ],
+ "corrections": [],
+ "missing": [],
+ "timings": {
+  "intake": 0.8,
+  "read": 10840.3,
+  "extract": 14585.4,
+  "verify": 25.8,
+  "match": 10.2,
+  "D0": 1.5,
+  "D1": 7.1,
+  "D2": 3.4,
+  "D3": 1.1,
+  "D4": 1.7,
+  "decide": 0.9,
+  "resolve": 12.3,
+  "total": 25546.3,
+  "complete": 25546.3
+ },
+ "cost_usd": 0.0008135,
+ "cached": false,
+ "readers": {
+  "ocr": {
+   "ok": true,
+   "model": "gemini:gemini-3.1-flash-lite",
+   "ms": 4339,
+   "cached": false,
+   "error": null,
+   "tried": [
+    {
+     "model": "groq:openai/gpt-oss-120b",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: groq:openai/gpt-oss-120b rate-limited until 20:09"
+    },
+    {
+     "model": "gemini:gemini-3.1-flash-lite",
+     "ok": true,
+     "ms": 4339,
+     "cached": false,
+     "error": null
+    }
+   ],
+   "engine": "doctr"
+  },
+  "vision": {
+   "ok": true,
+   "model": "gemini:gemini-3.1-flash-lite",
+   "ms": 8077,
+   "cached": false,
+   "error": null,
+   "tried": [
+    {
+     "model": "gemini:gemini-3.5-flash",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: gemini:gemini-3.5-flash rate-limited until 20:29"
+    },
+    {
+     "model": "gemini:gemini-3.1-flash-lite",
+     "ok": true,
+     "ms": 8077,
+     "cached": false,
+     "error": null
+    }
+   ],
+   "engine": null
+  }
+ },
+ "quality": {
+  "kind": "scan",
+  "rotation": 0,
+  "skew": 0.0,
+  "perspective": false,
+  "blur": 1418.3,
+  "usable": true,
+  "pages": 1,
+  "ocr_engine": "doctr",
+  "ocr_conf": 0.992
+ },
+ "vendor_id": "TX5",
+ "po_id": "PO-50369",
+ "po_source": "invoice",
+ "internal_ref": null,
+ "payable": 801.61,
+ "children": null,
+ "audit": [
+  {
+   "event": "intake",
+   "data": "{\"filename\": \"test-189-5b-stain-invoice_number.pdf\", \"sha256\": \"d486638e650e5068b0c80dc671289bb9bd65a15170e133057b7df781165b048b\", \"sender\": \"accounts@maasbrugelectronicsbv.nl\", \"bytes\": 493942}"
+  },
+  {
+   "event": "decision",
+   "data": "{\"decision\": \"APPROVED\", \"reason\": \"All checks passed: duplicates (D1), bank (D2), 3-way match (D3) and data quality (D4). Work completed automatically: D4.6.\", \"failed\": []}"
+  },
+  {
+   "event": "resolved",
+   "data": "{\"decision\": \"APPROVED\", \"payments\": [\"PAY-00001\"], \"notifications\": [], \"tasks\": []}"
+  }
+ ],
+ "notifications": [],
+ "tasks": [],
+ "wall_s": 25.55
+}

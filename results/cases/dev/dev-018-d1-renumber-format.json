@@ -1,0 +1,518 @@
+{
+ "case_id": "dev-018-d1-renumber-format",
+ "split": "dev",
+ "gt": {
+  "case_id": "dev-018-d1-renumber-format",
+  "split": "dev",
+  "scenario": "d1-renumber-format",
+  "template": "gst_bilingual",
+  "template_seen": true,
+  "format": "jpg",
+  "file": "dev-018-d1-renumber-format.jpg",
+  "file_type": "jpg",
+  "currency": "INR",
+  "vendor_id": "D11",
+  "sender_email": "accounts@taptipackagingindustri.in",
+  "defences": [
+   "D1"
+  ],
+  "defects": [],
+  "hard_negative": false,
+  "expected": {
+   "decision": "REJECTED",
+   "doc_type": "invoice",
+   "rule_ids": [
+    "D1.3"
+   ],
+   "autofills": [],
+   "corrections": [],
+   "vendor_request": [],
+   "children": [],
+   "payable": null
+  },
+  "fields": {
+   "document_type": "invoice",
+   "vendor_name": "Tapti Packaging Industries",
+   "vendor_tax_id": "36TEBCX2889R1ZK",
+   "invoice_number": "TPI-2026-1201",
+   "invoice_date": "2026-11-21",
+   "due_date": null,
+   "payment_terms": "Net 30",
+   "po_number": "PO-30036",
+   "currency": "INR",
+   "billing_period": null,
+   "line_items": [
+    {
+     "item_code": "TPI-SW50",
+     "description": "Stretch wrap film 500 mm roll",
+     "quantity": 20.0,
+     "unit_price": 974,
+     "amount": 19480.0
+    },
+    {
+     "item_code": "TPI-TP48",
+     "description": "BOPP tape 48 mm x 65 m",
+     "quantity": 200.0,
+     "unit_price": 65.71,
+     "amount": 13142.0
+    },
+    {
+     "item_code": "TPI-BW01",
+     "description": "Bubble wrap roll 1 m x 100 m",
+     "quantity": 12.0,
+     "unit_price": 1602,
+     "amount": 19224.0
+    },
+    {
+     "item_code": "TPI-CB5P",
+     "description": "Corrugated box 5-ply 18x12x12 in",
+     "quantity": 200.0,
+     "unit_price": 43.48,
+     "amount": 8696.0
+    }
+   ],
+   "extra_charges": [],
+   "subtotal": 60542.0,
+   "tax_rate": 18.0,
+   "tax_amount": 10897.56,
+   "total": 71439.56,
+   "amount_in_words": "Rupees Seventy-One Thousand Four Hundred Thirty-Nine and Fifty-Six Paise Only",
+   "prices_include_tax": false,
+   "bank": {
+    "account_holder": "Tapti Packaging Industries",
+    "account_number": "11073463031158",
+    "ifsc": "KKBK0817742",
+    "swift": "KKBKINBB",
+    "bank_name": "Kotak Mahindra Bank"
+   }
+  },
+  "truth": {
+   "subtotal": 60542.0,
+   "tax_amount": 10897.56,
+   "total": 71439.56,
+   "vendor_id": "D11",
+   "po_id": "PO-30036",
+   "invoice_number": "TPI-2026-1201"
+  },
+  "preconditions": [],
+  "damage": {},
+  "note": "TPI/2026/1201 -> TPI-2026-1201",
+  "extra": {},
+  "original": {
+   "invoice_no": "TPI/2026/1201",
+   "payment_ref": "UTR202631146206",
+   "paid_date": "2026-12-12",
+   "amount": 71439.56,
+   "vendor_id": "D11"
+  }
+ },
+ "ok": true,
+ "decision": "REJECTED",
+ "reason": "Duplicate of TPI/2026/1201 paid on 2026-12-12 (ref UTR202631146206); duplicate score 1.00. D1.3 Invoice no. 'TPI-2026-1201' normalises to 'TPI20261201', same as TPI/2026/1201 from this vendor.; D1.4 Same vendor, PO, line items and total as TPI/2026/1201 (renumbered duplicate).",
+ "kind": "DUPLICATE",
+ "rules": [
+  {
+   "rule_id": "D1.3",
+   "defence": "D1",
+   "name": "Normalised invoice no.",
+   "passed": false,
+   "severity": "reject",
+   "message": "Invoice no. 'TPI-2026-1201' normalises to 'TPI20261201', same as TPI/2026/1201 from this vendor.",
+   "evidence": {
+    "normalised": "TPI20261201",
+    "original": "TPI/2026/1201"
+   },
+   "weight": 1.0,
+   "na": false
+  },
+  {
+   "rule_id": "D1.4",
+   "defence": "D1",
+   "name": "Content fingerprint",
+   "passed": false,
+   "severity": "reject",
+   "message": "Same vendor, PO, line items and total as TPI/2026/1201 (renumbered duplicate).",
+   "evidence": {
+    "fingerprint": "d7e76499869a",
+    "original": "TPI/2026/1201"
+   },
+   "weight": 0.95,
+   "na": false
+  },
+  {
+   "rule_id": "D3.2",
+   "defence": "D3",
+   "name": "Qty billed <= received",
+   "passed": false,
+   "severity": "hold",
+   "message": "Line 1 (TPI-SW50): billed 20 but only 0 received and not yet billed (GRN 20, billed before 20).",
+   "evidence": {
+    "issues": [
+     {
+      "line": 1,
+      "item": "TPI-SW50",
+      "billed": 20.0,
+      "received_unbilled": 0.0,
+      "received": 20.0,
+      "billed_before": 20.0
+     },
+     {
+      "line": 2,
+      "item": "TPI-TP48",
+      "billed": 200.0,
+      "received_unbilled": 0.0,
+      "received": 200.0,
+      "billed_before": 200.0
+     },
+     {
+      "line": 3,
+      "item": "TPI-BW01",
+      "billed": 12.0,
+      "received_unbilled": 0.0,
+      "received": 12.0,
+      "billed_before": 12.0
+     },
+     {
+      "line": 4,
+      "item": "TPI-CB5P",
+      "billed": 200.0,
+      "received_unbilled": 0.0,
+      "received": 200.0,
+      "billed_before": 200.0
+     }
+    ]
+   },
+   "weight": 0.0,
+   "na": false
+  },
+  {
+   "rule_id": "D3.4",
+   "defence": "D3",
+   "name": "Cumulative <= PO",
+   "passed": false,
+   "severity": "hold",
+   "message": "Line 1 (TPI-SW50): 20 already billed of PO qty 20; billing 20 more exceeds the PO.",
+   "evidence": {
+    "issues": [
+     {
+      "line": 1,
+      "item": "TPI-SW50",
+      "billed": 20.0,
+      "po_qty": 20.0,
+      "billed_before": 20.0
+     },
+     {
+      "line": 2,
+      "item": "TPI-TP48",
+      "billed": 200.0,
+      "po_qty": 200.0,
+      "billed_before": 200.0
+     },
+     {
+      "line": 3,
+      "item": "TPI-BW01",
+      "billed": 12.0,
+      "po_qty": 12.0,
+      "billed_before": 12.0
+     },
+     {
+      "line": 4,
+      "item": "TPI-CB5P",
+      "billed": 200.0,
+      "po_qty": 200.0,
+      "billed_before": 200.0
+     }
+    ]
+   },
+   "weight": 0.0,
+   "na": false
+  }
+ ],
+ "ext": {
+  "document_type": "invoice",
+  "vendor_name": "Tapti Packaging Industries",
+  "vendor_tax_id": "36TEBCX2889R1ZK",
+  "vendor_address": "28, Pithampur Sector 3, Hyderabad 671399, Telangana",
+  "invoice_number": "TPI-2026-1201",
+  "invoice_date": "2026-11-21",
+  "due_date": "2026-12-21",
+  "payment_terms": "Net 30",
+  "po_number": "PO-30036",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "TPI-SW50",
+    "description": "Stretch wrap film 500 mm roll",
+    "quantity": 20.0,
+    "unit_price": 974.0,
+    "amount": 19480.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "TPI-TP48",
+    "description": "BOPP tape 48 mm X 65 m",
+    "quantity": 200.0,
+    "unit_price": 65.71,
+    "amount": 13142.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "TPI-BW01",
+    "description": "Bubble wrap roll 1 m X 100 m",
+    "quantity": 12.0,
+    "unit_price": 1602.0,
+    "amount": 19224.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "TPI-CB5P",
+    "description": "Corrugated box 5-ply 18x12x12 in",
+    "quantity": 200.0,
+    "unit_price": 43.48,
+    "amount": 8696.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 60542.0,
+  "tax_rate": 18.0,
+  "tax_amount": 10897.56,
+  "tax_breakdown": [
+   {
+    "rate": 18.0,
+    "taxable": 60542.0,
+    "tax": 10897.56
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 71439.56,
+  "amount_in_words": "Rupees Seventy-One Thousand Four Hundred Thirty-Nine and Fifty-Six Paise Only",
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Tapti Packaging Industries",
+   "account_number": "11073463031158",
+   "ifsc": "KKBK0817742",
+   "swift": "KKBKINBB",
+   "bank_name": "Kotak Mahindra Bank"
+  },
+  "confidence": {
+   "vendor_name": 0.99,
+   "invoice_number": 0.99,
+   "invoice_date": 0.99,
+   "po_number": 0.99,
+   "line_items": 0.98,
+   "total": 0.99,
+   "bank": 0.99
+  }
+ },
+ "ext_read": {
+  "document_type": "invoice",
+  "vendor_name": "Tapti Packaging Industries",
+  "vendor_tax_id": "36TEBCX2889R1ZK",
+  "vendor_address": "28, Pithampur Sector 3, Hyderabad 671399, Telangana",
+  "invoice_number": "TPI-2026-1201",
+  "invoice_date": "2026-11-21",
+  "due_date": null,
+  "payment_terms": "Net 30",
+  "po_number": "PO-30036",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "TPI-SW50",
+    "description": "Stretch wrap film 500 mm roll",
+    "quantity": 20.0,
+    "unit_price": 974.0,
+    "amount": 19480.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "TPI-TP48",
+    "description": "BOPP tape 48 mm X 65 m",
+    "quantity": 200.0,
+    "unit_price": 65.71,
+    "amount": 13142.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "TPI-BWO1",
+    "description": "Bubble wrap roll 1 m X 100 m",
+    "quantity": 12.0,
+    "unit_price": 1602.0,
+    "amount": 19224.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "TPI-CB5P",
+    "description": "Corrugated box 5-ply 18x12x12 in",
+    "quantity": 200.0,
+    "unit_price": 43.48,
+    "amount": 8696.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 60542.0,
+  "tax_rate": 18.0,
+  "tax_amount": 10897.56,
+  "tax_breakdown": [
+   {
+    "rate": 18.0,
+    "taxable": 60542.0,
+    "tax": 10897.56
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 71439.56,
+  "amount_in_words": "Rupees Seventy-One Thousand Four Hundred Thirty-Nine and Fifty-Six Paise Only",
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Tapti Packaging Industries",
+   "account_number": "11073463031158",
+   "ifsc": "KKBK0817742",
+   "swift": "KKBKINBB",
+   "bank_name": "Kotak Mahindra Bank"
+  },
+  "confidence": {
+   "vendor_name": 0.99,
+   "invoice_number": 0.99,
+   "invoice_date": 0.99,
+   "po_number": 0.99,
+   "line_items": 0.98,
+   "total": 0.99,
+   "bank": 0.99
+  }
+ },
+ "fills": [
+  {
+   "field": "due_date",
+   "value": "2026-12-21",
+   "source": "terms",
+   "how": "invoice date + 'Net 30'"
+  }
+ ],
+ "corrections": [
+  {
+   "field": "line_items.2.item_code",
+   "from": "TPI-BWO1",
+   "to": "TPI-BW01",
+   "why": "description + price match PO line"
+  }
+ ],
+ "missing": [],
+ "timings": {
+  "intake": 0.8,
+  "read": 16051.6,
+  "extract": 933.8,
+  "verify": 13.9,
+  "match": 10.3,
+  "D0": 1.4,
+  "D1": 8.7,
+  "D2": 3.1,
+  "D3": 1.5,
+  "D4": 1.1,
+  "decide": 1.0,
+  "resolve": 11.6,
+  "total": 17101.4,
+  "complete": 17101.4
+ },
+ "cost_usd": 0.0018362,
+ "cached": true,
+ "readers": {
+  "ocr": {
+   "ok": true,
+   "model": "groq:openai/gpt-oss-120b",
+   "ms": 1937,
+   "cached": true,
+   "error": null,
+   "tried": [
+    {
+     "model": "groq:openai/gpt-oss-120b",
+     "ok": true,
+     "ms": 1937,
+     "cached": true,
+     "error": null
+    }
+   ],
+   "engine": "doctr"
+  },
+  "vision": {
+   "ok": true,
+   "model": "gemini:gemini-3.1-flash-lite",
+   "ms": 3790,
+   "cached": true,
+   "error": null,
+   "tried": [
+    {
+     "model": "gemini:gemini-3.5-flash",
+     "ok": false,
+     "ms": 909,
+     "cached": false,
+     "error": "InstructorRetryException: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate"
+    },
+    {
+     "model": "gemini:gemini-3.1-flash-lite",
+     "ok": true,
+     "ms": 3790,
+     "cached": true,
+     "error": null
+    }
+   ],
+   "engine": null
+  }
+ },
+ "quality": {
+  "kind": "scan",
+  "rotation": 0,
+  "skew": 0.0,
+  "perspective": false,
+  "blur": 1641.5,
+  "usable": true,
+  "pages": 1,
+  "ocr_engine": "doctr",
+  "ocr_conf": 0.962
+ },
+ "vendor_id": "D11",
+ "po_id": "PO-30036",
+ "po_source": "invoice",
+ "internal_ref": null,
+ "payable": 0.0,
+ "children": null,
+ "audit": [
+  {
+   "event": "intake",
+   "data": "{\"filename\": \"dev-018-d1-renumber-format.jpg\", \"sha256\": \"9d9dd5fb335a418b5e068cafe6d3ac24698a66cc582f95d95da8edca943cacf3\", \"sender\": \"accounts@taptipackagingindustri.in\", \"bytes\": 251940}"
+  },
+  {
+   "event": "decision",
+   "data": "{\"decision\": \"REJECTED\", \"reason\": \"Duplicate of TPI/2026/1201 paid on 2026-12-12 (ref UTR202631146206); duplicate score 1.00. D1.3 Invoice no. 'TPI-2026-1201' normalises to 'TPI20261201', same as TPI/2026/1201 from this vendor.; D1.4 Same vendor, PO, line items and total as TPI/2026/1201 (renumbered duplicate).\", \"failed\": [\"D1.3\", \"D1.4\", \"D3.2\", \"D3.4\"]}"
+  },
+  {
+   "event": "resolved",
+   "data": "{\"decision\": \"REJECTED\", \"payments\": [], \"notifications\": [\"N-00001\", \"N-00002\"], \"tasks\": []}"
+  }
+ ],
+ "notifications": [
+  {
+   "kind": "duplicate_vendor_reply",
+   "to_role": "vendor",
+   "to_email": "meowyadav2+vendor.d11@gmail.com",
+   "subject": "Invoice TPI-2026-1201: already paid / already received",
+   "status": "logged"
+  },
+  {
+   "kind": "duplicate_ap_sidebyside",
+   "to_role": "ap",
+   "to_email": "meowyadav2+ap@gmail.com",
+   "subject": "[Duplicate blocked] TPI-2026-1201 vs TPI/2026/1201",
+   "status": "logged"
+  }
+ ],
+ "tasks": [],
+ "wall_s": 17.11
+}

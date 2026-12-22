@@ -1,0 +1,344 @@
+{
+ "case_id": "dev-013-d4neg-clean-scan",
+ "split": "dev",
+ "gt": {
+  "case_id": "dev-013-d4neg-clean-scan",
+  "split": "dev",
+  "scenario": "d4neg-clean-scan",
+  "template": "us_sales_tax",
+  "template_seen": true,
+  "format": "scan300",
+  "file": "dev-013-d4neg-clean-scan.pdf",
+  "file_type": "pdf",
+  "currency": "USD",
+  "vendor_id": "DX3",
+  "sender_email": "accounts@harborpointanalyticsin.com",
+  "defences": [
+   "D4"
+  ],
+  "defects": [],
+  "hard_negative": true,
+  "expected": {
+   "decision": "APPROVED",
+   "doc_type": "invoice",
+   "rule_ids": [],
+   "autofills": [],
+   "corrections": [],
+   "vendor_request": [],
+   "children": [],
+   "payable": null
+  },
+  "fields": {
+   "document_type": "invoice",
+   "vendor_name": "Harbor Point Analytics Inc.",
+   "vendor_tax_id": "55-7062000",
+   "invoice_number": "HP/26-27/1288",
+   "invoice_date": "2026-12-16",
+   "due_date": null,
+   "payment_terms": "Net 30",
+   "po_number": "PO-30026",
+   "currency": "USD",
+   "billing_period": null,
+   "line_items": [
+    {
+     "item_code": "HP-DSHM",
+     "description": "Analytics dashboard subscription - monthly",
+     "quantity": 12.0,
+     "unit_price": 3596.26,
+     "amount": 43155.12
+    },
+    {
+     "item_code": "HP-CONH",
+     "description": "Data consulting (per hour)",
+     "quantity": 25.0,
+     "unit_price": 191.23,
+     "amount": 4780.75
+    }
+   ],
+   "extra_charges": [],
+   "subtotal": 47935.87,
+   "tax_rate": 8.25,
+   "tax_amount": 3954.71,
+   "total": 51890.58,
+   "amount_in_words": null,
+   "prices_include_tax": false,
+   "bank": {
+    "account_holder": "Harbor Point Analytics Inc.",
+    "account_number": "750772011572",
+    "ifsc": null,
+    "swift": "CHASUS33XXX",
+    "bank_name": "JPMorgan Chase Bank"
+   }
+  },
+  "truth": {
+   "subtotal": 47935.87,
+   "tax_amount": 3954.71,
+   "total": 51890.58,
+   "vendor_id": "DX3",
+   "po_id": "PO-30026",
+   "invoice_number": "HP/26-27/1288"
+  },
+  "preconditions": [],
+  "damage": {},
+  "note": "",
+  "extra": {},
+  "original": null
+ },
+ "ok": true,
+ "decision": "APPROVED",
+ "reason": "All checks passed: duplicates (D1), bank (D2), 3-way match (D3) and data quality (D4). Work completed automatically: D4.1, D4.6. Signals noted (not blocking): D2.6 amount z-score 15.7 vs vendor history.",
+ "kind": "STRAIGHT_THROUGH",
+ "rules": [
+  {
+   "rule_id": "D2.6",
+   "defence": "D2",
+   "name": "Behaviour",
+   "passed": false,
+   "severity": "signal",
+   "message": "amount z-score 15.7 vs vendor history.",
+   "evidence": {
+    "z_score": 15.72,
+    "history": 17,
+    "signals": [
+     "amount z-score 15.7 vs vendor history"
+    ],
+    "verified_change": false
+   },
+   "weight": 0.15,
+   "na": false
+  }
+ ],
+ "ext": {
+  "document_type": "invoice",
+  "vendor_name": "Harbor Point Analytics Inc.",
+  "vendor_tax_id": "55-7062000",
+  "vendor_address": "31 Mill Lane, Columbus, OH",
+  "invoice_number": "HP/26-27/1288",
+  "invoice_date": "2026-12-16",
+  "due_date": "2027-01-15",
+  "payment_terms": "Net 30",
+  "po_number": "PO-30026",
+  "currency": "USD",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "HP-DSHM",
+    "description": "Analytics dashboard subscription monthly.",
+    "quantity": 12.0,
+    "unit_price": 3596.26,
+    "amount": 43155.12,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "HP-CONH",
+    "description": "Data consulting (per hour)",
+    "quantity": 25.0,
+    "unit_price": 191.23,
+    "amount": 4780.75,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 47935.87,
+  "tax_rate": 8.25,
+  "tax_amount": 3954.71,
+  "tax_breakdown": [
+   {
+    "rate": 8.25,
+    "taxable": 47935.87,
+    "tax": 3954.71
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 51890.58,
+  "amount_in_words": null,
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Harbor Point Analytics Inc.",
+   "account_number": "750772011572",
+   "ifsc": null,
+   "swift": "CHASUS33XXX",
+   "bank_name": "JPMorgan-Chasel Bank"
+  },
+  "confidence": {
+   "vendor_name": 0.99,
+   "invoice_number": 0.99,
+   "invoice_date": 0.99,
+   "po_number": 0.99,
+   "line_items": 0.98,
+   "total": 0.99,
+   "bank": 0.99
+  }
+ },
+ "ext_read": {
+  "document_type": "invoice",
+  "vendor_name": "Harbor Point Analytics Inc.",
+  "vendor_tax_id": "55-7062000",
+  "vendor_address": "31 Mill Lane, Columbus, OH",
+  "invoice_number": "HP/26-27/1288",
+  "invoice_date": "2026-12-16",
+  "due_date": null,
+  "payment_terms": "Net 30",
+  "po_number": "PO-30026",
+  "currency": "USD",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "HP-DSHM",
+    "description": "Analytics dashboard subscription monthly.",
+    "quantity": 12.0,
+    "unit_price": 3596.26,
+    "amount": 43155.12,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "HP-CONH",
+    "description": "Data consulting (per hour)",
+    "quantity": 25.0,
+    "unit_price": 191.23,
+    "amount": 4780.75,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 47935.87,
+  "tax_rate": 8.25,
+  "tax_amount": 3954.71,
+  "tax_breakdown": [
+   {
+    "rate": 8.25,
+    "taxable": 47935.87,
+    "tax": 3954.71
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 51890.58,
+  "amount_in_words": null,
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Harbor Point Analytics Inc.",
+   "account_number": "750772011572",
+   "ifsc": null,
+   "swift": "CHASUS33XXX",
+   "bank_name": "JPMorgan-Chasel Bank"
+  },
+  "confidence": {
+   "vendor_name": 0.99,
+   "invoice_number": 0.99,
+   "invoice_date": 0.99,
+   "po_number": 0.99,
+   "line_items": 0.98,
+   "total": 0.99,
+   "bank": 0.99
+  }
+ },
+ "fills": [
+  {
+   "field": "due_date",
+   "value": "2027-01-15",
+   "source": "terms",
+   "how": "invoice date + 'Net 30'"
+  }
+ ],
+ "corrections": [],
+ "missing": [],
+ "timings": {
+  "intake": 0.8,
+  "read": 14282.8,
+  "extract": 989.6,
+  "verify": 7.8,
+  "match": 7.6,
+  "D0": 1.0,
+  "D1": 6.0,
+  "D2": 2.3,
+  "D3": 0.8,
+  "D4": 0.8,
+  "decide": 0.7,
+  "resolve": 10.4,
+  "total": 15353.6,
+  "complete": 15353.6
+ },
+ "cost_usd": 0.0014599499999999998,
+ "cached": true,
+ "readers": {
+  "ocr": {
+   "ok": true,
+   "model": "groq:openai/gpt-oss-120b",
+   "ms": 1432,
+   "cached": true,
+   "error": null,
+   "tried": [
+    {
+     "model": "groq:openai/gpt-oss-120b",
+     "ok": true,
+     "ms": 1432,
+     "cached": true,
+     "error": null
+    }
+   ],
+   "engine": "doctr"
+  },
+  "vision": {
+   "ok": true,
+   "model": "gemini:gemini-3.1-flash-lite",
+   "ms": 4524,
+   "cached": true,
+   "error": null,
+   "tried": [
+    {
+     "model": "gemini:gemini-3.5-flash",
+     "ok": false,
+     "ms": 960,
+     "cached": false,
+     "error": "InstructorRetryException: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate"
+    },
+    {
+     "model": "gemini:gemini-3.1-flash-lite",
+     "ok": true,
+     "ms": 4524,
+     "cached": true,
+     "error": null
+    }
+   ],
+   "engine": null
+  }
+ },
+ "quality": {
+  "kind": "scan",
+  "rotation": 0,
+  "skew": 0.3,
+  "perspective": false,
+  "blur": 550.9,
+  "usable": true,
+  "pages": 1,
+  "ocr_engine": "doctr",
+  "ocr_conf": 0.972
+ },
+ "vendor_id": "DX3",
+ "po_id": "PO-30026",
+ "po_source": "invoice",
+ "internal_ref": null,
+ "payable": 51890.58,
+ "children": null,
+ "audit": [
+  {
+   "event": "intake",
+   "data": "{\"filename\": \"dev-013-d4neg-clean-scan.pdf\", \"sha256\": \"a5a3e8b2dfd0fb4bcff8f44565d3b4042fa49658e1b83022851e3d9493a69a20\", \"sender\": \"accounts@harborpointanalyticsin.com\", \"bytes\": 629183}"
+  },
+  {
+   "event": "decision",
+   "data": "{\"decision\": \"APPROVED\", \"reason\": \"All checks passed: duplicates (D1), bank (D2), 3-way match (D3) and data quality (D4). Work completed automatically: D4.1, D4.6. Signals noted (not blocking): D2.6 amount z-score 15.7 vs vendor history.\", \"failed\": [\"D2.6\"]}"
+  },
+  {
+   "event": "resolved",
+   "data": "{\"decision\": \"APPROVED\", \"payments\": [\"PAY-00001\"], \"notifications\": [], \"tasks\": []}"
+  }
+ ],
+ "notifications": [],
+ "tasks": [],
+ "wall_s": 15.36
+}

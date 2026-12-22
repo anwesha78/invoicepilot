@@ -1,0 +1,356 @@
+{
+ "case_id": "test-194-5c-calc-rounding",
+ "split": "test",
+ "gt": {
+  "case_id": "test-194-5c-calc-rounding",
+  "split": "test",
+  "scenario": "5c-calc-rounding",
+  "template": "corporate",
+  "template_seen": true,
+  "format": "born_digital",
+  "file": "test-194-5c-calc-rounding.pdf",
+  "file_type": "pdf",
+  "currency": "EUR",
+  "vendor_id": "TX1",
+  "sender_email": "accounts@harzfeldmaschinenbaugm.de",
+  "defences": [
+   "D3"
+  ],
+  "defects": [
+   "5c"
+  ],
+  "hard_negative": false,
+  "expected": {
+   "decision": "APPROVED",
+   "doc_type": "invoice",
+   "rule_ids": [
+    "D3.7"
+   ],
+   "autofills": [],
+   "corrections": [
+    {
+     "field": "total",
+     "from": 64198.33,
+     "to": 64197.33
+    }
+   ],
+   "vendor_request": [],
+   "children": [],
+   "payable": null
+  },
+  "fields": {
+   "document_type": "invoice",
+   "vendor_name": "Harzfeld Maschinenbau GmbH",
+   "vendor_tax_id": "DE543099984",
+   "invoice_number": "HM/26-27/1648",
+   "invoice_date": "2026-12-20",
+   "due_date": null,
+   "payment_terms": "Net 45",
+   "po_number": "PO-50378",
+   "currency": "EUR",
+   "billing_period": null,
+   "line_items": [
+    {
+     "item_code": "HM-LG40",
+     "description": "Linear guide rail 40 mm x 1 m",
+     "quantity": 2.0,
+     "unit_price": 390.22,
+     "amount": 780.44
+    },
+    {
+     "item_code": "HM-GR118",
+     "description": "Helical gear module 2.5, 118 T",
+     "quantity": 10.0,
+     "unit_price": 724.49,
+     "amount": 7244.9
+    },
+    {
+     "item_code": "HM-SB2210",
+     "description": "Spindle bearing assembly SB-2210",
+     "quantity": 25.0,
+     "unit_price": 1836.88,
+     "amount": 45922.0
+    }
+   ],
+   "extra_charges": [],
+   "subtotal": 53947.34,
+   "tax_rate": 19.0,
+   "tax_amount": 10249.99,
+   "total": 64198.33,
+   "amount_in_words": null,
+   "prices_include_tax": false,
+   "bank": {
+    "account_holder": "Harzfeld Maschinenbau GmbH",
+    "account_number": "DE26140965451455414554",
+    "ifsc": null,
+    "swift": "COBADEFFXXX",
+    "bank_name": "Commerzbank AG"
+   }
+  },
+  "truth": {
+   "subtotal": 53947.34,
+   "tax_amount": 10249.99,
+   "total": 64197.33,
+   "vendor_id": "TX1",
+   "po_id": "PO-50378",
+   "invoice_number": "HM/26-27/1648"
+  },
+  "preconditions": [],
+  "damage": {},
+  "note": "",
+  "extra": {
+   "arithmetic_error": "genuine"
+  },
+  "original": null
+ },
+ "ok": true,
+ "decision": "APPROVED",
+ "reason": "All checks passed: duplicates (D1), bank (D2), 3-way match (D3) and data quality (D4). Work completed automatically: D4.6. Signals noted (not blocking): D1.6 Vendor record TX1 duplicates TX1D (Harzfeld Maschinenbau GmbH (Unit 2)): same tax ID / bank account. (invoices are de-duplicated across both records); D2.6 amount z-score 4.0 vs vendor history.",
+ "kind": "STRAIGHT_THROUGH",
+ "rules": [
+  {
+   "rule_id": "D1.6",
+   "defence": "D1",
+   "name": "Cross-vendor",
+   "passed": false,
+   "severity": "signal",
+   "message": "Vendor record TX1 duplicates TX1D (Harzfeld Maschinenbau GmbH (Unit 2)): same tax ID / bank account. (invoices are de-duplicated across both records)",
+   "evidence": {
+    "duplicate_record": "TX1",
+    "original_record": "TX1D"
+   },
+   "weight": 0.1,
+   "na": false
+  },
+  {
+   "rule_id": "D2.6",
+   "defence": "D2",
+   "name": "Behaviour",
+   "passed": false,
+   "severity": "signal",
+   "message": "amount z-score 4.0 vs vendor history.",
+   "evidence": {
+    "z_score": 4.0,
+    "history": 9,
+    "signals": [
+     "amount z-score 4.0 vs vendor history"
+    ],
+    "verified_change": false
+   },
+   "weight": 0.15,
+   "na": false
+  }
+ ],
+ "ext": {
+  "document_type": "invoice",
+  "vendor_name": "Harzfeld Maschinenbau GmbH",
+  "vendor_tax_id": "DE543099984",
+  "vendor_address": "27 Commerce Drive, Bremen",
+  "invoice_number": "HM/26-27/1648",
+  "invoice_date": "2026-12-20",
+  "due_date": "2027-02-03",
+  "payment_terms": "Net 45",
+  "po_number": "PO-50378",
+  "currency": "EUR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "HM-LG40",
+    "description": "Linear guide rail 40 mm x 1 m",
+    "quantity": 2.0,
+    "unit_price": 390.22,
+    "amount": 780.44,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "HM-GR118",
+    "description": "Helical gear module 2.5, 118 T",
+    "quantity": 10.0,
+    "unit_price": 724.49,
+    "amount": 7244.9,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "HM-SB2210",
+    "description": "Spindle bearing assembly SB-2210",
+    "quantity": 25.0,
+    "unit_price": 1836.88,
+    "amount": 45922.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 53947.34,
+  "tax_rate": 19.0,
+  "tax_amount": 10249.99,
+  "tax_breakdown": [],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 64198.33,
+  "amount_in_words": null,
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Harzfeld Maschinenbau GmbH",
+   "account_number": "DE26140965451455414554",
+   "ifsc": null,
+   "swift": "COBADEFFXXX",
+   "bank_name": "Commerzbank AG"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "ext_read": {
+  "document_type": "invoice",
+  "vendor_name": "Harzfeld Maschinenbau GmbH",
+  "vendor_tax_id": "DE543099984",
+  "vendor_address": "27 Commerce Drive, Bremen",
+  "invoice_number": "HM/26-27/1648",
+  "invoice_date": "2026-12-20",
+  "due_date": null,
+  "payment_terms": "Net 45",
+  "po_number": "PO-50378",
+  "currency": "EUR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "HM-LG40",
+    "description": "Linear guide rail 40 mm x 1 m",
+    "quantity": 2.0,
+    "unit_price": 390.22,
+    "amount": 780.44,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "HM-GR118",
+    "description": "Helical gear module 2.5, 118 T",
+    "quantity": 10.0,
+    "unit_price": 724.49,
+    "amount": 7244.9,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "HM-SB2210",
+    "description": "Spindle bearing assembly SB-2210",
+    "quantity": 25.0,
+    "unit_price": 1836.88,
+    "amount": 45922.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 53947.34,
+  "tax_rate": 19.0,
+  "tax_amount": 10249.99,
+  "tax_breakdown": [],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 64198.33,
+  "amount_in_words": null,
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Harzfeld Maschinenbau GmbH",
+   "account_number": "DE26140965451455414554",
+   "ifsc": null,
+   "swift": "COBADEFFXXX",
+   "bank_name": "Commerzbank AG"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "fills": [
+  {
+   "field": "due_date",
+   "value": "2027-02-03",
+   "source": "terms",
+   "how": "invoice date + 'Net 45'"
+  }
+ ],
+ "corrections": [],
+ "missing": [],
+ "timings": {
+  "intake": 0.8,
+  "read": 17.5,
+  "extract": 6744.2,
+  "verify": 16.8,
+  "match": 6.8,
+  "D0": 1.2,
+  "D1": 5.4,
+  "D2": 2.2,
+  "D3": 0.9,
+  "D4": 1.2,
+  "decide": 0.9,
+  "resolve": 17.3,
+  "total": 6877.0,
+  "complete": 6877.0
+ },
+ "cost_usd": 0.0003588,
+ "cached": false,
+ "readers": {
+  "text": {
+   "ok": true,
+   "model": "gemini:gemini-3.1-flash-lite",
+   "ms": 3253,
+   "cached": false,
+   "error": null,
+   "tried": [
+    {
+     "model": "groq:openai/gpt-oss-120b",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: groq:openai/gpt-oss-120b rate-limited until 20:09"
+    },
+    {
+     "model": "gemini:gemini-3.1-flash-lite",
+     "ok": true,
+     "ms": 3253,
+     "cached": false,
+     "error": null
+    }
+   ],
+   "engine": null
+  }
+ },
+ "quality": {
+  "kind": "text"
+ },
+ "vendor_id": "TX1",
+ "po_id": "PO-50378",
+ "po_source": "invoice",
+ "internal_ref": null,
+ "payable": 64197.329999999994,
+ "children": null,
+ "audit": [
+  {
+   "event": "intake",
+   "data": "{\"filename\": \"test-194-5c-calc-rounding.pdf\", \"sha256\": \"48c62bf1a5b2e0e5d67398d851c08451eb20ce80f1cf8b1c8b6a0175a3ddcf77\", \"sender\": \"accounts@harzfeldmaschinenbaugm.de\", \"bytes\": 2924}"
+  },
+  {
+   "event": "decision",
+   "data": "{\"decision\": \"APPROVED\", \"reason\": \"All checks passed: duplicates (D1), bank (D2), 3-way match (D3) and data quality (D4). Work completed automatically: D4.6. Signals noted (not blocking): D1.6 Vendor record TX1 duplicates TX1D (Harzfeld Maschinenbau GmbH (Unit 2)): same tax ID / bank account. (invoices are de-duplicated across both records); D2.6 amount z-score 4.0 vs vendor history.\", \"failed\": [\"D1.6\", \"D2.6\"]}"
+  },
+  {
+   "event": "resolved",
+   "data": "{\"decision\": \"APPROVED\", \"payments\": [\"PAY-00001\"], \"notifications\": [], \"tasks\": []}"
+  }
+ ],
+ "notifications": [],
+ "tasks": [],
+ "wall_s": 6.88
+}

@@ -1,0 +1,503 @@
+{
+ "case_id": "test-159-combo-duplicate-plus-bank-change",
+ "split": "test",
+ "gt": {
+  "case_id": "test-159-combo-duplicate-plus-bank-change",
+  "split": "test",
+  "scenario": "combo-duplicate-plus-bank-change",
+  "template": "gst_tax",
+  "template_seen": true,
+  "format": "born_digital",
+  "file": "test-159-combo-duplicate-plus-bank-change.pdf",
+  "file_type": "pdf",
+  "currency": "INR",
+  "vendor_id": "T12",
+  "sender_email": "accounts@hampifastenersenterpri.in",
+  "defences": [
+   "D1",
+   "D2"
+  ],
+  "defects": [],
+  "hard_negative": false,
+  "expected": {
+   "decision": "REJECTED",
+   "doc_type": "invoice",
+   "rule_ids": [
+    "D1.4",
+    "D2.1"
+   ],
+   "autofills": [],
+   "corrections": [],
+   "vendor_request": [],
+   "children": [],
+   "payable": null
+  },
+  "fields": {
+   "document_type": "invoice",
+   "vendor_name": "Hampi Fasteners Enterprises",
+   "vendor_tax_id": "06HHHCX9683J1ZX",
+   "invoice_number": "HFE1679",
+   "invoice_date": "2026-11-21",
+   "due_date": null,
+   "payment_terms": "2/10 Net 30",
+   "po_number": "PO-50317",
+   "currency": "INR",
+   "billing_period": null,
+   "line_items": [
+    {
+     "item_code": "HFE-SS08",
+     "description": "Socket head cap screw M8 x 30 (box of 100)",
+     "quantity": 20.0,
+     "unit_price": 976,
+     "amount": 19520.0
+    },
+    {
+     "item_code": "HFE-WS12",
+     "description": "Flat washer 12 mm (box of 200)",
+     "quantity": 100.0,
+     "unit_price": 421,
+     "amount": 42100.0
+    }
+   ],
+   "extra_charges": [],
+   "subtotal": 61620.0,
+   "tax_rate": 5.0,
+   "tax_amount": 3081.0,
+   "total": 64701.0,
+   "amount_in_words": "Rupees Sixty-Four Thousand Seven Hundred One Only",
+   "prices_include_tax": false,
+   "bank": {
+    "account_holder": "Hampi Fasteners Enterprises",
+    "account_number": "1933114399316",
+    "ifsc": "YESB0226112",
+    "swift": "KKBKINBB",
+    "bank_name": "Yes Bank"
+   }
+  },
+  "truth": {
+   "subtotal": 61620.0,
+   "tax_amount": 3081.0,
+   "total": 64701.0,
+   "vendor_id": "T12",
+   "po_id": "PO-50317",
+   "invoice_number": "HFE1679"
+  },
+  "preconditions": [],
+  "damage": {},
+  "note": "precedence: certain duplicate -> REJECTED; bank-change alert still raised",
+  "extra": {},
+  "original": {
+   "invoice_no": "HFE1675",
+   "payment_ref": "UTR202663502065",
+   "paid_date": "2026-12-12",
+   "amount": 64701.0,
+   "vendor_id": "T12"
+  }
+ },
+ "ok": true,
+ "decision": "REJECTED",
+ "reason": "Duplicate of HFE1675 paid on 2026-12-12 (ref UTR202663502065); duplicate score 1.00. D1.2 Page looks like a re-scan of HFE1675 (pHash distance 2/64, same amount).; D1.4 Same vendor, PO, line items and total as HFE1675 (renumbered duplicate). | ALSO: D2.1 Invoice account xxxxxxxxx9316 differs from verified master account xxxxxxxxxx6588. Payment frozen.; D2.2 IFSC YESB0226112 != master KKBK0353177; bank 'Yes Bank' != master 'Kotak Mahindra Bank'. (fraud alert raised).",
+ "kind": "DUPLICATE",
+ "rules": [
+  {
+   "rule_id": "D1.2",
+   "defence": "D1",
+   "name": "Perceptual page hash",
+   "passed": false,
+   "severity": "reject",
+   "message": "Page looks like a re-scan of HFE1675 (pHash distance 2/64, same amount).",
+   "evidence": {
+    "distance": 2,
+    "original": "HFE1675"
+   },
+   "weight": 0.95,
+   "na": false
+  },
+  {
+   "rule_id": "D1.4",
+   "defence": "D1",
+   "name": "Content fingerprint",
+   "passed": false,
+   "severity": "reject",
+   "message": "Same vendor, PO, line items and total as HFE1675 (renumbered duplicate).",
+   "evidence": {
+    "fingerprint": "472a5e3ba53b",
+    "original": "HFE1675"
+   },
+   "weight": 0.95,
+   "na": false
+  },
+  {
+   "rule_id": "D2.1",
+   "defence": "D2",
+   "name": "Account vs master",
+   "passed": false,
+   "severity": "freeze",
+   "message": "Invoice account xxxxxxxxx9316 differs from verified master account xxxxxxxxxx6588. Payment frozen.",
+   "evidence": {
+    "invoice": "xxxxxxxxx9316",
+    "master": "xxxxxxxxxx6588",
+    "invoice_full": "1933114399316"
+   },
+   "weight": 0.0,
+   "na": false
+  },
+  {
+   "rule_id": "D2.2",
+   "defence": "D2",
+   "name": "Routing / bank / country",
+   "passed": false,
+   "severity": "freeze",
+   "message": "IFSC YESB0226112 != master KKBK0353177; bank 'Yes Bank' != master 'Kotak Mahindra Bank'.",
+   "evidence": {
+    "issues": [
+     "IFSC YESB0226112 != master KKBK0353177",
+     "bank 'Yes Bank' != master 'Kotak Mahindra Bank'"
+    ]
+   },
+   "weight": 0.0,
+   "na": false
+  },
+  {
+   "rule_id": "D2.5",
+   "defence": "D2",
+   "name": "Pressure language",
+   "passed": false,
+   "severity": "signal",
+   "message": "Pressure wording found: bank details have changed (signal only).",
+   "evidence": {
+    "phrases": [
+     "bank details have changed"
+    ]
+   },
+   "weight": 0.2,
+   "na": false
+  },
+  {
+   "rule_id": "D2.6",
+   "defence": "D2",
+   "name": "Behaviour",
+   "passed": false,
+   "severity": "signal",
+   "message": "first payment to this account.",
+   "evidence": {
+    "z_score": 2.81,
+    "history": 9,
+    "signals": [
+     "first payment to this account"
+    ],
+    "verified_change": false
+   },
+   "weight": 0.3,
+   "na": false
+  },
+  {
+   "rule_id": "D3.2",
+   "defence": "D3",
+   "name": "Qty billed <= received",
+   "passed": false,
+   "severity": "hold",
+   "message": "Line 1 (HFE-SS08): billed 20 but only 0 received and not yet billed (GRN 20, billed before 20).",
+   "evidence": {
+    "issues": [
+     {
+      "line": 1,
+      "item": "HFE-SS08",
+      "billed": 20.0,
+      "received_unbilled": 0.0,
+      "received": 20.0,
+      "billed_before": 20.0
+     },
+     {
+      "line": 2,
+      "item": "HFE-WS12",
+      "billed": 100.0,
+      "received_unbilled": 0.0,
+      "received": 100.0,
+      "billed_before": 100.0
+     }
+    ]
+   },
+   "weight": 0.0,
+   "na": false
+  },
+  {
+   "rule_id": "D3.4",
+   "defence": "D3",
+   "name": "Cumulative <= PO",
+   "passed": false,
+   "severity": "hold",
+   "message": "Line 1 (HFE-SS08): 20 already billed of PO qty 20; billing 20 more exceeds the PO.",
+   "evidence": {
+    "issues": [
+     {
+      "line": 1,
+      "item": "HFE-SS08",
+      "billed": 20.0,
+      "po_qty": 20.0,
+      "billed_before": 20.0
+     },
+     {
+      "line": 2,
+      "item": "HFE-WS12",
+      "billed": 100.0,
+      "po_qty": 100.0,
+      "billed_before": 100.0
+     }
+    ]
+   },
+   "weight": 0.0,
+   "na": false
+  }
+ ],
+ "ext": {
+  "document_type": "invoice",
+  "vendor_name": "Hampi Fasteners Enterprises",
+  "vendor_tax_id": "06HHHCX9683J1ZX",
+  "vendor_address": "175, Okhla Phase III, Faridabad 710695, Haryana",
+  "invoice_number": "HFE1679",
+  "invoice_date": "2026-11-21",
+  "due_date": "2026-12-21",
+  "payment_terms": "2/10 Net 30",
+  "po_number": "PO-50317",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "HFE-SS08",
+    "description": "Socket head cap screw M8 x 30 (box of 100)",
+    "quantity": 20.0,
+    "unit_price": 976.0,
+    "amount": 19520.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "HFE-WS12",
+    "description": "Flat washer 12 mm (box of 200)",
+    "quantity": 100.0,
+    "unit_price": 421.0,
+    "amount": 42100.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 61620.0,
+  "tax_rate": null,
+  "tax_amount": 3081.0,
+  "tax_breakdown": [
+   {
+    "rate": 5.0,
+    "taxable": null,
+    "tax": 3081.0
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 64701.0,
+  "amount_in_words": "Rupees Sixty-Four Thousand Seven Hundred One Only",
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Hampi Fasteners Enterprises",
+   "account_number": "1933114399316",
+   "ifsc": "YESB0226112",
+   "swift": "KKBKINBB",
+   "bank_name": "Yes Bank"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "ext_read": {
+  "document_type": "invoice",
+  "vendor_name": "Hampi Fasteners Enterprises",
+  "vendor_tax_id": "06HHHCX9683J1ZX",
+  "vendor_address": "175, Okhla Phase III, Faridabad 710695, Haryana",
+  "invoice_number": "HFE1679",
+  "invoice_date": "2026-11-21",
+  "due_date": null,
+  "payment_terms": "2/10 Net 30",
+  "po_number": "PO-50317",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "HFE-SS08",
+    "description": "Socket head cap screw M8 x 30 (box of 100)",
+    "quantity": 20.0,
+    "unit_price": 976.0,
+    "amount": 19520.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "HFE-WS12",
+    "description": "Flat washer 12 mm (box of 200)",
+    "quantity": 100.0,
+    "unit_price": 421.0,
+    "amount": 42100.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 61620.0,
+  "tax_rate": null,
+  "tax_amount": 3081.0,
+  "tax_breakdown": [
+   {
+    "rate": 5.0,
+    "taxable": null,
+    "tax": 3081.0
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 64701.0,
+  "amount_in_words": "Rupees Sixty-Four Thousand Seven Hundred One Only",
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Hampi Fasteners Enterprises",
+   "account_number": "1933114399316",
+   "ifsc": "YESB0226112",
+   "swift": "KKBKINBB",
+   "bank_name": "Yes Bank"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "fills": [
+  {
+   "field": "due_date",
+   "value": "2026-12-21",
+   "source": "terms",
+   "how": "invoice date + '2/10 Net 30'"
+  }
+ ],
+ "corrections": [],
+ "missing": [],
+ "timings": {
+  "intake": 0.8,
+  "read": 17.8,
+  "extract": 5784.7,
+  "verify": 27.1,
+  "match": 9.5,
+  "D0": 1.3,
+  "D1": 9.1,
+  "D2": 2.5,
+  "D3": 1.1,
+  "D4": 1.5,
+  "decide": 1.0,
+  "resolve": 21.6,
+  "total": 5927.3,
+  "complete": 5927.3
+ },
+ "cost_usd": 0.00036720000000000004,
+ "cached": false,
+ "readers": {
+  "text": {
+   "ok": true,
+   "model": "gemini:gemini-3.1-flash-lite",
+   "ms": 1977,
+   "cached": false,
+   "error": null,
+   "tried": [
+    {
+     "model": "groq:openai/gpt-oss-120b",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: groq:openai/gpt-oss-120b rate-limited until 20:09"
+    },
+    {
+     "model": "gemini:gemini-3.1-flash-lite",
+     "ok": true,
+     "ms": 1977,
+     "cached": false,
+     "error": null
+    }
+   ],
+   "engine": null
+  }
+ },
+ "quality": {
+  "kind": "text"
+ },
+ "vendor_id": "T12",
+ "po_id": "PO-50317",
+ "po_source": "invoice",
+ "internal_ref": null,
+ "payable": 0.0,
+ "children": null,
+ "audit": [
+  {
+   "event": "intake",
+   "data": "{\"filename\": \"test-159-combo-duplicate-plus-bank-change.pdf\", \"sha256\": \"fc4ac5434504b2392108d636420e3842a689280e05ac94e61c41cd10a6145875\", \"sender\": \"accounts@hampifastenersenterpri.in\", \"bytes\": 3237}"
+  },
+  {
+   "event": "decision",
+   "data": "{\"decision\": \"REJECTED\", \"reason\": \"Duplicate of HFE1675 paid on 2026-12-12 (ref UTR202663502065); duplicate score 1.00. D1.2 Page looks like a re-scan of HFE1675 (pHash distance 2/64, same amount).; D1.4 Same vendor, PO, line items and total as HFE1675 (renumbered duplicate). | ALSO: D2.1 Invoice account xxxxxxxxx9316 differs from verified master account xxxxxxxxxx6588. Payment frozen.; D2.2 IFSC YESB0226112 != master KKBK0353177; bank 'Yes Bank' != master 'Kotak Mahindra Bank'. (fraud alert raised).\", \"failed\": [\"D1.2\", \"D1.4\", \"D2.1\", \"D2.2\", \"D2.5\", \"D2.6\", \"D3.2\", \"D3.4\"]}"
+  },
+  {
+   "event": "resolved",
+   "data": "{\"decision\": \"REJECTED\", \"payments\": [\"PAY-00001\"], \"notifications\": [\"N-00001\", \"N-00002\", \"N-00003\", \"N-00004\", \"N-00005\"], \"tasks\": [\"T-00001\"]}"
+  }
+ ],
+ "notifications": [
+  {
+   "kind": "duplicate_vendor_reply",
+   "to_role": "vendor",
+   "to_email": "meowyadav2+vendor.t12@gmail.com",
+   "subject": "Invoice HFE1679: already paid / already received",
+   "status": "logged"
+  },
+  {
+   "kind": "duplicate_ap_sidebyside",
+   "to_role": "ap",
+   "to_email": "meowyadav2+ap@gmail.com",
+   "subject": "[Duplicate blocked] HFE1679 vs HFE1675",
+   "status": "logged"
+  },
+  {
+   "kind": "fraud_alert",
+   "to_role": "finance_controller",
+   "to_email": "meowyadav2+controller@gmail.com",
+   "subject": "URGENT: payment frozen, bank details mismatch - Hampi Fasteners Enterprises HFE1679",
+   "status": "logged"
+  },
+  {
+   "kind": "vendor_bank_verification",
+   "to_role": "vendor",
+   "to_email": "meowyadav2+vendor.t12@gmail.com",
+   "subject": "Please confirm your bank details - invoice HFE1679",
+   "status": "logged"
+  },
+  {
+   "kind": "po_owner_fraud_notice",
+   "to_role": "po_owner",
+   "to_email": "meowyadav2+po.neha@gmail.com",
+   "subject": "FYI: payment on PO PO-50317 frozen",
+   "status": "logged"
+  }
+ ],
+ "tasks": [
+  {
+   "type": "callback",
+   "title": "Call Hampi Fasteners Enterprises on the registered number to verify bank details",
+   "assignee_role": "finance_controller"
+  }
+ ],
+ "wall_s": 5.93
+}

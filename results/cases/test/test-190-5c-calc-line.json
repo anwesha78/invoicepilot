@@ -1,0 +1,438 @@
+{
+ "case_id": "test-190-5c-calc-line",
+ "split": "test",
+ "gt": {
+  "case_id": "test-190-5c-calc-line",
+  "split": "test",
+  "scenario": "5c-calc-line",
+  "template": "minimal",
+  "template_seen": true,
+  "format": "scan300",
+  "file": "test-190-5c-calc-line.pdf",
+  "file_type": "pdf",
+  "currency": "INR",
+  "vendor_id": "T03",
+  "sender_email": "accounts@saraswatipackagingente.in",
+  "defences": [
+   "D3"
+  ],
+  "defects": [
+   "5c"
+  ],
+  "hard_negative": false,
+  "expected": {
+   "decision": "HOLD",
+   "doc_type": "invoice",
+   "rule_ids": [
+    "D3.7"
+   ],
+   "autofills": [],
+   "corrections": [],
+   "vendor_request": [
+    "corrected_invoice"
+   ],
+   "children": [],
+   "payable": null
+  },
+  "fields": {
+   "document_type": "invoice",
+   "vendor_name": "Saraswati Packaging Enterprises",
+   "vendor_tax_id": "29SDQCG3808A1ZY",
+   "invoice_number": "SPE1138",
+   "invoice_date": "2026-12-20",
+   "due_date": null,
+   "payment_terms": "Net 15",
+   "po_number": "PO-50370",
+   "currency": "INR",
+   "billing_period": null,
+   "line_items": [
+    {
+     "item_code": "SPE-BW01",
+     "description": "Bubble wrap roll 1 m x 100 m",
+     "quantity": 12.0,
+     "unit_price": 1742,
+     "amount": 21004.0
+    },
+    {
+     "item_code": "SPE-CB5P",
+     "description": "Corrugated box 5-ply 18x12x12 in",
+     "quantity": 100.0,
+     "unit_price": 41.48,
+     "amount": 4148.0
+    }
+   ],
+   "extra_charges": [],
+   "subtotal": 25152.0,
+   "tax_rate": 18.0,
+   "tax_amount": 4527.36,
+   "total": 29679.36,
+   "amount_in_words": null,
+   "prices_include_tax": false,
+   "bank": {
+    "account_holder": "Saraswati Packaging Enterprises",
+    "account_number": "27019263910088",
+    "ifsc": "PUNB0565132",
+    "swift": "PUNBINBB",
+    "bank_name": "Punjab National Bank"
+   }
+  },
+  "truth": {
+   "subtotal": 25052.0,
+   "tax_amount": 4509.36,
+   "total": 29561.36,
+   "vendor_id": "T03",
+   "po_id": "PO-50370",
+   "invoice_number": "SPE1138"
+  },
+  "preconditions": [],
+  "damage": {},
+  "note": "",
+  "extra": {
+   "arithmetic_error": "genuine"
+  },
+  "original": null
+ },
+ "ok": true,
+ "decision": "HOLD",
+ "reason": "Payment FROZEN: D2.2 IFSC bank code PUNB inconsistent with bank name 'Punjabi National Bankt'. | Also: D3.7 Vendor arithmetic error (confirmed on re-read): line 1: qty x price = amount: printed 21,004.00, should be 20,904.00. Corrected invoice requested.",
+ "kind": "FREEZE",
+ "rules": [
+  {
+   "rule_id": "D2.2",
+   "defence": "D2",
+   "name": "Routing / bank / country",
+   "passed": false,
+   "severity": "freeze",
+   "message": "IFSC bank code PUNB inconsistent with bank name 'Punjabi National Bankt'.",
+   "evidence": {
+    "issues": [
+     "IFSC bank code PUNB inconsistent with bank name 'Punjabi National Bankt'"
+    ]
+   },
+   "weight": 0.0,
+   "na": false
+  },
+  {
+   "rule_id": "D3.1",
+   "defence": "D3",
+   "name": "Line matching",
+   "passed": false,
+   "severity": "partial",
+   "message": "1 of 2 line(s) not on PO PO-50370: 'Bubble wrapiroll1 m X 100 m'",
+   "evidence": {
+    "unmatched": [
+     {
+      "line": 1,
+      "description": "Bubble wrapiroll1 m X 100 m",
+      "amount": 21004.0
+     }
+    ]
+   },
+   "weight": 0.0,
+   "na": false
+  },
+  {
+   "rule_id": "D3.7",
+   "defence": "D3",
+   "name": "Arithmetic + currency",
+   "passed": false,
+   "severity": "hold",
+   "message": "Vendor arithmetic error (confirmed on re-read): line 1: qty x price = amount: printed 21,004.00, should be 20,904.00. Corrected invoice requested.",
+   "evidence": {
+    "checks": [
+     {
+      "check": "line 1: qty x price = amount",
+      "ok": false,
+      "expected": 20904.0,
+      "got": 21004.0,
+      "fields": [
+       "line_items.0.quantity",
+       "line_items.0.unit_price",
+       "line_items.0.amount"
+      ]
+     }
+    ]
+   },
+   "weight": 0.0,
+   "na": false
+  }
+ ],
+ "ext": {
+  "document_type": "invoice",
+  "vendor_name": "SARASWATI PACKAGING ENTERPRISES",
+  "vendor_tax_id": "29SDQCG3808A1ZY",
+  "vendor_address": "140, Bommasandra IndustrialArea, Mysuru 476099, Karnataka",
+  "invoice_number": "SPE1138",
+  "invoice_date": "2026-12-20",
+  "due_date": "2027-01-04",
+  "payment_terms": "Net 15",
+  "po_number": "PO-50370",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "SPE-BWO1",
+    "description": "Bubble wrapiroll1 m X 100 m",
+    "quantity": 12.0,
+    "unit_price": 1742.0,
+    "amount": 21004.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "SPE-CB5P",
+    "description": "Corrugated box 5-ply 18x12x12 in",
+    "quantity": 100.0,
+    "unit_price": 41.48,
+    "amount": 4148.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 25152.0,
+  "tax_rate": null,
+  "tax_amount": 4527.36,
+  "tax_breakdown": [
+   {
+    "rate": 9.0,
+    "taxable": null,
+    "tax": 2263.68
+   },
+   {
+    "rate": 9.0,
+    "taxable": null,
+    "tax": 2263.68
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 29679.36,
+  "amount_in_words": null,
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Saraswati Packaging Enterpr ises",
+   "account_number": "27019263910088",
+   "ifsc": "PUNB0565132",
+   "swift": "PUNBINBB",
+   "bank_name": "Punjabi National Bankt"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 0.9,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 0.9
+  }
+ },
+ "ext_read": {
+  "document_type": "invoice",
+  "vendor_name": "SARASWATI PACKAGING ENTERPRISES",
+  "vendor_tax_id": "29SDQCG3808A1ZY",
+  "vendor_address": "140, Bommasandra IndustrialArea, Mysuru 476099, Karnataka",
+  "invoice_number": "SPE1138",
+  "invoice_date": "2026-12-20",
+  "due_date": null,
+  "payment_terms": "Net 15",
+  "po_number": "PO-50370",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "SPE-BWO1",
+    "description": "Bubble wrapiroll1 m X 100 m",
+    "quantity": 12.0,
+    "unit_price": 1742.0,
+    "amount": 21004.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "SPE-CB5P",
+    "description": "Corrugated box 5-ply 18x12x12 in",
+    "quantity": 100.0,
+    "unit_price": 41.48,
+    "amount": 4148.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 25152.0,
+  "tax_rate": null,
+  "tax_amount": 4527.36,
+  "tax_breakdown": [
+   {
+    "rate": 9.0,
+    "taxable": null,
+    "tax": 2263.68
+   },
+   {
+    "rate": 9.0,
+    "taxable": null,
+    "tax": 2263.68
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 29679.36,
+  "amount_in_words": null,
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Saraswati Packaging Enterpr ises",
+   "account_number": "27019263910088",
+   "ifsc": "PUNB0565132",
+   "swift": "PUNBINBB",
+   "bank_name": "Punjabi National Bankt"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 0.9,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 0.9
+  }
+ },
+ "fills": [
+  {
+   "field": "due_date",
+   "value": "2027-01-04",
+   "source": "terms",
+   "how": "invoice date + 'Net 15'"
+  }
+ ],
+ "corrections": [],
+ "missing": [],
+ "timings": {
+  "intake": 0.8,
+  "read": 10382.5,
+  "extract": 19505.2,
+  "verify": 19817.8,
+  "match": 9.1,
+  "D0": 1.7,
+  "D1": 5.8,
+  "D2": 2.2,
+  "D3": 0.9,
+  "D4": 0.9,
+  "decide": 0.8,
+  "resolve": 15.2,
+  "total": 49787.9,
+  "complete": 49787.9
+ },
+ "cost_usd": 0.0012128,
+ "cached": false,
+ "readers": {
+  "ocr": {
+   "ok": true,
+   "model": "gemini:gemini-3.1-flash-lite",
+   "ms": 4012,
+   "cached": false,
+   "error": null,
+   "tried": [
+    {
+     "model": "groq:openai/gpt-oss-120b",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: groq:openai/gpt-oss-120b rate-limited until 20:09"
+    },
+    {
+     "model": "gemini:gemini-3.1-flash-lite",
+     "ok": true,
+     "ms": 4012,
+     "cached": false,
+     "error": null
+    }
+   ],
+   "engine": "doctr"
+  },
+  "vision": {
+   "ok": true,
+   "model": "gemini:gemini-3.1-flash-lite",
+   "ms": 17011,
+   "cached": false,
+   "error": null,
+   "tried": [
+    {
+     "model": "gemini:gemini-3.5-flash",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: gemini:gemini-3.5-flash rate-limited until 20:29"
+    },
+    {
+     "model": "gemini:gemini-3.1-flash-lite",
+     "ok": true,
+     "ms": 17011,
+     "cached": false,
+     "error": null
+    }
+   ],
+   "engine": null
+  }
+ },
+ "quality": {
+  "kind": "scan",
+  "rotation": 0,
+  "skew": 0.4,
+  "perspective": false,
+  "blur": 765.0,
+  "usable": true,
+  "pages": 1,
+  "ocr_engine": "doctr",
+  "ocr_conf": 0.923
+ },
+ "vendor_id": "T03",
+ "po_id": "PO-50370",
+ "po_source": "invoice",
+ "internal_ref": null,
+ "payable": 4894.64,
+ "children": null,
+ "audit": [
+  {
+   "event": "intake",
+   "data": "{\"filename\": \"test-190-5c-calc-line.pdf\", \"sha256\": \"9a92eb8778f3aa3fa0133002a9dfe110bcfc3a9678ef84762bb790ec70ca2872\", \"sender\": \"accounts@saraswatipackagingente.in\", \"bytes\": 718896}"
+  },
+  {
+   "event": "decision",
+   "data": "{\"decision\": \"HOLD\", \"reason\": \"Payment FROZEN: D2.2 IFSC bank code PUNB inconsistent with bank name 'Punjabi National Bankt'. | Also: D3.7 Vendor arithmetic error (confirmed on re-read): line 1: qty x price = amount: printed 21,004.00, should be 20,904.00. Corrected invoice requested.\", \"failed\": [\"D2.2\", \"D3.1\", \"D3.7\"]}"
+  },
+  {
+   "event": "resolved",
+   "data": "{\"decision\": \"HOLD\", \"payments\": [\"PAY-00001\"], \"notifications\": [\"N-00001\", \"N-00002\", \"N-00003\"], \"tasks\": [\"T-00001\"]}"
+  }
+ ],
+ "notifications": [
+  {
+   "kind": "fraud_alert",
+   "to_role": "finance_controller",
+   "to_email": "meowyadav2+controller@gmail.com",
+   "subject": "URGENT: payment frozen, bank details mismatch - Saraswati Packaging Enterprises SPE1138",
+   "status": "logged"
+  },
+  {
+   "kind": "vendor_bank_verification",
+   "to_role": "vendor",
+   "to_email": "meowyadav2+vendor.t03@gmail.com",
+   "subject": "Please confirm your bank details - invoice SPE1138",
+   "status": "logged"
+  },
+  {
+   "kind": "po_owner_fraud_notice",
+   "to_role": "po_owner",
+   "to_email": "meowyadav2+po.arjun@gmail.com",
+   "subject": "FYI: payment on PO PO-50370 frozen",
+   "status": "logged"
+  }
+ ],
+ "tasks": [
+  {
+   "type": "callback",
+   "title": "Call Saraswati Packaging Enterprises on the registered number to verify bank details",
+   "assignee_role": "finance_controller"
+  }
+ ],
+ "wall_s": 49.79
+}

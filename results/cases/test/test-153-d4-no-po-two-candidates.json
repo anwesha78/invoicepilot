@@ -1,0 +1,381 @@
+{
+ "case_id": "test-153-d4-no-po-two-candidates",
+ "split": "test",
+ "gt": {
+  "case_id": "test-153-d4-no-po-two-candidates",
+  "split": "test",
+  "scenario": "d4-no-po-two-candidates",
+  "template": "handwritten",
+  "template_seen": true,
+  "format": "born_digital",
+  "file": "test-153-d4-no-po-two-candidates.pdf",
+  "file_type": "pdf",
+  "currency": "INR",
+  "vendor_id": "T09",
+  "sender_email": "accounts@himalayaelectricalsind.com",
+  "defences": [
+   "D4"
+  ],
+  "defects": [],
+  "hard_negative": false,
+  "expected": {
+   "decision": "HOLD",
+   "doc_type": "invoice",
+   "rule_ids": [
+    "D4.7"
+   ],
+   "autofills": [],
+   "corrections": [],
+   "vendor_request": [],
+   "children": [],
+   "payable": null
+  },
+  "fields": {
+   "document_type": "invoice",
+   "vendor_name": "Himalaya Electricals Industries",
+   "vendor_tax_id": "08HZBCH9387X1ZL",
+   "invoice_number": "INV-01452",
+   "invoice_date": "2026-12-19",
+   "due_date": null,
+   "payment_terms": "2/10 Net 30",
+   "po_number": null,
+   "currency": "INR",
+   "billing_period": null,
+   "line_items": [
+    {
+     "item_code": "HEI-MCB32",
+     "description": "MCB 32A 3-pole C-curve",
+     "quantity": 8.0,
+     "unit_price": 2214,
+     "amount": 17712.0
+    },
+    {
+     "item_code": "HEI-DB8W",
+     "description": "Distribution board 8-way TPN",
+     "quantity": 12.0,
+     "unit_price": 5073,
+     "amount": 60876.0
+    }
+   ],
+   "extra_charges": [],
+   "subtotal": 78588.0,
+   "tax_rate": 18.0,
+   "tax_amount": 14145.84,
+   "total": 92733.84,
+   "amount_in_words": "Rupees Ninety-Two Thousand Seven Hundred Thirty-Three and Eighty-Four Paise Only",
+   "prices_include_tax": false,
+   "bank": {
+    "account_holder": "Himalaya Electricals Industries",
+    "account_number": "16691705073597",
+    "ifsc": "YESB0429905",
+    "swift": "YESBINBB",
+    "bank_name": "Yes Bank"
+   }
+  },
+  "truth": {
+   "subtotal": 78588.0,
+   "tax_amount": 14145.84,
+   "total": 92733.84,
+   "vendor_id": "T09",
+   "po_id": "PO-50300",
+   "invoice_number": "INV-01452"
+  },
+  "preconditions": [],
+  "damage": {},
+  "note": "",
+  "extra": {},
+  "original": null
+ },
+ "ok": true,
+ "decision": "HOLD",
+ "reason": "Needs human review: D4.7 No PO printed and no unique match: candidates PO-50300 (0.93), PO-50302 (0.93), PO-50414 (0.86).",
+ "kind": "HUMAN_REVIEW",
+ "rules": [
+  {
+   "rule_id": "D4.7",
+   "defence": "D4",
+   "name": "PO",
+   "passed": false,
+   "severity": "hold",
+   "message": "No PO printed and no unique match: candidates PO-50300 (0.93), PO-50302 (0.93), PO-50414 (0.86).",
+   "evidence": {
+    "candidates": [
+     {
+      "po_id": "PO-50300",
+      "score": 0.93,
+      "items": 1.0,
+      "amount": 1.0,
+      "date": 0.3,
+      "balance_ok": true,
+      "remaining": 78588.0,
+      "exact": true,
+      "fit": "full"
+     },
+     {
+      "po_id": "PO-50302",
+      "score": 0.93,
+      "items": 1.0,
+      "amount": 1.0,
+      "date": 0.3,
+      "balance_ok": true,
+      "remaining": 78588.0,
+      "exact": true,
+      "fit": "full"
+     },
+     {
+      "po_id": "PO-50414",
+      "score": 0.858,
+      "items": 1.0,
+      "amount": 0.76,
+      "date": 0.3,
+      "balance_ok": true,
+      "remaining": 97508.0,
+      "exact": true,
+      "fit": "lines"
+     },
+     {
+      "po_id": "PO-50375",
+      "score": 0.733,
+      "items": 1.0,
+      "amount": 0.34,
+      "date": 0.3,
+      "balance_ok": true,
+      "remaining": 130316.0,
+      "exact": true,
+      "fit": "lines"
+     },
+     {
+      "po_id": "PO-50250",
+      "score": 0.645,
+      "items": 1.0,
+      "amount": 0.05,
+      "date": 0.3,
+      "balance_ok": true,
+      "remaining": 153188.0,
+      "exact": true,
+      "fit": "lines"
+     }
+    ],
+    "chosen": null,
+    "unique": false,
+    "gap": 0.0
+   },
+   "weight": 0.0,
+   "na": false
+  }
+ ],
+ "ext": {
+  "document_type": "invoice",
+  "vendor_name": "Himalaya Electricals Industries",
+  "vendor_tax_id": "08HZBCH9387X1ZL",
+  "vendor_address": "83, Pithampur Sector 3, Udaipur 405042, Rajasthan",
+  "invoice_number": "INV-01452",
+  "invoice_date": "2026-12-19",
+  "due_date": "2027-01-18",
+  "payment_terms": "2/10 Net 30",
+  "po_number": null,
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "HEI-MCB32",
+    "description": "MCB 32A 3-pole C-curve",
+    "quantity": 8.0,
+    "unit_price": 2214.0,
+    "amount": 17712.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "HEI-DB8W",
+    "description": "Distribution board 8-way TPN",
+    "quantity": 12.0,
+    "unit_price": 5073.0,
+    "amount": 60876.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 78588.0,
+  "tax_rate": 18.0,
+  "tax_amount": 14145.84,
+  "tax_breakdown": [
+   {
+    "rate": 18.0,
+    "taxable": 78588.0,
+    "tax": 14145.84
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 92733.84,
+  "amount_in_words": "Rupees Ninety-Two Thousand Seven Hundred Thirty-Three and Eighty-Four Paise Only",
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Himalaya Electricals Industries",
+   "account_number": "16691705073597",
+   "ifsc": "YESB0429905",
+   "swift": "YESBINBB",
+   "bank_name": "Yes Bank"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "ext_read": {
+  "document_type": "invoice",
+  "vendor_name": "Himalaya Electricals Industries",
+  "vendor_tax_id": "08HZBCH9387X1ZL",
+  "vendor_address": "83, Pithampur Sector 3, Udaipur 405042, Rajasthan",
+  "invoice_number": "INV-01452",
+  "invoice_date": "2026-12-19",
+  "due_date": null,
+  "payment_terms": "2/10 Net 30",
+  "po_number": null,
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "HEI-MCB32",
+    "description": "MCB 32A 3-pole C-curve",
+    "quantity": 8.0,
+    "unit_price": 2214.0,
+    "amount": 17712.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "HEI-DB8W",
+    "description": "Distribution board 8-way TPN",
+    "quantity": 12.0,
+    "unit_price": 5073.0,
+    "amount": 60876.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 78588.0,
+  "tax_rate": 18.0,
+  "tax_amount": 14145.84,
+  "tax_breakdown": [
+   {
+    "rate": 18.0,
+    "taxable": 78588.0,
+    "tax": 14145.84
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 92733.84,
+  "amount_in_words": "Rupees Ninety-Two Thousand Seven Hundred Thirty-Three and Eighty-Four Paise Only",
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Himalaya Electricals Industries",
+   "account_number": "16691705073597",
+   "ifsc": "YESB0429905",
+   "swift": "YESBINBB",
+   "bank_name": "Yes Bank"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "fills": [
+  {
+   "field": "due_date",
+   "value": "2027-01-18",
+   "source": "terms",
+   "how": "invoice date + '2/10 Net 30'"
+  }
+ ],
+ "corrections": [],
+ "missing": [],
+ "timings": {
+  "intake": 0.8,
+  "read": 16.9,
+  "extract": 7783.2,
+  "verify": 25.4,
+  "match": 84.9,
+  "D0": 1.2,
+  "D1": 4.9,
+  "D2": 1.9,
+  "D3": 0.8,
+  "D4": 0.8,
+  "decide": 0.7,
+  "resolve": 5.7,
+  "total": 7970.7,
+  "complete": 7970.7
+ },
+ "cost_usd": 0.0003909,
+ "cached": false,
+ "readers": {
+  "text": {
+   "ok": true,
+   "model": "gemini:gemini-3.1-flash-lite",
+   "ms": 6924,
+   "cached": false,
+   "error": null,
+   "tried": [
+    {
+     "model": "groq:openai/gpt-oss-120b",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: groq:openai/gpt-oss-120b rate-limited until 20:09"
+    },
+    {
+     "model": "gemini:gemini-3.1-flash-lite",
+     "ok": true,
+     "ms": 6924,
+     "cached": false,
+     "error": null
+    }
+   ],
+   "engine": null
+  }
+ },
+ "quality": {
+  "kind": "text"
+ },
+ "vendor_id": "T09",
+ "po_id": null,
+ "po_source": "none",
+ "internal_ref": null,
+ "payable": null,
+ "children": null,
+ "audit": [
+  {
+   "event": "intake",
+   "data": "{\"filename\": \"test-153-d4-no-po-two-candidates.pdf\", \"sha256\": \"9ff2af668136fa5feaa667b46b9a5f1b1f310ce5a72d08c146b28088df6cc134\", \"sender\": \"accounts@himalayaelectricalsind.com\", \"bytes\": 2914}"
+  },
+  {
+   "event": "decision",
+   "data": "{\"decision\": \"HOLD\", \"reason\": \"Needs human review: D4.7 No PO printed and no unique match: candidates PO-50300 (0.93), PO-50302 (0.93), PO-50414 (0.86).\", \"failed\": [\"D4.7\"]}"
+  },
+  {
+   "event": "resolved",
+   "data": "{\"decision\": \"HOLD\", \"payments\": [], \"notifications\": [], \"tasks\": [\"T-00001\"]}"
+  }
+ ],
+ "notifications": [],
+ "tasks": [
+  {
+   "type": "scan_review",
+   "title": "Review INV-01452: Needs human review: D4.7 No PO printed and no unique match: candidates PO-50300 (0.93), PO-50302 (0.93), PO-50414 (0.86).",
+   "assignee_role": "ap"
+  }
+ ],
+ "wall_s": 7.97
+}

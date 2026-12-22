@@ -1,0 +1,454 @@
+{
+ "case_id": "dev-016-d1-rescan",
+ "split": "dev",
+ "gt": {
+  "case_id": "dev-016-d1-rescan",
+  "split": "dev",
+  "scenario": "d1-rescan",
+  "template": "minimal",
+  "template_seen": true,
+  "format": "scan150",
+  "file": "dev-016-d1-rescan.jpg",
+  "file_type": "jpg",
+  "currency": "INR",
+  "vendor_id": "D05",
+  "sender_email": "accounts@krishnapackagingltd.co.in",
+  "defences": [
+   "D1"
+  ],
+  "defects": [],
+  "hard_negative": false,
+  "expected": {
+   "decision": "REJECTED",
+   "doc_type": "invoice",
+   "rule_ids": [
+    "D1.2",
+    "D1.3"
+   ],
+   "autofills": [],
+   "corrections": [],
+   "vendor_request": [],
+   "children": [],
+   "payable": null
+  },
+  "fields": {
+   "document_type": "invoice",
+   "vendor_name": "Krishna Packaging Ltd",
+   "vendor_tax_id": "19KHVCH4109F1ZN",
+   "invoice_number": "1248",
+   "invoice_date": "2026-11-21",
+   "due_date": null,
+   "payment_terms": "Net 30",
+   "po_number": "PO-30032",
+   "currency": "INR",
+   "billing_period": null,
+   "line_items": [
+    {
+     "item_code": "KPL-SW50",
+     "description": "Stretch wrap film 500 mm roll",
+     "quantity": 100.0,
+     "unit_price": 837,
+     "amount": 83700.0
+    },
+    {
+     "item_code": "KPL-ST16",
+     "description": "PP strapping roll 16 mm",
+     "quantity": 40.0,
+     "unit_price": 702,
+     "amount": 28080.0
+    }
+   ],
+   "extra_charges": [],
+   "subtotal": 111780.0,
+   "tax_rate": 5.0,
+   "tax_amount": 5589.0,
+   "total": 117369.0,
+   "amount_in_words": null,
+   "prices_include_tax": false,
+   "bank": {
+    "account_holder": "Krishna Packaging Ltd",
+    "account_number": "68011516893199",
+    "ifsc": "SBIN0732851",
+    "swift": "SBININBB",
+    "bank_name": "State Bank of India"
+   }
+  },
+  "truth": {
+   "subtotal": 111780.0,
+   "tax_amount": 5589.0,
+   "total": 117369.0,
+   "vendor_id": "D05",
+   "po_id": "PO-30032",
+   "invoice_number": "1248"
+  },
+  "preconditions": [],
+  "damage": {},
+  "note": "",
+  "extra": {},
+  "original": {
+   "invoice_no": "1248",
+   "payment_ref": "UTR202679247826",
+   "paid_date": "2026-12-12",
+   "amount": 117369.0,
+   "vendor_id": "D05"
+  }
+ },
+ "ok": true,
+ "decision": "REJECTED",
+ "reason": "Duplicate of 1248 paid on 2026-12-12 (ref UTR202679247826); duplicate score 1.00. D1.3 Invoice no. '1248' normalises to '1248', same as 1248 from this vendor.; D1.4 Same vendor, PO, line items and total as 1248 (renumbered duplicate).",
+ "kind": "DUPLICATE",
+ "rules": [
+  {
+   "rule_id": "D1.3",
+   "defence": "D1",
+   "name": "Normalised invoice no.",
+   "passed": false,
+   "severity": "reject",
+   "message": "Invoice no. '1248' normalises to '1248', same as 1248 from this vendor.",
+   "evidence": {
+    "normalised": "1248",
+    "original": "1248"
+   },
+   "weight": 1.0,
+   "na": false
+  },
+  {
+   "rule_id": "D1.4",
+   "defence": "D1",
+   "name": "Content fingerprint",
+   "passed": false,
+   "severity": "reject",
+   "message": "Same vendor, PO, line items and total as 1248 (renumbered duplicate).",
+   "evidence": {
+    "fingerprint": "c40493d82312",
+    "original": "1248"
+   },
+   "weight": 0.95,
+   "na": false
+  },
+  {
+   "rule_id": "D3.2",
+   "defence": "D3",
+   "name": "Qty billed <= received",
+   "passed": false,
+   "severity": "hold",
+   "message": "Line 1 (KPL-SW50): billed 100 but only 0 received and not yet billed (GRN 100, billed before 100).",
+   "evidence": {
+    "issues": [
+     {
+      "line": 1,
+      "item": "KPL-SW50",
+      "billed": 100.0,
+      "received_unbilled": 0.0,
+      "received": 100.0,
+      "billed_before": 100.0
+     },
+     {
+      "line": 2,
+      "item": "KPL-ST16",
+      "billed": 40.0,
+      "received_unbilled": 0.0,
+      "received": 40.0,
+      "billed_before": 40.0
+     }
+    ]
+   },
+   "weight": 0.0,
+   "na": false
+  },
+  {
+   "rule_id": "D3.4",
+   "defence": "D3",
+   "name": "Cumulative <= PO",
+   "passed": false,
+   "severity": "hold",
+   "message": "Line 1 (KPL-SW50): 100 already billed of PO qty 100; billing 100 more exceeds the PO.",
+   "evidence": {
+    "issues": [
+     {
+      "line": 1,
+      "item": "KPL-SW50",
+      "billed": 100.0,
+      "po_qty": 100.0,
+      "billed_before": 100.0
+     },
+     {
+      "line": 2,
+      "item": "KPL-ST16",
+      "billed": 40.0,
+      "po_qty": 40.0,
+      "billed_before": 40.0
+     }
+    ]
+   },
+   "weight": 0.0,
+   "na": false
+  },
+  {
+   "rule_id": "D3.6",
+   "defence": "D3",
+   "name": "Tax rate",
+   "passed": false,
+   "severity": "hold",
+   "message": "Tax rate [58.0]% differs from the rate expected on the PO (5%).",
+   "evidence": {
+    "invoice": [
+     58.0
+    ],
+    "expected": [
+     5.0
+    ]
+   },
+   "weight": 0.0,
+   "na": false
+  }
+ ],
+ "ext": {
+  "document_type": "invoice",
+  "vendor_name": "KRISHNA PACKAGING LTD",
+  "vendor_tax_id": "19KHVCH4109F1ZN",
+  "vendor_address": "190, Pithampur Sector 3, Kolkata .690839, West Bengal",
+  "invoice_number": "1248",
+  "invoice_date": "2026-11-21",
+  "due_date": "2026-12-21",
+  "payment_terms": "Net 30",
+  "po_number": "PO-30032",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "KPL-SW50",
+    "description": "Stretch wrap film 500 mm roll",
+    "quantity": 100.0,
+    "unit_price": 837.0,
+    "amount": 83700.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "KPL-ST16",
+    "description": "PP strapping roll 16 num",
+    "quantity": 40.0,
+    "unit_price": 702.0,
+    "amount": 28080.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 111780.0,
+  "tax_rate": null,
+  "tax_amount": 5589.0,
+  "tax_breakdown": [
+   {
+    "rate": 58.0,
+    "taxable": 111780.0,
+    "tax": 5589.0
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 117369.0,
+  "amount_in_words": null,
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Krishna Packaging Ltd",
+   "account_number": "68011516893199",
+   "ifsc": "SBIN0732851",
+   "swift": "SBININBB",
+   "bank_name": "State Bank of India"
+  },
+  "confidence": {
+   "vendor_name": 0.99,
+   "invoice_number": 0.99,
+   "invoice_date": 0.99,
+   "po_number": 0.99,
+   "line_items": 0.98,
+   "total": 0.99,
+   "bank": 0.99
+  }
+ },
+ "ext_read": {
+  "document_type": "invoice",
+  "vendor_name": "KRISHNA PACKAGING LTD",
+  "vendor_tax_id": "19KHVCH4109F1ZN",
+  "vendor_address": "190, Pithampur Sector 3, Kolkata .690839, West Bengal",
+  "invoice_number": "1248",
+  "invoice_date": "2026-11-21",
+  "due_date": null,
+  "payment_terms": "Net 30",
+  "po_number": "PO-30032",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "KPL-SW50",
+    "description": "Stretch wrap film 500 mm roll",
+    "quantity": 100.0,
+    "unit_price": 837.0,
+    "amount": 83700.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "KPL-ST16",
+    "description": "PP strapping roll 16 num",
+    "quantity": 40.0,
+    "unit_price": 702.0,
+    "amount": 28080.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 111780.0,
+  "tax_rate": null,
+  "tax_amount": 5589.0,
+  "tax_breakdown": [
+   {
+    "rate": 58.0,
+    "taxable": 111780.0,
+    "tax": 5589.0
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 117369.0,
+  "amount_in_words": null,
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Krishna Packaging Ltd",
+   "account_number": "68011516893199",
+   "ifsc": "SBIN0732851",
+   "swift": "SBININBB",
+   "bank_name": "State Bank of India"
+  },
+  "confidence": {
+   "vendor_name": 0.99,
+   "invoice_number": 0.99,
+   "invoice_date": 0.99,
+   "po_number": 0.99,
+   "line_items": 0.98,
+   "total": 0.99,
+   "bank": 0.99
+  }
+ },
+ "fills": [
+  {
+   "field": "due_date",
+   "value": "2026-12-21",
+   "source": "terms",
+   "how": "invoice date + 'Net 30'"
+  }
+ ],
+ "corrections": [],
+ "missing": [],
+ "timings": {
+  "intake": 1.3,
+  "read": 12733.0,
+  "extract": 904.4,
+  "verify": 9.1,
+  "match": 7.8,
+  "D0": 1.2,
+  "D1": 9.1,
+  "D2": 3.3,
+  "D3": 1.1,
+  "D4": 1.1,
+  "decide": 0.9,
+  "resolve": 7.7,
+  "total": 13729.6,
+  "complete": 13729.6
+ },
+ "cost_usd": 0.0027198,
+ "cached": true,
+ "readers": {
+  "ocr": {
+   "ok": true,
+   "model": "groq:openai/gpt-oss-120b",
+   "ms": 1325,
+   "cached": true,
+   "error": null,
+   "tried": [
+    {
+     "model": "groq:openai/gpt-oss-120b",
+     "ok": true,
+     "ms": 1325,
+     "cached": true,
+     "error": null
+    }
+   ],
+   "engine": "doctr"
+  },
+  "vision": {
+   "ok": true,
+   "model": "gemini:gemini-3.1-flash-lite",
+   "ms": 10484,
+   "cached": true,
+   "error": null,
+   "tried": [
+    {
+     "model": "gemini:gemini-3.5-flash",
+     "ok": false,
+     "ms": 848,
+     "cached": false,
+     "error": "InstructorRetryException: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate"
+    },
+    {
+     "model": "gemini:gemini-3.1-flash-lite",
+     "ok": true,
+     "ms": 10484,
+     "cached": true,
+     "error": null
+    }
+   ],
+   "engine": null
+  }
+ },
+ "quality": {
+  "kind": "scan",
+  "rotation": 0,
+  "skew": -1.0,
+  "perspective": false,
+  "blur": 209.1,
+  "usable": true,
+  "pages": 1,
+  "ocr_engine": "doctr",
+  "ocr_conf": 0.96
+ },
+ "vendor_id": "D05",
+ "po_id": "PO-30032",
+ "po_source": "invoice",
+ "internal_ref": null,
+ "payable": 0.0,
+ "children": null,
+ "audit": [
+  {
+   "event": "intake",
+   "data": "{\"filename\": \"dev-016-d1-rescan.jpg\", \"sha256\": \"d0f000e9067612a815b88eadb03a1ca89a6a874c5144a08b4526b2743ceaf7ad\", \"sender\": \"accounts@krishnapackagingltd.co.in\", \"bytes\": 144846}"
+  },
+  {
+   "event": "decision",
+   "data": "{\"decision\": \"REJECTED\", \"reason\": \"Duplicate of 1248 paid on 2026-12-12 (ref UTR202679247826); duplicate score 1.00. D1.3 Invoice no. '1248' normalises to '1248', same as 1248 from this vendor.; D1.4 Same vendor, PO, line items and total as 1248 (renumbered duplicate).\", \"failed\": [\"D1.3\", \"D1.4\", \"D3.2\", \"D3.4\", \"D3.6\"]}"
+  },
+  {
+   "event": "resolved",
+   "data": "{\"decision\": \"REJECTED\", \"payments\": [], \"notifications\": [\"N-00001\", \"N-00002\"], \"tasks\": []}"
+  }
+ ],
+ "notifications": [
+  {
+   "kind": "duplicate_vendor_reply",
+   "to_role": "vendor",
+   "to_email": "meowyadav2+vendor.d05@gmail.com",
+   "subject": "Invoice 1248: already paid / already received",
+   "status": "logged"
+  },
+  {
+   "kind": "duplicate_ap_sidebyside",
+   "to_role": "ap",
+   "to_email": "meowyadav2+ap@gmail.com",
+   "subject": "[Duplicate blocked] 1248 vs 1248",
+   "status": "logged"
+  }
+ ],
+ "tasks": [],
+ "wall_s": 13.74
+}

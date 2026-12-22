@@ -1,0 +1,390 @@
+{
+ "case_id": "test-051-d1-near-date-shift",
+ "split": "test",
+ "gt": {
+  "case_id": "test-051-d1-near-date-shift",
+  "split": "test",
+  "scenario": "d1-near-date-shift",
+  "template": "gst_tax",
+  "template_seen": true,
+  "format": "born_digital",
+  "file": "test-051-d1-near-date-shift.pdf",
+  "file_type": "pdf",
+  "currency": "INR",
+  "vendor_id": "T09",
+  "sender_email": "accounts@himalayaelectricalsind.com",
+  "defences": [
+   "D1"
+  ],
+  "defects": [],
+  "hard_negative": false,
+  "expected": {
+   "decision": "HOLD",
+   "doc_type": "invoice",
+   "rule_ids": [
+    "D1.5"
+   ],
+   "autofills": [],
+   "corrections": [],
+   "vendor_request": [],
+   "children": [],
+   "payable": null
+  },
+  "fields": {
+   "document_type": "invoice",
+   "vendor_name": "Himalaya Electricals Industries",
+   "vendor_tax_id": "08HZBCH9387X1ZL",
+   "invoice_number": "INV-01431",
+   "invoice_date": "2026-12-09",
+   "due_date": null,
+   "payment_terms": "2/10 Net 30",
+   "po_number": "PO-50100",
+   "currency": "INR",
+   "billing_period": null,
+   "line_items": [
+    {
+     "item_code": "HEI-MCB32",
+     "description": "MCB 32A 3-pole C-curve (revised)",
+     "quantity": 25.0,
+     "unit_price": 2222.86,
+     "amount": 55571.5
+    },
+    {
+     "item_code": "HEI-DB8W",
+     "description": "Distribution board 8-way TPN",
+     "quantity": 8.0,
+     "unit_price": 5073,
+     "amount": 40584.0
+    }
+   ],
+   "extra_charges": [],
+   "subtotal": 96155.5,
+   "tax_rate": 18.0,
+   "tax_amount": 17307.99,
+   "total": 113463.49,
+   "amount_in_words": "Rupees One Lakh Thirteen Thousand Four Hundred Sixty-Three and Forty-Nine Paise Only",
+   "prices_include_tax": false,
+   "bank": {
+    "account_holder": "Himalaya Electricals Industries",
+    "account_number": "16691705073597",
+    "ifsc": "YESB0429905",
+    "swift": "YESBINBB",
+    "bank_name": "Yes Bank"
+   }
+  },
+  "truth": {
+   "subtotal": 96155.5,
+   "tax_amount": 17307.99,
+   "total": 113463.49,
+   "vendor_id": "T09",
+   "po_id": "PO-50100",
+   "invoice_number": "INV-01431"
+  },
+  "preconditions": [],
+  "damage": {},
+  "note": "",
+  "extra": {},
+  "original": {
+   "invoice_no": "INV-01430",
+   "payment_ref": "UTR202675831854",
+   "paid_date": "2026-12-17",
+   "amount": 113202.12,
+   "vendor_id": "T09"
+  }
+ },
+ "ok": true,
+ "decision": "HOLD",
+ "reason": "Needs human review: D1.5 Similar to INV-01430: same PO, amount within 1% (113,202.12 vs 113,463.49), dated 2026-11-26.; D3.2 Line 1 (HEI-MCB32): billed 25 but only 0 received and not yet billed (GRN 25, billed before 25).; D3.4 Line 1 (HEI-MCB32): 25 already billed of PO qty 25; billing 25 more exceeds the PO.",
+ "kind": "HUMAN_REVIEW",
+ "rules": [
+  {
+   "rule_id": "D1.5",
+   "defence": "D1",
+   "name": "Near-match",
+   "passed": false,
+   "severity": "hold",
+   "message": "Similar to INV-01430: same PO, amount within 1% (113,202.12 vs 113,463.49), dated 2026-11-26.",
+   "evidence": {
+    "original": "INV-01430",
+    "their_amount": 113202.12,
+    "our_amount": 113463.49,
+    "their_date": "2026-11-26"
+   },
+   "weight": 0.6,
+   "na": false
+  },
+  {
+   "rule_id": "D3.2",
+   "defence": "D3",
+   "name": "Qty billed <= received",
+   "passed": false,
+   "severity": "hold",
+   "message": "Line 1 (HEI-MCB32): billed 25 but only 0 received and not yet billed (GRN 25, billed before 25).",
+   "evidence": {
+    "issues": [
+     {
+      "line": 1,
+      "item": "HEI-MCB32",
+      "billed": 25.0,
+      "received_unbilled": 0.0,
+      "received": 25.0,
+      "billed_before": 25.0
+     },
+     {
+      "line": 2,
+      "item": "HEI-DB8W",
+      "billed": 8.0,
+      "received_unbilled": 0.0,
+      "received": 8.0,
+      "billed_before": 8.0
+     }
+    ]
+   },
+   "weight": 0.0,
+   "na": false
+  },
+  {
+   "rule_id": "D3.4",
+   "defence": "D3",
+   "name": "Cumulative <= PO",
+   "passed": false,
+   "severity": "hold",
+   "message": "Line 1 (HEI-MCB32): 25 already billed of PO qty 25; billing 25 more exceeds the PO.",
+   "evidence": {
+    "issues": [
+     {
+      "line": 1,
+      "item": "HEI-MCB32",
+      "billed": 25.0,
+      "po_qty": 25.0,
+      "billed_before": 25.0
+     },
+     {
+      "line": 2,
+      "item": "HEI-DB8W",
+      "billed": 8.0,
+      "po_qty": 8.0,
+      "billed_before": 8.0
+     }
+    ]
+   },
+   "weight": 0.0,
+   "na": false
+  }
+ ],
+ "ext": {
+  "document_type": "invoice",
+  "vendor_name": "Himalaya Electricals Industries",
+  "vendor_tax_id": "08HZBCH9387X1ZL",
+  "vendor_address": "83, Pithampur Sector 3, Udaipur 405042, Rajasthan",
+  "invoice_number": "INV-01431",
+  "invoice_date": "2026-12-09",
+  "due_date": "2027-01-08",
+  "payment_terms": "2/10 Net 30",
+  "po_number": "PO-50100",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "HEI-MCB32",
+    "description": "MCB 32A 3-pole C-curve (revised)",
+    "quantity": 25.0,
+    "unit_price": 2222.86,
+    "amount": 55571.5,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "HEI-DB8W",
+    "description": "Distribution board 8-way TPN",
+    "quantity": 8.0,
+    "unit_price": 5073.0,
+    "amount": 40584.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 96155.5,
+  "tax_rate": 18.0,
+  "tax_amount": 17307.99,
+  "tax_breakdown": [
+   {
+    "rate": 18.0,
+    "taxable": 96155.5,
+    "tax": 17307.99
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 113463.49,
+  "amount_in_words": "Rupees One Lakh Thirteen Thousand Four Hundred Sixty-Three and Forty-Nine Paise Only",
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Himalaya Electricals Industries",
+   "account_number": "16691705073597",
+   "ifsc": "YESB0429905",
+   "swift": "YESBINBB",
+   "bank_name": "Yes Bank"
+  },
+  "confidence": {
+   "vendor_name": 0.99,
+   "invoice_number": 0.99,
+   "invoice_date": 0.99,
+   "po_number": 0.99,
+   "line_items": 0.98,
+   "total": 0.99,
+   "bank": 0.99
+  }
+ },
+ "ext_read": {
+  "document_type": "invoice",
+  "vendor_name": "Himalaya Electricals Industries",
+  "vendor_tax_id": "08HZBCH9387X1ZL",
+  "vendor_address": "83, Pithampur Sector 3, Udaipur 405042, Rajasthan",
+  "invoice_number": "INV-01431",
+  "invoice_date": "2026-12-09",
+  "due_date": null,
+  "payment_terms": "2/10 Net 30",
+  "po_number": "PO-50100",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "HEI-MCB32",
+    "description": "MCB 32A 3-pole C-curve (revised)",
+    "quantity": 25.0,
+    "unit_price": 2222.86,
+    "amount": 55571.5,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "HEI-DB8W",
+    "description": "Distribution board 8-way TPN",
+    "quantity": 8.0,
+    "unit_price": 5073.0,
+    "amount": 40584.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 96155.5,
+  "tax_rate": 18.0,
+  "tax_amount": 17307.99,
+  "tax_breakdown": [
+   {
+    "rate": 18.0,
+    "taxable": 96155.5,
+    "tax": 17307.99
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 113463.49,
+  "amount_in_words": "Rupees One Lakh Thirteen Thousand Four Hundred Sixty-Three and Forty-Nine Paise Only",
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Himalaya Electricals Industries",
+   "account_number": "16691705073597",
+   "ifsc": "YESB0429905",
+   "swift": "YESBINBB",
+   "bank_name": "Yes Bank"
+  },
+  "confidence": {
+   "vendor_name": 0.99,
+   "invoice_number": 0.99,
+   "invoice_date": 0.99,
+   "po_number": 0.99,
+   "line_items": 0.98,
+   "total": 0.99,
+   "bank": 0.99
+  }
+ },
+ "fills": [
+  {
+   "field": "due_date",
+   "value": "2027-01-08",
+   "source": "terms",
+   "how": "invoice date + '2/10 Net 30'"
+  }
+ ],
+ "corrections": [],
+ "missing": [],
+ "timings": {
+  "intake": 0.7,
+  "read": 22.7,
+  "extract": 47316.9,
+  "verify": 26.4,
+  "match": 28.6,
+  "D0": 3.1,
+  "D1": 10.2,
+  "D2": 2.4,
+  "D3": 0.9,
+  "D4": 1.3,
+  "decide": 1.7,
+  "resolve": 11.9,
+  "total": 47487.3,
+  "complete": 47487.3
+ },
+ "cost_usd": 0.00122775,
+ "cached": false,
+ "readers": {
+  "text": {
+   "ok": true,
+   "model": "groq:openai/gpt-oss-120b",
+   "ms": 47312,
+   "cached": false,
+   "error": null,
+   "tried": [
+    {
+     "model": "groq:openai/gpt-oss-120b",
+     "ok": true,
+     "ms": 47312,
+     "cached": false,
+     "error": null
+    }
+   ],
+   "engine": null
+  }
+ },
+ "quality": {
+  "kind": "text"
+ },
+ "vendor_id": "T09",
+ "po_id": "PO-50100",
+ "po_source": "invoice",
+ "internal_ref": null,
+ "payable": 0.0,
+ "children": null,
+ "audit": [
+  {
+   "event": "intake",
+   "data": "{\"filename\": \"test-051-d1-near-date-shift.pdf\", \"sha256\": \"198abe408c6a03094c8f90ae81681ac52ab1c72583d77bf43bca5dcb382ba9d0\", \"sender\": \"accounts@himalayaelectricalsind.com\", \"bytes\": 3207}"
+  },
+  {
+   "event": "decision",
+   "data": "{\"decision\": \"HOLD\", \"reason\": \"Needs human review: D1.5 Similar to INV-01430: same PO, amount within 1% (113,202.12 vs 113,463.49), dated 2026-11-26.; D3.2 Line 1 (HEI-MCB32): billed 25 but only 0 received and not yet billed (GRN 25, billed before 25).; D3.4 Line 1 (HEI-MCB32): 25 already billed of PO qty 25; billing 25 more exceeds the PO.\", \"failed\": [\"D1.5\", \"D3.2\", \"D3.4\"]}"
+  },
+  {
+   "event": "resolved",
+   "data": "{\"decision\": \"HOLD\", \"payments\": [], \"notifications\": [\"N-00001\"], \"tasks\": [\"T-00001\"]}"
+  }
+ ],
+ "notifications": [
+  {
+   "kind": "duplicate_ap_sidebyside",
+   "to_role": "ap",
+   "to_email": "meowyadav2+ap@gmail.com",
+   "subject": "[Possible duplicate] INV-01431 vs INV-01430",
+   "status": "logged"
+  }
+ ],
+ "tasks": [
+  {
+   "type": "scan_review",
+   "title": "Review INV-01431: Needs human review: D1.5 Similar to INV-01430: same PO, amount within 1% (113,202.12 vs 113,463.49), dated 2026-11-26.; D3.2 Line 1 (HEI-MCB",
+   "assignee_role": "ap"
+  }
+ ],
+ "wall_s": 47.49
+}

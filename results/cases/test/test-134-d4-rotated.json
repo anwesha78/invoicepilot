@@ -1,0 +1,341 @@
+{
+ "case_id": "test-134-d4-rotated",
+ "split": "test",
+ "gt": {
+  "case_id": "test-134-d4-rotated",
+  "split": "test",
+  "scenario": "d4-rotated",
+  "template": "corporate",
+  "template_seen": true,
+  "format": "rot180",
+  "file": "test-134-d4-rotated.pdf",
+  "file_type": "pdf",
+  "currency": "INR",
+  "vendor_id": "T07",
+  "sender_email": "accounts@yamunafacility.in",
+  "defences": [
+   "D4"
+  ],
+  "defects": [],
+  "hard_negative": false,
+  "expected": {
+   "decision": "APPROVED",
+   "doc_type": "invoice",
+   "rule_ids": [
+    "D4.1"
+   ],
+   "autofills": [],
+   "corrections": [],
+   "vendor_request": [],
+   "children": [],
+   "payable": null
+  },
+  "fields": {
+   "document_type": "invoice",
+   "vendor_name": "Yamuna Facility Pvt Ltd",
+   "vendor_tax_id": "23YVTCX6932J1ZT",
+   "invoice_number": "YFP1333",
+   "invoice_date": "2026-12-17",
+   "due_date": null,
+   "payment_terms": "Net 15",
+   "po_number": "PO-50257",
+   "currency": "INR",
+   "billing_period": null,
+   "line_items": [
+    {
+     "item_code": "YFP-PST",
+     "description": "Pest control quarterly visit",
+     "quantity": 8.0,
+     "unit_price": 13292,
+     "amount": 106336.0
+    },
+    {
+     "item_code": "YFP-GRDN",
+     "description": "Landscaping and garden upkeep - monthly",
+     "quantity": 2.0,
+     "unit_price": 26198,
+     "amount": 52396.0
+    }
+   ],
+   "extra_charges": [],
+   "subtotal": 158732.0,
+   "tax_rate": 18.0,
+   "tax_amount": 28571.76,
+   "total": 187303.76,
+   "amount_in_words": "Rupees One Lakh Eighty-Seven Thousand Three Hundred Three and Seventy-Six Paise Only",
+   "prices_include_tax": false,
+   "bank": {
+    "account_holder": "Yamuna Facility Pvt Ltd",
+    "account_number": "74043349968642",
+    "ifsc": "ICIC0266857",
+    "swift": "ICICINBB",
+    "bank_name": "ICICI Bank"
+   }
+  },
+  "truth": {
+   "subtotal": 158732.0,
+   "tax_amount": 28571.76,
+   "total": 187303.76,
+   "vendor_id": "T07",
+   "po_id": "PO-50257",
+   "invoice_number": "YFP1333"
+  },
+  "preconditions": [],
+  "damage": {},
+  "note": "",
+  "extra": {},
+  "original": null
+ },
+ "ok": true,
+ "decision": "APPROVED",
+ "reason": "All checks passed: duplicates (D1), bank (D2), 3-way match (D3) and data quality (D4). Work completed automatically: D4.1, D4.6.",
+ "kind": "STRAIGHT_THROUGH",
+ "rules": [],
+ "ext": {
+  "document_type": "invoice",
+  "vendor_name": "Yamuna Facility Pvt Ltd",
+  "vendor_tax_id": "23YVTCX6932J1ZT",
+  "vendor_address": "218, Taratala Industrial Area, Bhopal 647742, Madhya Pradesh",
+  "invoice_number": "YFP1333",
+  "invoice_date": "2026-12-17",
+  "due_date": "2027-01-01",
+  "payment_terms": "Net 15",
+  "po_number": "PO-50257",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "YFP-PST",
+    "description": "Pest control quarterly visit",
+    "quantity": 8.0,
+    "unit_price": 13292.0,
+    "amount": 106336.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "YFP-GRDN",
+    "description": "Landscaping and garden upkeep monthly",
+    "quantity": 2.0,
+    "unit_price": 26198.0,
+    "amount": 52396.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 158732.0,
+  "tax_rate": 18.0,
+  "tax_amount": 28571.76,
+  "tax_breakdown": [
+   {
+    "rate": 18.0,
+    "taxable": 158732.0,
+    "tax": 28571.76
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 187303.76,
+  "amount_in_words": "Rupees One Lakh Eighty-Seven Thousand Three Hundred Three and Seventy-Six Paise Only",
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Yamuna Facility Pvt Ltd",
+   "account_number": "74043349968642",
+   "ifsc": "ICIC0266857",
+   "swift": "ICICINBB",
+   "bank_name": "ICICI Bank"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "ext_read": {
+  "document_type": "invoice",
+  "vendor_name": "Yamuna Facility Pvt Ltd",
+  "vendor_tax_id": "23YVTCX6932J1ZT",
+  "vendor_address": "218, Taratala Industrial Area, Bhopal 647742, Madhya Pradesh",
+  "invoice_number": "YFP1333",
+  "invoice_date": "2026-12-17",
+  "due_date": null,
+  "payment_terms": "Net 15",
+  "po_number": "PO-50257",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "YFP-PST",
+    "description": "Pest control quarterly visit",
+    "quantity": 8.0,
+    "unit_price": 13292.0,
+    "amount": 106336.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "YFP-GRDN",
+    "description": "Landscaping and garden upkeep monthly",
+    "quantity": 2.0,
+    "unit_price": 26198.0,
+    "amount": 52396.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 158732.0,
+  "tax_rate": 18.0,
+  "tax_amount": 28571.76,
+  "tax_breakdown": [
+   {
+    "rate": 18.0,
+    "taxable": 158732.0,
+    "tax": 28571.76
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 187303.76,
+  "amount_in_words": "Rupees One Lakh Eighty-Seven Thousand Three Hundred Three and Seventy-Six Paise Only",
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Yamuna Facility Pvt Ltd",
+   "account_number": "74043349968642",
+   "ifsc": "ICIC0266857",
+   "swift": "ICICINBB",
+   "bank_name": "ICICI Bank"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "fills": [
+  {
+   "field": "due_date",
+   "value": "2027-01-01",
+   "source": "terms",
+   "how": "invoice date + 'Net 15'"
+  }
+ ],
+ "corrections": [],
+ "missing": [],
+ "timings": {
+  "intake": 0.7,
+  "read": 9244.5,
+  "extract": 38167.2,
+  "verify": 16.0,
+  "match": 8.5,
+  "D0": 1.1,
+  "D1": 5.8,
+  "D2": 2.8,
+  "D3": 0.9,
+  "D4": 1.0,
+  "decide": 0.8,
+  "resolve": 11.8,
+  "total": 47508.3,
+  "complete": 47508.3
+ },
+ "cost_usd": 0.0008275000000000001,
+ "cached": false,
+ "readers": {
+  "ocr": {
+   "ok": true,
+   "model": "gemini:gemini-3.5-flash-lite",
+   "ms": 5584,
+   "cached": false,
+   "error": null,
+   "tried": [
+    {
+     "model": "groq:openai/gpt-oss-120b",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: groq:openai/gpt-oss-120b rate-limited until 20:09"
+    },
+    {
+     "model": "gemini:gemini-3.1-flash-lite",
+     "ok": false,
+     "ms": 1268,
+     "cached": false,
+     "error": "InstructorRetryException: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}"
+    },
+    {
+     "model": "gemini:gemini-3.5-flash-lite",
+     "ok": true,
+     "ms": 5584,
+     "cached": false,
+     "error": null
+    }
+   ],
+   "engine": "doctr"
+  },
+  "vision": {
+   "ok": true,
+   "model": "gemini:gemini-3.1-flash-lite",
+   "ms": 4285,
+   "cached": false,
+   "error": null,
+   "tried": [
+    {
+     "model": "gemini:gemini-3.5-flash",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: gemini:gemini-3.5-flash rate-limited until 20:29"
+    },
+    {
+     "model": "gemini:gemini-3.1-flash-lite",
+     "ok": true,
+     "ms": 4285,
+     "cached": false,
+     "error": null
+    }
+   ],
+   "engine": null
+  }
+ },
+ "quality": {
+  "kind": "scan",
+  "rotation": 180,
+  "skew": 0.0,
+  "perspective": false,
+  "blur": 1328.4,
+  "usable": true,
+  "pages": 1,
+  "ocr_engine": "doctr",
+  "ocr_conf": 0.998
+ },
+ "vendor_id": "T07",
+ "po_id": "PO-50257",
+ "po_source": "invoice",
+ "internal_ref": null,
+ "payable": 187303.76,
+ "children": null,
+ "audit": [
+  {
+   "event": "intake",
+   "data": "{\"filename\": \"test-134-d4-rotated.pdf\", \"sha256\": \"c2e501e49eb475448de86c2a8c789170ef778a99a3bbfd3bd27946d76459d702\", \"sender\": \"accounts@yamunafacility.in\", \"bytes\": 286905}"
+  },
+  {
+   "event": "decision",
+   "data": "{\"decision\": \"APPROVED\", \"reason\": \"All checks passed: duplicates (D1), bank (D2), 3-way match (D3) and data quality (D4). Work completed automatically: D4.1, D4.6.\", \"failed\": []}"
+  },
+  {
+   "event": "resolved",
+   "data": "{\"decision\": \"APPROVED\", \"payments\": [\"PAY-00001\"], \"notifications\": [], \"tasks\": []}"
+  }
+ ],
+ "notifications": [],
+ "tasks": [],
+ "wall_s": 47.51
+}

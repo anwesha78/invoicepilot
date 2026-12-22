@@ -1,0 +1,341 @@
+{
+ "case_id": "test-139-d4-phone-photo",
+ "split": "test",
+ "gt": {
+  "case_id": "test-139-d4-phone-photo",
+  "split": "test",
+  "scenario": "d4-phone-photo",
+  "template": "us_sales_tax",
+  "template_seen": true,
+  "format": "photo",
+  "file": "test-139-d4-phone-photo.jpg",
+  "file_type": "jpg",
+  "currency": "USD",
+  "vendor_id": "TX6",
+  "sender_email": "accounts@prairielineanalyticsin.com",
+  "defences": [
+   "D4"
+  ],
+  "defects": [],
+  "hard_negative": false,
+  "expected": {
+   "decision": "APPROVED",
+   "doc_type": "invoice",
+   "rule_ids": [
+    "D4.1"
+   ],
+   "autofills": [],
+   "corrections": [],
+   "vendor_request": [],
+   "children": [],
+   "payable": null
+  },
+  "fields": {
+   "document_type": "invoice",
+   "vendor_name": "Prairie Line Analytics Inc.",
+   "vendor_tax_id": "81-2075907",
+   "invoice_number": "INV-01184",
+   "invoice_date": "2026-12-16",
+   "due_date": null,
+   "payment_terms": "Net 30",
+   "po_number": "PO-50269",
+   "currency": "USD",
+   "billing_period": null,
+   "line_items": [
+    {
+     "item_code": "PL-CONH",
+     "description": "Data consulting (per hour)",
+     "quantity": 5.0,
+     "unit_price": 189.74,
+     "amount": 948.7
+    },
+    {
+     "item_code": "PL-DSHM",
+     "description": "Analytics dashboard subscription - monthly",
+     "quantity": 4.0,
+     "unit_price": 4819.7,
+     "amount": 19278.8
+    }
+   ],
+   "extra_charges": [],
+   "subtotal": 20227.5,
+   "tax_rate": 8.25,
+   "tax_amount": 1668.77,
+   "total": 21896.27,
+   "amount_in_words": null,
+   "prices_include_tax": false,
+   "bank": {
+    "account_holder": "Prairie Line Analytics Inc.",
+    "account_number": "329306819962",
+    "ifsc": null,
+    "swift": "BOFAUS3NXXX",
+    "bank_name": "Bank of America"
+   }
+  },
+  "truth": {
+   "subtotal": 20227.5,
+   "tax_amount": 1668.77,
+   "total": 21896.27,
+   "vendor_id": "TX6",
+   "po_id": "PO-50269",
+   "invoice_number": "INV-01184"
+  },
+  "preconditions": [],
+  "damage": {},
+  "note": "",
+  "extra": {},
+  "original": null
+ },
+ "ok": true,
+ "decision": "APPROVED",
+ "reason": "All checks passed: duplicates (D1), bank (D2), 3-way match (D3) and data quality (D4). Work completed automatically: D4.1, D4.6. Signals noted (not blocking): D2.6 amount z-score 15.6 vs vendor history.",
+ "kind": "STRAIGHT_THROUGH",
+ "rules": [
+  {
+   "rule_id": "D2.6",
+   "defence": "D2",
+   "name": "Behaviour",
+   "passed": false,
+   "severity": "signal",
+   "message": "amount z-score 15.6 vs vendor history.",
+   "evidence": {
+    "z_score": 15.55,
+    "history": 6,
+    "signals": [
+     "amount z-score 15.6 vs vendor history"
+    ],
+    "verified_change": false
+   },
+   "weight": 0.15,
+   "na": false
+  }
+ ],
+ "ext": {
+  "document_type": "invoice",
+  "vendor_name": "Prairie Line Analytics Inc.",
+  "vendor_tax_id": "81-2075907",
+  "vendor_address": "87 Rue de la Gare, Columbus, OH",
+  "invoice_number": "INV-01184",
+  "invoice_date": "2026-12-16",
+  "due_date": "2027-01-15",
+  "payment_terms": "Net 30",
+  "po_number": "PO-50269",
+  "currency": "USD",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "PL-CONH",
+    "description": "Data consulting (per hour)",
+    "quantity": 5.0,
+    "unit_price": 189.74,
+    "amount": 948.7,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "PL-DSHM",
+    "description": "Analytics dashboard subscription monthly",
+    "quantity": 4.0,
+    "unit_price": 4819.7,
+    "amount": 19278.8,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 20227.5,
+  "tax_rate": 8.25,
+  "tax_amount": 1668.77,
+  "tax_breakdown": [],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 21896.27,
+  "amount_in_words": null,
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Prairie Line Analytics Inc.",
+   "account_number": "329306819962",
+   "ifsc": null,
+   "swift": "BOFAUS3NXXX",
+   "bank_name": "Bank of America"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "ext_read": {
+  "document_type": "invoice",
+  "vendor_name": "Prairie Line Analytics Inc.",
+  "vendor_tax_id": "81-2075907",
+  "vendor_address": "87 Rue de la Gare, Columbus, OH",
+  "invoice_number": "INV-01184",
+  "invoice_date": "2026-12-16",
+  "due_date": null,
+  "payment_terms": "Net 30",
+  "po_number": "PO-50269",
+  "currency": "USD",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "PL-CONH",
+    "description": "Data consulting (per hour)",
+    "quantity": 5.0,
+    "unit_price": 189.74,
+    "amount": 948.7,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "PL-DSHM",
+    "description": "Analytics dashboard subscription monthly",
+    "quantity": 4.0,
+    "unit_price": 4819.7,
+    "amount": 19278.8,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 20227.5,
+  "tax_rate": 8.25,
+  "tax_amount": 1668.77,
+  "tax_breakdown": [],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 21896.27,
+  "amount_in_words": null,
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Prairie Line Analytics Inc.",
+   "account_number": "329306819962",
+   "ifsc": null,
+   "swift": "BOFAUS3NXXX",
+   "bank_name": "Bank of America"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "fills": [
+  {
+   "field": "due_date",
+   "value": "2027-01-15",
+   "source": "terms",
+   "how": "invoice date + 'Net 30'"
+  }
+ ],
+ "corrections": [],
+ "missing": [],
+ "timings": {
+  "intake": 0.7,
+  "read": 9675.7,
+  "extract": 10311.9,
+  "verify": 12.5,
+  "match": 7.1,
+  "D0": 1.2,
+  "D1": 5.6,
+  "D2": 2.6,
+  "D3": 0.9,
+  "D4": 1.0,
+  "decide": 0.9,
+  "resolve": 12.9,
+  "total": 20078.9,
+  "complete": 20078.9
+ },
+ "cost_usd": 0.0006786000000000001,
+ "cached": false,
+ "readers": {
+  "ocr": {
+   "ok": true,
+   "model": "gemini:gemini-3.1-flash-lite",
+   "ms": 2133,
+   "cached": false,
+   "error": null,
+   "tried": [
+    {
+     "model": "groq:openai/gpt-oss-120b",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: groq:openai/gpt-oss-120b rate-limited until 20:09"
+    },
+    {
+     "model": "gemini:gemini-3.1-flash-lite",
+     "ok": true,
+     "ms": 2133,
+     "cached": false,
+     "error": null
+    }
+   ],
+   "engine": "doctr"
+  },
+  "vision": {
+   "ok": true,
+   "model": "gemini:gemini-3.1-flash-lite",
+   "ms": 3809,
+   "cached": false,
+   "error": null,
+   "tried": [
+    {
+     "model": "gemini:gemini-3.5-flash",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: gemini:gemini-3.5-flash rate-limited until 20:29"
+    },
+    {
+     "model": "gemini:gemini-3.1-flash-lite",
+     "ok": true,
+     "ms": 3809,
+     "cached": false,
+     "error": null
+    }
+   ],
+   "engine": null
+  }
+ },
+ "quality": {
+  "kind": "scan",
+  "rotation": 0,
+  "skew": -0.2,
+  "perspective": true,
+  "blur": 81.9,
+  "usable": true,
+  "pages": 1,
+  "ocr_engine": "doctr",
+  "ocr_conf": 0.975
+ },
+ "vendor_id": "TX6",
+ "po_id": "PO-50269",
+ "po_source": "invoice",
+ "internal_ref": null,
+ "payable": 21896.27,
+ "children": null,
+ "audit": [
+  {
+   "event": "intake",
+   "data": "{\"filename\": \"test-139-d4-phone-photo.jpg\", \"sha256\": \"d28310e2206c76f7a11820e09918e4c41d40983616f0064068028a054340ac0f\", \"sender\": \"accounts@prairielineanalyticsin.com\", \"bytes\": 279669}"
+  },
+  {
+   "event": "decision",
+   "data": "{\"decision\": \"APPROVED\", \"reason\": \"All checks passed: duplicates (D1), bank (D2), 3-way match (D3) and data quality (D4). Work completed automatically: D4.1, D4.6. Signals noted (not blocking): D2.6 amount z-score 15.6 vs vendor history.\", \"failed\": [\"D2.6\"]}"
+  },
+  {
+   "event": "resolved",
+   "data": "{\"decision\": \"APPROVED\", \"payments\": [\"PAY-00001\"], \"notifications\": [], \"tasks\": []}"
+  }
+ ],
+ "notifications": [],
+ "tasks": [],
+ "wall_s": 20.08
+}

@@ -1,0 +1,334 @@
+{
+ "case_id": "dev-049-d4-rotated",
+ "split": "dev",
+ "gt": {
+  "case_id": "dev-049-d4-rotated",
+  "split": "dev",
+  "scenario": "d4-rotated",
+  "template": "minimal",
+  "template_seen": true,
+  "format": "rot180",
+  "file": "dev-049-d4-rotated.pdf",
+  "file_type": "pdf",
+  "currency": "INR",
+  "vendor_id": "D05",
+  "sender_email": "accounts@krishnapackagingltd.co.in",
+  "defences": [
+   "D4"
+  ],
+  "defects": [],
+  "hard_negative": false,
+  "expected": {
+   "decision": "APPROVED",
+   "doc_type": "invoice",
+   "rule_ids": [
+    "D4.1"
+   ],
+   "autofills": [],
+   "corrections": [],
+   "vendor_request": [],
+   "children": [],
+   "payable": null
+  },
+  "fields": {
+   "document_type": "invoice",
+   "vendor_name": "Krishna Packaging Ltd",
+   "vendor_tax_id": "19KHVCH4109F1ZN",
+   "invoice_number": "KPL1251",
+   "invoice_date": "2026-12-15",
+   "due_date": null,
+   "payment_terms": "Net 30",
+   "po_number": "PO-30107",
+   "currency": "INR",
+   "billing_period": null,
+   "line_items": [
+    {
+     "item_code": "KPL-ST16",
+     "description": "PP strapping roll 16 mm",
+     "quantity": 50.0,
+     "unit_price": 702,
+     "amount": 35100.0
+    },
+    {
+     "item_code": "KPL-CB5P",
+     "description": "Corrugated box 5-ply 18x12x12 in",
+     "quantity": 100.0,
+     "unit_price": 42.94,
+     "amount": 4294.0
+    }
+   ],
+   "extra_charges": [],
+   "subtotal": 39394.0,
+   "tax_rate": 5.0,
+   "tax_amount": 1969.7,
+   "total": 41363.7,
+   "amount_in_words": null,
+   "prices_include_tax": false,
+   "bank": {
+    "account_holder": "Krishna Packaging Ltd",
+    "account_number": "68011516893199",
+    "ifsc": "SBIN0732851",
+    "swift": "SBININBB",
+    "bank_name": "State Bank of India"
+   }
+  },
+  "truth": {
+   "subtotal": 39394.0,
+   "tax_amount": 1969.7,
+   "total": 41363.7,
+   "vendor_id": "D05",
+   "po_id": "PO-30107",
+   "invoice_number": "KPL1251"
+  },
+  "preconditions": [],
+  "damage": {},
+  "note": "",
+  "extra": {},
+  "original": null
+ },
+ "ok": true,
+ "decision": "APPROVED",
+ "reason": "All checks passed: duplicates (D1), bank (D2), 3-way match (D3) and data quality (D4). Work completed automatically: D4.1, D4.6.",
+ "kind": "STRAIGHT_THROUGH",
+ "rules": [],
+ "ext": {
+  "document_type": "invoice",
+  "vendor_name": "KRISHNA PACKAGING LTD",
+  "vendor_tax_id": "19KHVCH4109F1ZN",
+  "vendor_address": "190, Pithampur Sector 3, Kolkata 690839, West Bengal",
+  "invoice_number": "KPL1251",
+  "invoice_date": "2026-12-15",
+  "due_date": "2027-01-14",
+  "payment_terms": "Net 30",
+  "po_number": "PO-30107",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "KPL-ST16",
+    "description": "PP strapping roll 16 mm",
+    "quantity": 50.0,
+    "unit_price": 702.0,
+    "amount": 35100.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "KPL-CB5P",
+    "description": "Corrugated box 5-ply 18x12x12 in",
+    "quantity": 100.0,
+    "unit_price": 42.94,
+    "amount": 4294.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 39394.0,
+  "tax_rate": null,
+  "tax_amount": 1969.7,
+  "tax_breakdown": [
+   {
+    "rate": 5.0,
+    "taxable": 39394.0,
+    "tax": 1969.7
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 41363.7,
+  "amount_in_words": null,
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Krishna Packaging Ltd",
+   "account_number": "68011516893199",
+   "ifsc": "SBIN0732851",
+   "swift": "SBININBB",
+   "bank_name": "State Bank of India"
+  },
+  "confidence": {
+   "vendor_name": 0.99,
+   "invoice_number": 0.99,
+   "invoice_date": 0.99,
+   "po_number": 0.99,
+   "line_items": 0.99,
+   "total": 0.99,
+   "bank": 0.99
+  }
+ },
+ "ext_read": {
+  "document_type": "invoice",
+  "vendor_name": "KRISHNA PACKAGING LTD",
+  "vendor_tax_id": "19KHVCH4109F1ZN",
+  "vendor_address": "190, Pithampur Sector 3, Kolkata 690839, West Bengal",
+  "invoice_number": "KPL1251",
+  "invoice_date": "2026-12-15",
+  "due_date": null,
+  "payment_terms": "Net 30",
+  "po_number": "PO-30107",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "KPL-ST16",
+    "description": "PP strapping roll 16 mm",
+    "quantity": 50.0,
+    "unit_price": 702.0,
+    "amount": 35100.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "KPL-CB5P",
+    "description": "Corrugated box 5-ply 18x12x12 in",
+    "quantity": 100.0,
+    "unit_price": 42.94,
+    "amount": 4294.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 39394.0,
+  "tax_rate": null,
+  "tax_amount": 1969.7,
+  "tax_breakdown": [
+   {
+    "rate": 5.0,
+    "taxable": 39394.0,
+    "tax": 1969.7
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 41363.7,
+  "amount_in_words": null,
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Krishna Packaging Ltd",
+   "account_number": "68011516893199",
+   "ifsc": "SBIN0732851",
+   "swift": "SBININBB",
+   "bank_name": "State Bank of India"
+  },
+  "confidence": {
+   "vendor_name": 0.99,
+   "invoice_number": 0.99,
+   "invoice_date": 0.99,
+   "po_number": 0.99,
+   "line_items": 0.99,
+   "total": 0.99,
+   "bank": 0.99
+  }
+ },
+ "fills": [
+  {
+   "field": "due_date",
+   "value": "2027-01-14",
+   "source": "terms",
+   "how": "invoice date + 'Net 30'"
+  }
+ ],
+ "corrections": [],
+ "missing": [],
+ "timings": {
+  "intake": 0.9,
+  "read": 13982.3,
+  "extract": 45705.6,
+  "verify": 8.9,
+  "match": 7.6,
+  "D0": 1.0,
+  "D1": 7.7,
+  "D2": 2.9,
+  "D3": 1.1,
+  "D4": 1.1,
+  "decide": 1.1,
+  "resolve": 18.5,
+  "total": 59802.4,
+  "complete": 59802.4
+ },
+ "cost_usd": 0.0016025,
+ "cached": true,
+ "readers": {
+  "ocr": {
+   "ok": true,
+   "model": "groq:openai/gpt-oss-120b",
+   "ms": 31153,
+   "cached": true,
+   "error": null,
+   "tried": [
+    {
+     "model": "groq:openai/gpt-oss-120b",
+     "ok": true,
+     "ms": 31153,
+     "cached": true,
+     "error": null
+    }
+   ],
+   "engine": "doctr"
+  },
+  "vision": {
+   "ok": true,
+   "model": "gemini:gemini-3.5-flash-lite",
+   "ms": 11299,
+   "cached": true,
+   "error": null,
+   "tried": [
+    {
+     "model": "gemini:gemini-3.5-flash",
+     "ok": false,
+     "ms": 662,
+     "cached": false,
+     "error": "InstructorRetryException: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate"
+    },
+    {
+     "model": "gemini:gemini-3.1-flash-lite",
+     "ok": false,
+     "ms": 45013,
+     "cached": false,
+     "error": "InstructorRetryException: The read operation timed out"
+    },
+    {
+     "model": "gemini:gemini-3.5-flash-lite",
+     "ok": true,
+     "ms": 11299,
+     "cached": true,
+     "error": null
+    }
+   ],
+   "engine": null
+  }
+ },
+ "quality": {
+  "kind": "scan",
+  "rotation": 180,
+  "skew": 2.0,
+  "perspective": false,
+  "blur": 402.6,
+  "usable": true,
+  "pages": 1,
+  "ocr_engine": "doctr",
+  "ocr_conf": 0.977
+ },
+ "vendor_id": "D05",
+ "po_id": "PO-30107",
+ "po_source": "invoice",
+ "internal_ref": null,
+ "payable": 41363.7,
+ "children": null,
+ "audit": [
+  {
+   "event": "intake",
+   "data": "{\"filename\": \"dev-049-d4-rotated.pdf\", \"sha256\": \"b6b93b0653b33b289bef37d504c0e6c4e96322b9e932b770c5349d8eb9e97739\", \"sender\": \"accounts@krishnapackagingltd.co.in\", \"bytes\": 278720}"
+  },
+  {
+   "event": "decision",
+   "data": "{\"decision\": \"APPROVED\", \"reason\": \"All checks passed: duplicates (D1), bank (D2), 3-way match (D3) and data quality (D4). Work completed automatically: D4.1, D4.6.\", \"failed\": []}"
+  },
+  {
+   "event": "resolved",
+   "data": "{\"decision\": \"APPROVED\", \"payments\": [\"PAY-00001\"], \"notifications\": [], \"tasks\": []}"
+  }
+ ],
+ "notifications": [],
+ "tasks": [],
+ "wall_s": 59.81
+}

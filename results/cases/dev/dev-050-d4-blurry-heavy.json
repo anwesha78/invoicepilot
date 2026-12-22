@@ -1,0 +1,535 @@
+{
+ "case_id": "dev-050-d4-blurry-heavy",
+ "split": "dev",
+ "gt": {
+  "case_id": "dev-050-d4-blurry-heavy",
+  "split": "dev",
+  "scenario": "d4-blurry-heavy",
+  "template": "corporate",
+  "template_seen": true,
+  "format": "blur_heavy",
+  "file": "dev-050-d4-blurry-heavy.jpg",
+  "file_type": "jpg",
+  "currency": "INR",
+  "vendor_id": "D09",
+  "sender_email": "accounts@chilikafurnitureltd.in",
+  "defences": [
+   "D4"
+  ],
+  "defects": [],
+  "hard_negative": false,
+  "expected": {
+   "decision": "HOLD",
+   "doc_type": "invoice",
+   "rule_ids": [
+    "D4.1",
+    "D4.3"
+   ],
+   "autofills": [],
+   "corrections": [],
+   "vendor_request": [],
+   "children": [],
+   "payable": null
+  },
+  "fields": {
+   "document_type": "invoice",
+   "vendor_name": "Chilika Furniture Ltd",
+   "vendor_tax_id": "08CMKCE4318T1Z5",
+   "invoice_number": "CFL1338",
+   "invoice_date": "2026-12-16",
+   "due_date": null,
+   "payment_terms": "Net 45",
+   "po_number": "PO-30109",
+   "currency": "INR",
+   "billing_period": null,
+   "line_items": [
+    {
+     "item_code": "CFL-CHR1",
+     "description": "Ergonomic task chair mesh back",
+     "quantity": 10.0,
+     "unit_price": 8249,
+     "amount": 82490.0
+    },
+    {
+     "item_code": "CFL-DSK12",
+     "description": "Workstation desk 1200 x 600",
+     "quantity": 10.0,
+     "unit_price": 10897,
+     "amount": 108970.0
+    }
+   ],
+   "extra_charges": [],
+   "subtotal": 191460.0,
+   "tax_rate": 12.0,
+   "tax_amount": 22975.2,
+   "total": 214435.2,
+   "amount_in_words": "Rupees Two Lakh Fourteen Thousand Four Hundred Thirty-Five and Twenty Paise Only",
+   "prices_include_tax": false,
+   "bank": {
+    "account_holder": "Chilika Furniture Ltd",
+    "account_number": "34085611183932",
+    "ifsc": "KKBK0442843",
+    "swift": "KKBKINBB",
+    "bank_name": "Kotak Mahindra Bank"
+   }
+  },
+  "truth": {
+   "subtotal": 191460.0,
+   "tax_amount": 22975.2,
+   "total": 214435.2,
+   "vendor_id": "D09",
+   "po_id": "PO-30109",
+   "invoice_number": "CFL1338"
+  },
+  "preconditions": [],
+  "damage": {},
+  "note": "",
+  "extra": {},
+  "original": null
+ },
+ "ok": true,
+ "decision": "HOLD",
+ "reason": "Needs human review: D4.1 Image too degraded to read reliably (sharpness 2).; D4.3 6 value(s) not found on the page: line_items.0.quantity, line_items.0.unit_price, line_items.0.amount, line_items.1.quantity, line_items.1.unit_price, line_items.1.amount.; D4.4 Readers disagree on vendor_name, invoice_number, invoice_date, po_number, bank.account_number; cannot pick a value safely.; D4.6 Cannot fill from trusted data: invoice_date (missing), invoice_number (not printed). Vendor request sent; internal ref IP-INT-00001.",
+ "kind": "HUMAN_REVIEW",
+ "rules": [
+  {
+   "rule_id": "D4.1",
+   "defence": "D4",
+   "name": "Image quality",
+   "passed": false,
+   "severity": "hold",
+   "message": "Image too degraded to read reliably (sharpness 2).",
+   "evidence": {
+    "kind": "scan",
+    "rotation": 0,
+    "skew": 0.0,
+    "perspective": false,
+    "blur": 1.8,
+    "usable": false,
+    "pages": 1,
+    "ocr_engine": "doctr",
+    "ocr_conf": 0.76
+   },
+   "weight": 0.0,
+   "na": false
+  },
+  {
+   "rule_id": "D4.3",
+   "defence": "D4",
+   "name": "Grounding",
+   "passed": false,
+   "severity": "hold",
+   "message": "6 value(s) not found on the page: line_items.0.quantity, line_items.0.unit_price, line_items.0.amount, line_items.1.quantity, line_items.1.unit_price, line_items.1.amount.",
+   "evidence": {
+    "ungrounded": [
+     "line_items.0.quantity",
+     "line_items.0.unit_price",
+     "line_items.0.amount",
+     "line_items.1.quantity",
+     "line_items.1.unit_price",
+     "line_items.1.amount"
+    ]
+   },
+   "weight": 0.0,
+   "na": false
+  },
+  {
+   "rule_id": "D4.4",
+   "defence": "D4",
+   "name": "Reader agreement",
+   "passed": false,
+   "severity": "hold",
+   "message": "Readers disagree on vendor_name, invoice_number, invoice_date, po_number, bank.account_number; cannot pick a value safely.",
+   "evidence": {
+    "disagree": [
+     "vendor_name",
+     "invoice_number",
+     "invoice_date",
+     "po_number",
+     "bank.account_number"
+    ],
+    "alternatives": {
+     "vendor_name": "Chilika Furniture Ltd",
+     "invoice_number": "CFL/1039",
+     "invoice_date": "2023-10-05",
+     "po_number": "PO-20109",
+     "bank.account_number": "10000011100000"
+    }
+   },
+   "weight": 0.0,
+   "na": false
+  },
+  {
+   "rule_id": "D4.6",
+   "defence": "D4",
+   "name": "Fill / correct",
+   "passed": false,
+   "severity": "hold",
+   "message": "Cannot fill from trusted data: invoice_date (missing), invoice_number (not printed). Vendor request sent; internal ref IP-INT-00001.",
+   "evidence": {
+    "missing": [
+     {
+      "field": "invoice_date",
+      "why": "missing"
+     },
+     {
+      "field": "invoice_number",
+      "why": "not printed"
+     }
+    ],
+    "fills": [
+     {
+      "field": "vendor_tax_id",
+      "value": "08CMKCE4318T1Z5",
+      "source": "vendor_master",
+      "how": "vendor master record"
+     },
+     {
+      "field": "vendor_name",
+      "value": "Chilika Furniture Ltd",
+      "source": "vendor_master",
+      "how": "identified by sender_domain"
+     },
+     {
+      "field": "bank.account_number",
+      "value": "34085611183932",
+      "source": "vendor_master",
+      "how": "no bank details printed; verified master account"
+     },
+     {
+      "field": "currency",
+      "value": "INR",
+      "source": "vendor_master",
+      "how": "PO / vendor currency"
+     }
+    ],
+    "corrections": []
+   },
+   "weight": 0.0,
+   "na": false
+  },
+  {
+   "rule_id": "D4.7",
+   "defence": "D4",
+   "name": "PO",
+   "passed": false,
+   "severity": "hold",
+   "message": "No PO printed and no unique match: candidates PO-30109 (0.72), PO-30084 (0.70), PO-30094 (0.54).",
+   "evidence": {
+    "candidates": [
+     {
+      "po_id": "PO-30109",
+      "score": 0.717,
+      "items": 0.6,
+      "amount": 0.89,
+      "date": 0.3,
+      "balance_ok": true,
+      "remaining": 191460.0,
+      "exact": false,
+      "fit": null
+     },
+     {
+      "po_id": "PO-30084",
+      "score": 0.704,
+      "items": 0.6,
+      "amount": 0.85,
+      "date": 0.3,
+      "balance_ok": true,
+      "remaining": 247730.0,
+      "exact": false,
+      "fit": null
+     },
+     {
+      "po_id": "PO-30094",
+      "score": 0.54,
+      "items": 0.6,
+      "amount": 0.8,
+      "date": 0.3,
+      "balance_ok": false,
+      "remaining": 172009.0,
+      "exact": false,
+      "fit": null
+     },
+     {
+      "po_id": "PO-30033",
+      "score": 0.3,
+      "items": 0.6,
+      "amount": 0.0,
+      "date": 0.3,
+      "balance_ok": false,
+      "remaining": 0.0,
+      "exact": false,
+      "fit": null
+     }
+    ],
+    "chosen": null,
+    "unique": false,
+    "gap": 0.013
+   },
+   "weight": 0.0,
+   "na": false
+  }
+ ],
+ "ext": {
+  "document_type": "invoice",
+  "vendor_name": "Chilika Furniture Ltd",
+  "vendor_tax_id": "08CMKCE4318T1Z5",
+  "vendor_address": null,
+  "invoice_number": null,
+  "invoice_date": null,
+  "due_date": null,
+  "payment_terms": null,
+  "po_number": null,
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "CFL-E0451",
+    "description": "Ergonomic task chair mesh back",
+    "quantity": 10.0,
+    "unit_price": 8200.0,
+    "amount": 82000.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "CFL-D0912",
+    "description": "Workstation desk 1200 x 600",
+    "quantity": 10.0,
+    "unit_price": 13275.0,
+    "amount": 132750.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 214750.0,
+  "tax_rate": null,
+  "tax_amount": 38655.0,
+  "tax_breakdown": [],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 253405.0,
+  "amount_in_words": null,
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Chilika Furniture Ltd",
+   "account_number": "34085611183932",
+   "ifsc": "KKBK0442843",
+   "swift": "KKBKINBB",
+   "bank_name": "Kotak Mahindra Bank"
+  },
+  "confidence": {
+   "vendor_name": 0.1,
+   "invoice_number": 0.1,
+   "invoice_date": 0.1,
+   "po_number": 0.1,
+   "line_items": 0.1,
+   "total": 0.1,
+   "bank": 0.1
+  }
+ },
+ "ext_read": {
+  "document_type": "invoice",
+  "vendor_name": null,
+  "vendor_tax_id": null,
+  "vendor_address": null,
+  "invoice_number": null,
+  "invoice_date": null,
+  "due_date": null,
+  "payment_terms": null,
+  "po_number": null,
+  "currency": null,
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "CFL-E0451",
+    "description": "Ergonomic task chair mesh back",
+    "quantity": 10.0,
+    "unit_price": 8200.0,
+    "amount": 82000.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "CFL-D0912",
+    "description": "Workstation desk 1200 x 600",
+    "quantity": 10.0,
+    "unit_price": 13275.0,
+    "amount": 132750.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 214750.0,
+  "tax_rate": null,
+  "tax_amount": 38655.0,
+  "tax_breakdown": [],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 253405.0,
+  "amount_in_words": null,
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": null,
+   "account_number": null,
+   "ifsc": null,
+   "swift": null,
+   "bank_name": null
+  },
+  "confidence": {
+   "vendor_name": 0.1,
+   "invoice_number": 0.1,
+   "invoice_date": 0.1,
+   "po_number": 0.1,
+   "line_items": 0.1,
+   "total": 0.1,
+   "bank": 0.1
+  }
+ },
+ "fills": [
+  {
+   "field": "vendor_tax_id",
+   "value": "08CMKCE4318T1Z5",
+   "source": "vendor_master",
+   "how": "vendor master record"
+  },
+  {
+   "field": "vendor_name",
+   "value": "Chilika Furniture Ltd",
+   "source": "vendor_master",
+   "how": "identified by sender_domain"
+  },
+  {
+   "field": "bank.account_number",
+   "value": "34085611183932",
+   "source": "vendor_master",
+   "how": "no bank details printed; verified master account"
+  },
+  {
+   "field": "currency",
+   "value": "INR",
+   "source": "vendor_master",
+   "how": "PO / vendor currency"
+  }
+ ],
+ "corrections": [],
+ "missing": [
+  {
+   "field": "invoice_date",
+   "why": "missing"
+  },
+  {
+   "field": "invoice_number",
+   "why": "not printed"
+  }
+ ],
+ "timings": {
+  "intake": 2.3,
+  "read": 9929.9,
+  "extract": 732.1,
+  "verify": 23.5,
+  "match": 22.5,
+  "D0": 1.4,
+  "D1": 10.6,
+  "D2": 2.3,
+  "D3": 1.0,
+  "D4": 1.3,
+  "decide": 5.1,
+  "resolve": 13.9,
+  "total": 10813.2,
+  "complete": 10813.2
+ },
+ "cost_usd": 0.0011336000000000002,
+ "cached": true,
+ "readers": {
+  "ocr": {
+   "ok": true,
+   "model": "groq:openai/gpt-oss-120b",
+   "ms": 14919,
+   "cached": true,
+   "error": null,
+   "tried": [
+    {
+     "model": "groq:openai/gpt-oss-120b",
+     "ok": true,
+     "ms": 14919,
+     "cached": true,
+     "error": null
+    }
+   ],
+   "engine": "doctr"
+  },
+  "vision": {
+   "ok": true,
+   "model": "gemini:gemini-3.1-flash-lite",
+   "ms": 6607,
+   "cached": true,
+   "error": null,
+   "tried": [
+    {
+     "model": "gemini:gemini-3.5-flash",
+     "ok": false,
+     "ms": 710,
+     "cached": false,
+     "error": "InstructorRetryException: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate"
+    },
+    {
+     "model": "gemini:gemini-3.1-flash-lite",
+     "ok": true,
+     "ms": 6607,
+     "cached": true,
+     "error": null
+    }
+   ],
+   "engine": null
+  }
+ },
+ "quality": {
+  "kind": "scan",
+  "rotation": 0,
+  "skew": 0.0,
+  "perspective": false,
+  "blur": 1.8,
+  "usable": false,
+  "pages": 1,
+  "ocr_engine": "doctr",
+  "ocr_conf": 0.76
+ },
+ "vendor_id": "D09",
+ "po_id": null,
+ "po_source": "none",
+ "internal_ref": "IP-INT-00001",
+ "payable": null,
+ "children": null,
+ "audit": [
+  {
+   "event": "intake",
+   "data": "{\"filename\": \"dev-050-d4-blurry-heavy.jpg\", \"sha256\": \"cc21a358f8b198e6d513c782d6dd3e4179fdf3a9ebc5ea66a8ec71bcef606632\", \"sender\": \"accounts@chilikafurnitureltd.in\", \"bytes\": 118700}"
+  },
+  {
+   "event": "decision",
+   "data": "{\"decision\": \"HOLD\", \"reason\": \"Needs human review: D4.1 Image too degraded to read reliably (sharpness 2).; D4.3 6 value(s) not found on the page: line_items.0.quantity, line_items.0.unit_price, line_items.0.amount, line_items.1.quantity, line_items.1.unit_price, line_items.1.amount.; D4.4 Readers disagree on vendor_name, invoice_number, invoice_date, po_number, bank.account_number; cannot pick a value safely.; D4.6 Cannot fill from trusted data: invoice_date (missing), invoice_number (not printed). Vendor request sent; internal ref IP-INT-00001.\", \"failed\": [\"D4.1\", \"D4.3\", \"D4.4\", \"D4.6\", \"D4.7\"]}"
+  },
+  {
+   "event": "resolved",
+   "data": "{\"decision\": \"HOLD\", \"payments\": [], \"notifications\": [\"N-00001\"], \"tasks\": [\"T-00001\"]}"
+  }
+ ],
+ "notifications": [
+  {
+   "kind": "vendor_request",
+   "to_role": "vendor",
+   "to_email": "meowyadav2+vendor.d09@gmail.com",
+   "subject": "Information needed for your invoice IP-INT-00001",
+   "status": "logged"
+  }
+ ],
+ "tasks": [
+  {
+   "type": "scan_review",
+   "title": "Review IP-INT-00001: Needs human review: D4.1 Image too degraded to read reliably (sharpness 2).; D4.3 6 value(s) not found on the page: line_items.0.quantity, l",
+   "assignee_role": "ap"
+  }
+ ],
+ "wall_s": 10.82
+}

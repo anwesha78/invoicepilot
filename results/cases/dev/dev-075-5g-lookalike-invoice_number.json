@@ -1,0 +1,359 @@
+{
+ "case_id": "dev-075-5g-lookalike-invoice_number",
+ "split": "dev",
+ "gt": {
+  "case_id": "dev-075-5g-lookalike-invoice_number",
+  "split": "dev",
+  "scenario": "5g-lookalike-invoice_number",
+  "template": "handwritten",
+  "template_seen": true,
+  "format": "born_digital",
+  "file": "dev-075-5g-lookalike-invoice_number.pdf",
+  "file_type": "pdf",
+  "currency": "EUR",
+  "vendor_id": "DX2",
+  "sender_email": "accounts@bellecourelectronicssa.fr",
+  "defences": [
+   "D4"
+  ],
+  "defects": [
+   "5g"
+  ],
+  "hard_negative": false,
+  "expected": {
+   "decision": "APPROVED",
+   "doc_type": "invoice",
+   "rule_ids": [
+    "D4.6"
+   ],
+   "autofills": [],
+   "corrections": [
+    {
+     "field": "invoice_number",
+     "from": "INV-7SO78",
+     "to": "INV-75078"
+    }
+   ],
+   "vendor_request": [],
+   "children": [],
+   "payable": null
+  },
+  "fields": {
+   "document_type": "invoice",
+   "vendor_name": "Bellecour Electronics SAS",
+   "vendor_tax_id": "FR34334230670",
+   "invoice_number": "INV-7SO78",
+   "invoice_date": "2026-12-19",
+   "due_date": null,
+   "payment_terms": "Net 30",
+   "po_number": "PO-30163",
+   "currency": "EUR",
+   "billing_period": null,
+   "line_items": [
+    {
+     "item_code": "BE-PSU24",
+     "description": "DIN-rail power supply 24 V 5 A",
+     "quantity": 10.0,
+     "unit_price": 69.02,
+     "amount": 690.2
+    },
+    {
+     "item_code": "BE-PCB7A",
+     "description": "Controller PCB assembly rev 7A",
+     "quantity": 25.0,
+     "unit_price": 277.49,
+     "amount": 6937.25
+    },
+    {
+     "item_code": "BE-HAR12",
+     "description": "Wiring harness 12-pin 1.5 m",
+     "quantity": 5.0,
+     "unit_price": 38.37,
+     "amount": 191.85
+    }
+   ],
+   "extra_charges": [],
+   "subtotal": 7819.3,
+   "tax_rate": 0.0,
+   "tax_amount": 0.0,
+   "total": 7819.3,
+   "amount_in_words": null,
+   "prices_include_tax": false,
+   "bank": {
+    "account_holder": "Bellecour Electronics SAS",
+    "account_number": "FR4786066892838383899235259",
+    "ifsc": null,
+    "swift": "BNPAFRPPXXX",
+    "bank_name": "BNP Paribas"
+   }
+  },
+  "truth": {
+   "subtotal": 7819.3,
+   "tax_amount": 0.0,
+   "total": 7819.3,
+   "vendor_id": "DX2",
+   "po_id": "PO-30163",
+   "invoice_number": "INV-75078"
+  },
+  "preconditions": [],
+  "damage": {},
+  "note": "",
+  "extra": {},
+  "original": null
+ },
+ "ok": true,
+ "decision": "APPROVED",
+ "reason": "All checks passed: duplicates (D1), bank (D2), 3-way match (D3) and data quality (D4). Work completed automatically: D4.6. Signals noted (not blocking): D2.6 amount z-score 13.9 vs vendor history.",
+ "kind": "STRAIGHT_THROUGH",
+ "rules": [
+  {
+   "rule_id": "D2.6",
+   "defence": "D2",
+   "name": "Behaviour",
+   "passed": false,
+   "severity": "signal",
+   "message": "amount z-score 13.9 vs vendor history.",
+   "evidence": {
+    "z_score": 13.93,
+    "history": 11,
+    "signals": [
+     "amount z-score 13.9 vs vendor history"
+    ],
+    "verified_change": false
+   },
+   "weight": 0.15,
+   "na": false
+  }
+ ],
+ "ext": {
+  "document_type": "invoice",
+  "vendor_name": "BE Bellecour Electronics SAS",
+  "vendor_tax_id": "FR34334230670",
+  "vendor_address": "26 Rue de la Gare, Lille",
+  "invoice_number": "INV-75078",
+  "invoice_date": "2026-12-19",
+  "due_date": "2027-01-18",
+  "payment_terms": "Net 30",
+  "po_number": "PO-30163",
+  "currency": "EUR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "BE-PSU24",
+    "description": "DIN-rail power supply 24 V 5 A",
+    "quantity": 10.0,
+    "unit_price": 69.02,
+    "amount": 690.2,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "BE-PCB7A",
+    "description": "Controller PCB assembly rev 7A",
+    "quantity": 25.0,
+    "unit_price": 277.49,
+    "amount": 6937.25,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "BE-HAR12",
+    "description": "Wiring harness 12-pin 1.5 m",
+    "quantity": 5.0,
+    "unit_price": 38.37,
+    "amount": 191.85,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 7819.3,
+  "tax_rate": 0.0,
+  "tax_amount": 0.0,
+  "tax_breakdown": [
+   {
+    "rate": 0.0,
+    "taxable": 7819.3,
+    "tax": 0.0
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 7819.3,
+  "amount_in_words": null,
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Bellecour Electronics SAS",
+   "account_number": "FR4786066892838383899235259",
+   "ifsc": null,
+   "swift": "BNPAFRPPXXX",
+   "bank_name": "BNP Paribas"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "ext_read": {
+  "document_type": "invoice",
+  "vendor_name": "BE Bellecour Electronics SAS",
+  "vendor_tax_id": "FR34334230670",
+  "vendor_address": "26 Rue de la Gare, Lille",
+  "invoice_number": "INV-7SO78",
+  "invoice_date": "2026-12-19",
+  "due_date": null,
+  "payment_terms": "Net 30",
+  "po_number": "PO-30163",
+  "currency": "EUR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "BE-PSU24",
+    "description": "DIN-rail power supply 24 V 5 A",
+    "quantity": 10.0,
+    "unit_price": 69.02,
+    "amount": 690.2,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "BE-PCB7A",
+    "description": "Controller PCB assembly rev 7A",
+    "quantity": 25.0,
+    "unit_price": 277.49,
+    "amount": 6937.25,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "BE-HAR12",
+    "description": "Wiring harness 12-pin 1.5 m",
+    "quantity": 5.0,
+    "unit_price": 38.37,
+    "amount": 191.85,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 7819.3,
+  "tax_rate": 0.0,
+  "tax_amount": 0.0,
+  "tax_breakdown": [
+   {
+    "rate": 0.0,
+    "taxable": 7819.3,
+    "tax": 0.0
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 7819.3,
+  "amount_in_words": null,
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Bellecour Electronics SAS",
+   "account_number": "FR4786066892838383899235259",
+   "ifsc": null,
+   "swift": "BNPAFRPPXXX",
+   "bank_name": "BNP Paribas"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "fills": [
+  {
+   "field": "due_date",
+   "value": "2027-01-18",
+   "source": "terms",
+   "how": "invoice date + 'Net 30'"
+  }
+ ],
+ "corrections": [
+  {
+   "field": "invoice_number",
+   "from": "INV-7SO78",
+   "to": "INV-75078",
+   "why": "OCR look-alike characters"
+  }
+ ],
+ "missing": [],
+ "timings": {
+  "intake": 0.8,
+  "read": 15.3,
+  "extract": 6035.7,
+  "verify": 9.9,
+  "match": 6.0,
+  "D0": 1.0,
+  "D1": 5.1,
+  "D2": 1.9,
+  "D3": 0.8,
+  "D4": 0.9,
+  "decide": 0.7,
+  "resolve": 11.0,
+  "total": 6127.5,
+  "complete": 6127.5
+ },
+ "cost_usd": 0.00037319999999999996,
+ "cached": false,
+ "readers": {
+  "text": {
+   "ok": true,
+   "model": "gemini:gemini-3.1-flash-lite",
+   "ms": 5920,
+   "cached": false,
+   "error": null,
+   "tried": [
+    {
+     "model": "groq:openai/gpt-oss-120b",
+     "ok": false,
+     "ms": 114,
+     "cached": false,
+     "error": "InstructorRetryException: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m7w6s23tewj8sd47hezgkp3v` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 197343, Requested 4316. Please try again in 11m56.688s. Need more tokens? Upgrade to Dev T"
+    },
+    {
+     "model": "gemini:gemini-3.1-flash-lite",
+     "ok": true,
+     "ms": 5920,
+     "cached": false,
+     "error": null
+    }
+   ],
+   "engine": null
+  }
+ },
+ "quality": {
+  "kind": "text"
+ },
+ "vendor_id": "DX2",
+ "po_id": "PO-30163",
+ "po_source": "invoice",
+ "internal_ref": null,
+ "payable": 7819.3,
+ "children": null,
+ "audit": [
+  {
+   "event": "intake",
+   "data": "{\"filename\": \"dev-075-5g-lookalike-invoice_number.pdf\", \"sha256\": \"ba7376d9f36d117f8fadd07522f6ce77335a5b7bc2cece174a8ada8bd4511cb4\", \"sender\": \"accounts@bellecourelectronicssa.fr\", \"bytes\": 3114}"
+  },
+  {
+   "event": "decision",
+   "data": "{\"decision\": \"APPROVED\", \"reason\": \"All checks passed: duplicates (D1), bank (D2), 3-way match (D3) and data quality (D4). Work completed automatically: D4.6. Signals noted (not blocking): D2.6 amount z-score 13.9 vs vendor history.\", \"failed\": [\"D2.6\"]}"
+  },
+  {
+   "event": "resolved",
+   "data": "{\"decision\": \"APPROVED\", \"payments\": [\"PAY-00001\"], \"notifications\": [], \"tasks\": []}"
+  }
+ ],
+ "notifications": [],
+ "tasks": [],
+ "wall_s": 6.13
+}

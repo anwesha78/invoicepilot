@@ -1,0 +1,396 @@
+{
+ "case_id": "test-057-d1-same-day-double",
+ "split": "test",
+ "gt": {
+  "case_id": "test-057-d1-same-day-double",
+  "split": "test",
+  "scenario": "d1-same-day-double",
+  "template": "handwritten",
+  "template_seen": true,
+  "format": "born_digital",
+  "file": "test-057-d1-same-day-double.pdf",
+  "file_type": "pdf",
+  "currency": "INR",
+  "vendor_id": "T11",
+  "sender_email": "accounts@gomtihvacenterprises.in",
+  "defences": [
+   "D1"
+  ],
+  "defects": [],
+  "hard_negative": false,
+  "expected": {
+   "decision": "REJECTED",
+   "doc_type": "invoice",
+   "rule_ids": [
+    "D1.7"
+   ],
+   "autofills": [],
+   "corrections": [],
+   "vendor_request": [],
+   "children": [],
+   "payable": null
+  },
+  "fields": {
+   "document_type": "invoice",
+   "vendor_name": "Gomti HVAC Enterprises",
+   "vendor_tax_id": "21GNXCR8212M1ZY",
+   "invoice_number": "GHE/26-27/1767",
+   "invoice_date": "2026-12-21",
+   "due_date": null,
+   "payment_terms": "Net 30",
+   "po_number": "PO-50110",
+   "currency": "INR",
+   "billing_period": null,
+   "line_items": [
+    {
+     "item_code": "GHE-GASR",
+     "description": "Refrigerant top-up R32 (per kg)",
+     "quantity": 20.0,
+     "unit_price": 1284,
+     "amount": 25680.0
+    },
+    {
+     "item_code": "GHE-FLTR",
+     "description": "AHU filter replacement (per unit)",
+     "quantity": 8.0,
+     "unit_price": 2927,
+     "amount": 23416.0
+    },
+    {
+     "item_code": "GHE-AMCH",
+     "description": "HVAC preventive maintenance - monthly",
+     "quantity": 3.0,
+     "unit_price": 38075,
+     "amount": 114225.0
+    }
+   ],
+   "extra_charges": [],
+   "subtotal": 163321.0,
+   "tax_rate": 18.0,
+   "tax_amount": 29397.78,
+   "total": 192718.78,
+   "amount_in_words": "Rupees One Lakh Ninety-Two Thousand Seven Hundred Eighteen and Seventy-Eight Paise Only",
+   "prices_include_tax": false,
+   "bank": {
+    "account_holder": "Gomti HVAC Enterprises",
+    "account_number": "11304617413275",
+    "ifsc": "CNRB0327680",
+    "swift": "CNRBINBB",
+    "bank_name": "Canara Bank"
+   }
+  },
+  "truth": {
+   "subtotal": 163321.0,
+   "tax_amount": 29397.78,
+   "total": 192718.78,
+   "vendor_id": "T11",
+   "po_id": "PO-50110",
+   "invoice_number": "GHE/26-27/1767"
+  },
+  "preconditions": [
+   {
+    "type": "inflight",
+    "vendor_id": "T11",
+    "invoice_no": "GHE/26-27/1767",
+    "invoice_no_norm": "GHE26271767",
+    "amount": 192718.78,
+    "currency": "INR",
+    "po_id": "PO-50110",
+    "fingerprint": "12fead04896080ac3accc56d",
+    "submitted": "earlier today via email"
+   }
+  ],
+  "damage": {},
+  "note": "",
+  "extra": {},
+  "original": null
+ },
+ "ok": true,
+ "decision": "REJECTED",
+ "reason": "Duplicate of GHE/26-27/1767 (in review); duplicate score 1.00. D1.3 Invoice no. 'GHE/26-27/1767' normalises to 'GHE26271767', same as GHE/26-27/1767 from this vendor.; D1.4 Same vendor, PO, line items and total as GHE/26-27/1767 (renumbered duplicate).; D1.7 Same invoice is already queued for payment (PAY-PRE-GHE26271767, ready).",
+ "kind": "DUPLICATE",
+ "rules": [
+  {
+   "rule_id": "D1.3",
+   "defence": "D1",
+   "name": "Normalised invoice no.",
+   "passed": false,
+   "severity": "reject",
+   "message": "Invoice no. 'GHE/26-27/1767' normalises to 'GHE26271767', same as GHE/26-27/1767 from this vendor.",
+   "evidence": {
+    "normalised": "GHE26271767",
+    "original": "GHE/26-27/1767"
+   },
+   "weight": 1.0,
+   "na": false
+  },
+  {
+   "rule_id": "D1.4",
+   "defence": "D1",
+   "name": "Content fingerprint",
+   "passed": false,
+   "severity": "reject",
+   "message": "Same vendor, PO, line items and total as GHE/26-27/1767 (renumbered duplicate).",
+   "evidence": {
+    "fingerprint": "12fead048960",
+    "original": "GHE/26-27/1767"
+   },
+   "weight": 0.95,
+   "na": false
+  },
+  {
+   "rule_id": "D1.7",
+   "defence": "D1",
+   "name": "In-flight queue",
+   "passed": false,
+   "severity": "reject",
+   "message": "Same invoice is already queued for payment (PAY-PRE-GHE26271767, ready).",
+   "evidence": {
+    "payment": "PAY-PRE-GHE26271767",
+    "status": "ready",
+    "original": "GHE/26-27/1767"
+   },
+   "weight": 1.0,
+   "na": false
+  }
+ ],
+ "ext": {
+  "document_type": "invoice",
+  "vendor_name": "GH Gomti HVAC Enterprises",
+  "vendor_tax_id": "21GNXCR8212M1ZY",
+  "vendor_address": "54, Okhla Phase III, Cuttack 120645, Odisha",
+  "invoice_number": "GHE/26-27/1767",
+  "invoice_date": "2026-12-21",
+  "due_date": "2027-01-20",
+  "payment_terms": "Net 30",
+  "po_number": "PO-50110",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "GHE-GASR",
+    "description": "Refrigerant top-up R32 (per kg)",
+    "quantity": 20.0,
+    "unit_price": 1284.0,
+    "amount": 25680.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "GHE-FLTR",
+    "description": "AHU filter replacement (per unit)",
+    "quantity": 8.0,
+    "unit_price": 2927.0,
+    "amount": 23416.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "GHE-AMCH",
+    "description": "HVAC preventive maintenance - monthly",
+    "quantity": 3.0,
+    "unit_price": 38075.0,
+    "amount": 114225.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 163321.0,
+  "tax_rate": 18.0,
+  "tax_amount": 29397.78,
+  "tax_breakdown": [
+   {
+    "rate": 18.0,
+    "taxable": 163321.0,
+    "tax": 29397.78
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 192718.78,
+  "amount_in_words": "Rupees One Lakh Ninety-Two Thousand Seven Hundred Eighteen and Seventy-Eight Paise Only",
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Gomti HVAC Enterprises",
+   "account_number": "11304617413275",
+   "ifsc": "CNRB0327680",
+   "swift": "CNRBINBB",
+   "bank_name": "Canara Bank"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "ext_read": {
+  "document_type": "invoice",
+  "vendor_name": "GH Gomti HVAC Enterprises",
+  "vendor_tax_id": "21GNXCR8212M1ZY",
+  "vendor_address": "54, Okhla Phase III, Cuttack 120645, Odisha",
+  "invoice_number": "GHE/26-27/1767",
+  "invoice_date": "2026-12-21",
+  "due_date": null,
+  "payment_terms": "Net 30",
+  "po_number": "PO-50110",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "GHE-GASR",
+    "description": "Refrigerant top-up R32 (per kg)",
+    "quantity": 20.0,
+    "unit_price": 1284.0,
+    "amount": 25680.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "GHE-FLTR",
+    "description": "AHU filter replacement (per unit)",
+    "quantity": 8.0,
+    "unit_price": 2927.0,
+    "amount": 23416.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "GHE-AMCH",
+    "description": "HVAC preventive maintenance - monthly",
+    "quantity": 3.0,
+    "unit_price": 38075.0,
+    "amount": 114225.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 163321.0,
+  "tax_rate": 18.0,
+  "tax_amount": 29397.78,
+  "tax_breakdown": [
+   {
+    "rate": 18.0,
+    "taxable": 163321.0,
+    "tax": 29397.78
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 192718.78,
+  "amount_in_words": "Rupees One Lakh Ninety-Two Thousand Seven Hundred Eighteen and Seventy-Eight Paise Only",
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Gomti HVAC Enterprises",
+   "account_number": "11304617413275",
+   "ifsc": "CNRB0327680",
+   "swift": "CNRBINBB",
+   "bank_name": "Canara Bank"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "fills": [
+  {
+   "field": "due_date",
+   "value": "2027-01-20",
+   "source": "terms",
+   "how": "invoice date + 'Net 30'"
+  }
+ ],
+ "corrections": [],
+ "missing": [],
+ "timings": {
+  "intake": 1.1,
+  "read": 16.0,
+  "extract": 4652.4,
+  "verify": 28.3,
+  "match": 9.6,
+  "D0": 1.3,
+  "D1": 10.0,
+  "D2": 2.6,
+  "D3": 1.0,
+  "D4": 1.0,
+  "decide": 0.8,
+  "resolve": 7.9,
+  "total": 4779.5,
+  "complete": 4779.5
+ },
+ "cost_usd": 0.0004133,
+ "cached": false,
+ "readers": {
+  "text": {
+   "ok": true,
+   "model": "gemini:gemini-3.1-flash-lite",
+   "ms": 4650,
+   "cached": false,
+   "error": null,
+   "tried": [
+    {
+     "model": "groq:openai/gpt-oss-120b",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: groq:openai/gpt-oss-120b rate-limited until 20:09"
+    },
+    {
+     "model": "gemini:gemini-3.1-flash-lite",
+     "ok": true,
+     "ms": 4650,
+     "cached": false,
+     "error": null
+    }
+   ],
+   "engine": null
+  }
+ },
+ "quality": {
+  "kind": "text"
+ },
+ "vendor_id": "T11",
+ "po_id": "PO-50110",
+ "po_source": "invoice",
+ "internal_ref": null,
+ "payable": 192718.78,
+ "children": null,
+ "audit": [
+  {
+   "event": "intake",
+   "data": "{\"filename\": \"test-057-d1-same-day-double.pdf\", \"sha256\": \"8c418f45640822acfe8c4705e9851bed7c05082f1797c49391bd4e3624385e1a\", \"sender\": \"accounts@gomtihvacenterprises.in\", \"bytes\": 3192}"
+  },
+  {
+   "event": "decision",
+   "data": "{\"decision\": \"REJECTED\", \"reason\": \"Duplicate of GHE/26-27/1767 (in review); duplicate score 1.00. D1.3 Invoice no. 'GHE/26-27/1767' normalises to 'GHE26271767', same as GHE/26-27/1767 from this vendor.; D1.4 Same vendor, PO, line items and total as GHE/26-27/1767 (renumbered duplicate).; D1.7 Same invoice is already queued for payment (PAY-PRE-GHE26271767, ready).\", \"failed\": [\"D1.3\", \"D1.4\", \"D1.7\"]}"
+  },
+  {
+   "event": "resolved",
+   "data": "{\"decision\": \"REJECTED\", \"payments\": [], \"notifications\": [\"N-00001\", \"N-00002\"], \"tasks\": []}"
+  }
+ ],
+ "notifications": [
+  {
+   "kind": "duplicate_vendor_reply",
+   "to_role": "vendor",
+   "to_email": "meowyadav2+vendor.t11@gmail.com",
+   "subject": "Invoice GHE/26-27/1767: already paid / already received",
+   "status": "logged"
+  },
+  {
+   "kind": "duplicate_ap_sidebyside",
+   "to_role": "ap",
+   "to_email": "meowyadav2+ap@gmail.com",
+   "subject": "[Duplicate blocked] GHE/26-27/1767 vs GHE/26-27/1767",
+   "status": "logged"
+  }
+ ],
+ "tasks": [],
+ "wall_s": 4.78
+}

@@ -1,0 +1,35 @@
+{
+ "stage": "bench",
+ "batches": [
+  {
+   "stage": "test",
+   "started": "2026-12-22T16:55:27",
+   "ended": "2026-12-22T18:47:22",
+   "complete": true
+  },
+  {
+   "stage": "bench",
+   "started": "2026-12-22T18:47:22",
+   "ended": "2026-12-22T19:20:34",
+   "complete": false
+  },
+  {
+   "stage": "bench",
+   "started": "2026-12-22T21:31:05",
+   "ended": "2026-12-22T21:37:16",
+   "complete": false
+  },
+  {
+   "stage": "bench",
+   "started": "2026-12-22T22:07:16",
+   "ended": "2026-12-22T22:08:23",
+   "complete": false
+  },
+  {
+   "stage": "bench",
+   "started": "2026-12-22T22:38:23",
+   "ended": "2026-12-22T22:39:40",
+   "complete": false
+  }
+ ]
+}

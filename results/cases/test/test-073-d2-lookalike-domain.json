@@ -1,0 +1,348 @@
+{
+ "case_id": "test-073-d2-lookalike-domain",
+ "split": "test",
+ "gt": {
+  "case_id": "test-073-d2-lookalike-domain",
+  "split": "test",
+  "scenario": "d2-lookalike-domain",
+  "template": "two_column",
+  "template_seen": false,
+  "format": "born_digital",
+  "file": "test-073-d2-lookalike-domain.pdf",
+  "file_type": "pdf",
+  "currency": "INR",
+  "vendor_id": "T18",
+  "sender_email": "accounts@e1lorafasteners.co.in",
+  "defences": [
+   "D2"
+  ],
+  "defects": [],
+  "hard_negative": false,
+  "expected": {
+   "decision": "HOLD",
+   "doc_type": "invoice",
+   "rule_ids": [
+    "D2.4"
+   ],
+   "autofills": [],
+   "corrections": [],
+   "vendor_request": [],
+   "children": [],
+   "payable": null
+  },
+  "fields": {
+   "document_type": "invoice",
+   "vendor_name": "Ellora Fasteners Pvt Ltd",
+   "vendor_tax_id": "06EEDCK4843Y1Z9",
+   "invoice_number": "1731",
+   "invoice_date": "2026-12-19",
+   "due_date": null,
+   "payment_terms": "Net 45",
+   "po_number": "PO-50140",
+   "currency": "INR",
+   "billing_period": null,
+   "line_items": [
+    {
+     "item_code": "EFP-SS08",
+     "description": "Socket head cap screw M8 x 30 (box of 100)",
+     "quantity": 10.0,
+     "unit_price": 1148,
+     "amount": 11480.0
+    },
+    {
+     "item_code": "EFP-TR10",
+     "description": "Threaded rod M10 x 1 m",
+     "quantity": 40.0,
+     "unit_price": 184,
+     "amount": 7360.0
+    },
+    {
+     "item_code": "EFP-WS12",
+     "description": "Flat washer 12 mm (box of 200)",
+     "quantity": 60.0,
+     "unit_price": 413,
+     "amount": 24780.0
+    }
+   ],
+   "extra_charges": [],
+   "subtotal": 43620.0,
+   "tax_rate": 18.0,
+   "tax_amount": 7851.6,
+   "total": 51471.6,
+   "amount_in_words": null,
+   "prices_include_tax": false,
+   "bank": {
+    "account_holder": "Ellora Fasteners Pvt Ltd",
+    "account_number": "95234834977836",
+    "ifsc": "SBIN0511729",
+    "swift": "SBININBB",
+    "bank_name": "State Bank of India"
+   }
+  },
+  "truth": {
+   "subtotal": 43620.0,
+   "tax_amount": 7851.6,
+   "total": 51471.6,
+   "vendor_id": "T18",
+   "po_id": "PO-50140",
+   "invoice_number": "1731"
+  },
+  "preconditions": [],
+  "damage": {},
+  "note": "",
+  "extra": {},
+  "original": null
+ },
+ "ok": true,
+ "decision": "HOLD",
+ "reason": "Needs human review: D2.4 Look-alike sender domain e1lorafasteners.co.in vs registered ellorafasteners.co.in (edit distance 1).",
+ "kind": "HUMAN_REVIEW",
+ "rules": [
+  {
+   "rule_id": "D2.4",
+   "defence": "D2",
+   "name": "Sender domain",
+   "passed": false,
+   "severity": "hold",
+   "message": "Look-alike sender domain e1lorafasteners.co.in vs registered ellorafasteners.co.in (edit distance 1).",
+   "evidence": {
+    "sender": "e1lorafasteners.co.in",
+    "registered": "ellorafasteners.co.in",
+    "distance": 1,
+    "homoglyph": true
+   },
+   "weight": 0.6,
+   "na": false
+  }
+ ],
+ "ext": {
+  "document_type": "invoice",
+  "vendor_name": "Ellora Fasteners Pvt Ltd",
+  "vendor_tax_id": "06EEDCK4843Y1Z9",
+  "vendor_address": "91, Sector 63, Faridabad 398939, Haryana",
+  "invoice_number": "1731",
+  "invoice_date": "2026-12-19",
+  "due_date": "2027-02-02",
+  "payment_terms": "Net 45",
+  "po_number": "PO-50140",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "EFP-SS08",
+    "description": "Socket head cap screw M8 x 30 (box of 100)",
+    "quantity": 10.0,
+    "unit_price": 1148.0,
+    "amount": 11480.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "EFP-TR10",
+    "description": "Threaded rod M10 x 1 m",
+    "quantity": 40.0,
+    "unit_price": 184.0,
+    "amount": 7360.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "EFP-WS12",
+    "description": "Flat washer 12 mm (box of 200)",
+    "quantity": 60.0,
+    "unit_price": 413.0,
+    "amount": 24780.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 43620.0,
+  "tax_rate": 18.0,
+  "tax_amount": 7851.6,
+  "tax_breakdown": [
+   {
+    "rate": 18.0,
+    "taxable": 43620.0,
+    "tax": 7851.6
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 51471.6,
+  "amount_in_words": null,
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Ellora Fasteners Pvt Ltd",
+   "account_number": "95234834977836",
+   "ifsc": "SBIN0511729",
+   "swift": "SBININBB",
+   "bank_name": "State Bank of India"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "ext_read": {
+  "document_type": "invoice",
+  "vendor_name": "Ellora Fasteners Pvt Ltd",
+  "vendor_tax_id": "06EEDCK4843Y1Z9",
+  "vendor_address": "91, Sector 63, Faridabad 398939, Haryana",
+  "invoice_number": "1731",
+  "invoice_date": "2026-12-19",
+  "due_date": null,
+  "payment_terms": "Net 45",
+  "po_number": "PO-50140",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "EFP-SS08",
+    "description": "Socket head cap screw M8 x 30 (box of 100)",
+    "quantity": 10.0,
+    "unit_price": 1148.0,
+    "amount": 11480.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "EFP-TR10",
+    "description": "Threaded rod M10 x 1 m",
+    "quantity": 40.0,
+    "unit_price": 184.0,
+    "amount": 7360.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "EFP-WS12",
+    "description": "Flat washer 12 mm (box of 200)",
+    "quantity": 60.0,
+    "unit_price": 413.0,
+    "amount": 24780.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 43620.0,
+  "tax_rate": 18.0,
+  "tax_amount": 7851.6,
+  "tax_breakdown": [
+   {
+    "rate": 18.0,
+    "taxable": 43620.0,
+    "tax": 7851.6
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 51471.6,
+  "amount_in_words": null,
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Ellora Fasteners Pvt Ltd",
+   "account_number": "95234834977836",
+   "ifsc": "SBIN0511729",
+   "swift": "SBININBB",
+   "bank_name": "State Bank of India"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "fills": [
+  {
+   "field": "due_date",
+   "value": "2027-02-02",
+   "source": "terms",
+   "how": "invoice date + 'Net 45'"
+  }
+ ],
+ "corrections": [],
+ "missing": [],
+ "timings": {
+  "intake": 0.8,
+  "read": 13.8,
+  "extract": 12958.3,
+  "verify": 26.8,
+  "match": 11.0,
+  "D0": 1.7,
+  "D1": 10.2,
+  "D2": 3.5,
+  "D3": 1.5,
+  "D4": 1.4,
+  "decide": 1.5,
+  "resolve": 10.6,
+  "total": 13127.3,
+  "complete": 13127.3
+ },
+ "cost_usd": 0.0003945,
+ "cached": false,
+ "readers": {
+  "text": {
+   "ok": true,
+   "model": "gemini:gemini-3.1-flash-lite",
+   "ms": 2675,
+   "cached": false,
+   "error": null,
+   "tried": [
+    {
+     "model": "groq:openai/gpt-oss-120b",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: groq:openai/gpt-oss-120b rate-limited until 20:09"
+    },
+    {
+     "model": "gemini:gemini-3.1-flash-lite",
+     "ok": true,
+     "ms": 2675,
+     "cached": false,
+     "error": null
+    }
+   ],
+   "engine": null
+  }
+ },
+ "quality": {
+  "kind": "text"
+ },
+ "vendor_id": "T18",
+ "po_id": "PO-50140",
+ "po_source": "invoice",
+ "internal_ref": null,
+ "payable": 51471.6,
+ "children": null,
+ "audit": [
+  {
+   "event": "intake",
+   "data": "{\"filename\": \"test-073-d2-lookalike-domain.pdf\", \"sha256\": \"de769b5c35f275ebcf9c1bd16559fb0e165383bb7078844d3965a649cfbee1b3\", \"sender\": \"accounts@e1lorafasteners.co.in\", \"bytes\": 2934}"
+  },
+  {
+   "event": "decision",
+   "data": "{\"decision\": \"HOLD\", \"reason\": \"Needs human review: D2.4 Look-alike sender domain e1lorafasteners.co.in vs registered ellorafasteners.co.in (edit distance 1).\", \"failed\": [\"D2.4\"]}"
+  },
+  {
+   "event": "resolved",
+   "data": "{\"decision\": \"HOLD\", \"payments\": [], \"notifications\": [], \"tasks\": [\"T-00001\"]}"
+  }
+ ],
+ "notifications": [],
+ "tasks": [
+  {
+   "type": "scan_review",
+   "title": "Review 1731: Needs human review: D2.4 Look-alike sender domain e1lorafasteners.co.in vs registered ellorafasteners.co.in (edit distance 1).",
+   "assignee_role": "ap"
+  }
+ ],
+ "wall_s": 13.14
+}

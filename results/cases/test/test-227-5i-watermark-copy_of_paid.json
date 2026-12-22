@@ -1,0 +1,444 @@
+{
+ "case_id": "test-227-5i-watermark-copy_of_paid",
+ "split": "test",
+ "gt": {
+  "case_id": "test-227-5i-watermark-copy_of_paid",
+  "split": "test",
+  "scenario": "5i-watermark-copy_of_paid",
+  "template": "eu_vat",
+  "template_seen": true,
+  "format": "scan300",
+  "file": "test-227-5i-watermark-copy_of_paid.pdf",
+  "file_type": "pdf",
+  "currency": "EUR",
+  "vendor_id": "TX5",
+  "sender_email": "accounts@maasbrugelectronicsbv.nl",
+  "defences": [
+   "D1"
+  ],
+  "defects": [
+   "5i"
+  ],
+  "hard_negative": false,
+  "expected": {
+   "decision": "REJECTED",
+   "doc_type": "invoice",
+   "rule_ids": [
+    "D1.3"
+   ],
+   "autofills": [],
+   "corrections": [],
+   "vendor_request": [],
+   "children": [],
+   "payable": null
+  },
+  "fields": {
+   "document_type": "invoice",
+   "vendor_name": "Maasbrug Electronics B.V.",
+   "vendor_tax_id": "NL270415460B01",
+   "invoice_number": "ME-1416",
+   "invoice_date": "2026-11-21",
+   "due_date": null,
+   "payment_terms": "Net 30",
+   "po_number": "PO-50445",
+   "currency": "EUR",
+   "billing_period": null,
+   "line_items": [
+    {
+     "item_code": "ME-PSU24",
+     "description": "DIN-rail power supply 24 V 5 A",
+     "quantity": 25.0,
+     "unit_price": 74.76,
+     "amount": 1869.0
+    },
+    {
+     "item_code": "ME-SNT3",
+     "description": "Temperature sensor T3 (PT100)",
+     "quantity": 5.0,
+     "unit_price": 66.21,
+     "amount": 331.05
+    }
+   ],
+   "extra_charges": [],
+   "subtotal": 2200.05,
+   "tax_rate": 0.0,
+   "tax_amount": 0.0,
+   "total": 2200.05,
+   "amount_in_words": null,
+   "prices_include_tax": false,
+   "bank": {
+    "account_holder": "Maasbrug Electronics B.V.",
+    "account_number": "NL0792658488197287",
+    "ifsc": null,
+    "swift": "INGBNL2AXXX",
+    "bank_name": "ING Bank N.V."
+   }
+  },
+  "truth": {
+   "subtotal": 2200.05,
+   "tax_amount": 0.0,
+   "total": 2200.05,
+   "vendor_id": "TX5",
+   "po_id": "PO-50445",
+   "invoice_number": "ME-1416"
+  },
+  "preconditions": [],
+  "damage": {},
+  "note": "",
+  "extra": {},
+  "original": {
+   "invoice_no": "ME-1416",
+   "payment_ref": "SWIFT202623879292",
+   "paid_date": "2026-12-12",
+   "amount": 2200.05,
+   "vendor_id": "TX5"
+  }
+ },
+ "ok": true,
+ "decision": "REJECTED",
+ "reason": "Duplicate of ME-1416 paid on 2026-12-12 (ref SWIFT202623879292); duplicate score 1.00. D1.3 Invoice no. 'ME-1416' normalises to 'ME1416', same as ME-1416 from this vendor.; D1.4 Same vendor, PO, line items and total as ME-1416 (renumbered duplicate).",
+ "kind": "DUPLICATE",
+ "rules": [
+  {
+   "rule_id": "D1.3",
+   "defence": "D1",
+   "name": "Normalised invoice no.",
+   "passed": false,
+   "severity": "reject",
+   "message": "Invoice no. 'ME-1416' normalises to 'ME1416', same as ME-1416 from this vendor.",
+   "evidence": {
+    "normalised": "ME1416",
+    "original": "ME-1416"
+   },
+   "weight": 1.0,
+   "na": false
+  },
+  {
+   "rule_id": "D1.4",
+   "defence": "D1",
+   "name": "Content fingerprint",
+   "passed": false,
+   "severity": "reject",
+   "message": "Same vendor, PO, line items and total as ME-1416 (renumbered duplicate).",
+   "evidence": {
+    "fingerprint": "80b82e1a999b",
+    "original": "ME-1416"
+   },
+   "weight": 0.95,
+   "na": false
+  },
+  {
+   "rule_id": "D3.2",
+   "defence": "D3",
+   "name": "Qty billed <= received",
+   "passed": false,
+   "severity": "hold",
+   "message": "Line 1 (ME-PSU24): billed 25 but only 0 received and not yet billed (GRN 25, billed before 25).",
+   "evidence": {
+    "issues": [
+     {
+      "line": 1,
+      "item": "ME-PSU24",
+      "billed": 25.0,
+      "received_unbilled": 0.0,
+      "received": 25.0,
+      "billed_before": 25.0
+     },
+     {
+      "line": 2,
+      "item": "ME-SNT3",
+      "billed": 5.0,
+      "received_unbilled": 0.0,
+      "received": 5.0,
+      "billed_before": 5.0
+     }
+    ]
+   },
+   "weight": 0.0,
+   "na": false
+  },
+  {
+   "rule_id": "D3.4",
+   "defence": "D3",
+   "name": "Cumulative <= PO",
+   "passed": false,
+   "severity": "hold",
+   "message": "Line 1 (ME-PSU24): 25 already billed of PO qty 25; billing 25 more exceeds the PO.",
+   "evidence": {
+    "issues": [
+     {
+      "line": 1,
+      "item": "ME-PSU24",
+      "billed": 25.0,
+      "po_qty": 25.0,
+      "billed_before": 25.0
+     },
+     {
+      "line": 2,
+      "item": "ME-SNT3",
+      "billed": 5.0,
+      "po_qty": 5.0,
+      "billed_before": 5.0
+     }
+    ]
+   },
+   "weight": 0.0,
+   "na": false
+  }
+ ],
+ "ext": {
+  "document_type": "invoice",
+  "vendor_name": "Maasbrug Electronics B.V.",
+  "vendor_tax_id": "NL270415460B01",
+  "vendor_address": "6 Hafenstrasse, Tilburg",
+  "invoice_number": "ME-1416",
+  "invoice_date": "2026-11-21",
+  "due_date": "2026-12-21",
+  "payment_terms": "Net 30",
+  "po_number": "PO-50445",
+  "currency": "EUR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "ME-PSU24",
+    "description": "DIN-rail power supply 24 V5 A",
+    "quantity": 25.0,
+    "unit_price": 74.76,
+    "amount": 1869.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "ME-SNT3",
+    "description": "Temperature sensor T3 (PT100)",
+    "quantity": 5.0,
+    "unit_price": 66.21,
+    "amount": 331.05,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 2200.05,
+  "tax_rate": 0.0,
+  "tax_amount": 0.0,
+  "tax_breakdown": [
+   {
+    "rate": 0.0,
+    "taxable": 2200.05,
+    "tax": 0.0
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 2200.05,
+  "amount_in_words": null,
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Maasbrug Electronics B.V.",
+   "account_number": "NL0792658488197287",
+   "ifsc": null,
+   "swift": "INGBNL2AXXX",
+   "bank_name": "ING Bank N.V."
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "ext_read": {
+  "document_type": "invoice",
+  "vendor_name": "Maasbrug Electronics B.V.",
+  "vendor_tax_id": "NL270415460B01",
+  "vendor_address": "6 Hafenstrasse, Tilburg",
+  "invoice_number": "ME-1416",
+  "invoice_date": "2026-11-21",
+  "due_date": null,
+  "payment_terms": "Net 30",
+  "po_number": "PO-50445",
+  "currency": "EUR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "ME-PSU24",
+    "description": "DIN-rail power supply 24 V5 A",
+    "quantity": 25.0,
+    "unit_price": 74.76,
+    "amount": 1869.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "ME-SNT3",
+    "description": "Temperature sensor T3 (PT100)",
+    "quantity": 5.0,
+    "unit_price": 66.21,
+    "amount": 331.05,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 2200.05,
+  "tax_rate": 0.0,
+  "tax_amount": 0.0,
+  "tax_breakdown": [
+   {
+    "rate": 0.0,
+    "taxable": 2200.05,
+    "tax": 0.0
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 2200.05,
+  "amount_in_words": null,
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Maasbrug Electronics B.V.",
+   "account_number": "NL0792658488197287",
+   "ifsc": null,
+   "swift": "INGBNL2AXXX",
+   "bank_name": "ING Bank N.V."
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "fills": [
+  {
+   "field": "due_date",
+   "value": "2026-12-21",
+   "source": "terms",
+   "how": "invoice date + 'Net 30'"
+  }
+ ],
+ "corrections": [],
+ "missing": [],
+ "timings": {
+  "intake": 1.2,
+  "read": 9636.6,
+  "extract": 36527.9,
+  "verify": 24.3,
+  "match": 10.4,
+  "D0": 1.2,
+  "D1": 7.5,
+  "D2": 2.9,
+  "D3": 1.2,
+  "D4": 1.1,
+  "decide": 1.0,
+  "resolve": 8.7,
+  "total": 46274.5,
+  "complete": 46274.5
+ },
+ "cost_usd": 0.0007362,
+ "cached": false,
+ "readers": {
+  "ocr": {
+   "ok": true,
+   "model": "gemini:gemini-3.1-flash-lite",
+   "ms": 4850,
+   "cached": false,
+   "error": null,
+   "tried": [
+    {
+     "model": "groq:openai/gpt-oss-120b",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: groq:openai/gpt-oss-120b rate-limited until 20:09"
+    },
+    {
+     "model": "gemini:gemini-3.1-flash-lite",
+     "ok": true,
+     "ms": 4850,
+     "cached": false,
+     "error": null
+    }
+   ],
+   "engine": "doctr"
+  },
+  "vision": {
+   "ok": true,
+   "model": "gemini:gemini-3.1-flash-lite",
+   "ms": 35622,
+   "cached": false,
+   "error": null,
+   "tried": [
+    {
+     "model": "gemini:gemini-3.5-flash",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: gemini:gemini-3.5-flash rate-limited until 20:29"
+    },
+    {
+     "model": "gemini:gemini-3.1-flash-lite",
+     "ok": true,
+     "ms": 35622,
+     "cached": false,
+     "error": null
+    }
+   ],
+   "engine": null
+  }
+ },
+ "quality": {
+  "kind": "scan",
+  "rotation": 0,
+  "skew": 0.0,
+  "perspective": false,
+  "blur": 1244.1,
+  "usable": true,
+  "pages": 1,
+  "ocr_engine": "doctr",
+  "ocr_conf": 0.984
+ },
+ "vendor_id": "TX5",
+ "po_id": "PO-50445",
+ "po_source": "invoice",
+ "internal_ref": null,
+ "payable": 0.0,
+ "children": null,
+ "audit": [
+  {
+   "event": "intake",
+   "data": "{\"filename\": \"test-227-5i-watermark-copy_of_paid.pdf\", \"sha256\": \"3e6026203e0fc84bea08fe274da1166b9678e19b80eef7de6f3d89018c95f955\", \"sender\": \"accounts@maasbrugelectronicsbv.nl\", \"bytes\": 707460}"
+  },
+  {
+   "event": "decision",
+   "data": "{\"decision\": \"REJECTED\", \"reason\": \"Duplicate of ME-1416 paid on 2026-12-12 (ref SWIFT202623879292); duplicate score 1.00. D1.3 Invoice no. 'ME-1416' normalises to 'ME1416', same as ME-1416 from this vendor.; D1.4 Same vendor, PO, line items and total as ME-1416 (renumbered duplicate).\", \"failed\": [\"D1.3\", \"D1.4\", \"D3.2\", \"D3.4\"]}"
+  },
+  {
+   "event": "resolved",
+   "data": "{\"decision\": \"REJECTED\", \"payments\": [], \"notifications\": [\"N-00001\", \"N-00002\"], \"tasks\": []}"
+  }
+ ],
+ "notifications": [
+  {
+   "kind": "duplicate_vendor_reply",
+   "to_role": "vendor",
+   "to_email": "meowyadav2+vendor.tx5@gmail.com",
+   "subject": "Invoice ME-1416: already paid / already received",
+   "status": "logged"
+  },
+  {
+   "kind": "duplicate_ap_sidebyside",
+   "to_role": "ap",
+   "to_email": "meowyadav2+ap@gmail.com",
+   "subject": "[Duplicate blocked] ME-1416 vs ME-1416",
+   "status": "logged"
+  }
+ ],
+ "tasks": [],
+ "wall_s": 46.28
+}

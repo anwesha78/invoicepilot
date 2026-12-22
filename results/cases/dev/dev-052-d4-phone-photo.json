@@ -1,0 +1,327 @@
+{
+ "case_id": "dev-052-d4-phone-photo",
+ "split": "dev",
+ "gt": {
+  "case_id": "dev-052-d4-phone-photo",
+  "split": "dev",
+  "scenario": "d4-phone-photo",
+  "template": "gst_einvoice",
+  "template_seen": true,
+  "format": "photo",
+  "file": "dev-052-d4-phone-photo.jpg",
+  "file_type": "jpg",
+  "currency": "INR",
+  "vendor_id": "D10",
+  "sender_email": "accounts@trivikramlabinstrument.in",
+  "defences": [
+   "D4"
+  ],
+  "defects": [],
+  "hard_negative": false,
+  "expected": {
+   "decision": "APPROVED",
+   "doc_type": "invoice",
+   "rule_ids": [
+    "D4.1"
+   ],
+   "autofills": [],
+   "corrections": [],
+   "vendor_request": [],
+   "children": [],
+   "payable": null
+  },
+  "fields": {
+   "document_type": "invoice",
+   "vendor_name": "Trivikram Lab Instruments Traders",
+   "vendor_tax_id": "24TQRCJ4507P1ZJ",
+   "invoice_number": "INV-01494",
+   "invoice_date": "2026-12-19",
+   "due_date": null,
+   "payment_terms": "2/10 Net 30",
+   "po_number": "PO-30114",
+   "currency": "INR",
+   "billing_period": null,
+   "line_items": [
+    {
+     "item_code": "TLI-PIP3",
+     "description": "Micropipette set (3 pcs)",
+     "quantity": 10.0,
+     "unit_price": 13606,
+     "amount": 136060.0
+    },
+    {
+     "item_code": "TLI-BKR5",
+     "description": "Borosilicate beaker set (5 pcs)",
+     "quantity": 12.0,
+     "unit_price": 1521,
+     "amount": 18252.0
+    }
+   ],
+   "extra_charges": [],
+   "subtotal": 154312.0,
+   "tax_rate": 18.0,
+   "tax_amount": 27776.16,
+   "total": 182088.16,
+   "amount_in_words": "Rupees One Lakh Eighty-Two Thousand Eighty-Eight and Sixteen Paise Only",
+   "prices_include_tax": false,
+   "bank": {
+    "account_holder": "Trivikram Lab Instruments Traders",
+    "account_number": "63779868524473",
+    "ifsc": "SBIN0435907",
+    "swift": "SBININBB",
+    "bank_name": "State Bank of India"
+   }
+  },
+  "truth": {
+   "subtotal": 154312.0,
+   "tax_amount": 27776.16,
+   "total": 182088.16,
+   "vendor_id": "D10",
+   "po_id": "PO-30114",
+   "invoice_number": "INV-01494"
+  },
+  "preconditions": [],
+  "damage": {},
+  "note": "",
+  "extra": {},
+  "original": null
+ },
+ "ok": true,
+ "decision": "APPROVED",
+ "reason": "All checks passed: duplicates (D1), bank (D2), 3-way match (D3) and data quality (D4). Work completed automatically: D4.1, D4.6.",
+ "kind": "STRAIGHT_THROUGH",
+ "rules": [],
+ "ext": {
+  "document_type": "invoice",
+  "vendor_name": "Trivikram Lab Instruments Traders",
+  "vendor_tax_id": "24TQRCJ4507P1ZJ",
+  "vendor_address": "98, Pithampur Sector 3, Vadodara 655234, Gujarat",
+  "invoice_number": "INV-01494",
+  "invoice_date": "2026-12-19",
+  "due_date": "2027-01-18",
+  "payment_terms": "2/10 Net 30",
+  "po_number": "PO-30114",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "TLI-PIP3",
+    "description": "Micropipette set (3 pcs)",
+    "quantity": 10.0,
+    "unit_price": 13606.0,
+    "amount": 136060.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "TLI-BKR5",
+    "description": "Borosilicatel beakers set (5 pcs)",
+    "quantity": 12.0,
+    "unit_price": 1521.0,
+    "amount": 18252.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 154312.0,
+  "tax_rate": 18.0,
+  "tax_amount": 27776.16,
+  "tax_breakdown": [
+   {
+    "rate": 18.0,
+    "taxable": 154312.0,
+    "tax": 27776.16
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 182088.16,
+  "amount_in_words": "Rupees One Lakh Eighty-Two Thousand Eighty-Eight and Sixteen Paise Only",
+  "original_invoice_ref": null,
+  "irn": "0214ca56e95ilbdalb1aa3e109ec6d10ead17993d189c61671c72a22ld0aaac13",
+  "bank": {
+   "account_holder": "Trivikram Lab Instruments Traders",
+   "account_number": "63779868524473",
+   "ifsc": "SBIN0435907",
+   "swift": "SBININBB",
+   "bank_name": "State Bank of India"
+  },
+  "confidence": {
+   "vendor_name": 0.99,
+   "invoice_number": 0.99,
+   "invoice_date": 0.99,
+   "po_number": 0.99,
+   "line_items": 0.99,
+   "total": 0.99,
+   "bank": 0.99
+  }
+ },
+ "ext_read": {
+  "document_type": "invoice",
+  "vendor_name": "Trivikram Lab Instruments Traders",
+  "vendor_tax_id": "24TQRCJ4507P1ZJ",
+  "vendor_address": "98, Pithampur Sector 3, Vadodara 655234, Gujarat",
+  "invoice_number": "INV-01494",
+  "invoice_date": "2026-12-19",
+  "due_date": null,
+  "payment_terms": "2/10 Net 30",
+  "po_number": "PO-30114",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "TLI-PIP3",
+    "description": "Micropipette set (3 pcs)",
+    "quantity": 10.0,
+    "unit_price": 13606.0,
+    "amount": 136060.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "TLI-BKR5",
+    "description": "Borosilicatel beakers set (5 pcs)",
+    "quantity": 12.0,
+    "unit_price": 1521.0,
+    "amount": 18252.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 154312.0,
+  "tax_rate": 18.0,
+  "tax_amount": 27776.16,
+  "tax_breakdown": [
+   {
+    "rate": 18.0,
+    "taxable": 154312.0,
+    "tax": 27776.16
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 182088.16,
+  "amount_in_words": "Rupees One Lakh Eighty-Two Thousand Eighty-Eight and Sixteen Paise Only",
+  "original_invoice_ref": null,
+  "irn": "0214ca56e95ilbdalb1aa3e109ec6d10ead17993d189c61671c72a22ld0aaac13",
+  "bank": {
+   "account_holder": "Trivikram Lab Instruments Traders",
+   "account_number": "63779868524473",
+   "ifsc": "SBIN0435907",
+   "swift": "SBININBB",
+   "bank_name": "State Bank of India"
+  },
+  "confidence": {
+   "vendor_name": 0.99,
+   "invoice_number": 0.99,
+   "invoice_date": 0.99,
+   "po_number": 0.99,
+   "line_items": 0.99,
+   "total": 0.99,
+   "bank": 0.99
+  }
+ },
+ "fills": [
+  {
+   "field": "due_date",
+   "value": "2027-01-18",
+   "source": "terms",
+   "how": "invoice date + '2/10 Net 30'"
+  }
+ ],
+ "corrections": [],
+ "missing": [],
+ "timings": {
+  "intake": 0.9,
+  "read": 8067.9,
+  "extract": 4410.9,
+  "verify": 21.6,
+  "match": 13.8,
+  "D0": 2.1,
+  "D1": 10.9,
+  "D2": 3.0,
+  "D3": 1.2,
+  "D4": 1.2,
+  "decide": 1.0,
+  "resolve": 16.1,
+  "total": 12624.2,
+  "complete": 12624.2
+ },
+ "cost_usd": 0.00174645,
+ "cached": false,
+ "readers": {
+  "ocr": {
+   "ok": true,
+   "model": "groq:openai/gpt-oss-120b",
+   "ms": 1623,
+   "cached": true,
+   "error": null,
+   "tried": [
+    {
+     "model": "groq:openai/gpt-oss-120b",
+     "ok": true,
+     "ms": 1623,
+     "cached": true,
+     "error": null
+    }
+   ],
+   "engine": "doctr"
+  },
+  "vision": {
+   "ok": true,
+   "model": "gemini:gemini-3.1-flash-lite",
+   "ms": 3487,
+   "cached": false,
+   "error": null,
+   "tried": [
+    {
+     "model": "gemini:gemini-3.5-flash",
+     "ok": false,
+     "ms": 908,
+     "cached": false,
+     "error": "InstructorRetryException: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate"
+    },
+    {
+     "model": "gemini:gemini-3.1-flash-lite",
+     "ok": true,
+     "ms": 3487,
+     "cached": false,
+     "error": null
+    }
+   ],
+   "engine": null
+  }
+ },
+ "quality": {
+  "kind": "scan",
+  "rotation": 0,
+  "skew": 0.0,
+  "perspective": true,
+  "blur": 369.9,
+  "usable": true,
+  "pages": 1,
+  "ocr_engine": "doctr",
+  "ocr_conf": 0.983
+ },
+ "vendor_id": "D10",
+ "po_id": "PO-30114",
+ "po_source": "invoice",
+ "internal_ref": null,
+ "payable": 182088.16,
+ "children": null,
+ "audit": [
+  {
+   "event": "intake",
+   "data": "{\"filename\": \"dev-052-d4-phone-photo.jpg\", \"sha256\": \"0f6549e11e07aba042a35b194018d09c7ddad8e3d3b639b8af9faf67777f7ecd\", \"sender\": \"accounts@trivikramlabinstrument.in\", \"bytes\": 307792}"
+  },
+  {
+   "event": "decision",
+   "data": "{\"decision\": \"APPROVED\", \"reason\": \"All checks passed: duplicates (D1), bank (D2), 3-way match (D3) and data quality (D4). Work completed automatically: D4.1, D4.6.\", \"failed\": []}"
+  },
+  {
+   "event": "resolved",
+   "data": "{\"decision\": \"APPROVED\", \"payments\": [\"PAY-00001\"], \"notifications\": [], \"tasks\": []}"
+  }
+ ],
+ "notifications": [],
+ "tasks": [],
+ "wall_s": 12.63
+}

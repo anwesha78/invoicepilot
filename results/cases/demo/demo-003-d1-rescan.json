@@ -1,0 +1,488 @@
+{
+ "case_id": "demo-003-d1-rescan",
+ "split": "demo",
+ "gt": {
+  "case_id": "demo-003-d1-rescan",
+  "split": "demo",
+  "scenario": "d1-rescan",
+  "template": "gst_einvoice",
+  "template_seen": true,
+  "format": "scan300",
+  "file": "demo-003-d1-rescan.pdf",
+  "file_type": "pdf",
+  "currency": "INR",
+  "vendor_id": "M03",
+  "sender_email": "accounts@brahmaputrapackagingen.com",
+  "defences": [
+   "D1"
+  ],
+  "defects": [],
+  "hard_negative": false,
+  "expected": {
+   "decision": "REJECTED",
+   "doc_type": "invoice",
+   "rule_ids": [
+    "D1.2",
+    "D1.3"
+   ],
+   "autofills": [],
+   "corrections": [],
+   "vendor_request": [],
+   "children": [],
+   "payable": null
+  },
+  "fields": {
+   "document_type": "invoice",
+   "vendor_name": "Brahmaputra Packaging Enterprises",
+   "vendor_tax_id": "09BFRCW8919B1ZG",
+   "invoice_number": "INV-01158",
+   "invoice_date": "2026-11-21",
+   "due_date": null,
+   "payment_terms": "2/10 Net 30",
+   "po_number": "PO-90006",
+   "currency": "INR",
+   "billing_period": null,
+   "line_items": [
+    {
+     "item_code": "BPE-TP48",
+     "description": "BOPP tape 48 mm x 65 m",
+     "quantity": 500.0,
+     "unit_price": 79.13,
+     "amount": 39565.0
+    },
+    {
+     "item_code": "BPE-BW01",
+     "description": "Bubble wrap roll 1 m x 100 m",
+     "quantity": 8.0,
+     "unit_price": 1590,
+     "amount": 12720.0
+    },
+    {
+     "item_code": "BPE-CB5P",
+     "description": "Corrugated box 5-ply 18x12x12 in",
+     "quantity": 250.0,
+     "unit_price": 42.08,
+     "amount": 10520.0
+    }
+   ],
+   "extra_charges": [],
+   "subtotal": 62805.0,
+   "tax_rate": 5.0,
+   "tax_amount": 3140.25,
+   "total": 65945.25,
+   "amount_in_words": "Rupees Sixty-Five Thousand Nine Hundred Forty-Five and Twenty-Five Paise Only",
+   "prices_include_tax": false,
+   "bank": {
+    "account_holder": "Brahmaputra Packaging Enterprises",
+    "account_number": "39469657469370",
+    "ifsc": "YESB0542564",
+    "swift": "YESBINBB",
+    "bank_name": "Yes Bank"
+   }
+  },
+  "truth": {
+   "subtotal": 62805.0,
+   "tax_amount": 3140.25,
+   "total": 65945.25,
+   "vendor_id": "M03",
+   "po_id": "PO-90006",
+   "invoice_number": "INV-01158"
+  },
+  "preconditions": [],
+  "damage": {},
+  "note": "",
+  "extra": {},
+  "original": {
+   "invoice_no": "INV-01158",
+   "payment_ref": "UTR202680814182",
+   "paid_date": "2026-12-12",
+   "amount": 65945.25,
+   "vendor_id": "M03"
+  }
+ },
+ "ok": true,
+ "decision": "REJECTED",
+ "reason": "Duplicate of INV-01158 paid on 2026-12-12 (ref UTR202680814182); duplicate score 1.00. D1.2 Page looks like a re-scan of INV-01158 (pHash distance 2/64, same amount).; D1.3 Invoice no. 'INV-01158' normalises to '1158', same as INV-01158 from this vendor.; D1.4 Same vendor, PO, line items and total as INV-01158 (renumbered duplicate).",
+ "kind": "DUPLICATE",
+ "rules": [
+  {
+   "rule_id": "D1.2",
+   "defence": "D1",
+   "name": "Perceptual page hash",
+   "passed": false,
+   "severity": "reject",
+   "message": "Page looks like a re-scan of INV-01158 (pHash distance 2/64, same amount).",
+   "evidence": {
+    "distance": 2,
+    "original": "INV-01158"
+   },
+   "weight": 0.95,
+   "na": false
+  },
+  {
+   "rule_id": "D1.3",
+   "defence": "D1",
+   "name": "Normalised invoice no.",
+   "passed": false,
+   "severity": "reject",
+   "message": "Invoice no. 'INV-01158' normalises to '1158', same as INV-01158 from this vendor.",
+   "evidence": {
+    "normalised": "1158",
+    "original": "INV-01158"
+   },
+   "weight": 1.0,
+   "na": false
+  },
+  {
+   "rule_id": "D1.4",
+   "defence": "D1",
+   "name": "Content fingerprint",
+   "passed": false,
+   "severity": "reject",
+   "message": "Same vendor, PO, line items and total as INV-01158 (renumbered duplicate).",
+   "evidence": {
+    "fingerprint": "fcfcd6d68901",
+    "original": "INV-01158"
+   },
+   "weight": 0.95,
+   "na": false
+  },
+  {
+   "rule_id": "D3.2",
+   "defence": "D3",
+   "name": "Qty billed <= received",
+   "passed": false,
+   "severity": "hold",
+   "message": "Line 1 (BPE-TP48): billed 500 but only 0 received and not yet billed (GRN 500, billed before 500).",
+   "evidence": {
+    "issues": [
+     {
+      "line": 1,
+      "item": "BPE-TP48",
+      "billed": 500.0,
+      "received_unbilled": 0.0,
+      "received": 500.0,
+      "billed_before": 500.0
+     },
+     {
+      "line": 2,
+      "item": "BPE-BW01",
+      "billed": 8.0,
+      "received_unbilled": 0.0,
+      "received": 8.0,
+      "billed_before": 8.0
+     },
+     {
+      "line": 3,
+      "item": "BPE-CB5P",
+      "billed": 250.0,
+      "received_unbilled": 0.0,
+      "received": 250.0,
+      "billed_before": 250.0
+     }
+    ]
+   },
+   "weight": 0.0,
+   "na": false
+  },
+  {
+   "rule_id": "D3.4",
+   "defence": "D3",
+   "name": "Cumulative <= PO",
+   "passed": false,
+   "severity": "hold",
+   "message": "Line 1 (BPE-TP48): 500 already billed of PO qty 500; billing 500 more exceeds the PO.",
+   "evidence": {
+    "issues": [
+     {
+      "line": 1,
+      "item": "BPE-TP48",
+      "billed": 500.0,
+      "po_qty": 500.0,
+      "billed_before": 500.0
+     },
+     {
+      "line": 2,
+      "item": "BPE-BW01",
+      "billed": 8.0,
+      "po_qty": 8.0,
+      "billed_before": 8.0
+     },
+     {
+      "line": 3,
+      "item": "BPE-CB5P",
+      "billed": 250.0,
+      "po_qty": 250.0,
+      "billed_before": 250.0
+     }
+    ]
+   },
+   "weight": 0.0,
+   "na": false
+  }
+ ],
+ "ext": {
+  "document_type": "invoice",
+  "vendor_name": "Brahmaputra Packaging Enterprises",
+  "vendor_tax_id": "09BFRCW8919B1ZG",
+  "vendor_address": "177, GIDC Estate, Kanpur 740968, Uttar Pradesh",
+  "invoice_number": "INV-01158",
+  "invoice_date": "2026-11-21",
+  "due_date": "2026-12-21",
+  "payment_terms": "2/10 Net 30",
+  "po_number": "PO-90006",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "BPE-TP48",
+    "description": "BOPP tape 481 mm x 65 m",
+    "quantity": 500.0,
+    "unit_price": 79.13,
+    "amount": 39565.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "BPE-BW01",
+    "description": "Bubble wrap roll 1 mx 100 m",
+    "quantity": 8.0,
+    "unit_price": 1590.0,
+    "amount": 12720.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "BPE-CB5P",
+    "description": "Corrugated box 5-ply 18x12x12 in",
+    "quantity": 250.0,
+    "unit_price": 42.08,
+    "amount": 10520.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 62805.0,
+  "tax_rate": 5.0,
+  "tax_amount": 3140.25,
+  "tax_breakdown": [
+   {
+    "rate": 5.0,
+    "taxable": 62805.0,
+    "tax": 3140.25
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 65945.25,
+  "amount_in_words": "Rupees Sixty-Five Thousand Nine Hundred Forty-Five and Twenty-Five Paise Only",
+  "original_invoice_ref": null,
+  "irn": "ca4464d35e186691954b063e65bc8dccd8f1c3757ac77627519e784182207287",
+  "bank": {
+   "account_holder": "Brahmaputra Packaging Enterprises",
+   "account_number": "39469657469370",
+   "ifsc": "YESB0542564",
+   "swift": "YESBINBB",
+   "bank_name": "Yes Bank"
+  },
+  "confidence": {
+   "vendor_name": 0.99,
+   "invoice_number": 0.99,
+   "invoice_date": 0.99,
+   "po_number": 0.99,
+   "line_items": 0.98,
+   "total": 0.99,
+   "bank": 0.99
+  }
+ },
+ "ext_read": {
+  "document_type": "invoice",
+  "vendor_name": "Brahmaputra Packaging Enterprises",
+  "vendor_tax_id": "09BFRCW8919B1ZG",
+  "vendor_address": "177, GIDC Estate, Kanpur 740968, Uttar Pradesh",
+  "invoice_number": "INV-01158",
+  "invoice_date": "2026-11-21",
+  "due_date": null,
+  "payment_terms": "2/10 Net 30",
+  "po_number": "PO-90006",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "BPE-TP48",
+    "description": "BOPP tape 481 mm x 65 m",
+    "quantity": 500.0,
+    "unit_price": 79.13,
+    "amount": 39565.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "BPE-BW01",
+    "description": "Bubble wrap roll 1 mx 100 m",
+    "quantity": 8.0,
+    "unit_price": 1590.0,
+    "amount": 12720.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "BPE-CB5P",
+    "description": "Corrugated box 5-ply 18x12x12 in",
+    "quantity": 250.0,
+    "unit_price": 42.08,
+    "amount": 10520.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 62805.0,
+  "tax_rate": 5.0,
+  "tax_amount": 3140.25,
+  "tax_breakdown": [
+   {
+    "rate": 5.0,
+    "taxable": 62805.0,
+    "tax": 3140.25
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 65945.25,
+  "amount_in_words": "Rupees Sixty-Five Thousand Nine Hundred Forty-Five and Twenty-Five Paise Only",
+  "original_invoice_ref": null,
+  "irn": "ca4464d35e186691954b063e65bc8dccd8f1c3757ac77627519e784182207287",
+  "bank": {
+   "account_holder": "Brahmaputra Packaging Enterprises",
+   "account_number": "39469657469370",
+   "ifsc": "YESB0542564",
+   "swift": "YESBINBB",
+   "bank_name": "Yes Bank"
+  },
+  "confidence": {
+   "vendor_name": 0.99,
+   "invoice_number": 0.99,
+   "invoice_date": 0.99,
+   "po_number": 0.99,
+   "line_items": 0.98,
+   "total": 0.99,
+   "bank": 0.99
+  }
+ },
+ "fills": [
+  {
+   "field": "due_date",
+   "value": "2026-12-21",
+   "source": "terms",
+   "how": "invoice date + '2/10 Net 30'"
+  }
+ ],
+ "corrections": [],
+ "missing": [],
+ "timings": {
+  "intake": 0.9,
+  "read": 21602.7,
+  "extract": 408809.9,
+  "verify": 30.0,
+  "match": 9.3,
+  "D0": 66.9,
+  "D1": 7.4,
+  "D2": 2.5,
+  "D3": 1.0,
+  "D4": 1.0,
+  "decide": 0.9,
+  "resolve": 9.2,
+  "total": 430598.0,
+  "complete": 430598.0
+ },
+ "cost_usd": 0.0018188000000000002,
+ "cached": true,
+ "readers": {
+  "ocr": {
+   "ok": true,
+   "model": "groq:openai/gpt-oss-120b",
+   "ms": 2569,
+   "cached": true,
+   "error": null,
+   "tried": [
+    {
+     "model": "groq:openai/gpt-oss-120b",
+     "ok": true,
+     "ms": 2569,
+     "cached": true,
+     "error": null
+    }
+   ],
+   "engine": "doctr"
+  },
+  "vision": {
+   "ok": true,
+   "model": "gemini:gemini-3.1-flash-lite",
+   "ms": 4364,
+   "cached": true,
+   "error": null,
+   "tried": [
+    {
+     "model": "gemini:gemini-3.5-flash",
+     "ok": false,
+     "ms": 407912,
+     "cached": false,
+     "error": "InstructorRetryException: The read operation timed out"
+    },
+    {
+     "model": "gemini:gemini-3.1-flash-lite",
+     "ok": true,
+     "ms": 4364,
+     "cached": true,
+     "error": null
+    }
+   ],
+   "engine": null
+  }
+ },
+ "quality": {
+  "kind": "scan",
+  "rotation": 0,
+  "skew": 0.4,
+  "perspective": false,
+  "blur": 2208.7,
+  "usable": true,
+  "pages": 1,
+  "ocr_engine": "doctr",
+  "ocr_conf": 0.988
+ },
+ "vendor_id": "M03",
+ "po_id": "PO-90006",
+ "po_source": "invoice",
+ "internal_ref": null,
+ "payable": 0.0,
+ "children": null,
+ "audit": [
+  {
+   "event": "intake",
+   "data": "{\"filename\": \"demo-003-d1-rescan.pdf\", \"sha256\": \"4cd8ecc36e32f0253f3a3ae4ac400d7296afff7fe02fb35b84c6ffabb38f2ca8\", \"sender\": \"accounts@brahmaputrapackagingen.com\", \"bytes\": 745348}"
+  },
+  {
+   "event": "decision",
+   "data": "{\"decision\": \"REJECTED\", \"reason\": \"Duplicate of INV-01158 paid on 2026-12-12 (ref UTR202680814182); duplicate score 1.00. D1.2 Page looks like a re-scan of INV-01158 (pHash distance 2/64, same amount).; D1.3 Invoice no. 'INV-01158' normalises to '1158', same as INV-01158 from this vendor.; D1.4 Same vendor, PO, line items and total as INV-01158 (renumbered duplicate).\", \"failed\": [\"D1.2\", \"D1.3\", \"D1.4\", \"D3.2\", \"D3.4\"]}"
+  },
+  {
+   "event": "resolved",
+   "data": "{\"decision\": \"REJECTED\", \"payments\": [], \"notifications\": [\"N-00001\", \"N-00002\"], \"tasks\": []}"
+  }
+ ],
+ "notifications": [
+  {
+   "kind": "duplicate_vendor_reply",
+   "to_role": "vendor",
+   "to_email": "meowyadav2+vendor.m03@gmail.com",
+   "subject": "Invoice INV-01158: already paid / already received",
+   "status": "logged"
+  },
+  {
+   "kind": "duplicate_ap_sidebyside",
+   "to_role": "ap",
+   "to_email": "meowyadav2+ap@gmail.com",
+   "subject": "[Duplicate blocked] INV-01158 vs INV-01158",
+   "status": "logged"
+  }
+ ],
+ "tasks": [],
+ "wall_s": 430.6
+}

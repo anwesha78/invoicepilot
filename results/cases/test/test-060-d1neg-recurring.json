@@ -1,0 +1,339 @@
+{
+ "case_id": "test-060-d1neg-recurring",
+ "split": "test",
+ "gt": {
+  "case_id": "test-060-d1neg-recurring",
+  "split": "test",
+  "scenario": "d1neg-recurring",
+  "template": "utility",
+  "template_seen": true,
+  "format": "scan300",
+  "file": "test-060-d1neg-recurring.pdf",
+  "file_type": "pdf",
+  "currency": "INR",
+  "vendor_id": "T11",
+  "sender_email": "accounts@gomtihvacenterprises.in",
+  "defences": [
+   "D1"
+  ],
+  "defects": [],
+  "hard_negative": true,
+  "expected": {
+   "decision": "APPROVED",
+   "doc_type": "invoice",
+   "rule_ids": [],
+   "autofills": [],
+   "corrections": [],
+   "vendor_request": [],
+   "children": [],
+   "payable": null
+  },
+  "fields": {
+   "document_type": "invoice",
+   "vendor_name": "Gomti HVAC Enterprises",
+   "vendor_tax_id": "21GNXCR8212M1ZY",
+   "invoice_number": "GHE-M0351",
+   "invoice_date": "2026-11-28",
+   "due_date": null,
+   "payment_terms": "Net 30",
+   "po_number": "PO-50117",
+   "currency": "INR",
+   "billing_period": "Nov 2026",
+   "line_items": [
+    {
+     "item_code": "GHE-GASR",
+     "description": "Refrigerant top-up R32 (per kg)",
+     "quantity": 1,
+     "unit_price": 1284,
+     "amount": 1284
+    }
+   ],
+   "extra_charges": [],
+   "subtotal": 1284.0,
+   "tax_rate": 18.0,
+   "tax_amount": 231.12,
+   "total": 1515.12,
+   "amount_in_words": null,
+   "prices_include_tax": false,
+   "bank": {
+    "account_holder": "Gomti HVAC Enterprises",
+    "account_number": "11304617413275",
+    "ifsc": "CNRB0327680",
+    "swift": "CNRBINBB",
+    "bank_name": "Canara Bank"
+   }
+  },
+  "truth": {
+   "subtotal": 1284.0,
+   "tax_amount": 231.12,
+   "total": 1515.12,
+   "vendor_id": "T11",
+   "po_id": "PO-50117",
+   "invoice_number": "GHE-M0351"
+  },
+  "preconditions": [],
+  "damage": {},
+  "note": "",
+  "extra": {},
+  "original": null
+ },
+ "ok": true,
+ "decision": "REJECTED",
+ "reason": "Duplicate of GHE-M0341 paid on 2026-02-20 (ref UTR202646687817); duplicate score 0.95. D1.4 Same vendor, PO, line items and total as GHE-M0341 (renumbered duplicate).",
+ "kind": "DUPLICATE",
+ "rules": [
+  {
+   "rule_id": "D1.4",
+   "defence": "D1",
+   "name": "Content fingerprint",
+   "passed": false,
+   "severity": "reject",
+   "message": "Same vendor, PO, line items and total as GHE-M0341 (renumbered duplicate).",
+   "evidence": {
+    "fingerprint": "de44755d9ea2",
+    "original": "GHE-M0341"
+   },
+   "weight": 0.95,
+   "na": false
+  }
+ ],
+ "ext": {
+  "document_type": "invoice",
+  "vendor_name": "Gomti HVAC Enterprises",
+  "vendor_tax_id": "21GNXCR8212M1ZY",
+  "vendor_address": null,
+  "invoice_number": "GHE-M0351",
+  "invoice_date": "2026-11-28",
+  "due_date": "2026-12-28",
+  "payment_terms": "Net 30",
+  "po_number": "PO-50117",
+  "currency": "INR",
+  "billing_period": "Nov 2026",
+  "line_items": [
+   {
+    "item_code": "GHE-GASR",
+    "description": "Refrigerant top-up R32 (per kg)",
+    "quantity": 1.0,
+    "unit_price": 1284.0,
+    "amount": 1284.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 1284.0,
+  "tax_rate": 18.0,
+  "tax_amount": 231.12,
+  "tax_breakdown": [
+   {
+    "rate": 18.0,
+    "taxable": 1284.0,
+    "tax": 231.12
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 1515.12,
+  "amount_in_words": null,
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Gomti HVAC Enterprises",
+   "account_number": "11304617413275",
+   "ifsc": "CNRB0327680",
+   "swift": "CNRBINBB",
+   "bank_name": "Canara Bank"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "ext_read": {
+  "document_type": "invoice",
+  "vendor_name": "Gomti HVAC Enterprises",
+  "vendor_tax_id": "21GNXCR8212M1ZY",
+  "vendor_address": null,
+  "invoice_number": "GHE-M0351",
+  "invoice_date": "2026-11-28",
+  "due_date": null,
+  "payment_terms": "Net 30",
+  "po_number": "PO-50117",
+  "currency": "INR",
+  "billing_period": "Nov 2026",
+  "line_items": [
+   {
+    "item_code": "GHE-GASR",
+    "description": "Refrigerant top-up R32 (per kg)",
+    "quantity": 1.0,
+    "unit_price": 1284.0,
+    "amount": 1284.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 1284.0,
+  "tax_rate": 18.0,
+  "tax_amount": 231.12,
+  "tax_breakdown": [
+   {
+    "rate": 18.0,
+    "taxable": 1284.0,
+    "tax": 231.12
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 1515.12,
+  "amount_in_words": null,
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Gomti HVAC Enterprises",
+   "account_number": "11304617413275",
+   "ifsc": "CNRB0327680",
+   "swift": "CNRBINBB",
+   "bank_name": "Canara Bank"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "fills": [
+  {
+   "field": "due_date",
+   "value": "2026-12-28",
+   "source": "terms",
+   "how": "invoice date + 'Net 30'"
+  }
+ ],
+ "corrections": [],
+ "missing": [],
+ "timings": {
+  "intake": 0.7,
+  "read": 7898.8,
+  "extract": 11689.9,
+  "verify": 15.2,
+  "match": 13.0,
+  "D0": 1.7,
+  "D1": 8.8,
+  "D2": 3.5,
+  "D3": 1.2,
+  "D4": 1.4,
+  "decide": 1.0,
+  "resolve": 11.0,
+  "total": 19701.3,
+  "complete": 19701.3
+ },
+ "cost_usd": 0.0006932,
+ "cached": false,
+ "readers": {
+  "ocr": {
+   "ok": true,
+   "model": "gemini:gemini-3.1-flash-lite",
+   "ms": 3075,
+   "cached": false,
+   "error": null,
+   "tried": [
+    {
+     "model": "groq:openai/gpt-oss-120b",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: groq:openai/gpt-oss-120b rate-limited until 20:09"
+    },
+    {
+     "model": "gemini:gemini-3.1-flash-lite",
+     "ok": true,
+     "ms": 3075,
+     "cached": false,
+     "error": null
+    }
+   ],
+   "engine": "doctr"
+  },
+  "vision": {
+   "ok": true,
+   "model": "gemini:gemini-3.1-flash-lite",
+   "ms": 5183,
+   "cached": false,
+   "error": null,
+   "tried": [
+    {
+     "model": "gemini:gemini-3.5-flash",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: gemini:gemini-3.5-flash rate-limited until 20:29"
+    },
+    {
+     "model": "gemini:gemini-3.1-flash-lite",
+     "ok": true,
+     "ms": 5183,
+     "cached": false,
+     "error": null
+    }
+   ],
+   "engine": null
+  }
+ },
+ "quality": {
+  "kind": "scan",
+  "rotation": 0,
+  "skew": 0.0,
+  "perspective": true,
+  "blur": 932.6,
+  "usable": true,
+  "pages": 1,
+  "ocr_engine": "doctr",
+  "ocr_conf": 0.996
+ },
+ "vendor_id": "T11",
+ "po_id": "PO-50117",
+ "po_source": "invoice",
+ "internal_ref": null,
+ "payable": 1515.12,
+ "children": null,
+ "audit": [
+  {
+   "event": "intake",
+   "data": "{\"filename\": \"test-060-d1neg-recurring.pdf\", \"sha256\": \"d57d8fb3199ebe0baba089b0bf1c10419736de346928255616762b2095ea0909\", \"sender\": \"accounts@gomtihvacenterprises.in\", \"bytes\": 434796}"
+  },
+  {
+   "event": "decision",
+   "data": "{\"decision\": \"REJECTED\", \"reason\": \"Duplicate of GHE-M0341 paid on 2026-02-20 (ref UTR202646687817); duplicate score 0.95. D1.4 Same vendor, PO, line items and total as GHE-M0341 (renumbered duplicate).\", \"failed\": [\"D1.4\"]}"
+  },
+  {
+   "event": "resolved",
+   "data": "{\"decision\": \"REJECTED\", \"payments\": [], \"notifications\": [\"N-00001\", \"N-00002\"], \"tasks\": []}"
+  }
+ ],
+ "notifications": [
+  {
+   "kind": "duplicate_vendor_reply",
+   "to_role": "vendor",
+   "to_email": "meowyadav2+vendor.t11@gmail.com",
+   "subject": "Invoice GHE-M0351: already paid / already received",
+   "status": "logged"
+  },
+  {
+   "kind": "duplicate_ap_sidebyside",
+   "to_role": "ap",
+   "to_email": "meowyadav2+ap@gmail.com",
+   "subject": "[Duplicate blocked] GHE-M0351 vs GHE-M0341",
+   "status": "logged"
+  }
+ ],
+ "tasks": [],
+ "wall_s": 19.71
+}

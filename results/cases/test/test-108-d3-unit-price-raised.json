@@ -1,0 +1,427 @@
+{
+ "case_id": "test-108-d3-unit-price-raised",
+ "split": "test",
+ "gt": {
+  "case_id": "test-108-d3-unit-price-raised",
+  "split": "test",
+  "scenario": "d3-unit-price-raised",
+  "template": "letterhead",
+  "template_seen": false,
+  "format": "png",
+  "file": "test-108-d3-unit-price-raised.png",
+  "file_type": "png",
+  "currency": "INR",
+  "vendor_id": "T05",
+  "sender_email": "accounts@nilgiriutilitiesenterp.in",
+  "defences": [
+   "D3"
+  ],
+  "defects": [],
+  "hard_negative": false,
+  "expected": {
+   "decision": "PARTIAL",
+   "doc_type": "invoice",
+   "rule_ids": [
+    "D3.3"
+   ],
+   "autofills": [],
+   "corrections": [],
+   "vendor_request": [],
+   "children": [],
+   "payable": 100574.94
+  },
+  "fields": {
+   "document_type": "invoice",
+   "vendor_name": "Nilgiri Utilities Enterprises",
+   "vendor_tax_id": "29NAJCD8699W1ZJ",
+   "invoice_number": "1418",
+   "invoice_date": "2026-12-18",
+   "due_date": null,
+   "payment_terms": "Net 30",
+   "po_number": "PO-50206",
+   "currency": "INR",
+   "billing_period": null,
+   "line_items": [
+    {
+     "item_code": "NUE-BBND",
+     "description": "Leased line 200 Mbps - monthly rental",
+     "quantity": 2,
+     "unit_price": 32954,
+     "amount": 65908
+    },
+    {
+     "item_code": "NUE-WTR",
+     "description": "Treated water supply (per kL)",
+     "quantity": 250,
+     "unit_price": 73.06,
+     "amount": 18265.0
+    },
+    {
+     "item_code": "NUE-PWR",
+     "description": "Electricity supply - HT connection (per kWh)",
+     "quantity": 250,
+     "unit_price": 9.65,
+     "amount": 2412.5
+    }
+   ],
+   "extra_charges": [],
+   "subtotal": 86585.5,
+   "tax_rate": 18.0,
+   "tax_amount": 15585.39,
+   "total": 102170.89,
+   "amount_in_words": "Rupees One Lakh Two Thousand One Hundred Seventy and Eighty-Nine Paise Only",
+   "prices_include_tax": false,
+   "bank": {
+    "account_holder": "Nilgiri Utilities Enterprises",
+    "account_number": "25491134343416",
+    "ifsc": "ICIC0140141",
+    "swift": "ICICINBB",
+    "bank_name": "ICICI Bank"
+   }
+  },
+  "truth": {
+   "subtotal": 86585.5,
+   "tax_amount": 15585.39,
+   "total": 102170.89,
+   "vendor_id": "T05",
+   "po_id": "PO-50206",
+   "invoice_number": "1418"
+  },
+  "preconditions": [],
+  "damage": {},
+  "note": "",
+  "extra": {},
+  "original": null
+ },
+ "ok": true,
+ "decision": "PARTIAL",
+ "reason": "Pay INR 100,574.94 for received, correctly priced lines; hold INR 1,595.95: D3.3 Line 2 (NUE-WTR): unit price 73.06 vs PO 67.65 (+1,352.50 > tolerance 338.25). Paying PO price.",
+ "kind": "PARTIAL",
+ "rules": [
+  {
+   "rule_id": "D2.6",
+   "defence": "D2",
+   "name": "Behaviour",
+   "passed": false,
+   "severity": "signal",
+   "message": "amount z-score 4.9 vs vendor history.",
+   "evidence": {
+    "z_score": 4.89,
+    "history": 11,
+    "signals": [
+     "amount z-score 4.9 vs vendor history"
+    ],
+    "verified_change": false
+   },
+   "weight": 0.15,
+   "na": false
+  },
+  {
+   "rule_id": "D3.3",
+   "defence": "D3",
+   "name": "Unit price vs PO",
+   "passed": false,
+   "severity": "partial",
+   "message": "Line 2 (NUE-WTR): unit price 73.06 vs PO 67.65 (+1,352.50 > tolerance 338.25). Paying PO price.",
+   "evidence": {
+    "issues": [
+     {
+      "line": 2,
+      "item": "NUE-WTR",
+      "invoice_price": 73.06,
+      "po_price": 67.65,
+      "delta": 1352.5,
+      "allowed": 338.25
+     }
+    ],
+    "tolerance": {
+     "pct": 0.02,
+     "abs": 500.0
+    }
+   },
+   "weight": 0.0,
+   "na": false
+  }
+ ],
+ "ext": {
+  "document_type": "invoice",
+  "vendor_name": "Nilgiri Utilities Enterprises",
+  "vendor_tax_id": "29NAJCD8699W1ZJ",
+  "vendor_address": "54, Bommasandra Industrial Area, Tumakuru 470848, Karnataka",
+  "invoice_number": "1418",
+  "invoice_date": "2026-12-18",
+  "due_date": "2027-01-17",
+  "payment_terms": "Net 30",
+  "po_number": "PO-50206",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "NUE-BBND",
+    "description": "Leased line 200 Mbps monthly rental",
+    "quantity": 2.0,
+    "unit_price": 32954.0,
+    "amount": 65908.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "NUE-WTR",
+    "description": "Treated water supply (per kL)",
+    "quantity": 250.0,
+    "unit_price": 73.06,
+    "amount": 18265.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "NUE-PWR",
+    "description": "Electricity supply HT connection (per kWh)",
+    "quantity": 250.0,
+    "unit_price": 9.65,
+    "amount": 2412.5,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 86585.5,
+  "tax_rate": null,
+  "tax_amount": 15585.39,
+  "tax_breakdown": [
+   {
+    "rate": 9.0,
+    "taxable": null,
+    "tax": 7792.69
+   },
+   {
+    "rate": 9.0,
+    "taxable": null,
+    "tax": 7792.7
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 102170.89,
+  "amount_in_words": "Rupees One Lakh Two Thousand One Hundred Seventy and Eighty-Nine Paise Only",
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Nilgiri Utilities Enterprises",
+   "account_number": "25491134343416",
+   "ifsc": "ICIC0140141",
+   "swift": "ICICINBB",
+   "bank_name": "ICICI Bank"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "ext_read": {
+  "document_type": "invoice",
+  "vendor_name": "Nilgiri Utilities Enterprises",
+  "vendor_tax_id": "29NAJCD8699W1ZJ",
+  "vendor_address": "54, Bommasandra Industrial Area, Tumakuru 470848, Karnataka",
+  "invoice_number": "1418",
+  "invoice_date": "2026-12-18",
+  "due_date": null,
+  "payment_terms": "Net 30",
+  "po_number": "PO-50206",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "NUE-BBND",
+    "description": "Leased line 200 Mbps monthly rental",
+    "quantity": 2.0,
+    "unit_price": 32954.0,
+    "amount": 65908.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "NUE-WTR",
+    "description": "Treated water supply (per kL)",
+    "quantity": 250.0,
+    "unit_price": 73.06,
+    "amount": 18265.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "NUE-PWR",
+    "description": "Electricity supply HT connection (per kWh)",
+    "quantity": 250.0,
+    "unit_price": 9.65,
+    "amount": 2412.5,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 86585.5,
+  "tax_rate": null,
+  "tax_amount": 15585.39,
+  "tax_breakdown": [
+   {
+    "rate": 9.0,
+    "taxable": null,
+    "tax": 7792.69
+   },
+   {
+    "rate": 9.0,
+    "taxable": null,
+    "tax": 7792.7
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 102170.89,
+  "amount_in_words": "Rupees One Lakh Two Thousand One Hundred Seventy and Eighty-Nine Paise Only",
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Nilgiri Utilities Enterprises",
+   "account_number": "25491134343416",
+   "ifsc": "ICIC0140141",
+   "swift": "ICICINBB",
+   "bank_name": "ICICI Bank"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "fills": [
+  {
+   "field": "due_date",
+   "value": "2027-01-17",
+   "source": "terms",
+   "how": "invoice date + 'Net 30'"
+  }
+ ],
+ "corrections": [],
+ "missing": [],
+ "timings": {
+  "intake": 0.8,
+  "read": 16822.4,
+  "extract": 14623.6,
+  "verify": 27.5,
+  "match": 9.9,
+  "D0": 1.5,
+  "D1": 7.2,
+  "D2": 2.9,
+  "D3": 1.1,
+  "D4": 1.0,
+  "decide": 1.0,
+  "resolve": 21.7,
+  "total": 31570.9,
+  "complete": 31570.9
+ },
+ "cost_usd": 0.0008709000000000001,
+ "cached": false,
+ "readers": {
+  "ocr": {
+   "ok": true,
+   "model": "gemini:gemini-3.1-flash-lite",
+   "ms": 2488,
+   "cached": false,
+   "error": null,
+   "tried": [
+    {
+     "model": "groq:openai/gpt-oss-120b",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: groq:openai/gpt-oss-120b rate-limited until 20:09"
+    },
+    {
+     "model": "gemini:gemini-3.1-flash-lite",
+     "ok": true,
+     "ms": 2488,
+     "cached": false,
+     "error": null
+    }
+   ],
+   "engine": "doctr"
+  },
+  "vision": {
+   "ok": true,
+   "model": "gemini:gemini-3.1-flash-lite",
+   "ms": 8116,
+   "cached": false,
+   "error": null,
+   "tried": [
+    {
+     "model": "gemini:gemini-3.5-flash",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: gemini:gemini-3.5-flash rate-limited until 20:29"
+    },
+    {
+     "model": "gemini:gemini-3.1-flash-lite",
+     "ok": true,
+     "ms": 8116,
+     "cached": false,
+     "error": null
+    }
+   ],
+   "engine": null
+  }
+ },
+ "quality": {
+  "kind": "scan",
+  "rotation": 0,
+  "skew": 0.0,
+  "perspective": false,
+  "blur": 1067.4,
+  "usable": true,
+  "pages": 1,
+  "ocr_engine": "doctr",
+  "ocr_conf": 0.989
+ },
+ "vendor_id": "T05",
+ "po_id": "PO-50206",
+ "po_source": "invoice",
+ "internal_ref": null,
+ "payable": 100574.94,
+ "children": null,
+ "audit": [
+  {
+   "event": "intake",
+   "data": "{\"filename\": \"test-108-d3-unit-price-raised.png\", \"sha256\": \"a3ecca655f249e90fbc7c6e82d71e847f318ac20444edab8f26c2567a3ebca6e\", \"sender\": \"accounts@nilgiriutilitiesenterp.in\", \"bytes\": 6278132}"
+  },
+  {
+   "event": "decision",
+   "data": "{\"decision\": \"PARTIAL\", \"reason\": \"Pay INR 100,574.94 for received, correctly priced lines; hold INR 1,595.95: D3.3 Line 2 (NUE-WTR): unit price 73.06 vs PO 67.65 (+1,352.50 > tolerance 338.25). Paying PO price.\", \"failed\": [\"D2.6\", \"D3.3\"]}"
+  },
+  {
+   "event": "resolved",
+   "data": "{\"decision\": \"PARTIAL\", \"payments\": [\"PAY-00001\"], \"notifications\": [\"N-00001\", \"N-00002\"], \"tasks\": []}"
+  }
+ ],
+ "notifications": [
+  {
+   "kind": "credit_note_request",
+   "to_role": "vendor",
+   "to_email": "meowyadav2+vendor.t05@gmail.com",
+   "subject": "Credit note request: invoice 1418",
+   "status": "logged"
+  },
+  {
+   "kind": "po_owner_note",
+   "to_role": "po_owner",
+   "to_email": "meowyadav2+po.neha@gmail.com",
+   "subject": "PO PO-50206 is 100% consumed",
+   "status": "logged"
+  }
+ ],
+ "tasks": [],
+ "wall_s": 31.57
+}

@@ -1,0 +1,310 @@
+{
+ "case_id": "dev-070-5d-typo-po_transposed",
+ "split": "dev",
+ "gt": {
+  "case_id": "dev-070-5d-typo-po_transposed",
+  "split": "dev",
+  "scenario": "5d-typo-po_transposed",
+  "template": "gst_einvoice",
+  "template_seen": true,
+  "format": "born_digital",
+  "file": "dev-070-5d-typo-po_transposed.pdf",
+  "file_type": "pdf",
+  "currency": "INR",
+  "vendor_id": "D07",
+  "sender_email": "accounts@bhoomielectricalsindus.in",
+  "defences": [
+   "D4"
+  ],
+  "defects": [
+   "5d"
+  ],
+  "hard_negative": false,
+  "expected": {
+   "decision": "APPROVED",
+   "doc_type": "invoice",
+   "rule_ids": [
+    "D4.6"
+   ],
+   "autofills": [],
+   "corrections": [
+    {
+     "field": "po_number",
+     "from": "PO-30125",
+     "to": "PO-30152"
+    }
+   ],
+   "vendor_request": [],
+   "children": [],
+   "payable": null
+  },
+  "fields": {
+   "document_type": "invoice",
+   "vendor_name": "Bhoomi Electricals Industries",
+   "vendor_tax_id": "07BVWCC8900C1ZB",
+   "invoice_number": "BEI1686",
+   "invoice_date": "2026-12-19",
+   "due_date": null,
+   "payment_terms": "Net 45",
+   "po_number": "PO-30125",
+   "currency": "INR",
+   "billing_period": null,
+   "line_items": [
+    {
+     "item_code": "BEI-MCB32",
+     "description": "MCB 32A 3-pole C-curve",
+     "quantity": 25.0,
+     "unit_price": 1627,
+     "amount": 40675.0
+    },
+    {
+     "item_code": "BEI-LED40",
+     "description": "LED panel light 40W 2x2",
+     "quantity": 10.0,
+     "unit_price": 1564,
+     "amount": 15640.0
+    }
+   ],
+   "extra_charges": [],
+   "subtotal": 56315.0,
+   "tax_rate": 18.0,
+   "tax_amount": 10136.7,
+   "total": 66451.7,
+   "amount_in_words": "Rupees Sixty-Six Thousand Four Hundred Fifty-One and Seventy Paise Only",
+   "prices_include_tax": false,
+   "bank": {
+    "account_holder": "Bhoomi Electricals Industries",
+    "account_number": "76956090804628",
+    "ifsc": "HDFC0485640",
+    "swift": "HDFCINBB",
+    "bank_name": "HDFC Bank"
+   }
+  },
+  "truth": {
+   "subtotal": 56315.0,
+   "tax_amount": 10136.7,
+   "total": 66451.7,
+   "vendor_id": "D07",
+   "po_id": "PO-30152",
+   "invoice_number": "BEI1686"
+  },
+  "preconditions": [],
+  "damage": {},
+  "note": "",
+  "extra": {},
+  "original": null
+ },
+ "ok": true,
+ "decision": "APPROVED",
+ "reason": "All checks passed: duplicates (D1), bank (D2), 3-way match (D3) and data quality (D4). Work completed automatically: D4.6, D4.7.",
+ "kind": "STRAIGHT_THROUGH",
+ "rules": [],
+ "ext": {
+  "document_type": "invoice",
+  "vendor_name": "Bhoomi Electricals Industries",
+  "vendor_tax_id": "07BVWCC8900C1ZB",
+  "vendor_address": "188, Okhla Phase III, New Delhi 444396, Delhi",
+  "invoice_number": "BEI1686",
+  "invoice_date": "2026-12-19",
+  "due_date": "2027-02-02",
+  "payment_terms": "Net 45",
+  "po_number": "PO-30125",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "BEI-MCB32",
+    "description": "MCB 32A 3-pole C-curve",
+    "quantity": 25.0,
+    "unit_price": 1627.0,
+    "amount": 40675.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "BEI-LED40",
+    "description": "LED panel light 40W 2x2",
+    "quantity": 10.0,
+    "unit_price": 1564.0,
+    "amount": 15640.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 56315.0,
+  "tax_rate": null,
+  "tax_amount": 10136.7,
+  "tax_breakdown": [
+   {
+    "rate": 18.0,
+    "taxable": 56315.0,
+    "tax": 10136.7
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 66451.7,
+  "amount_in_words": "Rupees Sixty-Six Thousand Four Hundred Fifty-One and Seventy Paise Only",
+  "original_invoice_ref": null,
+  "irn": "da1ae0339a73614817e1499e8768573504ea536d7f643d00001ad2c2ff28bd10",
+  "bank": {
+   "account_holder": "Bhoomi Electricals Industries",
+   "account_number": "76956090804628",
+   "ifsc": "HDFC0485640",
+   "swift": "HDFCINBB",
+   "bank_name": "HDFC Bank"
+  },
+  "confidence": {
+   "vendor_name": 0.99,
+   "invoice_number": 0.99,
+   "invoice_date": 0.99,
+   "po_number": 0.99,
+   "line_items": 0.98,
+   "total": 0.99,
+   "bank": 0.99
+  }
+ },
+ "ext_read": {
+  "document_type": "invoice",
+  "vendor_name": "Bhoomi Electricals Industries",
+  "vendor_tax_id": "07BVWCC8900C1ZB",
+  "vendor_address": "188, Okhla Phase III, New Delhi 444396, Delhi",
+  "invoice_number": "BEI1686",
+  "invoice_date": "2026-12-19",
+  "due_date": null,
+  "payment_terms": "Net 45",
+  "po_number": "PO-30125",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "BEI-MCB32",
+    "description": "MCB 32A 3-pole C-curve",
+    "quantity": 25.0,
+    "unit_price": 1627.0,
+    "amount": 40675.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "BEI-LED40",
+    "description": "LED panel light 40W 2x2",
+    "quantity": 10.0,
+    "unit_price": 1564.0,
+    "amount": 15640.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 56315.0,
+  "tax_rate": null,
+  "tax_amount": 10136.7,
+  "tax_breakdown": [
+   {
+    "rate": 18.0,
+    "taxable": 56315.0,
+    "tax": 10136.7
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 66451.7,
+  "amount_in_words": "Rupees Sixty-Six Thousand Four Hundred Fifty-One and Seventy Paise Only",
+  "original_invoice_ref": null,
+  "irn": "da1ae0339a73614817e1499e8768573504ea536d7f643d00001ad2c2ff28bd10",
+  "bank": {
+   "account_holder": "Bhoomi Electricals Industries",
+   "account_number": "76956090804628",
+   "ifsc": "HDFC0485640",
+   "swift": "HDFCINBB",
+   "bank_name": "HDFC Bank"
+  },
+  "confidence": {
+   "vendor_name": 0.99,
+   "invoice_number": 0.99,
+   "invoice_date": 0.99,
+   "po_number": 0.99,
+   "line_items": 0.98,
+   "total": 0.99,
+   "bank": 0.99
+  }
+ },
+ "fills": [
+  {
+   "field": "due_date",
+   "value": "2027-02-02",
+   "source": "terms",
+   "how": "invoice date + 'Net 45'"
+  }
+ ],
+ "corrections": [
+  {
+   "field": "po_number",
+   "from": "PO-30125",
+   "to": "PO-30152",
+   "why": "typo; unique candidate, lines match"
+  }
+ ],
+ "missing": [],
+ "timings": {
+  "intake": 0.7,
+  "read": 64.8,
+  "extract": 1.3,
+  "verify": 8.4,
+  "match": 17.3,
+  "D0": 2.1,
+  "D1": 8.4,
+  "D2": 2.9,
+  "D3": 0.8,
+  "D4": 1.3,
+  "decide": 0.7,
+  "resolve": 11.8,
+  "total": 163.0,
+  "complete": 163.0
+ },
+ "cost_usd": 0.00120015,
+ "cached": true,
+ "readers": {
+  "text": {
+   "ok": true,
+   "model": "groq:openai/gpt-oss-120b",
+   "ms": 12604,
+   "cached": true,
+   "error": null,
+   "tried": [
+    {
+     "model": "groq:openai/gpt-oss-120b",
+     "ok": true,
+     "ms": 12604,
+     "cached": true,
+     "error": null
+    }
+   ],
+   "engine": null
+  }
+ },
+ "quality": {
+  "kind": "text"
+ },
+ "vendor_id": "D07",
+ "po_id": "PO-30152",
+ "po_source": "corrected",
+ "internal_ref": null,
+ "payable": 66451.7,
+ "children": null,
+ "audit": [
+  {
+   "event": "intake",
+   "data": "{\"filename\": \"dev-070-5d-typo-po_transposed.pdf\", \"sha256\": \"3524693977430da01893696a70f78014cc849a365e54354508b1a9c929b7951e\", \"sender\": \"accounts@bhoomielectricalsindus.in\", \"bytes\": 34860}"
+  },
+  {
+   "event": "decision",
+   "data": "{\"decision\": \"APPROVED\", \"reason\": \"All checks passed: duplicates (D1), bank (D2), 3-way match (D3) and data quality (D4). Work completed automatically: D4.6, D4.7.\", \"failed\": []}"
+  },
+  {
+   "event": "resolved",
+   "data": "{\"decision\": \"APPROVED\", \"payments\": [\"PAY-00001\"], \"notifications\": [], \"tasks\": []}"
+  }
+ ],
+ "notifications": [],
+ "tasks": [],
+ "wall_s": 0.17
+}

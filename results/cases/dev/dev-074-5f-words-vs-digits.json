@@ -1,0 +1,352 @@
+{
+ "case_id": "dev-074-5f-words-vs-digits",
+ "split": "dev",
+ "gt": {
+  "case_id": "dev-074-5f-words-vs-digits",
+  "split": "dev",
+  "scenario": "5f-words-vs-digits",
+  "template": "gst_bilingual",
+  "template_seen": true,
+  "format": "scan300",
+  "file": "dev-074-5f-words-vs-digits.pdf",
+  "file_type": "pdf",
+  "currency": "INR",
+  "vendor_id": "D11",
+  "sender_email": "accounts@taptipackagingindustri.in",
+  "defences": [
+   "D4"
+  ],
+  "defects": [
+   "5f"
+  ],
+  "hard_negative": false,
+  "expected": {
+   "decision": "HOLD",
+   "doc_type": "invoice",
+   "rule_ids": [
+    "D0.6"
+   ],
+   "autofills": [],
+   "corrections": [],
+   "vendor_request": [
+    "corrected_invoice"
+   ],
+   "children": [],
+   "payable": null
+  },
+  "fields": {
+   "document_type": "invoice",
+   "vendor_name": "Tapti Packaging Industries",
+   "vendor_tax_id": "36TEBCX2889R1ZK",
+   "invoice_number": "TPI/26-27/1518",
+   "invoice_date": "2026-12-15",
+   "due_date": null,
+   "payment_terms": "Net 30",
+   "po_number": "PO-30161",
+   "currency": "INR",
+   "billing_period": null,
+   "line_items": [
+    {
+     "item_code": "TPI-BW01",
+     "description": "Bubble wrap roll 1 m x 100 m",
+     "quantity": 10.0,
+     "unit_price": 1602,
+     "amount": 16020.0
+    },
+    {
+     "item_code": "TPI-TP48",
+     "description": "BOPP tape 48 mm x 65 m",
+     "quantity": 250.0,
+     "unit_price": 65.71,
+     "amount": 16427.5
+    }
+   ],
+   "extra_charges": [],
+   "subtotal": 32447.5,
+   "tax_rate": 18.0,
+   "tax_amount": 5840.55,
+   "total": 38288.05,
+   "amount_in_words": "Rupees Three Lakh Eighty-Two Thousand Eight Hundred Eighty and Fifty Paise Only",
+   "prices_include_tax": false,
+   "bank": {
+    "account_holder": "Tapti Packaging Industries",
+    "account_number": "11073463031158",
+    "ifsc": "KKBK0817742",
+    "swift": "KKBKINBB",
+    "bank_name": "Kotak Mahindra Bank"
+   }
+  },
+  "truth": {
+   "subtotal": 32447.5,
+   "tax_amount": 5840.55,
+   "total": 38288.05,
+   "vendor_id": "D11",
+   "po_id": "PO-30161",
+   "invoice_number": "TPI/26-27/1518"
+  },
+  "preconditions": [],
+  "damage": {},
+  "note": "",
+  "extra": {},
+  "original": null
+ },
+ "ok": true,
+ "decision": "HOLD",
+ "reason": "Needs human review: D0.6 Amount in words = 382,880.50 but total in digits = 38,288.05.",
+ "kind": "HUMAN_REVIEW",
+ "rules": [
+  {
+   "rule_id": "D0.6",
+   "defence": "D0",
+   "name": "Amount in words",
+   "passed": false,
+   "severity": "hold",
+   "message": "Amount in words = 382,880.50 but total in digits = 38,288.05.",
+   "evidence": {
+    "words": 382880.5,
+    "digits": 38288.05
+   },
+   "weight": 0.0,
+   "na": false
+  }
+ ],
+ "ext": {
+  "document_type": "invoice",
+  "vendor_name": "Tapti Packaging Industries",
+  "vendor_tax_id": "36TEBCX2889R1ZK",
+  "vendor_address": "28, Pithampur Sector 3, Hyderabad 671399, Telangana",
+  "invoice_number": "TPI/26-27/1518",
+  "invoice_date": "2026-12-15",
+  "due_date": "2027-01-14",
+  "payment_terms": "Net 30",
+  "po_number": "PO-30161",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "TPI-BW01",
+    "description": "Bubble wrap roll 1 m X 100 m",
+    "quantity": 10.0,
+    "unit_price": 1602.0,
+    "amount": 16020.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "TPI-TP48",
+    "description": "BOPP tape 48 mm X 65 m",
+    "quantity": 250.0,
+    "unit_price": 65.71,
+    "amount": 16427.5,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 32447.5,
+  "tax_rate": 18.0,
+  "tax_amount": 5840.55,
+  "tax_breakdown": [
+   {
+    "rate": 18.0,
+    "taxable": 32447.5,
+    "tax": 5840.55
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 38288.05,
+  "amount_in_words": "Rupees Three Lakh Eighty-Two Thousand Eight Hundred Eighty and Fifty Paise Only",
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Tapti Packaging Industries",
+   "account_number": "11073463031158",
+   "ifsc": "KKBK0817742",
+   "swift": "KKBKINBB",
+   "bank_name": "Kotak Mahindra Bank"
+  },
+  "confidence": {
+   "vendor_name": 0.99,
+   "invoice_number": 0.99,
+   "invoice_date": 0.99,
+   "po_number": 0.99,
+   "line_items": 0.98,
+   "total": 0.99,
+   "bank": 0.99
+  }
+ },
+ "ext_read": {
+  "document_type": "invoice",
+  "vendor_name": "Tapti Packaging Industries",
+  "vendor_tax_id": "36TEBCX2889R1ZK",
+  "vendor_address": "28, Pithampur Sector 3, Hyderabad 671399, Telangana",
+  "invoice_number": "TPI/26-27/1518",
+  "invoice_date": "2026-12-15",
+  "due_date": null,
+  "payment_terms": "Net 30",
+  "po_number": "PO-30161",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "TPI-BW01",
+    "description": "Bubble wrap roll 1 m X 100 m",
+    "quantity": 10.0,
+    "unit_price": 1602.0,
+    "amount": 16020.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "TPI-TP48",
+    "description": "BOPP tape 48 mm X 65 m",
+    "quantity": 250.0,
+    "unit_price": 65.71,
+    "amount": 16427.5,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 32447.5,
+  "tax_rate": 18.0,
+  "tax_amount": 5840.55,
+  "tax_breakdown": [
+   {
+    "rate": 18.0,
+    "taxable": 32447.5,
+    "tax": 5840.55
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 38288.05,
+  "amount_in_words": "Rupees Three Lakh Eighty-Two Thousand Eight Hundred Eighty and Fifty Paise Only",
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Tapti Packaging Industries",
+   "account_number": "11073463031158",
+   "ifsc": "KKBK0817742",
+   "swift": "KKBKINBB",
+   "bank_name": "Kotak Mahindra Bank"
+  },
+  "confidence": {
+   "vendor_name": 0.99,
+   "invoice_number": 0.99,
+   "invoice_date": 0.99,
+   "po_number": 0.99,
+   "line_items": 0.98,
+   "total": 0.99,
+   "bank": 0.99
+  }
+ },
+ "fills": [
+  {
+   "field": "due_date",
+   "value": "2027-01-14",
+   "source": "terms",
+   "how": "invoice date + 'Net 30'"
+  }
+ ],
+ "corrections": [],
+ "missing": [],
+ "timings": {
+  "intake": 1.0,
+  "read": 19283.1,
+  "extract": 756.7,
+  "verify": 23.5,
+  "match": 11.1,
+  "D0": 1.2,
+  "D1": 7.3,
+  "D2": 2.6,
+  "D3": 1.1,
+  "D4": 1.0,
+  "decide": 0.8,
+  "resolve": 4.7,
+  "total": 20139.5,
+  "complete": 20139.5
+ },
+ "cost_usd": 0.00153305,
+ "cached": true,
+ "readers": {
+  "ocr": {
+   "ok": true,
+   "model": "groq:openai/gpt-oss-120b",
+   "ms": 2015,
+   "cached": true,
+   "error": null,
+   "tried": [
+    {
+     "model": "groq:openai/gpt-oss-120b",
+     "ok": true,
+     "ms": 2015,
+     "cached": true,
+     "error": null
+    }
+   ],
+   "engine": "doctr"
+  },
+  "vision": {
+   "ok": true,
+   "model": "gemini:gemini-3.1-flash-lite",
+   "ms": 6699,
+   "cached": true,
+   "error": null,
+   "tried": [
+    {
+     "model": "gemini:gemini-3.5-flash",
+     "ok": false,
+     "ms": 734,
+     "cached": false,
+     "error": "InstructorRetryException: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate"
+    },
+    {
+     "model": "gemini:gemini-3.1-flash-lite",
+     "ok": true,
+     "ms": 6699,
+     "cached": true,
+     "error": null
+    }
+   ],
+   "engine": null
+  }
+ },
+ "quality": {
+  "kind": "scan",
+  "rotation": 0,
+  "skew": 0.0,
+  "perspective": false,
+  "blur": 1950.3,
+  "usable": true,
+  "pages": 1,
+  "ocr_engine": "doctr",
+  "ocr_conf": 0.948
+ },
+ "vendor_id": "D11",
+ "po_id": "PO-30161",
+ "po_source": "invoice",
+ "internal_ref": null,
+ "payable": 38288.05,
+ "children": null,
+ "audit": [
+  {
+   "event": "intake",
+   "data": "{\"filename\": \"dev-074-5f-words-vs-digits.pdf\", \"sha256\": \"ea548c2baa6bf825f031b188aa5d2624b840c6fabc8eb01910d072f27ba74a88\", \"sender\": \"accounts@taptipackagingindustri.in\", \"bytes\": 546608}"
+  },
+  {
+   "event": "decision",
+   "data": "{\"decision\": \"HOLD\", \"reason\": \"Needs human review: D0.6 Amount in words = 382,880.50 but total in digits = 38,288.05.\", \"failed\": [\"D0.6\"]}"
+  },
+  {
+   "event": "resolved",
+   "data": "{\"decision\": \"HOLD\", \"payments\": [], \"notifications\": [], \"tasks\": [\"T-00001\"]}"
+  }
+ ],
+ "notifications": [],
+ "tasks": [
+  {
+   "type": "scan_review",
+   "title": "Review TPI/26-27/1518: Needs human review: D0.6 Amount in words = 382,880.50 but total in digits = 38,288.05.",
+   "assignee_role": "ap"
+  }
+ ],
+ "wall_s": 20.15
+}

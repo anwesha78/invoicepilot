@@ -1,0 +1,457 @@
+{
+ "case_id": "test-039-d1-rescan",
+ "split": "test",
+ "gt": {
+  "case_id": "test-039-d1-rescan",
+  "split": "test",
+  "scenario": "d1-rescan",
+  "template": "utility",
+  "template_seen": true,
+  "format": "scan300",
+  "file": "test-039-d1-rescan.pdf",
+  "file_type": "pdf",
+  "currency": "INR",
+  "vendor_id": "T11",
+  "sender_email": "accounts@gomtihvacenterprises.in",
+  "defences": [
+   "D1"
+  ],
+  "defects": [],
+  "hard_negative": false,
+  "expected": {
+   "decision": "REJECTED",
+   "doc_type": "invoice",
+   "rule_ids": [
+    "D1.2",
+    "D1.3"
+   ],
+   "autofills": [],
+   "corrections": [],
+   "vendor_request": [],
+   "children": [],
+   "payable": null
+  },
+  "fields": {
+   "document_type": "invoice",
+   "vendor_name": "Gomti HVAC Enterprises",
+   "vendor_tax_id": "21GNXCR8212M1ZY",
+   "invoice_number": "GHE1765",
+   "invoice_date": "2026-11-21",
+   "due_date": null,
+   "payment_terms": "Net 30",
+   "po_number": "PO-50079",
+   "currency": "INR",
+   "billing_period": "Nov 2026",
+   "line_items": [
+    {
+     "item_code": "GHE-GASR",
+     "description": "Refrigerant top-up R32 (per kg)",
+     "quantity": 25.0,
+     "unit_price": 1284,
+     "amount": 32100.0
+    },
+    {
+     "item_code": "GHE-FLTR",
+     "description": "AHU filter replacement (per unit)",
+     "quantity": 25.0,
+     "unit_price": 2927,
+     "amount": 73175.0
+    }
+   ],
+   "extra_charges": [],
+   "subtotal": 105275.0,
+   "tax_rate": 18.0,
+   "tax_amount": 18949.5,
+   "total": 124224.5,
+   "amount_in_words": null,
+   "prices_include_tax": false,
+   "bank": {
+    "account_holder": "Gomti HVAC Enterprises",
+    "account_number": "11304617413275",
+    "ifsc": "CNRB0327680",
+    "swift": "CNRBINBB",
+    "bank_name": "Canara Bank"
+   }
+  },
+  "truth": {
+   "subtotal": 105275.0,
+   "tax_amount": 18949.5,
+   "total": 124224.5,
+   "vendor_id": "T11",
+   "po_id": "PO-50079",
+   "invoice_number": "GHE1765"
+  },
+  "preconditions": [],
+  "damage": {},
+  "note": "",
+  "extra": {},
+  "original": {
+   "invoice_no": "GHE1765",
+   "payment_ref": "UTR202697092315",
+   "paid_date": "2026-12-12",
+   "amount": 124224.5,
+   "vendor_id": "T11"
+  }
+ },
+ "ok": true,
+ "decision": "REJECTED",
+ "reason": "Duplicate of GHE1765 paid on 2026-12-12 (ref UTR202697092315); duplicate score 1.00. D1.2 Page looks like a re-scan of GHE1765 (pHash distance 2/64, same amount).; D1.3 Invoice no. 'GHE1765' normalises to 'GHE1765', same as GHE1765 from this vendor.; D1.4 Same vendor, PO, line items and total as GHE1765 (renumbered duplicate).",
+ "kind": "DUPLICATE",
+ "rules": [
+  {
+   "rule_id": "D1.2",
+   "defence": "D1",
+   "name": "Perceptual page hash",
+   "passed": false,
+   "severity": "reject",
+   "message": "Page looks like a re-scan of GHE1765 (pHash distance 2/64, same amount).",
+   "evidence": {
+    "distance": 2,
+    "original": "GHE1765"
+   },
+   "weight": 0.95,
+   "na": false
+  },
+  {
+   "rule_id": "D1.3",
+   "defence": "D1",
+   "name": "Normalised invoice no.",
+   "passed": false,
+   "severity": "reject",
+   "message": "Invoice no. 'GHE1765' normalises to 'GHE1765', same as GHE1765 from this vendor.",
+   "evidence": {
+    "normalised": "GHE1765",
+    "original": "GHE1765"
+   },
+   "weight": 1.0,
+   "na": false
+  },
+  {
+   "rule_id": "D1.4",
+   "defence": "D1",
+   "name": "Content fingerprint",
+   "passed": false,
+   "severity": "reject",
+   "message": "Same vendor, PO, line items and total as GHE1765 (renumbered duplicate).",
+   "evidence": {
+    "fingerprint": "22dbdb2b4892",
+    "original": "GHE1765"
+   },
+   "weight": 0.95,
+   "na": false
+  },
+  {
+   "rule_id": "D3.2",
+   "defence": "D3",
+   "name": "Qty billed <= received",
+   "passed": false,
+   "severity": "hold",
+   "message": "Line 1 (GHE-GASR): billed 25 but only 0 received and not yet billed (GRN 25, billed before 25).",
+   "evidence": {
+    "issues": [
+     {
+      "line": 1,
+      "item": "GHE-GASR",
+      "billed": 25.0,
+      "received_unbilled": 0.0,
+      "received": 25.0,
+      "billed_before": 25.0
+     },
+     {
+      "line": 2,
+      "item": "GHE-FLTR",
+      "billed": 25.0,
+      "received_unbilled": 0.0,
+      "received": 25.0,
+      "billed_before": 25.0
+     }
+    ]
+   },
+   "weight": 0.0,
+   "na": false
+  },
+  {
+   "rule_id": "D3.4",
+   "defence": "D3",
+   "name": "Cumulative <= PO",
+   "passed": false,
+   "severity": "hold",
+   "message": "Line 1 (GHE-GASR): 25 already billed of PO qty 25; billing 25 more exceeds the PO.",
+   "evidence": {
+    "issues": [
+     {
+      "line": 1,
+      "item": "GHE-GASR",
+      "billed": 25.0,
+      "po_qty": 25.0,
+      "billed_before": 25.0
+     },
+     {
+      "line": 2,
+      "item": "GHE-FLTR",
+      "billed": 25.0,
+      "po_qty": 25.0,
+      "billed_before": 25.0
+     }
+    ]
+   },
+   "weight": 0.0,
+   "na": false
+  }
+ ],
+ "ext": {
+  "document_type": "invoice",
+  "vendor_name": "Gomti HVAC Enterprises",
+  "vendor_tax_id": "21GNXCR8212M1ZY",
+  "vendor_address": "54, Okhla Phase III, Cuttack 120645, Odisha",
+  "invoice_number": "GHE1765",
+  "invoice_date": "2026-11-21",
+  "due_date": "2026-12-21",
+  "payment_terms": "Net 30",
+  "po_number": "PO-50079",
+  "currency": "INR",
+  "billing_period": "Nov 2026",
+  "line_items": [
+   {
+    "item_code": "GHE-GASR",
+    "description": "Refrigerant top-up R32 (per kg)",
+    "quantity": 25.0,
+    "unit_price": 1284.0,
+    "amount": 32100.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "GHE-FLTR",
+    "description": "AHU filter replacement (per unit)",
+    "quantity": 25.0,
+    "unit_price": 2927.0,
+    "amount": 73175.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 105275.0,
+  "tax_rate": 18.0,
+  "tax_amount": 18949.5,
+  "tax_breakdown": [
+   {
+    "rate": 18.0,
+    "taxable": 105275.0,
+    "tax": 18949.5
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 124224.5,
+  "amount_in_words": null,
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Gomti HVAC Enterprises",
+   "account_number": "11304617413275",
+   "ifsc": "CNRB0327680",
+   "swift": "CNRBINBB",
+   "bank_name": "Canara Bank"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "ext_read": {
+  "document_type": "invoice",
+  "vendor_name": "Gomti HVAC Enterprises",
+  "vendor_tax_id": "21GNXCR8212M1ZY",
+  "vendor_address": "54, Okhla Phase III, Cuttack 120645, Odisha",
+  "invoice_number": "GHE1765",
+  "invoice_date": "2026-11-21",
+  "due_date": null,
+  "payment_terms": "Net 30",
+  "po_number": "PO-50079",
+  "currency": "INR",
+  "billing_period": "Nov 2026",
+  "line_items": [
+   {
+    "item_code": "GHE-GASR",
+    "description": "Refrigerant top-up R32 (per kg)",
+    "quantity": 25.0,
+    "unit_price": 1284.0,
+    "amount": 32100.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "GHE-FLTR",
+    "description": "AHU filter replacement (per unit)",
+    "quantity": 25.0,
+    "unit_price": 2927.0,
+    "amount": 73175.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 105275.0,
+  "tax_rate": 18.0,
+  "tax_amount": 18949.5,
+  "tax_breakdown": [
+   {
+    "rate": 18.0,
+    "taxable": 105275.0,
+    "tax": 18949.5
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 124224.5,
+  "amount_in_words": null,
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Gomti HVAC Enterprises",
+   "account_number": "11304617413275",
+   "ifsc": "CNRB0327680",
+   "swift": "CNRBINBB",
+   "bank_name": "Canara Bank"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "fills": [
+  {
+   "field": "due_date",
+   "value": "2026-12-21",
+   "source": "terms",
+   "how": "invoice date + 'Net 30'"
+  }
+ ],
+ "corrections": [],
+ "missing": [],
+ "timings": {
+  "intake": 0.8,
+  "read": 8947.0,
+  "extract": 373365.9,
+  "verify": 24.2,
+  "match": 8.5,
+  "D0": 1.3,
+  "D1": 8.2,
+  "D2": 2.7,
+  "D3": 1.1,
+  "D4": 1.2,
+  "decide": 0.9,
+  "resolve": 8.4,
+  "total": 382420.6,
+  "complete": 382420.6
+ },
+ "cost_usd": 0.0008021,
+ "cached": false,
+ "readers": {
+  "ocr": {
+   "ok": true,
+   "model": "gemini:gemini-3.1-flash-lite",
+   "ms": 363072,
+   "cached": false,
+   "error": null,
+   "tried": [
+    {
+     "model": "groq:openai/gpt-oss-120b",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: groq:openai/gpt-oss-120b rate-limited until 20:09"
+    },
+    {
+     "model": "gemini:gemini-3.1-flash-lite",
+     "ok": true,
+     "ms": 363072,
+     "cached": false,
+     "error": null
+    }
+   ],
+   "engine": "doctr"
+  },
+  "vision": {
+   "ok": true,
+   "model": "gemini:gemini-3.1-flash-lite",
+   "ms": 366860,
+   "cached": false,
+   "error": null,
+   "tried": [
+    {
+     "model": "gemini:gemini-3.5-flash",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: gemini:gemini-3.5-flash rate-limited until 20:29"
+    },
+    {
+     "model": "gemini:gemini-3.1-flash-lite",
+     "ok": true,
+     "ms": 366860,
+     "cached": false,
+     "error": null
+    }
+   ],
+   "engine": null
+  }
+ },
+ "quality": {
+  "kind": "scan",
+  "rotation": 0,
+  "skew": -0.5,
+  "perspective": false,
+  "blur": 966.4,
+  "usable": true,
+  "pages": 1,
+  "ocr_engine": "doctr",
+  "ocr_conf": 0.993
+ },
+ "vendor_id": "T11",
+ "po_id": "PO-50079",
+ "po_source": "invoice",
+ "internal_ref": null,
+ "payable": 0.0,
+ "children": null,
+ "audit": [
+  {
+   "event": "intake",
+   "data": "{\"filename\": \"test-039-d1-rescan.pdf\", \"sha256\": \"fee7730ef54ba29079e37500136c2be81c2be0aee69e55d111c78bc8af8b6220\", \"sender\": \"accounts@gomtihvacenterprises.in\", \"bytes\": 717160}"
+  },
+  {
+   "event": "decision",
+   "data": "{\"decision\": \"REJECTED\", \"reason\": \"Duplicate of GHE1765 paid on 2026-12-12 (ref UTR202697092315); duplicate score 1.00. D1.2 Page looks like a re-scan of GHE1765 (pHash distance 2/64, same amount).; D1.3 Invoice no. 'GHE1765' normalises to 'GHE1765', same as GHE1765 from this vendor.; D1.4 Same vendor, PO, line items and total as GHE1765 (renumbered duplicate).\", \"failed\": [\"D1.2\", \"D1.3\", \"D1.4\", \"D3.2\", \"D3.4\"]}"
+  },
+  {
+   "event": "resolved",
+   "data": "{\"decision\": \"REJECTED\", \"payments\": [], \"notifications\": [\"N-00001\", \"N-00002\"], \"tasks\": []}"
+  }
+ ],
+ "notifications": [
+  {
+   "kind": "duplicate_vendor_reply",
+   "to_role": "vendor",
+   "to_email": "meowyadav2+vendor.t11@gmail.com",
+   "subject": "Invoice GHE1765: already paid / already received",
+   "status": "logged"
+  },
+  {
+   "kind": "duplicate_ap_sidebyside",
+   "to_role": "ap",
+   "to_email": "meowyadav2+ap@gmail.com",
+   "subject": "[Duplicate blocked] GHE1765 vs GHE1765",
+   "status": "logged"
+  }
+ ],
+ "tasks": [],
+ "wall_s": 382.42
+}

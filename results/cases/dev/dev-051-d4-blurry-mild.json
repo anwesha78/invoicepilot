@@ -1,0 +1,337 @@
+{
+ "case_id": "dev-051-d4-blurry-mild",
+ "split": "dev",
+ "gt": {
+  "case_id": "dev-051-d4-blurry-mild",
+  "split": "dev",
+  "scenario": "d4-blurry-mild",
+  "template": "gst_tax",
+  "template_seen": true,
+  "format": "blur_mild",
+  "file": "dev-051-d4-blurry-mild.jpg",
+  "file_type": "jpg",
+  "currency": "INR",
+  "vendor_id": "D02",
+  "sender_email": "accounts@tirupatihvacltd.co.in",
+  "defences": [
+   "D4"
+  ],
+  "defects": [],
+  "hard_negative": false,
+  "expected": {
+   "decision": "APPROVED",
+   "doc_type": "invoice",
+   "rule_ids": [
+    "D4.1"
+   ],
+   "autofills": [],
+   "corrections": [],
+   "vendor_request": [],
+   "children": [],
+   "payable": null
+  },
+  "fields": {
+   "document_type": "invoice",
+   "vendor_name": "Tirupati HVAC Ltd",
+   "vendor_tax_id": "29THSCK1487C1Z8",
+   "invoice_number": "THL1478",
+   "invoice_date": "2026-12-17",
+   "due_date": null,
+   "payment_terms": "Net 30",
+   "po_number": "PO-30112",
+   "currency": "INR",
+   "billing_period": null,
+   "line_items": [
+    {
+     "item_code": "THL-FLTR",
+     "description": "AHU filter replacement (per unit)",
+     "quantity": 5.0,
+     "unit_price": 2592,
+     "amount": 12960.0
+    },
+    {
+     "item_code": "THL-AMCH",
+     "description": "HVAC preventive maintenance - monthly",
+     "quantity": 2.0,
+     "unit_price": 41219,
+     "amount": 82438.0
+    }
+   ],
+   "extra_charges": [],
+   "subtotal": 95398.0,
+   "tax_rate": 18.0,
+   "tax_amount": 17171.64,
+   "total": 112569.64,
+   "amount_in_words": "Rupees One Lakh Twelve Thousand Five Hundred Sixty-Nine and Sixty-Four Paise Only",
+   "prices_include_tax": false,
+   "bank": {
+    "account_holder": "Tirupati HVAC Ltd",
+    "account_number": "9503343473946",
+    "ifsc": "KKBK0117710",
+    "swift": "KKBKINBB",
+    "bank_name": "Kotak Mahindra Bank"
+   }
+  },
+  "truth": {
+   "subtotal": 95398.0,
+   "tax_amount": 17171.64,
+   "total": 112569.64,
+   "vendor_id": "D02",
+   "po_id": "PO-30112",
+   "invoice_number": "THL1478"
+  },
+  "preconditions": [],
+  "damage": {},
+  "note": "",
+  "extra": {},
+  "original": null
+ },
+ "ok": true,
+ "decision": "APPROVED",
+ "reason": "All checks passed: duplicates (D1), bank (D2), 3-way match (D3) and data quality (D4). Work completed automatically: D4.6.",
+ "kind": "STRAIGHT_THROUGH",
+ "rules": [],
+ "ext": {
+  "document_type": "invoice",
+  "vendor_name": "Tirupati HVAC Ltd",
+  "vendor_tax_id": "29THSCK1487C1Z8",
+  "vendor_address": "145. Mancheswar Industrial Estate, Bengalura 223170, Kamataka",
+  "invoice_number": "THLI478",
+  "invoice_date": "2026-12-17",
+  "due_date": "2027-01-16",
+  "payment_terms": "Net30",
+  "po_number": "PO-30112",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "THL-FLTR",
+    "description": "AHU filter replacement (per unit",
+    "quantity": 5.0,
+    "unit_price": 2592.0,
+    "amount": 12960.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "THL-AMCH",
+    "description": "HVAC preventive maintenance monthly",
+    "quantity": 2.0,
+    "unit_price": 41219.0,
+    "amount": 82438.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 95398.0,
+  "tax_rate": 18.0,
+  "tax_amount": 17171.64,
+  "tax_breakdown": [
+   {
+    "rate": 9.0,
+    "taxable": null,
+    "tax": 8585.82
+   },
+   {
+    "rate": 9.0,
+    "taxable": null,
+    "tax": 8585.82
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 112569.64,
+  "amount_in_words": "Rupees One Lakh Twelve Thousand Five Hundred Sixty-Nine and Sisty-Four Paise Only",
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Tirupati HVACLU",
+   "account_number": "9503343473946",
+   "ifsc": "KKBK0117710",
+   "swift": "KKBKINBB",
+   "bank_name": "Kotak Mahindra Bank"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "ext_read": {
+  "document_type": "invoice",
+  "vendor_name": "Tirupati HVAC Ltd",
+  "vendor_tax_id": "29THSCK1487C1Z8",
+  "vendor_address": "145. Mancheswar Industrial Estate, Bengalura 223170, Kamataka",
+  "invoice_number": "THLI478",
+  "invoice_date": "2026-12-17",
+  "due_date": null,
+  "payment_terms": "Net30",
+  "po_number": "PO-30112",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "THL-FLTR",
+    "description": "AHU filter replacement (per unit",
+    "quantity": 5.0,
+    "unit_price": 2592.0,
+    "amount": 12960.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "THL-AMCH",
+    "description": "HVAC preventive maintenance monthly",
+    "quantity": 2.0,
+    "unit_price": 41219.0,
+    "amount": 82438.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 95398.0,
+  "tax_rate": 18.0,
+  "tax_amount": 17171.64,
+  "tax_breakdown": [
+   {
+    "rate": 9.0,
+    "taxable": null,
+    "tax": 8585.82
+   },
+   {
+    "rate": 9.0,
+    "taxable": null,
+    "tax": 8585.82
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 112569.64,
+  "amount_in_words": "Rupees One Lakh Twelve Thousand Five Hundred Sixty-Nine and Sisty-Four Paise Only",
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Tirupati HVACLU",
+   "account_number": "9503343473946",
+   "ifsc": "KKBK0117710",
+   "swift": "KKBKINBB",
+   "bank_name": "Kotak Mahindra Bank"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "fills": [
+  {
+   "field": "due_date",
+   "value": "2027-01-16",
+   "source": "terms",
+   "how": "invoice date + 'Net30'"
+  }
+ ],
+ "corrections": [],
+ "missing": [],
+ "timings": {
+  "intake": 1.0,
+  "read": 9682.5,
+  "extract": 408.0,
+  "verify": 10.9,
+  "match": 6.8,
+  "D0": 1.1,
+  "D1": 6.3,
+  "D2": 2.5,
+  "D3": 1.0,
+  "D4": 0.9,
+  "decide": 0.9,
+  "resolve": 13.7,
+  "total": 10185.6,
+  "complete": 10185.6
+ },
+ "cost_usd": 0.0017203500000000003,
+ "cached": true,
+ "readers": {
+  "ocr": {
+   "ok": true,
+   "model": "groq:openai/gpt-oss-120b",
+   "ms": 10035,
+   "cached": true,
+   "error": null,
+   "tried": [
+    {
+     "model": "groq:openai/gpt-oss-120b",
+     "ok": true,
+     "ms": 10035,
+     "cached": true,
+     "error": null
+    }
+   ],
+   "engine": "doctr"
+  },
+  "vision": {
+   "ok": true,
+   "model": "gemini:gemini-3.1-flash-lite",
+   "ms": 4871,
+   "cached": true,
+   "error": null,
+   "tried": [
+    {
+     "model": "gemini:gemini-3.5-flash",
+     "ok": false,
+     "ms": 392,
+     "cached": false,
+     "error": "InstructorRetryException: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate"
+    },
+    {
+     "model": "gemini:gemini-3.1-flash-lite",
+     "ok": true,
+     "ms": 4871,
+     "cached": true,
+     "error": null
+    }
+   ],
+   "engine": null
+  }
+ },
+ "quality": {
+  "kind": "scan",
+  "rotation": 0,
+  "skew": 0.0,
+  "perspective": false,
+  "blur": 35.0,
+  "usable": true,
+  "pages": 1,
+  "ocr_engine": "doctr",
+  "ocr_conf": 0.923
+ },
+ "vendor_id": "D02",
+ "po_id": "PO-30112",
+ "po_source": "invoice",
+ "internal_ref": null,
+ "payable": 112569.64,
+ "children": null,
+ "audit": [
+  {
+   "event": "intake",
+   "data": "{\"filename\": \"dev-051-d4-blurry-mild.jpg\", \"sha256\": \"fc6a8446272f90123fb02f21a3c593a2f2d4cea9a8f3b76521aec6b724eb5893\", \"sender\": \"accounts@tirupatihvacltd.co.in\", \"bytes\": 169414}"
+  },
+  {
+   "event": "decision",
+   "data": "{\"decision\": \"APPROVED\", \"reason\": \"All checks passed: duplicates (D1), bank (D2), 3-way match (D3) and data quality (D4). Work completed automatically: D4.6.\", \"failed\": []}"
+  },
+  {
+   "event": "resolved",
+   "data": "{\"decision\": \"APPROVED\", \"payments\": [\"PAY-00001\"], \"notifications\": [], \"tasks\": []}"
+  }
+ ],
+ "notifications": [],
+ "tasks": [],
+ "wall_s": 10.19
+}

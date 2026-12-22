@@ -1,0 +1,381 @@
+{
+ "case_id": "dev-004-happy-blankpage",
+ "split": "dev",
+ "gt": {
+  "case_id": "dev-004-happy-blankpage",
+  "split": "dev",
+  "scenario": "happy-blankpage",
+  "template": "gst_bilingual",
+  "template_seen": true,
+  "format": "blankpage",
+  "file": "dev-004-happy-blankpage.pdf",
+  "file_type": "pdf",
+  "currency": "INR",
+  "vendor_id": "D04",
+  "sender_email": "accounts@pambafastenersllp.co.in",
+  "defences": [],
+  "defects": [],
+  "hard_negative": false,
+  "expected": {
+   "decision": "APPROVED",
+   "doc_type": "invoice",
+   "rule_ids": [],
+   "autofills": [],
+   "corrections": [],
+   "vendor_request": [],
+   "children": [],
+   "payable": null
+  },
+  "fields": {
+   "document_type": "invoice",
+   "vendor_name": "Pamba Fasteners LLP",
+   "vendor_tax_id": "27PVWCV2643B1ZI",
+   "invoice_number": "1188",
+   "invoice_date": "2026-12-19",
+   "due_date": "2027-02-02",
+   "payment_terms": "Net 45",
+   "po_number": "PO-30008",
+   "currency": "INR",
+   "billing_period": null,
+   "line_items": [
+    {
+     "item_code": "PFL-HB12",
+     "description": "Hex bolt M12 x 50 zinc plated (box of 100)",
+     "quantity": 10.0,
+     "unit_price": 1548,
+     "amount": 15480.0
+    },
+    {
+     "item_code": "PFL-WS12",
+     "description": "Flat washer 12 mm (box of 200)",
+     "quantity": 50.0,
+     "unit_price": 401,
+     "amount": 20050.0
+    },
+    {
+     "item_code": "PFL-NT12",
+     "description": "Hex nut M12 grade 8 (box of 100)",
+     "quantity": 60.0,
+     "unit_price": 708,
+     "amount": 42480.0
+    },
+    {
+     "item_code": "PFL-SS08",
+     "description": "Socket head cap screw M8 x 30 (box of 100)",
+     "quantity": 20.0,
+     "unit_price": 877,
+     "amount": 17540.0
+    }
+   ],
+   "extra_charges": [],
+   "subtotal": 95550.0,
+   "tax_rate": 18.0,
+   "tax_amount": 17199.0,
+   "total": 112749.0,
+   "amount_in_words": "Rupees One Lakh Twelve Thousand Seven Hundred Forty-Nine Only",
+   "prices_include_tax": false,
+   "bank": {
+    "account_holder": "Pamba Fasteners LLP",
+    "account_number": "54449788868752",
+    "ifsc": "SBIN0176963",
+    "swift": "SBININBB",
+    "bank_name": "State Bank of India"
+   }
+  },
+  "truth": {
+   "subtotal": 95550.0,
+   "tax_amount": 17199.0,
+   "total": 112749.0,
+   "vendor_id": "D04",
+   "po_id": "PO-30008",
+   "invoice_number": "1188"
+  },
+  "preconditions": [],
+  "damage": {},
+  "note": "blankpage",
+  "extra": {},
+  "original": null
+ },
+ "ok": true,
+ "decision": "APPROVED",
+ "reason": "All checks passed: duplicates (D1), bank (D2), 3-way match (D3) and data quality (D4). Work completed automatically: D4.1. Signals noted (not blocking): D2.6 amount z-score 3.2 vs vendor history.",
+ "kind": "STRAIGHT_THROUGH",
+ "rules": [
+  {
+   "rule_id": "D2.6",
+   "defence": "D2",
+   "name": "Behaviour",
+   "passed": false,
+   "severity": "signal",
+   "message": "amount z-score 3.2 vs vendor history.",
+   "evidence": {
+    "z_score": 3.24,
+    "history": 11,
+    "signals": [
+     "amount z-score 3.2 vs vendor history"
+    ],
+    "verified_change": false
+   },
+   "weight": 0.15,
+   "na": false
+  }
+ ],
+ "ext": {
+  "document_type": "invoice",
+  "vendor_name": "Pamba Fasteners LLP",
+  "vendor_tax_id": "27PVWCV2643B1ZI",
+  "vendor_address": "38, Peenya Industrial Area, Pune 572991, Maharashtra",
+  "invoice_number": "1188",
+  "invoice_date": "2026-12-19",
+  "due_date": "2027-02-02",
+  "payment_terms": "Net 45",
+  "po_number": "PO-30008",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "PFL-HB12",
+    "description": "Hex bolt M12x 50 zinc plated (box of 100)",
+    "quantity": 10.0,
+    "unit_price": 1548.0,
+    "amount": 15480.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "PFL-WS12",
+    "description": "Flat washer 12 mm (box of 200)",
+    "quantity": 50.0,
+    "unit_price": 401.0,
+    "amount": 20050.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "PFL-NT12",
+    "description": "Hex nut M12 grade 8 (box of 100)",
+    "quantity": 60.0,
+    "unit_price": 708.0,
+    "amount": 42480.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "PFL-SS08",
+    "description": "Socket head cap screw M8 x 30 (box of 100)",
+    "quantity": 20.0,
+    "unit_price": 877.0,
+    "amount": 17540.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 95550.0,
+  "tax_rate": 18.0,
+  "tax_amount": 17199.0,
+  "tax_breakdown": [
+   {
+    "rate": 18.0,
+    "taxable": 95550.0,
+    "tax": 17199.0
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 112749.0,
+  "amount_in_words": "Rupees One Lakh Twelve Thousand Seven Hundred Forty-Nine Only",
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Pamba Fasteners LLP",
+   "account_number": "54449788868752",
+   "ifsc": "SBIN0176963",
+   "swift": "SBININBB",
+   "bank_name": "State Bank of India"
+  },
+  "confidence": {
+   "vendor_name": 0.99,
+   "invoice_number": 0.99,
+   "invoice_date": 0.99,
+   "po_number": 0.99,
+   "line_items": 0.98,
+   "total": 0.99,
+   "bank": 0.99
+  }
+ },
+ "ext_read": {
+  "document_type": "invoice",
+  "vendor_name": "Pamba Fasteners LLP",
+  "vendor_tax_id": "27PVWCV2643B1ZI",
+  "vendor_address": "38, Peenya Industrial Area, Pune 572991, Maharashtra",
+  "invoice_number": "1188",
+  "invoice_date": "2026-12-19",
+  "due_date": "2027-02-02",
+  "payment_terms": "Net 45",
+  "po_number": "PO-30008",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "PFL-HB12",
+    "description": "Hex bolt M12x 50 zinc plated (box of 100)",
+    "quantity": 10.0,
+    "unit_price": 1548.0,
+    "amount": 15480.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "PFL-WS12",
+    "description": "Flat washer 12 mm (box of 200)",
+    "quantity": 50.0,
+    "unit_price": 401.0,
+    "amount": 20050.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "PFL-NT12",
+    "description": "Hex nut M12 grade 8 (box of 100)",
+    "quantity": 60.0,
+    "unit_price": 708.0,
+    "amount": 42480.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "PFL-SS08",
+    "description": "Socket head cap screw M8 x 30 (box of 100)",
+    "quantity": 20.0,
+    "unit_price": 877.0,
+    "amount": 17540.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 95550.0,
+  "tax_rate": 18.0,
+  "tax_amount": 17199.0,
+  "tax_breakdown": [
+   {
+    "rate": 18.0,
+    "taxable": 95550.0,
+    "tax": 17199.0
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 112749.0,
+  "amount_in_words": "Rupees One Lakh Twelve Thousand Seven Hundred Forty-Nine Only",
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Pamba Fasteners LLP",
+   "account_number": "54449788868752",
+   "ifsc": "SBIN0176963",
+   "swift": "SBININBB",
+   "bank_name": "State Bank of India"
+  },
+  "confidence": {
+   "vendor_name": 0.99,
+   "invoice_number": 0.99,
+   "invoice_date": 0.99,
+   "po_number": 0.99,
+   "line_items": 0.98,
+   "total": 0.99,
+   "bank": 0.99
+  }
+ },
+ "fills": [],
+ "corrections": [],
+ "missing": [],
+ "timings": {
+  "intake": 4.1,
+  "read": 34288.5,
+  "extract": 3030.7,
+  "verify": 27.9,
+  "match": 27.4,
+  "D0": 11.6,
+  "D1": 13.9,
+  "D2": 4.2,
+  "D3": 3.5,
+  "D4": 5.5,
+  "decide": 1.7,
+  "resolve": 67.6,
+  "total": 37687.5,
+  "complete": 37687.5
+ },
+ "cost_usd": 0.0018321,
+ "cached": true,
+ "readers": {
+  "ocr": {
+   "ok": true,
+   "model": "groq:openai/gpt-oss-120b",
+   "ms": 1872,
+   "cached": true,
+   "error": null,
+   "tried": [
+    {
+     "model": "groq:openai/gpt-oss-120b",
+     "ok": true,
+     "ms": 1872,
+     "cached": true,
+     "error": null
+    }
+   ],
+   "engine": "doctr"
+  },
+  "vision": {
+   "ok": true,
+   "model": "gemini:gemini-3.1-flash-lite",
+   "ms": 4691,
+   "cached": true,
+   "error": null,
+   "tried": [
+    {
+     "model": "gemini:gemini-3.5-flash",
+     "ok": false,
+     "ms": 3010,
+     "cached": false,
+     "error": "InstructorRetryException: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate"
+    },
+    {
+     "model": "gemini:gemini-3.1-flash-lite",
+     "ok": true,
+     "ms": 4691,
+     "cached": true,
+     "error": null
+    }
+   ],
+   "engine": null
+  }
+ },
+ "quality": {
+  "kind": "scan",
+  "rotation": 0,
+  "skew": 0.3,
+  "perspective": false,
+  "blur": 871.2,
+  "usable": true,
+  "pages": 1,
+  "ocr_engine": "doctr",
+  "ocr_conf": 0.957
+ },
+ "vendor_id": "D04",
+ "po_id": "PO-30008",
+ "po_source": "invoice",
+ "internal_ref": null,
+ "payable": 112749.0,
+ "children": null,
+ "audit": [
+  {
+   "event": "intake",
+   "data": "{\"filename\": \"dev-004-happy-blankpage.pdf\", \"sha256\": \"fe56493a8cc43b24eafefb03d715c8ac3e91dffc44e680fc4003e9e32e9c6db9\", \"sender\": \"accounts@pambafastenersllp.co.in\", \"bytes\": 275451}"
+  },
+  {
+   "event": "decision",
+   "data": "{\"decision\": \"APPROVED\", \"reason\": \"All checks passed: duplicates (D1), bank (D2), 3-way match (D3) and data quality (D4). Work completed automatically: D4.1. Signals noted (not blocking): D2.6 amount z-score 3.2 vs vendor history.\", \"failed\": [\"D2.6\"]}"
+  },
+  {
+   "event": "resolved",
+   "data": "{\"decision\": \"APPROVED\", \"payments\": [\"PAY-00001\"], \"notifications\": [], \"tasks\": []}"
+  }
+ ],
+ "notifications": [],
+ "tasks": [],
+ "wall_s": 37.69
+}

@@ -1,0 +1,380 @@
+{
+ "case_id": "test-074-d2-lookalike-domain",
+ "split": "test",
+ "gt": {
+  "case_id": "test-074-d2-lookalike-domain",
+  "split": "test",
+  "scenario": "d2-lookalike-domain",
+  "template": "corporate",
+  "template_seen": true,
+  "format": "png",
+  "file": "test-074-d2-lookalike-domain.png",
+  "file_type": "png",
+  "currency": "GBP",
+  "vendor_id": "TX4",
+  "sender_email": "accounts@tamsinandhalevalvesltdd.co.uk",
+  "defences": [
+   "D2"
+  ],
+  "defects": [],
+  "hard_negative": false,
+  "expected": {
+   "decision": "HOLD",
+   "doc_type": "invoice",
+   "rule_ids": [
+    "D2.4"
+   ],
+   "autofills": [],
+   "corrections": [],
+   "vendor_request": [],
+   "children": [],
+   "payable": null
+  },
+  "fields": {
+   "document_type": "invoice",
+   "vendor_name": "Tamsin & Hale Valves Ltd",
+   "vendor_tax_id": "GB582816219",
+   "invoice_number": "1280",
+   "invoice_date": "2026-12-20",
+   "due_date": null,
+   "payment_terms": "Net 30",
+   "po_number": "PO-50142",
+   "currency": "GBP",
+   "billing_period": null,
+   "line_items": [
+    {
+     "item_code": "T&-FLG50",
+     "description": "Weld-neck flange DN50 PN16",
+     "quantity": 12.0,
+     "unit_price": 40.08,
+     "amount": 480.96
+    },
+    {
+     "item_code": "T&-VLV25",
+     "description": "Stainless ball valve DN25",
+     "quantity": 4.0,
+     "unit_price": 70.01,
+     "amount": 280.04
+    },
+    {
+     "item_code": "T&-GSK50",
+     "description": "Spiral wound gasket DN50",
+     "quantity": 2.0,
+     "unit_price": 9.12,
+     "amount": 18.24
+    }
+   ],
+   "extra_charges": [],
+   "subtotal": 779.24,
+   "tax_rate": 0.0,
+   "tax_amount": 0.0,
+   "total": 779.24,
+   "amount_in_words": null,
+   "prices_include_tax": false,
+   "bank": {
+    "account_holder": "Tamsin & Hale Valves Ltd",
+    "account_number": "GB86BARC31013882883192",
+    "ifsc": null,
+    "swift": "LOYDGB2LXXX",
+    "bank_name": "Lloyds Bank"
+   }
+  },
+  "truth": {
+   "subtotal": 779.24,
+   "tax_amount": 0.0,
+   "total": 779.24,
+   "vendor_id": "TX4",
+   "po_id": "PO-50142",
+   "invoice_number": "1280"
+  },
+  "preconditions": [],
+  "damage": {},
+  "note": "",
+  "extra": {},
+  "original": null
+ },
+ "ok": true,
+ "decision": "HOLD",
+ "reason": "Needs human review: D2.4 Look-alike sender domain tamsinandhalevalvesltdd.co.uk vs registered tamsinandhalevalvesltd.co.uk (edit distance 1).",
+ "kind": "HUMAN_REVIEW",
+ "rules": [
+  {
+   "rule_id": "D2.4",
+   "defence": "D2",
+   "name": "Sender domain",
+   "passed": false,
+   "severity": "hold",
+   "message": "Look-alike sender domain tamsinandhalevalvesltdd.co.uk vs registered tamsinandhalevalvesltd.co.uk (edit distance 1).",
+   "evidence": {
+    "sender": "tamsinandhalevalvesltdd.co.uk",
+    "registered": "tamsinandhalevalvesltd.co.uk",
+    "distance": 1,
+    "homoglyph": false
+   },
+   "weight": 0.6,
+   "na": false
+  }
+ ],
+ "ext": {
+  "document_type": "invoice",
+  "vendor_name": "Tamsin & Hale Valves Ltd",
+  "vendor_tax_id": "GB582816219",
+  "vendor_address": "88 Hafenstrasse, Coventry",
+  "invoice_number": "1280",
+  "invoice_date": "2026-12-20",
+  "due_date": "2027-01-19",
+  "payment_terms": "Net 30",
+  "po_number": "PO-50142",
+  "currency": "GBP",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "T&-FLG50",
+    "description": "Weld-neck flange DN50 PN16",
+    "quantity": 12.0,
+    "unit_price": 40.08,
+    "amount": 480.96,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "T&-VLV25",
+    "description": "Stainless ball valve DN25",
+    "quantity": 4.0,
+    "unit_price": 70.01,
+    "amount": 280.04,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "T&-GSK50",
+    "description": "Spiral wound gasket DN50",
+    "quantity": 2.0,
+    "unit_price": 9.12,
+    "amount": 18.24,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 779.24,
+  "tax_rate": 0.0,
+  "tax_amount": 0.0,
+  "tax_breakdown": [
+   {
+    "rate": 0.0,
+    "taxable": 779.24,
+    "tax": 0.0
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 779.24,
+  "amount_in_words": null,
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Tamsin & Hale Valves Ltd",
+   "account_number": "GB86BARC31013882883192",
+   "ifsc": null,
+   "swift": "LOYDGB2LXXX",
+   "bank_name": "Lloyds Bank"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "ext_read": {
+  "document_type": "invoice",
+  "vendor_name": "Tamsin & Hale Valves Ltd",
+  "vendor_tax_id": "GB582816219",
+  "vendor_address": "88 Hafenstrasse, Coventry",
+  "invoice_number": "1280",
+  "invoice_date": "2026-12-20",
+  "due_date": null,
+  "payment_terms": "Net 30",
+  "po_number": "PO-50142",
+  "currency": "GBP",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "T&-FLG50",
+    "description": "Weld-neck flange DN50 PN16",
+    "quantity": 12.0,
+    "unit_price": 40.08,
+    "amount": 480.96,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "T&-VLV25",
+    "description": "Stainless ball valve DN25",
+    "quantity": 4.0,
+    "unit_price": 70.01,
+    "amount": 280.04,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "T&-GSK50",
+    "description": "Spiral wound gasket DN50",
+    "quantity": 2.0,
+    "unit_price": 9.12,
+    "amount": 18.24,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 779.24,
+  "tax_rate": 0.0,
+  "tax_amount": 0.0,
+  "tax_breakdown": [
+   {
+    "rate": 0.0,
+    "taxable": 779.24,
+    "tax": 0.0
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 779.24,
+  "amount_in_words": null,
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Tamsin & Hale Valves Ltd",
+   "account_number": "GB86BARC31013882883192",
+   "ifsc": null,
+   "swift": "LOYDGB2LXXX",
+   "bank_name": "Lloyds Bank"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "fills": [
+  {
+   "field": "due_date",
+   "value": "2027-01-19",
+   "source": "terms",
+   "how": "invoice date + 'Net 30'"
+  }
+ ],
+ "corrections": [],
+ "missing": [],
+ "timings": {
+  "intake": 0.7,
+  "read": 8887.9,
+  "extract": 16104.4,
+  "verify": 24.5,
+  "match": 9.3,
+  "D0": 1.4,
+  "D1": 7.9,
+  "D2": 2.9,
+  "D3": 1.1,
+  "D4": 1.1,
+  "decide": 0.9,
+  "resolve": 6.7,
+  "total": 25104.0,
+  "complete": 25104.0
+ },
+ "cost_usd": 0.0007972000000000001,
+ "cached": false,
+ "readers": {
+  "ocr": {
+   "ok": true,
+   "model": "gemini:gemini-3.1-flash-lite",
+   "ms": 2260,
+   "cached": false,
+   "error": null,
+   "tried": [
+    {
+     "model": "groq:openai/gpt-oss-120b",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: groq:openai/gpt-oss-120b rate-limited until 20:09"
+    },
+    {
+     "model": "gemini:gemini-3.1-flash-lite",
+     "ok": true,
+     "ms": 2260,
+     "cached": false,
+     "error": null
+    }
+   ],
+   "engine": "doctr"
+  },
+  "vision": {
+   "ok": true,
+   "model": "gemini:gemini-3.1-flash-lite",
+   "ms": 3865,
+   "cached": false,
+   "error": null,
+   "tried": [
+    {
+     "model": "gemini:gemini-3.5-flash",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: gemini:gemini-3.5-flash rate-limited until 20:29"
+    },
+    {
+     "model": "gemini:gemini-3.1-flash-lite",
+     "ok": true,
+     "ms": 3865,
+     "cached": false,
+     "error": null
+    }
+   ],
+   "engine": null
+  }
+ },
+ "quality": {
+  "kind": "scan",
+  "rotation": 0,
+  "skew": 0.3,
+  "perspective": false,
+  "blur": 573.5,
+  "usable": true,
+  "pages": 1,
+  "ocr_engine": "doctr",
+  "ocr_conf": 0.989
+ },
+ "vendor_id": "TX4",
+ "po_id": "PO-50142",
+ "po_source": "invoice",
+ "internal_ref": null,
+ "payable": 779.24,
+ "children": null,
+ "audit": [
+  {
+   "event": "intake",
+   "data": "{\"filename\": \"test-074-d2-lookalike-domain.png\", \"sha256\": \"61a446d473fb446abc18705457918737d427a00fd65f30da376e2a7df454ac0b\", \"sender\": \"accounts@tamsinandhalevalvesltdd.co.uk\", \"bytes\": 5438988}"
+  },
+  {
+   "event": "decision",
+   "data": "{\"decision\": \"HOLD\", \"reason\": \"Needs human review: D2.4 Look-alike sender domain tamsinandhalevalvesltdd.co.uk vs registered tamsinandhalevalvesltd.co.uk (edit distance 1).\", \"failed\": [\"D2.4\"]}"
+  },
+  {
+   "event": "resolved",
+   "data": "{\"decision\": \"HOLD\", \"payments\": [], \"notifications\": [], \"tasks\": [\"T-00001\"]}"
+  }
+ ],
+ "notifications": [],
+ "tasks": [
+  {
+   "type": "scan_review",
+   "title": "Review 1280: Needs human review: D2.4 Look-alike sender domain tamsinandhalevalvesltdd.co.uk vs registered tamsinandhalevalvesltd.co.uk (edit distance 1)",
+   "assignee_role": "ap"
+  }
+ ],
+ "wall_s": 25.11
+}

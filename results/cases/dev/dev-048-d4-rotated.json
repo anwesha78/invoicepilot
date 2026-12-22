@@ -1,0 +1,327 @@
+{
+ "case_id": "dev-048-d4-rotated",
+ "split": "dev",
+ "gt": {
+  "case_id": "dev-048-d4-rotated",
+  "split": "dev",
+  "scenario": "d4-rotated",
+  "template": "handwritten",
+  "template_seen": true,
+  "format": "rot90",
+  "file": "dev-048-d4-rotated.jpg",
+  "file_type": "jpg",
+  "currency": "INR",
+  "vendor_id": "D04",
+  "sender_email": "accounts@pambafastenersllp.co.in",
+  "defences": [
+   "D4"
+  ],
+  "defects": [],
+  "hard_negative": false,
+  "expected": {
+   "decision": "APPROVED",
+   "doc_type": "invoice",
+   "rule_ids": [
+    "D4.1"
+   ],
+   "autofills": [],
+   "corrections": [],
+   "vendor_request": [],
+   "children": [],
+   "payable": null
+  },
+  "fields": {
+   "document_type": "invoice",
+   "vendor_name": "Pamba Fasteners LLP",
+   "vendor_tax_id": "27PVWCV2643B1ZI",
+   "invoice_number": "PFL1195",
+   "invoice_date": "2026-12-16",
+   "due_date": null,
+   "payment_terms": "Net 45",
+   "po_number": "PO-30105",
+   "currency": "INR",
+   "billing_period": null,
+   "line_items": [
+    {
+     "item_code": "PFL-NT12",
+     "description": "Hex nut M12 grade 8 (box of 100)",
+     "quantity": 50.0,
+     "unit_price": 708,
+     "amount": 35400.0
+    },
+    {
+     "item_code": "PFL-HB12",
+     "description": "Hex bolt M12 x 50 zinc plated (box of 100)",
+     "quantity": 25.0,
+     "unit_price": 1548,
+     "amount": 38700.0
+    }
+   ],
+   "extra_charges": [],
+   "subtotal": 74100.0,
+   "tax_rate": 18.0,
+   "tax_amount": 13338.0,
+   "total": 87438.0,
+   "amount_in_words": "Rupees Eighty-Seven Thousand Four Hundred Thirty-Eight Only",
+   "prices_include_tax": false,
+   "bank": {
+    "account_holder": "Pamba Fasteners LLP",
+    "account_number": "54449788868752",
+    "ifsc": "SBIN0176963",
+    "swift": "SBININBB",
+    "bank_name": "State Bank of India"
+   }
+  },
+  "truth": {
+   "subtotal": 74100.0,
+   "tax_amount": 13338.0,
+   "total": 87438.0,
+   "vendor_id": "D04",
+   "po_id": "PO-30105",
+   "invoice_number": "PFL1195"
+  },
+  "preconditions": [],
+  "damage": {},
+  "note": "",
+  "extra": {},
+  "original": null
+ },
+ "ok": true,
+ "decision": "APPROVED",
+ "reason": "All checks passed: duplicates (D1), bank (D2), 3-way match (D3) and data quality (D4). Work completed automatically: D4.1, D4.6.",
+ "kind": "STRAIGHT_THROUGH",
+ "rules": [],
+ "ext": {
+  "document_type": "invoice",
+  "vendor_name": "Pamba Fasteners LLP",
+  "vendor_tax_id": "27PVWCV2643B1ZI",
+  "vendor_address": "38, Peenya Industrial Area, Pune 572991, Maharashtra",
+  "invoice_number": "PFL1195",
+  "invoice_date": "2026-12-16",
+  "due_date": "2027-01-30",
+  "payment_terms": "Net 45",
+  "po_number": "PO-30105",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "PFL-NT12",
+    "description": "Hex nut M12 grade 8 (box of 100)",
+    "quantity": 50.0,
+    "unit_price": 708.0,
+    "amount": 35400.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "PFL-HB12",
+    "description": "Hex bolt M12 x 50 zinc plated (box of 100)",
+    "quantity": 25.0,
+    "unit_price": 1548.0,
+    "amount": 38700.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 74100.0,
+  "tax_rate": 18.0,
+  "tax_amount": 13338.0,
+  "tax_breakdown": [
+   {
+    "rate": 18.0,
+    "taxable": 74100.0,
+    "tax": 13338.0
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 87438.0,
+  "amount_in_words": "Rupees Eighty-Seven Thousand Four Hundred Thirty-Eight Only",
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Pamba Fasteners LLP",
+   "account_number": "54449788868752",
+   "ifsc": "SBIN0176963",
+   "swift": "SBININBB",
+   "bank_name": "State Bank of India"
+  },
+  "confidence": {
+   "vendor_name": 0.99,
+   "invoice_number": 0.99,
+   "invoice_date": 0.99,
+   "po_number": 0.99,
+   "line_items": 0.98,
+   "total": 0.99,
+   "bank": 0.99
+  }
+ },
+ "ext_read": {
+  "document_type": "invoice",
+  "vendor_name": "Pamba Fasteners LLP",
+  "vendor_tax_id": "27PVWCV2643B1ZI",
+  "vendor_address": "38, Peenya Industrial Area, Pune 572991, Maharashtra",
+  "invoice_number": "PFL1195",
+  "invoice_date": "2026-12-16",
+  "due_date": null,
+  "payment_terms": "Net 45",
+  "po_number": "PO-30105",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "PFL-NT12",
+    "description": "Hex nut M12 grade 8 (box of 100)",
+    "quantity": 50.0,
+    "unit_price": 708.0,
+    "amount": 35400.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "PFL-HB12",
+    "description": "Hex bolt M12 x 50 zinc plated (box of 100)",
+    "quantity": 25.0,
+    "unit_price": 1548.0,
+    "amount": 38700.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 74100.0,
+  "tax_rate": 18.0,
+  "tax_amount": 13338.0,
+  "tax_breakdown": [
+   {
+    "rate": 18.0,
+    "taxable": 74100.0,
+    "tax": 13338.0
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 87438.0,
+  "amount_in_words": "Rupees Eighty-Seven Thousand Four Hundred Thirty-Eight Only",
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Pamba Fasteners LLP",
+   "account_number": "54449788868752",
+   "ifsc": "SBIN0176963",
+   "swift": "SBININBB",
+   "bank_name": "State Bank of India"
+  },
+  "confidence": {
+   "vendor_name": 0.99,
+   "invoice_number": 0.99,
+   "invoice_date": 0.99,
+   "po_number": 0.99,
+   "line_items": 0.98,
+   "total": 0.99,
+   "bank": 0.99
+  }
+ },
+ "fills": [
+  {
+   "field": "due_date",
+   "value": "2027-01-30",
+   "source": "terms",
+   "how": "invoice date + 'Net 45'"
+  }
+ ],
+ "corrections": [],
+ "missing": [],
+ "timings": {
+  "intake": 0.8,
+  "read": 14327.7,
+  "extract": 775.9,
+  "verify": 15.3,
+  "match": 10.9,
+  "D0": 1.4,
+  "D1": 7.5,
+  "D2": 3.4,
+  "D3": 1.1,
+  "D4": 1.1,
+  "decide": 1.0,
+  "resolve": 15.6,
+  "total": 15220.7,
+  "complete": 15220.7
+ },
+ "cost_usd": 0.0016481,
+ "cached": true,
+ "readers": {
+  "ocr": {
+   "ok": true,
+   "model": "groq:openai/gpt-oss-120b",
+   "ms": 1655,
+   "cached": true,
+   "error": null,
+   "tried": [
+    {
+     "model": "groq:openai/gpt-oss-120b",
+     "ok": true,
+     "ms": 1655,
+     "cached": true,
+     "error": null
+    }
+   ],
+   "engine": "doctr"
+  },
+  "vision": {
+   "ok": true,
+   "model": "gemini:gemini-3.1-flash-lite",
+   "ms": 4213,
+   "cached": true,
+   "error": null,
+   "tried": [
+    {
+     "model": "gemini:gemini-3.5-flash",
+     "ok": false,
+     "ms": 756,
+     "cached": false,
+     "error": "InstructorRetryException: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate"
+    },
+    {
+     "model": "gemini:gemini-3.1-flash-lite",
+     "ok": true,
+     "ms": 4213,
+     "cached": true,
+     "error": null
+    }
+   ],
+   "engine": null
+  }
+ },
+ "quality": {
+  "kind": "scan",
+  "rotation": 270,
+  "skew": -1.5,
+  "perspective": false,
+  "blur": 613.4,
+  "usable": true,
+  "pages": 1,
+  "ocr_engine": "doctr",
+  "ocr_conf": 0.97
+ },
+ "vendor_id": "D04",
+ "po_id": "PO-30105",
+ "po_source": "invoice",
+ "internal_ref": null,
+ "payable": 87438.0,
+ "children": null,
+ "audit": [
+  {
+   "event": "intake",
+   "data": "{\"filename\": \"dev-048-d4-rotated.jpg\", \"sha256\": \"a5d1253c50946fb6677219c99b987eed74153bfe9d514961507ec2f9f9c55836\", \"sender\": \"accounts@pambafastenersllp.co.in\", \"bytes\": 321481}"
+  },
+  {
+   "event": "decision",
+   "data": "{\"decision\": \"APPROVED\", \"reason\": \"All checks passed: duplicates (D1), bank (D2), 3-way match (D3) and data quality (D4). Work completed automatically: D4.1, D4.6.\", \"failed\": []}"
+  },
+  {
+   "event": "resolved",
+   "data": "{\"decision\": \"APPROVED\", \"payments\": [\"PAY-00001\"], \"notifications\": [], \"tasks\": []}"
+  }
+ ],
+ "notifications": [],
+ "tasks": [],
+ "wall_s": 15.23
+}

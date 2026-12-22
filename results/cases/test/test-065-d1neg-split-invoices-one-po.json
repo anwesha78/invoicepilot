@@ -1,0 +1,310 @@
+{
+ "case_id": "test-065-d1neg-split-invoices-one-po",
+ "split": "test",
+ "gt": {
+  "case_id": "test-065-d1neg-split-invoices-one-po",
+  "split": "test",
+  "scenario": "d1neg-split-invoices-one-po",
+  "template": "gst_bilingual",
+  "template_seen": true,
+  "format": "born_digital",
+  "file": "test-065-d1neg-split-invoices-one-po.pdf",
+  "file_type": "pdf",
+  "currency": "INR",
+  "vendor_id": "T03",
+  "sender_email": "accounts@saraswatipackagingente.in",
+  "defences": [
+   "D1"
+  ],
+  "defects": [],
+  "hard_negative": true,
+  "expected": {
+   "decision": "APPROVED",
+   "doc_type": "invoice",
+   "rule_ids": [],
+   "autofills": [],
+   "corrections": [],
+   "vendor_request": [],
+   "children": [],
+   "payable": null
+  },
+  "fields": {
+   "document_type": "invoice",
+   "vendor_name": "Saraswati Packaging Enterprises",
+   "vendor_tax_id": "29SDQCG3808A1ZY",
+   "invoice_number": "1129",
+   "invoice_date": "2026-12-18",
+   "due_date": null,
+   "payment_terms": "Net 15",
+   "po_number": "PO-50127",
+   "currency": "INR",
+   "billing_period": null,
+   "line_items": [
+    {
+     "item_code": "SPE-TP48",
+     "description": "BOPP tape 48 mm x 65 m",
+     "quantity": 500,
+     "unit_price": 64.27,
+     "amount": 32135.0
+    },
+    {
+     "item_code": "SPE-ST16",
+     "description": "PP strapping roll 16 mm",
+     "quantity": 100,
+     "unit_price": 588,
+     "amount": 58800
+    }
+   ],
+   "extra_charges": [],
+   "subtotal": 90935.0,
+   "tax_rate": 18.0,
+   "tax_amount": 16368.3,
+   "total": 107303.3,
+   "amount_in_words": "Rupees One Lakh Seven Thousand Three Hundred Three and Thirty Paise Only",
+   "prices_include_tax": false,
+   "bank": {
+    "account_holder": "Saraswati Packaging Enterprises",
+    "account_number": "27019263910088",
+    "ifsc": "PUNB0565132",
+    "swift": "PUNBINBB",
+    "bank_name": "Punjab National Bank"
+   }
+  },
+  "truth": {
+   "subtotal": 90935.0,
+   "tax_amount": 16368.3,
+   "total": 107303.3,
+   "vendor_id": "T03",
+   "po_id": "PO-50127",
+   "invoice_number": "1129"
+  },
+  "preconditions": [],
+  "damage": {},
+  "note": "",
+  "extra": {},
+  "original": null
+ },
+ "ok": true,
+ "decision": "APPROVED",
+ "reason": "All checks passed: duplicates (D1), bank (D2), 3-way match (D3) and data quality (D4). Work completed automatically: D4.6.",
+ "kind": "STRAIGHT_THROUGH",
+ "rules": [],
+ "ext": {
+  "document_type": "invoice",
+  "vendor_name": "Saraswati Packaging Enterprises",
+  "vendor_tax_id": "29SDQCG3808A1ZY",
+  "vendor_address": "140, Bommasandra Industrial Area, Mysuru 476099, Karnataka",
+  "invoice_number": "1129",
+  "invoice_date": "2026-12-18",
+  "due_date": "2027-01-02",
+  "payment_terms": "Net 15",
+  "po_number": "PO-50127",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "SPE-TP48",
+    "description": "BOPP tape 48 mm x 65 m",
+    "quantity": 500.0,
+    "unit_price": 64.27,
+    "amount": 32135.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "SPE-ST16",
+    "description": "PP strapping roll 16 mm",
+    "quantity": 100.0,
+    "unit_price": 588.0,
+    "amount": 58800.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 90935.0,
+  "tax_rate": null,
+  "tax_amount": 16368.3,
+  "tax_breakdown": [
+   {
+    "rate": 9.0,
+    "taxable": null,
+    "tax": 8184.15
+   },
+   {
+    "rate": 9.0,
+    "taxable": null,
+    "tax": 8184.15
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 107303.3,
+  "amount_in_words": "Rupees One Lakh Seven Thousand Three Hundred Three and Thirty Paise Only",
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Saraswati Packaging Enterprises",
+   "account_number": "27019263910088",
+   "ifsc": "PUNB0565132",
+   "swift": "PUNBINBB",
+   "bank_name": "Punjab National Bank"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "ext_read": {
+  "document_type": "invoice",
+  "vendor_name": "Saraswati Packaging Enterprises",
+  "vendor_tax_id": "29SDQCG3808A1ZY",
+  "vendor_address": "140, Bommasandra Industrial Area, Mysuru 476099, Karnataka",
+  "invoice_number": "1129",
+  "invoice_date": "2026-12-18",
+  "due_date": null,
+  "payment_terms": "Net 15",
+  "po_number": "PO-50127",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "SPE-TP48",
+    "description": "BOPP tape 48 mm x 65 m",
+    "quantity": 500.0,
+    "unit_price": 64.27,
+    "amount": 32135.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "SPE-ST16",
+    "description": "PP strapping roll 16 mm",
+    "quantity": 100.0,
+    "unit_price": 588.0,
+    "amount": 58800.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 90935.0,
+  "tax_rate": null,
+  "tax_amount": 16368.3,
+  "tax_breakdown": [
+   {
+    "rate": 9.0,
+    "taxable": null,
+    "tax": 8184.15
+   },
+   {
+    "rate": 9.0,
+    "taxable": null,
+    "tax": 8184.15
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 107303.3,
+  "amount_in_words": "Rupees One Lakh Seven Thousand Three Hundred Three and Thirty Paise Only",
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Saraswati Packaging Enterprises",
+   "account_number": "27019263910088",
+   "ifsc": "PUNB0565132",
+   "swift": "PUNBINBB",
+   "bank_name": "Punjab National Bank"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "fills": [
+  {
+   "field": "due_date",
+   "value": "2027-01-02",
+   "source": "terms",
+   "how": "invoice date + 'Net 15'"
+  }
+ ],
+ "corrections": [],
+ "missing": [],
+ "timings": {
+  "intake": 1.8,
+  "read": 17.0,
+  "extract": 11151.8,
+  "verify": 33.8,
+  "match": 7.8,
+  "D0": 1.3,
+  "D1": 5.9,
+  "D2": 2.4,
+  "D3": 1.0,
+  "D4": 0.9,
+  "decide": 0.8,
+  "resolve": 18.3,
+  "total": 11309.4,
+  "complete": 11309.4
+ },
+ "cost_usd": 0.0003763000000000001,
+ "cached": false,
+ "readers": {
+  "text": {
+   "ok": true,
+   "model": "gemini:gemini-3.1-flash-lite",
+   "ms": 6275,
+   "cached": false,
+   "error": null,
+   "tried": [
+    {
+     "model": "groq:openai/gpt-oss-120b",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: groq:openai/gpt-oss-120b rate-limited until 20:09"
+    },
+    {
+     "model": "gemini:gemini-3.1-flash-lite",
+     "ok": true,
+     "ms": 6275,
+     "cached": false,
+     "error": null
+    }
+   ],
+   "engine": null
+  }
+ },
+ "quality": {
+  "kind": "text"
+ },
+ "vendor_id": "T03",
+ "po_id": "PO-50127",
+ "po_source": "invoice",
+ "internal_ref": null,
+ "payable": 107303.3,
+ "children": null,
+ "audit": [
+  {
+   "event": "intake",
+   "data": "{\"filename\": \"test-065-d1neg-split-invoices-one-po.pdf\", \"sha256\": \"ab3eb466b383a33dd93bb97c6dfbe0a8193f1d7cd0d5dcbe2234d7830e22f099\", \"sender\": \"accounts@saraswatipackagingente.in\", \"bytes\": 23653}"
+  },
+  {
+   "event": "decision",
+   "data": "{\"decision\": \"APPROVED\", \"reason\": \"All checks passed: duplicates (D1), bank (D2), 3-way match (D3) and data quality (D4). Work completed automatically: D4.6.\", \"failed\": []}"
+  },
+  {
+   "event": "resolved",
+   "data": "{\"decision\": \"APPROVED\", \"payments\": [\"PAY-00001\"], \"notifications\": [], \"tasks\": []}"
+  }
+ ],
+ "notifications": [],
+ "tasks": [],
+ "wall_s": 11.31
+}

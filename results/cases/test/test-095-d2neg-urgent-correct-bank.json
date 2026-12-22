@@ -1,0 +1,317 @@
+{
+ "case_id": "test-095-d2neg-urgent-correct-bank",
+ "split": "test",
+ "gt": {
+  "case_id": "test-095-d2neg-urgent-correct-bank",
+  "split": "test",
+  "scenario": "d2neg-urgent-correct-bank",
+  "template": "freelancer",
+  "template_seen": false,
+  "format": "born_digital",
+  "file": "test-095-d2neg-urgent-correct-bank.pdf",
+  "file_type": "pdf",
+  "currency": "INR",
+  "vendor_id": "TF1",
+  "sender_email": "accounts@mirakulkarnidesignstud.in",
+  "defences": [
+   "D2"
+  ],
+  "defects": [],
+  "hard_negative": true,
+  "expected": {
+   "decision": "APPROVED",
+   "doc_type": "invoice",
+   "rule_ids": [],
+   "autofills": [],
+   "corrections": [],
+   "vendor_request": [],
+   "children": [],
+   "payable": null
+  },
+  "fields": {
+   "document_type": "invoice",
+   "vendor_name": "Mira Kulkarni Design Studio",
+   "vendor_tax_id": "08MPCCA1341Y1ZY",
+   "invoice_number": "1627",
+   "invoice_date": "2026-12-16",
+   "due_date": null,
+   "payment_terms": "Net 45",
+   "po_number": "PO-50180",
+   "currency": "INR",
+   "billing_period": null,
+   "line_items": [
+    {
+     "item_code": "MKD-AMCM",
+     "description": "IT support AMC - monthly fee (50 seats)",
+     "quantity": 5.0,
+     "unit_price": 72451,
+     "amount": 362255.0
+    },
+    {
+     "item_code": "MKD-LAPR",
+     "description": "Laptop refurbishment service",
+     "quantity": 8.0,
+     "unit_price": 3344,
+     "amount": 26752.0
+    }
+   ],
+   "extra_charges": [],
+   "subtotal": 389007.0,
+   "tax_rate": 18.0,
+   "tax_amount": 70021.26,
+   "total": 459028.26,
+   "amount_in_words": null,
+   "prices_include_tax": false,
+   "bank": {
+    "account_holder": "Mira Kulkarni Design Studio",
+    "account_number": "73077560557415",
+    "ifsc": "ICIC0810205",
+    "swift": "ICICINBB",
+    "bank_name": "ICICI Bank"
+   }
+  },
+  "truth": {
+   "subtotal": 389007.0,
+   "tax_amount": 70021.26,
+   "total": 459028.26,
+   "vendor_id": "TF1",
+   "po_id": "PO-50180",
+   "invoice_number": "1627"
+  },
+  "preconditions": [],
+  "damage": {},
+  "note": "",
+  "extra": {},
+  "original": null
+ },
+ "ok": true,
+ "decision": "APPROVED",
+ "reason": "All checks passed: duplicates (D1), bank (D2), 3-way match (D3) and data quality (D4). Work completed automatically: D4.6. Signals noted (not blocking): D2.5 Pressure wording found: urgent, immediately (signal only).",
+ "kind": "STRAIGHT_THROUGH",
+ "rules": [
+  {
+   "rule_id": "D2.5",
+   "defence": "D2",
+   "name": "Pressure language",
+   "passed": false,
+   "severity": "signal",
+   "message": "Pressure wording found: urgent, immediately (signal only).",
+   "evidence": {
+    "phrases": [
+     "urgent",
+     "immediately"
+    ]
+   },
+   "weight": 0.2,
+   "na": false
+  }
+ ],
+ "ext": {
+  "document_type": "invoice",
+  "vendor_name": "Mira Kulkarni Design Studio",
+  "vendor_tax_id": "08MPCCA1341Y1ZY",
+  "vendor_address": "163, Mancheswar Industrial Estate, Udaipur 756119, Rajasthan",
+  "invoice_number": "1627",
+  "invoice_date": "2026-12-16",
+  "due_date": "2027-01-30",
+  "payment_terms": "Net 45",
+  "po_number": "PO-50180",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": null,
+    "description": "IT support AMC - monthly fee (50 seats)",
+    "quantity": 5.0,
+    "unit_price": 72451.0,
+    "amount": 362255.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": null,
+    "description": "Laptop refurbishment service",
+    "quantity": 8.0,
+    "unit_price": 3344.0,
+    "amount": 26752.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 389007.0,
+  "tax_rate": 18.0,
+  "tax_amount": 70021.26,
+  "tax_breakdown": [
+   {
+    "rate": 18.0,
+    "taxable": 389007.0,
+    "tax": 70021.26
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 459028.26,
+  "amount_in_words": null,
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Mira Kulkarni Design Studio",
+   "account_number": "73077560557415",
+   "ifsc": "ICIC0810205",
+   "swift": "ICICINBB",
+   "bank_name": "ICICI Bank"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "ext_read": {
+  "document_type": "invoice",
+  "vendor_name": "Mira Kulkarni Design Studio",
+  "vendor_tax_id": "08MPCCA1341Y1ZY",
+  "vendor_address": "163, Mancheswar Industrial Estate, Udaipur 756119, Rajasthan",
+  "invoice_number": "1627",
+  "invoice_date": "2026-12-16",
+  "due_date": null,
+  "payment_terms": "Net 45",
+  "po_number": "PO-50180",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": null,
+    "description": "IT support AMC - monthly fee (50 seats)",
+    "quantity": 5.0,
+    "unit_price": 72451.0,
+    "amount": 362255.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": null,
+    "description": "Laptop refurbishment service",
+    "quantity": 8.0,
+    "unit_price": 3344.0,
+    "amount": 26752.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 389007.0,
+  "tax_rate": 18.0,
+  "tax_amount": 70021.26,
+  "tax_breakdown": [
+   {
+    "rate": 18.0,
+    "taxable": 389007.0,
+    "tax": 70021.26
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 459028.26,
+  "amount_in_words": null,
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Mira Kulkarni Design Studio",
+   "account_number": "73077560557415",
+   "ifsc": "ICIC0810205",
+   "swift": "ICICINBB",
+   "bank_name": "ICICI Bank"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "fills": [
+  {
+   "field": "due_date",
+   "value": "2027-01-30",
+   "source": "terms",
+   "how": "invoice date + 'Net 45'"
+  }
+ ],
+ "corrections": [],
+ "missing": [],
+ "timings": {
+  "intake": 0.9,
+  "read": 19.8,
+  "extract": 6348.9,
+  "verify": 13.4,
+  "match": 7.3,
+  "D0": 1.0,
+  "D1": 6.9,
+  "D2": 2.3,
+  "D3": 0.9,
+  "D4": 1.0,
+  "decide": 1.1,
+  "resolve": 13.9,
+  "total": 6468.5,
+  "complete": 6468.5
+ },
+ "cost_usd": 0.00037440000000000005,
+ "cached": false,
+ "readers": {
+  "text": {
+   "ok": true,
+   "model": "gemini:gemini-3.1-flash-lite",
+   "ms": 2210,
+   "cached": false,
+   "error": null,
+   "tried": [
+    {
+     "model": "groq:openai/gpt-oss-120b",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: groq:openai/gpt-oss-120b rate-limited until 20:09"
+    },
+    {
+     "model": "gemini:gemini-3.1-flash-lite",
+     "ok": true,
+     "ms": 2210,
+     "cached": false,
+     "error": null
+    }
+   ],
+   "engine": null
+  }
+ },
+ "quality": {
+  "kind": "text"
+ },
+ "vendor_id": "TF1",
+ "po_id": "PO-50180",
+ "po_source": "invoice",
+ "internal_ref": null,
+ "payable": 459028.26,
+ "children": null,
+ "audit": [
+  {
+   "event": "intake",
+   "data": "{\"filename\": \"test-095-d2neg-urgent-correct-bank.pdf\", \"sha256\": \"1c1d634bc7a86be909567f6248c05cdd0ffe4d00c7660a27632be103cbcb05e3\", \"sender\": \"accounts@mirakulkarnidesignstud.in\", \"bytes\": 2976}"
+  },
+  {
+   "event": "decision",
+   "data": "{\"decision\": \"APPROVED\", \"reason\": \"All checks passed: duplicates (D1), bank (D2), 3-way match (D3) and data quality (D4). Work completed automatically: D4.6. Signals noted (not blocking): D2.5 Pressure wording found: urgent, immediately (signal only).\", \"failed\": [\"D2.5\"]}"
+  },
+  {
+   "event": "resolved",
+   "data": "{\"decision\": \"APPROVED\", \"payments\": [\"PAY-00001\"], \"notifications\": [], \"tasks\": []}"
+  }
+ ],
+ "notifications": [],
+ "tasks": [],
+ "wall_s": 6.47
+}

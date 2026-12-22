@@ -1,0 +1,391 @@
+{
+ "case_id": "test-178-5a-missing-bank",
+ "split": "test",
+ "gt": {
+  "case_id": "test-178-5a-missing-bank",
+  "split": "test",
+  "scenario": "5a-missing-bank",
+  "template": "minimal",
+  "template_seen": true,
+  "format": "png",
+  "file": "test-178-5a-missing-bank.png",
+  "file_type": "png",
+  "currency": "INR",
+  "vendor_id": "T10",
+  "sender_email": "accounts@meghdootvalves.co.in",
+  "defences": [
+   "D4"
+  ],
+  "defects": [
+   "5a"
+  ],
+  "hard_negative": false,
+  "expected": {
+   "decision": "APPROVED",
+   "doc_type": "invoice",
+   "rule_ids": [
+    "D4.6"
+   ],
+   "autofills": [
+    {
+     "field": "bank.account_number",
+     "source": "vendor_master"
+    }
+   ],
+   "corrections": [],
+   "vendor_request": [],
+   "children": [],
+   "payable": null
+  },
+  "fields": {
+   "document_type": "invoice",
+   "vendor_name": "Meghdoot Valves Private Limited",
+   "vendor_tax_id": "08MJSCU4565C1Z3",
+   "invoice_number": "MVP-1458",
+   "invoice_date": "2026-12-19",
+   "due_date": null,
+   "payment_terms": "Net 45",
+   "po_number": "PO-50349",
+   "currency": "INR",
+   "billing_period": null,
+   "line_items": [
+    {
+     "item_code": "MVP-FLG50",
+     "description": "Weld-neck flange DN50 PN16",
+     "quantity": 25.0,
+     "unit_price": 3934,
+     "amount": 98350.0
+    },
+    {
+     "item_code": "MVP-VLV25",
+     "description": "Stainless ball valve DN25",
+     "quantity": 12.0,
+     "unit_price": 6685,
+     "amount": 80220.0
+    },
+    {
+     "item_code": "MVP-CHK40",
+     "description": "Check valve DN40 PN16",
+     "quantity": 8.0,
+     "unit_price": 9444,
+     "amount": 75552.0
+    }
+   ],
+   "extra_charges": [],
+   "subtotal": 254122.0,
+   "tax_rate": 18.0,
+   "tax_amount": 45741.96,
+   "total": 299863.96,
+   "amount_in_words": null,
+   "prices_include_tax": false,
+   "bank": {
+    "account_holder": null,
+    "account_number": null,
+    "ifsc": null,
+    "swift": null,
+    "bank_name": null
+   }
+  },
+  "truth": {
+   "subtotal": 254122.0,
+   "tax_amount": 45741.96,
+   "total": 299863.96,
+   "vendor_id": "T10",
+   "po_id": "PO-50349",
+   "invoice_number": "MVP-1458"
+  },
+  "preconditions": [],
+  "damage": {},
+  "note": "",
+  "extra": {},
+  "original": null
+ },
+ "ok": true,
+ "decision": "APPROVED",
+ "reason": "All checks passed: duplicates (D1), bank (D2), 3-way match (D3) and data quality (D4). Work completed automatically: D4.6. Signals noted (not blocking): D2.6 amount z-score 7.8 vs vendor history.",
+ "kind": "STRAIGHT_THROUGH",
+ "rules": [
+  {
+   "rule_id": "D2.6",
+   "defence": "D2",
+   "name": "Behaviour",
+   "passed": false,
+   "severity": "signal",
+   "message": "amount z-score 7.8 vs vendor history.",
+   "evidence": {
+    "z_score": 7.8,
+    "history": 10,
+    "signals": [
+     "amount z-score 7.8 vs vendor history"
+    ],
+    "verified_change": false
+   },
+   "weight": 0.15,
+   "na": false
+  }
+ ],
+ "ext": {
+  "document_type": "invoice",
+  "vendor_name": "MEGHDOOT VALVES PRIVATE LIMITED",
+  "vendor_tax_id": "08MJSCU4565C1231",
+  "vendor_address": "33, Taratala Industrial Area, Udaipur 360614, Rajasthan",
+  "invoice_number": "MVP-1458",
+  "invoice_date": "2026-12-19",
+  "due_date": "2027-02-02",
+  "payment_terms": "Net 45.",
+  "po_number": "PO-50349",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "MVP-FLG50",
+    "description": "Weld-neck flange DN50 PN16",
+    "quantity": 25.0,
+    "unit_price": 3934.0,
+    "amount": 98350.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "MVP-VLV25",
+    "description": "Stainless I ball valve DN25 AP",
+    "quantity": 12.0,
+    "unit_price": 6685.0,
+    "amount": 80220.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "MVP-CHK40",
+    "description": "Checki valve DN40 PN16",
+    "quantity": 8.0,
+    "unit_price": 9444.0,
+    "amount": 75552.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 254122.0,
+  "tax_rate": 18.0,
+  "tax_amount": 45741.96,
+  "tax_breakdown": [],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 299863.96,
+  "amount_in_words": null,
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Meghdoot Valves Private Limited",
+   "account_number": "62691154269214",
+   "ifsc": "HDFC0151397",
+   "swift": "HDFCINBB",
+   "bank_name": "HDFC Bank"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "ext_read": {
+  "document_type": "invoice",
+  "vendor_name": "MEGHDOOT VALVES PRIVATE LIMITED",
+  "vendor_tax_id": "08MJSCU4565C1231",
+  "vendor_address": "33, Taratala Industrial Area, Udaipur 360614, Rajasthan",
+  "invoice_number": "MVP-1458",
+  "invoice_date": "2026-12-19",
+  "due_date": null,
+  "payment_terms": "Net 45.",
+  "po_number": "PO-50349",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "MVP-FLG50",
+    "description": "Weld-neck flange DN50 PN16",
+    "quantity": 25.0,
+    "unit_price": 3934.0,
+    "amount": 98350.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "MVP-VLV25",
+    "description": "Stainless I ball valve DN25 AP",
+    "quantity": 12.0,
+    "unit_price": 6685.0,
+    "amount": 80220.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "MVP-CHK40",
+    "description": "Checki valve DN40 PN16",
+    "quantity": 8.0,
+    "unit_price": 9444.0,
+    "amount": 75552.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 254122.0,
+  "tax_rate": 18.0,
+  "tax_amount": 45741.96,
+  "tax_breakdown": [],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 299863.96,
+  "amount_in_words": null,
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": null,
+   "account_number": null,
+   "ifsc": null,
+   "swift": null,
+   "bank_name": null
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "fills": [
+  {
+   "field": "bank.account_number",
+   "value": "62691154269214",
+   "source": "vendor_master",
+   "how": "no bank details printed; verified master account"
+  },
+  {
+   "field": "due_date",
+   "value": "2027-02-02",
+   "source": "terms",
+   "how": "invoice date + 'Net 45.'"
+  }
+ ],
+ "corrections": [],
+ "missing": [],
+ "timings": {
+  "intake": 0.8,
+  "read": 6627.0,
+  "extract": 181289.5,
+  "verify": 14.0,
+  "match": 8.3,
+  "D0": 1.2,
+  "D1": 6.8,
+  "D2": 3.0,
+  "D3": 1.2,
+  "D4": 1.4,
+  "decide": 1.3,
+  "resolve": 25.1,
+  "total": 188038.5,
+  "complete": 188038.5
+ },
+ "cost_usd": 0.00262947,
+ "cached": false,
+ "readers": {
+  "ocr": {
+   "ok": true,
+   "model": "gemini:gemini-3.1-flash-lite",
+   "ms": 8409,
+   "cached": false,
+   "error": null,
+   "tried": [
+    {
+     "model": "groq:openai/gpt-oss-120b",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: groq:openai/gpt-oss-120b rate-limited until 20:09"
+    },
+    {
+     "model": "gemini:gemini-3.1-flash-lite",
+     "ok": true,
+     "ms": 8409,
+     "cached": false,
+     "error": null
+    }
+   ],
+   "engine": "doctr"
+  },
+  "vision": {
+   "ok": true,
+   "model": "groq:qwen/qwen3.8-27b",
+   "ms": 79245,
+   "cached": false,
+   "error": null,
+   "tried": [
+    {
+     "model": "gemini:gemini-3.5-flash",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: gemini:gemini-3.5-flash rate-limited until 20:29"
+    },
+    {
+     "model": "gemini:gemini-3.1-flash-lite",
+     "ok": false,
+     "ms": 49375,
+     "cached": false,
+     "error": "InstructorRetryException: The write operation timed out"
+    },
+    {
+     "model": "gemini:gemini-3.5-flash-lite",
+     "ok": false,
+     "ms": 49707,
+     "cached": false,
+     "error": "InstructorRetryException: The write operation timed out"
+    },
+    {
+     "model": "groq:qwen/qwen3.8-27b",
+     "ok": true,
+     "ms": 79245,
+     "cached": false,
+     "error": null
+    }
+   ],
+   "engine": null
+  }
+ },
+ "quality": {
+  "kind": "scan",
+  "rotation": 0,
+  "skew": 0.2,
+  "perspective": false,
+  "blur": 311.8,
+  "usable": true,
+  "pages": 1,
+  "ocr_engine": "doctr",
+  "ocr_conf": 0.953
+ },
+ "vendor_id": "T10",
+ "po_id": "PO-50349",
+ "po_source": "invoice",
+ "internal_ref": null,
+ "payable": 299863.96,
+ "children": null,
+ "audit": [
+  {
+   "event": "intake",
+   "data": "{\"filename\": \"test-178-5a-missing-bank.png\", \"sha256\": \"7612481b08991335caa26e17591aed12df22328ebc117a981e27bdedd39dac15\", \"sender\": \"accounts@meghdootvalves.co.in\", \"bytes\": 5377893}"
+  },
+  {
+   "event": "decision",
+   "data": "{\"decision\": \"APPROVED\", \"reason\": \"All checks passed: duplicates (D1), bank (D2), 3-way match (D3) and data quality (D4). Work completed automatically: D4.6. Signals noted (not blocking): D2.6 amount z-score 7.8 vs vendor history.\", \"failed\": [\"D2.6\"]}"
+  },
+  {
+   "event": "resolved",
+   "data": "{\"decision\": \"APPROVED\", \"payments\": [\"PAY-00001\"], \"notifications\": [], \"tasks\": []}"
+  }
+ ],
+ "notifications": [],
+ "tasks": [],
+ "wall_s": 188.05
+}

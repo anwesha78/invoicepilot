@@ -1,0 +1,420 @@
+{
+ "case_id": "test-083-d2-pressure-plus-change",
+ "split": "test",
+ "gt": {
+  "case_id": "test-083-d2-pressure-plus-change",
+  "split": "test",
+  "scenario": "d2-pressure-plus-change",
+  "template": "freelancer",
+  "template_seen": false,
+  "format": "born_digital",
+  "file": "test-083-d2-pressure-plus-change.pdf",
+  "file_type": "pdf",
+  "currency": "INR",
+  "vendor_id": "TF2",
+  "sender_email": "accounts@arnavsethidesignstudio.in",
+  "defences": [
+   "D2"
+  ],
+  "defects": [],
+  "hard_negative": false,
+  "expected": {
+   "decision": "HOLD",
+   "doc_type": "invoice",
+   "rule_ids": [
+    "D2.1",
+    "D2.5"
+   ],
+   "autofills": [],
+   "corrections": [],
+   "vendor_request": [],
+   "children": [],
+   "payable": null
+  },
+  "fields": {
+   "document_type": "invoice",
+   "vendor_name": "Arnav Sethi Design Studio",
+   "vendor_tax_id": "32AJVCL1745T1Z3",
+   "invoice_number": "ASD-1806",
+   "invoice_date": "2026-12-17",
+   "due_date": null,
+   "payment_terms": "Net 15",
+   "po_number": "PO-50154",
+   "currency": "INR",
+   "billing_period": null,
+   "line_items": [
+    {
+     "item_code": "ASD-AMCM",
+     "description": "IT support AMC - monthly fee (50 seats)",
+     "quantity": 5.0,
+     "unit_price": 63370,
+     "amount": 316850.0
+    },
+    {
+     "item_code": "ASD-NETA",
+     "description": "Network audit (per site)",
+     "quantity": 3.0,
+     "unit_price": 29761,
+     "amount": 89283.0
+    },
+    {
+     "item_code": "ASD-LAPR",
+     "description": "Laptop refurbishment service",
+     "quantity": 20.0,
+     "unit_price": 3512,
+     "amount": 70240.0
+    }
+   ],
+   "extra_charges": [],
+   "subtotal": 476373.0,
+   "tax_rate": 18.0,
+   "tax_amount": 85747.14,
+   "total": 562120.14,
+   "amount_in_words": null,
+   "prices_include_tax": false,
+   "bank": {
+    "account_holder": "Arnav Sethi Design Studio",
+    "account_number": "9625360658955",
+    "ifsc": "IDFB0994574",
+    "swift": "AXISINBB",
+    "bank_name": "IDFC First Bank"
+   }
+  },
+  "truth": {
+   "subtotal": 476373.0,
+   "tax_amount": 85747.14,
+   "total": 562120.14,
+   "vendor_id": "TF2",
+   "po_id": "PO-50154",
+   "invoice_number": "ASD-1806"
+  },
+  "preconditions": [],
+  "damage": {},
+  "note": "",
+  "extra": {},
+  "original": null
+ },
+ "ok": true,
+ "decision": "HOLD",
+ "reason": "Payment FROZEN: D2.1 Invoice account xxxxxxxxx8955 differs from verified master account xxxxxxxxxx1954. Payment frozen.; D2.2 IFSC IDFB0994574 != master UTIB0209080; bank 'IDFC First Bank' != master 'Axis Bank'.",
+ "kind": "FREEZE",
+ "rules": [
+  {
+   "rule_id": "D2.1",
+   "defence": "D2",
+   "name": "Account vs master",
+   "passed": false,
+   "severity": "freeze",
+   "message": "Invoice account xxxxxxxxx8955 differs from verified master account xxxxxxxxxx1954. Payment frozen.",
+   "evidence": {
+    "invoice": "xxxxxxxxx8955",
+    "master": "xxxxxxxxxx1954",
+    "invoice_full": "9625360658955"
+   },
+   "weight": 0.0,
+   "na": false
+  },
+  {
+   "rule_id": "D2.2",
+   "defence": "D2",
+   "name": "Routing / bank / country",
+   "passed": false,
+   "severity": "freeze",
+   "message": "IFSC IDFB0994574 != master UTIB0209080; bank 'IDFC First Bank' != master 'Axis Bank'.",
+   "evidence": {
+    "issues": [
+     "IFSC IDFB0994574 != master UTIB0209080",
+     "bank 'IDFC First Bank' != master 'Axis Bank'"
+    ]
+   },
+   "weight": 0.0,
+   "na": false
+  },
+  {
+   "rule_id": "D2.5",
+   "defence": "D2",
+   "name": "Pressure language",
+   "passed": false,
+   "severity": "signal",
+   "message": "Pressure wording found: urgent (signal only).",
+   "evidence": {
+    "phrases": [
+     "urgent"
+    ]
+   },
+   "weight": 0.2,
+   "na": false
+  },
+  {
+   "rule_id": "D2.6",
+   "defence": "D2",
+   "name": "Behaviour",
+   "passed": false,
+   "severity": "signal",
+   "message": "first payment to this account; amount z-score 23.5 vs vendor history.",
+   "evidence": {
+    "z_score": 23.47,
+    "history": 10,
+    "signals": [
+     "first payment to this account",
+     "amount z-score 23.5 vs vendor history"
+    ],
+    "verified_change": false
+   },
+   "weight": 0.44999999999999996,
+   "na": false
+  }
+ ],
+ "ext": {
+  "document_type": "invoice",
+  "vendor_name": "Arnav Sethi Design Studio",
+  "vendor_tax_id": "32AJVCL1745T1Z3",
+  "vendor_address": "17, Sitapura Industrial Area, Thrissur 135694, Kerala",
+  "invoice_number": "ASD-1806",
+  "invoice_date": "2026-12-17",
+  "due_date": "2027-01-01",
+  "payment_terms": "Net 15",
+  "po_number": "PO-50154",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": null,
+    "description": "IT support AMC - monthly fee (50 seats)",
+    "quantity": 5.0,
+    "unit_price": 63370.0,
+    "amount": 316850.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": null,
+    "description": "Network audit (per site)",
+    "quantity": 3.0,
+    "unit_price": 29761.0,
+    "amount": 89283.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": null,
+    "description": "Laptop refurbishment service",
+    "quantity": 20.0,
+    "unit_price": 3512.0,
+    "amount": 70240.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 476373.0,
+  "tax_rate": 18.0,
+  "tax_amount": 85747.14,
+  "tax_breakdown": [
+   {
+    "rate": 18.0,
+    "taxable": 476373.0,
+    "tax": 85747.14
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 562120.14,
+  "amount_in_words": null,
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Arnav Sethi Design Studio",
+   "account_number": "9625360658955",
+   "ifsc": "IDFB0994574",
+   "swift": "AXISINBB",
+   "bank_name": "IDFC First Bank"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "ext_read": {
+  "document_type": "invoice",
+  "vendor_name": "Arnav Sethi Design Studio",
+  "vendor_tax_id": "32AJVCL1745T1Z3",
+  "vendor_address": "17, Sitapura Industrial Area, Thrissur 135694, Kerala",
+  "invoice_number": "ASD-1806",
+  "invoice_date": "2026-12-17",
+  "due_date": null,
+  "payment_terms": "Net 15",
+  "po_number": "PO-50154",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": null,
+    "description": "IT support AMC - monthly fee (50 seats)",
+    "quantity": 5.0,
+    "unit_price": 63370.0,
+    "amount": 316850.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": null,
+    "description": "Network audit (per site)",
+    "quantity": 3.0,
+    "unit_price": 29761.0,
+    "amount": 89283.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": null,
+    "description": "Laptop refurbishment service",
+    "quantity": 20.0,
+    "unit_price": 3512.0,
+    "amount": 70240.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 476373.0,
+  "tax_rate": 18.0,
+  "tax_amount": 85747.14,
+  "tax_breakdown": [
+   {
+    "rate": 18.0,
+    "taxable": 476373.0,
+    "tax": 85747.14
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 562120.14,
+  "amount_in_words": null,
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Arnav Sethi Design Studio",
+   "account_number": "9625360658955",
+   "ifsc": "IDFB0994574",
+   "swift": "AXISINBB",
+   "bank_name": "IDFC First Bank"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "fills": [
+  {
+   "field": "due_date",
+   "value": "2027-01-01",
+   "source": "terms",
+   "how": "invoice date + 'Net 15'"
+  }
+ ],
+ "corrections": [],
+ "missing": [],
+ "timings": {
+  "intake": 1.3,
+  "read": 42.5,
+  "extract": 5740.3,
+  "verify": 29.4,
+  "match": 9.3,
+  "D0": 1.3,
+  "D1": 6.9,
+  "D2": 2.7,
+  "D3": 1.2,
+  "D4": 1.0,
+  "decide": 1.0,
+  "resolve": 18.5,
+  "total": 5909.0,
+  "complete": 5909.0
+ },
+ "cost_usd": 0.0003882,
+ "cached": false,
+ "readers": {
+  "text": {
+   "ok": true,
+   "model": "gemini:gemini-3.1-flash-lite",
+   "ms": 3867,
+   "cached": false,
+   "error": null,
+   "tried": [
+    {
+     "model": "groq:openai/gpt-oss-120b",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: groq:openai/gpt-oss-120b rate-limited until 20:09"
+    },
+    {
+     "model": "gemini:gemini-3.1-flash-lite",
+     "ok": true,
+     "ms": 3867,
+     "cached": false,
+     "error": null
+    }
+   ],
+   "engine": null
+  }
+ },
+ "quality": {
+  "kind": "text"
+ },
+ "vendor_id": "TF2",
+ "po_id": "PO-50154",
+ "po_source": "invoice",
+ "internal_ref": null,
+ "payable": 562120.14,
+ "children": null,
+ "audit": [
+  {
+   "event": "intake",
+   "data": "{\"filename\": \"test-083-d2-pressure-plus-change.pdf\", \"sha256\": \"51e83f3c3adec3d5c3678b27ade060d925dcebba54bc9c3e64e8ea0143b20042\", \"sender\": \"accounts@arnavsethidesignstudio.in\", \"bytes\": 3079}"
+  },
+  {
+   "event": "decision",
+   "data": "{\"decision\": \"HOLD\", \"reason\": \"Payment FROZEN: D2.1 Invoice account xxxxxxxxx8955 differs from verified master account xxxxxxxxxx1954. Payment frozen.; D2.2 IFSC IDFB0994574 != master UTIB0209080; bank 'IDFC First Bank' != master 'Axis Bank'.\", \"failed\": [\"D2.1\", \"D2.2\", \"D2.5\", \"D2.6\"]}"
+  },
+  {
+   "event": "resolved",
+   "data": "{\"decision\": \"HOLD\", \"payments\": [\"PAY-00001\"], \"notifications\": [\"N-00001\", \"N-00002\", \"N-00003\"], \"tasks\": [\"T-00001\"]}"
+  }
+ ],
+ "notifications": [
+  {
+   "kind": "fraud_alert",
+   "to_role": "finance_controller",
+   "to_email": "meowyadav2+controller@gmail.com",
+   "subject": "URGENT: payment frozen, bank details mismatch - Arnav Sethi Design Studio ASD-1806",
+   "status": "logged"
+  },
+  {
+   "kind": "vendor_bank_verification",
+   "to_role": "vendor",
+   "to_email": "meowyadav2+vendor.tf2@gmail.com",
+   "subject": "Please confirm your bank details - invoice ASD-1806",
+   "status": "logged"
+  },
+  {
+   "kind": "po_owner_fraud_notice",
+   "to_role": "po_owner",
+   "to_email": "meowyadav2+po.arjun@gmail.com",
+   "subject": "FYI: payment on PO PO-50154 frozen",
+   "status": "logged"
+  }
+ ],
+ "tasks": [
+  {
+   "type": "callback",
+   "title": "Call Arnav Sethi Design Studio on the registered number to verify bank details",
+   "assignee_role": "finance_controller"
+  }
+ ],
+ "wall_s": 5.91
+}

@@ -1,0 +1,331 @@
+{
+ "case_id": "test-149-d4-no-po-unique",
+ "split": "test",
+ "gt": {
+  "case_id": "test-149-d4-no-po-unique",
+  "split": "test",
+  "scenario": "d4-no-po-unique",
+  "template": "gst_bilingual",
+  "template_seen": true,
+  "format": "born_digital",
+  "file": "test-149-d4-no-po-unique.pdf",
+  "file_type": "pdf",
+  "currency": "INR",
+  "vendor_id": "T09",
+  "sender_email": "accounts@himalayaelectricalsind.com",
+  "defences": [
+   "D4"
+  ],
+  "defects": [],
+  "hard_negative": false,
+  "expected": {
+   "decision": "APPROVED",
+   "doc_type": "invoice",
+   "rule_ids": [
+    "D4.7"
+   ],
+   "autofills": [
+    {
+     "field": "po_number",
+     "source": "po_finder",
+     "value": "PO-50285"
+    }
+   ],
+   "corrections": [],
+   "vendor_request": [],
+   "children": [],
+   "payable": null
+  },
+  "fields": {
+   "document_type": "invoice",
+   "vendor_name": "Himalaya Electricals Industries",
+   "vendor_tax_id": "08HZBCH9387X1ZL",
+   "invoice_number": "HEI/26-27/1448",
+   "invoice_date": "2026-12-18",
+   "due_date": null,
+   "payment_terms": "2/10 Net 30",
+   "po_number": null,
+   "currency": "INR",
+   "billing_period": null,
+   "line_items": [
+    {
+     "item_code": "HEI-LED40",
+     "description": "LED panel light 40W 2x2",
+     "quantity": 12.0,
+     "unit_price": 1258,
+     "amount": 15096.0
+    },
+    {
+     "item_code": "HEI-MCB32",
+     "description": "MCB 32A 3-pole C-curve",
+     "quantity": 8.0,
+     "unit_price": 2214,
+     "amount": 17712.0
+    },
+    {
+     "item_code": "HEI-DB8W",
+     "description": "Distribution board 8-way TPN",
+     "quantity": 8.0,
+     "unit_price": 5073,
+     "amount": 40584.0
+    }
+   ],
+   "extra_charges": [],
+   "subtotal": 73392.0,
+   "tax_rate": 18.0,
+   "tax_amount": 13210.56,
+   "total": 86602.56,
+   "amount_in_words": "Rupees Eighty-Six Thousand Six Hundred Two and Fifty-Six Paise Only",
+   "prices_include_tax": false,
+   "bank": {
+    "account_holder": "Himalaya Electricals Industries",
+    "account_number": "16691705073597",
+    "ifsc": "YESB0429905",
+    "swift": "YESBINBB",
+    "bank_name": "Yes Bank"
+   }
+  },
+  "truth": {
+   "subtotal": 73392.0,
+   "tax_amount": 13210.56,
+   "total": 86602.56,
+   "vendor_id": "T09",
+   "po_id": "PO-50285",
+   "invoice_number": "HEI/26-27/1448"
+  },
+  "preconditions": [],
+  "damage": {},
+  "note": "",
+  "extra": {},
+  "original": null
+ },
+ "ok": true,
+ "decision": "APPROVED",
+ "reason": "All checks passed: duplicates (D1), bank (D2), 3-way match (D3) and data quality (D4). Work completed automatically: D4.6, D4.7.",
+ "kind": "STRAIGHT_THROUGH",
+ "rules": [],
+ "ext": {
+  "document_type": "invoice",
+  "vendor_name": "Himalaya Electricals Industries",
+  "vendor_tax_id": "08HZBCH9387X1ZL",
+  "vendor_address": "83, Pithampur Sector 3, Udaipur 405042, Rajasthan",
+  "invoice_number": "HEI/26-27/1448",
+  "invoice_date": "2026-12-18",
+  "due_date": "2027-01-17",
+  "payment_terms": "2/10 Net 30",
+  "po_number": null,
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "HEI-LED40",
+    "description": "LED panel light 40W 2x2",
+    "quantity": 12.0,
+    "unit_price": 1258.0,
+    "amount": 15096.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "HEI-MCB32",
+    "description": "MCB 32A 3-pole C-curve",
+    "quantity": 8.0,
+    "unit_price": 2214.0,
+    "amount": 17712.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "HEI-DB8W",
+    "description": "Distribution board 8-way TPN",
+    "quantity": 8.0,
+    "unit_price": 5073.0,
+    "amount": 40584.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 73392.0,
+  "tax_rate": 18.0,
+  "tax_amount": 13210.56,
+  "tax_breakdown": [
+   {
+    "rate": 18.0,
+    "taxable": 73392.0,
+    "tax": 13210.56
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 86602.56,
+  "amount_in_words": "Rupees Eighty-Six Thousand Six Hundred Two and Fifty-Six Paise Only",
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Himalaya Electricals Industries",
+   "account_number": "16691705073597",
+   "ifsc": "YESB0429905",
+   "swift": "YESBINBB",
+   "bank_name": "Yes Bank"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "ext_read": {
+  "document_type": "invoice",
+  "vendor_name": "Himalaya Electricals Industries",
+  "vendor_tax_id": "08HZBCH9387X1ZL",
+  "vendor_address": "83, Pithampur Sector 3, Udaipur 405042, Rajasthan",
+  "invoice_number": "HEI/26-27/1448",
+  "invoice_date": "2026-12-18",
+  "due_date": null,
+  "payment_terms": "2/10 Net 30",
+  "po_number": null,
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "HEI-LED40",
+    "description": "LED panel light 40W 2x2",
+    "quantity": 12.0,
+    "unit_price": 1258.0,
+    "amount": 15096.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "HEI-MCB32",
+    "description": "MCB 32A 3-pole C-curve",
+    "quantity": 8.0,
+    "unit_price": 2214.0,
+    "amount": 17712.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "HEI-DB8W",
+    "description": "Distribution board 8-way TPN",
+    "quantity": 8.0,
+    "unit_price": 5073.0,
+    "amount": 40584.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 73392.0,
+  "tax_rate": 18.0,
+  "tax_amount": 13210.56,
+  "tax_breakdown": [
+   {
+    "rate": 18.0,
+    "taxable": 73392.0,
+    "tax": 13210.56
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 86602.56,
+  "amount_in_words": "Rupees Eighty-Six Thousand Six Hundred Two and Fifty-Six Paise Only",
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Himalaya Electricals Industries",
+   "account_number": "16691705073597",
+   "ifsc": "YESB0429905",
+   "swift": "YESBINBB",
+   "bank_name": "Yes Bank"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "fills": [
+  {
+   "field": "due_date",
+   "value": "2027-01-17",
+   "source": "terms",
+   "how": "invoice date + '2/10 Net 30'"
+  }
+ ],
+ "corrections": [],
+ "missing": [],
+ "timings": {
+  "intake": 1.1,
+  "read": 15.0,
+  "extract": 17826.7,
+  "verify": 34.4,
+  "match": 42.5,
+  "D0": 1.0,
+  "D1": 5.3,
+  "D2": 2.2,
+  "D3": 0.8,
+  "D4": 0.9,
+  "decide": 0.8,
+  "resolve": 13.0,
+  "total": 17990.4,
+  "complete": 17990.4
+ },
+ "cost_usd": 0.00042670000000000007,
+ "cached": false,
+ "readers": {
+  "text": {
+   "ok": true,
+   "model": "gemini:gemini-3.1-flash-lite",
+   "ms": 9239,
+   "cached": false,
+   "error": null,
+   "tried": [
+    {
+     "model": "groq:openai/gpt-oss-120b",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: groq:openai/gpt-oss-120b rate-limited until 20:09"
+    },
+    {
+     "model": "gemini:gemini-3.1-flash-lite",
+     "ok": true,
+     "ms": 9239,
+     "cached": false,
+     "error": null
+    }
+   ],
+   "engine": null
+  }
+ },
+ "quality": {
+  "kind": "text"
+ },
+ "vendor_id": "T09",
+ "po_id": "PO-50285",
+ "po_source": "inferred",
+ "internal_ref": null,
+ "payable": 86602.56,
+ "children": null,
+ "audit": [
+  {
+   "event": "intake",
+   "data": "{\"filename\": \"test-149-d4-no-po-unique.pdf\", \"sha256\": \"81c0e70db59e9253d78ddbaea8864c809b257fef9606b2548ca2de83df06b83e\", \"sender\": \"accounts@himalayaelectricalsind.com\", \"bytes\": 23367}"
+  },
+  {
+   "event": "decision",
+   "data": "{\"decision\": \"APPROVED\", \"reason\": \"All checks passed: duplicates (D1), bank (D2), 3-way match (D3) and data quality (D4). Work completed automatically: D4.6, D4.7.\", \"failed\": []}"
+  },
+  {
+   "event": "resolved",
+   "data": "{\"decision\": \"APPROVED\", \"payments\": [\"PAY-00001\"], \"notifications\": [], \"tasks\": []}"
+  }
+ ],
+ "notifications": [],
+ "tasks": [],
+ "wall_s": 17.99
+}

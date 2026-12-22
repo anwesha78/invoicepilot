@@ -1,0 +1,427 @@
+{
+ "case_id": "dev-019-d1-renumber-new",
+ "split": "dev",
+ "gt": {
+  "case_id": "dev-019-d1-renumber-new",
+  "split": "dev",
+  "scenario": "d1-renumber-new",
+  "template": "us_sales_tax",
+  "template_seen": true,
+  "format": "born_digital",
+  "file": "dev-019-d1-renumber-new.pdf",
+  "file_type": "pdf",
+  "currency": "EUR",
+  "vendor_id": "DX2",
+  "sender_email": "accounts@bellecourelectronicssa.fr",
+  "defences": [
+   "D1"
+  ],
+  "defects": [],
+  "hard_negative": false,
+  "expected": {
+   "decision": "REJECTED",
+   "doc_type": "invoice",
+   "rule_ids": [
+    "D1.4"
+   ],
+   "autofills": [],
+   "corrections": [],
+   "vendor_request": [],
+   "children": [],
+   "payable": null
+  },
+  "fields": {
+   "document_type": "invoice",
+   "vendor_name": "Bellecour Electronics SAS",
+   "vendor_tax_id": "FR34334230670",
+   "invoice_number": "INV-01611",
+   "invoice_date": "2026-12-20",
+   "due_date": null,
+   "payment_terms": "Net 30",
+   "po_number": "PO-30037",
+   "currency": "EUR",
+   "billing_period": null,
+   "line_items": [
+    {
+     "item_code": "BE-HAR12",
+     "description": "Wiring harness 12-pin 1.5 m",
+     "quantity": 12.0,
+     "unit_price": 38.37,
+     "amount": 460.44
+    },
+    {
+     "item_code": "BE-PCB7A",
+     "description": "Controller PCB assembly rev 7A",
+     "quantity": 10.0,
+     "unit_price": 277.49,
+     "amount": 2774.9
+    },
+    {
+     "item_code": "BE-PSU24",
+     "description": "DIN-rail power supply 24 V 5 A",
+     "quantity": 5.0,
+     "unit_price": 69.02,
+     "amount": 345.1
+    }
+   ],
+   "extra_charges": [],
+   "subtotal": 3580.44,
+   "tax_rate": 0.0,
+   "tax_amount": 0.0,
+   "total": 3580.44,
+   "amount_in_words": null,
+   "prices_include_tax": false,
+   "bank": {
+    "account_holder": "Bellecour Electronics SAS",
+    "account_number": "FR4786066892838383899235259",
+    "ifsc": null,
+    "swift": "BNPAFRPPXXX",
+    "bank_name": "BNP Paribas"
+   }
+  },
+  "truth": {
+   "subtotal": 3580.44,
+   "tax_amount": 0.0,
+   "total": 3580.44,
+   "vendor_id": "DX2",
+   "po_id": "PO-30037",
+   "invoice_number": "INV-01611"
+  },
+  "preconditions": [],
+  "damage": {},
+  "note": "",
+  "extra": {},
+  "original": {
+   "invoice_no": "BE-1607",
+   "payment_ref": "SWIFT202660617095",
+   "paid_date": "2026-12-12",
+   "amount": 3580.44,
+   "vendor_id": "DX2"
+  }
+ },
+ "ok": true,
+ "decision": "REJECTED",
+ "reason": "Duplicate of BE-1607 paid on 2026-12-12 (ref SWIFT202660617095); duplicate score 0.95. D1.4 Same vendor, PO, line items and total as BE-1607 (renumbered duplicate).",
+ "kind": "DUPLICATE",
+ "rules": [
+  {
+   "rule_id": "D1.4",
+   "defence": "D1",
+   "name": "Content fingerprint",
+   "passed": false,
+   "severity": "reject",
+   "message": "Same vendor, PO, line items and total as BE-1607 (renumbered duplicate).",
+   "evidence": {
+    "fingerprint": "49c8d66323d9",
+    "original": "BE-1607"
+   },
+   "weight": 0.95,
+   "na": false
+  },
+  {
+   "rule_id": "D3.2",
+   "defence": "D3",
+   "name": "Qty billed <= received",
+   "passed": false,
+   "severity": "hold",
+   "message": "Line 1 (BE-HAR12): billed 12 but only 0 received and not yet billed (GRN 12, billed before 12).",
+   "evidence": {
+    "issues": [
+     {
+      "line": 1,
+      "item": "BE-HAR12",
+      "billed": 12.0,
+      "received_unbilled": 0.0,
+      "received": 12.0,
+      "billed_before": 12.0
+     },
+     {
+      "line": 2,
+      "item": "BE-PCB7A",
+      "billed": 10.0,
+      "received_unbilled": 0.0,
+      "received": 10.0,
+      "billed_before": 10.0
+     },
+     {
+      "line": 3,
+      "item": "BE-PSU24",
+      "billed": 5.0,
+      "received_unbilled": 0.0,
+      "received": 5.0,
+      "billed_before": 5.0
+     }
+    ]
+   },
+   "weight": 0.0,
+   "na": false
+  },
+  {
+   "rule_id": "D3.4",
+   "defence": "D3",
+   "name": "Cumulative <= PO",
+   "passed": false,
+   "severity": "hold",
+   "message": "Line 1 (BE-HAR12): 12 already billed of PO qty 12; billing 12 more exceeds the PO.",
+   "evidence": {
+    "issues": [
+     {
+      "line": 1,
+      "item": "BE-HAR12",
+      "billed": 12.0,
+      "po_qty": 12.0,
+      "billed_before": 12.0
+     },
+     {
+      "line": 2,
+      "item": "BE-PCB7A",
+      "billed": 10.0,
+      "po_qty": 10.0,
+      "billed_before": 10.0
+     },
+     {
+      "line": 3,
+      "item": "BE-PSU24",
+      "billed": 5.0,
+      "po_qty": 5.0,
+      "billed_before": 5.0
+     }
+    ]
+   },
+   "weight": 0.0,
+   "na": false
+  }
+ ],
+ "ext": {
+  "document_type": "invoice",
+  "vendor_name": "Bellecour Electronics SAS",
+  "vendor_tax_id": "FR34334230670",
+  "vendor_address": "26 Rue de la Gare, Lille",
+  "invoice_number": "INV-01611",
+  "invoice_date": "2026-12-20",
+  "due_date": "2027-01-19",
+  "payment_terms": "Net 30",
+  "po_number": "PO-30037",
+  "currency": "EUR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "BE-HAR12",
+    "description": "Wiring harness 12-pin 1.5 m",
+    "quantity": 12.0,
+    "unit_price": 38.37,
+    "amount": 460.44,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "BE-PCB7A",
+    "description": "Controller PCB assembly rev 7A",
+    "quantity": 10.0,
+    "unit_price": 277.49,
+    "amount": 2774.9,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "BE-PSU24",
+    "description": "DIN-rail power supply 24 V 5 A",
+    "quantity": 5.0,
+    "unit_price": 69.02,
+    "amount": 345.1,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 3580.44,
+  "tax_rate": 0.0,
+  "tax_amount": 0.0,
+  "tax_breakdown": [
+   {
+    "rate": 0.0,
+    "taxable": 3580.44,
+    "tax": 0.0
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 3580.44,
+  "amount_in_words": null,
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Bellecour Electronics SAS",
+   "account_number": "FR4786066892838383899235259",
+   "ifsc": null,
+   "swift": "BNPAFRPPXXX",
+   "bank_name": "BNP Paribas"
+  },
+  "confidence": {
+   "vendor_name": 0.99,
+   "invoice_number": 0.99,
+   "invoice_date": 0.99,
+   "po_number": 0.99,
+   "line_items": 0.99,
+   "total": 0.99,
+   "bank": 0.99
+  }
+ },
+ "ext_read": {
+  "document_type": "invoice",
+  "vendor_name": "Bellecour Electronics SAS",
+  "vendor_tax_id": "FR34334230670",
+  "vendor_address": "26 Rue de la Gare, Lille",
+  "invoice_number": "INV-01611",
+  "invoice_date": "2026-12-20",
+  "due_date": null,
+  "payment_terms": "Net 30",
+  "po_number": "PO-30037",
+  "currency": "EUR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "BE-HAR12",
+    "description": "Wiring harness 12-pin 1.5 m",
+    "quantity": 12.0,
+    "unit_price": 38.37,
+    "amount": 460.44,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "BE-PCB7A",
+    "description": "Controller PCB assembly rev 7A",
+    "quantity": 10.0,
+    "unit_price": 277.49,
+    "amount": 2774.9,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "BE-PSU24",
+    "description": "DIN-rail power supply 24 V 5 A",
+    "quantity": 5.0,
+    "unit_price": 69.02,
+    "amount": 345.1,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 3580.44,
+  "tax_rate": 0.0,
+  "tax_amount": 0.0,
+  "tax_breakdown": [
+   {
+    "rate": 0.0,
+    "taxable": 3580.44,
+    "tax": 0.0
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 3580.44,
+  "amount_in_words": null,
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Bellecour Electronics SAS",
+   "account_number": "FR4786066892838383899235259",
+   "ifsc": null,
+   "swift": "BNPAFRPPXXX",
+   "bank_name": "BNP Paribas"
+  },
+  "confidence": {
+   "vendor_name": 0.99,
+   "invoice_number": 0.99,
+   "invoice_date": 0.99,
+   "po_number": 0.99,
+   "line_items": 0.99,
+   "total": 0.99,
+   "bank": 0.99
+  }
+ },
+ "fills": [
+  {
+   "field": "due_date",
+   "value": "2027-01-19",
+   "source": "terms",
+   "how": "invoice date + 'Net 30'"
+  }
+ ],
+ "corrections": [],
+ "missing": [],
+ "timings": {
+  "intake": 1.0,
+  "read": 21.3,
+  "extract": 1.7,
+  "verify": 7.5,
+  "match": 6.5,
+  "D0": 1.2,
+  "D1": 6.8,
+  "D2": 2.5,
+  "D3": 1.3,
+  "D4": 1.3,
+  "decide": 1.0,
+  "resolve": 11.0,
+  "total": 119.4,
+  "complete": 119.4
+ },
+ "cost_usd": 0.0011838,
+ "cached": true,
+ "readers": {
+  "text": {
+   "ok": true,
+   "model": "groq:openai/gpt-oss-120b",
+   "ms": 1655,
+   "cached": true,
+   "error": null,
+   "tried": [
+    {
+     "model": "groq:openai/gpt-oss-120b",
+     "ok": true,
+     "ms": 1655,
+     "cached": true,
+     "error": null
+    }
+   ],
+   "engine": null
+  }
+ },
+ "quality": {
+  "kind": "text"
+ },
+ "vendor_id": "DX2",
+ "po_id": "PO-30037",
+ "po_source": "invoice",
+ "internal_ref": null,
+ "payable": 0.0,
+ "children": null,
+ "audit": [
+  {
+   "event": "intake",
+   "data": "{\"filename\": \"dev-019-d1-renumber-new.pdf\", \"sha256\": \"4915e28736f0f1016d3235e24413d1fd8932cac5145025a2ddcdcf9ad93a735b\", \"sender\": \"accounts@bellecourelectronicssa.fr\", \"bytes\": 2909}"
+  },
+  {
+   "event": "decision",
+   "data": "{\"decision\": \"REJECTED\", \"reason\": \"Duplicate of BE-1607 paid on 2026-12-12 (ref SWIFT202660617095); duplicate score 0.95. D1.4 Same vendor, PO, line items and total as BE-1607 (renumbered duplicate).\", \"failed\": [\"D1.4\", \"D3.2\", \"D3.4\"]}"
+  },
+  {
+   "event": "resolved",
+   "data": "{\"decision\": \"REJECTED\", \"payments\": [], \"notifications\": [\"N-00001\", \"N-00002\"], \"tasks\": []}"
+  }
+ ],
+ "notifications": [
+  {
+   "kind": "duplicate_vendor_reply",
+   "to_role": "vendor",
+   "to_email": "meowyadav2+vendor.dx2@gmail.com",
+   "subject": "Invoice INV-01611: already paid / already received",
+   "status": "logged"
+  },
+  {
+   "kind": "duplicate_ap_sidebyside",
+   "to_role": "ap",
+   "to_email": "meowyadav2+ap@gmail.com",
+   "subject": "[Duplicate blocked] INV-01611 vs BE-1607",
+   "status": "logged"
+  }
+ ],
+ "tasks": [],
+ "wall_s": 0.12
+}

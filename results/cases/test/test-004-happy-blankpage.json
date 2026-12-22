@@ -1,0 +1,346 @@
+{
+ "case_id": "test-004-happy-blankpage",
+ "split": "test",
+ "gt": {
+  "case_id": "test-004-happy-blankpage",
+  "split": "test",
+  "scenario": "happy-blankpage",
+  "template": "gst_bilingual",
+  "template_seen": true,
+  "format": "blankpage",
+  "file": "test-004-happy-blankpage.pdf",
+  "file_type": "pdf",
+  "currency": "INR",
+  "vendor_id": "T04",
+  "sender_email": "accounts@tungabhadralabinstrume.com",
+  "defences": [],
+  "defects": [],
+  "hard_negative": false,
+  "expected": {
+   "decision": "APPROVED",
+   "doc_type": "invoice",
+   "rule_ids": [],
+   "autofills": [],
+   "corrections": [],
+   "vendor_request": [],
+   "children": [],
+   "payable": null
+  },
+  "fields": {
+   "document_type": "invoice",
+   "vendor_name": "Tungabhadra Lab Instruments Industries",
+   "vendor_tax_id": "23TZRCS2079X1Z7",
+   "invoice_number": "TLI1304",
+   "invoice_date": "2026-12-15",
+   "due_date": "2027-01-14",
+   "payment_terms": "Net 30",
+   "po_number": "PO-50008",
+   "currency": "INR",
+   "billing_period": null,
+   "line_items": [
+    {
+     "item_code": "TLI-PHM1",
+     "description": "Benchtop pH meter with probe",
+     "quantity": 20.0,
+     "unit_price": 16873,
+     "amount": 337460.0
+    },
+    {
+     "item_code": "TLI-BKR5",
+     "description": "Borosilicate beaker set (5 pcs)",
+     "quantity": 25.0,
+     "unit_price": 1184,
+     "amount": 29600.0
+    },
+    {
+     "item_code": "TLI-PIP3",
+     "description": "Micropipette set (3 pcs)",
+     "quantity": 10.0,
+     "unit_price": 15444,
+     "amount": 154440.0
+    }
+   ],
+   "extra_charges": [],
+   "subtotal": 521500.0,
+   "tax_rate": 12.0,
+   "tax_amount": 62580.0,
+   "total": 584080.0,
+   "amount_in_words": "Rupees Five Lakh Eighty-Four Thousand Eighty Only",
+   "prices_include_tax": false,
+   "bank": {
+    "account_holder": "Tungabhadra Lab Instruments Industries",
+    "account_number": "2660313679382",
+    "ifsc": "KKBK0295906",
+    "swift": "KKBKINBB",
+    "bank_name": "Kotak Mahindra Bank"
+   }
+  },
+  "truth": {
+   "subtotal": 521500.0,
+   "tax_amount": 62580.0,
+   "total": 584080.0,
+   "vendor_id": "T04",
+   "po_id": "PO-50008",
+   "invoice_number": "TLI1304"
+  },
+  "preconditions": [],
+  "damage": {},
+  "note": "blankpage",
+  "extra": {},
+  "original": null
+ },
+ "ok": true,
+ "decision": "APPROVED",
+ "reason": "All checks passed: duplicates (D1), bank (D2), 3-way match (D3) and data quality (D4). Work completed automatically: D4.1.",
+ "kind": "STRAIGHT_THROUGH",
+ "rules": [],
+ "ext": {
+  "document_type": "invoice",
+  "vendor_name": "Tungabhadra Lab Instruments Industries",
+  "vendor_tax_id": "23TZRCS2079X1Z7",
+  "vendor_address": "183, Sector 63, Indore 226156, Madhya Pradesh",
+  "invoice_number": "TLI1304",
+  "invoice_date": "2026-12-15",
+  "due_date": "2027-01-14",
+  "payment_terms": "Net 30",
+  "po_number": "PO-50008",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "TLI-PHM1",
+    "description": "Benchtop pH meter with probe",
+    "quantity": 20.0,
+    "unit_price": 16873.0,
+    "amount": 337460.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "TLI-BKR5",
+    "description": "Borosilicate beaker set (5 pcs)",
+    "quantity": 25.0,
+    "unit_price": 1184.0,
+    "amount": 29600.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "TLI-PIP3",
+    "description": "Micropipette set (3 pcs)",
+    "quantity": 10.0,
+    "unit_price": 15444.0,
+    "amount": 154440.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 521500.0,
+  "tax_rate": 12.0,
+  "tax_amount": 62580.0,
+  "tax_breakdown": [
+   {
+    "rate": 12.0,
+    "taxable": null,
+    "tax": 62580.0
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 584080.0,
+  "amount_in_words": "Rupees Five Lakh Eighty-Four Thousand Eighty Only",
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Tungabhadra Lab Instruments Industries",
+   "account_number": "2660313679382",
+   "ifsc": "KKBK0295906",
+   "swift": "KKBKINBB",
+   "bank_name": "Kotak Mahindra Bank"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "ext_read": {
+  "document_type": "invoice",
+  "vendor_name": "Tungabhadra Lab Instruments Industries",
+  "vendor_tax_id": "23TZRCS2079X1Z7",
+  "vendor_address": "183, Sector 63, Indore 226156, Madhya Pradesh",
+  "invoice_number": "TLI1304",
+  "invoice_date": "2026-12-15",
+  "due_date": "2027-01-14",
+  "payment_terms": "Net 30",
+  "po_number": "PO-50008",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "TLI-PHM1",
+    "description": "Benchtop pH meter with probe",
+    "quantity": 20.0,
+    "unit_price": 16873.0,
+    "amount": 337460.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "TLI-BKR5",
+    "description": "Borosilicate beaker set (5 pcs)",
+    "quantity": 25.0,
+    "unit_price": 1184.0,
+    "amount": 29600.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "TLI-PIP3",
+    "description": "Micropipette set (3 pcs)",
+    "quantity": 10.0,
+    "unit_price": 15444.0,
+    "amount": 154440.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 521500.0,
+  "tax_rate": 12.0,
+  "tax_amount": 62580.0,
+  "tax_breakdown": [
+   {
+    "rate": 12.0,
+    "taxable": null,
+    "tax": 62580.0
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 584080.0,
+  "amount_in_words": "Rupees Five Lakh Eighty-Four Thousand Eighty Only",
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Tungabhadra Lab Instruments Industries",
+   "account_number": "2660313679382",
+   "ifsc": "KKBK0295906",
+   "swift": "KKBKINBB",
+   "bank_name": "Kotak Mahindra Bank"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "fills": [],
+ "corrections": [],
+ "missing": [],
+ "timings": {
+  "intake": 1.4,
+  "read": 14473.1,
+  "extract": 27318.2,
+  "verify": 61.8,
+  "match": 6.6,
+  "D0": 2.4,
+  "D1": 5.6,
+  "D2": 2.5,
+  "D3": 0.9,
+  "D4": 0.9,
+  "decide": 0.8,
+  "resolve": 13.9,
+  "total": 41939.6,
+  "complete": 41939.6
+ },
+ "cost_usd": 0.0008850000000000002,
+ "cached": false,
+ "readers": {
+  "ocr": {
+   "ok": true,
+   "model": "gemini:gemini-3.1-flash-lite",
+   "ms": 4063,
+   "cached": false,
+   "error": null,
+   "tried": [
+    {
+     "model": "groq:openai/gpt-oss-120b",
+     "ok": false,
+     "ms": 17636,
+     "cached": false,
+     "error": "Quota: InstructorRetryException: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m7w6s23tewj8sd47hezgkp3v` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 2804, Requested 5229. Please try again in 247.5ms. Need more tokens? Upgrade to Dev Tier "
+    },
+    {
+     "model": "gemini:gemini-3.1-flash-lite",
+     "ok": true,
+     "ms": 4063,
+     "cached": false,
+     "error": null
+    }
+   ],
+   "engine": "doctr"
+  },
+  "vision": {
+   "ok": true,
+   "model": "gemini:gemini-3.1-flash-lite",
+   "ms": 4028,
+   "cached": false,
+   "error": null,
+   "tried": [
+    {
+     "model": "gemini:gemini-3.5-flash",
+     "ok": false,
+     "ms": 6026,
+     "cached": false,
+     "error": "Quota: InstructorRetryException: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate"
+    },
+    {
+     "model": "gemini:gemini-3.1-flash-lite",
+     "ok": true,
+     "ms": 4028,
+     "cached": false,
+     "error": null
+    }
+   ],
+   "engine": null
+  }
+ },
+ "quality": {
+  "kind": "scan",
+  "rotation": 0,
+  "skew": 0.3,
+  "perspective": false,
+  "blur": 751.2,
+  "usable": true,
+  "pages": 1,
+  "ocr_engine": "doctr",
+  "ocr_conf": 0.952
+ },
+ "vendor_id": "T04",
+ "po_id": "PO-50008",
+ "po_source": "invoice",
+ "internal_ref": null,
+ "payable": 584080.0,
+ "children": null,
+ "audit": [
+  {
+   "event": "intake",
+   "data": "{\"filename\": \"test-004-happy-blankpage.pdf\", \"sha256\": \"aff5376007300dc75a7a37a1c7b7508ee09027706b40af7903c2cc379480268e\", \"sender\": \"accounts@tungabhadralabinstrume.com\", \"bytes\": 259505}"
+  },
+  {
+   "event": "decision",
+   "data": "{\"decision\": \"APPROVED\", \"reason\": \"All checks passed: duplicates (D1), bank (D2), 3-way match (D3) and data quality (D4). Work completed automatically: D4.1.\", \"failed\": []}"
+  },
+  {
+   "event": "resolved",
+   "data": "{\"decision\": \"APPROVED\", \"payments\": [\"PAY-00001\"], \"notifications\": [], \"tasks\": []}"
+  }
+ ],
+ "notifications": [],
+ "tasks": [],
+ "wall_s": 41.94
+}

@@ -1,0 +1,303 @@
+{
+ "case_id": "dev-034-d2neg-verified-bank-change",
+ "split": "dev",
+ "gt": {
+  "case_id": "dev-034-d2neg-verified-bank-change",
+  "split": "dev",
+  "scenario": "d2neg-verified-bank-change",
+  "template": "gst_einvoice",
+  "template_seen": true,
+  "format": "born_digital",
+  "file": "dev-034-d2neg-verified-bank-change.pdf",
+  "file_type": "pdf",
+  "currency": "INR",
+  "vendor_id": "D13",
+  "sender_email": "accounts@shubhsteelllp.com",
+  "defences": [
+   "D2"
+  ],
+  "defects": [],
+  "hard_negative": true,
+  "expected": {
+   "decision": "APPROVED",
+   "doc_type": "invoice",
+   "rule_ids": [],
+   "autofills": [],
+   "corrections": [],
+   "vendor_request": [],
+   "children": [],
+   "payable": null
+  },
+  "fields": {
+   "document_type": "invoice",
+   "vendor_name": "Shubh Steel LLP",
+   "vendor_tax_id": "29SCBCR6604U1ZZ",
+   "invoice_number": "SSL-1147",
+   "invoice_date": "2026-12-16",
+   "due_date": null,
+   "payment_terms": "Net 15",
+   "po_number": "PO-30072",
+   "currency": "INR",
+   "billing_period": null,
+   "line_items": [
+    {
+     "item_code": "SSL-CHN75",
+     "description": "MS channel 75x40 (per tonne)",
+     "quantity": 6.0,
+     "unit_price": 61549,
+     "amount": 369294.0
+    },
+    {
+     "item_code": "SSL-ANG50",
+     "description": "MS angle 50x50x6 (per tonne)",
+     "quantity": 4.0,
+     "unit_price": 69562,
+     "amount": 278248.0
+    }
+   ],
+   "extra_charges": [],
+   "subtotal": 647542.0,
+   "tax_rate": 18.0,
+   "tax_amount": 116557.56,
+   "total": 764099.56,
+   "amount_in_words": "Rupees Seven Lakh Sixty-Four Thousand Ninety-Nine and Fifty-Six Paise Only",
+   "prices_include_tax": false,
+   "bank": {
+    "account_holder": "Shubh Steel LLP",
+    "account_number": "9454230594587",
+    "ifsc": "YESB0282370",
+    "swift": "YESBINBB",
+    "bank_name": "Yes Bank"
+   }
+  },
+  "truth": {
+   "subtotal": 647542.0,
+   "tax_amount": 116557.56,
+   "total": 764099.56,
+   "vendor_id": "D13",
+   "po_id": "PO-30072",
+   "invoice_number": "SSL-1147"
+  },
+  "preconditions": [],
+  "damage": {},
+  "note": "",
+  "extra": {},
+  "original": null
+ },
+ "ok": true,
+ "decision": "APPROVED",
+ "reason": "All checks passed: duplicates (D1), bank (D2), 3-way match (D3) and data quality (D4). Work completed automatically: D4.6.",
+ "kind": "STRAIGHT_THROUGH",
+ "rules": [],
+ "ext": {
+  "document_type": "invoice",
+  "vendor_name": "Shubh Steel LLP",
+  "vendor_tax_id": "29SCBCR6604U1ZZ",
+  "vendor_address": "108, Mancheswar Industrial Estate, Bengaluru 398628, Karnataka",
+  "invoice_number": "SSL-1147",
+  "invoice_date": "2026-12-16",
+  "due_date": "2026-12-31",
+  "payment_terms": "Net 15",
+  "po_number": "PO-30072",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "SSL-CHN75",
+    "description": "MS channel 75x40 (per tonne)",
+    "quantity": 6.0,
+    "unit_price": 61549.0,
+    "amount": 369294.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "SSL-ANG50",
+    "description": "MS angle 50x50x6 (per tonne)",
+    "quantity": 4.0,
+    "unit_price": 69562.0,
+    "amount": 278248.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 647542.0,
+  "tax_rate": null,
+  "tax_amount": 116557.56,
+  "tax_breakdown": [
+   {
+    "rate": 9.0,
+    "taxable": 647542.0,
+    "tax": 58278.78
+   },
+   {
+    "rate": 9.0,
+    "taxable": 647542.0,
+    "tax": 58278.78
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 764099.56,
+  "amount_in_words": "Rupees Seven Lakh Sixty-Four Thousand Ninety-Nine and Fifty-Six Paise Only",
+  "original_invoice_ref": null,
+  "irn": "ff4dd34504e52edc02a89b9e27be48c8cc2f9af03d381e5889d1c395560aa82a",
+  "bank": {
+   "account_holder": "Shubh Steel LLP",
+   "account_number": "9454230594587",
+   "ifsc": "YESB0282370",
+   "swift": "YESBINBB",
+   "bank_name": "Yes Bank"
+  },
+  "confidence": {
+   "vendor_name": 0.99,
+   "invoice_number": 0.99,
+   "invoice_date": 0.99,
+   "po_number": 0.99,
+   "line_items": 0.99,
+   "total": 0.99,
+   "bank": 0.99
+  }
+ },
+ "ext_read": {
+  "document_type": "invoice",
+  "vendor_name": "Shubh Steel LLP",
+  "vendor_tax_id": "29SCBCR6604U1ZZ",
+  "vendor_address": "108, Mancheswar Industrial Estate, Bengaluru 398628, Karnataka",
+  "invoice_number": "SSL-1147",
+  "invoice_date": "2026-12-16",
+  "due_date": null,
+  "payment_terms": "Net 15",
+  "po_number": "PO-30072",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "SSL-CHN75",
+    "description": "MS channel 75x40 (per tonne)",
+    "quantity": 6.0,
+    "unit_price": 61549.0,
+    "amount": 369294.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "SSL-ANG50",
+    "description": "MS angle 50x50x6 (per tonne)",
+    "quantity": 4.0,
+    "unit_price": 69562.0,
+    "amount": 278248.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 647542.0,
+  "tax_rate": null,
+  "tax_amount": 116557.56,
+  "tax_breakdown": [
+   {
+    "rate": 9.0,
+    "taxable": 647542.0,
+    "tax": 58278.78
+   },
+   {
+    "rate": 9.0,
+    "taxable": 647542.0,
+    "tax": 58278.78
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 764099.56,
+  "amount_in_words": "Rupees Seven Lakh Sixty-Four Thousand Ninety-Nine and Fifty-Six Paise Only",
+  "original_invoice_ref": null,
+  "irn": "ff4dd34504e52edc02a89b9e27be48c8cc2f9af03d381e5889d1c395560aa82a",
+  "bank": {
+   "account_holder": "Shubh Steel LLP",
+   "account_number": "9454230594587",
+   "ifsc": "YESB0282370",
+   "swift": "YESBINBB",
+   "bank_name": "Yes Bank"
+  },
+  "confidence": {
+   "vendor_name": 0.99,
+   "invoice_number": 0.99,
+   "invoice_date": 0.99,
+   "po_number": 0.99,
+   "line_items": 0.99,
+   "total": 0.99,
+   "bank": 0.99
+  }
+ },
+ "fills": [
+  {
+   "field": "due_date",
+   "value": "2026-12-31",
+   "source": "terms",
+   "how": "invoice date + 'Net 15'"
+  }
+ ],
+ "corrections": [],
+ "missing": [],
+ "timings": {
+  "intake": 2.1,
+  "read": 129.7,
+  "extract": 3.3,
+  "verify": 16.0,
+  "match": 8.2,
+  "D0": 2.9,
+  "D1": 8.1,
+  "D2": 3.8,
+  "D3": 1.2,
+  "D4": 1.7,
+  "decide": 1.0,
+  "resolve": 17.9,
+  "total": 265.2,
+  "complete": 265.2
+ },
+ "cost_usd": 0.00125055,
+ "cached": true,
+ "readers": {
+  "text": {
+   "ok": true,
+   "model": "groq:openai/gpt-oss-120b",
+   "ms": 50192,
+   "cached": true,
+   "error": null,
+   "tried": [
+    {
+     "model": "groq:openai/gpt-oss-120b",
+     "ok": true,
+     "ms": 50192,
+     "cached": true,
+     "error": null
+    }
+   ],
+   "engine": null
+  }
+ },
+ "quality": {
+  "kind": "text"
+ },
+ "vendor_id": "D13",
+ "po_id": "PO-30072",
+ "po_source": "invoice",
+ "internal_ref": null,
+ "payable": 764099.56,
+ "children": null,
+ "audit": [
+  {
+   "event": "intake",
+   "data": "{\"filename\": \"dev-034-d2neg-verified-bank-change.pdf\", \"sha256\": \"3f4029bbdc5552225f6a4e16e56e654afbdc4f65d6e50793ed20b768f4cae98b\", \"sender\": \"accounts@shubhsteelllp.com\", \"bytes\": 34766}"
+  },
+  {
+   "event": "decision",
+   "data": "{\"decision\": \"APPROVED\", \"reason\": \"All checks passed: duplicates (D1), bank (D2), 3-way match (D3) and data quality (D4). Work completed automatically: D4.6.\", \"failed\": []}"
+  },
+  {
+   "event": "resolved",
+   "data": "{\"decision\": \"APPROVED\", \"payments\": [\"PAY-00001\"], \"notifications\": [], \"tasks\": []}"
+  }
+ ],
+ "notifications": [],
+ "tasks": [],
+ "wall_s": 0.27
+}

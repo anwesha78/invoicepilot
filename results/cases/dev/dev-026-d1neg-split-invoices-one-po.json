@@ -1,0 +1,367 @@
+{
+ "case_id": "dev-026-d1neg-split-invoices-one-po",
+ "split": "dev",
+ "gt": {
+  "case_id": "dev-026-d1neg-split-invoices-one-po",
+  "split": "dev",
+  "scenario": "d1neg-split-invoices-one-po",
+  "template": "gst_bilingual",
+  "template_seen": true,
+  "format": "born_digital",
+  "file": "dev-026-d1neg-split-invoices-one-po.pdf",
+  "file_type": "pdf",
+  "currency": "INR",
+  "vendor_id": "D14",
+  "sender_email": "accounts@deccanfastenersindustr.com",
+  "defences": [
+   "D1"
+  ],
+  "defects": [],
+  "hard_negative": true,
+  "expected": {
+   "decision": "APPROVED",
+   "doc_type": "invoice",
+   "rule_ids": [],
+   "autofills": [],
+   "corrections": [],
+   "vendor_request": [],
+   "children": [],
+   "payable": null
+  },
+  "fields": {
+   "document_type": "invoice",
+   "vendor_name": "Deccan Fasteners Industries",
+   "vendor_tax_id": "32DFSCT5202K1ZU",
+   "invoice_number": "DFI/26-27/1247",
+   "invoice_date": "2026-12-18",
+   "due_date": null,
+   "payment_terms": "Net 45",
+   "po_number": "PO-30054",
+   "currency": "INR",
+   "billing_period": null,
+   "line_items": [
+    {
+     "item_code": "DFI-HB12",
+     "description": "Hex bolt M12 x 50 zinc plated (box of 100)",
+     "quantity": 5,
+     "unit_price": 1255,
+     "amount": 6275
+    },
+    {
+     "item_code": "DFI-NT12",
+     "description": "Hex nut M12 grade 8 (box of 100)",
+     "quantity": 40,
+     "unit_price": 742,
+     "amount": 29680
+    }
+   ],
+   "extra_charges": [],
+   "subtotal": 35955.0,
+   "tax_rate": 5.0,
+   "tax_amount": 1797.75,
+   "total": 37752.75,
+   "amount_in_words": "Rupees Thirty-Seven Thousand Seven Hundred Fifty-Two and Seventy-Five Paise Only",
+   "prices_include_tax": false,
+   "bank": {
+    "account_holder": "Deccan Fasteners Industries",
+    "account_number": "76765030685984",
+    "ifsc": "CNRB0649690",
+    "swift": "CNRBINBB",
+    "bank_name": "Canara Bank"
+   }
+  },
+  "truth": {
+   "subtotal": 35955.0,
+   "tax_amount": 1797.75,
+   "total": 37752.75,
+   "vendor_id": "D14",
+   "po_id": "PO-30054",
+   "invoice_number": "DFI/26-27/1247"
+  },
+  "preconditions": [],
+  "damage": {},
+  "note": "",
+  "extra": {},
+  "original": null
+ },
+ "ok": true,
+ "decision": "HOLD",
+ "reason": "Payment FROZEN: D2.1 Invoice account xxxxxxxxxx5984 differs from verified master account xxxxxxxxx4724. Payment frozen.; D2.2 IFSC CNRB0649690 != master IDFB0259185; bank 'Canara Bank' != master 'IDFC First Bank'.",
+ "kind": "FREEZE",
+ "rules": [
+  {
+   "rule_id": "D1.6",
+   "defence": "D1",
+   "name": "Cross-vendor",
+   "passed": false,
+   "severity": "signal",
+   "message": "Vendor record D14 duplicates D14D (Deccan Fasteners Industries (Unit 2)): same tax ID / bank account. (invoices are de-duplicated across both records)",
+   "evidence": {
+    "duplicate_record": "D14",
+    "original_record": "D14D"
+   },
+   "weight": 0.1,
+   "na": false
+  },
+  {
+   "rule_id": "D2.1",
+   "defence": "D2",
+   "name": "Account vs master",
+   "passed": false,
+   "severity": "freeze",
+   "message": "Invoice account xxxxxxxxxx5984 differs from verified master account xxxxxxxxx4724. Payment frozen.",
+   "evidence": {
+    "invoice": "xxxxxxxxxx5984",
+    "master": "xxxxxxxxx4724",
+    "invoice_full": "76765030685984"
+   },
+   "weight": 0.0,
+   "na": false
+  },
+  {
+   "rule_id": "D2.2",
+   "defence": "D2",
+   "name": "Routing / bank / country",
+   "passed": false,
+   "severity": "freeze",
+   "message": "IFSC CNRB0649690 != master IDFB0259185; bank 'Canara Bank' != master 'IDFC First Bank'.",
+   "evidence": {
+    "issues": [
+     "IFSC CNRB0649690 != master IDFB0259185",
+     "bank 'Canara Bank' != master 'IDFC First Bank'"
+    ]
+   },
+   "weight": 0.0,
+   "na": false
+  }
+ ],
+ "ext": {
+  "document_type": "invoice",
+  "vendor_name": "Deccan Fasteners Industries",
+  "vendor_tax_id": "32DFSCT5202K1ZU",
+  "vendor_address": "172, Bommasandra Industrial Area, Thrissur 749039, Kerala",
+  "invoice_number": "DFI/26-27/1247",
+  "invoice_date": "2026-12-18",
+  "due_date": "2027-02-01",
+  "payment_terms": "Net 45",
+  "po_number": "PO-30054",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "DFI-HB12",
+    "description": "Hex bolt M12 x 50 zinc plated (box of 100)",
+    "quantity": 5.0,
+    "unit_price": 1255.0,
+    "amount": 6275.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "DFI-NT12",
+    "description": "Hex nut M12 grade 8 (box of 100)",
+    "quantity": 40.0,
+    "unit_price": 742.0,
+    "amount": 29680.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 35955.0,
+  "tax_rate": null,
+  "tax_amount": 1797.75,
+  "tax_breakdown": [
+   {
+    "rate": 5.0,
+    "taxable": 35955.0,
+    "tax": 1797.75
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 37752.75,
+  "amount_in_words": "Rupees Thirty-Seven Thousand Seven Hundred Fifty-Two and Seventy-Five Paise Only",
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Deccan Fasteners Industries",
+   "account_number": "76765030685984",
+   "ifsc": "CNRB0649690",
+   "swift": "CNRBINBB",
+   "bank_name": "Canara Bank"
+  },
+  "confidence": {
+   "vendor_name": 0.99,
+   "invoice_number": 0.99,
+   "invoice_date": 0.99,
+   "po_number": 0.99,
+   "line_items": 0.99,
+   "total": 0.99,
+   "bank": 0.99
+  }
+ },
+ "ext_read": {
+  "document_type": "invoice",
+  "vendor_name": "Deccan Fasteners Industries",
+  "vendor_tax_id": "32DFSCT5202K1ZU",
+  "vendor_address": "172, Bommasandra Industrial Area, Thrissur 749039, Kerala",
+  "invoice_number": "DFI/26-27/1247",
+  "invoice_date": "2026-12-18",
+  "due_date": null,
+  "payment_terms": "Net 45",
+  "po_number": "PO-30054",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "DFI-HB12",
+    "description": "Hex bolt M12 x 50 zinc plated (box of 100)",
+    "quantity": 5.0,
+    "unit_price": 1255.0,
+    "amount": 6275.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "DFI-NT12",
+    "description": "Hex nut M12 grade 8 (box of 100)",
+    "quantity": 40.0,
+    "unit_price": 742.0,
+    "amount": 29680.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 35955.0,
+  "tax_rate": null,
+  "tax_amount": 1797.75,
+  "tax_breakdown": [
+   {
+    "rate": 5.0,
+    "taxable": 35955.0,
+    "tax": 1797.75
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 37752.75,
+  "amount_in_words": "Rupees Thirty-Seven Thousand Seven Hundred Fifty-Two and Seventy-Five Paise Only",
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Deccan Fasteners Industries",
+   "account_number": "76765030685984",
+   "ifsc": "CNRB0649690",
+   "swift": "CNRBINBB",
+   "bank_name": "Canara Bank"
+  },
+  "confidence": {
+   "vendor_name": 0.99,
+   "invoice_number": 0.99,
+   "invoice_date": 0.99,
+   "po_number": 0.99,
+   "line_items": 0.99,
+   "total": 0.99,
+   "bank": 0.99
+  }
+ },
+ "fills": [
+  {
+   "field": "due_date",
+   "value": "2027-02-01",
+   "source": "terms",
+   "how": "invoice date + 'Net 45'"
+  }
+ ],
+ "corrections": [],
+ "missing": [],
+ "timings": {
+  "intake": 0.7,
+  "read": 16.5,
+  "extract": 1.3,
+  "verify": 10.5,
+  "match": 6.4,
+  "D0": 1.1,
+  "D1": 6.2,
+  "D2": 3.5,
+  "D3": 8.8,
+  "D4": 0.9,
+  "decide": 0.7,
+  "resolve": 17.5,
+  "total": 121.5,
+  "complete": 121.5
+ },
+ "cost_usd": 0.00121875,
+ "cached": true,
+ "readers": {
+  "text": {
+   "ok": true,
+   "model": "groq:openai/gpt-oss-120b",
+   "ms": 10830,
+   "cached": true,
+   "error": null,
+   "tried": [
+    {
+     "model": "groq:openai/gpt-oss-120b",
+     "ok": true,
+     "ms": 10830,
+     "cached": true,
+     "error": null
+    }
+   ],
+   "engine": null
+  }
+ },
+ "quality": {
+  "kind": "text"
+ },
+ "vendor_id": "D14",
+ "po_id": "PO-30054",
+ "po_source": "invoice",
+ "internal_ref": null,
+ "payable": 37752.75,
+ "children": null,
+ "audit": [
+  {
+   "event": "intake",
+   "data": "{\"filename\": \"dev-026-d1neg-split-invoices-one-po.pdf\", \"sha256\": \"9131685a8690c5e8b77d927c5a891211bd9f77a14520ee80143c3ca0d8da0ad0\", \"sender\": \"accounts@deccanfastenersindustr.com\", \"bytes\": 23680}"
+  },
+  {
+   "event": "decision",
+   "data": "{\"decision\": \"HOLD\", \"reason\": \"Payment FROZEN: D2.1 Invoice account xxxxxxxxxx5984 differs from verified master account xxxxxxxxx4724. Payment frozen.; D2.2 IFSC CNRB0649690 != master IDFB0259185; bank 'Canara Bank' != master 'IDFC First Bank'.\", \"failed\": [\"D1.6\", \"D2.1\", \"D2.2\"]}"
+  },
+  {
+   "event": "resolved",
+   "data": "{\"decision\": \"HOLD\", \"payments\": [\"PAY-00001\"], \"notifications\": [\"N-00001\", \"N-00002\", \"N-00003\"], \"tasks\": [\"T-00001\"]}"
+  }
+ ],
+ "notifications": [
+  {
+   "kind": "fraud_alert",
+   "to_role": "finance_controller",
+   "to_email": "meowyadav2+controller@gmail.com",
+   "subject": "URGENT: payment frozen, bank details mismatch - Deccan Fasteners Industries DFI/26-27/1247",
+   "status": "logged"
+  },
+  {
+   "kind": "vendor_bank_verification",
+   "to_role": "vendor",
+   "to_email": "meowyadav2+vendor.d14@gmail.com",
+   "subject": "Please confirm your bank details - invoice DFI/26-27/1247",
+   "status": "logged"
+  },
+  {
+   "kind": "po_owner_fraud_notice",
+   "to_role": "po_owner",
+   "to_email": "meowyadav2+po.arjun@gmail.com",
+   "subject": "FYI: payment on PO PO-30054 frozen",
+   "status": "logged"
+  }
+ ],
+ "tasks": [
+  {
+   "type": "callback",
+   "title": "Call Deccan Fasteners Industries on the registered number to verify bank details",
+   "assignee_role": "finance_controller"
+  }
+ ],
+ "wall_s": 0.12
+}

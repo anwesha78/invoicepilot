@@ -1,0 +1,340 @@
+{
+ "case_id": "test-150-d4-no-po-unique",
+ "split": "test",
+ "gt": {
+  "case_id": "test-150-d4-no-po-unique",
+  "split": "test",
+  "scenario": "d4-no-po-unique",
+  "template": "eu_vat",
+  "template_seen": true,
+  "format": "rot90",
+  "file": "test-150-d4-no-po-unique.jpg",
+  "file_type": "jpg",
+  "currency": "EUR",
+  "vendor_id": "TX5",
+  "sender_email": "accounts@maasbrugelectronicsbv.nl",
+  "defences": [
+   "D4"
+  ],
+  "defects": [],
+  "hard_negative": false,
+  "expected": {
+   "decision": "APPROVED",
+   "doc_type": "invoice",
+   "rule_ids": [
+    "D4.7"
+   ],
+   "autofills": [
+    {
+     "field": "po_number",
+     "source": "po_finder",
+     "value": "PO-50288"
+    }
+   ],
+   "corrections": [],
+   "vendor_request": [],
+   "children": [],
+   "payable": null
+  },
+  "fields": {
+   "document_type": "invoice",
+   "vendor_name": "Maasbrug Electronics B.V.",
+   "vendor_tax_id": "NL270415460B01",
+   "invoice_number": "INV-01411",
+   "invoice_date": "2026-12-15",
+   "due_date": null,
+   "payment_terms": "Net 30",
+   "po_number": null,
+   "currency": "EUR",
+   "billing_period": null,
+   "line_items": [
+    {
+     "item_code": "ME-HAR12",
+     "description": "Wiring harness 12-pin 1.5 m",
+     "quantity": 4.0,
+     "unit_price": 42.88,
+     "amount": 171.52
+    },
+    {
+     "item_code": "ME-PSU24",
+     "description": "DIN-rail power supply 24 V 5 A",
+     "quantity": 10.0,
+     "unit_price": 74.76,
+     "amount": 747.6
+    }
+   ],
+   "extra_charges": [],
+   "subtotal": 919.12,
+   "tax_rate": 0.0,
+   "tax_amount": 0.0,
+   "total": 919.12,
+   "amount_in_words": null,
+   "prices_include_tax": false,
+   "bank": {
+    "account_holder": "Maasbrug Electronics B.V.",
+    "account_number": "NL0792658488197287",
+    "ifsc": null,
+    "swift": "INGBNL2AXXX",
+    "bank_name": "ING Bank N.V."
+   }
+  },
+  "truth": {
+   "subtotal": 919.12,
+   "tax_amount": 0.0,
+   "total": 919.12,
+   "vendor_id": "TX5",
+   "po_id": "PO-50288",
+   "invoice_number": "INV-01411"
+  },
+  "preconditions": [],
+  "damage": {},
+  "note": "",
+  "extra": {},
+  "original": null
+ },
+ "ok": true,
+ "decision": "APPROVED",
+ "reason": "All checks passed: duplicates (D1), bank (D2), 3-way match (D3) and data quality (D4). Work completed automatically: D4.1, D4.6, D4.7.",
+ "kind": "STRAIGHT_THROUGH",
+ "rules": [],
+ "ext": {
+  "document_type": "invoice",
+  "vendor_name": "Maasbrug Electronics B.V.",
+  "vendor_tax_id": "NL270415460B01",
+  "vendor_address": "6 Hafenstrasse, Tilburg",
+  "invoice_number": "INV-01411",
+  "invoice_date": "2026-12-15",
+  "due_date": "2027-01-14",
+  "payment_terms": "Net.30",
+  "po_number": null,
+  "currency": "EUR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "ME-HAR12",
+    "description": "Wiring harness 12-pin 1.5 m",
+    "quantity": 4.0,
+    "unit_price": 42.88,
+    "amount": 171.52,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "ME-PSU24",
+    "description": "DIN-rail power supply 24 V 5 A",
+    "quantity": 10.0,
+    "unit_price": 74.76,
+    "amount": 747.6,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 919.12,
+  "tax_rate": 0.0,
+  "tax_amount": 0.0,
+  "tax_breakdown": [
+   {
+    "rate": 0.0,
+    "taxable": 919.12,
+    "tax": 0.0
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 919.12,
+  "amount_in_words": null,
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Maasbrug Electronics B.V.",
+   "account_number": "NL0792658488197287",
+   "ifsc": null,
+   "swift": "INGBNL2AXXX",
+   "bank_name": "ING Bank N.V."
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "ext_read": {
+  "document_type": "invoice",
+  "vendor_name": "Maasbrug Electronics B.V.",
+  "vendor_tax_id": "NL270415460B01",
+  "vendor_address": "6 Hafenstrasse, Tilburg",
+  "invoice_number": "INV-01411",
+  "invoice_date": "2026-12-15",
+  "due_date": null,
+  "payment_terms": "Net.30",
+  "po_number": null,
+  "currency": "EUR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "ME-HAR12",
+    "description": "Wiring harness 12-pin 1.5 m",
+    "quantity": 4.0,
+    "unit_price": 42.88,
+    "amount": 171.52,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "ME-PSU24",
+    "description": "DIN-rail power supply 24 V 5 A",
+    "quantity": 10.0,
+    "unit_price": 74.76,
+    "amount": 747.6,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 919.12,
+  "tax_rate": 0.0,
+  "tax_amount": 0.0,
+  "tax_breakdown": [
+   {
+    "rate": 0.0,
+    "taxable": 919.12,
+    "tax": 0.0
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 919.12,
+  "amount_in_words": null,
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Maasbrug Electronics B.V.",
+   "account_number": "NL0792658488197287",
+   "ifsc": null,
+   "swift": "INGBNL2AXXX",
+   "bank_name": "ING Bank N.V."
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "fills": [
+  {
+   "field": "due_date",
+   "value": "2027-01-14",
+   "source": "terms",
+   "how": "invoice date + 'Net.30'"
+  }
+ ],
+ "corrections": [],
+ "missing": [],
+ "timings": {
+  "intake": 0.7,
+  "read": 6778.3,
+  "extract": 10334.8,
+  "verify": 23.6,
+  "match": 42.1,
+  "D0": 0.9,
+  "D1": 4.8,
+  "D2": 2.1,
+  "D3": 0.8,
+  "D4": 1.0,
+  "decide": 0.8,
+  "resolve": 12.1,
+  "total": 17247.8,
+  "complete": 17247.8
+ },
+ "cost_usd": 0.0007157999999999999,
+ "cached": false,
+ "readers": {
+  "ocr": {
+   "ok": true,
+   "model": "gemini:gemini-3.1-flash-lite",
+   "ms": 1720,
+   "cached": false,
+   "error": null,
+   "tried": [
+    {
+     "model": "groq:openai/gpt-oss-120b",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: groq:openai/gpt-oss-120b rate-limited until 20:09"
+    },
+    {
+     "model": "gemini:gemini-3.1-flash-lite",
+     "ok": true,
+     "ms": 1720,
+     "cached": false,
+     "error": null
+    }
+   ],
+   "engine": "doctr"
+  },
+  "vision": {
+   "ok": true,
+   "model": "gemini:gemini-3.1-flash-lite",
+   "ms": 3830,
+   "cached": false,
+   "error": null,
+   "tried": [
+    {
+     "model": "gemini:gemini-3.5-flash",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: gemini:gemini-3.5-flash rate-limited until 20:29"
+    },
+    {
+     "model": "gemini:gemini-3.1-flash-lite",
+     "ok": true,
+     "ms": 3830,
+     "cached": false,
+     "error": null
+    }
+   ],
+   "engine": null
+  }
+ },
+ "quality": {
+  "kind": "scan",
+  "rotation": 270,
+  "skew": -0.5,
+  "perspective": false,
+  "blur": 567.3,
+  "usable": true,
+  "pages": 1,
+  "ocr_engine": "doctr",
+  "ocr_conf": 0.979
+ },
+ "vendor_id": "TX5",
+ "po_id": "PO-50288",
+ "po_source": "inferred",
+ "internal_ref": null,
+ "payable": 919.12,
+ "children": null,
+ "audit": [
+  {
+   "event": "intake",
+   "data": "{\"filename\": \"test-150-d4-no-po-unique.jpg\", \"sha256\": \"a062e250a90380702da1fb6e179711b369a9475689470c16359f73c9c44cddf9\", \"sender\": \"accounts@maasbrugelectronicsbv.nl\", \"bytes\": 339821}"
+  },
+  {
+   "event": "decision",
+   "data": "{\"decision\": \"APPROVED\", \"reason\": \"All checks passed: duplicates (D1), bank (D2), 3-way match (D3) and data quality (D4). Work completed automatically: D4.1, D4.6, D4.7.\", \"failed\": []}"
+  },
+  {
+   "event": "resolved",
+   "data": "{\"decision\": \"APPROVED\", \"payments\": [\"PAY-00001\"], \"notifications\": [], \"tasks\": []}"
+  }
+ ],
+ "notifications": [],
+ "tasks": [],
+ "wall_s": 17.25
+}

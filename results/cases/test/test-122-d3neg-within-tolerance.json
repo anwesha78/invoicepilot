@@ -1,0 +1,390 @@
+{
+ "case_id": "test-122-d3neg-within-tolerance",
+ "split": "test",
+ "gt": {
+  "case_id": "test-122-d3neg-within-tolerance",
+  "split": "test",
+  "scenario": "d3neg-within-tolerance",
+  "template": "corporate",
+  "template_seen": true,
+  "format": "png",
+  "file": "test-122-d3neg-within-tolerance.png",
+  "file_type": "png",
+  "currency": "INR",
+  "vendor_id": "T18",
+  "sender_email": "accounts@ellorafasteners.co.in",
+  "defences": [
+   "D3"
+  ],
+  "defects": [],
+  "hard_negative": true,
+  "expected": {
+   "decision": "APPROVED",
+   "doc_type": "invoice",
+   "rule_ids": [],
+   "autofills": [],
+   "corrections": [],
+   "vendor_request": [],
+   "children": [],
+   "payable": null
+  },
+  "fields": {
+   "document_type": "invoice",
+   "vendor_name": "Ellora Fasteners Pvt Ltd",
+   "vendor_tax_id": "06EEDCK4843Y1Z9",
+   "invoice_number": "EFP/26-27/1740",
+   "invoice_date": "2026-12-16",
+   "due_date": null,
+   "payment_terms": "Net 45",
+   "po_number": "PO-50229",
+   "currency": "INR",
+   "billing_period": null,
+   "line_items": [
+    {
+     "item_code": "EFP-TR10",
+     "description": "Threaded rod M10 x 1 m",
+     "quantity": 60,
+     "unit_price": 186.76,
+     "amount": 11205.6
+    },
+    {
+     "item_code": "EFP-WS12",
+     "description": "Flat washer 12 mm (box of 200)",
+     "quantity": 120,
+     "unit_price": 413,
+     "amount": 49560
+    },
+    {
+     "item_code": "EFP-SS08",
+     "description": "Socket head cap screw M8 x 30 (box of 100)",
+     "quantity": 12,
+     "unit_price": 1148,
+     "amount": 13776
+    }
+   ],
+   "extra_charges": [],
+   "subtotal": 74541.6,
+   "tax_rate": 18.0,
+   "tax_amount": 13417.49,
+   "total": 87959.09,
+   "amount_in_words": "Rupees Eighty-Seven Thousand Nine Hundred Fifty-Nine and Nine Paise Only",
+   "prices_include_tax": false,
+   "bank": {
+    "account_holder": "Ellora Fasteners Pvt Ltd",
+    "account_number": "95234834977836",
+    "ifsc": "SBIN0511729",
+    "swift": "SBININBB",
+    "bank_name": "State Bank of India"
+   }
+  },
+  "truth": {
+   "subtotal": 74541.6,
+   "tax_amount": 13417.49,
+   "total": 87959.09,
+   "vendor_id": "T18",
+   "po_id": "PO-50229",
+   "invoice_number": "EFP/26-27/1740"
+  },
+  "preconditions": [],
+  "damage": {},
+  "note": "",
+  "extra": {},
+  "original": null
+ },
+ "ok": true,
+ "decision": "APPROVED",
+ "reason": "All checks passed: duplicates (D1), bank (D2), 3-way match (D3) and data quality (D4). Work completed automatically: D4.6.",
+ "kind": "STRAIGHT_THROUGH",
+ "rules": [],
+ "ext": {
+  "document_type": "invoice",
+  "vendor_name": "Ellora Fasteners Pvt Ltd",
+  "vendor_tax_id": "06EEDCK4843Y1Z9",
+  "vendor_address": "91, Sector 63, Faridabad 398939, Haryana",
+  "invoice_number": "EFP/26-27/1740",
+  "invoice_date": "2026-12-16",
+  "due_date": "2027-01-30",
+  "payment_terms": "Net 45",
+  "po_number": "PO-50229",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "EFP-TR10",
+    "description": "Threaded rod M10 X 1m",
+    "quantity": 60.0,
+    "unit_price": 186.76,
+    "amount": 11205.6,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "EFP-WS12",
+    "description": "Flat washer 12 mm (box of 200)",
+    "quantity": 120.0,
+    "unit_price": 413.0,
+    "amount": 49560.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "EFP-SS08",
+    "description": "Socket head cap screw M8 x 30 (box of 100)",
+    "quantity": 12.0,
+    "unit_price": 1148.0,
+    "amount": 13776.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 74541.6,
+  "tax_rate": 18.0,
+  "tax_amount": 13417.49,
+  "tax_breakdown": [
+   {
+    "rate": 18.0,
+    "taxable": 74541.6,
+    "tax": 13417.49
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 87959.09,
+  "amount_in_words": "Rupees Eighty-Seven Thousand Nine Hundred Fifty-Nine and Nine Paise Only",
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Ellora Fasteners Pvt Ltd",
+   "account_number": "95234834977836",
+   "ifsc": "SBIN0511729",
+   "swift": "SBININBB",
+   "bank_name": "State Bank of India"
+  },
+  "confidence": {
+   "vendor_name": 0.95,
+   "invoice_number": 0.95,
+   "invoice_date": 0.95,
+   "po_number": 0.95,
+   "line_items": 0.95,
+   "total": 0.95,
+   "bank": 0.95
+  }
+ },
+ "ext_read": {
+  "document_type": "invoice",
+  "vendor_name": "Ellora Fasteners Pvt Ltd",
+  "vendor_tax_id": "06EEDCK4843Y1Z9",
+  "vendor_address": "91, Sector 63, Faridabad 398939, Haryana",
+  "invoice_number": "EFP/26-27/1740",
+  "invoice_date": "2026-12-16",
+  "due_date": null,
+  "payment_terms": "Net 45",
+  "po_number": "PO-50229",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "EFP-TR10",
+    "description": "Threaded rod M10 X 1m",
+    "quantity": 60.0,
+    "unit_price": 186.76,
+    "amount": 11205.6,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "EFP-WS12",
+    "description": "Flat washer 12 mm (box of 200)",
+    "quantity": 120.0,
+    "unit_price": 413.0,
+    "amount": 49560.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "EFP-SS08",
+    "description": "Socket head cap screw M8 x 30 (box of 100)",
+    "quantity": 12.0,
+    "unit_price": 1148.0,
+    "amount": 13776.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 74541.6,
+  "tax_rate": 18.0,
+  "tax_amount": 13417.49,
+  "tax_breakdown": [
+   {
+    "rate": 18.0,
+    "taxable": 74541.6,
+    "tax": 13417.49
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 87959.09,
+  "amount_in_words": "Rupees Eighty-Seven Thousand Nine Hundred Fifty-Nine and Nine Paise Only",
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Ellora Fasteners Pvt Ltd",
+   "account_number": "195234834977836",
+   "ifsc": "SBIN0511729",
+   "swift": "SBININBB",
+   "bank_name": "State Bank of India"
+  },
+  "confidence": {
+   "vendor_name": 0.95,
+   "invoice_number": 0.95,
+   "invoice_date": 0.95,
+   "po_number": 0.95,
+   "line_items": 0.95,
+   "total": 0.95,
+   "bank": 0.95
+  }
+ },
+ "fills": [
+  {
+   "field": "due_date",
+   "value": "2027-01-30",
+   "source": "terms",
+   "how": "invoice date + 'Net 45'"
+  }
+ ],
+ "corrections": [
+  {
+   "field": "bank.account_number",
+   "from": "195234834977836",
+   "to": "95234834977836",
+   "why": "readers disagreed by <=2 characters; one reads exactly the verified master value"
+  }
+ ],
+ "missing": [],
+ "timings": {
+  "intake": 0.7,
+  "read": 7898.1,
+  "extract": 69109.7,
+  "verify": 33.1,
+  "match": 12.2,
+  "D0": 1.4,
+  "D1": 7.1,
+  "D2": 2.4,
+  "D3": 1.0,
+  "D4": 0.9,
+  "decide": 0.8,
+  "resolve": 13.0,
+  "total": 77125.6,
+  "complete": 77125.6
+ },
+ "cost_usd": 0.002606395,
+ "cached": false,
+ "readers": {
+  "ocr": {
+   "ok": true,
+   "model": "groq:openai/gpt-oss-20b",
+   "ms": 1485,
+   "cached": false,
+   "error": null,
+   "tried": [
+    {
+     "model": "groq:openai/gpt-oss-120b",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: groq:openai/gpt-oss-120b rate-limited until 20:09"
+    },
+    {
+     "model": "gemini:gemini-3.1-flash-lite",
+     "ok": false,
+     "ms": 31639,
+     "cached": false,
+     "error": "InstructorRetryException: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}"
+    },
+    {
+     "model": "gemini:gemini-3.5-flash-lite",
+     "ok": false,
+     "ms": 1190,
+     "cached": false,
+     "error": "InstructorRetryException: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}"
+    },
+    {
+     "model": "groq:openai/gpt-oss-20b",
+     "ok": true,
+     "ms": 1485,
+     "cached": false,
+     "error": null
+    }
+   ],
+   "engine": "doctr"
+  },
+  "vision": {
+   "ok": true,
+   "model": "groq:qwen/qwen3.8-27b",
+   "ms": 5607,
+   "cached": false,
+   "error": null,
+   "tried": [
+    {
+     "model": "gemini:gemini-3.5-flash",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: gemini:gemini-3.5-flash rate-limited until 20:29"
+    },
+    {
+     "model": "gemini:gemini-3.1-flash-lite",
+     "ok": false,
+     "ms": 53777,
+     "cached": false,
+     "error": "InstructorRetryException: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}"
+    },
+    {
+     "model": "gemini:gemini-3.5-flash-lite",
+     "ok": false,
+     "ms": 7121,
+     "cached": false,
+     "error": "InstructorRetryException: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}"
+    },
+    {
+     "model": "groq:qwen/qwen3.8-27b",
+     "ok": true,
+     "ms": 5607,
+     "cached": false,
+     "error": null
+    }
+   ],
+   "engine": null
+  }
+ },
+ "quality": {
+  "kind": "scan",
+  "rotation": 0,
+  "skew": 0.0,
+  "perspective": false,
+  "blur": 911.4,
+  "usable": true,
+  "pages": 1,
+  "ocr_engine": "doctr",
+  "ocr_conf": 0.981
+ },
+ "vendor_id": "T18",
+ "po_id": "PO-50229",
+ "po_source": "invoice",
+ "internal_ref": null,
+ "payable": 87959.09000000001,
+ "children": null,
+ "audit": [
+  {
+   "event": "intake",
+   "data": "{\"filename\": \"test-122-d3neg-within-tolerance.png\", \"sha256\": \"d11992f94af69fe725d70521632d5b88da53ec0ecc3335311b065320a66b2cff\", \"sender\": \"accounts@ellorafasteners.co.in\", \"bytes\": 1432957}"
+  },
+  {
+   "event": "decision",
+   "data": "{\"decision\": \"APPROVED\", \"reason\": \"All checks passed: duplicates (D1), bank (D2), 3-way match (D3) and data quality (D4). Work completed automatically: D4.6.\", \"failed\": []}"
+  },
+  {
+   "event": "resolved",
+   "data": "{\"decision\": \"APPROVED\", \"payments\": [\"PAY-00001\"], \"notifications\": [], \"tasks\": []}"
+  }
+ ],
+ "notifications": [],
+ "tasks": [],
+ "wall_s": 77.13
+}

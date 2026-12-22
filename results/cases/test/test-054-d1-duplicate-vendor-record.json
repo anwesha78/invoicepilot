@@ -1,0 +1,418 @@
+{
+ "case_id": "test-054-d1-duplicate-vendor-record",
+ "split": "test",
+ "gt": {
+  "case_id": "test-054-d1-duplicate-vendor-record",
+  "split": "test",
+  "scenario": "d1-duplicate-vendor-record",
+  "template": "corporate",
+  "template_seen": true,
+  "format": "born_digital",
+  "file": "test-054-d1-duplicate-vendor-record.pdf",
+  "file_type": "pdf",
+  "currency": "USD",
+  "vendor_id": "TX3D",
+  "sender_email": "accounts@bluemesaanalyticsinc.com",
+  "defences": [
+   "D1"
+  ],
+  "defects": [],
+  "hard_negative": false,
+  "expected": {
+   "decision": "REJECTED",
+   "doc_type": "invoice",
+   "rule_ids": [
+    "D1.3",
+    "D1.6"
+   ],
+   "autofills": [],
+   "corrections": [],
+   "vendor_request": [],
+   "children": [],
+   "payable": null
+  },
+  "fields": {
+   "document_type": "invoice",
+   "vendor_name": "Blue Mesa Analytics Inc. (Unit 2)",
+   "vendor_tax_id": "76-5414006",
+   "invoice_number": "BM-1160",
+   "invoice_date": "2026-11-21",
+   "due_date": null,
+   "payment_terms": "Net 45",
+   "po_number": "PO-50106",
+   "currency": "USD",
+   "billing_period": null,
+   "line_items": [
+    {
+     "item_code": "BM-DSHM",
+     "description": "Analytics dashboard subscription - monthly",
+     "quantity": 4.0,
+     "unit_price": 4285.6,
+     "amount": 17142.4
+    },
+    {
+     "item_code": "BM-CONH",
+     "description": "Data consulting (per hour)",
+     "quantity": 5.0,
+     "unit_price": 193.33,
+     "amount": 966.65
+    }
+   ],
+   "extra_charges": [],
+   "subtotal": 18109.05,
+   "tax_rate": 8.25,
+   "tax_amount": 1494.0,
+   "total": 19603.05,
+   "amount_in_words": null,
+   "prices_include_tax": false,
+   "bank": {
+    "account_holder": "Blue Mesa Analytics Inc.",
+    "account_number": "57758463205",
+    "ifsc": null,
+    "swift": "BOFAUS3NXXX",
+    "bank_name": "Bank of America"
+   }
+  },
+  "truth": {
+   "subtotal": 18109.05,
+   "tax_amount": 1494.0,
+   "total": 19603.05,
+   "vendor_id": "TX3D",
+   "po_id": "PO-50106",
+   "invoice_number": "BM-1160"
+  },
+  "preconditions": [],
+  "damage": {},
+  "note": "",
+  "extra": {},
+  "original": {
+   "invoice_no": "BM-1160",
+   "payment_ref": "SWIFT202684015530",
+   "paid_date": "2026-12-12",
+   "amount": 19603.05,
+   "vendor_id": "TX3"
+  }
+ },
+ "ok": true,
+ "decision": "REJECTED",
+ "reason": "Duplicate of BM-1160 paid on 2026-12-12 (ref SWIFT202684015530); duplicate score 1.00. D1.3 Invoice no. 'BM-1160' normalises to 'BM1160', same as BM-1160 from this vendor.; D1.4 Same vendor, PO, line items and total as BM-1160 (renumbered duplicate).",
+ "kind": "DUPLICATE",
+ "rules": [
+  {
+   "rule_id": "D1.3",
+   "defence": "D1",
+   "name": "Normalised invoice no.",
+   "passed": false,
+   "severity": "reject",
+   "message": "Invoice no. 'BM-1160' normalises to 'BM1160', same as BM-1160 from this vendor.",
+   "evidence": {
+    "normalised": "BM1160",
+    "original": "BM-1160"
+   },
+   "weight": 1.0,
+   "na": false
+  },
+  {
+   "rule_id": "D1.4",
+   "defence": "D1",
+   "name": "Content fingerprint",
+   "passed": false,
+   "severity": "reject",
+   "message": "Same vendor, PO, line items and total as BM-1160 (renumbered duplicate).",
+   "evidence": {
+    "fingerprint": "08819ec94f1e",
+    "original": "BM-1160"
+   },
+   "weight": 0.95,
+   "na": false
+  },
+  {
+   "rule_id": "D1.6",
+   "defence": "D1",
+   "name": "Cross-vendor",
+   "passed": false,
+   "severity": "signal",
+   "message": "Vendor record TX3 duplicates TX3D (Blue Mesa Analytics Inc. (Unit 2)): same tax ID / bank account. (invoices are de-duplicated across both records)",
+   "evidence": {
+    "duplicate_record": "TX3",
+    "original_record": "TX3D"
+   },
+   "weight": 0.1,
+   "na": false
+  },
+  {
+   "rule_id": "D3.2",
+   "defence": "D3",
+   "name": "Qty billed <= received",
+   "passed": false,
+   "severity": "hold",
+   "message": "Line 1 (BM-DSHM): billed 4 but only 0 received and not yet billed (GRN 4, billed before 4).",
+   "evidence": {
+    "issues": [
+     {
+      "line": 1,
+      "item": "BM-DSHM",
+      "billed": 4.0,
+      "received_unbilled": 0.0,
+      "received": 4.0,
+      "billed_before": 4.0
+     },
+     {
+      "line": 2,
+      "item": "BM-CONH",
+      "billed": 5.0,
+      "received_unbilled": 0.0,
+      "received": 5.0,
+      "billed_before": 5.0
+     }
+    ]
+   },
+   "weight": 0.0,
+   "na": false
+  },
+  {
+   "rule_id": "D3.4",
+   "defence": "D3",
+   "name": "Cumulative <= PO",
+   "passed": false,
+   "severity": "hold",
+   "message": "Line 1 (BM-DSHM): 4 already billed of PO qty 4; billing 4 more exceeds the PO.",
+   "evidence": {
+    "issues": [
+     {
+      "line": 1,
+      "item": "BM-DSHM",
+      "billed": 4.0,
+      "po_qty": 4.0,
+      "billed_before": 4.0
+     },
+     {
+      "line": 2,
+      "item": "BM-CONH",
+      "billed": 5.0,
+      "po_qty": 5.0,
+      "billed_before": 5.0
+     }
+    ]
+   },
+   "weight": 0.0,
+   "na": false
+  }
+ ],
+ "ext": {
+  "document_type": "invoice",
+  "vendor_name": "BM Blue Mesa Analytics Inc. (Unit 2)",
+  "vendor_tax_id": "76-5414006",
+  "vendor_address": "14 Industrieweg, Denver, CO",
+  "invoice_number": "BM-1160",
+  "invoice_date": "2026-11-21",
+  "due_date": "2027-01-05",
+  "payment_terms": "Net 45",
+  "po_number": "PO-50106",
+  "currency": "USD",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "BM-DSHM",
+    "description": "Analytics dashboard subscription - monthly",
+    "quantity": 4.0,
+    "unit_price": 4285.6,
+    "amount": 17142.4,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "BM-CONH",
+    "description": "Data consulting (per hour)",
+    "quantity": 5.0,
+    "unit_price": 193.33,
+    "amount": 966.65,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 18109.05,
+  "tax_rate": 8.25,
+  "tax_amount": 1494.0,
+  "tax_breakdown": [
+   {
+    "rate": 8.25,
+    "taxable": 18109.05,
+    "tax": 1494.0
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 19603.05,
+  "amount_in_words": null,
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Blue Mesa Analytics Inc.",
+   "account_number": "57758463205",
+   "ifsc": null,
+   "swift": "BOFAUS3NXXX",
+   "bank_name": "Bank of America"
+  },
+  "confidence": {
+   "vendor_name": 0.99,
+   "invoice_number": 0.99,
+   "invoice_date": 0.99,
+   "po_number": 0.99,
+   "line_items": 0.98,
+   "total": 0.99,
+   "bank": 0.98
+  }
+ },
+ "ext_read": {
+  "document_type": "invoice",
+  "vendor_name": "BM Blue Mesa Analytics Inc. (Unit 2)",
+  "vendor_tax_id": "76-5414006",
+  "vendor_address": "14 Industrieweg, Denver, CO",
+  "invoice_number": "BM-1160",
+  "invoice_date": "2026-11-21",
+  "due_date": null,
+  "payment_terms": "Net 45",
+  "po_number": "PO-50106",
+  "currency": "USD",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "BM-DSHM",
+    "description": "Analytics dashboard subscription - monthly",
+    "quantity": 4.0,
+    "unit_price": 4285.6,
+    "amount": 17142.4,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "BM-CONH",
+    "description": "Data consulting (per hour)",
+    "quantity": 5.0,
+    "unit_price": 193.33,
+    "amount": 966.65,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 18109.05,
+  "tax_rate": 8.25,
+  "tax_amount": 1494.0,
+  "tax_breakdown": [
+   {
+    "rate": 8.25,
+    "taxable": 18109.05,
+    "tax": 1494.0
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 19603.05,
+  "amount_in_words": null,
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Blue Mesa Analytics Inc.",
+   "account_number": "57758463205",
+   "ifsc": null,
+   "swift": "BOFAUS3NXXX",
+   "bank_name": "Bank of America"
+  },
+  "confidence": {
+   "vendor_name": 0.99,
+   "invoice_number": 0.99,
+   "invoice_date": 0.99,
+   "po_number": 0.99,
+   "line_items": 0.98,
+   "total": 0.99,
+   "bank": 0.98
+  }
+ },
+ "fills": [
+  {
+   "field": "due_date",
+   "value": "2027-01-05",
+   "source": "terms",
+   "how": "invoice date + 'Net 45'"
+  }
+ ],
+ "corrections": [],
+ "missing": [],
+ "timings": {
+  "intake": 0.8,
+  "read": 14.1,
+  "extract": 1.2,
+  "verify": 12.1,
+  "match": 5.5,
+  "D0": 2.5,
+  "D1": 5.7,
+  "D2": 2.3,
+  "D3": 1.9,
+  "D4": 0.9,
+  "decide": 2.0,
+  "resolve": 7.7,
+  "total": 108.5,
+  "complete": 108.5
+ },
+ "cost_usd": 0.0011381999999999998,
+ "cached": true,
+ "readers": {
+  "text": {
+   "ok": true,
+   "model": "groq:openai/gpt-oss-120b",
+   "ms": 58658,
+   "cached": true,
+   "error": null,
+   "tried": [
+    {
+     "model": "groq:openai/gpt-oss-120b",
+     "ok": true,
+     "ms": 58658,
+     "cached": true,
+     "error": null
+    }
+   ],
+   "engine": null
+  }
+ },
+ "quality": {
+  "kind": "text"
+ },
+ "vendor_id": "TX3",
+ "po_id": "PO-50106",
+ "po_source": "invoice",
+ "internal_ref": null,
+ "payable": 0.0,
+ "children": null,
+ "audit": [
+  {
+   "event": "intake",
+   "data": "{\"filename\": \"test-054-d1-duplicate-vendor-record.pdf\", \"sha256\": \"03ca018443b476aa697a0677ad14052039b4c3473ba733bc16e1878408c77958\", \"sender\": \"accounts@bluemesaanalyticsinc.com\", \"bytes\": 2943}"
+  },
+  {
+   "event": "decision",
+   "data": "{\"decision\": \"REJECTED\", \"reason\": \"Duplicate of BM-1160 paid on 2026-12-12 (ref SWIFT202684015530); duplicate score 1.00. D1.3 Invoice no. 'BM-1160' normalises to 'BM1160', same as BM-1160 from this vendor.; D1.4 Same vendor, PO, line items and total as BM-1160 (renumbered duplicate).\", \"failed\": [\"D1.3\", \"D1.4\", \"D1.6\", \"D3.2\", \"D3.4\"]}"
+  },
+  {
+   "event": "resolved",
+   "data": "{\"decision\": \"REJECTED\", \"payments\": [], \"notifications\": [\"N-00001\", \"N-00002\"], \"tasks\": []}"
+  }
+ ],
+ "notifications": [
+  {
+   "kind": "duplicate_vendor_reply",
+   "to_role": "vendor",
+   "to_email": "meowyadav2+vendor.tx3@gmail.com",
+   "subject": "Invoice BM-1160: already paid / already received",
+   "status": "logged"
+  },
+  {
+   "kind": "duplicate_ap_sidebyside",
+   "to_role": "ap",
+   "to_email": "meowyadav2+ap@gmail.com",
+   "subject": "[Duplicate blocked] BM-1160 vs BM-1160",
+   "status": "logged"
+  }
+ ],
+ "tasks": [],
+ "wall_s": 0.11
+}

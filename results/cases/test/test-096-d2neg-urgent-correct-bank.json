@@ -1,0 +1,441 @@
+{
+ "case_id": "test-096-d2neg-urgent-correct-bank",
+ "split": "test",
+ "gt": {
+  "case_id": "test-096-d2neg-urgent-correct-bank",
+  "split": "test",
+  "scenario": "d2neg-urgent-correct-bank",
+  "template": "letterhead",
+  "template_seen": false,
+  "format": "scan150",
+  "file": "test-096-d2neg-urgent-correct-bank.jpg",
+  "file_type": "jpg",
+  "currency": "INR",
+  "vendor_id": "T06",
+  "sender_email": "accounts@ajantaofficesuppliesin.in",
+  "defences": [
+   "D2"
+  ],
+  "defects": [],
+  "hard_negative": true,
+  "expected": {
+   "decision": "APPROVED",
+   "doc_type": "invoice",
+   "rule_ids": [],
+   "autofills": [],
+   "corrections": [],
+   "vendor_request": [],
+   "children": [],
+   "payable": null
+  },
+  "fields": {
+   "document_type": "invoice",
+   "vendor_name": "Ajanta Office Supplies Industries",
+   "vendor_tax_id": "29AJCCY3585F1ZF",
+   "invoice_number": "AOS/26-27/1796",
+   "invoice_date": "2026-12-17",
+   "due_date": null,
+   "payment_terms": "Net 30",
+   "po_number": "PO-50181",
+   "currency": "INR",
+   "billing_period": null,
+   "line_items": [
+    {
+     "item_code": "AOS-NBA5",
+     "description": "Spiral notebook A5 200 pages",
+     "quantity": 200.0,
+     "unit_price": 82.82,
+     "amount": 16564.0
+    },
+    {
+     "item_code": "AOS-WBM4",
+     "description": "Whiteboard marker set of 4",
+     "quantity": 100.0,
+     "unit_price": 190,
+     "amount": 19000.0
+    },
+    {
+     "item_code": "AOS-A475",
+     "description": "A4 copier paper 75 gsm (ream)",
+     "quantity": 120.0,
+     "unit_price": 266,
+     "amount": 31920.0
+    }
+   ],
+   "extra_charges": [],
+   "subtotal": 67484.0,
+   "tax_rate": 5.0,
+   "tax_amount": 3374.2,
+   "total": 70858.2,
+   "amount_in_words": "Rupees Seventy Thousand Eight Hundred Fifty-Eight and Twenty Paise Only",
+   "prices_include_tax": false,
+   "bank": {
+    "account_holder": "Ajanta Office Supplies Industries",
+    "account_number": "85055133256662",
+    "ifsc": "UTIB0393618",
+    "swift": "AXISINBB",
+    "bank_name": "Axis Bank"
+   }
+  },
+  "truth": {
+   "subtotal": 67484.0,
+   "tax_amount": 3374.2,
+   "total": 70858.2,
+   "vendor_id": "T06",
+   "po_id": "PO-50181",
+   "invoice_number": "AOS/26-27/1796"
+  },
+  "preconditions": [],
+  "damage": {},
+  "note": "",
+  "extra": {},
+  "original": null
+ },
+ "ok": true,
+ "decision": "HOLD",
+ "reason": "Needs human review: D4.3 3 value(s) not found on the page: invoice_date, line_items.0.amount, line_items.2.quantity.; D4.4 Readers disagree on invoice_date; cannot pick a value safely.",
+ "kind": "HUMAN_REVIEW",
+ "rules": [
+  {
+   "rule_id": "D2.5",
+   "defence": "D2",
+   "name": "Pressure language",
+   "passed": false,
+   "severity": "signal",
+   "message": "Pressure wording found: urgent, immediately (signal only).",
+   "evidence": {
+    "phrases": [
+     "urgent",
+     "immediately"
+    ]
+   },
+   "weight": 0.2,
+   "na": false
+  },
+  {
+   "rule_id": "D2.6",
+   "defence": "D2",
+   "name": "Behaviour",
+   "passed": false,
+   "severity": "signal",
+   "message": "amount z-score 7.7 vs vendor history.",
+   "evidence": {
+    "z_score": 7.67,
+    "history": 7,
+    "signals": [
+     "amount z-score 7.7 vs vendor history"
+    ],
+    "verified_change": false
+   },
+   "weight": 0.15,
+   "na": false
+  },
+  {
+   "rule_id": "D4.3",
+   "defence": "D4",
+   "name": "Grounding",
+   "passed": false,
+   "severity": "hold",
+   "message": "3 value(s) not found on the page: invoice_date, line_items.0.amount, line_items.2.quantity.",
+   "evidence": {
+    "ungrounded": [
+     "invoice_date",
+     "line_items.0.amount",
+     "line_items.2.quantity"
+    ]
+   },
+   "weight": 0.0,
+   "na": false
+  },
+  {
+   "rule_id": "D4.4",
+   "defence": "D4",
+   "name": "Reader agreement",
+   "passed": false,
+   "severity": "hold",
+   "message": "Readers disagree on invoice_date; cannot pick a value safely.",
+   "evidence": {
+    "disagree": [
+     "invoice_date"
+    ],
+    "alternatives": {
+     "invoice_date": "2026-12-17"
+    }
+   },
+   "weight": 0.0,
+   "na": false
+  }
+ ],
+ "ext": {
+  "document_type": "invoice",
+  "vendor_name": "Ajanta Office Supplies Industries",
+  "vendor_tax_id": "29AJCCY3585F1ZF",
+  "vendor_address": "25. Pithampur Sector 3. Mysuru 444327. Karnataka",
+  "invoice_number": "AOS/3-27/1796",
+  "invoice_date": "2026-08-17",
+  "due_date": "2026-09-16",
+  "payment_terms": "Net 30",
+  "po_number": "PO-50181",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "AOS-NBA5",
+    "description": "Spiral notebook A5 200 pages",
+    "quantity": 200.0,
+    "unit_price": 82.82,
+    "amount": 16564.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "AOS-WBM4",
+    "description": "Whiteboard marker set of 4",
+    "quantity": 100.0,
+    "unit_price": 190.0,
+    "amount": 19000.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "AOS-A475",
+    "description": "A4 copier paper 75 gsm (ream)",
+    "quantity": 120.0,
+    "unit_price": 266.0,
+    "amount": 31920.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 67484.0,
+  "tax_rate": null,
+  "tax_amount": 3374.2,
+  "tax_breakdown": [
+   {
+    "rate": 2.5,
+    "taxable": null,
+    "tax": 1687.1
+   },
+   {
+    "rate": 2.5,
+    "taxable": null,
+    "tax": 1687.1
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 70858.2,
+  "amount_in_words": "Rupees SeventeThousand Eight Hundred Fifty-Eightind Twenty Paise Only",
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Ajanta Office supplies Industries",
+   "account_number": "85055133256662",
+   "ifsc": "UTIB0393618",
+   "swift": "AXISINBB",
+   "bank_name": "Axis Bank"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 0.9,
+   "po_number": 1.0,
+   "line_items": 0.95,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "ext_read": {
+  "document_type": "invoice",
+  "vendor_name": "Ajanta Office Supplies Industries",
+  "vendor_tax_id": "29AJCCY3585F1ZF",
+  "vendor_address": "25. Pithampur Sector 3. Mysuru 444327. Karnataka",
+  "invoice_number": "AOS/3-27/1796",
+  "invoice_date": "2026-08-17",
+  "due_date": null,
+  "payment_terms": "Net 30",
+  "po_number": "PO-50181",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "AOS-NBA5",
+    "description": "Spiral notebook A5 200 pages",
+    "quantity": 200.0,
+    "unit_price": 82.82,
+    "amount": 16564.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "AOS-WBM4",
+    "description": "Whiteboard marker set of 4",
+    "quantity": 100.0,
+    "unit_price": 190.0,
+    "amount": 19000.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "AOS-A475",
+    "description": "A4 copier paper 75 gsm (ream)",
+    "quantity": 120.0,
+    "unit_price": 266.0,
+    "amount": 31920.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 67484.0,
+  "tax_rate": null,
+  "tax_amount": 3374.2,
+  "tax_breakdown": [
+   {
+    "rate": 2.5,
+    "taxable": null,
+    "tax": 1687.1
+   },
+   {
+    "rate": 2.5,
+    "taxable": null,
+    "tax": 1687.1
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 70858.2,
+  "amount_in_words": "Rupees SeventeThousand Eight Hundred Fifty-Eightind Twenty Paise Only",
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Ajanta Office supplies Industries",
+   "account_number": "85055133256662",
+   "ifsc": "UTIB0393618",
+   "swift": "AXISINBB",
+   "bank_name": "Axis Bank"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 0.9,
+   "po_number": 1.0,
+   "line_items": 0.95,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "fills": [
+  {
+   "field": "due_date",
+   "value": "2026-09-16",
+   "source": "terms",
+   "how": "invoice date + 'Net 30'"
+  }
+ ],
+ "corrections": [],
+ "missing": [],
+ "timings": {
+  "intake": 0.8,
+  "read": 5770.7,
+  "extract": 21234.8,
+  "verify": 184.0,
+  "match": 6.6,
+  "D0": 0.9,
+  "D1": 4.7,
+  "D2": 2.0,
+  "D3": 0.9,
+  "D4": 0.9,
+  "decide": 0.7,
+  "resolve": 5.3,
+  "total": 27256.1,
+  "complete": 27256.1
+ },
+ "cost_usd": 0.0008807000000000001,
+ "cached": false,
+ "readers": {
+  "ocr": {
+   "ok": true,
+   "model": "gemini:gemini-3.1-flash-lite",
+   "ms": 4252,
+   "cached": false,
+   "error": null,
+   "tried": [
+    {
+     "model": "groq:openai/gpt-oss-120b",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: groq:openai/gpt-oss-120b rate-limited until 20:09"
+    },
+    {
+     "model": "gemini:gemini-3.1-flash-lite",
+     "ok": true,
+     "ms": 4252,
+     "cached": false,
+     "error": null
+    }
+   ],
+   "engine": "doctr"
+  },
+  "vision": {
+   "ok": true,
+   "model": "gemini:gemini-3.1-flash-lite",
+   "ms": 9808,
+   "cached": false,
+   "error": null,
+   "tried": [
+    {
+     "model": "gemini:gemini-3.5-flash",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: gemini:gemini-3.5-flash rate-limited until 20:29"
+    },
+    {
+     "model": "gemini:gemini-3.1-flash-lite",
+     "ok": true,
+     "ms": 9808,
+     "cached": false,
+     "error": null
+    }
+   ],
+   "engine": null
+  }
+ },
+ "quality": {
+  "kind": "scan",
+  "rotation": 0,
+  "skew": -0.4,
+  "perspective": false,
+  "blur": 304.1,
+  "usable": true,
+  "pages": 1,
+  "ocr_engine": "doctr",
+  "ocr_conf": 0.923
+ },
+ "vendor_id": "T06",
+ "po_id": "PO-50181",
+ "po_source": "invoice",
+ "internal_ref": null,
+ "payable": 70858.2,
+ "children": null,
+ "audit": [
+  {
+   "event": "intake",
+   "data": "{\"filename\": \"test-096-d2neg-urgent-correct-bank.jpg\", \"sha256\": \"b1eca4de6257b236be64d9eddbe7191bae9b71fa2584522b2bc8d921f589a633\", \"sender\": \"accounts@ajantaofficesuppliesin.in\", \"bytes\": 126487}"
+  },
+  {
+   "event": "decision",
+   "data": "{\"decision\": \"HOLD\", \"reason\": \"Needs human review: D4.3 3 value(s) not found on the page: invoice_date, line_items.0.amount, line_items.2.quantity.; D4.4 Readers disagree on invoice_date; cannot pick a value safely.\", \"failed\": [\"D2.5\", \"D2.6\", \"D4.3\", \"D4.4\"]}"
+  },
+  {
+   "event": "resolved",
+   "data": "{\"decision\": \"HOLD\", \"payments\": [], \"notifications\": [], \"tasks\": [\"T-00001\"]}"
+  }
+ ],
+ "notifications": [],
+ "tasks": [
+  {
+   "type": "scan_review",
+   "title": "Review AOS/3-27/1796: Needs human review: D4.3 3 value(s) not found on the page: invoice_date, line_items.0.amount, line_items.2.quantity.; D4.4 Readers disagree ",
+   "assignee_role": "ap"
+  }
+ ],
+ "wall_s": 27.26
+}

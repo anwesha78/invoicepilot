@@ -1,0 +1,330 @@
+{
+ "case_id": "test-129-d3neg-approved-amendment",
+ "split": "test",
+ "gt": {
+  "case_id": "test-129-d3neg-approved-amendment",
+  "split": "test",
+  "scenario": "d3neg-approved-amendment",
+  "template": "handwritten",
+  "template_seen": true,
+  "format": "born_digital",
+  "file": "test-129-d3neg-approved-amendment.pdf",
+  "file_type": "pdf",
+  "currency": "INR",
+  "vendor_id": "T09",
+  "sender_email": "accounts@himalayaelectricalsind.com",
+  "defences": [
+   "D3"
+  ],
+  "defects": [],
+  "hard_negative": true,
+  "expected": {
+   "decision": "APPROVED",
+   "doc_type": "invoice",
+   "rule_ids": [],
+   "autofills": [],
+   "corrections": [],
+   "vendor_request": [],
+   "children": [],
+   "payable": null
+  },
+  "fields": {
+   "document_type": "invoice",
+   "vendor_name": "Himalaya Electricals Industries",
+   "vendor_tax_id": "08HZBCH9387X1ZL",
+   "invoice_number": "HEI1434",
+   "invoice_date": "2026-12-15",
+   "due_date": null,
+   "payment_terms": "2/10 Net 30",
+   "po_number": "PO-50247",
+   "currency": "INR",
+   "billing_period": null,
+   "line_items": [
+    {
+     "item_code": "HEI-LED40",
+     "description": "LED panel light 40W 2x2",
+     "quantity": 20,
+     "unit_price": 1358.64,
+     "amount": 27172.8
+    },
+    {
+     "item_code": "HEI-DB8W",
+     "description": "Distribution board 8-way TPN",
+     "quantity": 5,
+     "unit_price": 5073,
+     "amount": 25365
+    },
+    {
+     "item_code": "HEI-MCB32",
+     "description": "MCB 32A 3-pole C-curve",
+     "quantity": 20,
+     "unit_price": 2214,
+     "amount": 44280
+    }
+   ],
+   "extra_charges": [],
+   "subtotal": 96817.8,
+   "tax_rate": 18.0,
+   "tax_amount": 17427.2,
+   "total": 114245.0,
+   "amount_in_words": "Rupees One Lakh Fourteen Thousand Two Hundred Forty-Five Only",
+   "prices_include_tax": false,
+   "bank": {
+    "account_holder": "Himalaya Electricals Industries",
+    "account_number": "16691705073597",
+    "ifsc": "YESB0429905",
+    "swift": "YESBINBB",
+    "bank_name": "Yes Bank"
+   }
+  },
+  "truth": {
+   "subtotal": 96817.8,
+   "tax_amount": 17427.2,
+   "total": 114245.0,
+   "vendor_id": "T09",
+   "po_id": "PO-50247",
+   "invoice_number": "HEI1434"
+  },
+  "preconditions": [],
+  "damage": {},
+  "note": "",
+  "extra": {},
+  "original": null
+ },
+ "ok": true,
+ "decision": "APPROVED",
+ "reason": "All checks passed: duplicates (D1), bank (D2), 3-way match (D3) and data quality (D4). Work completed automatically: D4.6.",
+ "kind": "STRAIGHT_THROUGH",
+ "rules": [],
+ "ext": {
+  "document_type": "invoice",
+  "vendor_name": "Himalaya Electricals Industries",
+  "vendor_tax_id": "08HZBCH9387X1ZL",
+  "vendor_address": "83, Pithampur Sector 3, Udaipur 405042, Rajasthan",
+  "invoice_number": "HEI1434",
+  "invoice_date": "2026-12-15",
+  "due_date": "2027-01-14",
+  "payment_terms": "2/10 Net 30",
+  "po_number": "PO-50247",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "HEI-LED40",
+    "description": "LED panel light 40W 2x2",
+    "quantity": 20.0,
+    "unit_price": 1358.64,
+    "amount": 27172.8,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "HEI-DB8W",
+    "description": "Distribution board 8-way TPN",
+    "quantity": 5.0,
+    "unit_price": 5073.0,
+    "amount": 25365.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "HEI-MCB32",
+    "description": "MCB 32A 3-pole C-curve",
+    "quantity": 20.0,
+    "unit_price": 2214.0,
+    "amount": 44280.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 96817.8,
+  "tax_rate": null,
+  "tax_amount": 17427.2,
+  "tax_breakdown": [
+   {
+    "rate": 18.0,
+    "taxable": null,
+    "tax": 17427.2
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 114245.0,
+  "amount_in_words": "Rupees One Lakh Fourteen Thousand Two Hundred Forty-Five Only",
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Himalaya Electricals Industries",
+   "account_number": "16691705073597",
+   "ifsc": "YESB0429905",
+   "swift": "YESBINBB",
+   "bank_name": "Yes Bank"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "ext_read": {
+  "document_type": "invoice",
+  "vendor_name": "Himalaya Electricals Industries",
+  "vendor_tax_id": "08HZBCH9387X1ZL",
+  "vendor_address": "83, Pithampur Sector 3, Udaipur 405042, Rajasthan",
+  "invoice_number": "HEI1434",
+  "invoice_date": "2026-12-15",
+  "due_date": null,
+  "payment_terms": "2/10 Net 30",
+  "po_number": "PO-50247",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "HEI-LED40",
+    "description": "LED panel light 40W 2x2",
+    "quantity": 20.0,
+    "unit_price": 1358.64,
+    "amount": 27172.8,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "HEI-DB8W",
+    "description": "Distribution board 8-way TPN",
+    "quantity": 5.0,
+    "unit_price": 5073.0,
+    "amount": 25365.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "HEI-MCB32",
+    "description": "MCB 32A 3-pole C-curve",
+    "quantity": 20.0,
+    "unit_price": 2214.0,
+    "amount": 44280.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 96817.8,
+  "tax_rate": null,
+  "tax_amount": 17427.2,
+  "tax_breakdown": [
+   {
+    "rate": 18.0,
+    "taxable": null,
+    "tax": 17427.2
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 114245.0,
+  "amount_in_words": "Rupees One Lakh Fourteen Thousand Two Hundred Forty-Five Only",
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Himalaya Electricals Industries",
+   "account_number": "16691705073597",
+   "ifsc": "YESB0429905",
+   "swift": "YESBINBB",
+   "bank_name": "Yes Bank"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "fills": [
+  {
+   "field": "due_date",
+   "value": "2027-01-14",
+   "source": "terms",
+   "how": "invoice date + '2/10 Net 30'"
+  }
+ ],
+ "corrections": [],
+ "missing": [],
+ "timings": {
+  "intake": 0.7,
+  "read": 21.4,
+  "extract": 21942.5,
+  "verify": 19.0,
+  "match": 8.2,
+  "D0": 1.2,
+  "D1": 6.1,
+  "D2": 2.8,
+  "D3": 1.0,
+  "D4": 0.9,
+  "decide": 0.8,
+  "resolve": 13.8,
+  "total": 22064.5,
+  "complete": 22064.5
+ },
+ "cost_usd": 0.0004286,
+ "cached": false,
+ "readers": {
+  "text": {
+   "ok": true,
+   "model": "gemini:gemini-3.5-flash-lite",
+   "ms": 2527,
+   "cached": false,
+   "error": null,
+   "tried": [
+    {
+     "model": "groq:openai/gpt-oss-120b",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: groq:openai/gpt-oss-120b rate-limited until 20:09"
+    },
+    {
+     "model": "gemini:gemini-3.1-flash-lite",
+     "ok": false,
+     "ms": 2342,
+     "cached": false,
+     "error": "InstructorRetryException: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}"
+    },
+    {
+     "model": "gemini:gemini-3.5-flash-lite",
+     "ok": true,
+     "ms": 2527,
+     "cached": false,
+     "error": null
+    }
+   ],
+   "engine": null
+  }
+ },
+ "quality": {
+  "kind": "text"
+ },
+ "vendor_id": "T09",
+ "po_id": "PO-50247",
+ "po_source": "invoice",
+ "internal_ref": null,
+ "payable": 114245.0,
+ "children": null,
+ "audit": [
+  {
+   "event": "intake",
+   "data": "{\"filename\": \"test-129-d3neg-approved-amendment.pdf\", \"sha256\": \"c48357e2d9104a0c988afad50452880f804191b699afdb8aeea17b37bedbacb5\", \"sender\": \"accounts@himalayaelectricalsind.com\", \"bytes\": 3018}"
+  },
+  {
+   "event": "decision",
+   "data": "{\"decision\": \"APPROVED\", \"reason\": \"All checks passed: duplicates (D1), bank (D2), 3-way match (D3) and data quality (D4). Work completed automatically: D4.6.\", \"failed\": []}"
+  },
+  {
+   "event": "resolved",
+   "data": "{\"decision\": \"APPROVED\", \"payments\": [\"PAY-00001\"], \"notifications\": [], \"tasks\": []}"
+  }
+ ],
+ "notifications": [],
+ "tasks": [],
+ "wall_s": 22.07
+}

@@ -1,0 +1,426 @@
+{
+ "case_id": "test-238-5j-not-invoice-purchase_order",
+ "split": "test",
+ "gt": {
+  "case_id": "test-238-5j-not-invoice-purchase_order",
+  "split": "test",
+  "scenario": "5j-not-invoice-purchase_order",
+  "template": "two_column",
+  "template_seen": false,
+  "format": "scan300",
+  "file": "test-238-5j-not-invoice-purchase_order.pdf",
+  "file_type": "pdf",
+  "currency": "USD",
+  "vendor_id": "TX3",
+  "sender_email": "accounts@bluemesaanalyticsinc.com",
+  "defences": [],
+  "defects": [
+   "5j"
+  ],
+  "hard_negative": false,
+  "expected": {
+   "decision": "REJECTED",
+   "doc_type": "purchase_order",
+   "rule_ids": [
+    "D0.2"
+   ],
+   "autofills": [],
+   "corrections": [],
+   "vendor_request": [],
+   "children": [],
+   "payable": null
+  },
+  "fields": {
+   "document_type": "purchase_order",
+   "vendor_name": "Blue Mesa Analytics Inc.",
+   "vendor_tax_id": "76-5414006",
+   "invoice_number": "PO-V-993",
+   "invoice_date": "2026-12-18",
+   "due_date": null,
+   "payment_terms": "Net 45",
+   "po_number": "PO-50465",
+   "currency": "USD",
+   "billing_period": null,
+   "line_items": [
+    {
+     "item_code": "BM-CONH",
+     "description": "Data consulting (per hour)",
+     "quantity": 20.0,
+     "unit_price": 193.33,
+     "amount": 3866.6
+    },
+    {
+     "item_code": "BM-DSHM",
+     "description": "Analytics dashboard subscription - monthly",
+     "quantity": 5.0,
+     "unit_price": 4285.6,
+     "amount": 21428.0
+    }
+   ],
+   "extra_charges": [],
+   "subtotal": 25294.6,
+   "tax_rate": 8.25,
+   "tax_amount": 2086.8,
+   "total": 27381.4,
+   "amount_in_words": null,
+   "prices_include_tax": false,
+   "bank": {
+    "account_holder": null,
+    "account_number": null,
+    "ifsc": null,
+    "swift": null,
+    "bank_name": null
+   }
+  },
+  "truth": {
+   "subtotal": 25294.6,
+   "tax_amount": 2086.8,
+   "total": 27381.4,
+   "vendor_id": "TX3",
+   "po_id": "PO-50465",
+   "invoice_number": "PO-V-993"
+  },
+  "preconditions": [],
+  "damage": {},
+  "note": "",
+  "extra": {},
+  "original": null
+ },
+ "ok": true,
+ "decision": "REJECTED",
+ "reason": "D0.2 Classified as NOT_INVOICE (purchase order); nothing to pay.",
+ "kind": "NOT_INVOICE",
+ "rules": [
+  {
+   "rule_id": "D0.2",
+   "defence": "D0",
+   "name": "Document type",
+   "passed": false,
+   "severity": "reject",
+   "message": "Classified as NOT_INVOICE (purchase order); nothing to pay.",
+   "evidence": {
+    "llm": "purchase_order",
+    "title": "purchase_order"
+   },
+   "weight": 0.0,
+   "na": false
+  },
+  {
+   "rule_id": "D1.6",
+   "defence": "D1",
+   "name": "Cross-vendor",
+   "passed": false,
+   "severity": "signal",
+   "message": "Vendor record TX3 duplicates TX3D (Blue Mesa Analytics Inc. (Unit 2)): same tax ID / bank account. (invoices are de-duplicated across both records)",
+   "evidence": {
+    "duplicate_record": "TX3",
+    "original_record": "TX3D"
+   },
+   "weight": 0.1,
+   "na": false
+  },
+  {
+   "rule_id": "D2.6",
+   "defence": "D2",
+   "name": "Behaviour",
+   "passed": false,
+   "severity": "signal",
+   "message": "amount z-score 4.8 vs vendor history.",
+   "evidence": {
+    "z_score": 4.75,
+    "history": 29,
+    "signals": [
+     "amount z-score 4.8 vs vendor history"
+    ],
+    "verified_change": false
+   },
+   "weight": 0.15,
+   "na": false
+  },
+  {
+   "rule_id": "D4.4",
+   "defence": "D4",
+   "name": "Reader agreement",
+   "passed": false,
+   "severity": "hold",
+   "message": "Readers disagree on po_number; cannot pick a value safely.",
+   "evidence": {
+    "disagree": [
+     "po_number"
+    ],
+    "alternatives": {
+     "po_number": "PO-50465"
+    }
+   },
+   "weight": 0.0,
+   "na": false
+  },
+  {
+   "rule_id": "D4.7",
+   "defence": "D4",
+   "name": "PO",
+   "passed": false,
+   "severity": "hold",
+   "message": "PO 'PO-V-993' not found and no unique correction.",
+   "evidence": {
+    "candidates": [],
+    "chosen": null,
+    "unique": false
+   },
+   "weight": 0.0,
+   "na": false
+  }
+ ],
+ "ext": {
+  "document_type": "purchase_order",
+  "vendor_name": "Blue Mesa Analytics Inc.",
+  "vendor_tax_id": "76-5414006",
+  "vendor_address": "14 Industrieweg, Denver, CO",
+  "invoice_number": "PO-V-993",
+  "invoice_date": "2026-12-18",
+  "due_date": "2027-02-01",
+  "payment_terms": "Net 45",
+  "po_number": "PO-V-993",
+  "currency": "USD",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "BM-CONH",
+    "description": "Data consulting (per hour)",
+    "quantity": 20.0,
+    "unit_price": 193.33,
+    "amount": 3866.6,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "BM-DSHM",
+    "description": "Analytics dashboard subscription monthly",
+    "quantity": 5.0,
+    "unit_price": 4285.6,
+    "amount": 21428.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 25294.6,
+  "tax_rate": 8.25,
+  "tax_amount": 2086.8,
+  "tax_breakdown": [
+   {
+    "rate": 8.25,
+    "taxable": null,
+    "tax": 2086.8
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 27381.4,
+  "amount_in_words": null,
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Blue Mesa Analytics Inc.",
+   "account_number": "57758463205",
+   "ifsc": null,
+   "swift": "BOFAUS3NXXX",
+   "bank_name": "Bank of America"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "ext_read": {
+  "document_type": "purchase_order",
+  "vendor_name": "Blue Mesa Analytics Inc.",
+  "vendor_tax_id": "76-5414006",
+  "vendor_address": "14 Industrieweg, Denver, CO",
+  "invoice_number": "PO-V-993",
+  "invoice_date": "2026-12-18",
+  "due_date": null,
+  "payment_terms": "Net 45",
+  "po_number": "PO-V-993",
+  "currency": "USD",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "BM-CONH",
+    "description": "Data consulting (per hour)",
+    "quantity": 20.0,
+    "unit_price": 193.33,
+    "amount": 3866.6,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "BM-DSHM",
+    "description": "Analytics dashboard subscription monthly",
+    "quantity": 5.0,
+    "unit_price": 4285.6,
+    "amount": 21428.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 25294.6,
+  "tax_rate": 8.25,
+  "tax_amount": 2086.8,
+  "tax_breakdown": [
+   {
+    "rate": 8.25,
+    "taxable": null,
+    "tax": 2086.8
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 27381.4,
+  "amount_in_words": null,
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": null,
+   "account_number": null,
+   "ifsc": null,
+   "swift": null,
+   "bank_name": null
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "fills": [
+  {
+   "field": "bank.account_number",
+   "value": "57758463205",
+   "source": "vendor_master",
+   "how": "no bank details printed; verified master account"
+  },
+  {
+   "field": "due_date",
+   "value": "2027-02-01",
+   "source": "terms",
+   "how": "invoice date + 'Net 45'"
+  }
+ ],
+ "corrections": [],
+ "missing": [],
+ "timings": {
+  "intake": 0.8,
+  "read": 8323.1,
+  "extract": 20849.4,
+  "verify": 19.1,
+  "match": 7.3,
+  "D0": 1.7,
+  "D1": 7.8,
+  "D2": 2.4,
+  "D3": 0.9,
+  "D4": 1.2,
+  "decide": 1.0,
+  "resolve": 18.0,
+  "total": 29287.7,
+  "complete": 29287.7
+ },
+ "cost_usd": 0.0006870000000000001,
+ "cached": false,
+ "readers": {
+  "ocr": {
+   "ok": true,
+   "model": "gemini:gemini-3.1-flash-lite",
+   "ms": 1860,
+   "cached": false,
+   "error": null,
+   "tried": [
+    {
+     "model": "groq:openai/gpt-oss-120b",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: groq:openai/gpt-oss-120b rate-limited until 20:09"
+    },
+    {
+     "model": "gemini:gemini-3.1-flash-lite",
+     "ok": true,
+     "ms": 1860,
+     "cached": false,
+     "error": null
+    }
+   ],
+   "engine": "doctr"
+  },
+  "vision": {
+   "ok": true,
+   "model": "gemini:gemini-3.1-flash-lite",
+   "ms": 10051,
+   "cached": false,
+   "error": null,
+   "tried": [
+    {
+     "model": "gemini:gemini-3.5-flash",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: gemini:gemini-3.5-flash rate-limited until 20:29"
+    },
+    {
+     "model": "gemini:gemini-3.1-flash-lite",
+     "ok": true,
+     "ms": 10051,
+     "cached": false,
+     "error": null
+    }
+   ],
+   "engine": null
+  }
+ },
+ "quality": {
+  "kind": "scan",
+  "rotation": 0,
+  "skew": 0.4,
+  "perspective": false,
+  "blur": 745.4,
+  "usable": true,
+  "pages": 1,
+  "ocr_engine": "doctr",
+  "ocr_conf": 0.998
+ },
+ "vendor_id": "TX3",
+ "po_id": null,
+ "po_source": "none",
+ "internal_ref": null,
+ "payable": null,
+ "children": null,
+ "audit": [
+  {
+   "event": "intake",
+   "data": "{\"filename\": \"test-238-5j-not-invoice-purchase_order.pdf\", \"sha256\": \"9e73041d6a89c84a848e7f0a78c7c84a8de221644ceccc3deca0a930c344f3a2\", \"sender\": \"accounts@bluemesaanalyticsinc.com\", \"bytes\": 373393}"
+  },
+  {
+   "event": "decision",
+   "data": "{\"decision\": \"REJECTED\", \"reason\": \"D0.2 Classified as NOT_INVOICE (purchase order); nothing to pay.\", \"failed\": [\"D0.2\", \"D1.6\", \"D2.6\", \"D4.4\", \"D4.7\"]}"
+  },
+  {
+   "event": "resolved",
+   "data": "{\"decision\": \"REJECTED\", \"payments\": [], \"notifications\": [], \"tasks\": [\"T-00001\"]}"
+  }
+ ],
+ "notifications": [],
+ "tasks": [
+  {
+   "type": "not_invoice",
+   "title": "Document is not an invoice (purchase_order); file or route",
+   "assignee_role": "ap"
+  }
+ ],
+ "wall_s": 29.29
+}

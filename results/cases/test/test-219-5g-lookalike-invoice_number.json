@@ -1,0 +1,373 @@
+{
+ "case_id": "test-219-5g-lookalike-invoice_number",
+ "split": "test",
+ "gt": {
+  "case_id": "test-219-5g-lookalike-invoice_number",
+  "split": "test",
+  "scenario": "5g-lookalike-invoice_number",
+  "template": "gst_tax",
+  "template_seen": true,
+  "format": "born_digital",
+  "file": "test-219-5g-lookalike-invoice_number.pdf",
+  "file_type": "pdf",
+  "currency": "INR",
+  "vendor_id": "T02",
+  "sender_email": "accounts@vindhyasteelenterprise.co.in",
+  "defences": [
+   "D4"
+  ],
+  "defects": [
+   "5g"
+  ],
+  "hard_negative": false,
+  "expected": {
+   "decision": "APPROVED",
+   "doc_type": "invoice",
+   "rule_ids": [
+    "D4.6"
+   ],
+   "autofills": [],
+   "corrections": [
+    {
+     "field": "invoice_number",
+     "from": "INV-lO098",
+     "to": "INV-10098"
+    }
+   ],
+   "vendor_request": [],
+   "children": [],
+   "payable": null
+  },
+  "fields": {
+   "document_type": "invoice",
+   "vendor_name": "Vindhya Steel Enterprises",
+   "vendor_tax_id": "29VNXCF6034V1ZX",
+   "invoice_number": "INV-lO098",
+   "invoice_date": "2026-12-15",
+   "due_date": null,
+   "payment_terms": "Net 15",
+   "po_number": "PO-50428",
+   "currency": "INR",
+   "billing_period": null,
+   "line_items": [
+    {
+     "item_code": "VSE-ANG50",
+     "description": "MS angle 50x50x6 (per tonne)",
+     "quantity": 3.0,
+     "unit_price": 51262,
+     "amount": 153786.0
+    },
+    {
+     "item_code": "VSE-CHN75",
+     "description": "MS channel 75x40 (per tonne)",
+     "quantity": 4.0,
+     "unit_price": 67630,
+     "amount": 270520.0
+    },
+    {
+     "item_code": "VSE-TMT12",
+     "description": "TMT bar Fe500D 12 mm (per tonne)",
+     "quantity": 2.0,
+     "unit_price": 64545,
+     "amount": 129090.0
+    },
+    {
+     "item_code": "VSE-MS08",
+     "description": "MS plate 8 mm (per tonne)",
+     "quantity": 6.0,
+     "unit_price": 54397,
+     "amount": 326382.0
+    }
+   ],
+   "extra_charges": [],
+   "subtotal": 879778.0,
+   "tax_rate": 5.0,
+   "tax_amount": 43988.9,
+   "total": 923766.9,
+   "amount_in_words": "Rupees Nine Lakh Twenty-Three Thousand Seven Hundred Sixty-Six and Ninety Paise Only",
+   "prices_include_tax": false,
+   "bank": {
+    "account_holder": "Vindhya Steel Enterprises",
+    "account_number": "79095596738659",
+    "ifsc": "CNRB0669503",
+    "swift": "CNRBINBB",
+    "bank_name": "Canara Bank"
+   }
+  },
+  "truth": {
+   "subtotal": 879778.0,
+   "tax_amount": 43988.9,
+   "total": 923766.9,
+   "vendor_id": "T02",
+   "po_id": "PO-50428",
+   "invoice_number": "INV-10098"
+  },
+  "preconditions": [],
+  "damage": {},
+  "note": "",
+  "extra": {},
+  "original": null
+ },
+ "ok": true,
+ "decision": "APPROVED",
+ "reason": "All checks passed: duplicates (D1), bank (D2), 3-way match (D3) and data quality (D4). Work completed automatically: D4.6.",
+ "kind": "STRAIGHT_THROUGH",
+ "rules": [],
+ "ext": {
+  "document_type": "invoice",
+  "vendor_name": "Vindhya Steel Enterprises",
+  "vendor_tax_id": "29VNXCF6034V1ZX",
+  "vendor_address": "96, Bommasandra Industrial Area, Hubballi 720894, Karnataka",
+  "invoice_number": "INV-10098",
+  "invoice_date": "2026-12-15",
+  "due_date": "2026-12-30",
+  "payment_terms": "Net 15",
+  "po_number": "PO-50428",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "VSE-ANG50",
+    "description": "MS angle 50x50x6 (per tonne)",
+    "quantity": 3.0,
+    "unit_price": 51262.0,
+    "amount": 153786.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "VSE-CHN75",
+    "description": "MS channel 75x40 (per tonne)",
+    "quantity": 4.0,
+    "unit_price": 67630.0,
+    "amount": 270520.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "VSE-TMT12",
+    "description": "TMT bar Fe500D 12 mm (per tonne)",
+    "quantity": 2.0,
+    "unit_price": 64545.0,
+    "amount": 129090.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "VSE-MS08",
+    "description": "MS plate 8 mm (per tonne)",
+    "quantity": 6.0,
+    "unit_price": 54397.0,
+    "amount": 326382.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 879778.0,
+  "tax_rate": null,
+  "tax_amount": 43988.9,
+  "tax_breakdown": [
+   {
+    "rate": 2.5,
+    "taxable": null,
+    "tax": 21994.45
+   },
+   {
+    "rate": 2.5,
+    "taxable": null,
+    "tax": 21994.45
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 923766.9,
+  "amount_in_words": "Rupees Nine Lakh Twenty-Three Thousand Seven Hundred Sixty-Six and Ninety Paise Only",
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Vindhya Steel Enterprises",
+   "account_number": "79095596738659",
+   "ifsc": "CNRB0669503",
+   "swift": "CNRBINBB",
+   "bank_name": "Canara Bank"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "ext_read": {
+  "document_type": "invoice",
+  "vendor_name": "Vindhya Steel Enterprises",
+  "vendor_tax_id": "29VNXCF6034V1ZX",
+  "vendor_address": "96, Bommasandra Industrial Area, Hubballi 720894, Karnataka",
+  "invoice_number": "INV-lO098",
+  "invoice_date": "2026-12-15",
+  "due_date": null,
+  "payment_terms": "Net 15",
+  "po_number": "PO-50428",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "VSE-ANG50",
+    "description": "MS angle 50x50x6 (per tonne)",
+    "quantity": 3.0,
+    "unit_price": 51262.0,
+    "amount": 153786.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "VSE-CHN75",
+    "description": "MS channel 75x40 (per tonne)",
+    "quantity": 4.0,
+    "unit_price": 67630.0,
+    "amount": 270520.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "VSE-TMT12",
+    "description": "TMT bar Fe500D 12 mm (per tonne)",
+    "quantity": 2.0,
+    "unit_price": 64545.0,
+    "amount": 129090.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "VSE-MS08",
+    "description": "MS plate 8 mm (per tonne)",
+    "quantity": 6.0,
+    "unit_price": 54397.0,
+    "amount": 326382.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 879778.0,
+  "tax_rate": null,
+  "tax_amount": 43988.9,
+  "tax_breakdown": [
+   {
+    "rate": 2.5,
+    "taxable": null,
+    "tax": 21994.45
+   },
+   {
+    "rate": 2.5,
+    "taxable": null,
+    "tax": 21994.45
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 923766.9,
+  "amount_in_words": "Rupees Nine Lakh Twenty-Three Thousand Seven Hundred Sixty-Six and Ninety Paise Only",
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Vindhya Steel Enterprises",
+   "account_number": "79095596738659",
+   "ifsc": "CNRB0669503",
+   "swift": "CNRBINBB",
+   "bank_name": "Canara Bank"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "fills": [
+  {
+   "field": "due_date",
+   "value": "2026-12-30",
+   "source": "terms",
+   "how": "invoice date + 'Net 15'"
+  }
+ ],
+ "corrections": [
+  {
+   "field": "invoice_number",
+   "from": "INV-lO098",
+   "to": "INV-10098",
+   "why": "OCR look-alike characters"
+  }
+ ],
+ "missing": [],
+ "timings": {
+  "intake": 0.8,
+  "read": 18.8,
+  "extract": 7231.7,
+  "verify": 26.0,
+  "match": 12.5,
+  "D0": 1.4,
+  "D1": 10.5,
+  "D2": 4.7,
+  "D3": 1.5,
+  "D4": 1.4,
+  "decide": 1.1,
+  "resolve": 15.4,
+  "total": 7390.0,
+  "complete": 7390.0
+ },
+ "cost_usd": 0.00047490000000000005,
+ "cached": false,
+ "readers": {
+  "text": {
+   "ok": true,
+   "model": "gemini:gemini-3.1-flash-lite",
+   "ms": 2906,
+   "cached": false,
+   "error": null,
+   "tried": [
+    {
+     "model": "groq:openai/gpt-oss-120b",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: groq:openai/gpt-oss-120b rate-limited until 20:09"
+    },
+    {
+     "model": "gemini:gemini-3.1-flash-lite",
+     "ok": true,
+     "ms": 2906,
+     "cached": false,
+     "error": null
+    }
+   ],
+   "engine": null
+  }
+ },
+ "quality": {
+  "kind": "text"
+ },
+ "vendor_id": "T02",
+ "po_id": "PO-50428",
+ "po_source": "invoice",
+ "internal_ref": null,
+ "payable": 923766.9,
+ "children": null,
+ "audit": [
+  {
+   "event": "intake",
+   "data": "{\"filename\": \"test-219-5g-lookalike-invoice_number.pdf\", \"sha256\": \"a876ae498df7cb944ac6c6f312ea7ab94adf982046c1f3b3be0a840f3376e0bb\", \"sender\": \"accounts@vindhyasteelenterprise.co.in\", \"bytes\": 3380}"
+  },
+  {
+   "event": "decision",
+   "data": "{\"decision\": \"APPROVED\", \"reason\": \"All checks passed: duplicates (D1), bank (D2), 3-way match (D3) and data quality (D4). Work completed automatically: D4.6.\", \"failed\": []}"
+  },
+  {
+   "event": "resolved",
+   "data": "{\"decision\": \"APPROVED\", \"payments\": [\"PAY-00001\"], \"notifications\": [], \"tasks\": []}"
+  }
+ ],
+ "notifications": [],
+ "tasks": [],
+ "wall_s": 7.39
+}

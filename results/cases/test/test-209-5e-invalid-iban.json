@@ -1,0 +1,417 @@
+{
+ "case_id": "test-209-5e-invalid-iban",
+ "split": "test",
+ "gt": {
+  "case_id": "test-209-5e-invalid-iban",
+  "split": "test",
+  "scenario": "5e-invalid-iban",
+  "template": "letterhead",
+  "template_seen": false,
+  "format": "png",
+  "file": "test-209-5e-invalid-iban.png",
+  "file_type": "png",
+  "currency": "EUR",
+  "vendor_id": "TX1",
+  "sender_email": "accounts@harzfeldmaschinenbaugm.de",
+  "defences": [
+   "D2"
+  ],
+  "defects": [
+   "5e"
+  ],
+  "hard_negative": false,
+  "expected": {
+   "decision": "HOLD",
+   "doc_type": "invoice",
+   "rule_ids": [
+    "D0.5"
+   ],
+   "autofills": [],
+   "corrections": [],
+   "vendor_request": [
+    "bank.account_number"
+   ],
+   "children": [],
+   "payable": null
+  },
+  "fields": {
+   "document_type": "invoice",
+   "vendor_name": "Harzfeld Maschinenbau GmbH",
+   "vendor_tax_id": "DE543099984",
+   "invoice_number": "HM/26-27/1654",
+   "invoice_date": "2026-12-19",
+   "due_date": null,
+   "payment_terms": "Net 45",
+   "po_number": "PO-50408",
+   "currency": "EUR",
+   "billing_period": null,
+   "line_items": [
+    {
+     "item_code": "HM-GR118",
+     "description": "Helical gear module 2.5, 118 T",
+     "quantity": 25.0,
+     "unit_price": 724.49,
+     "amount": 18112.25
+    },
+    {
+     "item_code": "HM-LG40",
+     "description": "Linear guide rail 40 mm x 1 m",
+     "quantity": 2.0,
+     "unit_price": 390.22,
+     "amount": 780.44
+    }
+   ],
+   "extra_charges": [],
+   "subtotal": 18892.69,
+   "tax_rate": 19.0,
+   "tax_amount": 3589.61,
+   "total": 22482.3,
+   "amount_in_words": null,
+   "prices_include_tax": false,
+   "bank": {
+    "account_holder": "Harzfeld Maschinenbau GmbH",
+    "account_number": "DE26140965451455414557",
+    "ifsc": null,
+    "swift": "COBADEFFXXX",
+    "bank_name": "Commerzbank AG"
+   }
+  },
+  "truth": {
+   "subtotal": 18892.69,
+   "tax_amount": 3589.61,
+   "total": 22482.3,
+   "vendor_id": "TX1",
+   "po_id": "PO-50408",
+   "invoice_number": "HM/26-27/1654"
+  },
+  "preconditions": [],
+  "damage": {},
+  "note": "",
+  "extra": {},
+  "original": null
+ },
+ "ok": true,
+ "decision": "HOLD",
+ "reason": "Payment FROZEN: D2.1 Invoice account xxxxxxxxxxxxxxxxxx4557 differs from verified master account xxxxxxxxxxxxxxxxxx4554. Payment frozen. | Also: D0.5 IBAN DE26140965451455414557 fails mod-97 check. Never paid; vendor asked to confirm.",
+ "kind": "FREEZE",
+ "rules": [
+  {
+   "rule_id": "D0.5",
+   "defence": "D0",
+   "name": "ID check digits",
+   "passed": false,
+   "severity": "hold",
+   "message": "IBAN DE26140965451455414557 fails mod-97 check. Never paid; vendor asked to confirm.",
+   "evidence": {
+    "issues": [
+     "IBAN DE26140965451455414557 fails mod-97 check"
+    ]
+   },
+   "weight": 0.0,
+   "na": false
+  },
+  {
+   "rule_id": "D1.6",
+   "defence": "D1",
+   "name": "Cross-vendor",
+   "passed": false,
+   "severity": "signal",
+   "message": "Vendor record TX1 duplicates TX1D (Harzfeld Maschinenbau GmbH (Unit 2)): same tax ID / bank account. (invoices are de-duplicated across both records)",
+   "evidence": {
+    "duplicate_record": "TX1",
+    "original_record": "TX1D"
+   },
+   "weight": 0.1,
+   "na": false
+  },
+  {
+   "rule_id": "D2.1",
+   "defence": "D2",
+   "name": "Account vs master",
+   "passed": false,
+   "severity": "freeze",
+   "message": "Invoice account xxxxxxxxxxxxxxxxxx4557 differs from verified master account xxxxxxxxxxxxxxxxxx4554. Payment frozen.",
+   "evidence": {
+    "invoice": "xxxxxxxxxxxxxxxxxx4557",
+    "master": "xxxxxxxxxxxxxxxxxx4554",
+    "invoice_full": "DE26140965451455414557"
+   },
+   "weight": 0.0,
+   "na": false
+  },
+  {
+   "rule_id": "D2.6",
+   "defence": "D2",
+   "name": "Behaviour",
+   "passed": false,
+   "severity": "signal",
+   "message": "first payment to this account.",
+   "evidence": {
+    "z_score": -0.28,
+    "history": 9,
+    "signals": [
+     "first payment to this account"
+    ],
+    "verified_change": false
+   },
+   "weight": 0.3,
+   "na": false
+  }
+ ],
+ "ext": {
+  "document_type": "invoice",
+  "vendor_name": "Harzfeld Maschinenbau GmbH",
+  "vendor_tax_id": "DE543099984",
+  "vendor_address": "27 Commerce Drive, Bremen",
+  "invoice_number": "HM/26-27/1654",
+  "invoice_date": "2026-12-19",
+  "due_date": "2027-02-02",
+  "payment_terms": "Net 45",
+  "po_number": "PO-50408",
+  "currency": "EUR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "HM-GR118",
+    "description": "Helical gear module 2.5, 1181 T",
+    "quantity": 25.0,
+    "unit_price": 724.49,
+    "amount": 18112.25,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "HM-LG40",
+    "description": "Linear guide rail 40 mm X 1m",
+    "quantity": 2.0,
+    "unit_price": 390.22,
+    "amount": 780.44,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 18892.69,
+  "tax_rate": 19.0,
+  "tax_amount": 3589.61,
+  "tax_breakdown": [],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 22482.3,
+  "amount_in_words": null,
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Harzfeld Maschinenbau GmbH",
+   "account_number": "DE26140965451455414557",
+   "ifsc": null,
+   "swift": "COBADEFFXXX",
+   "bank_name": "Commerzbank AG"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "ext_read": {
+  "document_type": "invoice",
+  "vendor_name": "Harzfeld Maschinenbau GmbH",
+  "vendor_tax_id": "DE543099984",
+  "vendor_address": "27 Commerce Drive, Bremen",
+  "invoice_number": "HM/26-27/1654",
+  "invoice_date": "2026-12-19",
+  "due_date": null,
+  "payment_terms": "Net 45",
+  "po_number": "PO-50408",
+  "currency": "EUR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "HM-GR118",
+    "description": "Helical gear module 2.5, 1181 T",
+    "quantity": 25.0,
+    "unit_price": 724.49,
+    "amount": 18112.25,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "HM-LG40",
+    "description": "Linear guide rail 40 mm X 1m",
+    "quantity": 2.0,
+    "unit_price": 390.22,
+    "amount": 780.44,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 18892.69,
+  "tax_rate": 19.0,
+  "tax_amount": 3589.61,
+  "tax_breakdown": [],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 22482.3,
+  "amount_in_words": null,
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Harzfeld Maschinenbau GmbH",
+   "account_number": "DE26140965451455414557",
+   "ifsc": null,
+   "swift": "COBADEFFXXX",
+   "bank_name": "Commerzbank AG"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "fills": [
+  {
+   "field": "due_date",
+   "value": "2027-02-02",
+   "source": "terms",
+   "how": "invoice date + 'Net 45'"
+  }
+ ],
+ "corrections": [],
+ "missing": [],
+ "timings": {
+  "intake": 0.7,
+  "read": 7613.2,
+  "extract": 10786.7,
+  "verify": 30.1,
+  "match": 10.5,
+  "D0": 1.2,
+  "D1": 7.5,
+  "D2": 2.5,
+  "D3": 1.1,
+  "D4": 1.3,
+  "decide": 1.0,
+  "resolve": 17.5,
+  "total": 18527.9,
+  "complete": 18527.9
+ },
+ "cost_usd": 0.0007297,
+ "cached": false,
+ "readers": {
+  "ocr": {
+   "ok": true,
+   "model": "gemini:gemini-3.1-flash-lite",
+   "ms": 2640,
+   "cached": false,
+   "error": null,
+   "tried": [
+    {
+     "model": "groq:openai/gpt-oss-120b",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: groq:openai/gpt-oss-120b rate-limited until 20:09"
+    },
+    {
+     "model": "gemini:gemini-3.1-flash-lite",
+     "ok": true,
+     "ms": 2640,
+     "cached": false,
+     "error": null
+    }
+   ],
+   "engine": "doctr"
+  },
+  "vision": {
+   "ok": true,
+   "model": "gemini:gemini-3.1-flash-lite",
+   "ms": 4275,
+   "cached": false,
+   "error": null,
+   "tried": [
+    {
+     "model": "gemini:gemini-3.5-flash",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: gemini:gemini-3.5-flash rate-limited until 20:29"
+    },
+    {
+     "model": "gemini:gemini-3.1-flash-lite",
+     "ok": true,
+     "ms": 4275,
+     "cached": false,
+     "error": null
+    }
+   ],
+   "engine": null
+  }
+ },
+ "quality": {
+  "kind": "scan",
+  "rotation": 0,
+  "skew": -0.2,
+  "perspective": false,
+  "blur": 323.4,
+  "usable": true,
+  "pages": 1,
+  "ocr_engine": "doctr",
+  "ocr_conf": 0.986
+ },
+ "vendor_id": "TX1",
+ "po_id": "PO-50408",
+ "po_source": "invoice",
+ "internal_ref": null,
+ "payable": 22482.3,
+ "children": null,
+ "audit": [
+  {
+   "event": "intake",
+   "data": "{\"filename\": \"test-209-5e-invalid-iban.png\", \"sha256\": \"1db389757670013562e4f315f25def614e9326d6915fe6995532fa620893f7f0\", \"sender\": \"accounts@harzfeldmaschinenbaugm.de\", \"bytes\": 5270602}"
+  },
+  {
+   "event": "decision",
+   "data": "{\"decision\": \"HOLD\", \"reason\": \"Payment FROZEN: D2.1 Invoice account xxxxxxxxxxxxxxxxxx4557 differs from verified master account xxxxxxxxxxxxxxxxxx4554. Payment frozen. | Also: D0.5 IBAN DE26140965451455414557 fails mod-97 check. Never paid; vendor asked to confirm.\", \"failed\": [\"D0.5\", \"D1.6\", \"D2.1\", \"D2.6\"]}"
+  },
+  {
+   "event": "resolved",
+   "data": "{\"decision\": \"HOLD\", \"payments\": [\"PAY-00001\"], \"notifications\": [\"N-00001\", \"N-00002\", \"N-00003\"], \"tasks\": [\"T-00001\"]}"
+  }
+ ],
+ "notifications": [
+  {
+   "kind": "fraud_alert",
+   "to_role": "finance_controller",
+   "to_email": "meowyadav2+controller@gmail.com",
+   "subject": "URGENT: payment frozen, bank details mismatch - Harzfeld Maschinenbau GmbH HM/26-27/1654",
+   "status": "logged"
+  },
+  {
+   "kind": "vendor_bank_verification",
+   "to_role": "vendor",
+   "to_email": "meowyadav2+vendor.tx1@gmail.com",
+   "subject": "Please confirm your bank details - invoice HM/26-27/1654",
+   "status": "logged"
+  },
+  {
+   "kind": "po_owner_fraud_notice",
+   "to_role": "po_owner",
+   "to_email": "meowyadav2+po.farhan@gmail.com",
+   "subject": "FYI: payment on PO PO-50408 frozen",
+   "status": "logged"
+  }
+ ],
+ "tasks": [
+  {
+   "type": "callback",
+   "title": "Call Harzfeld Maschinenbau GmbH on the registered number to verify bank details",
+   "assignee_role": "finance_controller"
+  }
+ ],
+ "wall_s": 18.53
+}

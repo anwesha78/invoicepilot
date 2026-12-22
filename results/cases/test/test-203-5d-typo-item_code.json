@@ -1,0 +1,342 @@
+{
+ "case_id": "test-203-5d-typo-item_code",
+ "split": "test",
+ "gt": {
+  "case_id": "test-203-5d-typo-item_code",
+  "split": "test",
+  "scenario": "5d-typo-item_code",
+  "template": "freelancer",
+  "template_seen": false,
+  "format": "scan300",
+  "file": "test-203-5d-typo-item_code.pdf",
+  "file_type": "pdf",
+  "currency": "INR",
+  "vendor_id": "TF1",
+  "sender_email": "accounts@mirakulkarnidesignstud.in",
+  "defences": [
+   "D4"
+  ],
+  "defects": [
+   "5d"
+  ],
+  "hard_negative": false,
+  "expected": {
+   "decision": "APPROVED",
+   "doc_type": "invoice",
+   "rule_ids": [
+    "D4.6"
+   ],
+   "autofills": [],
+   "corrections": [
+    {
+     "field": "line_items.0.item_code",
+     "from": "MKD-LARP",
+     "to": "MKD-LAPR"
+    }
+   ],
+   "vendor_request": [],
+   "children": [],
+   "payable": null
+  },
+  "fields": {
+   "document_type": "invoice",
+   "vendor_name": "Mira Kulkarni Design Studio",
+   "vendor_tax_id": "08MPCCA1341Y1ZY",
+   "invoice_number": "MKD1639",
+   "invoice_date": "2026-12-17",
+   "due_date": null,
+   "payment_terms": "Net 45",
+   "po_number": "PO-50396",
+   "currency": "INR",
+   "billing_period": null,
+   "line_items": [
+    {
+     "item_code": "MKD-LARP",
+     "description": "Laptop refurbishment service",
+     "quantity": 20.0,
+     "unit_price": 3344,
+     "amount": 66880.0
+    },
+    {
+     "item_code": "MKD-AMCM",
+     "description": "IT support AMC - monthly fee (50 seats)",
+     "quantity": 2.0,
+     "unit_price": 72451,
+     "amount": 144902.0
+    }
+   ],
+   "extra_charges": [],
+   "subtotal": 211782.0,
+   "tax_rate": 18.0,
+   "tax_amount": 38120.76,
+   "total": 249902.76,
+   "amount_in_words": null,
+   "prices_include_tax": false,
+   "bank": {
+    "account_holder": "Mira Kulkarni Design Studio",
+    "account_number": "73077560557415",
+    "ifsc": "ICIC0810205",
+    "swift": "ICICINBB",
+    "bank_name": "ICICI Bank"
+   }
+  },
+  "truth": {
+   "subtotal": 211782.0,
+   "tax_amount": 38120.76,
+   "total": 249902.76,
+   "vendor_id": "TF1",
+   "po_id": "PO-50396",
+   "invoice_number": "MKD1639"
+  },
+  "preconditions": [],
+  "damage": {},
+  "note": "",
+  "extra": {},
+  "original": null
+ },
+ "ok": true,
+ "decision": "APPROVED",
+ "reason": "All checks passed: duplicates (D1), bank (D2), 3-way match (D3) and data quality (D4). Work completed automatically: D4.1, D4.6.",
+ "kind": "STRAIGHT_THROUGH",
+ "rules": [],
+ "ext": {
+  "document_type": "invoice",
+  "vendor_name": "Mira Kulkarni Design Studio",
+  "vendor_tax_id": "08MPCCA1341Y1ZY",
+  "vendor_address": "163, Mancheswar Industrial Estate, Udaipur 756119, Rajasthan",
+  "invoice_number": "MKD1639",
+  "invoice_date": "2026-12-17",
+  "due_date": "2027-01-31",
+  "payment_terms": "Net 45",
+  "po_number": "PO-50396",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": null,
+    "description": "Laptop refurbishment service",
+    "quantity": 20.0,
+    "unit_price": 3344.0,
+    "amount": 66880.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": null,
+    "description": "IT support AMC monthly fee (50 seats)",
+    "quantity": 2.0,
+    "unit_price": 72451.0,
+    "amount": 144902.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 211782.0,
+  "tax_rate": 18.0,
+  "tax_amount": 38120.76,
+  "tax_breakdown": [
+   {
+    "rate": 18.0,
+    "taxable": 211782.0,
+    "tax": 38120.76
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 249902.76,
+  "amount_in_words": null,
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Mira Kulkarni Design Studio",
+   "account_number": "73077560557415",
+   "ifsc": "ICIC0810205",
+   "swift": "ICICINBB",
+   "bank_name": "ICICI Bank"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "ext_read": {
+  "document_type": "invoice",
+  "vendor_name": "Mira Kulkarni Design Studio",
+  "vendor_tax_id": "08MPCCA1341Y1ZY",
+  "vendor_address": "163, Mancheswar Industrial Estate, Udaipur 756119, Rajasthan",
+  "invoice_number": "MKD1639",
+  "invoice_date": "2026-12-17",
+  "due_date": null,
+  "payment_terms": "Net 45",
+  "po_number": "PO-50396",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": null,
+    "description": "Laptop refurbishment service",
+    "quantity": 20.0,
+    "unit_price": 3344.0,
+    "amount": 66880.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": null,
+    "description": "IT support AMC monthly fee (50 seats)",
+    "quantity": 2.0,
+    "unit_price": 72451.0,
+    "amount": 144902.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 211782.0,
+  "tax_rate": 18.0,
+  "tax_amount": 38120.76,
+  "tax_breakdown": [
+   {
+    "rate": 18.0,
+    "taxable": 211782.0,
+    "tax": 38120.76
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 249902.76,
+  "amount_in_words": null,
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Mira Kulkarni Design Studio",
+   "account_number": "73077560557415",
+   "ifsc": "ICIC0810205",
+   "swift": "ICICINBB",
+   "bank_name": "ICICI Bank"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "fills": [
+  {
+   "field": "due_date",
+   "value": "2027-01-31",
+   "source": "terms",
+   "how": "invoice date + 'Net 45'"
+  }
+ ],
+ "corrections": [],
+ "missing": [],
+ "timings": {
+  "intake": 1.0,
+  "read": 10147.6,
+  "extract": 14611.8,
+  "verify": 25.4,
+  "match": 10.5,
+  "D0": 1.4,
+  "D1": 7.7,
+  "D2": 3.1,
+  "D3": 1.3,
+  "D4": 1.1,
+  "decide": 1.2,
+  "resolve": 13.6,
+  "total": 24878.1,
+  "complete": 24878.1
+ },
+ "cost_usd": 0.0007759,
+ "cached": false,
+ "readers": {
+  "ocr": {
+   "ok": true,
+   "model": "gemini:gemini-3.1-flash-lite",
+   "ms": 3649,
+   "cached": false,
+   "error": null,
+   "tried": [
+    {
+     "model": "groq:openai/gpt-oss-120b",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: groq:openai/gpt-oss-120b rate-limited until 20:09"
+    },
+    {
+     "model": "gemini:gemini-3.1-flash-lite",
+     "ok": true,
+     "ms": 3649,
+     "cached": false,
+     "error": null
+    }
+   ],
+   "engine": "doctr"
+  },
+  "vision": {
+   "ok": true,
+   "model": "gemini:gemini-3.1-flash-lite",
+   "ms": 8070,
+   "cached": false,
+   "error": null,
+   "tried": [
+    {
+     "model": "gemini:gemini-3.5-flash",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: gemini:gemini-3.5-flash rate-limited until 20:29"
+    },
+    {
+     "model": "gemini:gemini-3.1-flash-lite",
+     "ok": true,
+     "ms": 8070,
+     "cached": false,
+     "error": null
+    }
+   ],
+   "engine": null
+  }
+ },
+ "quality": {
+  "kind": "scan",
+  "rotation": 0,
+  "skew": -0.3,
+  "perspective": false,
+  "blur": 735.9,
+  "usable": true,
+  "pages": 1,
+  "ocr_engine": "doctr",
+  "ocr_conf": 0.966
+ },
+ "vendor_id": "TF1",
+ "po_id": "PO-50396",
+ "po_source": "invoice",
+ "internal_ref": null,
+ "payable": 249902.76,
+ "children": null,
+ "audit": [
+  {
+   "event": "intake",
+   "data": "{\"filename\": \"test-203-5d-typo-item_code.pdf\", \"sha256\": \"e2f26c1262cfe01cdbbd557afdc9ecbbc95e8092563ac901650b34a687322469\", \"sender\": \"accounts@mirakulkarnidesignstud.in\", \"bytes\": 690091}"
+  },
+  {
+   "event": "decision",
+   "data": "{\"decision\": \"APPROVED\", \"reason\": \"All checks passed: duplicates (D1), bank (D2), 3-way match (D3) and data quality (D4). Work completed automatically: D4.1, D4.6.\", \"failed\": []}"
+  },
+  {
+   "event": "resolved",
+   "data": "{\"decision\": \"APPROVED\", \"payments\": [\"PAY-00001\"], \"notifications\": [], \"tasks\": []}"
+  }
+ ],
+ "notifications": [],
+ "tasks": [],
+ "wall_s": 24.88
+}

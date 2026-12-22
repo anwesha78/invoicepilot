@@ -1,0 +1,415 @@
+{
+ "case_id": "dev-077-5h-qr-mismatch-doc_no",
+ "split": "dev",
+ "gt": {
+  "case_id": "dev-077-5h-qr-mismatch-doc_no",
+  "split": "dev",
+  "scenario": "5h-qr-mismatch-doc_no",
+  "template": "gst_einvoice",
+  "template_seen": true,
+  "format": "scan300",
+  "file": "dev-077-5h-qr-mismatch-doc_no.pdf",
+  "file_type": "pdf",
+  "currency": "INR",
+  "vendor_id": "D14",
+  "sender_email": "accounts@deccanfastenersindustr.com",
+  "defences": [
+   "D4"
+  ],
+  "defects": [
+   "5h"
+  ],
+  "hard_negative": false,
+  "expected": {
+   "decision": "HOLD",
+   "doc_type": "invoice",
+   "rule_ids": [
+    "D0.7"
+   ],
+   "autofills": [],
+   "corrections": [],
+   "vendor_request": [],
+   "children": [],
+   "payable": null
+  },
+  "fields": {
+   "document_type": "invoice",
+   "vendor_name": "Deccan Fasteners Industries",
+   "vendor_tax_id": "32DFSCT5202K1ZU",
+   "invoice_number": "1250",
+   "invoice_date": "2026-12-18",
+   "due_date": null,
+   "payment_terms": "Net 45",
+   "po_number": "PO-30167",
+   "currency": "INR",
+   "billing_period": null,
+   "line_items": [
+    {
+     "item_code": "DFI-TR10",
+     "description": "Threaded rod M10 x 1 m",
+     "quantity": 120.0,
+     "unit_price": 246,
+     "amount": 29520.0
+    },
+    {
+     "item_code": "DFI-NT12",
+     "description": "Hex nut M12 grade 8 (box of 100)",
+     "quantity": 50.0,
+     "unit_price": 742,
+     "amount": 37100.0
+    },
+    {
+     "item_code": "DFI-WS12",
+     "description": "Flat washer 12 mm (box of 200)",
+     "quantity": 50.0,
+     "unit_price": 395,
+     "amount": 19750.0
+    }
+   ],
+   "extra_charges": [],
+   "subtotal": 86370.0,
+   "tax_rate": 5.0,
+   "tax_amount": 4318.5,
+   "total": 90688.5,
+   "amount_in_words": "Rupees Ninety Thousand Six Hundred Eighty-Eight and Fifty Paise Only",
+   "prices_include_tax": false,
+   "bank": {
+    "account_holder": "Deccan Fasteners Industries",
+    "account_number": "5817374724724",
+    "ifsc": "IDFB0259185",
+    "swift": "CNRBINBB",
+    "bank_name": "IDFC First Bank"
+   }
+  },
+  "truth": {
+   "subtotal": 86370.0,
+   "tax_amount": 4318.5,
+   "total": 90688.5,
+   "vendor_id": "D14",
+   "po_id": "PO-30167",
+   "invoice_number": "1250"
+  },
+  "preconditions": [],
+  "damage": {},
+  "note": "",
+  "extra": {},
+  "original": null
+ },
+ "ok": true,
+ "decision": "HOLD",
+ "reason": "Needs human review: D0.7 QR DocNo 12501 != printed 1250. Possible alteration.",
+ "kind": "HUMAN_REVIEW",
+ "rules": [
+  {
+   "rule_id": "D0.7",
+   "defence": "D0",
+   "name": "E-invoice QR",
+   "passed": false,
+   "severity": "hold",
+   "message": "QR DocNo 12501 != printed 1250. Possible alteration.",
+   "evidence": {
+    "signature": "signature valid",
+    "diffs": [
+     "QR DocNo 12501 != printed 1250"
+    ],
+    "qr": {
+     "SellerGstin": "32DFSCT5202K1ZU",
+     "BuyerGstin": "29AAPCA4821K1Z9",
+     "DocNo": "12501",
+     "DocTyp": "INV",
+     "DocDt": "18/12/2026",
+     "TotInvVal": 90688.5,
+     "ItemCnt": 3,
+     "MainHsnCode": "7318",
+     "Irn": "af5c4e5c338040edcc8c63195b489efbb0f7c8f4659abbb5572ddc1b6c9dc35f",
+     "IrnDt": "2026-12-18 10:12:00"
+    }
+   },
+   "weight": 0.0,
+   "na": false
+  },
+  {
+   "rule_id": "D1.6",
+   "defence": "D1",
+   "name": "Cross-vendor",
+   "passed": false,
+   "severity": "signal",
+   "message": "Vendor record D14 duplicates D14D (Deccan Fasteners Industries (Unit 2)): same tax ID / bank account. (invoices are de-duplicated across both records)",
+   "evidence": {
+    "duplicate_record": "D14",
+    "original_record": "D14D"
+   },
+   "weight": 0.1,
+   "na": false
+  }
+ ],
+ "ext": {
+  "document_type": "invoice",
+  "vendor_name": "Deccan Fasteners Industries",
+  "vendor_tax_id": "32DFSCT5202K1ZU",
+  "vendor_address": "172, Bommasandra Industrial Area, Thrissur 749039, Kerala",
+  "invoice_number": "1250",
+  "invoice_date": "2026-12-18",
+  "due_date": "2027-02-01",
+  "payment_terms": "Net 45",
+  "po_number": "PO-30167",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "DFI-TR10",
+    "description": "Threaded rod M10: X 1 m",
+    "quantity": 120.0,
+    "unit_price": 246.0,
+    "amount": 29520.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "DFI-NT12",
+    "description": "Hex nut M12 grade 8 (box of 100)",
+    "quantity": 50.0,
+    "unit_price": 742.0,
+    "amount": 37100.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "DFI-WS12",
+    "description": "Flat washer 12 mm (box of 200)",
+    "quantity": 50.0,
+    "unit_price": 395.0,
+    "amount": 19750.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 86370.0,
+  "tax_rate": 5.0,
+  "tax_amount": 4318.5,
+  "tax_breakdown": [
+   {
+    "rate": 5.0,
+    "taxable": 86370.0,
+    "tax": 4318.5
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 90688.5,
+  "amount_in_words": "Rupees Ninety Thousand Six Hundred Eighty-Eight and Fifty Paise Only",
+  "original_invoice_ref": null,
+  "irn": "af5c4e5c338040edcc8c63195b489efbb0f7c8f4659abbb5572ddc1b6c9dc35f",
+  "bank": {
+   "account_holder": "Deccan Fasteners Industries",
+   "account_number": "5817374724724",
+   "ifsc": "IDFB0259185",
+   "swift": "CNRBINBB",
+   "bank_name": "IDFC First Bank"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "ext_read": {
+  "document_type": "invoice",
+  "vendor_name": "Deccan Fasteners Industries",
+  "vendor_tax_id": "32DFSCT5202K1ZU",
+  "vendor_address": "172, Bommasandra Industrial Area, Thrissur 749039, Kerala",
+  "invoice_number": "1250",
+  "invoice_date": "2026-12-18",
+  "due_date": null,
+  "payment_terms": "Net 45",
+  "po_number": "PO-30167",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "DFI-TR10",
+    "description": "Threaded rod M10: X 1 m",
+    "quantity": 120.0,
+    "unit_price": 246.0,
+    "amount": 29520.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "DFI-NT12",
+    "description": "Hex nut M12 grade 8 (box of 100)",
+    "quantity": 50.0,
+    "unit_price": 742.0,
+    "amount": 37100.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "DFI-WS12",
+    "description": "Flat washer 12 mm (box of 200)",
+    "quantity": 50.0,
+    "unit_price": 395.0,
+    "amount": 19750.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 86370.0,
+  "tax_rate": 5.0,
+  "tax_amount": 4318.5,
+  "tax_breakdown": [
+   {
+    "rate": 5.0,
+    "taxable": 86370.0,
+    "tax": 4318.5
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 90688.5,
+  "amount_in_words": "Rupees Ninety Thousand Six Hundred Eighty-Eight and Fifty Paise Only",
+  "original_invoice_ref": null,
+  "irn": "af5c4e5c338040edcc8c63195b489efbb0f7c8f4659abbb5572ddc1b6c9dc35f",
+  "bank": {
+   "account_holder": "Deccan Fasteners Industries",
+   "account_number": "5817374724724",
+   "ifsc": "IDFB0259185",
+   "swift": "CNRBINBB",
+   "bank_name": "IDFC First Bank"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "fills": [
+  {
+   "field": "due_date",
+   "value": "2027-02-01",
+   "source": "terms",
+   "how": "invoice date + 'Net 45'"
+  }
+ ],
+ "corrections": [],
+ "missing": [],
+ "timings": {
+  "intake": 0.8,
+  "read": 6968.4,
+  "extract": 16830.2,
+  "verify": 22.2,
+  "match": 12.0,
+  "D0": 2.7,
+  "D1": 7.2,
+  "D2": 2.8,
+  "D3": 1.0,
+  "D4": 1.0,
+  "decide": 0.8,
+  "resolve": 4.9,
+  "total": 23909.0,
+  "complete": 23909.0
+ },
+ "cost_usd": 0.0009643000000000001,
+ "cached": false,
+ "readers": {
+  "ocr": {
+   "ok": true,
+   "model": "gemini:gemini-3.5-flash-lite",
+   "ms": 3123,
+   "cached": false,
+   "error": null,
+   "tried": [
+    {
+     "model": "groq:openai/gpt-oss-120b",
+     "ok": false,
+     "ms": 310,
+     "cached": false,
+     "error": "InstructorRetryException: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m7w6s23tewj8sd47hezgkp3v` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 197312, Requested 4453. Please try again in 12m42.479999999s. Need more tokens? Upgrade to"
+    },
+    {
+     "model": "gemini:gemini-3.1-flash-lite",
+     "ok": false,
+     "ms": 13393,
+     "cached": false,
+     "error": "InstructorRetryException: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}"
+    },
+    {
+     "model": "gemini:gemini-3.5-flash-lite",
+     "ok": true,
+     "ms": 3123,
+     "cached": false,
+     "error": null
+    }
+   ],
+   "engine": "doctr"
+  },
+  "vision": {
+   "ok": true,
+   "model": "gemini:gemini-3.1-flash-lite",
+   "ms": 10806,
+   "cached": false,
+   "error": null,
+   "tried": [
+    {
+     "model": "gemini:gemini-3.5-flash",
+     "ok": false,
+     "ms": 949,
+     "cached": false,
+     "error": "InstructorRetryException: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate"
+    },
+    {
+     "model": "gemini:gemini-3.1-flash-lite",
+     "ok": true,
+     "ms": 10806,
+     "cached": false,
+     "error": null
+    }
+   ],
+   "engine": null
+  }
+ },
+ "quality": {
+  "kind": "scan",
+  "rotation": 0,
+  "skew": 0.3,
+  "perspective": false,
+  "blur": 2189.5,
+  "usable": true,
+  "pages": 1,
+  "ocr_engine": "doctr",
+  "ocr_conf": 0.992
+ },
+ "vendor_id": "D14",
+ "po_id": "PO-30167",
+ "po_source": "invoice",
+ "internal_ref": null,
+ "payable": 90688.5,
+ "children": null,
+ "audit": [
+  {
+   "event": "intake",
+   "data": "{\"filename\": \"dev-077-5h-qr-mismatch-doc_no.pdf\", \"sha256\": \"b075448f11e96484958690b3d8649cb258bc56895b740f780d0181d58fc1d0d0\", \"sender\": \"accounts@deccanfastenersindustr.com\", \"bytes\": 808914}"
+  },
+  {
+   "event": "decision",
+   "data": "{\"decision\": \"HOLD\", \"reason\": \"Needs human review: D0.7 QR DocNo 12501 != printed 1250. Possible alteration.\", \"failed\": [\"D0.7\", \"D1.6\"]}"
+  },
+  {
+   "event": "resolved",
+   "data": "{\"decision\": \"HOLD\", \"payments\": [], \"notifications\": [], \"tasks\": [\"T-00001\"]}"
+  }
+ ],
+ "notifications": [],
+ "tasks": [
+  {
+   "type": "scan_review",
+   "title": "Review 1250: Needs human review: D0.7 QR DocNo 12501 != printed 1250. Possible alteration.",
+   "assignee_role": "ap"
+  }
+ ],
+ "wall_s": 23.91
+}

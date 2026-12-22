@@ -7,7 +7,7 @@ export const FIELDS = [
   { key: 'vendor', label: 'Vendor', value: 'Aravalli Electronics', side: 'left' },
   { key: 'invoice', label: 'Invoice no.', value: 'AEI-1259', side: 'right' },
   { key: 'po', label: 'PO', value: 'PO-90003', side: 'left' },
-  { key: 'total', label: 'Total', value: '₹ 2,02,734.62', side: 'right' },
+  { key: 'total', label: 'Total', value: '₹2,02,734.62', side: 'right' },
 ]
 
 const INK = '#1E1C19', MUTE = '#8A8276', RULE = '#D9D0C0'
@@ -61,7 +61,7 @@ export async function drawSampleInvoice() {
   const tot = [['Taxable value', '1,71,810.00'], ['CGST 9%', '15,462.90'], ['SGST 9%', '15,462.90']]
   tot.forEach(([k, v]) => { g.textAlign = 'right'; g.fillStyle = MUTE; g.font = '400 18px "Inter Variable"'; g.fillText(k, 760, y); g.fillStyle = INK; g.font = '400 19px "JetBrains Mono"'; g.fillText(v, SHEET_W - M, y); y += 36 })
   g.fillStyle = INK; g.fillRect(560, y, SHEET_W - M - 560, 2); y += 16
-  g.font = '600 21px "Inter Variable"'; g.fillText('Total (INR)', 760, y + 4); g.font = '600 30px "JetBrains Mono"'; g.fillText('2,02,734.62', SHEET_W - M, y)
+  g.font = '600 21px "Inter Variable"'; g.fillText('Total (INR)', 690, y + 4); g.font = '600 30px "JetBrains Mono"'; g.fillText('2,02,734.62', SHEET_W - M, y)
   box('total', 560, y - 12, SHEET_W - M - 560 + 10, 58)
   g.textAlign = 'left'
   // words + bank

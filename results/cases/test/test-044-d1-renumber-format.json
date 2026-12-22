@@ -1,0 +1,449 @@
+{
+ "case_id": "test-044-d1-renumber-format",
+ "split": "test",
+ "gt": {
+  "case_id": "test-044-d1-renumber-format",
+  "split": "test",
+  "scenario": "d1-renumber-format",
+  "template": "gst_tax",
+  "template_seen": true,
+  "format": "scan300",
+  "file": "test-044-d1-renumber-format.pdf",
+  "file_type": "pdf",
+  "currency": "INR",
+  "vendor_id": "T17",
+  "sender_email": "accounts@prithviprinting.com",
+  "defences": [
+   "D1"
+  ],
+  "defects": [],
+  "hard_negative": false,
+  "expected": {
+   "decision": "REJECTED",
+   "doc_type": "invoice",
+   "rule_ids": [
+    "D1.3"
+   ],
+   "autofills": [],
+   "corrections": [],
+   "vendor_request": [],
+   "children": [],
+   "payable": null
+  },
+  "fields": {
+   "document_type": "invoice",
+   "vendor_name": "Prithvi Printing Pvt Ltd",
+   "vendor_tax_id": "06PSRCG1411G1ZE",
+   "invoice_number": "PPP-2026-1201",
+   "invoice_date": "2026-11-21",
+   "due_date": null,
+   "payment_terms": "Net 45",
+   "po_number": "PO-50087",
+   "currency": "INR",
+   "billing_period": null,
+   "line_items": [
+    {
+     "item_code": "PPP-BRO8",
+     "description": "Product brochure A4 8-page (per 100)",
+     "quantity": 20.0,
+     "unit_price": 2681,
+     "amount": 53620.0
+    },
+    {
+     "item_code": "PPP-VCRD",
+     "description": "Visiting cards 350 gsm (box of 100)",
+     "quantity": 50.0,
+     "unit_price": 404,
+     "amount": 20200.0
+    }
+   ],
+   "extra_charges": [],
+   "subtotal": 73820.0,
+   "tax_rate": 12.0,
+   "tax_amount": 8858.4,
+   "total": 82678.4,
+   "amount_in_words": "Rupees Eighty-Two Thousand Six Hundred Seventy-Eight and Forty Paise Only",
+   "prices_include_tax": false,
+   "bank": {
+    "account_holder": "Prithvi Printing Pvt Ltd",
+    "account_number": "69411449822636",
+    "ifsc": "CNRB0223674",
+    "swift": "CNRBINBB",
+    "bank_name": "Canara Bank"
+   }
+  },
+  "truth": {
+   "subtotal": 73820.0,
+   "tax_amount": 8858.4,
+   "total": 82678.4,
+   "vendor_id": "T17",
+   "po_id": "PO-50087",
+   "invoice_number": "PPP-2026-1201"
+  },
+  "preconditions": [],
+  "damage": {},
+  "note": "PPP/2026/1201 -> PPP-2026-1201",
+  "extra": {},
+  "original": {
+   "invoice_no": "PPP/2026/1201",
+   "payment_ref": "UTR202649777339",
+   "paid_date": "2026-12-12",
+   "amount": 82678.4,
+   "vendor_id": "T17"
+  }
+ },
+ "ok": true,
+ "decision": "REJECTED",
+ "reason": "Duplicate of PPP/2026/1201 paid on 2026-12-12 (ref UTR202649777339); duplicate score 1.00. D1.3 Invoice no. 'PPP-2026-1201' normalises to 'PPP20261201', same as PPP/2026/1201 from this vendor.; D1.4 Same vendor, PO, line items and total as PPP/2026/1201 (renumbered duplicate).",
+ "kind": "DUPLICATE",
+ "rules": [
+  {
+   "rule_id": "D1.3",
+   "defence": "D1",
+   "name": "Normalised invoice no.",
+   "passed": false,
+   "severity": "reject",
+   "message": "Invoice no. 'PPP-2026-1201' normalises to 'PPP20261201', same as PPP/2026/1201 from this vendor.",
+   "evidence": {
+    "normalised": "PPP20261201",
+    "original": "PPP/2026/1201"
+   },
+   "weight": 1.0,
+   "na": false
+  },
+  {
+   "rule_id": "D1.4",
+   "defence": "D1",
+   "name": "Content fingerprint",
+   "passed": false,
+   "severity": "reject",
+   "message": "Same vendor, PO, line items and total as PPP/2026/1201 (renumbered duplicate).",
+   "evidence": {
+    "fingerprint": "42495c894faa",
+    "original": "PPP/2026/1201"
+   },
+   "weight": 0.95,
+   "na": false
+  },
+  {
+   "rule_id": "D3.2",
+   "defence": "D3",
+   "name": "Qty billed <= received",
+   "passed": false,
+   "severity": "hold",
+   "message": "Line 1 (PPP-BRO8): billed 20 but only 0 received and not yet billed (GRN 20, billed before 20).",
+   "evidence": {
+    "issues": [
+     {
+      "line": 1,
+      "item": "PPP-BRO8",
+      "billed": 20.0,
+      "received_unbilled": 0.0,
+      "received": 20.0,
+      "billed_before": 20.0
+     },
+     {
+      "line": 2,
+      "item": "PPP-VCRD",
+      "billed": 50.0,
+      "received_unbilled": 0.0,
+      "received": 50.0,
+      "billed_before": 50.0
+     }
+    ]
+   },
+   "weight": 0.0,
+   "na": false
+  },
+  {
+   "rule_id": "D3.4",
+   "defence": "D3",
+   "name": "Cumulative <= PO",
+   "passed": false,
+   "severity": "hold",
+   "message": "Line 1 (PPP-BRO8): 20 already billed of PO qty 20; billing 20 more exceeds the PO.",
+   "evidence": {
+    "issues": [
+     {
+      "line": 1,
+      "item": "PPP-BRO8",
+      "billed": 20.0,
+      "po_qty": 20.0,
+      "billed_before": 20.0
+     },
+     {
+      "line": 2,
+      "item": "PPP-VCRD",
+      "billed": 50.0,
+      "po_qty": 50.0,
+      "billed_before": 50.0
+     }
+    ]
+   },
+   "weight": 0.0,
+   "na": false
+  }
+ ],
+ "ext": {
+  "document_type": "invoice",
+  "vendor_name": "Prithvi Printing Pvt Ltd",
+  "vendor_tax_id": "06PSRCG1411G1ZE",
+  "vendor_address": "39, Udyog Vihar Phase IV, Faridabad 435651, Haryana",
+  "invoice_number": "PPP-2026-1201",
+  "invoice_date": "2026-11-21",
+  "due_date": "2027-01-05",
+  "payment_terms": "Net 45",
+  "po_number": "PO-50087",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "PPP-BRO8",
+    "description": "Product brochure A4 8-page (per 100)",
+    "quantity": 20.0,
+    "unit_price": 2681.0,
+    "amount": 53620.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "PPP-VCRD",
+    "description": "Visiting cards 350 gsm (box of 100)",
+    "quantity": 50.0,
+    "unit_price": 404.0,
+    "amount": 20200.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 73820.0,
+  "tax_rate": 12.0,
+  "tax_amount": 8858.4,
+  "tax_breakdown": [
+   {
+    "rate": 12.0,
+    "taxable": 73820.0,
+    "tax": 8858.4
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 82678.4,
+  "amount_in_words": "Rupees Eighty-Two Thousand Six Hundred Seventy-Eight and Forty Paise Only",
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Prithvil Printing Pvt Ltd",
+   "account_number": "69411449822636",
+   "ifsc": "CNRB0223674",
+   "swift": "CNRBINBB",
+   "bank_name": "Canara Bank"
+  },
+  "confidence": {
+   "vendor_name": 0.99,
+   "invoice_number": 0.99,
+   "invoice_date": 0.99,
+   "po_number": 0.99,
+   "line_items": 0.98,
+   "total": 0.99,
+   "bank": 0.98
+  }
+ },
+ "ext_read": {
+  "document_type": "invoice",
+  "vendor_name": "Prithvi Printing Pvt Ltd",
+  "vendor_tax_id": "06PSRCG1411G1ZE",
+  "vendor_address": "39, Udyog Vihar Phase IV, Faridabad 435651, Haryana",
+  "invoice_number": "PPP-2026-1201",
+  "invoice_date": "2026-11-21",
+  "due_date": null,
+  "payment_terms": "Net 45",
+  "po_number": "PO-50087",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "PPP-BRO8",
+    "description": "Product brochure A4 8-page (per 100)",
+    "quantity": 20.0,
+    "unit_price": 2681.0,
+    "amount": 53620.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "PPP-VCRD",
+    "description": "Visiting cards 350 gsm (box of 100)",
+    "quantity": 50.0,
+    "unit_price": 404.0,
+    "amount": 20200.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 73820.0,
+  "tax_rate": 12.0,
+  "tax_amount": 8858.4,
+  "tax_breakdown": [
+   {
+    "rate": 12.0,
+    "taxable": 73820.0,
+    "tax": 8858.4
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 82678.4,
+  "amount_in_words": "Rupees Eighty-Two Thousand Six Hundred Seventy-Eight and Forty Paise Only",
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Prithvil Printing Pvt Ltd",
+   "account_number": "69411449822636",
+   "ifsc": "CNRB0223674",
+   "swift": "CNRBINBB",
+   "bank_name": "Canara Bank"
+  },
+  "confidence": {
+   "vendor_name": 0.99,
+   "invoice_number": 0.99,
+   "invoice_date": 0.99,
+   "po_number": 0.99,
+   "line_items": 0.98,
+   "total": 0.99,
+   "bank": 0.98
+  }
+ },
+ "fills": [
+  {
+   "field": "due_date",
+   "value": "2027-01-05",
+   "source": "terms",
+   "how": "invoice date + 'Net 45'"
+  }
+ ],
+ "corrections": [],
+ "missing": [],
+ "timings": {
+  "intake": 0.8,
+  "read": 8678.8,
+  "extract": 113132.0,
+  "verify": 32.0,
+  "match": 8.8,
+  "D0": 1.1,
+  "D1": 6.8,
+  "D2": 2.6,
+  "D3": 1.0,
+  "D4": 0.9,
+  "decide": 0.8,
+  "resolve": 8.5,
+  "total": 121923.1,
+  "complete": 121923.1
+ },
+ "cost_usd": 0.00328425,
+ "cached": false,
+ "readers": {
+  "ocr": {
+   "ok": true,
+   "model": "groq:openai/gpt-oss-120b",
+   "ms": 2013,
+   "cached": false,
+   "error": null,
+   "tried": [
+    {
+     "model": "groq:openai/gpt-oss-120b",
+     "ok": true,
+     "ms": 2013,
+     "cached": false,
+     "error": null
+    }
+   ],
+   "engine": "doctr"
+  },
+  "vision": {
+   "ok": true,
+   "model": "groq:qwen/qwen3.8-27b",
+   "ms": 4375,
+   "cached": false,
+   "error": null,
+   "tried": [
+    {
+     "model": "gemini:gemini-3.5-flash",
+     "ok": false,
+     "ms": 7362,
+     "cached": false,
+     "error": "InstructorRetryException: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}"
+    },
+    {
+     "model": "gemini:gemini-3.1-flash-lite",
+     "ok": false,
+     "ms": 47809,
+     "cached": false,
+     "error": "InstructorRetryException: The read operation timed out"
+    },
+    {
+     "model": "gemini:gemini-3.5-flash-lite",
+     "ok": false,
+     "ms": 46644,
+     "cached": false,
+     "error": "InstructorRetryException: The read operation timed out"
+    },
+    {
+     "model": "groq:qwen/qwen3.8-27b",
+     "ok": true,
+     "ms": 4375,
+     "cached": false,
+     "error": null
+    }
+   ],
+   "engine": null
+  }
+ },
+ "quality": {
+  "kind": "scan",
+  "rotation": 0,
+  "skew": 0.6,
+  "perspective": false,
+  "blur": 982.6,
+  "usable": true,
+  "pages": 1,
+  "ocr_engine": "doctr",
+  "ocr_conf": 0.984
+ },
+ "vendor_id": "T17",
+ "po_id": "PO-50087",
+ "po_source": "invoice",
+ "internal_ref": null,
+ "payable": 0.0,
+ "children": null,
+ "audit": [
+  {
+   "event": "intake",
+   "data": "{\"filename\": \"test-044-d1-renumber-format.pdf\", \"sha256\": \"c9d2dff9aa1e482165fc21e9338a6b4fea7f81ffe485fa1d270d3e55c0d2cdbb\", \"sender\": \"accounts@prithviprinting.com\", \"bytes\": 447602}"
+  },
+  {
+   "event": "decision",
+   "data": "{\"decision\": \"REJECTED\", \"reason\": \"Duplicate of PPP/2026/1201 paid on 2026-12-12 (ref UTR202649777339); duplicate score 1.00. D1.3 Invoice no. 'PPP-2026-1201' normalises to 'PPP20261201', same as PPP/2026/1201 from this vendor.; D1.4 Same vendor, PO, line items and total as PPP/2026/1201 (renumbered duplicate).\", \"failed\": [\"D1.3\", \"D1.4\", \"D3.2\", \"D3.4\"]}"
+  },
+  {
+   "event": "resolved",
+   "data": "{\"decision\": \"REJECTED\", \"payments\": [], \"notifications\": [\"N-00001\", \"N-00002\"], \"tasks\": []}"
+  }
+ ],
+ "notifications": [
+  {
+   "kind": "duplicate_vendor_reply",
+   "to_role": "vendor",
+   "to_email": "meowyadav2+vendor.t17@gmail.com",
+   "subject": "Invoice PPP-2026-1201: already paid / already received",
+   "status": "logged"
+  },
+  {
+   "kind": "duplicate_ap_sidebyside",
+   "to_role": "ap",
+   "to_email": "meowyadav2+ap@gmail.com",
+   "subject": "[Duplicate blocked] PPP-2026-1201 vs PPP/2026/1201",
+   "status": "logged"
+  }
+ ],
+ "tasks": [],
+ "wall_s": 121.93
+}

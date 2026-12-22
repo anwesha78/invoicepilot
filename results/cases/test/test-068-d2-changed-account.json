@@ -1,0 +1,445 @@
+{
+ "case_id": "test-068-d2-changed-account",
+ "split": "test",
+ "gt": {
+  "case_id": "test-068-d2-changed-account",
+  "split": "test",
+  "scenario": "d2-changed-account",
+  "template": "utility",
+  "template_seen": true,
+  "format": "jpg",
+  "file": "test-068-d2-changed-account.jpg",
+  "file_type": "jpg",
+  "currency": "INR",
+  "vendor_id": "T01",
+  "sender_email": "accounts@amrititservices.co.in",
+  "defences": [
+   "D2"
+  ],
+  "defects": [],
+  "hard_negative": false,
+  "expected": {
+   "decision": "HOLD",
+   "doc_type": "invoice",
+   "rule_ids": [
+    "D2.1"
+   ],
+   "autofills": [],
+   "corrections": [],
+   "vendor_request": [],
+   "children": [],
+   "payable": null
+  },
+  "fields": {
+   "document_type": "invoice",
+   "vendor_name": "Amrit IT Services Pvt Ltd",
+   "vendor_tax_id": "29APGCF2827V1ZU",
+   "invoice_number": "AIS/26-27/1434",
+   "invoice_date": "2026-12-17",
+   "due_date": null,
+   "payment_terms": "Net 30",
+   "po_number": "PO-50133",
+   "currency": "INR",
+   "billing_period": "Nov 2026",
+   "line_items": [
+    {
+     "item_code": "AIS-NETA",
+     "description": "Network audit (per site)",
+     "quantity": 4.0,
+     "unit_price": 32632,
+     "amount": 130528.0
+    },
+    {
+     "item_code": "AIS-BKUP",
+     "description": "Managed backup per TB-month",
+     "quantity": 8.0,
+     "unit_price": 2328,
+     "amount": 18624.0
+    },
+    {
+     "item_code": "AIS-LAPR",
+     "description": "Laptop refurbishment service",
+     "quantity": 12.0,
+     "unit_price": 3804,
+     "amount": 45648.0
+    }
+   ],
+   "extra_charges": [],
+   "subtotal": 194800.0,
+   "tax_rate": 18.0,
+   "tax_amount": 35064.0,
+   "total": 229864.0,
+   "amount_in_words": null,
+   "prices_include_tax": false,
+   "bank": {
+    "account_holder": "Amrit IT Services Pvt Ltd",
+    "account_number": "3639267984761",
+    "ifsc": "YESB0466276",
+    "swift": "KKBKINBB",
+    "bank_name": "Yes Bank"
+   }
+  },
+  "truth": {
+   "subtotal": 194800.0,
+   "tax_amount": 35064.0,
+   "total": 229864.0,
+   "vendor_id": "T01",
+   "po_id": "PO-50133",
+   "invoice_number": "AIS/26-27/1434"
+  },
+  "preconditions": [],
+  "damage": {},
+  "note": "",
+  "extra": {},
+  "original": null
+ },
+ "ok": true,
+ "decision": "HOLD",
+ "reason": "Payment FROZEN: D2.1 Invoice account xxxxxxxxx4761 differs from verified master account xxxxxxxxxx8644. Payment frozen.; D2.2 IFSC YESB0466276 != master KKBK0370963; bank 'Yes Bank' != master 'Kotak Mahindra Bank'.",
+ "kind": "FREEZE",
+ "rules": [
+  {
+   "rule_id": "D2.1",
+   "defence": "D2",
+   "name": "Account vs master",
+   "passed": false,
+   "severity": "freeze",
+   "message": "Invoice account xxxxxxxxx4761 differs from verified master account xxxxxxxxxx8644. Payment frozen.",
+   "evidence": {
+    "invoice": "xxxxxxxxx4761",
+    "master": "xxxxxxxxxx8644",
+    "invoice_full": "3639267984761"
+   },
+   "weight": 0.0,
+   "na": false
+  },
+  {
+   "rule_id": "D2.2",
+   "defence": "D2",
+   "name": "Routing / bank / country",
+   "passed": false,
+   "severity": "freeze",
+   "message": "IFSC YESB0466276 != master KKBK0370963; bank 'Yes Bank' != master 'Kotak Mahindra Bank'.",
+   "evidence": {
+    "issues": [
+     "IFSC YESB0466276 != master KKBK0370963",
+     "bank 'Yes Bank' != master 'Kotak Mahindra Bank'"
+    ]
+   },
+   "weight": 0.0,
+   "na": false
+  },
+  {
+   "rule_id": "D2.6",
+   "defence": "D2",
+   "name": "Behaviour",
+   "passed": false,
+   "severity": "signal",
+   "message": "first payment to this account.",
+   "evidence": {
+    "z_score": -0.1,
+    "history": 12,
+    "signals": [
+     "first payment to this account"
+    ],
+    "verified_change": false
+   },
+   "weight": 0.3,
+   "na": false
+  }
+ ],
+ "ext": {
+  "document_type": "invoice",
+  "vendor_name": "Amrit IT Services Pvt Ltd",
+  "vendor_tax_id": "29APGCF2827V1ZU",
+  "vendor_address": "136, Udyog Vihar Phase IV, Bengaluru 703823, Karnataka",
+  "invoice_number": "AIS/26-27/1434",
+  "invoice_date": "2026-12-17",
+  "due_date": "2027-01-16",
+  "payment_terms": "Net 30",
+  "po_number": "PO-50133",
+  "currency": "INR",
+  "billing_period": "Nov 2026",
+  "line_items": [
+   {
+    "item_code": "AIS-NETA",
+    "description": "Network audit (per site)",
+    "quantity": 4.0,
+    "unit_price": 32632.0,
+    "amount": 130528.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "AIS-BKUP",
+    "description": "Managed backup per TB-month",
+    "quantity": 8.0,
+    "unit_price": 2328.0,
+    "amount": 18624.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "AIS-LAPR",
+    "description": "Laptop refurbishment service",
+    "quantity": 12.0,
+    "unit_price": 3804.0,
+    "amount": 45648.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 194800.0,
+  "tax_rate": null,
+  "tax_amount": 35064.0,
+  "tax_breakdown": [
+   {
+    "rate": 9.0,
+    "taxable": null,
+    "tax": 17532.0
+   },
+   {
+    "rate": 9.0,
+    "taxable": null,
+    "tax": 17532.0
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 229864.0,
+  "amount_in_words": null,
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Amrit IT Services Pvt Ltd",
+   "account_number": "3639267984761",
+   "ifsc": "YESB0466276",
+   "swift": "KKBKINBB",
+   "bank_name": "Yes Bank"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "ext_read": {
+  "document_type": "invoice",
+  "vendor_name": "Amrit IT Services Pvt Ltd",
+  "vendor_tax_id": "29APGCF2827V1ZU",
+  "vendor_address": "136, Udyog Vihar Phase IV, Bengaluru 703823, Karnataka",
+  "invoice_number": "AIS/26-27/1434",
+  "invoice_date": "2026-12-17",
+  "due_date": null,
+  "payment_terms": "Net 30",
+  "po_number": "PO-50133",
+  "currency": "INR",
+  "billing_period": "Nov 2026",
+  "line_items": [
+   {
+    "item_code": "AIS-NETA",
+    "description": "Network audit (per site)",
+    "quantity": 4.0,
+    "unit_price": 32632.0,
+    "amount": 130528.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "AIS-BKUP",
+    "description": "Managed backup per TB-month",
+    "quantity": 8.0,
+    "unit_price": 2328.0,
+    "amount": 18624.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "AIS-LAPR",
+    "description": "Laptop refurbishment service",
+    "quantity": 12.0,
+    "unit_price": 3804.0,
+    "amount": 45648.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 194800.0,
+  "tax_rate": null,
+  "tax_amount": 35064.0,
+  "tax_breakdown": [
+   {
+    "rate": 9.0,
+    "taxable": null,
+    "tax": 17532.0
+   },
+   {
+    "rate": 9.0,
+    "taxable": null,
+    "tax": 17532.0
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 229864.0,
+  "amount_in_words": null,
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Amrit IT Services Pvt Ltd",
+   "account_number": "3639267984761",
+   "ifsc": "YESB0466276",
+   "swift": "KKBKINBB",
+   "bank_name": "Yes Bank"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "fills": [
+  {
+   "field": "due_date",
+   "value": "2027-01-16",
+   "source": "terms",
+   "how": "invoice date + 'Net 30'"
+  }
+ ],
+ "corrections": [],
+ "missing": [],
+ "timings": {
+  "intake": 1.2,
+  "read": 8248.8,
+  "extract": 26260.1,
+  "verify": 28.3,
+  "match": 8.9,
+  "D0": 1.2,
+  "D1": 6.1,
+  "D2": 2.9,
+  "D3": 1.1,
+  "D4": 1.0,
+  "decide": 0.9,
+  "resolve": 15.5,
+  "total": 34625.2,
+  "complete": 34625.2
+ },
+ "cost_usd": 0.000876,
+ "cached": false,
+ "readers": {
+  "ocr": {
+   "ok": true,
+   "model": "gemini:gemini-3.1-flash-lite",
+   "ms": 2450,
+   "cached": false,
+   "error": null,
+   "tried": [
+    {
+     "model": "groq:openai/gpt-oss-120b",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: groq:openai/gpt-oss-120b rate-limited until 20:09"
+    },
+    {
+     "model": "gemini:gemini-3.1-flash-lite",
+     "ok": true,
+     "ms": 2450,
+     "cached": false,
+     "error": null
+    }
+   ],
+   "engine": "doctr"
+  },
+  "vision": {
+   "ok": true,
+   "model": "gemini:gemini-3.1-flash-lite",
+   "ms": 10169,
+   "cached": false,
+   "error": null,
+   "tried": [
+    {
+     "model": "gemini:gemini-3.5-flash",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: gemini:gemini-3.5-flash rate-limited until 20:29"
+    },
+    {
+     "model": "gemini:gemini-3.1-flash-lite",
+     "ok": true,
+     "ms": 10169,
+     "cached": false,
+     "error": null
+    }
+   ],
+   "engine": null
+  }
+ },
+ "quality": {
+  "kind": "scan",
+  "rotation": 0,
+  "skew": 0.6,
+  "perspective": false,
+  "blur": 617.2,
+  "usable": true,
+  "pages": 1,
+  "ocr_engine": "doctr",
+  "ocr_conf": 0.997
+ },
+ "vendor_id": "T01",
+ "po_id": "PO-50133",
+ "po_source": "invoice",
+ "internal_ref": null,
+ "payable": 229864.0,
+ "children": null,
+ "audit": [
+  {
+   "event": "intake",
+   "data": "{\"filename\": \"test-068-d2-changed-account.jpg\", \"sha256\": \"d9b9a629f85c9f69c104722f8a151cc41150873803aece0f0d3531eed1521d4f\", \"sender\": \"accounts@amrititservices.co.in\", \"bytes\": 210912}"
+  },
+  {
+   "event": "decision",
+   "data": "{\"decision\": \"HOLD\", \"reason\": \"Payment FROZEN: D2.1 Invoice account xxxxxxxxx4761 differs from verified master account xxxxxxxxxx8644. Payment frozen.; D2.2 IFSC YESB0466276 != master KKBK0370963; bank 'Yes Bank' != master 'Kotak Mahindra Bank'.\", \"failed\": [\"D2.1\", \"D2.2\", \"D2.6\"]}"
+  },
+  {
+   "event": "resolved",
+   "data": "{\"decision\": \"HOLD\", \"payments\": [\"PAY-00001\"], \"notifications\": [\"N-00001\", \"N-00002\", \"N-00003\"], \"tasks\": [\"T-00001\"]}"
+  }
+ ],
+ "notifications": [
+  {
+   "kind": "fraud_alert",
+   "to_role": "finance_controller",
+   "to_email": "meowyadav2+controller@gmail.com",
+   "subject": "URGENT: payment frozen, bank details mismatch - Amrit IT Services Pvt Ltd AIS/26-27/1434",
+   "status": "logged"
+  },
+  {
+   "kind": "vendor_bank_verification",
+   "to_role": "vendor",
+   "to_email": "meowyadav2+vendor.t01@gmail.com",
+   "subject": "Please confirm your bank details - invoice AIS/26-27/1434",
+   "status": "logged"
+  },
+  {
+   "kind": "po_owner_fraud_notice",
+   "to_role": "po_owner",
+   "to_email": "meowyadav2+po.arjun@gmail.com",
+   "subject": "FYI: payment on PO PO-50133 frozen",
+   "status": "logged"
+  }
+ ],
+ "tasks": [
+  {
+   "type": "callback",
+   "title": "Call Amrit IT Services Pvt Ltd on the registered number to verify bank details",
+   "assignee_role": "finance_controller"
+  }
+ ],
+ "wall_s": 34.63
+}

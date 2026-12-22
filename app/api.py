@@ -17,6 +17,7 @@ from fastapi.staticfiles import StaticFiles
 from sse_starlette.sse import EventSourceResponse
 
 from . import config, mailer, pipeline, resolve
+from .explain import explain
 from .db import DB
 
 app = FastAPI(title="InvoicePilot", version="1.0")
@@ -77,14 +78,83 @@ async def process(file: UploadFile = File(...), sender_email: str | None = Form(
     return dict(run_id=_start(data, file.filename or "upload.pdf", sender_email))
 
 
+# friendly names for the demo buttons (scenario -> title) and the file formats
+DEMO_TITLES = {
+    "happy-plain": "Clean invoice", "happy-multipage50": "50 lines, multi-page", "d1-rescan": "Re-scan of a paid invoice",
+    "d1-renumber-new": "Same bill, new number", "d1-near-date-shift": "Near-duplicate, date shifted", "d1neg-recurring": "Monthly bill, not a duplicate",
+    "d2-lookalike-domain": "Look-alike sender domain", "d2-pressure-plus-change": "Urgent new bank account", "d2-account-reused": "Account belongs to another vendor",
+    "d3-qty-over-received": "Billed more than received", "d3-unit-price-raised": "Unit price raised", "d3-unagreed-fee": "Fee not on the PO",
+    "d4-rotated": "Rotated scan", "d4-no-po-unique": "No PO, unique match", "d4-no-po-two-candidates": "No PO, two candidate POs",
+    "d4-unreadable-total-rebuilt": "Total unreadable, rebuilt",
+}
+FORMAT_LABEL = {
+    "born_digital": "Text PDF", "landscape": "Text PDF, landscape", "scan300": "Scan 300 dpi", "scan150": "Scan 150 dpi", "photo": "Phone photo",
+    "rot90": "Rotated 90°", "rot180": "Rotated 180°", "jpg": "JPG", "png": "PNG", "blur_mild": "Blurred scan", "blur_heavy": "Heavily blurred scan",
+    "blankpage": "Scan with blank page", "two_in_one": "Two invoices, one PDF", "password": "Password-protected PDF", "corrupt": "Damaged file",
+}
+
+
+def _demo_gt(case_id: str | None) -> dict:
+    p = config.DEMO_DIR / "ground_truth" / f"{case_id}.json"
+    return json.loads(p.read_text()) if case_id and p.exists() else {}
+
+
 @app.get("/api/demo/cases")
 def demo_cases():
     out = []
     for p in sorted((config.DEMO_DIR / "ground_truth").glob("*.json")):
         g = json.loads(p.read_text())
         out.append(dict(case_id=g["case_id"], file=g["file"], format=g["format"], template=g["template"], currency=g["currency"],
-                        expected=g["expected"]["decision"], rules=g["expected"]["rule_ids"], defences=g["defences"], scenario=g["scenario"]))
+                        expected=g["expected"]["decision"], rules=g["expected"]["rule_ids"], defences=g["defences"], scenario=g["scenario"],
+                        title=DEMO_TITLES.get(g["scenario"], g["scenario"].split("-", 1)[-1].replace("-", " ").capitalize()),
+                        format_label=FORMAT_LABEL.get(g["format"], g["format"].replace("_", " "))))
     return out
+
+
+_lat_cache: dict = {}
+
+
+def _live_latency() -> dict:
+    """Measured live latency (no cache) from the frozen-test results: p50 per format, plus text/scan p50."""
+    p = config.RESULTS / "metrics.json"
+    try:
+        mt = p.stat().st_mtime
+    except OSError:
+        return {}
+    if _lat_cache.get("mt") != mt:
+        try:
+            _lat_cache.update(mt=mt, v=json.loads(p.read_text()).get("test", {}).get("table1", {}).get("latency_s", {}) or {})
+        except (ValueError, OSError):
+            _lat_cache.update(mt=mt, v={})
+    return _lat_cache["v"]
+
+
+def _replay(r: dict) -> dict | None:
+    """A run whose readers all answered from the recorded cache is a replay: its stage times are not real latency."""
+    if not r.get("llm_cached"):
+        return None
+    lat = _live_latency()
+    fmt = _demo_gt(r.get("demo_case")).get("format")
+    by = lat.get("by_format") or {}
+    if fmt in by and by[fmt].get("p50") is not None:
+        return dict(live_p50_s=by[fmt]["p50"], n=by[fmt]["n"], basis=FORMAT_LABEL.get(fmt, fmt))
+    scan = r.get("input_type") == "scan"
+    v = lat.get("scan_p50" if scan else "text_p50")
+    return dict(live_p50_s=v, n=lat.get("n_scan_live" if scan else "n_text_live"), basis="scans" if scan else "text PDFs")
+
+
+def _explain_rows(d, rows: list[dict]) -> None:
+    ids = [r["run_id"] for r in rows if r.get("decision")]
+    rules: dict[str, list] = {}
+    for i in range(0, len(ids), 400):
+        chunk = ids[i:i + 400]
+        for x in d.q(f"SELECT run_id, rule_id, passed, severity, message, evidence FROM rule_results WHERE run_id IN ({','.join('?' * len(chunk))})",
+                     tuple(chunk)):
+            x["evidence"] = _j(x["evidence"]) or {}
+            rules.setdefault(x["run_id"], []).append(x)
+    for r in rows:
+        res = _j(r.pop("result", None)) or {}
+        r["explain"] = explain(r, rules.get(r["run_id"], []), dict(d1=res.get("d1"), d3=res.get("d3"), ext=dict(document_type=(res.get("ext") or {}).get("document_type"), total=(res.get("ext") or {}).get("total"))))
 
 
 @app.post("/api/demo/run/{case_id}")
@@ -155,7 +225,7 @@ def _j(v):
 @app.get("/api/runs")
 def runs(decision: str | None = None, vendor: str | None = None, q: str | None = None, include_superseded: bool = False, limit: int = 200):
     sql = ("SELECT run_id, created_at, filename, decision, freeze, reason, vendor_id, vendor_name, invoice_no, internal_ref, po_id, po_inferred, currency, "
-           "total, payable, held, input_type, status, human_decision, demo_case, superseded, timings FROM runs WHERE run_id NOT LIKE 'PRE-%'")
+           "total, payable, held, input_type, status, human_decision, demo_case, superseded, timings, llm_cached, result FROM runs WHERE run_id NOT LIKE 'PRE-%'")
     args: list = []
     if not include_superseded:
         sql += " AND superseded=0"
@@ -170,9 +240,12 @@ def runs(decision: str | None = None, vendor: str | None = None, q: str | None =
         args += [f"%{q}%"] * 3
     sql += " ORDER BY created_at DESC LIMIT ?"
     args.append(limit)
-    rows = db().q(sql, tuple(args))
+    d = db()
+    rows = d.q(sql, tuple(args))
+    _explain_rows(d, rows)
     for r in rows:
         r["timings"] = _j(r["timings"])
+        r["replay"] = _replay(r)
     return rows
 
 
@@ -198,6 +271,11 @@ def run_detail(run_id: str):
     r["children"] = d.q("SELECT run_id, decision, invoice_no, total, reason FROM runs WHERE run_id LIKE ? ORDER BY run_id", (run_id + "-%",))
     for n in r["notifications"]:
         n.pop("ack_token", None)
+    r["explain"] = explain(r, r["rules"], r["result"] or {})
+    r["replay"] = _replay(r)
+    gt = _demo_gt(r.get("demo_case"))
+    if gt:
+        r["demo"] = dict(title=DEMO_TITLES.get(gt["scenario"]), format_label=FORMAT_LABEL.get(gt["format"], gt["format"]), expected=gt["expected"]["decision"])
     return r
 
 
@@ -258,19 +336,23 @@ def impact():
     d = db()
     live = "superseded=0 AND run_id NOT LIKE 'PRE-%'"
     s = lambda sql: (d.q1(sql) or {}).get("v") or 0  # noqa: E731
-    dup = s(f"SELECT SUM(total) v FROM runs WHERE {live} AND decision='REJECTED' AND reason LIKE 'Duplicate%'")
-    frz = s(f"SELECT SUM(total) v FROM runs WHERE {live} AND freeze=1")
-    held = s(f"SELECT SUM(held) v FROM runs WHERE {live} AND decision='PARTIAL'")
+    # money is summed per currency: an INR total and a USD total are never added together
+    per = lambda col, where: {r["c"] or "INR": round(r["v"] or 0, 2) for r in d.q(f"SELECT currency c, SUM({col}) v FROM runs WHERE {live} AND {where} GROUP BY currency") if r["v"]}  # noqa: E731
+    dup = per("total", "decision='REJECTED' AND reason LIKE 'Duplicate%'")
+    frz = per("total", "freeze=1")
+    held = per("held", "decision='PARTIAL'")
     n = s(f"SELECT COUNT(*) v FROM runs WHERE {live} AND decision IS NOT NULL AND decision!='SPLIT'")
     stp = s(f"SELECT COUNT(*) v FROM runs WHERE {live} AND decision='APPROVED'")
     fills = sum(len((_j(r["result"]) or {}).get("fills") or []) for r in d.q(f"SELECT result FROM runs WHERE {live}"))
     corr = sum(len((_j(r["result"]) or {}).get("corrections") or []) for r in d.q(f"SELECT result FROM runs WHERE {live}"))
     rv = d.q1("SELECT COUNT(*) n, AVG(seconds) s FROM reviews") or {}
-    lat = [(_j(r["timings"]) or {}).get("total") for r in d.q(f"SELECT timings FROM runs WHERE {live}")]
-    lat = sorted(x / 1000 for x in lat if x)
+    # latency only from live runs: cached replays are not real latency
+    rows = d.q(f"SELECT timings, llm_cached FROM runs WHERE {live} AND decision IS NOT NULL")
+    lat = sorted(x / 1000 for x in ((_j(r["timings"]) or {}).get("total") for r in rows if not r["llm_cached"]) if x)
+    replayed = sum(1 for r in rows if r["llm_cached"])
     return dict(processed=n, straight_through=stp, duplicates_blocked=dup, frozen=frz, overbilling_held=held, values_filled=fills,
                 corrections=corr, reviews=rv.get("n") or 0, avg_review_s=round(rv.get("s") or 0, 1),
-                median_latency_s=round(lat[len(lat) // 2], 1) if lat else None,
+                median_latency_s=round(lat[len(lat) // 2], 1) if lat else None, live_runs=len(lat), replayed_runs=replayed,
                 emails=s("SELECT COUNT(*) v FROM notifications"), emails_sent=s("SELECT COUNT(*) v FROM notifications WHERE status='sent'"),
                 open_tasks=s("SELECT COUNT(*) v FROM tasks WHERE status='open'"), open_watches=s("SELECT COUNT(*) v FROM watches WHERE status='open'"))
 

@@ -1,0 +1,408 @@
+{
+ "case_id": "test-102-d3-qty-over-received",
+ "split": "test",
+ "gt": {
+  "case_id": "test-102-d3-qty-over-received",
+  "split": "test",
+  "scenario": "d3-qty-over-received",
+  "template": "eu_vat",
+  "template_seen": true,
+  "format": "scan300",
+  "file": "test-102-d3-qty-over-received.pdf",
+  "file_type": "pdf",
+  "currency": "EUR",
+  "vendor_id": "TX2",
+  "sender_email": "accounts@rhonelecelectronicssas.fr",
+  "defences": [
+   "D3"
+  ],
+  "defects": [],
+  "hard_negative": false,
+  "expected": {
+   "decision": "PARTIAL",
+   "doc_type": "invoice",
+   "rule_ids": [
+    "D3.2"
+   ],
+   "autofills": [],
+   "corrections": [],
+   "vendor_request": [],
+   "children": [],
+   "payable": 2691.15
+  },
+  "fields": {
+   "document_type": "invoice",
+   "vendor_name": "Rhonelec Electronics SAS",
+   "vendor_tax_id": "FR56119351189",
+   "invoice_number": "RE1390",
+   "invoice_date": "2026-12-18",
+   "due_date": null,
+   "payment_terms": "Net 30",
+   "po_number": "PO-50194",
+   "currency": "EUR",
+   "billing_period": null,
+   "line_items": [
+    {
+     "item_code": "RE-HAR12",
+     "description": "Wiring harness 12-pin 1.5 m",
+     "quantity": 12.0,
+     "unit_price": 36.35,
+     "amount": 436.2
+    },
+    {
+     "item_code": "RE-SNT3",
+     "description": "Temperature sensor T3 (PT100)",
+     "quantity": 20.0,
+     "unit_price": 53.12,
+     "amount": 1062.4
+    },
+    {
+     "item_code": "RE-PSU24",
+     "description": "DIN-rail power supply 24 V 5 A",
+     "quantity": 20.0,
+     "unit_price": 65.08,
+     "amount": 1301.6
+    }
+   ],
+   "extra_charges": [],
+   "subtotal": 2800.2,
+   "tax_rate": 0.0,
+   "tax_amount": 0.0,
+   "total": 2800.2,
+   "amount_in_words": null,
+   "prices_include_tax": false,
+   "bank": {
+    "account_holder": "Rhonelec Electronics SAS",
+    "account_number": "FR5274428978479966637571749",
+    "ifsc": null,
+    "swift": "BNPAFRPPXXX",
+    "bank_name": "BNP Paribas"
+   }
+  },
+  "truth": {
+   "subtotal": 2800.2,
+   "tax_amount": 0.0,
+   "total": 2800.2,
+   "vendor_id": "TX2",
+   "po_id": "PO-50194",
+   "invoice_number": "RE1390"
+  },
+  "preconditions": [],
+  "damage": {},
+  "note": "",
+  "extra": {},
+  "original": null
+ },
+ "ok": true,
+ "decision": "PARTIAL",
+ "reason": "Pay EUR 2,691.15 for received, correctly priced lines; hold EUR 109.05: D3.2 Line 1 (RE-HAR12): billed 12 but only 9 received and not yet billed (GRN 9, billed before 0).",
+ "kind": "PARTIAL",
+ "rules": [
+  {
+   "rule_id": "D2.6",
+   "defence": "D2",
+   "name": "Behaviour",
+   "passed": false,
+   "severity": "signal",
+   "message": "amount z-score 3.9 vs vendor history.",
+   "evidence": {
+    "z_score": 3.89,
+    "history": 11,
+    "signals": [
+     "amount z-score 3.9 vs vendor history"
+    ],
+    "verified_change": false
+   },
+   "weight": 0.15,
+   "na": false
+  },
+  {
+   "rule_id": "D3.2",
+   "defence": "D3",
+   "name": "Qty billed <= received",
+   "passed": false,
+   "severity": "partial",
+   "message": "Line 1 (RE-HAR12): billed 12 but only 9 received and not yet billed (GRN 9, billed before 0).",
+   "evidence": {
+    "issues": [
+     {
+      "line": 1,
+      "item": "RE-HAR12",
+      "billed": 12.0,
+      "received_unbilled": 9.0,
+      "received": 9.0,
+      "billed_before": 0.0
+     }
+    ]
+   },
+   "weight": 0.0,
+   "na": false
+  }
+ ],
+ "ext": {
+  "document_type": "invoice",
+  "vendor_name": "Rhonelec Electronics SAS",
+  "vendor_tax_id": "FR56119351189",
+  "vendor_address": "90 Hafenstrasse, Toulouse",
+  "invoice_number": "RE1390",
+  "invoice_date": "2026-12-18",
+  "due_date": "2027-01-17",
+  "payment_terms": "Net 30",
+  "po_number": "PO-50194",
+  "currency": "EUR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "RE-HAR12",
+    "description": "Wiring harness 12-pin 1.5 m",
+    "quantity": 12.0,
+    "unit_price": 36.35,
+    "amount": 436.2,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "RE-SNT3",
+    "description": "Temperature sensor T3 (PT100)",
+    "quantity": 20.0,
+    "unit_price": 53.12,
+    "amount": 1062.4,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "RE-PSU24",
+    "description": "DIN-rail power supply 24 V 5A",
+    "quantity": 20.0,
+    "unit_price": 65.08,
+    "amount": 1301.6,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 2800.2,
+  "tax_rate": 0.0,
+  "tax_amount": 0.0,
+  "tax_breakdown": [],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 2800.2,
+  "amount_in_words": null,
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Rhonelec Electronics SAS",
+   "account_number": "FR5274428978479966637571749",
+   "ifsc": null,
+   "swift": "BNPAFRPPXXX",
+   "bank_name": "BNP Paribas"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "ext_read": {
+  "document_type": "invoice",
+  "vendor_name": "Rhonelec Electronics SAS",
+  "vendor_tax_id": "FR56119351189",
+  "vendor_address": "90 Hafenstrasse, Toulouse",
+  "invoice_number": "RE1390",
+  "invoice_date": "2026-12-18",
+  "due_date": null,
+  "payment_terms": "Net 30",
+  "po_number": "PO-50194",
+  "currency": "EUR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "RE-HAR12",
+    "description": "Wiring harness 12-pin 1.5 m",
+    "quantity": 12.0,
+    "unit_price": 36.35,
+    "amount": 436.2,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "RE-SNT3",
+    "description": "Temperature sensor T3 (PT100)",
+    "quantity": 20.0,
+    "unit_price": 53.12,
+    "amount": 1062.4,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "RE-PSU24",
+    "description": "DIN-rail power supply 24 V 5A",
+    "quantity": 20.0,
+    "unit_price": 65.08,
+    "amount": 1301.6,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 2800.2,
+  "tax_rate": 0.0,
+  "tax_amount": 0.0,
+  "tax_breakdown": [],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 2800.2,
+  "amount_in_words": null,
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Rhonelec Electronics SAS",
+   "account_number": "FR5274428978479966637571749",
+   "ifsc": null,
+   "swift": "BNPAFRPPXXX",
+   "bank_name": "BNP Paribas"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "fills": [
+  {
+   "field": "due_date",
+   "value": "2027-01-17",
+   "source": "terms",
+   "how": "invoice date + 'Net 30'"
+  }
+ ],
+ "corrections": [],
+ "missing": [],
+ "timings": {
+  "intake": 0.7,
+  "read": 10339.4,
+  "extract": 61633.8,
+  "verify": 30.4,
+  "match": 10.5,
+  "D0": 1.1,
+  "D1": 6.5,
+  "D2": 2.2,
+  "D3": 0.9,
+  "D4": 0.9,
+  "decide": 0.8,
+  "resolve": 19.9,
+  "total": 72090.7,
+  "complete": 72090.7
+ },
+ "cost_usd": 0.0008267000000000001,
+ "cached": false,
+ "readers": {
+  "ocr": {
+   "ok": true,
+   "model": "gemini:gemini-3.1-flash-lite",
+   "ms": 9505,
+   "cached": false,
+   "error": null,
+   "tried": [
+    {
+     "model": "groq:openai/gpt-oss-120b",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: groq:openai/gpt-oss-120b rate-limited until 20:09"
+    },
+    {
+     "model": "gemini:gemini-3.1-flash-lite",
+     "ok": true,
+     "ms": 9505,
+     "cached": false,
+     "error": null
+    }
+   ],
+   "engine": "doctr"
+  },
+  "vision": {
+   "ok": true,
+   "model": "gemini:gemini-3.5-flash-lite",
+   "ms": 7706,
+   "cached": false,
+   "error": null,
+   "tried": [
+    {
+     "model": "gemini:gemini-3.5-flash",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: gemini:gemini-3.5-flash rate-limited until 20:29"
+    },
+    {
+     "model": "gemini:gemini-3.1-flash-lite",
+     "ok": false,
+     "ms": 47410,
+     "cached": false,
+     "error": "InstructorRetryException: The read operation timed out"
+    },
+    {
+     "model": "gemini:gemini-3.5-flash-lite",
+     "ok": true,
+     "ms": 7706,
+     "cached": false,
+     "error": null
+    }
+   ],
+   "engine": null
+  }
+ },
+ "quality": {
+  "kind": "scan",
+  "rotation": 0,
+  "skew": -0.4,
+  "perspective": false,
+  "blur": 1130.6,
+  "usable": true,
+  "pages": 1,
+  "ocr_engine": "doctr",
+  "ocr_conf": 0.992
+ },
+ "vendor_id": "TX2",
+ "po_id": "PO-50194",
+ "po_source": "invoice",
+ "internal_ref": null,
+ "payable": 2691.15,
+ "children": null,
+ "audit": [
+  {
+   "event": "intake",
+   "data": "{\"filename\": \"test-102-d3-qty-over-received.pdf\", \"sha256\": \"3fd43869139d81ff189d76edaec22fb140b7c98325b5bf9cc73fd95ef4a3671a\", \"sender\": \"accounts@rhonelecelectronicssas.fr\", \"bytes\": 543983}"
+  },
+  {
+   "event": "decision",
+   "data": "{\"decision\": \"PARTIAL\", \"reason\": \"Pay EUR 2,691.15 for received, correctly priced lines; hold EUR 109.05: D3.2 Line 1 (RE-HAR12): billed 12 but only 9 received and not yet billed (GRN 9, billed before 0).\", \"failed\": [\"D2.6\", \"D3.2\"]}"
+  },
+  {
+   "event": "resolved",
+   "data": "{\"decision\": \"PARTIAL\", \"payments\": [\"PAY-00001\"], \"notifications\": [\"N-00001\", \"N-00002\"], \"tasks\": []}"
+  }
+ ],
+ "notifications": [
+  {
+   "kind": "warehouse_check",
+   "to_role": "warehouse",
+   "to_email": "meowyadav2+warehouse@gmail.com",
+   "subject": "GRN check: PO PO-50194 / invoice RE1390",
+   "status": "logged"
+  },
+  {
+   "kind": "po_owner_note",
+   "to_role": "po_owner",
+   "to_email": "meowyadav2+po.neha@gmail.com",
+   "subject": "PO PO-50194 is 96% consumed",
+   "status": "logged"
+  }
+ ],
+ "tasks": [],
+ "wall_s": 72.09
+}

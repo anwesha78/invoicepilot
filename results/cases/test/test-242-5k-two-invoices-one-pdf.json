@@ -1,0 +1,881 @@
+{
+ "case_id": "test-242-5k-two-invoices-one-pdf",
+ "split": "test",
+ "gt": {
+  "case_id": "test-242-5k-two-invoices-one-pdf",
+  "split": "test",
+  "scenario": "5k-two-invoices-one-pdf",
+  "template": "letterhead",
+  "template_seen": false,
+  "format": "two_in_one",
+  "file": "test-242-5k-two-invoices-one-pdf.pdf",
+  "file_type": "pdf",
+  "currency": "INR",
+  "vendor_id": "T11",
+  "sender_email": "accounts@gomtihvacenterprises.in",
+  "defences": [],
+  "defects": [
+   "5k"
+  ],
+  "hard_negative": false,
+  "expected": {
+   "decision": "SPLIT",
+   "doc_type": "invoice",
+   "rule_ids": [
+    "D0.3"
+   ],
+   "autofills": [],
+   "corrections": [],
+   "vendor_request": [],
+   "children": [
+    {
+     "invoice_number": "GHE1780",
+     "decision": "APPROVED",
+     "vendor_id": "T11",
+     "total": 260912.16
+    },
+    {
+     "invoice_number": "1717",
+     "decision": "PARTIAL",
+     "vendor_id": "T08",
+     "total": 171647.52
+    }
+   ],
+   "payable": null
+  },
+  "fields": {
+   "document_type": "invoice",
+   "vendor_name": "Gomti HVAC Enterprises",
+   "vendor_tax_id": "21GNXCR8212M1ZY",
+   "invoice_number": "GHE1780",
+   "invoice_date": "2026-12-15",
+   "due_date": null,
+   "payment_terms": "Net 30",
+   "po_number": "PO-50479",
+   "currency": "INR",
+   "billing_period": null,
+   "line_items": [
+    {
+     "item_code": "GHE-GASR",
+     "description": "Refrigerant top-up R32 (per kg)",
+     "quantity": 8.0,
+     "unit_price": 1284,
+     "amount": 10272.0
+    },
+    {
+     "item_code": "GHE-AMCH",
+     "description": "HVAC preventive maintenance - monthly",
+     "quantity": 4.0,
+     "unit_price": 38075,
+     "amount": 152300.0
+    },
+    {
+     "item_code": "GHE-FLTR",
+     "description": "AHU filter replacement (per unit)",
+     "quantity": 20.0,
+     "unit_price": 2927,
+     "amount": 58540.0
+    }
+   ],
+   "extra_charges": [],
+   "subtotal": 221112.0,
+   "tax_rate": 18.0,
+   "tax_amount": 39800.16,
+   "total": 260912.16,
+   "amount_in_words": "Rupees Two Lakh Sixty Thousand Nine Hundred Twelve and Sixteen Paise Only",
+   "prices_include_tax": false,
+   "bank": {
+    "account_holder": "Gomti HVAC Enterprises",
+    "account_number": "11304617413275",
+    "ifsc": "CNRB0327680",
+    "swift": "CNRBINBB",
+    "bank_name": "Canara Bank"
+   }
+  },
+  "truth": {
+   "subtotal": 221112.0,
+   "tax_amount": 39800.16,
+   "total": 260912.16,
+   "vendor_id": "T11",
+   "po_id": "PO-50479",
+   "invoice_number": "GHE1780"
+  },
+  "preconditions": [],
+  "damage": {},
+  "note": "",
+  "extra": {},
+  "original": null,
+  "children_fields": [
+   {
+    "document_type": "invoice",
+    "vendor_name": "Gomti HVAC Enterprises",
+    "vendor_tax_id": "21GNXCR8212M1ZY",
+    "invoice_number": "GHE1780",
+    "invoice_date": "2026-12-15",
+    "due_date": null,
+    "payment_terms": "Net 30",
+    "po_number": "PO-50479",
+    "currency": "INR",
+    "billing_period": null,
+    "line_items": [
+     {
+      "item_code": "GHE-GASR",
+      "description": "Refrigerant top-up R32 (per kg)",
+      "quantity": 8.0,
+      "unit_price": 1284,
+      "amount": 10272.0
+     },
+     {
+      "item_code": "GHE-AMCH",
+      "description": "HVAC preventive maintenance - monthly",
+      "quantity": 4.0,
+      "unit_price": 38075,
+      "amount": 152300.0
+     },
+     {
+      "item_code": "GHE-FLTR",
+      "description": "AHU filter replacement (per unit)",
+      "quantity": 20.0,
+      "unit_price": 2927,
+      "amount": 58540.0
+     }
+    ],
+    "extra_charges": [],
+    "subtotal": 221112.0,
+    "tax_rate": 18.0,
+    "tax_amount": 39800.16,
+    "total": 260912.16,
+    "amount_in_words": "Rupees Two Lakh Sixty Thousand Nine Hundred Twelve and Sixteen Paise Only",
+    "prices_include_tax": false,
+    "bank": {
+     "account_holder": "Gomti HVAC Enterprises",
+     "account_number": "11304617413275",
+     "ifsc": "CNRB0327680",
+     "swift": "CNRBINBB",
+     "bank_name": "Canara Bank"
+    }
+   },
+   {
+    "document_type": "invoice",
+    "vendor_name": "Vasudha Tooling Pvt Ltd",
+    "vendor_tax_id": "19VBNCL4865B1ZL",
+    "invoice_number": "1717",
+    "invoice_date": "2026-12-16",
+    "due_date": null,
+    "payment_terms": "Net 30",
+    "po_number": "PO-50482",
+    "currency": "INR",
+    "billing_period": null,
+    "line_items": [
+     {
+      "item_code": "VTP-INS4",
+      "description": "Turning insert CNMG (box of 10)",
+      "quantity": 25.0,
+      "unit_price": 4589,
+      "amount": 114725.0
+     },
+     {
+      "item_code": "VTP-DRL10",
+      "description": "Carbide drill 10 mm",
+      "quantity": 8.0,
+      "unit_price": 2873,
+      "amount": 22984.0
+     },
+     {
+      "item_code": "VTP-TAPM8",
+      "description": "Machine tap M8 (set of 3)",
+      "quantity": 5.0,
+      "unit_price": 1551,
+      "amount": 7755.0
+     }
+    ],
+    "extra_charges": [],
+    "subtotal": 145464.0,
+    "tax_rate": 18.0,
+    "tax_amount": 26183.52,
+    "total": 171647.52,
+    "amount_in_words": null,
+    "prices_include_tax": false,
+    "bank": {
+     "account_holder": "Vasudha Tooling Pvt Ltd",
+     "account_number": "188469467856",
+     "ifsc": "SBIN0652802",
+     "swift": "SBININBB",
+     "bank_name": "State Bank of India"
+    }
+   }
+  ]
+ },
+ "ok": true,
+ "decision": "SPLIT",
+ "reason": "File contained 2 invoices; split and processed separately: GHE1780 -> APPROVED; 1717 -> PARTIAL",
+ "kind": null,
+ "rules": [],
+ "ext": {},
+ "ext_read": null,
+ "fills": null,
+ "corrections": null,
+ "missing": null,
+ "timings": {
+  "intake": 0.8,
+  "read": 19.8,
+  "decide": 0,
+  "complete": 17783.4
+ },
+ "cost_usd": 0,
+ "cached": null,
+ "readers": null,
+ "quality": null,
+ "vendor_id": null,
+ "po_id": null,
+ "po_source": null,
+ "internal_ref": null,
+ "payable": null,
+ "children": [
+  {
+   "run_id": "E-test-242-5k-two-invoices-one-pdf-1",
+   "decision": "APPROVED",
+   "invoice_number": "GHE1780",
+   "vendor": "Gomti HVAC Enterprises",
+   "total": 260912.16,
+   "reason": "All checks passed: duplicates (D1), bank (D2), 3-way match (D3) and data quality (D4). Work completed automatically: D4.6. Signals noted (not blocking): D2.6 amount z-score 4.2 vs vendor history."
+  },
+  {
+   "run_id": "E-test-242-5k-two-invoices-one-pdf-2",
+   "decision": "PARTIAL",
+   "invoice_number": "1717",
+   "vendor": "Vasudha Tooling Pvt Ltd",
+   "total": 171647.52,
+   "reason": "Pay INR 117,497.32 for received, correctly priced lines; hold INR 54,150.20: D3.2 Line 1 (VTP-INS4): billed 25 but only 15 received and not yet billed (GRN 15, billed before 0)."
+  }
+ ],
+ "audit": [
+  {
+   "event": "intake",
+   "data": "{\"filename\": \"test-242-5k-two-invoices-one-pdf.pdf\", \"sha256\": \"828636dce6466005ca6be84c1a3e45b0646ff7ca1632c5abd0a0efb9994e3c03\", \"sender\": \"accounts@gomtihvacenterprises.in\", \"bytes\": 5417}"
+  },
+  {
+   "event": "decision",
+   "data": "{\"decision\": \"APPROVED\", \"reason\": \"All checks passed: duplicates (D1), bank (D2), 3-way match (D3) and data quality (D4). Work completed automatically: D4.6. Signals noted (not blocking): D2.6 amount z-score 4.2 vs vendor history.\", \"failed\": [\"D2.6\"]}"
+  },
+  {
+   "event": "resolved",
+   "data": "{\"decision\": \"APPROVED\", \"payments\": [\"PAY-00001\"], \"notifications\": [], \"tasks\": []}"
+  },
+  {
+   "event": "decision",
+   "data": "{\"decision\": \"PARTIAL\", \"reason\": \"Pay INR 117,497.32 for received, correctly priced lines; hold INR 54,150.20: D3.2 Line 1 (VTP-INS4): billed 25 but only 15 received and not yet billed (GRN 15, billed before 0).\", \"failed\": [\"D2.4\", \"D2.6\", \"D3.2\"]}"
+  },
+  {
+   "event": "resolved",
+   "data": "{\"decision\": \"PARTIAL\", \"payments\": [\"PAY-00002\"], \"notifications\": [\"N-00001\", \"N-00002\"], \"tasks\": []}"
+  }
+ ],
+ "notifications": [
+  {
+   "kind": "warehouse_check",
+   "to_role": "warehouse",
+   "to_email": "meowyadav2+warehouse@gmail.com",
+   "subject": "GRN check: PO PO-50482 / invoice 1717",
+   "status": "logged"
+  },
+  {
+   "kind": "po_owner_note",
+   "to_role": "po_owner",
+   "to_email": "meowyadav2+po.neha@gmail.com",
+   "subject": "PO PO-50482 is 68% consumed",
+   "status": "logged"
+  }
+ ],
+ "tasks": [],
+ "child_results": [
+  {
+   "ext": {
+    "document_type": "invoice",
+    "vendor_name": "Gomti HVAC Enterprises",
+    "vendor_tax_id": "21GNXCR8212M1ZY",
+    "vendor_address": "54, Okhla Phase III, Cuttack 120645, Odisha",
+    "invoice_number": "GHE1780",
+    "invoice_date": "2026-12-15",
+    "due_date": "2027-01-14",
+    "payment_terms": "Net 30",
+    "po_number": "PO-50479",
+    "currency": "INR",
+    "billing_period": null,
+    "line_items": [
+     {
+      "item_code": "GHE-GASR",
+      "description": "Refrigerant top-up R32 (per kg)",
+      "quantity": 8.0,
+      "unit_price": 1284.0,
+      "amount": 10272.0,
+      "quantity_printed": true
+     },
+     {
+      "item_code": "GHE-AMCH",
+      "description": "HVAC preventive maintenance - monthly",
+      "quantity": 4.0,
+      "unit_price": 38075.0,
+      "amount": 152300.0,
+      "quantity_printed": true
+     },
+     {
+      "item_code": "GHE-FLTR",
+      "description": "AHU filter replacement (per unit)",
+      "quantity": 20.0,
+      "unit_price": 2927.0,
+      "amount": 58540.0,
+      "quantity_printed": true
+     }
+    ],
+    "extra_charges": [],
+    "subtotal": 221112.0,
+    "tax_rate": 18.0,
+    "tax_amount": 39800.16,
+    "tax_breakdown": [
+     {
+      "rate": 18.0,
+      "taxable": 221112.0,
+      "tax": 39800.16
+     }
+    ],
+    "prices_include_tax": false,
+    "discount": null,
+    "total": 260912.16,
+    "amount_in_words": "Rupees Two Lakh Sixty Thousand Nine Hundred Twelve and Sixteen Paise Only",
+    "original_invoice_ref": null,
+    "irn": null,
+    "bank": {
+     "account_holder": "Gomti HVAC Enterprises",
+     "account_number": "11304617413275",
+     "ifsc": "CNRB0327680",
+     "swift": "CNRBINBB",
+     "bank_name": "Canara Bank"
+    },
+    "confidence": {
+     "vendor_name": 1.0,
+     "invoice_number": 1.0,
+     "invoice_date": 1.0,
+     "po_number": 1.0,
+     "line_items": 1.0,
+     "total": 1.0,
+     "bank": 1.0
+    }
+   },
+   "ext_read": {
+    "document_type": "invoice",
+    "vendor_name": "Gomti HVAC Enterprises",
+    "vendor_tax_id": "21GNXCR8212M1ZY",
+    "vendor_address": "54, Okhla Phase III, Cuttack 120645, Odisha",
+    "invoice_number": "GHE1780",
+    "invoice_date": "2026-12-15",
+    "due_date": null,
+    "payment_terms": "Net 30",
+    "po_number": "PO-50479",
+    "currency": "INR",
+    "billing_period": null,
+    "line_items": [
+     {
+      "item_code": "GHE-GASR",
+      "description": "Refrigerant top-up R32 (per kg)",
+      "quantity": 8.0,
+      "unit_price": 1284.0,
+      "amount": 10272.0,
+      "quantity_printed": true
+     },
+     {
+      "item_code": "GHE-AMCH",
+      "description": "HVAC preventive maintenance - monthly",
+      "quantity": 4.0,
+      "unit_price": 38075.0,
+      "amount": 152300.0,
+      "quantity_printed": true
+     },
+     {
+      "item_code": "GHE-FLTR",
+      "description": "AHU filter replacement (per unit)",
+      "quantity": 20.0,
+      "unit_price": 2927.0,
+      "amount": 58540.0,
+      "quantity_printed": true
+     }
+    ],
+    "extra_charges": [],
+    "subtotal": 221112.0,
+    "tax_rate": 18.0,
+    "tax_amount": 39800.16,
+    "tax_breakdown": [
+     {
+      "rate": 18.0,
+      "taxable": 221112.0,
+      "tax": 39800.16
+     }
+    ],
+    "prices_include_tax": false,
+    "discount": null,
+    "total": 260912.16,
+    "amount_in_words": "Rupees Two Lakh Sixty Thousand Nine Hundred Twelve and Sixteen Paise Only",
+    "original_invoice_ref": null,
+    "irn": null,
+    "bank": {
+     "account_holder": "Gomti HVAC Enterprises",
+     "account_number": "11304617413275",
+     "ifsc": "CNRB0327680",
+     "swift": "CNRBINBB",
+     "bank_name": "Canara Bank"
+    },
+    "confidence": {
+     "vendor_name": 1.0,
+     "invoice_number": 1.0,
+     "invoice_date": 1.0,
+     "po_number": 1.0,
+     "line_items": 1.0,
+     "total": 1.0,
+     "bank": 1.0
+    }
+   },
+   "fills": [
+    {
+     "field": "due_date",
+     "value": "2027-01-14",
+     "source": "terms",
+     "how": "invoice date + 'Net 30'"
+    }
+   ],
+   "corrections": [],
+   "missing": [],
+   "internal_ref": null,
+   "readers": {
+    "text": {
+     "ok": true,
+     "model": "gemini:gemini-3.1-flash-lite",
+     "ms": 2117,
+     "cached": false,
+     "error": null,
+     "tried": [
+      {
+       "model": "groq:openai/gpt-oss-120b",
+       "ok": false,
+       "ms": 0,
+       "cached": false,
+       "error": "QuotaSkip: groq:openai/gpt-oss-120b rate-limited until 20:09"
+      },
+      {
+       "model": "gemini:gemini-3.1-flash-lite",
+       "ok": true,
+       "ms": 2117,
+       "cached": false,
+       "error": null
+      }
+     ],
+     "engine": null
+    }
+   },
+   "quality": {
+    "kind": "text"
+   },
+   "agreement": {},
+   "decision": "APPROVED",
+   "d1": {
+    "score": 0.0,
+    "level": "none",
+    "original": null
+   },
+   "d2": {
+    "freeze": false,
+    "risk": 0.15
+   },
+   "d3": {
+    "lines": [
+     {
+      "inv_line": 1,
+      "po_line": 1,
+      "item_code": "GHE-GASR",
+      "match": "item_code",
+      "match_score": 100.0,
+      "status": "ok",
+      "qty_billed": 8.0,
+      "qty_received": 8.0,
+      "billed_before": 0.0,
+      "payable_qty": 8.0,
+      "invoice_price": 1284.0,
+      "po_price": 1284.0,
+      "accepted_price": 1284.0,
+      "payable_net": 10272.0,
+      "held_net": 0.0,
+      "tax_rate": 18.0,
+      "amended": false,
+      "reason": ""
+     },
+     {
+      "inv_line": 2,
+      "po_line": 2,
+      "item_code": "GHE-AMCH",
+      "match": "item_code",
+      "match_score": 100.0,
+      "status": "ok",
+      "qty_billed": 4.0,
+      "qty_received": 4.0,
+      "billed_before": 0.0,
+      "payable_qty": 4.0,
+      "invoice_price": 38075.0,
+      "po_price": 38075.0,
+      "accepted_price": 38075.0,
+      "payable_net": 152300.0,
+      "held_net": 0.0,
+      "tax_rate": 18.0,
+      "amended": false,
+      "reason": ""
+     },
+     {
+      "inv_line": 3,
+      "po_line": 3,
+      "item_code": "GHE-FLTR",
+      "match": "item_code",
+      "match_score": 100.0,
+      "status": "ok",
+      "qty_billed": 20.0,
+      "qty_received": 20.0,
+      "billed_before": 0.0,
+      "payable_qty": 20.0,
+      "invoice_price": 2927.0,
+      "po_price": 2927.0,
+      "accepted_price": 2927.0,
+      "payable_net": 58540.0,
+      "held_net": 0.0,
+      "tax_rate": 18.0,
+      "amended": false,
+      "reason": ""
+     }
+    ],
+    "payable_net": 221112.0,
+    "payable_tax": 39800.16,
+    "held_net": 0.0,
+    "held_tax": 0.0,
+    "watches": [],
+    "partial": false,
+    "applicable": true,
+    "po_id": "PO-50479",
+    "tolerance": {
+     "pct": 0.02,
+     "abs": 500.0
+    }
+   },
+   "po_finder": {},
+   "po_source": "invoice",
+   "vendor_match": {
+    "tax_id": "21GNXCR8212M1ZY",
+    "tax_match": "T11",
+    "name": "Gomti HVAC Enterprises",
+    "name_match": "T11",
+    "name_score": 100.0,
+    "runner_up": 70.8,
+    "method": "tax_id"
+   },
+   "fingerprint": "d77029744736b2a4e74cff6b",
+   "page_count": 1,
+   "blank_pages": 0,
+   "run_id": "E-test-242-5k-two-invoices-one-pdf-1"
+  },
+  {
+   "ext": {
+    "document_type": "invoice",
+    "vendor_name": "Vasudha Tooling Pvt Ltd",
+    "vendor_tax_id": "19VBNCL4865B1ZL",
+    "vendor_address": "133, Kalamassery Development Plot, Kolkata 270293, West Bengal",
+    "invoice_number": "1717",
+    "invoice_date": "2026-12-16",
+    "due_date": "2027-01-15",
+    "payment_terms": "Net 30",
+    "po_number": "PO-50482",
+    "currency": "INR",
+    "billing_period": null,
+    "line_items": [
+     {
+      "item_code": "VTP-INS4",
+      "description": "Turning insert CNMG (box of 10)",
+      "quantity": 25.0,
+      "unit_price": 4589.0,
+      "amount": 114725.0,
+      "quantity_printed": true
+     },
+     {
+      "item_code": "VTP-DRL10",
+      "description": "Carbide drill 10 mm",
+      "quantity": 8.0,
+      "unit_price": 2873.0,
+      "amount": 22984.0,
+      "quantity_printed": true
+     },
+     {
+      "item_code": "VTP-TAPM8",
+      "description": "Machine tap M8 (set of 3)",
+      "quantity": 5.0,
+      "unit_price": 1551.0,
+      "amount": 7755.0,
+      "quantity_printed": true
+     }
+    ],
+    "extra_charges": [],
+    "subtotal": 145464.0,
+    "tax_rate": 18.0,
+    "tax_amount": 26183.52,
+    "tax_breakdown": [
+     {
+      "rate": 18.0,
+      "taxable": 145464.0,
+      "tax": 26183.52
+     }
+    ],
+    "prices_include_tax": false,
+    "discount": null,
+    "total": 171647.52,
+    "amount_in_words": null,
+    "original_invoice_ref": null,
+    "irn": null,
+    "bank": {
+     "account_holder": "Vasudha Tooling Pvt Ltd",
+     "account_number": "188469467856",
+     "ifsc": "SBIN0652802",
+     "swift": "SBININBB",
+     "bank_name": "State Bank of India"
+    },
+    "confidence": {
+     "vendor_name": 1.0,
+     "invoice_number": 1.0,
+     "invoice_date": 1.0,
+     "po_number": 1.0,
+     "line_items": 1.0,
+     "total": 1.0,
+     "bank": 1.0
+    }
+   },
+   "ext_read": {
+    "document_type": "invoice",
+    "vendor_name": "Vasudha Tooling Pvt Ltd",
+    "vendor_tax_id": "19VBNCL4865B1ZL",
+    "vendor_address": "133, Kalamassery Development Plot, Kolkata 270293, West Bengal",
+    "invoice_number": "1717",
+    "invoice_date": "2026-12-16",
+    "due_date": null,
+    "payment_terms": "Net 30",
+    "po_number": "PO-50482",
+    "currency": "INR",
+    "billing_period": null,
+    "line_items": [
+     {
+      "item_code": "VTP-INS4",
+      "description": "Turning insert CNMG (box of 10)",
+      "quantity": 25.0,
+      "unit_price": 4589.0,
+      "amount": 114725.0,
+      "quantity_printed": true
+     },
+     {
+      "item_code": "VTP-DRL10",
+      "description": "Carbide drill 10 mm",
+      "quantity": 8.0,
+      "unit_price": 2873.0,
+      "amount": 22984.0,
+      "quantity_printed": true
+     },
+     {
+      "item_code": "VTP-TAPM8",
+      "description": "Machine tap M8 (set of 3)",
+      "quantity": 5.0,
+      "unit_price": 1551.0,
+      "amount": 7755.0,
+      "quantity_printed": true
+     }
+    ],
+    "extra_charges": [],
+    "subtotal": 145464.0,
+    "tax_rate": 18.0,
+    "tax_amount": 26183.52,
+    "tax_breakdown": [
+     {
+      "rate": 18.0,
+      "taxable": 145464.0,
+      "tax": 26183.52
+     }
+    ],
+    "prices_include_tax": false,
+    "discount": null,
+    "total": 171647.52,
+    "amount_in_words": null,
+    "original_invoice_ref": null,
+    "irn": null,
+    "bank": {
+     "account_holder": "Vasudha Tooling Pvt Ltd",
+     "account_number": "188469467856",
+     "ifsc": "SBIN0652802",
+     "swift": "SBININBB",
+     "bank_name": "State Bank of India"
+    },
+    "confidence": {
+     "vendor_name": 1.0,
+     "invoice_number": 1.0,
+     "invoice_date": 1.0,
+     "po_number": 1.0,
+     "line_items": 1.0,
+     "total": 1.0,
+     "bank": 1.0
+    }
+   },
+   "fills": [
+    {
+     "field": "due_date",
+     "value": "2027-01-15",
+     "source": "terms",
+     "how": "invoice date + 'Net 30'"
+    }
+   ],
+   "corrections": [],
+   "missing": [],
+   "internal_ref": null,
+   "readers": {
+    "text": {
+     "ok": true,
+     "model": "gemini:gemini-3.1-flash-lite",
+     "ms": 1682,
+     "cached": false,
+     "error": null,
+     "tried": [
+      {
+       "model": "groq:openai/gpt-oss-120b",
+       "ok": false,
+       "ms": 0,
+       "cached": false,
+       "error": "QuotaSkip: groq:openai/gpt-oss-120b rate-limited until 20:09"
+      },
+      {
+       "model": "gemini:gemini-3.1-flash-lite",
+       "ok": true,
+       "ms": 1682,
+       "cached": false,
+       "error": null
+      }
+     ],
+     "engine": null
+    }
+   },
+   "quality": {
+    "kind": "text"
+   },
+   "agreement": {},
+   "decision": "PARTIAL",
+   "d1": {
+    "score": 0.0,
+    "level": "none",
+    "original": null
+   },
+   "d2": {
+    "freeze": false,
+    "risk": 0.45
+   },
+   "d3": {
+    "lines": [
+     {
+      "inv_line": 1,
+      "po_line": 1,
+      "item_code": "VTP-INS4",
+      "match": "item_code",
+      "match_score": 100.0,
+      "status": "held",
+      "qty_billed": 25.0,
+      "qty_received": 15.0,
+      "billed_before": 0.0,
+      "payable_qty": 15.0,
+      "invoice_price": 4589.0,
+      "po_price": 4589.0,
+      "accepted_price": 4589.0,
+      "payable_net": 68835.0,
+      "held_net": 45890.0,
+      "tax_rate": 18.0,
+      "amended": false,
+      "reason": "billed 25, received-not-billed 15"
+     },
+     {
+      "inv_line": 2,
+      "po_line": 2,
+      "item_code": "VTP-DRL10",
+      "match": "item_code",
+      "match_score": 100.0,
+      "status": "ok",
+      "qty_billed": 8.0,
+      "qty_received": 8.0,
+      "billed_before": 0.0,
+      "payable_qty": 8.0,
+      "invoice_price": 2873.0,
+      "po_price": 2873.0,
+      "accepted_price": 2873.0,
+      "payable_net": 22984.0,
+      "held_net": 0.0,
+      "tax_rate": 18.0,
+      "amended": false,
+      "reason": ""
+     },
+     {
+      "inv_line": 3,
+      "po_line": 3,
+      "item_code": "VTP-TAPM8",
+      "match": "item_code",
+      "match_score": 100.0,
+      "status": "ok",
+      "qty_billed": 5.0,
+      "qty_received": 5.0,
+      "billed_before": 0.0,
+      "payable_qty": 5.0,
+      "invoice_price": 1551.0,
+      "po_price": 1551.0,
+      "accepted_price": 1551.0,
+      "payable_net": 7755.0,
+      "held_net": 0.0,
+      "tax_rate": 18.0,
+      "amended": false,
+      "reason": ""
+     }
+    ],
+    "payable_net": 99574.0,
+    "payable_tax": 17923.32,
+    "held_net": 45890.0,
+    "held_tax": 8260.2,
+    "watches": [
+     {
+      "kind": "grn",
+      "po_line": 1,
+      "item_code": "VTP-INS4",
+      "qty_needed": 10.0,
+      "held_net": 45890.0,
+      "reason": "awaiting GRN for 10 more",
+      "held_tax": 8260.2,
+      "currency": "INR"
+     }
+    ],
+    "partial": true,
+    "applicable": true,
+    "po_id": "PO-50482",
+    "tolerance": {
+     "pct": 0.02,
+     "abs": 500.0
+    }
+   },
+   "po_finder": {},
+   "po_source": "invoice",
+   "vendor_match": {
+    "tax_id": "19VBNCL4865B1ZL",
+    "tax_match": "T08",
+    "name": "Vasudha Tooling Pvt Ltd",
+    "name_match": "T08",
+    "name_score": 100.0,
+    "runner_up": 77.4,
+    "method": "tax_id"
+   },
+   "fingerprint": "edbfaaf6ccefc3c03d462c70",
+   "page_count": 1,
+   "blank_pages": 0,
+   "run_id": "E-test-242-5k-two-invoices-one-pdf-2"
+  }
+ ],
+ "wall_s": 17.79
+}

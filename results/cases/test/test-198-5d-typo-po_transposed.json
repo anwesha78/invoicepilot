@@ -1,0 +1,400 @@
+{
+ "case_id": "test-198-5d-typo-po_transposed",
+ "split": "test",
+ "gt": {
+  "case_id": "test-198-5d-typo-po_transposed",
+  "split": "test",
+  "scenario": "5d-typo-po_transposed",
+  "template": "eu_vat",
+  "template_seen": true,
+  "format": "born_digital",
+  "file": "test-198-5d-typo-po_transposed.pdf",
+  "file_type": "pdf",
+  "currency": "EUR",
+  "vendor_id": "TX1",
+  "sender_email": "accounts@harzfeldmaschinenbaugm.de",
+  "defences": [
+   "D4"
+  ],
+  "defects": [
+   "5d"
+  ],
+  "hard_negative": false,
+  "expected": {
+   "decision": "APPROVED",
+   "doc_type": "invoice",
+   "rule_ids": [
+    "D4.6"
+   ],
+   "autofills": [],
+   "corrections": [
+    {
+     "field": "po_number",
+     "from": "PO-50348",
+     "to": "PO-50384"
+    }
+   ],
+   "vendor_request": [],
+   "children": [],
+   "payable": null
+  },
+  "fields": {
+   "document_type": "invoice",
+   "vendor_name": "Harzfeld Maschinenbau GmbH",
+   "vendor_tax_id": "DE543099984",
+   "invoice_number": "INV-01651",
+   "invoice_date": "2026-12-17",
+   "due_date": null,
+   "payment_terms": "Net 45",
+   "po_number": "PO-50348",
+   "currency": "EUR",
+   "billing_period": null,
+   "line_items": [
+    {
+     "item_code": "HM-CPL3",
+     "description": "Flexible coupling size 3",
+     "quantity": 10.0,
+     "unit_price": 120.34,
+     "amount": 1203.4
+    },
+    {
+     "item_code": "HM-SB2210",
+     "description": "Spindle bearing assembly SB-2210",
+     "quantity": 2.0,
+     "unit_price": 1836.88,
+     "amount": 3673.76
+    }
+   ],
+   "extra_charges": [],
+   "subtotal": 4877.16,
+   "tax_rate": 19.0,
+   "tax_amount": 926.66,
+   "total": 5803.82,
+   "amount_in_words": null,
+   "prices_include_tax": false,
+   "bank": {
+    "account_holder": "Harzfeld Maschinenbau GmbH",
+    "account_number": "DE26140965451455414554",
+    "ifsc": null,
+    "swift": "COBADEFFXXX",
+    "bank_name": "Commerzbank AG"
+   }
+  },
+  "truth": {
+   "subtotal": 4877.16,
+   "tax_amount": 926.66,
+   "total": 5803.82,
+   "vendor_id": "TX1",
+   "po_id": "PO-50384",
+   "invoice_number": "INV-01651"
+  },
+  "preconditions": [],
+  "damage": {},
+  "note": "",
+  "extra": {},
+  "original": null
+ },
+ "ok": true,
+ "decision": "HOLD",
+ "reason": "Needs human review: D3.1 2 of 2 line(s) not on PO PO-50348: 'Flexible coupling size 3', 'Spindle bearing assembly SB-22'; D3.6 Tax rate [19.0]% differs from the rate expected on the PO (8.25%).; D3.7 Invoice currency EUR differs from PO currency USD.; D4.7 PO PO-50348 belongs to a different vendor.",
+ "kind": "HUMAN_REVIEW",
+ "rules": [
+  {
+   "rule_id": "D1.6",
+   "defence": "D1",
+   "name": "Cross-vendor",
+   "passed": false,
+   "severity": "signal",
+   "message": "Vendor record TX1 duplicates TX1D (Harzfeld Maschinenbau GmbH (Unit 2)): same tax ID / bank account. (invoices are de-duplicated across both records)",
+   "evidence": {
+    "duplicate_record": "TX1",
+    "original_record": "TX1D"
+   },
+   "weight": 0.1,
+   "na": false
+  },
+  {
+   "rule_id": "D3.1",
+   "defence": "D3",
+   "name": "Line matching",
+   "passed": false,
+   "severity": "hold",
+   "message": "2 of 2 line(s) not on PO PO-50348: 'Flexible coupling size 3', 'Spindle bearing assembly SB-22'",
+   "evidence": {
+    "unmatched": [
+     {
+      "line": 1,
+      "description": "Flexible coupling size 3",
+      "amount": 1203.4
+     },
+     {
+      "line": 2,
+      "description": "Spindle bearing assembly SB-2210",
+      "amount": 3673.76
+     }
+    ]
+   },
+   "weight": 0.0,
+   "na": false
+  },
+  {
+   "rule_id": "D3.6",
+   "defence": "D3",
+   "name": "Tax rate",
+   "passed": false,
+   "severity": "hold",
+   "message": "Tax rate [19.0]% differs from the rate expected on the PO (8.25%).",
+   "evidence": {
+    "invoice": [
+     19.0
+    ],
+    "expected": [
+     8.25
+    ]
+   },
+   "weight": 0.0,
+   "na": false
+  },
+  {
+   "rule_id": "D3.7",
+   "defence": "D3",
+   "name": "Arithmetic + currency",
+   "passed": false,
+   "severity": "hold",
+   "message": "Invoice currency EUR differs from PO currency USD.",
+   "evidence": {
+    "invoice": "EUR",
+    "po": "USD"
+   },
+   "weight": 0.0,
+   "na": false
+  },
+  {
+   "rule_id": "D4.7",
+   "defence": "D4",
+   "name": "PO",
+   "passed": false,
+   "severity": "hold",
+   "message": "PO PO-50348 belongs to a different vendor.",
+   "evidence": {
+    "po": "PO-50348"
+   },
+   "weight": 0.0,
+   "na": false
+  }
+ ],
+ "ext": {
+  "document_type": "invoice",
+  "vendor_name": "HM Harzfeld Maschinenbau GmbH",
+  "vendor_tax_id": "DE543099984",
+  "vendor_address": "27 Commerce Drive, Bremen",
+  "invoice_number": "INV-01651",
+  "invoice_date": "2026-12-17",
+  "due_date": "2027-01-31",
+  "payment_terms": "Net 45",
+  "po_number": "PO-50348",
+  "currency": "EUR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "HM-CPL3",
+    "description": "Flexible coupling size 3",
+    "quantity": 10.0,
+    "unit_price": 120.34,
+    "amount": 1203.4,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "HM-SB2210",
+    "description": "Spindle bearing assembly SB-2210",
+    "quantity": 2.0,
+    "unit_price": 1836.88,
+    "amount": 3673.76,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 4877.16,
+  "tax_rate": 19.0,
+  "tax_amount": 926.66,
+  "tax_breakdown": [
+   {
+    "rate": 19.0,
+    "taxable": 4877.16,
+    "tax": 926.66
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 5803.82,
+  "amount_in_words": null,
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Harzfeld Maschinenbau GmbH",
+   "account_number": "DE26140965451455414554",
+   "ifsc": null,
+   "swift": "COBADEFFXXX",
+   "bank_name": "Commerzbank AG"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "ext_read": {
+  "document_type": "invoice",
+  "vendor_name": "HM Harzfeld Maschinenbau GmbH",
+  "vendor_tax_id": "DE543099984",
+  "vendor_address": "27 Commerce Drive, Bremen",
+  "invoice_number": "INV-01651",
+  "invoice_date": "2026-12-17",
+  "due_date": null,
+  "payment_terms": "Net 45",
+  "po_number": "PO-50348",
+  "currency": "EUR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "HM-CPL3",
+    "description": "Flexible coupling size 3",
+    "quantity": 10.0,
+    "unit_price": 120.34,
+    "amount": 1203.4,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "HM-SB2210",
+    "description": "Spindle bearing assembly SB-2210",
+    "quantity": 2.0,
+    "unit_price": 1836.88,
+    "amount": 3673.76,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 4877.16,
+  "tax_rate": 19.0,
+  "tax_amount": 926.66,
+  "tax_breakdown": [
+   {
+    "rate": 19.0,
+    "taxable": 4877.16,
+    "tax": 926.66
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 5803.82,
+  "amount_in_words": null,
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Harzfeld Maschinenbau GmbH",
+   "account_number": "DE26140965451455414554",
+   "ifsc": null,
+   "swift": "COBADEFFXXX",
+   "bank_name": "Commerzbank AG"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "fills": [
+  {
+   "field": "due_date",
+   "value": "2027-01-31",
+   "source": "terms",
+   "how": "invoice date + 'Net 45'"
+  }
+ ],
+ "corrections": [],
+ "missing": [],
+ "timings": {
+  "intake": 0.8,
+  "read": 14.1,
+  "extract": 10084.1,
+  "verify": 30.8,
+  "match": 8.6,
+  "D0": 1.8,
+  "D1": 9.0,
+  "D2": 2.9,
+  "D3": 1.1,
+  "D4": 1.1,
+  "decide": 1.0,
+  "resolve": 5.7,
+  "total": 10218.6,
+  "complete": 10218.6
+ },
+ "cost_usd": 0.0003449,
+ "cached": false,
+ "readers": {
+  "text": {
+   "ok": true,
+   "model": "gemini:gemini-3.1-flash-lite",
+   "ms": 2587,
+   "cached": false,
+   "error": null,
+   "tried": [
+    {
+     "model": "groq:openai/gpt-oss-120b",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: groq:openai/gpt-oss-120b rate-limited until 20:09"
+    },
+    {
+     "model": "gemini:gemini-3.1-flash-lite",
+     "ok": true,
+     "ms": 2587,
+     "cached": false,
+     "error": null
+    }
+   ],
+   "engine": null
+  }
+ },
+ "quality": {
+  "kind": "text"
+ },
+ "vendor_id": "TX1",
+ "po_id": "PO-50348",
+ "po_source": "invoice",
+ "internal_ref": null,
+ "payable": 0.0,
+ "children": null,
+ "audit": [
+  {
+   "event": "intake",
+   "data": "{\"filename\": \"test-198-5d-typo-po_transposed.pdf\", \"sha256\": \"e132dcf77309af8bd161f4f336dad86c15f47aa683ed4fb143df4f1ceda39c3a\", \"sender\": \"accounts@harzfeldmaschinenbaugm.de\", \"bytes\": 3012}"
+  },
+  {
+   "event": "decision",
+   "data": "{\"decision\": \"HOLD\", \"reason\": \"Needs human review: D3.1 2 of 2 line(s) not on PO PO-50348: 'Flexible coupling size 3', 'Spindle bearing assembly SB-22'; D3.6 Tax rate [19.0]% differs from the rate expected on the PO (8.25%).; D3.7 Invoice currency EUR differs from PO currency USD.; D4.7 PO PO-50348 belongs to a different vendor.\", \"failed\": [\"D1.6\", \"D3.1\", \"D3.6\", \"D3.7\", \"D4.7\"]}"
+  },
+  {
+   "event": "resolved",
+   "data": "{\"decision\": \"HOLD\", \"payments\": [], \"notifications\": [], \"tasks\": [\"T-00001\"]}"
+  }
+ ],
+ "notifications": [],
+ "tasks": [
+  {
+   "type": "scan_review",
+   "title": "Review INV-01651: Needs human review: D3.1 2 of 2 line(s) not on PO PO-50348: 'Flexible coupling size 3', 'Spindle bearing assembly SB-22'; D3.6 Tax rate [19.",
+   "assignee_role": "ap"
+  }
+ ],
+ "wall_s": 10.22
+}

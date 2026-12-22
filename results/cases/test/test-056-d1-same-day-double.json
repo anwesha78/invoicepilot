@@ -1,0 +1,465 @@
+{
+ "case_id": "test-056-d1-same-day-double",
+ "split": "test",
+ "gt": {
+  "case_id": "test-056-d1-same-day-double",
+  "split": "test",
+  "scenario": "d1-same-day-double",
+  "template": "utility",
+  "template_seen": true,
+  "format": "scan300",
+  "file": "test-056-d1-same-day-double.pdf",
+  "file_type": "pdf",
+  "currency": "USD",
+  "vendor_id": "TX3",
+  "sender_email": "accounts@bluemesaanalyticsinc.com",
+  "defences": [
+   "D1"
+  ],
+  "defects": [],
+  "hard_negative": false,
+  "expected": {
+   "decision": "REJECTED",
+   "doc_type": "invoice",
+   "rule_ids": [
+    "D1.7"
+   ],
+   "autofills": [],
+   "corrections": [],
+   "vendor_request": [],
+   "children": [],
+   "payable": null
+  },
+  "fields": {
+   "document_type": "invoice",
+   "vendor_name": "Blue Mesa Analytics Inc.",
+   "vendor_tax_id": "76-5414006",
+   "invoice_number": "INV-01166",
+   "invoice_date": "2026-12-21",
+   "due_date": null,
+   "payment_terms": "Net 45",
+   "po_number": "PO-50109",
+   "currency": "USD",
+   "billing_period": "Nov 2026",
+   "line_items": [
+    {
+     "item_code": "BM-DSHM",
+     "description": "Analytics dashboard subscription - monthly",
+     "quantity": 10.0,
+     "unit_price": 4285.6,
+     "amount": 42856.0
+    },
+    {
+     "item_code": "BM-CONH",
+     "description": "Data consulting (per hour)",
+     "quantity": 2.0,
+     "unit_price": 193.33,
+     "amount": 386.66
+    }
+   ],
+   "extra_charges": [],
+   "subtotal": 43242.66,
+   "tax_rate": 8.25,
+   "tax_amount": 3567.52,
+   "total": 46810.18,
+   "amount_in_words": null,
+   "prices_include_tax": false,
+   "bank": {
+    "account_holder": "Blue Mesa Analytics Inc.",
+    "account_number": "57758463205",
+    "ifsc": null,
+    "swift": "BOFAUS3NXXX",
+    "bank_name": "Bank of America"
+   }
+  },
+  "truth": {
+   "subtotal": 43242.66,
+   "tax_amount": 3567.52,
+   "total": 46810.18,
+   "vendor_id": "TX3",
+   "po_id": "PO-50109",
+   "invoice_number": "INV-01166"
+  },
+  "preconditions": [
+   {
+    "type": "inflight",
+    "vendor_id": "TX3",
+    "invoice_no": "INV-01166",
+    "invoice_no_norm": "1166",
+    "amount": 46810.18,
+    "currency": "USD",
+    "po_id": "PO-50109",
+    "fingerprint": "bf52982cc74955d6b54812c0",
+    "submitted": "earlier today via email"
+   }
+  ],
+  "damage": {},
+  "note": "",
+  "extra": {},
+  "original": null
+ },
+ "ok": true,
+ "decision": "REJECTED",
+ "reason": "Duplicate of INV-01166 (in review); duplicate score 1.00. D1.3 Invoice no. 'INV-01166' normalises to '1166', same as INV-01166 from this vendor.; D1.4 Same vendor, PO, line items and total as INV-01166 (renumbered duplicate).; D1.7 Same invoice is already queued for payment (PAY-PRE-1166, ready).",
+ "kind": "DUPLICATE",
+ "rules": [
+  {
+   "rule_id": "D1.3",
+   "defence": "D1",
+   "name": "Normalised invoice no.",
+   "passed": false,
+   "severity": "reject",
+   "message": "Invoice no. 'INV-01166' normalises to '1166', same as INV-01166 from this vendor.",
+   "evidence": {
+    "normalised": "1166",
+    "original": "INV-01166"
+   },
+   "weight": 1.0,
+   "na": false
+  },
+  {
+   "rule_id": "D1.4",
+   "defence": "D1",
+   "name": "Content fingerprint",
+   "passed": false,
+   "severity": "reject",
+   "message": "Same vendor, PO, line items and total as INV-01166 (renumbered duplicate).",
+   "evidence": {
+    "fingerprint": "bf52982cc749",
+    "original": "INV-01166"
+   },
+   "weight": 0.95,
+   "na": false
+  },
+  {
+   "rule_id": "D1.6",
+   "defence": "D1",
+   "name": "Cross-vendor",
+   "passed": false,
+   "severity": "signal",
+   "message": "Vendor record TX3 duplicates TX3D (Blue Mesa Analytics Inc. (Unit 2)): same tax ID / bank account. (invoices are de-duplicated across both records)",
+   "evidence": {
+    "duplicate_record": "TX3",
+    "original_record": "TX3D"
+   },
+   "weight": 0.1,
+   "na": false
+  },
+  {
+   "rule_id": "D1.7",
+   "defence": "D1",
+   "name": "In-flight queue",
+   "passed": false,
+   "severity": "reject",
+   "message": "Same invoice is already queued for payment (PAY-PRE-1166, ready).",
+   "evidence": {
+    "payment": "PAY-PRE-1166",
+    "status": "ready",
+    "original": "INV-01166"
+   },
+   "weight": 1.0,
+   "na": false
+  },
+  {
+   "rule_id": "D2.6",
+   "defence": "D2",
+   "name": "Behaviour",
+   "passed": false,
+   "severity": "signal",
+   "message": "amount z-score 9.2 vs vendor history.",
+   "evidence": {
+    "z_score": 9.17,
+    "history": 29,
+    "signals": [
+     "amount z-score 9.2 vs vendor history"
+    ],
+    "verified_change": false
+   },
+   "weight": 0.15,
+   "na": false
+  }
+ ],
+ "ext": {
+  "document_type": "invoice",
+  "vendor_name": "Blue Mesa Analytics Inc.",
+  "vendor_tax_id": "76-5414006",
+  "vendor_address": "14 Industrieweg, Denver, CO",
+  "invoice_number": "INV-01166",
+  "invoice_date": "2026-12-21",
+  "due_date": "2027-02-04",
+  "payment_terms": "Net 45",
+  "po_number": "PO-50109",
+  "currency": "USD",
+  "billing_period": "Nov 2026",
+  "line_items": [
+   {
+    "item_code": "BM-DSHM",
+    "description": "Analytics dashboard subscription monthly",
+    "quantity": 10.0,
+    "unit_price": 4285.6,
+    "amount": 42856.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "BM-CONH",
+    "description": "Data consulting (per hour)",
+    "quantity": 2.0,
+    "unit_price": 193.33,
+    "amount": 386.66,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 43242.66,
+  "tax_rate": 8.25,
+  "tax_amount": 3567.52,
+  "tax_breakdown": [
+   {
+    "rate": 8.25,
+    "taxable": 43242.66,
+    "tax": 3567.52
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 46810.18,
+  "amount_in_words": null,
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Blue Mesa Analytics Inc.",
+   "account_number": "57758463205",
+   "ifsc": null,
+   "swift": "BOFAUS3NXXX",
+   "bank_name": "Bank of America"
+  },
+  "confidence": {
+   "vendor_name": 0.95,
+   "invoice_number": 0.95,
+   "invoice_date": 0.95,
+   "po_number": 0.95,
+   "line_items": 0.95,
+   "total": 0.95,
+   "bank": 0.95
+  }
+ },
+ "ext_read": {
+  "document_type": "invoice",
+  "vendor_name": "Blue Mesa Analytics Inc.",
+  "vendor_tax_id": "76-5414006",
+  "vendor_address": "14 Industrieweg, Denver, CO",
+  "invoice_number": "INV-01166",
+  "invoice_date": "2026-12-21",
+  "due_date": null,
+  "payment_terms": "Net 45",
+  "po_number": "PO-50109",
+  "currency": "USD",
+  "billing_period": "Nov 2026",
+  "line_items": [
+   {
+    "item_code": "BM-DSHM",
+    "description": "Analytics dashboard subscription monthly",
+    "quantity": 10.0,
+    "unit_price": 4285.6,
+    "amount": 42856.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "BM-CONH",
+    "description": "Data consulting (per hour)",
+    "quantity": 2.0,
+    "unit_price": 193.33,
+    "amount": 386.66,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 43242.66,
+  "tax_rate": 8.25,
+  "tax_amount": 3567.52,
+  "tax_breakdown": [
+   {
+    "rate": 8.25,
+    "taxable": 43242.66,
+    "tax": 3567.52
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 46810.18,
+  "amount_in_words": null,
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Blue Mesa Analytics Inc.",
+   "account_number": "57758463205",
+   "ifsc": null,
+   "swift": "BOFAUS3NXXX",
+   "bank_name": "Bank of America"
+  },
+  "confidence": {
+   "vendor_name": 0.95,
+   "invoice_number": 0.95,
+   "invoice_date": 0.95,
+   "po_number": 0.95,
+   "line_items": 0.95,
+   "total": 0.95,
+   "bank": 0.95
+  }
+ },
+ "fills": [
+  {
+   "field": "due_date",
+   "value": "2027-02-04",
+   "source": "terms",
+   "how": "invoice date + 'Net 45'"
+  }
+ ],
+ "corrections": [],
+ "missing": [],
+ "timings": {
+  "intake": 0.9,
+  "read": 7923.7,
+  "extract": 64982.9,
+  "verify": 29.5,
+  "match": 10.5,
+  "D0": 1.3,
+  "D1": 8.4,
+  "D2": 2.5,
+  "D3": 1.0,
+  "D4": 1.0,
+  "decide": 0.8,
+  "resolve": 11.0,
+  "total": 73027.7,
+  "complete": 73027.7
+ },
+ "cost_usd": 0.00249994,
+ "cached": false,
+ "readers": {
+  "ocr": {
+   "ok": true,
+   "model": "groq:openai/gpt-oss-20b",
+   "ms": 34517,
+   "cached": false,
+   "error": null,
+   "tried": [
+    {
+     "model": "groq:openai/gpt-oss-120b",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: groq:openai/gpt-oss-120b rate-limited until 20:09"
+    },
+    {
+     "model": "gemini:gemini-3.1-flash-lite",
+     "ok": false,
+     "ms": 10237,
+     "cached": false,
+     "error": "InstructorRetryException: [Errno 8] nodename nor servname provided, or not known"
+    },
+    {
+     "model": "gemini:gemini-3.5-flash-lite",
+     "ok": false,
+     "ms": 10250,
+     "cached": false,
+     "error": "InstructorRetryException: [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1018)"
+    },
+    {
+     "model": "groq:openai/gpt-oss-20b",
+     "ok": true,
+     "ms": 34517,
+     "cached": false,
+     "error": null
+    }
+   ],
+   "engine": "doctr"
+  },
+  "vision": {
+   "ok": true,
+   "model": "groq:qwen/qwen3.8-27b",
+   "ms": 30009,
+   "cached": false,
+   "error": null,
+   "tried": [
+    {
+     "model": "gemini:gemini-3.5-flash",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: gemini:gemini-3.5-flash rate-limited until 20:29"
+    },
+    {
+     "model": "gemini:gemini-3.1-flash-lite",
+     "ok": false,
+     "ms": 3735,
+     "cached": false,
+     "error": "InstructorRetryException: [Errno 8] nodename nor servname provided, or not known"
+    },
+    {
+     "model": "gemini:gemini-3.5-flash-lite",
+     "ok": false,
+     "ms": 10653,
+     "cached": false,
+     "error": "InstructorRetryException: [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1018)"
+    },
+    {
+     "model": "groq:qwen/qwen3.8-27b",
+     "ok": true,
+     "ms": 30009,
+     "cached": false,
+     "error": null
+    }
+   ],
+   "engine": null
+  }
+ },
+ "quality": {
+  "kind": "scan",
+  "rotation": 0,
+  "skew": -0.2,
+  "perspective": false,
+  "blur": 856.3,
+  "usable": true,
+  "pages": 1,
+  "ocr_engine": "doctr",
+  "ocr_conf": 0.997
+ },
+ "vendor_id": "TX3",
+ "po_id": "PO-50109",
+ "po_source": "invoice",
+ "internal_ref": null,
+ "payable": 46810.18,
+ "children": null,
+ "audit": [
+  {
+   "event": "intake",
+   "data": "{\"filename\": \"test-056-d1-same-day-double.pdf\", \"sha256\": \"b7bb915d40c71a76c38db667f85dc24361acfd671de8ff6f41a6890169356333\", \"sender\": \"accounts@bluemesaanalyticsinc.com\", \"bytes\": 569209}"
+  },
+  {
+   "event": "decision",
+   "data": "{\"decision\": \"REJECTED\", \"reason\": \"Duplicate of INV-01166 (in review); duplicate score 1.00. D1.3 Invoice no. 'INV-01166' normalises to '1166', same as INV-01166 from this vendor.; D1.4 Same vendor, PO, line items and total as INV-01166 (renumbered duplicate).; D1.7 Same invoice is already queued for payment (PAY-PRE-1166, ready).\", \"failed\": [\"D1.3\", \"D1.4\", \"D1.6\", \"D1.7\", \"D2.6\"]}"
+  },
+  {
+   "event": "resolved",
+   "data": "{\"decision\": \"REJECTED\", \"payments\": [], \"notifications\": [\"N-00001\", \"N-00002\"], \"tasks\": []}"
+  }
+ ],
+ "notifications": [
+  {
+   "kind": "duplicate_vendor_reply",
+   "to_role": "vendor",
+   "to_email": "meowyadav2+vendor.tx3@gmail.com",
+   "subject": "Invoice INV-01166: already paid / already received",
+   "status": "logged"
+  },
+  {
+   "kind": "duplicate_ap_sidebyside",
+   "to_role": "ap",
+   "to_email": "meowyadav2+ap@gmail.com",
+   "subject": "[Duplicate blocked] INV-01166 vs INV-01166",
+   "status": "logged"
+  }
+ ],
+ "tasks": [],
+ "wall_s": 73.03
+}

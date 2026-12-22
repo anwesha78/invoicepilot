@@ -1,0 +1,323 @@
+{
+ "case_id": "test-023-happy-plain",
+ "split": "test",
+ "gt": {
+  "case_id": "test-023-happy-plain",
+  "split": "test",
+  "scenario": "happy-plain",
+  "template": "gst_einvoice",
+  "template_seen": true,
+  "format": "jpg",
+  "file": "test-023-happy-plain.jpg",
+  "file_type": "jpg",
+  "currency": "INR",
+  "vendor_id": "T09",
+  "sender_email": "accounts@himalayaelectricalsind.com",
+  "defences": [],
+  "defects": [],
+  "hard_negative": false,
+  "expected": {
+   "decision": "APPROVED",
+   "doc_type": "invoice",
+   "rule_ids": [],
+   "autofills": [],
+   "corrections": [],
+   "vendor_request": [],
+   "children": [],
+   "payable": null
+  },
+  "fields": {
+   "document_type": "invoice",
+   "vendor_name": "Himalaya Electricals Industries",
+   "vendor_tax_id": "08HZBCH9387X1ZL",
+   "invoice_number": "1429",
+   "invoice_date": "2026-12-19",
+   "due_date": null,
+   "payment_terms": "2/10 Net 30",
+   "po_number": "PO-50048",
+   "currency": "INR",
+   "billing_period": null,
+   "line_items": [
+    {
+     "item_code": "HEI-DB8W",
+     "description": "Distribution board 8-way TPN",
+     "quantity": 12.0,
+     "unit_price": 5073,
+     "amount": 60876.0
+    },
+    {
+     "item_code": "HEI-MCB32",
+     "description": "MCB 32A 3-pole C-curve",
+     "quantity": 5.0,
+     "unit_price": 2214,
+     "amount": 11070.0
+    }
+   ],
+   "extra_charges": [],
+   "subtotal": 71946.0,
+   "tax_rate": 18.0,
+   "tax_amount": 12950.28,
+   "total": 84896.28,
+   "amount_in_words": "Rupees Eighty-Four Thousand Eight Hundred Ninety-Six and Twenty-Eight Paise Only",
+   "prices_include_tax": false,
+   "bank": {
+    "account_holder": "Himalaya Electricals Industries",
+    "account_number": "16691705073597",
+    "ifsc": "YESB0429905",
+    "swift": "YESBINBB",
+    "bank_name": "Yes Bank"
+   }
+  },
+  "truth": {
+   "subtotal": 71946.0,
+   "tax_amount": 12950.28,
+   "total": 84896.28,
+   "vendor_id": "T09",
+   "po_id": "PO-50048",
+   "invoice_number": "1429"
+  },
+  "preconditions": [],
+  "damage": {},
+  "note": "plain",
+  "extra": {},
+  "original": null
+ },
+ "ok": true,
+ "decision": "APPROVED",
+ "reason": "All checks passed: duplicates (D1), bank (D2), 3-way match (D3) and data quality (D4). Work completed automatically: D4.1, D4.6.",
+ "kind": "STRAIGHT_THROUGH",
+ "rules": [],
+ "ext": {
+  "document_type": "invoice",
+  "vendor_name": "Himalaya Electricals Industries",
+  "vendor_tax_id": "08HZBCH9387X1ZL",
+  "vendor_address": "83, Pithampur Sector 3, Udaipur 405042, Rajasthan",
+  "invoice_number": "1429",
+  "invoice_date": "2026-12-19",
+  "due_date": "2027-01-18",
+  "payment_terms": "2/10 Net 30",
+  "po_number": "PO-50048",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "HEI-DB8W",
+    "description": "Distribution board 8-way TPN",
+    "quantity": 12.0,
+    "unit_price": 5073.0,
+    "amount": 60876.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "HEI-MCB32",
+    "description": "MCB 32A 3-pole C-curve",
+    "quantity": 5.0,
+    "unit_price": 2214.0,
+    "amount": 11070.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 71946.0,
+  "tax_rate": 18.0,
+  "tax_amount": 12950.28,
+  "tax_breakdown": [
+   {
+    "rate": 18.0,
+    "taxable": 71946.0,
+    "tax": 12950.28
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 84896.28,
+  "amount_in_words": "Rupees Eighty-Four Thousand Eight Hundred Ninety-Six and Twenty-Eight Paise Only",
+  "original_invoice_ref": null,
+  "irn": "5b61a70c0ea6146310c7d6842e4e33c25ec54c021812bf816838149c01d6448b",
+  "bank": {
+   "account_holder": "Himalaya Electricals Industries",
+   "account_number": "16691705073597",
+   "ifsc": "YESB0429905",
+   "swift": "YESBINBB",
+   "bank_name": "Yes Bank"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "ext_read": {
+  "document_type": "invoice",
+  "vendor_name": "Himalaya Electricals Industries",
+  "vendor_tax_id": "08HZBCH9387X1ZL",
+  "vendor_address": "83, Pithampur Sector 3, Udaipur 405042, Rajasthan",
+  "invoice_number": "1429",
+  "invoice_date": "2026-12-19",
+  "due_date": null,
+  "payment_terms": "2/10 Net 30",
+  "po_number": "PO-50048",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "HEI-DB8W",
+    "description": "Distribution board 8-way TPN",
+    "quantity": 12.0,
+    "unit_price": 5073.0,
+    "amount": 60876.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "HEI-MCB32",
+    "description": "MCB 32A 3-pole C-curve",
+    "quantity": 5.0,
+    "unit_price": 2214.0,
+    "amount": 11070.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 71946.0,
+  "tax_rate": 18.0,
+  "tax_amount": 12950.28,
+  "tax_breakdown": [
+   {
+    "rate": 18.0,
+    "taxable": 71946.0,
+    "tax": 12950.28
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 84896.28,
+  "amount_in_words": "Rupees Eighty-Four Thousand Eight Hundred Ninety-Six and Twenty-Eight Paise Only",
+  "original_invoice_ref": null,
+  "irn": "5b61a70c0ea6146310c7d6842e4e33c25ec54c021812bf816838149c01d6448b",
+  "bank": {
+   "account_holder": "Himalaya Electricals Industries",
+   "account_number": "16691705073597",
+   "ifsc": "YESB0429905",
+   "swift": "YESBINBB",
+   "bank_name": "Yes Bank"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "fills": [
+  {
+   "field": "due_date",
+   "value": "2027-01-18",
+   "source": "terms",
+   "how": "invoice date + '2/10 Net 30'"
+  }
+ ],
+ "corrections": [],
+ "missing": [],
+ "timings": {
+  "intake": 1.0,
+  "read": 5616.8,
+  "extract": 399438.9,
+  "verify": 22.6,
+  "match": 8.5,
+  "D0": 48.5,
+  "D1": 5.6,
+  "D2": 2.6,
+  "D3": 1.0,
+  "D4": 0.9,
+  "decide": 0.9,
+  "resolve": 11.7,
+  "total": 405207.2,
+  "complete": 405207.2
+ },
+ "cost_usd": 0.0045395,
+ "cached": false,
+ "readers": {
+  "ocr": {
+   "ok": true,
+   "model": "gemini:gemini-3.1-flash-lite",
+   "ms": 2393,
+   "cached": true,
+   "error": null,
+   "tried": [
+    {
+     "model": "groq:openai/gpt-oss-120b",
+     "ok": false,
+     "ms": 45423,
+     "cached": false,
+     "error": "Quota: InstructorRetryException: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m7w6s23tewj8sd47hezgkp3v` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 195300, Requested 5070. Please try again in 2m39.84s. Need more tokens? Upgrade to Dev Tie"
+    },
+    {
+     "model": "gemini:gemini-3.1-flash-lite",
+     "ok": true,
+     "ms": 2393,
+     "cached": true,
+     "error": null
+    }
+   ],
+   "engine": "doctr"
+  },
+  "vision": {
+   "ok": true,
+   "model": "gemini:gemini-3.5-flash",
+   "ms": 399418,
+   "cached": false,
+   "error": null,
+   "tried": [
+    {
+     "model": "gemini:gemini-3.5-flash",
+     "ok": true,
+     "ms": 399418,
+     "cached": false,
+     "error": null
+    }
+   ],
+   "engine": null
+  }
+ },
+ "quality": {
+  "kind": "scan",
+  "rotation": 0,
+  "skew": -0.3,
+  "perspective": false,
+  "blur": 1118.1,
+  "usable": true,
+  "pages": 1,
+  "ocr_engine": "doctr",
+  "ocr_conf": 0.989
+ },
+ "vendor_id": "T09",
+ "po_id": "PO-50048",
+ "po_source": "invoice",
+ "internal_ref": null,
+ "payable": 84896.28,
+ "children": null,
+ "audit": [
+  {
+   "event": "intake",
+   "data": "{\"filename\": \"test-023-happy-plain.jpg\", \"sha256\": \"d579619eebdd85e04e9b80dec02a3bbe7c66da828eda110b7480167237ca30f8\", \"sender\": \"accounts@himalayaelectricalsind.com\", \"bytes\": 374970}"
+  },
+  {
+   "event": "decision",
+   "data": "{\"decision\": \"APPROVED\", \"reason\": \"All checks passed: duplicates (D1), bank (D2), 3-way match (D3) and data quality (D4). Work completed automatically: D4.1, D4.6.\", \"failed\": []}"
+  },
+  {
+   "event": "resolved",
+   "data": "{\"decision\": \"APPROVED\", \"payments\": [\"PAY-00001\"], \"notifications\": [], \"tasks\": []}"
+  }
+ ],
+ "notifications": [],
+ "tasks": [],
+ "wall_s": 405.21
+}

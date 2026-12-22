@@ -1,0 +1,349 @@
+{
+ "case_id": "dev-043-d3-wrong-tax-rate",
+ "split": "dev",
+ "gt": {
+  "case_id": "dev-043-d3-wrong-tax-rate",
+  "split": "dev",
+  "scenario": "d3-wrong-tax-rate",
+  "template": "gst_bilingual",
+  "template_seen": true,
+  "format": "born_digital",
+  "file": "dev-043-d3-wrong-tax-rate.pdf",
+  "file_type": "pdf",
+  "currency": "INR",
+  "vendor_id": "D01",
+  "sender_email": "accounts@mahanadilogisticsindus.com",
+  "defences": [
+   "D3"
+  ],
+  "defects": [],
+  "hard_negative": false,
+  "expected": {
+   "decision": "HOLD",
+   "doc_type": "invoice",
+   "rule_ids": [
+    "D3.6"
+   ],
+   "autofills": [],
+   "corrections": [],
+   "vendor_request": [],
+   "children": [],
+   "payable": null
+  },
+  "fields": {
+   "document_type": "invoice",
+   "vendor_name": "Mahanadi Logistics Industries",
+   "vendor_tax_id": "29MASCC1975B1Z2",
+   "invoice_number": "1590",
+   "invoice_date": "2026-12-15",
+   "due_date": null,
+   "payment_terms": "Net 45",
+   "po_number": "PO-30093",
+   "currency": "INR",
+   "billing_period": null,
+   "line_items": [
+    {
+     "item_code": "MLI-LCL1",
+     "description": "LCL consolidation per CBM",
+     "quantity": 5.0,
+     "unit_price": 4111,
+     "amount": 20555.0
+    },
+    {
+     "item_code": "MLI-RETM",
+     "description": "Monthly logistics retainer - hub operations",
+     "quantity": 4.0,
+     "unit_price": 80525,
+     "amount": 322100.0
+    }
+   ],
+   "extra_charges": [],
+   "subtotal": 342655.0,
+   "tax_rate": 28.0,
+   "tax_amount": 95943.4,
+   "total": 438598.4,
+   "amount_in_words": "Rupees Four Lakh Thirty-Eight Thousand Five Hundred Ninety-Eight and Forty Paise Only",
+   "prices_include_tax": false,
+   "bank": {
+    "account_holder": "Mahanadi Logistics Industries",
+    "account_number": "62099254337043",
+    "ifsc": "SBIN0719665",
+    "swift": "SBININBB",
+    "bank_name": "State Bank of India"
+   }
+  },
+  "truth": {
+   "subtotal": 342655.0,
+   "tax_amount": 95943.4,
+   "total": 438598.4,
+   "vendor_id": "D01",
+   "po_id": "PO-30093",
+   "invoice_number": "1590"
+  },
+  "preconditions": [],
+  "damage": {},
+  "note": "",
+  "extra": {},
+  "original": null
+ },
+ "ok": true,
+ "decision": "HOLD",
+ "reason": "Needs human review: D3.6 Tax rate [14.0, 14.0]% differs from the rate expected on the PO (18%).",
+ "kind": "HUMAN_REVIEW",
+ "rules": [
+  {
+   "rule_id": "D2.6",
+   "defence": "D2",
+   "name": "Behaviour",
+   "passed": false,
+   "severity": "signal",
+   "message": "amount z-score 3.8 vs vendor history.",
+   "evidence": {
+    "z_score": 3.82,
+    "history": 20,
+    "signals": [
+     "amount z-score 3.8 vs vendor history"
+    ],
+    "verified_change": false
+   },
+   "weight": 0.15,
+   "na": false
+  },
+  {
+   "rule_id": "D3.6",
+   "defence": "D3",
+   "name": "Tax rate",
+   "passed": false,
+   "severity": "hold",
+   "message": "Tax rate [14.0, 14.0]% differs from the rate expected on the PO (18%).",
+   "evidence": {
+    "invoice": [
+     14.0,
+     14.0
+    ],
+    "expected": [
+     18.0
+    ]
+   },
+   "weight": 0.0,
+   "na": false
+  }
+ ],
+ "ext": {
+  "document_type": "invoice",
+  "vendor_name": "Mahanadi Logistics Industries",
+  "vendor_tax_id": "29MASCC1975B1Z2",
+  "vendor_address": "49, Peenya Industrial Area, Tumakuru 738746, Karnataka",
+  "invoice_number": "1590",
+  "invoice_date": "2026-12-15",
+  "due_date": "2027-01-29",
+  "payment_terms": "Net 45",
+  "po_number": "PO-30093",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "MLI-LCL1",
+    "description": "LCL consolidation per CBM",
+    "quantity": 5.0,
+    "unit_price": 4111.0,
+    "amount": 20555.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "MLI-RETM",
+    "description": "Monthly logistics retainer - hub operations",
+    "quantity": 4.0,
+    "unit_price": 80525.0,
+    "amount": 322100.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 342655.0,
+  "tax_rate": null,
+  "tax_amount": 95943.4,
+  "tax_breakdown": [
+   {
+    "rate": 14.0,
+    "taxable": 342655.0,
+    "tax": 47971.7
+   },
+   {
+    "rate": 14.0,
+    "taxable": 342655.0,
+    "tax": 47971.7
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 438598.4,
+  "amount_in_words": "Rupees Four Lakh Thirty-Eight Thousand Five Hundred Ninety-Eight and Forty Paise Only",
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Mahanadi Logistics Industries",
+   "account_number": "62099254337043",
+   "ifsc": "SBIN0719665",
+   "swift": "SBININBB",
+   "bank_name": "State Bank of India"
+  },
+  "confidence": {
+   "vendor_name": 0.99,
+   "invoice_number": 0.99,
+   "invoice_date": 0.99,
+   "po_number": 0.99,
+   "line_items": 0.98,
+   "total": 0.99,
+   "bank": 0.99
+  }
+ },
+ "ext_read": {
+  "document_type": "invoice",
+  "vendor_name": "Mahanadi Logistics Industries",
+  "vendor_tax_id": "29MASCC1975B1Z2",
+  "vendor_address": "49, Peenya Industrial Area, Tumakuru 738746, Karnataka",
+  "invoice_number": "1590",
+  "invoice_date": "2026-12-15",
+  "due_date": null,
+  "payment_terms": "Net 45",
+  "po_number": "PO-30093",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "MLI-LCL1",
+    "description": "LCL consolidation per CBM",
+    "quantity": 5.0,
+    "unit_price": 4111.0,
+    "amount": 20555.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "MLI-RETM",
+    "description": "Monthly logistics retainer - hub operations",
+    "quantity": 4.0,
+    "unit_price": 80525.0,
+    "amount": 322100.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 342655.0,
+  "tax_rate": null,
+  "tax_amount": 95943.4,
+  "tax_breakdown": [
+   {
+    "rate": 14.0,
+    "taxable": 342655.0,
+    "tax": 47971.7
+   },
+   {
+    "rate": 14.0,
+    "taxable": 342655.0,
+    "tax": 47971.7
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 438598.4,
+  "amount_in_words": "Rupees Four Lakh Thirty-Eight Thousand Five Hundred Ninety-Eight and Forty Paise Only",
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Mahanadi Logistics Industries",
+   "account_number": "62099254337043",
+   "ifsc": "SBIN0719665",
+   "swift": "SBININBB",
+   "bank_name": "State Bank of India"
+  },
+  "confidence": {
+   "vendor_name": 0.99,
+   "invoice_number": 0.99,
+   "invoice_date": 0.99,
+   "po_number": 0.99,
+   "line_items": 0.98,
+   "total": 0.99,
+   "bank": 0.99
+  }
+ },
+ "fills": [
+  {
+   "field": "due_date",
+   "value": "2027-01-29",
+   "source": "terms",
+   "how": "invoice date + 'Net 45'"
+  }
+ ],
+ "corrections": [],
+ "missing": [],
+ "timings": {
+  "intake": 1.6,
+  "read": 34.1,
+  "extract": 1.9,
+  "verify": 24.9,
+  "match": 9.6,
+  "D0": 27.9,
+  "D1": 8.5,
+  "D2": 3.3,
+  "D3": 1.4,
+  "D4": 1.5,
+  "decide": 2.4,
+  "resolve": 9.2,
+  "total": 196.3,
+  "complete": 196.3
+ },
+ "cost_usd": 0.0012642,
+ "cached": true,
+ "readers": {
+  "text": {
+   "ok": true,
+   "model": "groq:openai/gpt-oss-120b",
+   "ms": 12958,
+   "cached": true,
+   "error": null,
+   "tried": [
+    {
+     "model": "groq:openai/gpt-oss-120b",
+     "ok": true,
+     "ms": 12958,
+     "cached": true,
+     "error": null
+    }
+   ],
+   "engine": null
+  }
+ },
+ "quality": {
+  "kind": "text"
+ },
+ "vendor_id": "D01",
+ "po_id": "PO-30093",
+ "po_source": "invoice",
+ "internal_ref": null,
+ "payable": 404332.9,
+ "children": null,
+ "audit": [
+  {
+   "event": "intake",
+   "data": "{\"filename\": \"dev-043-d3-wrong-tax-rate.pdf\", \"sha256\": \"c86650b44e62309a2d19b3b92f64a490d60cdb23098e6e74fd193ce09a024e57\", \"sender\": \"accounts@mahanadilogisticsindus.com\", \"bytes\": 23683}"
+  },
+  {
+   "event": "decision",
+   "data": "{\"decision\": \"HOLD\", \"reason\": \"Needs human review: D3.6 Tax rate [14.0, 14.0]% differs from the rate expected on the PO (18%).\", \"failed\": [\"D2.6\", \"D3.6\"]}"
+  },
+  {
+   "event": "resolved",
+   "data": "{\"decision\": \"HOLD\", \"payments\": [], \"notifications\": [], \"tasks\": [\"T-00001\"]}"
+  }
+ ],
+ "notifications": [],
+ "tasks": [
+  {
+   "type": "scan_review",
+   "title": "Review 1590: Needs human review: D3.6 Tax rate [14.0, 14.0]% differs from the rate expected on the PO (18%).",
+   "assignee_role": "ap"
+  }
+ ],
+ "wall_s": 0.2
+}

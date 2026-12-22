@@ -1,0 +1,388 @@
+{
+ "case_id": "dev-062-5a-missing-invoice_number",
+ "split": "dev",
+ "gt": {
+  "case_id": "dev-062-5a-missing-invoice_number",
+  "split": "dev",
+  "scenario": "5a-missing-invoice_number",
+  "template": "gst_bilingual",
+  "template_seen": true,
+  "format": "scan300",
+  "file": "dev-062-5a-missing-invoice_number.pdf",
+  "file_type": "pdf",
+  "currency": "INR",
+  "vendor_id": "D13",
+  "sender_email": "accounts@shubhsteelllp.com",
+  "defences": [
+   "D4"
+  ],
+  "defects": [
+   "5a"
+  ],
+  "hard_negative": false,
+  "expected": {
+   "decision": "HOLD",
+   "doc_type": "invoice",
+   "rule_ids": [
+    "D4.6"
+   ],
+   "autofills": [],
+   "corrections": [],
+   "vendor_request": [
+    "invoice_number"
+   ],
+   "children": [],
+   "payable": null
+  },
+  "fields": {
+   "document_type": "invoice",
+   "vendor_name": "Shubh Steel LLP",
+   "vendor_tax_id": "29SCBCR6604U1ZZ",
+   "invoice_number": null,
+   "invoice_date": "2026-12-16",
+   "due_date": null,
+   "payment_terms": "Net 15",
+   "po_number": "PO-30135",
+   "currency": "INR",
+   "billing_period": null,
+   "line_items": [
+    {
+     "item_code": "SSL-TMT12",
+     "description": "TMT bar Fe500D 12 mm (per tonne)",
+     "quantity": 3.0,
+     "unit_price": 49638,
+     "amount": 148914.0
+    },
+    {
+     "item_code": "SSL-ANG50",
+     "description": "MS angle 50x50x6 (per tonne)",
+     "quantity": 2.0,
+     "unit_price": 69562,
+     "amount": 139124.0
+    }
+   ],
+   "extra_charges": [],
+   "subtotal": 288038.0,
+   "tax_rate": 18.0,
+   "tax_amount": 51846.84,
+   "total": 339884.84,
+   "amount_in_words": "Rupees Three Lakh Thirty-Nine Thousand Eight Hundred Eighty-Four and Eighty-Four Paise Only",
+   "prices_include_tax": false,
+   "bank": {
+    "account_holder": "Shubh Steel LLP",
+    "account_number": "9454230594587",
+    "ifsc": "YESB0282370",
+    "swift": "YESBINBB",
+    "bank_name": "Yes Bank"
+   }
+  },
+  "truth": {
+   "subtotal": 288038.0,
+   "tax_amount": 51846.84,
+   "total": 339884.84,
+   "vendor_id": "D13",
+   "po_id": "PO-30135",
+   "invoice_number": "INV-01149"
+  },
+  "preconditions": [],
+  "damage": {},
+  "note": "",
+  "extra": {},
+  "original": null
+ },
+ "ok": true,
+ "decision": "HOLD",
+ "reason": "Needs human review: D4.6 Cannot fill from trusted data: invoice_number (not printed). Vendor request sent; internal ref IP-INT-00001.",
+ "kind": "HUMAN_REVIEW",
+ "rules": [
+  {
+   "rule_id": "D4.6",
+   "defence": "D4",
+   "name": "Fill / correct",
+   "passed": false,
+   "severity": "hold",
+   "message": "Cannot fill from trusted data: invoice_number (not printed). Vendor request sent; internal ref IP-INT-00001.",
+   "evidence": {
+    "missing": [
+     {
+      "field": "invoice_number",
+      "why": "not printed"
+     }
+    ],
+    "fills": [
+     {
+      "field": "due_date",
+      "value": "2026-12-31",
+      "source": "terms",
+      "how": "invoice date + 'Net 15'"
+     }
+    ],
+    "corrections": []
+   },
+   "weight": 0.0,
+   "na": false
+  }
+ ],
+ "ext": {
+  "document_type": "invoice",
+  "vendor_name": "Shubh Steel LLP",
+  "vendor_tax_id": "29SCBCR6604U1ZZ",
+  "vendor_address": "108, Mancheswar Industrial Estate, Bengaluru 398628, Karnataka",
+  "invoice_number": null,
+  "invoice_date": "2026-12-16",
+  "due_date": "2026-12-31",
+  "payment_terms": "Net 15",
+  "po_number": "PO-30135",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "SSL-TMT12",
+    "description": "TMT bar Fe500D 12 mm (per tonne)",
+    "quantity": 3.0,
+    "unit_price": 49638.0,
+    "amount": 148914.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "SSL-ANG50",
+    "description": "MS angle 50x50x6 (per tonne)",
+    "quantity": 2.0,
+    "unit_price": 69562.0,
+    "amount": 139124.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 288038.0,
+  "tax_rate": null,
+  "tax_amount": 51846.84,
+  "tax_breakdown": [
+   {
+    "rate": 9.0,
+    "taxable": 288038.0,
+    "tax": 25923.42
+   },
+   {
+    "rate": 9.0,
+    "taxable": 288038.0,
+    "tax": 25923.42
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 339884.84,
+  "amount_in_words": "Rupees Three Lakh Thirty-Nine Thousand Eight Hundred Eighty-Four and Eighty-Four Paise Only",
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Shubh Steel LLP",
+   "account_number": "9454230594587",
+   "ifsc": "YESB0282370",
+   "swift": "YESBINBB",
+   "bank_name": "Yes Bank"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "ext_read": {
+  "document_type": "invoice",
+  "vendor_name": "Shubh Steel LLP",
+  "vendor_tax_id": "29SCBCR6604U1ZZ",
+  "vendor_address": "108, Mancheswar Industrial Estate, Bengaluru 398628, Karnataka",
+  "invoice_number": null,
+  "invoice_date": "2026-12-16",
+  "due_date": null,
+  "payment_terms": "Net 15",
+  "po_number": "PO-30135",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "SSL-TMT12",
+    "description": "TMT bar Fe500D 12 mm (per tonne)",
+    "quantity": 3.0,
+    "unit_price": 49638.0,
+    "amount": 148914.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "SSL-ANG50",
+    "description": "MS angle 50x50x6 (per tonne)",
+    "quantity": 2.0,
+    "unit_price": 69562.0,
+    "amount": 139124.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 288038.0,
+  "tax_rate": null,
+  "tax_amount": 51846.84,
+  "tax_breakdown": [
+   {
+    "rate": 9.0,
+    "taxable": 288038.0,
+    "tax": 25923.42
+   },
+   {
+    "rate": 9.0,
+    "taxable": 288038.0,
+    "tax": 25923.42
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 339884.84,
+  "amount_in_words": "Rupees Three Lakh Thirty-Nine Thousand Eight Hundred Eighty-Four and Eighty-Four Paise Only",
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Shubh Steel LLP",
+   "account_number": "9454230594587",
+   "ifsc": "YESB0282370",
+   "swift": "YESBINBB",
+   "bank_name": "Yes Bank"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "fills": [
+  {
+   "field": "due_date",
+   "value": "2026-12-31",
+   "source": "terms",
+   "how": "invoice date + 'Net 15'"
+  }
+ ],
+ "corrections": [],
+ "missing": [
+  {
+   "field": "invoice_number",
+   "why": "not printed"
+  }
+ ],
+ "timings": {
+  "intake": 0.7,
+  "read": 11270.5,
+  "extract": 850.5,
+  "verify": 7.8,
+  "match": 7.0,
+  "D0": 0.8,
+  "D1": 4.9,
+  "D2": 2.1,
+  "D3": 1.1,
+  "D4": 0.9,
+  "decide": 0.7,
+  "resolve": 7.7,
+  "total": 12216.2,
+  "complete": 12216.2
+ },
+ "cost_usd": 0.00165935,
+ "cached": true,
+ "readers": {
+  "ocr": {
+   "ok": true,
+   "model": "groq:openai/gpt-oss-120b",
+   "ms": 8897,
+   "cached": true,
+   "error": null,
+   "tried": [
+    {
+     "model": "groq:openai/gpt-oss-120b",
+     "ok": true,
+     "ms": 8897,
+     "cached": true,
+     "error": null
+    }
+   ],
+   "engine": "doctr"
+  },
+  "vision": {
+   "ok": true,
+   "model": "gemini:gemini-3.1-flash-lite",
+   "ms": 4575,
+   "cached": true,
+   "error": null,
+   "tried": [
+    {
+     "model": "gemini:gemini-3.5-flash",
+     "ok": false,
+     "ms": 826,
+     "cached": false,
+     "error": "InstructorRetryException: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate"
+    },
+    {
+     "model": "gemini:gemini-3.1-flash-lite",
+     "ok": true,
+     "ms": 4575,
+     "cached": true,
+     "error": null
+    }
+   ],
+   "engine": null
+  }
+ },
+ "quality": {
+  "kind": "scan",
+  "rotation": 0,
+  "skew": -0.5,
+  "perspective": false,
+  "blur": 1241.9,
+  "usable": true,
+  "pages": 1,
+  "ocr_engine": "doctr",
+  "ocr_conf": 0.956
+ },
+ "vendor_id": "D13",
+ "po_id": "PO-30135",
+ "po_source": "invoice",
+ "internal_ref": "IP-INT-00001",
+ "payable": 339884.83999999997,
+ "children": null,
+ "audit": [
+  {
+   "event": "intake",
+   "data": "{\"filename\": \"dev-062-5a-missing-invoice_number.pdf\", \"sha256\": \"c22595aadade7fa3cd5c67b564ac5df4f304b9c3e9308fcb94c03f36036fc04b\", \"sender\": \"accounts@shubhsteelllp.com\", \"bytes\": 731704}"
+  },
+  {
+   "event": "decision",
+   "data": "{\"decision\": \"HOLD\", \"reason\": \"Needs human review: D4.6 Cannot fill from trusted data: invoice_number (not printed). Vendor request sent; internal ref IP-INT-00001.\", \"failed\": [\"D4.6\"]}"
+  },
+  {
+   "event": "resolved",
+   "data": "{\"decision\": \"HOLD\", \"payments\": [], \"notifications\": [\"N-00001\"], \"tasks\": [\"T-00001\"]}"
+  }
+ ],
+ "notifications": [
+  {
+   "kind": "vendor_request",
+   "to_role": "vendor",
+   "to_email": "meowyadav2+vendor.d13@gmail.com",
+   "subject": "Information needed for your invoice IP-INT-00001",
+   "status": "logged"
+  }
+ ],
+ "tasks": [
+  {
+   "type": "scan_review",
+   "title": "Review IP-INT-00001: Needs human review: D4.6 Cannot fill from trusted data: invoice_number (not printed). Vendor request sent; internal ref IP-INT-00001.",
+   "assignee_role": "ap"
+  }
+ ],
+ "wall_s": 12.22
+}

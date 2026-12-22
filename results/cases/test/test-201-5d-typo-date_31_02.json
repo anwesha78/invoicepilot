@@ -1,0 +1,415 @@
+{
+ "case_id": "test-201-5d-typo-date_31_02",
+ "split": "test",
+ "gt": {
+  "case_id": "test-201-5d-typo-date_31_02",
+  "split": "test",
+  "scenario": "5d-typo-date_31_02",
+  "template": "handwritten",
+  "template_seen": true,
+  "format": "scan300",
+  "file": "test-201-5d-typo-date_31_02.pdf",
+  "file_type": "pdf",
+  "currency": "GBP",
+  "vendor_id": "TX4",
+  "sender_email": "accounts@tamsinandhalevalvesltd.co.uk",
+  "defences": [
+   "D4"
+  ],
+  "defects": [
+   "5d"
+  ],
+  "hard_negative": false,
+  "expected": {
+   "decision": "HOLD",
+   "doc_type": "invoice",
+   "rule_ids": [
+    "D4.6"
+   ],
+   "autofills": [],
+   "corrections": [],
+   "vendor_request": [],
+   "children": [],
+   "payable": null
+  },
+  "fields": {
+   "document_type": "invoice",
+   "vendor_name": "Tamsin & Hale Valves Ltd",
+   "vendor_tax_id": "GB582816219",
+   "invoice_number": "T&1285",
+   "invoice_date": "2026-02-31",
+   "due_date": null,
+   "payment_terms": "Net 30",
+   "po_number": "PO-50391",
+   "currency": "GBP",
+   "billing_period": null,
+   "line_items": [
+    {
+     "item_code": "T&-CHK40",
+     "description": "Check valve DN40 PN16",
+     "quantity": 2.0,
+     "unit_price": 82.44,
+     "amount": 164.88
+    },
+    {
+     "item_code": "T&-GSK50",
+     "description": "Spiral wound gasket DN50",
+     "quantity": 2.0,
+     "unit_price": 9.12,
+     "amount": 18.24
+    },
+    {
+     "item_code": "T&-FLG50",
+     "description": "Weld-neck flange DN50 PN16",
+     "quantity": 2.0,
+     "unit_price": 40.08,
+     "amount": 80.16
+    },
+    {
+     "item_code": "T&-VLV25",
+     "description": "Stainless ball valve DN25",
+     "quantity": 12.0,
+     "unit_price": 70.01,
+     "amount": 840.12
+    }
+   ],
+   "extra_charges": [],
+   "subtotal": 1103.4,
+   "tax_rate": 0.0,
+   "tax_amount": 0.0,
+   "total": 1103.4,
+   "amount_in_words": null,
+   "prices_include_tax": false,
+   "bank": {
+    "account_holder": "Tamsin & Hale Valves Ltd",
+    "account_number": "GB86BARC31013882883192",
+    "ifsc": null,
+    "swift": "LOYDGB2LXXX",
+    "bank_name": "Lloyds Bank"
+   }
+  },
+  "truth": {
+   "subtotal": 1103.4,
+   "tax_amount": 0.0,
+   "total": 1103.4,
+   "vendor_id": "TX4",
+   "po_id": "PO-50391",
+   "invoice_number": "T&1285"
+  },
+  "preconditions": [],
+  "damage": {},
+  "note": "",
+  "extra": {},
+  "original": null
+ },
+ "ok": true,
+ "decision": "HOLD",
+ "reason": "Needs human review: D4.6 Cannot fill from trusted data: invoice_date (impossible date '2026-02-31'). Vendor request sent.",
+ "kind": "HUMAN_REVIEW",
+ "rules": [
+  {
+   "rule_id": "D4.6",
+   "defence": "D4",
+   "name": "Fill / correct",
+   "passed": false,
+   "severity": "hold",
+   "message": "Cannot fill from trusted data: invoice_date (impossible date '2026-02-31'). Vendor request sent.",
+   "evidence": {
+    "missing": [
+     {
+      "field": "invoice_date",
+      "why": "impossible date '2026-02-31'"
+     }
+    ],
+    "fills": [],
+    "corrections": []
+   },
+   "weight": 0.0,
+   "na": false
+  }
+ ],
+ "ext": {
+  "document_type": "invoice",
+  "vendor_name": "Tamsin & Hale Valves Ltd",
+  "vendor_tax_id": "GB582816219",
+  "vendor_address": "88 Hafenstrasse, Coventry",
+  "invoice_number": "T&1285",
+  "invoice_date": "2026-02-31",
+  "due_date": null,
+  "payment_terms": "Net 30",
+  "po_number": "PO-50391",
+  "currency": "GBP",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "T&-CHK40",
+    "description": "Check valve DN40 PN16",
+    "quantity": 2.0,
+    "unit_price": 82.44,
+    "amount": 164.88,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "T&-GSK50",
+    "description": "Spiral wound gasket DN50",
+    "quantity": 2.0,
+    "unit_price": 9.12,
+    "amount": 18.24,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "T&-FLG50",
+    "description": "Weld-neck flange DN50 PN16",
+    "quantity": 2.0,
+    "unit_price": 40.08,
+    "amount": 80.16,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "T&-VLV25",
+    "description": "Stainless ball valve DN25",
+    "quantity": 12.0,
+    "unit_price": 70.01,
+    "amount": 840.12,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 1103.4,
+  "tax_rate": 0.0,
+  "tax_amount": 0.0,
+  "tax_breakdown": [
+   {
+    "rate": 0.0,
+    "taxable": 1103.4,
+    "tax": 0.0
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 1103.4,
+  "amount_in_words": null,
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Tamsin & Hale Valves Ltd",
+   "account_number": "GB86BARC31013882883192",
+   "ifsc": null,
+   "swift": "LOYDGB2LXXX",
+   "bank_name": "Lloyds Bank"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "ext_read": {
+  "document_type": "invoice",
+  "vendor_name": "Tamsin & Hale Valves Ltd",
+  "vendor_tax_id": "GB582816219",
+  "vendor_address": "88 Hafenstrasse, Coventry",
+  "invoice_number": "T&1285",
+  "invoice_date": "2026-02-31",
+  "due_date": null,
+  "payment_terms": "Net 30",
+  "po_number": "PO-50391",
+  "currency": "GBP",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "T&-CHK40",
+    "description": "Check valve DN40 PN16",
+    "quantity": 2.0,
+    "unit_price": 82.44,
+    "amount": 164.88,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "T&-GSK50",
+    "description": "Spiral wound gasket DN50",
+    "quantity": 2.0,
+    "unit_price": 9.12,
+    "amount": 18.24,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "T&-FLG50",
+    "description": "Weld-neck flange DN50 PN16",
+    "quantity": 2.0,
+    "unit_price": 40.08,
+    "amount": 80.16,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "T&-VLV25",
+    "description": "Stainless ball valve DN25",
+    "quantity": 12.0,
+    "unit_price": 70.01,
+    "amount": 840.12,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 1103.4,
+  "tax_rate": 0.0,
+  "tax_amount": 0.0,
+  "tax_breakdown": [
+   {
+    "rate": 0.0,
+    "taxable": 1103.4,
+    "tax": 0.0
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 1103.4,
+  "amount_in_words": null,
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Tamsin & Hale Valves Ltd",
+   "account_number": "GB86BARC31013882883192",
+   "ifsc": null,
+   "swift": "LOYDGB2LXXX",
+   "bank_name": "Lloyds Bank"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "fills": [],
+ "corrections": [],
+ "missing": [
+  {
+   "field": "invoice_date",
+   "why": "impossible date '2026-02-31'"
+  }
+ ],
+ "timings": {
+  "intake": 0.8,
+  "read": 8621.5,
+  "extract": 13420.3,
+  "verify": 6.8,
+  "match": 12.3,
+  "D0": 1.8,
+  "D1": 7.9,
+  "D2": 3.1,
+  "D3": 1.4,
+  "D4": 1.4,
+  "decide": 1.2,
+  "resolve": 8.7,
+  "total": 22142.0,
+  "complete": 22142.0
+ },
+ "cost_usd": 0.0008507,
+ "cached": false,
+ "readers": {
+  "ocr": {
+   "ok": true,
+   "model": "gemini:gemini-3.1-flash-lite",
+   "ms": 3640,
+   "cached": false,
+   "error": null,
+   "tried": [
+    {
+     "model": "groq:openai/gpt-oss-120b",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: groq:openai/gpt-oss-120b rate-limited until 20:09"
+    },
+    {
+     "model": "gemini:gemini-3.1-flash-lite",
+     "ok": true,
+     "ms": 3640,
+     "cached": false,
+     "error": null
+    }
+   ],
+   "engine": "doctr"
+  },
+  "vision": {
+   "ok": true,
+   "model": "gemini:gemini-3.1-flash-lite",
+   "ms": 4801,
+   "cached": false,
+   "error": null,
+   "tried": [
+    {
+     "model": "gemini:gemini-3.5-flash",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: gemini:gemini-3.5-flash rate-limited until 20:29"
+    },
+    {
+     "model": "gemini:gemini-3.1-flash-lite",
+     "ok": true,
+     "ms": 4801,
+     "cached": false,
+     "error": null
+    }
+   ],
+   "engine": null
+  }
+ },
+ "quality": {
+  "kind": "scan",
+  "rotation": 0,
+  "skew": 0.3,
+  "perspective": false,
+  "blur": 959.6,
+  "usable": true,
+  "pages": 1,
+  "ocr_engine": "doctr",
+  "ocr_conf": 0.995
+ },
+ "vendor_id": "TX4",
+ "po_id": "PO-50391",
+ "po_source": "invoice",
+ "internal_ref": null,
+ "payable": 1103.4,
+ "children": null,
+ "audit": [
+  {
+   "event": "intake",
+   "data": "{\"filename\": \"test-201-5d-typo-date_31_02.pdf\", \"sha256\": \"c2d4bebda43c1b721d2e27d18108337b4c7f196701998446192d0f937cb93b05\", \"sender\": \"accounts@tamsinandhalevalvesltd.co.uk\", \"bytes\": 511771}"
+  },
+  {
+   "event": "decision",
+   "data": "{\"decision\": \"HOLD\", \"reason\": \"Needs human review: D4.6 Cannot fill from trusted data: invoice_date (impossible date '2026-02-31'). Vendor request sent.\", \"failed\": [\"D4.6\"]}"
+  },
+  {
+   "event": "resolved",
+   "data": "{\"decision\": \"HOLD\", \"payments\": [], \"notifications\": [\"N-00001\"], \"tasks\": [\"T-00001\"]}"
+  }
+ ],
+ "notifications": [
+  {
+   "kind": "vendor_request",
+   "to_role": "vendor",
+   "to_email": "meowyadav2+vendor.tx4@gmail.com",
+   "subject": "Information needed for your invoice T&1285",
+   "status": "logged"
+  }
+ ],
+ "tasks": [
+  {
+   "type": "scan_review",
+   "title": "Review T&1285: Needs human review: D4.6 Cannot fill from trusted data: invoice_date (impossible date '2026-02-31'). Vendor request sent.",
+   "assignee_role": "ap"
+  }
+ ],
+ "wall_s": 22.15
+}

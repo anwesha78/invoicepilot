@@ -1,0 +1,299 @@
+{
+ "case_id": "test-164-combo-credit-note",
+ "split": "test",
+ "gt": {
+  "case_id": "test-164-combo-credit-note",
+  "split": "test",
+  "scenario": "combo-credit-note",
+  "template": "credit_note",
+  "template_seen": true,
+  "format": "born_digital",
+  "file": "test-164-combo-credit-note.pdf",
+  "file_type": "pdf",
+  "currency": "INR",
+  "vendor_id": "T02",
+  "sender_email": "accounts@vindhyasteelenterprise.co.in",
+  "defences": [
+   "D3"
+  ],
+  "defects": [],
+  "hard_negative": false,
+  "expected": {
+   "decision": "APPROVED",
+   "doc_type": "credit_note",
+   "rule_ids": [],
+   "autofills": [],
+   "corrections": [],
+   "vendor_request": [],
+   "children": [],
+   "payable": null
+  },
+  "fields": {
+   "document_type": "credit_note",
+   "vendor_name": "Vindhya Steel Enterprises",
+   "vendor_tax_id": "29VNXCF6034V1ZX",
+   "invoice_number": "CN-724",
+   "invoice_date": "2026-12-20",
+   "due_date": null,
+   "payment_terms": "Net 15",
+   "po_number": "PO-50326",
+   "currency": "INR",
+   "billing_period": null,
+   "line_items": [
+    {
+     "item_code": "VSE-ANG50",
+     "description": "Return: MS angle 50x50x6 (per tonne)",
+     "quantity": 1,
+     "unit_price": 51262,
+     "amount": 51262
+    }
+   ],
+   "extra_charges": [],
+   "subtotal": 51262.0,
+   "tax_rate": 5.0,
+   "tax_amount": 2563.1,
+   "total": 53825.1,
+   "amount_in_words": "Rupees Fifty-Three Thousand Eight Hundred Twenty-Five and Ten Paise Only",
+   "prices_include_tax": false,
+   "bank": {
+    "account_holder": "Vindhya Steel Enterprises",
+    "account_number": "79095596738659",
+    "ifsc": "CNRB0669503",
+    "swift": "CNRBINBB",
+    "bank_name": "Canara Bank"
+   }
+  },
+  "truth": {
+   "subtotal": 51262.0,
+   "tax_amount": 2563.1,
+   "total": 53825.1,
+   "vendor_id": "T02",
+   "po_id": "PO-50326",
+   "invoice_number": "CN-724"
+  },
+  "preconditions": [],
+  "damage": {},
+  "note": "credit note against a paid invoice -> recorded as vendor credit, no payment",
+  "extra": {},
+  "original": {
+   "invoice_no": "1637",
+   "payment_ref": "UTR202667309058",
+   "paid_date": "2026-12-12",
+   "amount": 576941.4,
+   "vendor_id": "T02"
+  }
+ },
+ "ok": true,
+ "decision": "APPROVED",
+ "reason": "Credit note CN-724 against 1637 verified; recorded as vendor credit INR 53,825.10 (no payment).",
+ "kind": "CREDIT_NOTE",
+ "rules": [],
+ "ext": {
+  "document_type": "credit_note",
+  "vendor_name": "Vindhya Steel Enterprises",
+  "vendor_tax_id": "29VNXCF6034V1ZX",
+  "vendor_address": "96, Bommasandra Industrial Area, Hubballi 720894, Karnataka",
+  "invoice_number": "CN-724",
+  "invoice_date": "2026-12-20",
+  "due_date": "2027-01-04",
+  "payment_terms": "Net 15",
+  "po_number": "PO-50326",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "VSE-ANG50",
+    "description": "Return: MS angle 50x50x6 (per tonne)",
+    "quantity": 1.0,
+    "unit_price": 51262.0,
+    "amount": 51262.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 51262.0,
+  "tax_rate": null,
+  "tax_amount": 2563.1,
+  "tax_breakdown": [
+   {
+    "rate": 2.5,
+    "taxable": null,
+    "tax": 1281.55
+   },
+   {
+    "rate": 2.5,
+    "taxable": null,
+    "tax": 1281.55
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 53825.1,
+  "amount_in_words": "Rupees Fifty-Three Thousand Eight Hundred Twenty-Five and Ten Paise Only",
+  "original_invoice_ref": "1637",
+  "irn": null,
+  "bank": {
+   "account_holder": "Vindhya Steel Enterprises",
+   "account_number": "79095596738659",
+   "ifsc": "CNRB0669503",
+   "swift": "CNRBINBB",
+   "bank_name": "Canara Bank"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "ext_read": {
+  "document_type": "credit_note",
+  "vendor_name": "Vindhya Steel Enterprises",
+  "vendor_tax_id": "29VNXCF6034V1ZX",
+  "vendor_address": "96, Bommasandra Industrial Area, Hubballi 720894, Karnataka",
+  "invoice_number": "CN-724",
+  "invoice_date": "2026-12-20",
+  "due_date": null,
+  "payment_terms": "Net 15",
+  "po_number": "PO-50326",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "VSE-ANG50",
+    "description": "Return: MS angle 50x50x6 (per tonne)",
+    "quantity": 1.0,
+    "unit_price": 51262.0,
+    "amount": 51262.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 51262.0,
+  "tax_rate": null,
+  "tax_amount": 2563.1,
+  "tax_breakdown": [
+   {
+    "rate": 2.5,
+    "taxable": null,
+    "tax": 1281.55
+   },
+   {
+    "rate": 2.5,
+    "taxable": null,
+    "tax": 1281.55
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 53825.1,
+  "amount_in_words": "Rupees Fifty-Three Thousand Eight Hundred Twenty-Five and Ten Paise Only",
+  "original_invoice_ref": "1637",
+  "irn": null,
+  "bank": {
+   "account_holder": null,
+   "account_number": null,
+   "ifsc": null,
+   "swift": null,
+   "bank_name": null
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "fills": [
+  {
+   "field": "bank.account_number",
+   "value": "79095596738659",
+   "source": "vendor_master",
+   "how": "no bank details printed; verified master account"
+  },
+  {
+   "field": "due_date",
+   "value": "2027-01-04",
+   "source": "terms",
+   "how": "invoice date + 'Net 15'"
+  }
+ ],
+ "corrections": [],
+ "missing": [],
+ "timings": {
+  "intake": 0.8,
+  "read": 12.7,
+  "extract": 2376.9,
+  "verify": 25.8,
+  "match": 7.9,
+  "D0": 1.3,
+  "D1": 6.2,
+  "D2": 1.7,
+  "D3": 1.0,
+  "D4": 1.5,
+  "decide": 0.9,
+  "resolve": 6.4,
+  "total": 2498.9,
+  "complete": 2498.9
+ },
+ "cost_usd": 0.0003265,
+ "cached": false,
+ "readers": {
+  "text": {
+   "ok": true,
+   "model": "gemini:gemini-3.1-flash-lite",
+   "ms": 1933,
+   "cached": false,
+   "error": null,
+   "tried": [
+    {
+     "model": "groq:openai/gpt-oss-120b",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: groq:openai/gpt-oss-120b rate-limited until 20:09"
+    },
+    {
+     "model": "gemini:gemini-3.1-flash-lite",
+     "ok": true,
+     "ms": 1933,
+     "cached": false,
+     "error": null
+    }
+   ],
+   "engine": null
+  }
+ },
+ "quality": {
+  "kind": "text"
+ },
+ "vendor_id": "T02",
+ "po_id": "PO-50326",
+ "po_source": "invoice",
+ "internal_ref": null,
+ "payable": null,
+ "children": null,
+ "audit": [
+  {
+   "event": "intake",
+   "data": "{\"filename\": \"test-164-combo-credit-note.pdf\", \"sha256\": \"ea4957b854d3eeebe0358ebb446c396428b15b8b31e90ee409724a7e516268e9\", \"sender\": \"accounts@vindhyasteelenterprise.co.in\", \"bytes\": 2769}"
+  },
+  {
+   "event": "decision",
+   "data": "{\"decision\": \"APPROVED\", \"reason\": \"Credit note CN-724 against 1637 verified; recorded as vendor credit INR 53,825.10 (no payment).\", \"failed\": []}"
+  },
+  {
+   "event": "resolved",
+   "data": "{\"decision\": \"APPROVED\", \"payments\": [], \"notifications\": [], \"tasks\": []}"
+  }
+ ],
+ "notifications": [],
+ "tasks": [],
+ "wall_s": 2.5
+}

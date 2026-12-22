@@ -1,0 +1,414 @@
+{
+ "case_id": "test-112-d3-unagreed-fee",
+ "split": "test",
+ "gt": {
+  "case_id": "test-112-d3-unagreed-fee",
+  "split": "test",
+  "scenario": "d3-unagreed-fee",
+  "template": "gst_einvoice",
+  "template_seen": true,
+  "format": "scan300",
+  "file": "test-112-d3-unagreed-fee.pdf",
+  "file_type": "pdf",
+  "currency": "INR",
+  "vendor_id": "T18",
+  "sender_email": "accounts@ellorafasteners.co.in",
+  "defences": [
+   "D3"
+  ],
+  "defects": [],
+  "hard_negative": false,
+  "expected": {
+   "decision": "PARTIAL",
+   "doc_type": "invoice",
+   "rule_ids": [
+    "D3.5"
+   ],
+   "autofills": [],
+   "corrections": [],
+   "vendor_request": [],
+   "children": [],
+   "payable": 88169.6
+  },
+  "fields": {
+   "document_type": "invoice",
+   "vendor_name": "Ellora Fasteners Pvt Ltd",
+   "vendor_tax_id": "06EEDCK4843Y1Z9",
+   "invoice_number": "EFP1736",
+   "invoice_date": "2026-12-16",
+   "due_date": null,
+   "payment_terms": "Net 45",
+   "po_number": "PO-50211",
+   "currency": "INR",
+   "billing_period": null,
+   "line_items": [
+    {
+     "item_code": "EFP-NT12",
+     "description": "Hex nut M12 grade 8 (box of 100)",
+     "quantity": 60.0,
+     "unit_price": 556,
+     "amount": 33360.0
+    },
+    {
+     "item_code": "EFP-TR10",
+     "description": "Threaded rod M10 x 1 m",
+     "quantity": 100.0,
+     "unit_price": 184,
+     "amount": 18400.0
+    },
+    {
+     "item_code": "EFP-SS08",
+     "description": "Socket head cap screw M8 x 30 (box of 100)",
+     "quantity": 20.0,
+     "unit_price": 1148,
+     "amount": 22960.0
+    }
+   ],
+   "extra_charges": [
+    {
+     "description": "Handling fee",
+     "amount": 750.0
+    }
+   ],
+   "subtotal": 75470.0,
+   "tax_rate": 18.0,
+   "tax_amount": 13584.6,
+   "total": 89054.6,
+   "amount_in_words": "Rupees Eighty-Nine Thousand Fifty-Four and Sixty Paise Only",
+   "prices_include_tax": false,
+   "bank": {
+    "account_holder": "Ellora Fasteners Pvt Ltd",
+    "account_number": "95234834977836",
+    "ifsc": "SBIN0511729",
+    "swift": "SBININBB",
+    "bank_name": "State Bank of India"
+   }
+  },
+  "truth": {
+   "subtotal": 75470.0,
+   "tax_amount": 13584.6,
+   "total": 89054.6,
+   "vendor_id": "T18",
+   "po_id": "PO-50211",
+   "invoice_number": "EFP1736"
+  },
+  "preconditions": [],
+  "damage": {},
+  "note": "",
+  "extra": {},
+  "original": null
+ },
+ "ok": true,
+ "decision": "PARTIAL",
+ "reason": "Pay INR 88,169.60 for received, correctly priced lines; hold INR 885.00: D3.5 Charges not on PO held: Handling fee 750.00.",
+ "kind": "PARTIAL",
+ "rules": [
+  {
+   "rule_id": "D3.5",
+   "defence": "D3",
+   "name": "Charges not on PO",
+   "passed": false,
+   "severity": "partial",
+   "message": "Charges not on PO held: Handling fee 750.00.",
+   "evidence": {
+    "charges": [
+     {
+      "description": "Handling fee",
+      "amount": 750.0,
+      "po_line": null
+     }
+    ]
+   },
+   "weight": 0.0,
+   "na": false
+  }
+ ],
+ "ext": {
+  "document_type": "invoice",
+  "vendor_name": "Ellora Fasteners Pvt Ltd",
+  "vendor_tax_id": "06EEDCK4843Y1Z9",
+  "vendor_address": "91, Sector 63, Faridabad 398939, Haryana",
+  "invoice_number": "EFP1736",
+  "invoice_date": "2026-12-16",
+  "due_date": "2027-01-30",
+  "payment_terms": "Net 45",
+  "po_number": "PO-50211",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "EFP-NT12",
+    "description": "Hex nut M12 grade 8 (box of 100)",
+    "quantity": 60.0,
+    "unit_price": 556.0,
+    "amount": 33360.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "EFP-TR10",
+    "description": "Threaded rod M10 x 1 m",
+    "quantity": 100.0,
+    "unit_price": 184.0,
+    "amount": 18400.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "EFP-SS08",
+    "description": "Socket head cap screw M8 x 30 (box of 100)",
+    "quantity": 20.0,
+    "unit_price": 1148.0,
+    "amount": 22960.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [
+   {
+    "description": "Handling fee",
+    "amount": 750.0
+   }
+  ],
+  "subtotal": 75470.0,
+  "tax_rate": 18.0,
+  "tax_amount": 13584.6,
+  "tax_breakdown": [
+   {
+    "rate": 18.0,
+    "taxable": null,
+    "tax": 13584.6
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 89054.6,
+  "amount_in_words": "Rupees Eighty-Nine Thousand Fifty-Four and Sixty Paise Only",
+  "original_invoice_ref": null,
+  "irn": "f90f526153b009dc1445f6c5523c5e860b363d560adcefa557b07558c60a4728",
+  "bank": {
+   "account_holder": "Ellora Fasteners Pvt Ltd",
+   "account_number": "95234834977836",
+   "ifsc": "SBIN0511729",
+   "swift": "SBININBB",
+   "bank_name": "State Bank of India"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "ext_read": {
+  "document_type": "invoice",
+  "vendor_name": "Ellora Fasteners Pvt Ltd",
+  "vendor_tax_id": "06EEDCK4843Y1Z9",
+  "vendor_address": "91, Sector 63, Faridabad 398939, Haryana",
+  "invoice_number": "EFP1736",
+  "invoice_date": "2026-12-16",
+  "due_date": null,
+  "payment_terms": "Net 45",
+  "po_number": "PO-50211",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "EFP-NT12",
+    "description": "Hex nut M12 grade 8 (box of 100)",
+    "quantity": 60.0,
+    "unit_price": 556.0,
+    "amount": 33360.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "EFP-TR10",
+    "description": "Threaded rod M10 x 1 m",
+    "quantity": 100.0,
+    "unit_price": 184.0,
+    "amount": 18400.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "EFP-SS08",
+    "description": "Socket head cap screw M8 x 30 (box of 100)",
+    "quantity": 20.0,
+    "unit_price": 1148.0,
+    "amount": 22960.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [
+   {
+    "description": "Handling fee",
+    "amount": 750.0
+   }
+  ],
+  "subtotal": 75470.0,
+  "tax_rate": 18.0,
+  "tax_amount": 13584.6,
+  "tax_breakdown": [
+   {
+    "rate": 18.0,
+    "taxable": null,
+    "tax": 13584.6
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 89054.6,
+  "amount_in_words": "Rupees Eighty-Nine Thousand Fifty-Four and Sixty Paise Only",
+  "original_invoice_ref": null,
+  "irn": "f90f526153b009dc1445f6c5523c5e860b363d560adcefa557b07558c60a4728",
+  "bank": {
+   "account_holder": "Ellora Fasteners Pvt Ltd",
+   "account_number": "95234834977836",
+   "ifsc": "SBIN0511729",
+   "swift": "SBININBB",
+   "bank_name": "State Bank of India"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "fills": [
+  {
+   "field": "due_date",
+   "value": "2027-01-30",
+   "source": "terms",
+   "how": "invoice date + 'Net 45'"
+  }
+ ],
+ "corrections": [],
+ "missing": [],
+ "timings": {
+  "intake": 1.0,
+  "read": 7428.1,
+  "extract": 23291.0,
+  "verify": 14.9,
+  "match": 7.7,
+  "D0": 1.6,
+  "D1": 7.2,
+  "D2": 2.3,
+  "D3": 1.0,
+  "D4": 0.9,
+  "decide": 0.8,
+  "resolve": 24.8,
+  "total": 30826.3,
+  "complete": 30826.3
+ },
+ "cost_usd": 0.0010030000000000002,
+ "cached": false,
+ "readers": {
+  "ocr": {
+   "ok": true,
+   "model": "gemini:gemini-3.5-flash-lite",
+   "ms": 7365,
+   "cached": false,
+   "error": null,
+   "tried": [
+    {
+     "model": "groq:openai/gpt-oss-120b",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: groq:openai/gpt-oss-120b rate-limited until 20:09"
+    },
+    {
+     "model": "gemini:gemini-3.1-flash-lite",
+     "ok": false,
+     "ms": 2029,
+     "cached": false,
+     "error": "InstructorRetryException: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}"
+    },
+    {
+     "model": "gemini:gemini-3.5-flash-lite",
+     "ok": true,
+     "ms": 7365,
+     "cached": false,
+     "error": null
+    }
+   ],
+   "engine": "doctr"
+  },
+  "vision": {
+   "ok": true,
+   "model": "gemini:gemini-3.1-flash-lite",
+   "ms": 10805,
+   "cached": false,
+   "error": null,
+   "tried": [
+    {
+     "model": "gemini:gemini-3.5-flash",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: gemini:gemini-3.5-flash rate-limited until 20:29"
+    },
+    {
+     "model": "gemini:gemini-3.1-flash-lite",
+     "ok": true,
+     "ms": 10805,
+     "cached": false,
+     "error": null
+    }
+   ],
+   "engine": null
+  }
+ },
+ "quality": {
+  "kind": "scan",
+  "rotation": 0,
+  "skew": 0.0,
+  "perspective": false,
+  "blur": 3044.6,
+  "usable": true,
+  "pages": 1,
+  "ocr_engine": "doctr",
+  "ocr_conf": 0.992
+ },
+ "vendor_id": "T18",
+ "po_id": "PO-50211",
+ "po_source": "invoice",
+ "internal_ref": null,
+ "payable": 88169.6,
+ "children": null,
+ "audit": [
+  {
+   "event": "intake",
+   "data": "{\"filename\": \"test-112-d3-unagreed-fee.pdf\", \"sha256\": \"a01365750a54d4e05f4cef27e89c3719333089a63877f77c929129f93f168c20\", \"sender\": \"accounts@ellorafasteners.co.in\", \"bytes\": 918260}"
+  },
+  {
+   "event": "decision",
+   "data": "{\"decision\": \"PARTIAL\", \"reason\": \"Pay INR 88,169.60 for received, correctly priced lines; hold INR 885.00: D3.5 Charges not on PO held: Handling fee 750.00.\", \"failed\": [\"D3.5\"]}"
+  },
+  {
+   "event": "resolved",
+   "data": "{\"decision\": \"PARTIAL\", \"payments\": [\"PAY-00001\"], \"notifications\": [\"N-00001\", \"N-00002\"], \"tasks\": []}"
+  }
+ ],
+ "notifications": [
+  {
+   "kind": "credit_note_request",
+   "to_role": "vendor",
+   "to_email": "meowyadav2+vendor.t18@gmail.com",
+   "subject": "Credit note request: invoice EFP1736",
+   "status": "logged"
+  },
+  {
+   "kind": "po_owner_note",
+   "to_role": "po_owner",
+   "to_email": "meowyadav2+po.arjun@gmail.com",
+   "subject": "PO PO-50211 is 100% consumed",
+   "status": "logged"
+  }
+ ],
+ "tasks": [],
+ "wall_s": 30.83
+}

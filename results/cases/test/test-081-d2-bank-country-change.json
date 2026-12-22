@@ -1,0 +1,405 @@
+{
+ "case_id": "test-081-d2-bank-country-change",
+ "split": "test",
+ "gt": {
+  "case_id": "test-081-d2-bank-country-change",
+  "split": "test",
+  "scenario": "d2-bank-country-change",
+  "template": "minimal",
+  "template_seen": true,
+  "format": "born_digital",
+  "file": "test-081-d2-bank-country-change.pdf",
+  "file_type": "pdf",
+  "currency": "GBP",
+  "vendor_id": "TX4",
+  "sender_email": "accounts@tamsinandhalevalvesltd.co.uk",
+  "defences": [
+   "D2"
+  ],
+  "defects": [],
+  "hard_negative": false,
+  "expected": {
+   "decision": "HOLD",
+   "doc_type": "invoice",
+   "rule_ids": [
+    "D2.1",
+    "D2.2"
+   ],
+   "autofills": [],
+   "corrections": [],
+   "vendor_request": [],
+   "children": [],
+   "payable": null
+  },
+  "fields": {
+   "document_type": "invoice",
+   "vendor_name": "Tamsin & Hale Valves Ltd",
+   "vendor_tax_id": "GB582816219",
+   "invoice_number": "T&1281",
+   "invoice_date": "2026-12-20",
+   "due_date": null,
+   "payment_terms": "Net 30",
+   "po_number": "PO-50151",
+   "currency": "GBP",
+   "billing_period": null,
+   "line_items": [
+    {
+     "item_code": "T&-GSK50",
+     "description": "Spiral wound gasket DN50",
+     "quantity": 10.0,
+     "unit_price": 9.12,
+     "amount": 91.2
+    },
+    {
+     "item_code": "T&-FLG50",
+     "description": "Weld-neck flange DN50 PN16",
+     "quantity": 25.0,
+     "unit_price": 40.08,
+     "amount": 1002.0
+    },
+    {
+     "item_code": "T&-VLV25",
+     "description": "Stainless ball valve DN25",
+     "quantity": 5.0,
+     "unit_price": 70.01,
+     "amount": 350.05
+    }
+   ],
+   "extra_charges": [],
+   "subtotal": 1443.25,
+   "tax_rate": 0.0,
+   "tax_amount": 0.0,
+   "total": 1443.25,
+   "amount_in_words": null,
+   "prices_include_tax": false,
+   "bank": {
+    "account_holder": "Tamsin & Hale Valves Ltd",
+    "account_number": "CY057133275495871575",
+    "ifsc": null,
+    "swift": "BCYPCY2NXXX",
+    "bank_name": "Bank of Cyprus"
+   }
+  },
+  "truth": {
+   "subtotal": 1443.25,
+   "tax_amount": 0.0,
+   "total": 1443.25,
+   "vendor_id": "TX4",
+   "po_id": "PO-50151",
+   "invoice_number": "T&1281"
+  },
+  "preconditions": [],
+  "damage": {},
+  "note": "",
+  "extra": {},
+  "original": null
+ },
+ "ok": true,
+ "decision": "HOLD",
+ "reason": "Payment FROZEN: D2.1 Invoice account xxxxxxxxxxxxxxxx1575 differs from verified master account xxxxxxxxxxxxxxxxxx3192. Payment frozen.; D2.2 SWIFT BCYPCY2NXXX != master LOYDGB2LXXX; IBAN country CY != master bank country GB; bank 'Bank of Cyprus' != master 'Lloyds Bank'.",
+ "kind": "FREEZE",
+ "rules": [
+  {
+   "rule_id": "D2.1",
+   "defence": "D2",
+   "name": "Account vs master",
+   "passed": false,
+   "severity": "freeze",
+   "message": "Invoice account xxxxxxxxxxxxxxxx1575 differs from verified master account xxxxxxxxxxxxxxxxxx3192. Payment frozen.",
+   "evidence": {
+    "invoice": "xxxxxxxxxxxxxxxx1575",
+    "master": "xxxxxxxxxxxxxxxxxx3192",
+    "invoice_full": "CY057133275495871575"
+   },
+   "weight": 0.0,
+   "na": false
+  },
+  {
+   "rule_id": "D2.2",
+   "defence": "D2",
+   "name": "Routing / bank / country",
+   "passed": false,
+   "severity": "freeze",
+   "message": "SWIFT BCYPCY2NXXX != master LOYDGB2LXXX; IBAN country CY != master bank country GB; bank 'Bank of Cyprus' != master 'Lloyds Bank'.",
+   "evidence": {
+    "issues": [
+     "SWIFT BCYPCY2NXXX != master LOYDGB2LXXX",
+     "IBAN country CY != master bank country GB",
+     "bank 'Bank of Cyprus' != master 'Lloyds Bank'"
+    ]
+   },
+   "weight": 0.0,
+   "na": false
+  },
+  {
+   "rule_id": "D2.6",
+   "defence": "D2",
+   "name": "Behaviour",
+   "passed": false,
+   "severity": "signal",
+   "message": "first payment to this account.",
+   "evidence": {
+    "z_score": -1.13,
+    "history": 10,
+    "signals": [
+     "first payment to this account"
+    ],
+    "verified_change": false
+   },
+   "weight": 0.3,
+   "na": false
+  }
+ ],
+ "ext": {
+  "document_type": "invoice",
+  "vendor_name": "TAMSIN & HALE VALVES LTD",
+  "vendor_tax_id": "GB582816219",
+  "vendor_address": "88 Hafenstrasse, Coventry",
+  "invoice_number": "T&1281",
+  "invoice_date": "2026-12-20",
+  "due_date": "2027-01-19",
+  "payment_terms": "Net 30",
+  "po_number": "PO-50151",
+  "currency": "GBP",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "T&-GSK50",
+    "description": "Spiral wound gasket DN50",
+    "quantity": 10.0,
+    "unit_price": 9.12,
+    "amount": 91.2,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "T&-FLG50",
+    "description": "Weld-neck flange DN50 PN16",
+    "quantity": 25.0,
+    "unit_price": 40.08,
+    "amount": 1002.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "T&-VLV25",
+    "description": "Stainless ball valve DN25",
+    "quantity": 5.0,
+    "unit_price": 70.01,
+    "amount": 350.05,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 1443.25,
+  "tax_rate": 0.0,
+  "tax_amount": 0.0,
+  "tax_breakdown": [
+   {
+    "rate": 0.0,
+    "taxable": 1443.25,
+    "tax": 0.0
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 1443.25,
+  "amount_in_words": null,
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Tamsin & Hale Valves Ltd",
+   "account_number": "CY057133275495871575",
+   "ifsc": null,
+   "swift": "BCYPCY2NXXX",
+   "bank_name": "Bank of Cyprus"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "ext_read": {
+  "document_type": "invoice",
+  "vendor_name": "TAMSIN & HALE VALVES LTD",
+  "vendor_tax_id": "GB582816219",
+  "vendor_address": "88 Hafenstrasse, Coventry",
+  "invoice_number": "T&1281",
+  "invoice_date": "2026-12-20",
+  "due_date": null,
+  "payment_terms": "Net 30",
+  "po_number": "PO-50151",
+  "currency": "GBP",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "T&-GSK50",
+    "description": "Spiral wound gasket DN50",
+    "quantity": 10.0,
+    "unit_price": 9.12,
+    "amount": 91.2,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "T&-FLG50",
+    "description": "Weld-neck flange DN50 PN16",
+    "quantity": 25.0,
+    "unit_price": 40.08,
+    "amount": 1002.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "T&-VLV25",
+    "description": "Stainless ball valve DN25",
+    "quantity": 5.0,
+    "unit_price": 70.01,
+    "amount": 350.05,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 1443.25,
+  "tax_rate": 0.0,
+  "tax_amount": 0.0,
+  "tax_breakdown": [
+   {
+    "rate": 0.0,
+    "taxable": 1443.25,
+    "tax": 0.0
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 1443.25,
+  "amount_in_words": null,
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Tamsin & Hale Valves Ltd",
+   "account_number": "CY057133275495871575",
+   "ifsc": null,
+   "swift": "BCYPCY2NXXX",
+   "bank_name": "Bank of Cyprus"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "fills": [
+  {
+   "field": "due_date",
+   "value": "2027-01-19",
+   "source": "terms",
+   "how": "invoice date + 'Net 30'"
+  }
+ ],
+ "corrections": [],
+ "missing": [],
+ "timings": {
+  "intake": 0.8,
+  "read": 19.0,
+  "extract": 13957.2,
+  "verify": 20.7,
+  "match": 8.4,
+  "D0": 1.4,
+  "D1": 6.4,
+  "D2": 2.6,
+  "D3": 1.0,
+  "D4": 0.9,
+  "decide": 0.8,
+  "resolve": 16.6,
+  "total": 14086.0,
+  "complete": 14086.0
+ },
+ "cost_usd": 0.0003985,
+ "cached": false,
+ "readers": {
+  "text": {
+   "ok": true,
+   "model": "gemini:gemini-3.1-flash-lite",
+   "ms": 6433,
+   "cached": false,
+   "error": null,
+   "tried": [
+    {
+     "model": "groq:openai/gpt-oss-120b",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: groq:openai/gpt-oss-120b rate-limited until 20:09"
+    },
+    {
+     "model": "gemini:gemini-3.1-flash-lite",
+     "ok": true,
+     "ms": 6433,
+     "cached": false,
+     "error": null
+    }
+   ],
+   "engine": null
+  }
+ },
+ "quality": {
+  "kind": "text"
+ },
+ "vendor_id": "TX4",
+ "po_id": "PO-50151",
+ "po_source": "invoice",
+ "internal_ref": null,
+ "payable": 1443.25,
+ "children": null,
+ "audit": [
+  {
+   "event": "intake",
+   "data": "{\"filename\": \"test-081-d2-bank-country-change.pdf\", \"sha256\": \"d565a64b29bbf3bf16baaa5400840816c6528f5311e7183302d6dad148bee922\", \"sender\": \"accounts@tamsinandhalevalvesltd.co.uk\", \"bytes\": 2824}"
+  },
+  {
+   "event": "decision",
+   "data": "{\"decision\": \"HOLD\", \"reason\": \"Payment FROZEN: D2.1 Invoice account xxxxxxxxxxxxxxxx1575 differs from verified master account xxxxxxxxxxxxxxxxxx3192. Payment frozen.; D2.2 SWIFT BCYPCY2NXXX != master LOYDGB2LXXX; IBAN country CY != master bank country GB; bank 'Bank of Cyprus' != master 'Lloyds Bank'.\", \"failed\": [\"D2.1\", \"D2.2\", \"D2.6\"]}"
+  },
+  {
+   "event": "resolved",
+   "data": "{\"decision\": \"HOLD\", \"payments\": [\"PAY-00001\"], \"notifications\": [\"N-00001\", \"N-00002\", \"N-00003\"], \"tasks\": [\"T-00001\"]}"
+  }
+ ],
+ "notifications": [
+  {
+   "kind": "fraud_alert",
+   "to_role": "finance_controller",
+   "to_email": "meowyadav2+controller@gmail.com",
+   "subject": "URGENT: payment frozen, bank details mismatch - Tamsin & Hale Valves Ltd T&1281",
+   "status": "logged"
+  },
+  {
+   "kind": "vendor_bank_verification",
+   "to_role": "vendor",
+   "to_email": "meowyadav2+vendor.tx4@gmail.com",
+   "subject": "Please confirm your bank details - invoice T&1281",
+   "status": "logged"
+  },
+  {
+   "kind": "po_owner_fraud_notice",
+   "to_role": "po_owner",
+   "to_email": "meowyadav2+po.arjun@gmail.com",
+   "subject": "FYI: payment on PO PO-50151 frozen",
+   "status": "logged"
+  }
+ ],
+ "tasks": [
+  {
+   "type": "callback",
+   "title": "Call Tamsin & Hale Valves Ltd on the registered number to verify bank details",
+   "assignee_role": "finance_controller"
+  }
+ ],
+ "wall_s": 14.09
+}

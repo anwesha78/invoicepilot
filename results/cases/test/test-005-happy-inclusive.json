@@ -1,0 +1,362 @@
+{
+ "case_id": "test-005-happy-inclusive",
+ "split": "test",
+ "gt": {
+  "case_id": "test-005-happy-inclusive",
+  "split": "test",
+  "scenario": "happy-inclusive",
+  "template": "corporate",
+  "template_seen": true,
+  "format": "jpg",
+  "file": "test-005-happy-inclusive.jpg",
+  "file_type": "jpg",
+  "currency": "EUR",
+  "vendor_id": "TX1",
+  "sender_email": "accounts@harzfeldmaschinenbaugm.de",
+  "defences": [],
+  "defects": [],
+  "hard_negative": false,
+  "expected": {
+   "decision": "APPROVED",
+   "doc_type": "invoice",
+   "rule_ids": [],
+   "autofills": [],
+   "corrections": [],
+   "vendor_request": [],
+   "children": [],
+   "payable": null
+  },
+  "fields": {
+   "document_type": "invoice",
+   "vendor_name": "Harzfeld Maschinenbau GmbH",
+   "vendor_tax_id": "DE543099984",
+   "invoice_number": "INV-01621",
+   "invoice_date": "2026-12-15",
+   "due_date": null,
+   "payment_terms": "Net 45",
+   "po_number": "PO-50010",
+   "currency": "EUR",
+   "billing_period": null,
+   "line_items": [
+    {
+     "item_code": "HM-GR118",
+     "description": "Helical gear module 2.5, 118 T",
+     "quantity": 4.0,
+     "unit_price": 862.14,
+     "amount": 3448.56
+    },
+    {
+     "item_code": "HM-CPL3",
+     "description": "Flexible coupling size 3",
+     "quantity": 25.0,
+     "unit_price": 143.2,
+     "amount": 3580.0
+    },
+    {
+     "item_code": "HM-SB2210",
+     "description": "Spindle bearing assembly SB-2210",
+     "quantity": 2.0,
+     "unit_price": 2185.89,
+     "amount": 4371.78
+    }
+   ],
+   "extra_charges": [],
+   "subtotal": null,
+   "tax_rate": 19.0,
+   "tax_amount": 1820.22,
+   "total": 11400.34,
+   "amount_in_words": null,
+   "prices_include_tax": true,
+   "bank": {
+    "account_holder": "Harzfeld Maschinenbau GmbH",
+    "account_number": "DE26140965451455414554",
+    "ifsc": null,
+    "swift": "COBADEFFXXX",
+    "bank_name": "Commerzbank AG"
+   }
+  },
+  "truth": {
+   "subtotal": 9580.12,
+   "tax_amount": 1820.22,
+   "total": 11400.34,
+   "vendor_id": "TX1",
+   "po_id": "PO-50010",
+   "invoice_number": "INV-01621"
+  },
+  "preconditions": [],
+  "damage": {},
+  "note": "inclusive",
+  "extra": {},
+  "original": null
+ },
+ "ok": true,
+ "decision": "APPROVED",
+ "reason": "All checks passed: duplicates (D1), bank (D2), 3-way match (D3) and data quality (D4). Work completed automatically: D4.1, D4.5, D4.6. Signals noted (not blocking): D1.6 Vendor record TX1 duplicates TX1D (Harzfeld Maschinenbau GmbH (Unit 2)): same tax ID / bank account. (invoices are de-duplicated across both records)",
+ "kind": "STRAIGHT_THROUGH",
+ "rules": [
+  {
+   "rule_id": "D1.6",
+   "defence": "D1",
+   "name": "Cross-vendor",
+   "passed": false,
+   "severity": "signal",
+   "message": "Vendor record TX1 duplicates TX1D (Harzfeld Maschinenbau GmbH (Unit 2)): same tax ID / bank account. (invoices are de-duplicated across both records)",
+   "evidence": {
+    "duplicate_record": "TX1",
+    "original_record": "TX1D"
+   },
+   "weight": 0.1,
+   "na": false
+  }
+ ],
+ "ext": {
+  "document_type": "invoice",
+  "vendor_name": "Harzfeld Maschinenbau GmbH",
+  "vendor_tax_id": "DE543099984",
+  "vendor_address": "27 Commerce Drive, Bremen",
+  "invoice_number": "INV-01621",
+  "invoice_date": "2026-12-15",
+  "due_date": "2027-01-29",
+  "payment_terms": "Net 45",
+  "po_number": "PO-50010",
+  "currency": "EUR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "HM-GR118",
+    "description": "Helical gear module 2.5, 118 T",
+    "quantity": 4.0,
+    "unit_price": 862.14,
+    "amount": 3448.56,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "HM-CPL3",
+    "description": "Flexible coupling size 3",
+    "quantity": 25.0,
+    "unit_price": 143.2,
+    "amount": 3580.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "HM-SB2210",
+    "description": "Spindle bearing assembly SB-2210",
+    "quantity": 2.0,
+    "unit_price": 2185.89,
+    "amount": 4371.78,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 11400.34,
+  "tax_rate": 19.0,
+  "tax_amount": 1820.22,
+  "tax_breakdown": [],
+  "prices_include_tax": true,
+  "discount": null,
+  "total": 11400.34,
+  "amount_in_words": null,
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Harzfeld Maschinenbau GmbH",
+   "account_number": "DE26140965451455414554",
+   "ifsc": null,
+   "swift": "COBADEFFXXX",
+   "bank_name": "Commerzbank AG"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "ext_read": {
+  "document_type": "invoice",
+  "vendor_name": "Harzfeld Maschinenbau GmbH",
+  "vendor_tax_id": "DE543099984",
+  "vendor_address": "27 Commerce Drive, Bremen",
+  "invoice_number": "INV-01621",
+  "invoice_date": "2026-12-15",
+  "due_date": null,
+  "payment_terms": "Net 45",
+  "po_number": "PO-50010",
+  "currency": "EUR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "HM-GR118",
+    "description": "Helical gear module 2.5, 118 T",
+    "quantity": 4.0,
+    "unit_price": 862.14,
+    "amount": 3448.56,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "HM-CPL3",
+    "description": "Flexible coupling size 3",
+    "quantity": 25.0,
+    "unit_price": 143.2,
+    "amount": 3580.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "HM-SB2210",
+    "description": "Spindle bearing assembly SB-2210",
+    "quantity": 2.0,
+    "unit_price": 2185.89,
+    "amount": 4371.78,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 11400.34,
+  "tax_rate": 19.0,
+  "tax_amount": 1820.22,
+  "tax_breakdown": [],
+  "prices_include_tax": true,
+  "discount": null,
+  "total": 11400.34,
+  "amount_in_words": null,
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Harzfeld Maschinenbau GmbH",
+   "account_number": "DE26140965451455414554",
+   "ifsc": null,
+   "swift": "COBADEFFXXX",
+   "bank_name": "Commerzbank AG"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "fills": [
+  {
+   "field": "subtotal",
+   "value": 11400.34,
+   "source": "computed",
+   "how": "sum of line amounts + charges"
+  },
+  {
+   "field": "due_date",
+   "value": "2027-01-29",
+   "source": "terms",
+   "how": "invoice date + 'Net 45'"
+  }
+ ],
+ "corrections": [],
+ "missing": [],
+ "timings": {
+  "intake": 0.7,
+  "read": 8160.4,
+  "extract": 29224.4,
+  "verify": 30.7,
+  "match": 9.7,
+  "D0": 1.7,
+  "D1": 7.1,
+  "D2": 2.9,
+  "D3": 1.0,
+  "D4": 1.2,
+  "decide": 0.9,
+  "resolve": 15.3,
+  "total": 37508.7,
+  "complete": 37508.7
+ },
+ "cost_usd": 0.0007732,
+ "cached": false,
+ "readers": {
+  "ocr": {
+   "ok": true,
+   "model": "gemini:gemini-3.1-flash-lite",
+   "ms": 3569,
+   "cached": false,
+   "error": null,
+   "tried": [
+    {
+     "model": "groq:openai/gpt-oss-120b",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: groq:openai/gpt-oss-120b rate-limited until 07:42"
+    },
+    {
+     "model": "gemini:gemini-3.1-flash-lite",
+     "ok": true,
+     "ms": 3569,
+     "cached": false,
+     "error": null
+    }
+   ],
+   "engine": "doctr"
+  },
+  "vision": {
+   "ok": true,
+   "model": "gemini:gemini-3.1-flash-lite",
+   "ms": 22719,
+   "cached": false,
+   "error": null,
+   "tried": [
+    {
+     "model": "gemini:gemini-3.5-flash",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: gemini:gemini-3.5-flash rate-limited until 10:40"
+    },
+    {
+     "model": "gemini:gemini-3.1-flash-lite",
+     "ok": true,
+     "ms": 22719,
+     "cached": false,
+     "error": null
+    }
+   ],
+   "engine": null
+  }
+ },
+ "quality": {
+  "kind": "scan",
+  "rotation": 0,
+  "skew": -0.5,
+  "perspective": false,
+  "blur": 602.3,
+  "usable": true,
+  "pages": 1,
+  "ocr_engine": "doctr",
+  "ocr_conf": 0.993
+ },
+ "vendor_id": "TX1",
+ "po_id": "PO-50010",
+ "po_source": "invoice",
+ "internal_ref": null,
+ "payable": 11400.33,
+ "children": null,
+ "audit": [
+  {
+   "event": "intake",
+   "data": "{\"filename\": \"test-005-happy-inclusive.jpg\", \"sha256\": \"044fe14795dce19cd27a79ced03e3631f500473e207c40426aafa374f77629a8\", \"sender\": \"accounts@harzfeldmaschinenbaugm.de\", \"bytes\": 278402}"
+  },
+  {
+   "event": "decision",
+   "data": "{\"decision\": \"APPROVED\", \"reason\": \"All checks passed: duplicates (D1), bank (D2), 3-way match (D3) and data quality (D4). Work completed automatically: D4.1, D4.5, D4.6. Signals noted (not blocking): D1.6 Vendor record TX1 duplicates TX1D (Harzfeld Maschinenbau GmbH (Unit 2)): same tax ID / bank account. (invoices are de-duplicated across both records)\", \"failed\": [\"D1.6\"]}"
+  },
+  {
+   "event": "resolved",
+   "data": "{\"decision\": \"APPROVED\", \"payments\": [\"PAY-00001\"], \"notifications\": [], \"tasks\": []}"
+  }
+ ],
+ "notifications": [],
+ "tasks": [],
+ "wall_s": 37.51
+}

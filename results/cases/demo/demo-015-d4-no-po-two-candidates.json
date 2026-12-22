@@ -1,0 +1,366 @@
+{
+ "case_id": "demo-015-d4-no-po-two-candidates",
+ "split": "demo",
+ "gt": {
+  "case_id": "demo-015-d4-no-po-two-candidates",
+  "split": "demo",
+  "scenario": "d4-no-po-two-candidates",
+  "template": "eu_vat",
+  "template_seen": true,
+  "format": "born_digital",
+  "file": "demo-015-d4-no-po-two-candidates.pdf",
+  "file_type": "pdf",
+  "currency": "EUR",
+  "vendor_id": "MX1",
+  "sender_email": "accounts@elbwerkmaschinenbaugmb.de",
+  "defences": [
+   "D4"
+  ],
+  "defects": [],
+  "hard_negative": false,
+  "expected": {
+   "decision": "HOLD",
+   "doc_type": "invoice",
+   "rule_ids": [
+    "D4.7"
+   ],
+   "autofills": [],
+   "corrections": [],
+   "vendor_request": [],
+   "children": [],
+   "payable": null
+  },
+  "fields": {
+   "document_type": "invoice",
+   "vendor_name": "Elbwerk Maschinenbau GmbH",
+   "vendor_tax_id": "DE753810537",
+   "invoice_number": "1167",
+   "invoice_date": "2026-12-15",
+   "due_date": null,
+   "payment_terms": "Net 30",
+   "po_number": null,
+   "currency": "EUR",
+   "billing_period": null,
+   "line_items": [
+    {
+     "item_code": "EM-GR118",
+     "description": "Helical gear module 2.5, 118 T",
+     "quantity": 5.0,
+     "unit_price": 517.63,
+     "amount": 2588.15
+    },
+    {
+     "item_code": "EM-SB2210",
+     "description": "Spindle bearing assembly SB-2210",
+     "quantity": 25.0,
+     "unit_price": 2156.99,
+     "amount": 53924.75
+    }
+   ],
+   "extra_charges": [],
+   "subtotal": 56512.9,
+   "tax_rate": 19.0,
+   "tax_amount": 10737.45,
+   "total": 67250.35,
+   "amount_in_words": null,
+   "prices_include_tax": false,
+   "bank": {
+    "account_holder": "Elbwerk Maschinenbau GmbH",
+    "account_number": "DE29854530908871474156",
+    "ifsc": null,
+    "swift": "DEUTDEFFXXX",
+    "bank_name": "Deutsche Bank AG"
+   }
+  },
+  "truth": {
+   "subtotal": 56512.9,
+   "tax_amount": 10737.45,
+   "total": 67250.35,
+   "vendor_id": "MX1",
+   "po_id": "PO-90033",
+   "invoice_number": "1167"
+  },
+  "preconditions": [],
+  "damage": {},
+  "note": "",
+  "extra": {},
+  "original": null
+ },
+ "ok": true,
+ "decision": "HOLD",
+ "reason": "Needs human review: D4.7 No PO printed and no unique match: candidates PO-90033 (0.93), PO-90034 (0.93).",
+ "kind": "HUMAN_REVIEW",
+ "rules": [
+  {
+   "rule_id": "D2.6",
+   "defence": "D2",
+   "name": "Behaviour",
+   "passed": false,
+   "severity": "signal",
+   "message": "amount z-score 12.7 vs vendor history.",
+   "evidence": {
+    "z_score": 12.72,
+    "history": 7,
+    "signals": [
+     "amount z-score 12.7 vs vendor history"
+    ],
+    "verified_change": false
+   },
+   "weight": 0.15,
+   "na": false
+  },
+  {
+   "rule_id": "D4.7",
+   "defence": "D4",
+   "name": "PO",
+   "passed": false,
+   "severity": "hold",
+   "message": "No PO printed and no unique match: candidates PO-90033 (0.93), PO-90034 (0.93).",
+   "evidence": {
+    "candidates": [
+     {
+      "po_id": "PO-90033",
+      "score": 0.93,
+      "items": 1.0,
+      "amount": 1.0,
+      "date": 0.3,
+      "balance_ok": true,
+      "remaining": 56512.9,
+      "exact": true,
+      "fit": "full"
+     },
+     {
+      "po_id": "PO-90034",
+      "score": 0.93,
+      "items": 1.0,
+      "amount": 1.0,
+      "date": 0.3,
+      "balance_ok": true,
+      "remaining": 56512.9,
+      "exact": true,
+      "fit": "full"
+     }
+    ],
+    "chosen": null,
+    "unique": false,
+    "gap": 0.0
+   },
+   "weight": 0.0,
+   "na": false
+  }
+ ],
+ "ext": {
+  "document_type": "invoice",
+  "vendor_name": "EM Elbwerk Maschinenbau GmbH",
+  "vendor_tax_id": "DE753810537",
+  "vendor_address": "39 Industrieweg, Bremen",
+  "invoice_number": "1167",
+  "invoice_date": "2026-12-15",
+  "due_date": "2027-01-14",
+  "payment_terms": "Net 30",
+  "po_number": null,
+  "currency": "EUR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "EM-GR118",
+    "description": "Helical gear module 2.5, 118 T",
+    "quantity": 5.0,
+    "unit_price": 517.63,
+    "amount": 2588.15,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "EM-SB2210",
+    "description": "Spindle bearing assembly SB-2210",
+    "quantity": 25.0,
+    "unit_price": 2156.99,
+    "amount": 53924.75,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 56512.9,
+  "tax_rate": 19.0,
+  "tax_amount": 10737.45,
+  "tax_breakdown": [
+   {
+    "rate": 19.0,
+    "taxable": 56512.9,
+    "tax": 10737.45
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 67250.35,
+  "amount_in_words": null,
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Elbwerk Maschinenbau GmbH",
+   "account_number": "DE29854530908871474156",
+   "ifsc": null,
+   "swift": "DEUTDEFFXXX",
+   "bank_name": "Deutsche Bank AG"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "ext_read": {
+  "document_type": "invoice",
+  "vendor_name": "EM Elbwerk Maschinenbau GmbH",
+  "vendor_tax_id": "DE753810537",
+  "vendor_address": "39 Industrieweg, Bremen",
+  "invoice_number": "1167",
+  "invoice_date": "2026-12-15",
+  "due_date": null,
+  "payment_terms": "Net 30",
+  "po_number": null,
+  "currency": "EUR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "EM-GR118",
+    "description": "Helical gear module 2.5, 118 T",
+    "quantity": 5.0,
+    "unit_price": 517.63,
+    "amount": 2588.15,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "EM-SB2210",
+    "description": "Spindle bearing assembly SB-2210",
+    "quantity": 25.0,
+    "unit_price": 2156.99,
+    "amount": 53924.75,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 56512.9,
+  "tax_rate": 19.0,
+  "tax_amount": 10737.45,
+  "tax_breakdown": [
+   {
+    "rate": 19.0,
+    "taxable": 56512.9,
+    "tax": 10737.45
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 67250.35,
+  "amount_in_words": null,
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Elbwerk Maschinenbau GmbH",
+   "account_number": "DE29854530908871474156",
+   "ifsc": null,
+   "swift": "DEUTDEFFXXX",
+   "bank_name": "Deutsche Bank AG"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "fills": [
+  {
+   "field": "due_date",
+   "value": "2027-01-14",
+   "source": "terms",
+   "how": "invoice date + 'Net 30'"
+  }
+ ],
+ "corrections": [],
+ "missing": [],
+ "timings": {
+  "intake": 0.7,
+  "read": 18.0,
+  "extract": 2269.2,
+  "verify": 13.4,
+  "match": 14.9,
+  "D0": 1.0,
+  "D1": 5.3,
+  "D2": 2.1,
+  "D3": 0.9,
+  "D4": 0.9,
+  "decide": 0.9,
+  "resolve": 5.7,
+  "total": 2376.5,
+  "complete": 2376.5
+ },
+ "cost_usd": 0.00036869999999999996,
+ "cached": false,
+ "readers": {
+  "text": {
+   "ok": true,
+   "model": "gemini:gemini-3.1-flash-lite",
+   "ms": 2268,
+   "cached": false,
+   "error": null,
+   "tried": [
+    {
+     "model": "groq:openai/gpt-oss-120b",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: groq:openai/gpt-oss-120b rate-limited until 20:09"
+    },
+    {
+     "model": "gemini:gemini-3.1-flash-lite",
+     "ok": true,
+     "ms": 2268,
+     "cached": false,
+     "error": null
+    }
+   ],
+   "engine": null
+  }
+ },
+ "quality": {
+  "kind": "text"
+ },
+ "vendor_id": "MX1",
+ "po_id": null,
+ "po_source": "none",
+ "internal_ref": null,
+ "payable": null,
+ "children": null,
+ "audit": [
+  {
+   "event": "intake",
+   "data": "{\"filename\": \"demo-015-d4-no-po-two-candidates.pdf\", \"sha256\": \"0f331ab8f6cb42c50cf8478077dc6ec9bd35939c5c2c2e1efbb0b763c71de7b1\", \"sender\": \"accounts@elbwerkmaschinenbaugmb.de\", \"bytes\": 2950}"
+  },
+  {
+   "event": "decision",
+   "data": "{\"decision\": \"HOLD\", \"reason\": \"Needs human review: D4.7 No PO printed and no unique match: candidates PO-90033 (0.93), PO-90034 (0.93).\", \"failed\": [\"D2.6\", \"D4.7\"]}"
+  },
+  {
+   "event": "resolved",
+   "data": "{\"decision\": \"HOLD\", \"payments\": [], \"notifications\": [], \"tasks\": [\"T-00001\"]}"
+  }
+ ],
+ "notifications": [],
+ "tasks": [
+  {
+   "type": "scan_review",
+   "title": "Review 1167: Needs human review: D4.7 No PO printed and no unique match: candidates PO-90033 (0.93), PO-90034 (0.93).",
+   "assignee_role": "ap"
+  }
+ ],
+ "wall_s": 2.38
+}

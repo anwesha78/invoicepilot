@@ -1,0 +1,445 @@
+{
+ "case_id": "test-223-5h-qr-mismatch-doc_no",
+ "split": "test",
+ "gt": {
+  "case_id": "test-223-5h-qr-mismatch-doc_no",
+  "split": "test",
+  "scenario": "5h-qr-mismatch-doc_no",
+  "template": "gst_einvoice",
+  "template_seen": true,
+  "format": "scan300",
+  "file": "test-223-5h-qr-mismatch-doc_no.pdf",
+  "file_type": "pdf",
+  "currency": "INR",
+  "vendor_id": "T06",
+  "sender_email": "accounts@ajantaofficesuppliesin.in",
+  "defences": [
+   "D4"
+  ],
+  "defects": [
+   "5h"
+  ],
+  "hard_negative": false,
+  "expected": {
+   "decision": "HOLD",
+   "doc_type": "invoice",
+   "rule_ids": [
+    "D0.7"
+   ],
+   "autofills": [],
+   "corrections": [],
+   "vendor_request": [],
+   "children": [],
+   "payable": null
+  },
+  "fields": {
+   "document_type": "invoice",
+   "vendor_name": "Ajanta Office Supplies Industries",
+   "vendor_tax_id": "29AJCCY3585F1ZF",
+   "invoice_number": "AOS/26-27/1817",
+   "invoice_date": "2026-12-18",
+   "due_date": null,
+   "payment_terms": "Net 30",
+   "po_number": "PO-50436",
+   "currency": "INR",
+   "billing_period": null,
+   "line_items": [
+    {
+     "item_code": "AOS-WBM4",
+     "description": "Whiteboard marker set of 4",
+     "quantity": 20.0,
+     "unit_price": 190,
+     "amount": 3800.0
+    },
+    {
+     "item_code": "AOS-A475",
+     "description": "A4 copier paper 75 gsm (ream)",
+     "quantity": 20.0,
+     "unit_price": 266,
+     "amount": 5320.0
+    },
+    {
+     "item_code": "AOS-T26A",
+     "description": "Toner cartridge 26A compatible",
+     "quantity": 20.0,
+     "unit_price": 3451,
+     "amount": 69020.0
+    },
+    {
+     "item_code": "AOS-NBA5",
+     "description": "Spiral notebook A5 200 pages",
+     "quantity": 100.0,
+     "unit_price": 82.82,
+     "amount": 8282.0
+    }
+   ],
+   "extra_charges": [],
+   "subtotal": 86422.0,
+   "tax_rate": 5.0,
+   "tax_amount": 4321.1,
+   "total": 90743.1,
+   "amount_in_words": "Rupees Ninety Thousand Seven Hundred Forty-Three and Ten Paise Only",
+   "prices_include_tax": false,
+   "bank": {
+    "account_holder": "Ajanta Office Supplies Industries",
+    "account_number": "85055133256662",
+    "ifsc": "UTIB0393618",
+    "swift": "AXISINBB",
+    "bank_name": "Axis Bank"
+   }
+  },
+  "truth": {
+   "subtotal": 86422.0,
+   "tax_amount": 4321.1,
+   "total": 90743.1,
+   "vendor_id": "T06",
+   "po_id": "PO-50436",
+   "invoice_number": "AOS/26-27/1817"
+  },
+  "preconditions": [],
+  "damage": {},
+  "note": "",
+  "extra": {},
+  "original": null
+ },
+ "ok": true,
+ "decision": "HOLD",
+ "reason": "Needs human review: D0.7 QR DocNo AOS/26-27/18171 != printed AOS/26-27/1817. Possible alteration.",
+ "kind": "HUMAN_REVIEW",
+ "rules": [
+  {
+   "rule_id": "D0.7",
+   "defence": "D0",
+   "name": "E-invoice QR",
+   "passed": false,
+   "severity": "hold",
+   "message": "QR DocNo AOS/26-27/18171 != printed AOS/26-27/1817. Possible alteration.",
+   "evidence": {
+    "signature": "signature valid",
+    "diffs": [
+     "QR DocNo AOS/26-27/18171 != printed AOS/26-27/1817"
+    ],
+    "qr": {
+     "SellerGstin": "29AJCCY3585F1ZF",
+     "BuyerGstin": "29AAPCA4821K1Z9",
+     "DocNo": "AOS/26-27/18171",
+     "DocTyp": "INV",
+     "DocDt": "18/12/2026",
+     "TotInvVal": 90743.1,
+     "ItemCnt": 4,
+     "MainHsnCode": "9608",
+     "Irn": "d2e10deec3383ecb4da7d01f6f1dcdd636736cc4f6fba8eac3fe4a0527149a54",
+     "IrnDt": "2026-12-18 10:12:00"
+    }
+   },
+   "weight": 0.0,
+   "na": false
+  },
+  {
+   "rule_id": "D2.6",
+   "defence": "D2",
+   "name": "Behaviour",
+   "passed": false,
+   "severity": "signal",
+   "message": "amount z-score 12.5 vs vendor history.",
+   "evidence": {
+    "z_score": 12.54,
+    "history": 7,
+    "signals": [
+     "amount z-score 12.5 vs vendor history"
+    ],
+    "verified_change": false
+   },
+   "weight": 0.15,
+   "na": false
+  }
+ ],
+ "ext": {
+  "document_type": "invoice",
+  "vendor_name": "Ajanta Office Supplies Industries",
+  "vendor_tax_id": "29AJCCY3585F1ZF",
+  "vendor_address": "228, Pithampur Sector 3, Mysuru 444327, Karnataka",
+  "invoice_number": "AOS/26-27/1817",
+  "invoice_date": "2026-12-18",
+  "due_date": "2027-01-17",
+  "payment_terms": "Net 30",
+  "po_number": "PO-50436",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "AOS-WBM4",
+    "description": "Whiteboard marker set of 4",
+    "quantity": 20.0,
+    "unit_price": 190.0,
+    "amount": 3800.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "AOS-A475",
+    "description": "A4 copier paper 75 gsm (ream)",
+    "quantity": 20.0,
+    "unit_price": 266.0,
+    "amount": 5320.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "AOS-T26A",
+    "description": "Toner cartridge 26A compatible",
+    "quantity": 20.0,
+    "unit_price": 3451.0,
+    "amount": 69020.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "AOS-NBA5",
+    "description": "Spiral notebook A5 200 pages",
+    "quantity": 100.0,
+    "unit_price": 82.82,
+    "amount": 8282.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 86422.0,
+  "tax_rate": null,
+  "tax_amount": 4321.1,
+  "tax_breakdown": [
+   {
+    "rate": 2.5,
+    "taxable": null,
+    "tax": 2160.55
+   },
+   {
+    "rate": 2.5,
+    "taxable": null,
+    "tax": 2160.55
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 90743.1,
+  "amount_in_words": "Rupees Ninety Thousand Seven Hundred Forty-Three and Ten Paise Only",
+  "original_invoice_ref": null,
+  "irn": "d2e10deec3383ecb4da7d0116f1dedd636736cc446iba8eac3fe4a0527149a54",
+  "bank": {
+   "account_holder": "Ajanta Office Supplies Industries",
+   "account_number": "85055133256662",
+   "ifsc": "UTIB0393618",
+   "swift": "AXISINBB",
+   "bank_name": "Axis Bank"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "ext_read": {
+  "document_type": "invoice",
+  "vendor_name": "Ajanta Office Supplies Industries",
+  "vendor_tax_id": "29AJCCY3585F1ZF",
+  "vendor_address": "228, Pithampur Sector 3, Mysuru 444327, Karnataka",
+  "invoice_number": "AOS/26-27/1817",
+  "invoice_date": "2026-12-18",
+  "due_date": null,
+  "payment_terms": "Net 30",
+  "po_number": "PO-50436",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "AOS-WBM4",
+    "description": "Whiteboard marker set of 4",
+    "quantity": 20.0,
+    "unit_price": 190.0,
+    "amount": 3800.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "AOS-A475",
+    "description": "A4 copier paper 75 gsm (ream)",
+    "quantity": 20.0,
+    "unit_price": 266.0,
+    "amount": 5320.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "AOS-T26A",
+    "description": "Toner cartridge 26A compatible",
+    "quantity": 20.0,
+    "unit_price": 3451.0,
+    "amount": 69020.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "AOS-NBA5",
+    "description": "Spiral notebook A5 200 pages",
+    "quantity": 100.0,
+    "unit_price": 82.82,
+    "amount": 8282.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 86422.0,
+  "tax_rate": null,
+  "tax_amount": 4321.1,
+  "tax_breakdown": [
+   {
+    "rate": 2.5,
+    "taxable": null,
+    "tax": 2160.55
+   },
+   {
+    "rate": 2.5,
+    "taxable": null,
+    "tax": 2160.55
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 90743.1,
+  "amount_in_words": "Rupees Ninety Thousand Seven Hundred Forty-Three and Ten Paise Only",
+  "original_invoice_ref": null,
+  "irn": "d2e10deec3383ecb4da7d0116f1dedd636736cc446iba8eac3fe4a0527149a54",
+  "bank": {
+   "account_holder": "Ajanta Office Supplies Industries",
+   "account_number": "85055133256662",
+   "ifsc": "UTIB0393618",
+   "swift": "AXISINBB",
+   "bank_name": "Axis Bank"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "fills": [
+  {
+   "field": "due_date",
+   "value": "2027-01-17",
+   "source": "terms",
+   "how": "invoice date + 'Net 30'"
+  }
+ ],
+ "corrections": [],
+ "missing": [],
+ "timings": {
+  "intake": 0.8,
+  "read": 7207.9,
+  "extract": 16320.0,
+  "verify": 35.8,
+  "match": 9.9,
+  "D0": 2.4,
+  "D1": 6.7,
+  "D2": 2.5,
+  "D3": 1.0,
+  "D4": 1.0,
+  "decide": 0.9,
+  "resolve": 5.7,
+  "total": 23657.1,
+  "complete": 23657.1
+ },
+ "cost_usd": 0.001013,
+ "cached": false,
+ "readers": {
+  "ocr": {
+   "ok": true,
+   "model": "gemini:gemini-3.1-flash-lite",
+   "ms": 3963,
+   "cached": false,
+   "error": null,
+   "tried": [
+    {
+     "model": "groq:openai/gpt-oss-120b",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: groq:openai/gpt-oss-120b rate-limited until 20:09"
+    },
+    {
+     "model": "gemini:gemini-3.1-flash-lite",
+     "ok": true,
+     "ms": 3963,
+     "cached": false,
+     "error": null
+    }
+   ],
+   "engine": "doctr"
+  },
+  "vision": {
+   "ok": true,
+   "model": "gemini:gemini-3.1-flash-lite",
+   "ms": 4704,
+   "cached": false,
+   "error": null,
+   "tried": [
+    {
+     "model": "gemini:gemini-3.5-flash",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: gemini:gemini-3.5-flash rate-limited until 20:29"
+    },
+    {
+     "model": "gemini:gemini-3.1-flash-lite",
+     "ok": true,
+     "ms": 4704,
+     "cached": false,
+     "error": null
+    }
+   ],
+   "engine": null
+  }
+ },
+ "quality": {
+  "kind": "scan",
+  "rotation": 0,
+  "skew": 0.5,
+  "perspective": false,
+  "blur": 2264.6,
+  "usable": true,
+  "pages": 1,
+  "ocr_engine": "doctr",
+  "ocr_conf": 0.991
+ },
+ "vendor_id": "T06",
+ "po_id": "PO-50436",
+ "po_source": "invoice",
+ "internal_ref": null,
+ "payable": 90743.1,
+ "children": null,
+ "audit": [
+  {
+   "event": "intake",
+   "data": "{\"filename\": \"test-223-5h-qr-mismatch-doc_no.pdf\", \"sha256\": \"caf1be7568b60928da2a2df5e5f55e3d6118e9c21687fca82e95307f98a12a61\", \"sender\": \"accounts@ajantaofficesuppliesin.in\", \"bytes\": 771531}"
+  },
+  {
+   "event": "decision",
+   "data": "{\"decision\": \"HOLD\", \"reason\": \"Needs human review: D0.7 QR DocNo AOS/26-27/18171 != printed AOS/26-27/1817. Possible alteration.\", \"failed\": [\"D0.7\", \"D2.6\"]}"
+  },
+  {
+   "event": "resolved",
+   "data": "{\"decision\": \"HOLD\", \"payments\": [], \"notifications\": [], \"tasks\": [\"T-00001\"]}"
+  }
+ ],
+ "notifications": [],
+ "tasks": [
+  {
+   "type": "scan_review",
+   "title": "Review AOS/26-27/1817: Needs human review: D0.7 QR DocNo AOS/26-27/18171 != printed AOS/26-27/1817. Possible alteration.",
+   "assignee_role": "ap"
+  }
+ ],
+ "wall_s": 23.66
+}

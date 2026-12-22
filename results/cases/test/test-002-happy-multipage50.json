@@ -1,0 +1,1480 @@
+{
+ "case_id": "test-002-happy-multipage50",
+ "split": "test",
+ "gt": {
+  "case_id": "test-002-happy-multipage50",
+  "split": "test",
+  "scenario": "happy-multipage50",
+  "template": "gst_tax",
+  "template_seen": true,
+  "format": "scan300",
+  "file": "test-002-happy-multipage50.pdf",
+  "file_type": "pdf",
+  "currency": "INR",
+  "vendor_id": "T02",
+  "sender_email": "accounts@vindhyasteelenterprise.co.in",
+  "defences": [],
+  "defects": [],
+  "hard_negative": false,
+  "expected": {
+   "decision": "APPROVED",
+   "doc_type": "invoice",
+   "rule_ids": [],
+   "autofills": [],
+   "corrections": [],
+   "vendor_request": [],
+   "children": [],
+   "payable": null
+  },
+  "fields": {
+   "document_type": "invoice",
+   "vendor_name": "Vindhya Steel Enterprises",
+   "vendor_tax_id": "29VNXCF6034V1ZX",
+   "invoice_number": "VSE-1630",
+   "invoice_date": "2026-12-16",
+   "due_date": null,
+   "payment_terms": "Net 15",
+   "po_number": "PO-50004",
+   "currency": "INR",
+   "billing_period": null,
+   "line_items": [
+    {
+     "item_code": "VSE-MS08-01",
+     "description": "MS plate 8 mm (per tonne) - lot 1",
+     "quantity": 4.0,
+     "unit_price": 54397,
+     "amount": 217588.0
+    },
+    {
+     "item_code": "VSE-CHN75-01",
+     "description": "MS channel 75x40 (per tonne) - lot 1",
+     "quantity": 10.0,
+     "unit_price": 67630,
+     "amount": 676300.0
+    },
+    {
+     "item_code": "VSE-ANG50-01",
+     "description": "MS angle 50x50x6 (per tonne) - lot 1",
+     "quantity": 5.0,
+     "unit_price": 51262,
+     "amount": 256310.0
+    },
+    {
+     "item_code": "VSE-TMT12-01",
+     "description": "TMT bar Fe500D 12 mm (per tonne) - lot 1",
+     "quantity": 3.0,
+     "unit_price": 64545,
+     "amount": 193635.0
+    },
+    {
+     "item_code": "VSE-MS08-02",
+     "description": "MS plate 8 mm (per tonne) - lot 2",
+     "quantity": 4.0,
+     "unit_price": 54397,
+     "amount": 217588.0
+    },
+    {
+     "item_code": "VSE-CHN75-02",
+     "description": "MS channel 75x40 (per tonne) - lot 2",
+     "quantity": 10.0,
+     "unit_price": 67630,
+     "amount": 676300.0
+    },
+    {
+     "item_code": "VSE-ANG50-02",
+     "description": "MS angle 50x50x6 (per tonne) - lot 2",
+     "quantity": 10.0,
+     "unit_price": 51262,
+     "amount": 512620.0
+    },
+    {
+     "item_code": "VSE-TMT12-02",
+     "description": "TMT bar Fe500D 12 mm (per tonne) - lot 2",
+     "quantity": 3.0,
+     "unit_price": 64545,
+     "amount": 193635.0
+    },
+    {
+     "item_code": "VSE-MS08-03",
+     "description": "MS plate 8 mm (per tonne) - lot 3",
+     "quantity": 5.0,
+     "unit_price": 54397,
+     "amount": 271985.0
+    },
+    {
+     "item_code": "VSE-CHN75-03",
+     "description": "MS channel 75x40 (per tonne) - lot 3",
+     "quantity": 3.0,
+     "unit_price": 67630,
+     "amount": 202890.0
+    },
+    {
+     "item_code": "VSE-ANG50-03",
+     "description": "MS angle 50x50x6 (per tonne) - lot 3",
+     "quantity": 5.0,
+     "unit_price": 51262,
+     "amount": 256310.0
+    },
+    {
+     "item_code": "VSE-TMT12-03",
+     "description": "TMT bar Fe500D 12 mm (per tonne) - lot 3",
+     "quantity": 2.0,
+     "unit_price": 64545,
+     "amount": 129090.0
+    },
+    {
+     "item_code": "VSE-MS08-04",
+     "description": "MS plate 8 mm (per tonne) - lot 4",
+     "quantity": 5.0,
+     "unit_price": 54397,
+     "amount": 271985.0
+    },
+    {
+     "item_code": "VSE-CHN75-04",
+     "description": "MS channel 75x40 (per tonne) - lot 4",
+     "quantity": 5.0,
+     "unit_price": 67630,
+     "amount": 338150.0
+    },
+    {
+     "item_code": "VSE-ANG50-04",
+     "description": "MS angle 50x50x6 (per tonne) - lot 4",
+     "quantity": 3.0,
+     "unit_price": 51262,
+     "amount": 153786.0
+    },
+    {
+     "item_code": "VSE-TMT12-04",
+     "description": "TMT bar Fe500D 12 mm (per tonne) - lot 4",
+     "quantity": 5.0,
+     "unit_price": 64545,
+     "amount": 322725.0
+    },
+    {
+     "item_code": "VSE-MS08-05",
+     "description": "MS plate 8 mm (per tonne) - lot 5",
+     "quantity": 5.0,
+     "unit_price": 54397,
+     "amount": 271985.0
+    },
+    {
+     "item_code": "VSE-CHN75-05",
+     "description": "MS channel 75x40 (per tonne) - lot 5",
+     "quantity": 10.0,
+     "unit_price": 67630,
+     "amount": 676300.0
+    },
+    {
+     "item_code": "VSE-ANG50-05",
+     "description": "MS angle 50x50x6 (per tonne) - lot 5",
+     "quantity": 2.0,
+     "unit_price": 51262,
+     "amount": 102524.0
+    },
+    {
+     "item_code": "VSE-TMT12-05",
+     "description": "TMT bar Fe500D 12 mm (per tonne) - lot 5",
+     "quantity": 10.0,
+     "unit_price": 64545,
+     "amount": 645450.0
+    },
+    {
+     "item_code": "VSE-MS08-06",
+     "description": "MS plate 8 mm (per tonne) - lot 6",
+     "quantity": 4.0,
+     "unit_price": 54397,
+     "amount": 217588.0
+    },
+    {
+     "item_code": "VSE-CHN75-06",
+     "description": "MS channel 75x40 (per tonne) - lot 6",
+     "quantity": 5.0,
+     "unit_price": 67630,
+     "amount": 338150.0
+    },
+    {
+     "item_code": "VSE-ANG50-06",
+     "description": "MS angle 50x50x6 (per tonne) - lot 6",
+     "quantity": 10.0,
+     "unit_price": 51262,
+     "amount": 512620.0
+    },
+    {
+     "item_code": "VSE-TMT12-06",
+     "description": "TMT bar Fe500D 12 mm (per tonne) - lot 6",
+     "quantity": 10.0,
+     "unit_price": 64545,
+     "amount": 645450.0
+    },
+    {
+     "item_code": "VSE-MS08-07",
+     "description": "MS plate 8 mm (per tonne) - lot 7",
+     "quantity": 2.0,
+     "unit_price": 54397,
+     "amount": 108794.0
+    },
+    {
+     "item_code": "VSE-CHN75-07",
+     "description": "MS channel 75x40 (per tonne) - lot 7",
+     "quantity": 3.0,
+     "unit_price": 67630,
+     "amount": 202890.0
+    },
+    {
+     "item_code": "VSE-ANG50-07",
+     "description": "MS angle 50x50x6 (per tonne) - lot 7",
+     "quantity": 2.0,
+     "unit_price": 51262,
+     "amount": 102524.0
+    },
+    {
+     "item_code": "VSE-TMT12-07",
+     "description": "TMT bar Fe500D 12 mm (per tonne) - lot 7",
+     "quantity": 3.0,
+     "unit_price": 64545,
+     "amount": 193635.0
+    },
+    {
+     "item_code": "VSE-MS08-08",
+     "description": "MS plate 8 mm (per tonne) - lot 8",
+     "quantity": 4.0,
+     "unit_price": 54397,
+     "amount": 217588.0
+    },
+    {
+     "item_code": "VSE-CHN75-08",
+     "description": "MS channel 75x40 (per tonne) - lot 8",
+     "quantity": 10.0,
+     "unit_price": 67630,
+     "amount": 676300.0
+    },
+    {
+     "item_code": "VSE-ANG50-08",
+     "description": "MS angle 50x50x6 (per tonne) - lot 8",
+     "quantity": 5.0,
+     "unit_price": 51262,
+     "amount": 256310.0
+    },
+    {
+     "item_code": "VSE-TMT12-08",
+     "description": "TMT bar Fe500D 12 mm (per tonne) - lot 8",
+     "quantity": 5.0,
+     "unit_price": 64545,
+     "amount": 322725.0
+    },
+    {
+     "item_code": "VSE-MS08-09",
+     "description": "MS plate 8 mm (per tonne) - lot 9",
+     "quantity": 3.0,
+     "unit_price": 54397,
+     "amount": 163191.0
+    },
+    {
+     "item_code": "VSE-CHN75-09",
+     "description": "MS channel 75x40 (per tonne) - lot 9",
+     "quantity": 10.0,
+     "unit_price": 67630,
+     "amount": 676300.0
+    },
+    {
+     "item_code": "VSE-ANG50-09",
+     "description": "MS angle 50x50x6 (per tonne) - lot 9",
+     "quantity": 5.0,
+     "unit_price": 51262,
+     "amount": 256310.0
+    },
+    {
+     "item_code": "VSE-TMT12-09",
+     "description": "TMT bar Fe500D 12 mm (per tonne) - lot 9",
+     "quantity": 10.0,
+     "unit_price": 64545,
+     "amount": 645450.0
+    },
+    {
+     "item_code": "VSE-MS08-10",
+     "description": "MS plate 8 mm (per tonne) - lot 10",
+     "quantity": 3.0,
+     "unit_price": 54397,
+     "amount": 163191.0
+    },
+    {
+     "item_code": "VSE-CHN75-10",
+     "description": "MS channel 75x40 (per tonne) - lot 10",
+     "quantity": 4.0,
+     "unit_price": 67630,
+     "amount": 270520.0
+    },
+    {
+     "item_code": "VSE-ANG50-10",
+     "description": "MS angle 50x50x6 (per tonne) - lot 10",
+     "quantity": 5.0,
+     "unit_price": 51262,
+     "amount": 256310.0
+    },
+    {
+     "item_code": "VSE-TMT12-10",
+     "description": "TMT bar Fe500D 12 mm (per tonne) - lot 10",
+     "quantity": 2.0,
+     "unit_price": 64545,
+     "amount": 129090.0
+    },
+    {
+     "item_code": "VSE-MS08-11",
+     "description": "MS plate 8 mm (per tonne) - lot 11",
+     "quantity": 4.0,
+     "unit_price": 54397,
+     "amount": 217588.0
+    },
+    {
+     "item_code": "VSE-CHN75-11",
+     "description": "MS channel 75x40 (per tonne) - lot 11",
+     "quantity": 10.0,
+     "unit_price": 67630,
+     "amount": 676300.0
+    },
+    {
+     "item_code": "VSE-ANG50-11",
+     "description": "MS angle 50x50x6 (per tonne) - lot 11",
+     "quantity": 3.0,
+     "unit_price": 51262,
+     "amount": 153786.0
+    },
+    {
+     "item_code": "VSE-TMT12-11",
+     "description": "TMT bar Fe500D 12 mm (per tonne) - lot 11",
+     "quantity": 5.0,
+     "unit_price": 64545,
+     "amount": 322725.0
+    },
+    {
+     "item_code": "VSE-MS08-12",
+     "description": "MS plate 8 mm (per tonne) - lot 12",
+     "quantity": 3.0,
+     "unit_price": 54397,
+     "amount": 163191.0
+    },
+    {
+     "item_code": "VSE-CHN75-12",
+     "description": "MS channel 75x40 (per tonne) - lot 12",
+     "quantity": 4.0,
+     "unit_price": 67630,
+     "amount": 270520.0
+    },
+    {
+     "item_code": "VSE-ANG50-12",
+     "description": "MS angle 50x50x6 (per tonne) - lot 12",
+     "quantity": 2.0,
+     "unit_price": 51262,
+     "amount": 102524.0
+    },
+    {
+     "item_code": "VSE-TMT12-12",
+     "description": "TMT bar Fe500D 12 mm (per tonne) - lot 12",
+     "quantity": 3.0,
+     "unit_price": 64545,
+     "amount": 193635.0
+    },
+    {
+     "item_code": "VSE-MS08-13",
+     "description": "MS plate 8 mm (per tonne) - lot 13",
+     "quantity": 3.0,
+     "unit_price": 54397,
+     "amount": 163191.0
+    },
+    {
+     "item_code": "VSE-CHN75-13",
+     "description": "MS channel 75x40 (per tonne) - lot 13",
+     "quantity": 2.0,
+     "unit_price": 67630,
+     "amount": 135260.0
+    },
+    {
+     "item_code": "VSE-ANG50-13",
+     "description": "MS angle 50x50x6 (per tonne) - lot 13",
+     "quantity": 3.0,
+     "unit_price": 51262,
+     "amount": 153786.0
+    },
+    {
+     "item_code": "VSE-TMT12-13",
+     "description": "TMT bar Fe500D 12 mm (per tonne) - lot 13",
+     "quantity": 5.0,
+     "unit_price": 64545,
+     "amount": 322725.0
+    }
+   ],
+   "extra_charges": [],
+   "subtotal": 15817323.0,
+   "tax_rate": 5.0,
+   "tax_amount": 790866.15,
+   "total": 16608189.15,
+   "amount_in_words": "Rupees One Crore Sixty-Six Lakh Eight Thousand One Hundred Eighty-Nine and Fifteen Paise Only",
+   "prices_include_tax": false,
+   "bank": {
+    "account_holder": "Vindhya Steel Enterprises",
+    "account_number": "79095596738659",
+    "ifsc": "CNRB0669503",
+    "swift": "CNRBINBB",
+    "bank_name": "Canara Bank"
+   }
+  },
+  "truth": {
+   "subtotal": 15817323.0,
+   "tax_amount": 790866.15,
+   "total": 16608189.15,
+   "vendor_id": "T02",
+   "po_id": "PO-50004",
+   "invoice_number": "VSE-1630"
+  },
+  "preconditions": [],
+  "damage": {},
+  "note": "multipage50",
+  "extra": {},
+  "original": null
+ },
+ "ok": true,
+ "decision": "APPROVED",
+ "reason": "All checks passed: duplicates (D1), bank (D2), 3-way match (D3) and data quality (D4). Work completed automatically: D4.1, D4.6. Signals noted (not blocking): D2.6 amount z-score 29.3 vs vendor history.",
+ "kind": "STRAIGHT_THROUGH",
+ "rules": [
+  {
+   "rule_id": "D2.6",
+   "defence": "D2",
+   "name": "Behaviour",
+   "passed": false,
+   "severity": "signal",
+   "message": "amount z-score 29.3 vs vendor history.",
+   "evidence": {
+    "z_score": 29.3,
+    "history": 12,
+    "signals": [
+     "amount z-score 29.3 vs vendor history"
+    ],
+    "verified_change": false
+   },
+   "weight": 0.15,
+   "na": false
+  }
+ ],
+ "ext": {
+  "document_type": "invoice",
+  "vendor_name": "Vindhya Steel Enterprises",
+  "vendor_tax_id": "29VNXCF6034V1ZX",
+  "vendor_address": "96, Bommasandra Industrial Area, Hubballi 720894, Karnataka",
+  "invoice_number": "VSE-1630",
+  "invoice_date": "2026-12-16",
+  "due_date": "2026-12-31",
+  "payment_terms": "Net 15",
+  "po_number": "PO-50004",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "VSE-MS08-01",
+    "description": "MS plate 8 mm (per tonne) - lot 1",
+    "quantity": 4.0,
+    "unit_price": 54397.0,
+    "amount": 217588.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "VSE-CHN75-01",
+    "description": "MS channel 75x40 (per tonne) - lot 1",
+    "quantity": 10.0,
+    "unit_price": 67630.0,
+    "amount": 676300.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "VSE-ANG50-01",
+    "description": "MS angle 50x50x6 (per tonne) - lot 1",
+    "quantity": 5.0,
+    "unit_price": 51262.0,
+    "amount": 256310.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "VSE-TMT12-01",
+    "description": "TMT bar Fe500D 12 mm (per tonne) - lot 1",
+    "quantity": 3.0,
+    "unit_price": 64545.0,
+    "amount": 193635.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "VSE-MS08-02",
+    "description": "MS plate 8 mm (per tonne) - lot 2",
+    "quantity": 4.0,
+    "unit_price": 54397.0,
+    "amount": 217588.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "VSE-CHN75-02",
+    "description": "MS channel 75x40 (per tonne) - lot 2",
+    "quantity": 10.0,
+    "unit_price": 67630.0,
+    "amount": 676300.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "VSE-ANG50-02",
+    "description": "MS angle 50x50x6 (per tonne) - lot 2",
+    "quantity": 10.0,
+    "unit_price": 51262.0,
+    "amount": 512620.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "VSE-TMT12-02",
+    "description": "TMT bar Fe500D 12 mm (per tonne) - lot 2",
+    "quantity": 3.0,
+    "unit_price": 64545.0,
+    "amount": 193635.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "VSE-MS08-03",
+    "description": "MS plate 8 mm (per tonne) - lot 3",
+    "quantity": 5.0,
+    "unit_price": 54397.0,
+    "amount": 271985.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "VSE-CHN75-03",
+    "description": "MS channel 75x40 (per tonne) - lot 3",
+    "quantity": 3.0,
+    "unit_price": 67630.0,
+    "amount": 202890.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "VSE-ANG50-03",
+    "description": "MS angle 50x50x6 (per tonne) - lot 3",
+    "quantity": 5.0,
+    "unit_price": 51262.0,
+    "amount": 256310.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "VSE-TMT12-03",
+    "description": "TMT bar Fe500D 12 mm (per tonne) - lot 3",
+    "quantity": 2.0,
+    "unit_price": 64545.0,
+    "amount": 129090.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "VSE-MS08-04",
+    "description": "MS plate 8 mm (per tonne) - lot 4",
+    "quantity": 5.0,
+    "unit_price": 54397.0,
+    "amount": 271985.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "VSE-CHN75-04",
+    "description": "MS channel 75x40 (per tonne) - lot 4",
+    "quantity": 5.0,
+    "unit_price": 67630.0,
+    "amount": 338150.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "VSE-ANG50-04",
+    "description": "MS angle 50x50x6 (per tonne) - lot 4",
+    "quantity": 3.0,
+    "unit_price": 51262.0,
+    "amount": 153786.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "VSE-TMT12-04",
+    "description": "TMT bar Fe500D 12 mm (per tonne) - lot 4",
+    "quantity": 5.0,
+    "unit_price": 64545.0,
+    "amount": 322725.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "VSE-MS08-05",
+    "description": "MS plate 8 mm (per tonne) - lot 5",
+    "quantity": 5.0,
+    "unit_price": 54397.0,
+    "amount": 271985.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "VSE-CHN75-05",
+    "description": "MS channel 75x40 (per tonne) - lot 5",
+    "quantity": 10.0,
+    "unit_price": 67630.0,
+    "amount": 676300.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "VSE-ANG50-05",
+    "description": "MS angle 50x50x6 (per tonne) - lot 5",
+    "quantity": 2.0,
+    "unit_price": 51262.0,
+    "amount": 102524.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "VSE-TMT12-05",
+    "description": "TMT bar Fe500D 12 mm (per tonne) - lot 5",
+    "quantity": 10.0,
+    "unit_price": 64545.0,
+    "amount": 645450.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "VSE-MS08-06",
+    "description": "MS plate 8 mm (per tonne) - lot 6",
+    "quantity": 4.0,
+    "unit_price": 54397.0,
+    "amount": 217588.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "VSE-CHN75-06",
+    "description": "MS channel 75x40 (per tonne) - lot 6",
+    "quantity": 5.0,
+    "unit_price": 67630.0,
+    "amount": 338150.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "VSE-ANG50-06",
+    "description": "MS angle 50x50x6 (per tonne) - lot 6",
+    "quantity": 10.0,
+    "unit_price": 51262.0,
+    "amount": 512620.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "VSE-TMT12-06",
+    "description": "TMT bar Fe500D 12 mm (per tonne) - lot 6",
+    "quantity": 10.0,
+    "unit_price": 64545.0,
+    "amount": 645450.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "VSE-MS08-07",
+    "description": "MS plate 8 mm (per tonne) - lot 7",
+    "quantity": 2.0,
+    "unit_price": 54397.0,
+    "amount": 108794.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "VSE-CHN75-07",
+    "description": "MS channel 75x40 (per tonne) - lot 7",
+    "quantity": 3.0,
+    "unit_price": 67630.0,
+    "amount": 202890.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "VSE-ANG50-07",
+    "description": "MS angle 50x50x6 (per tonne) - lot 7",
+    "quantity": 2.0,
+    "unit_price": 51262.0,
+    "amount": 102524.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "VSE-TMT12-07",
+    "description": "TMT bar Fe500D 12 mm (per tonne) - lot 7",
+    "quantity": 3.0,
+    "unit_price": 64545.0,
+    "amount": 193635.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "VSE-MS08-08",
+    "description": "MS plate 8 mm (per tonne) - lot 8",
+    "quantity": 4.0,
+    "unit_price": 54397.0,
+    "amount": 217588.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "VSE-CHN75-08",
+    "description": "MS channel 75x40 (per tonne) - lot 8",
+    "quantity": 10.0,
+    "unit_price": 67630.0,
+    "amount": 676300.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "VSE-ANG50-08",
+    "description": "MS angle 50x50x6 (per tonne) - lot 8",
+    "quantity": 5.0,
+    "unit_price": 51262.0,
+    "amount": 256310.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "VSE-TMT12-08",
+    "description": "TMT bar Fe500D 12 mm (per tonne) - lot 8",
+    "quantity": 5.0,
+    "unit_price": 64545.0,
+    "amount": 322725.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "VSE-MS08-09",
+    "description": "MS plate 8 mm (per tonne) - lot 9",
+    "quantity": 3.0,
+    "unit_price": 54397.0,
+    "amount": 163191.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "VSE-CHN75-09",
+    "description": "MS channel 75x40 (per tonne) - lot 9",
+    "quantity": 10.0,
+    "unit_price": 67630.0,
+    "amount": 676300.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "VSE-ANG50-09",
+    "description": "MS angle 50x50x6 (per tonne) - lot 9",
+    "quantity": 5.0,
+    "unit_price": 51262.0,
+    "amount": 256310.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "VSE-TMT12-09",
+    "description": "TMT bar Fe500D 12 mm (per tonne) - lot 9",
+    "quantity": 10.0,
+    "unit_price": 64545.0,
+    "amount": 645450.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "VSE-MS08-10",
+    "description": "MS plate 8 mm (per tonne) - lot 10",
+    "quantity": 3.0,
+    "unit_price": 54397.0,
+    "amount": 163191.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "VSE-CHN75-10",
+    "description": "MS channel 75x40 (per tonne) - lot 10",
+    "quantity": 4.0,
+    "unit_price": 67630.0,
+    "amount": 270520.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "VSE-ANG50-10",
+    "description": "MS angle 50x50x6 (per tonne) - lot 10",
+    "quantity": 5.0,
+    "unit_price": 51262.0,
+    "amount": 256310.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "VSE-TMT12-10",
+    "description": "TMT bar Fe500D 12 mm (per tonne) - lot 10",
+    "quantity": 2.0,
+    "unit_price": 64545.0,
+    "amount": 129090.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "VSE-MS08-11",
+    "description": "MS plate 8 mm (per tonne) - lot 11",
+    "quantity": 4.0,
+    "unit_price": 54397.0,
+    "amount": 217588.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "VSE-CHN75-11",
+    "description": "MS channel 75x40 (per tonne) - lot 11",
+    "quantity": 10.0,
+    "unit_price": 67630.0,
+    "amount": 676300.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "VSE-ANG50-11",
+    "description": "MS angle 50x50x6 (per tonne) - lot 11",
+    "quantity": 3.0,
+    "unit_price": 51262.0,
+    "amount": 153786.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "VSE-TMT12-11",
+    "description": "TMT bar Fe500D 12 mm (per tonne) - lot 11",
+    "quantity": 5.0,
+    "unit_price": 64545.0,
+    "amount": 322725.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "VSE-MS08-12",
+    "description": "MS plate 8 mm (per tonne) - lot 12",
+    "quantity": 3.0,
+    "unit_price": 54397.0,
+    "amount": 163191.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "VSE-CHN75-12",
+    "description": "MS channel 75x40 (per tonne) - lot 12",
+    "quantity": 4.0,
+    "unit_price": 67630.0,
+    "amount": 270520.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "VSE-ANG50-12",
+    "description": "MS angle 50x50x6 (per tonne) - lot 12",
+    "quantity": 2.0,
+    "unit_price": 51262.0,
+    "amount": 102524.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "VSE-TMT12-12",
+    "description": "TMT bar Fe500D 12 mm (per tonne) - lot 12",
+    "quantity": 3.0,
+    "unit_price": 64545.0,
+    "amount": 193635.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "VSE-MS08-13",
+    "description": "MS plate 8 mm (per tonne) - lot 13",
+    "quantity": 3.0,
+    "unit_price": 54397.0,
+    "amount": 163191.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "VSE-CHN75-13",
+    "description": "MS channel 75x40 (per tonne) - lot 13",
+    "quantity": 2.0,
+    "unit_price": 67630.0,
+    "amount": 135260.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "VSE-ANG50-13",
+    "description": "MS angle 50x50x6 (per tonne) - lot 13",
+    "quantity": 3.0,
+    "unit_price": 51262.0,
+    "amount": 153786.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "VSE-TMT12-13",
+    "description": "TMT bar Fe500D 12 mm (per tonne) - lot 13",
+    "quantity": 5.0,
+    "unit_price": 64545.0,
+    "amount": 322725.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 15817323.0,
+  "tax_rate": null,
+  "tax_amount": 790866.15,
+  "tax_breakdown": [],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 16608189.15,
+  "amount_in_words": "Rupees One Crore Sixty-Six Lakh EightThousand One Hundred Eighty-Nine andl Fifteen Paise Only",
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Vindhya Steel Enterprises",
+   "account_number": "79095596738659",
+   "ifsc": "CNRB0669503",
+   "swift": "CNRBINBB",
+   "bank_name": "Canara Bank"
+  },
+  "confidence": {
+   "vendor_name": 0.99,
+   "invoice_number": 0.99,
+   "invoice_date": 0.99,
+   "po_number": 0.99,
+   "line_items": 0.0,
+   "total": 0.99,
+   "bank": 0.99
+  }
+ },
+ "ext_read": {
+  "document_type": "invoice",
+  "vendor_name": "Vindhya Steel Enterprises",
+  "vendor_tax_id": "29VNXCF6034V1ZX",
+  "vendor_address": "96, Bommasandra Industrial Area, Hubballi 720894, Karnataka",
+  "invoice_number": "VSE-1630",
+  "invoice_date": "2026-12-16",
+  "due_date": null,
+  "payment_terms": "Net 15",
+  "po_number": "PO-50004",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "VSE-MS08-01",
+    "description": "MS plate 8 mm (per tonne) - lot 1",
+    "quantity": 4.0,
+    "unit_price": 54397.0,
+    "amount": 217588.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "VSE-CHN75-01",
+    "description": "MS channel 75x40 (per tonne) - lot 1",
+    "quantity": 10.0,
+    "unit_price": 67630.0,
+    "amount": 676300.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "VSE-ANG50-01",
+    "description": "MS angle 50x50x6 (per tonne) - lot 1",
+    "quantity": 5.0,
+    "unit_price": 51262.0,
+    "amount": 256310.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "VSE-TMT12-01",
+    "description": "TMT bar Fe500D 12 mm (per tonne) - lot 1",
+    "quantity": 3.0,
+    "unit_price": 64545.0,
+    "amount": 193635.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "VSE-MS08-02",
+    "description": "MS plate 8 mm (per tonne) - lot 2",
+    "quantity": 4.0,
+    "unit_price": 54397.0,
+    "amount": 217588.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "VSE-CHN75-02",
+    "description": "MS channel 75x40 (per tonne) - lot 2",
+    "quantity": 10.0,
+    "unit_price": 67630.0,
+    "amount": 676300.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "VSE-ANG50-02",
+    "description": "MS angle 50x50x6 (per tonne) - lot 2",
+    "quantity": 10.0,
+    "unit_price": 51262.0,
+    "amount": 512620.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "VSE-TMT12-02",
+    "description": "TMT bar Fe500D 12 mm (per tonne) - lot 2",
+    "quantity": 3.0,
+    "unit_price": 64545.0,
+    "amount": 193635.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "VSE-MS08-03",
+    "description": "MS plate 8 mm (per tonne) - lot 3",
+    "quantity": 5.0,
+    "unit_price": 54397.0,
+    "amount": 271985.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "VSE-CHN75-03",
+    "description": "MS channel 75x40 (per tonne) - lot 3",
+    "quantity": 3.0,
+    "unit_price": 67630.0,
+    "amount": 202890.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "VSE-ANG50-03",
+    "description": "MS angle 50x50x6 (per tonne) - lot 3",
+    "quantity": 5.0,
+    "unit_price": 51262.0,
+    "amount": 256310.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "VSE-TMT12-03",
+    "description": "TMT bar Fe500D 12 mm (per tonne) - lot 3",
+    "quantity": 2.0,
+    "unit_price": 64545.0,
+    "amount": 129090.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "VSE-MS08-04",
+    "description": "MS plate 8 mm (per tonne) - lot 4",
+    "quantity": 5.0,
+    "unit_price": 54397.0,
+    "amount": 271985.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "VSE-CHN75-04",
+    "description": "MS channel 75x40 (per tonne) - lot 4",
+    "quantity": 5.0,
+    "unit_price": 67630.0,
+    "amount": 338150.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "VSE-ANG50-04",
+    "description": "MS angle 50x50x6 (per tonne) - lot 4",
+    "quantity": 3.0,
+    "unit_price": 51262.0,
+    "amount": 153786.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "VSE-TMT12-04",
+    "description": "TMT bar Fe500D 12 mm (per tonne) - lot 4",
+    "quantity": 5.0,
+    "unit_price": 64545.0,
+    "amount": 322725.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "VSE-MS08-05",
+    "description": "MS plate 8 mm (per tonne) - lot 5",
+    "quantity": 5.0,
+    "unit_price": 54397.0,
+    "amount": 271985.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "VSE-CHN75-05",
+    "description": "MS channel 75x40 (per tonne) - lot 5",
+    "quantity": 10.0,
+    "unit_price": 67630.0,
+    "amount": 676300.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "VSE-ANG50-05",
+    "description": "MS angle 50x50x6 (per tonne) - lot 5",
+    "quantity": 2.0,
+    "unit_price": 51262.0,
+    "amount": 102524.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "VSE-TMT12-05",
+    "description": "TMT bar Fe500D 12 mm (per tonne) - lot 5",
+    "quantity": 10.0,
+    "unit_price": 64545.0,
+    "amount": 645450.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "VSE-MS08-06",
+    "description": "MS plate 8 mm (per tonne) - lot 6",
+    "quantity": 4.0,
+    "unit_price": 54397.0,
+    "amount": 217588.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "VSE-CHN75-06",
+    "description": "MS channel 75x40 (per tonne) - lot 6",
+    "quantity": 5.0,
+    "unit_price": 67630.0,
+    "amount": 338150.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "VSE-ANG50-06",
+    "description": "MS angle 50x50x6 (per tonne) - lot 6",
+    "quantity": 10.0,
+    "unit_price": 51262.0,
+    "amount": 512620.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "VSE-TMT12-06",
+    "description": "TMT bar Fe500D 12 mm (per tonne) - lot 6",
+    "quantity": 10.0,
+    "unit_price": 64545.0,
+    "amount": 645450.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "VSE-MS08-07",
+    "description": "MS plate 8 mm (per tonne) - lot 7",
+    "quantity": 2.0,
+    "unit_price": 54397.0,
+    "amount": 108794.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "VSE-CHN75-07",
+    "description": "MS channel 75x40 (per tonne) - lot 7",
+    "quantity": 3.0,
+    "unit_price": 67630.0,
+    "amount": 202890.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "VSE-ANG50-07",
+    "description": "MS angle 50x50x6 (per tonne) - lot 7",
+    "quantity": 2.0,
+    "unit_price": 51262.0,
+    "amount": 102524.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "VSE-TMT12-07",
+    "description": "TMT bar Fe500D 12 mm (per tonne) - lot 7",
+    "quantity": 3.0,
+    "unit_price": 64545.0,
+    "amount": 193635.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "VSE-MS08-08",
+    "description": "MS plate 8 mm (per tonne) - lot 8",
+    "quantity": 4.0,
+    "unit_price": 54397.0,
+    "amount": 217588.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "VSE-CHN75-08",
+    "description": "MS channel 75x40 (per tonne) - lot 8",
+    "quantity": 10.0,
+    "unit_price": 67630.0,
+    "amount": 676300.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "VSE-ANG50-08",
+    "description": "MS angle 50x50x6 (per tonne) - lot 8",
+    "quantity": 5.0,
+    "unit_price": 51262.0,
+    "amount": 256310.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "VSE-TMT12-08",
+    "description": "TMT bar Fe500D 12 mm (per tonne) - lot 8",
+    "quantity": 5.0,
+    "unit_price": 64545.0,
+    "amount": 322725.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "VSE-MS08-09",
+    "description": "MS plate 8 mm (per tonne) - lot 9",
+    "quantity": 3.0,
+    "unit_price": 54397.0,
+    "amount": 163191.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "VSE-CHN75-09",
+    "description": "MS channel 75x40 (per tonne) - lot 9",
+    "quantity": 10.0,
+    "unit_price": 67630.0,
+    "amount": 676300.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "VSE-ANG50-09",
+    "description": "MS angle 50x50x6 (per tonne) - lot 9",
+    "quantity": 5.0,
+    "unit_price": 51262.0,
+    "amount": 256310.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "VSE-TMT12-09",
+    "description": "TMT bar Fe500D 12 mm (per tonne) - lot 9",
+    "quantity": 10.0,
+    "unit_price": 64545.0,
+    "amount": 645450.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "VSE-MS08-10",
+    "description": "MS plate 8 mm (per tonne) - lot 10",
+    "quantity": 3.0,
+    "unit_price": 54397.0,
+    "amount": 163191.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "VSE-CHN75-10",
+    "description": "MS channel 75x40 (per tonne) - lot 10",
+    "quantity": 4.0,
+    "unit_price": 67630.0,
+    "amount": 270520.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "VSE-ANG50-10",
+    "description": "MS angle 50x50x6 (per tonne) - lot 10",
+    "quantity": 5.0,
+    "unit_price": 51262.0,
+    "amount": 256310.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "VSE-TMT12-10",
+    "description": "TMT bar Fe500D 12 mm (per tonne) - lot 10",
+    "quantity": 2.0,
+    "unit_price": 64545.0,
+    "amount": 129090.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "VSE-MS08-11",
+    "description": "MS plate 8 mm (per tonne) - lot 11",
+    "quantity": 4.0,
+    "unit_price": 54397.0,
+    "amount": 217588.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "VSE-CHN75-11",
+    "description": "MS channel 75x40 (per tonne) - lot 11",
+    "quantity": 10.0,
+    "unit_price": 67630.0,
+    "amount": 676300.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "VSE-ANG50-11",
+    "description": "MS angle 50x50x6 (per tonne) - lot 11",
+    "quantity": 3.0,
+    "unit_price": 51262.0,
+    "amount": 153786.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "VSE-TMT12-11",
+    "description": "TMT bar Fe500D 12 mm (per tonne) - lot 11",
+    "quantity": 5.0,
+    "unit_price": 64545.0,
+    "amount": 322725.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "VSE-MS08-12",
+    "description": "MS plate 8 mm (per tonne) - lot 12",
+    "quantity": 3.0,
+    "unit_price": 54397.0,
+    "amount": 163191.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "VSE-CHN75-12",
+    "description": "MS channel 75x40 (per tonne) - lot 12",
+    "quantity": 4.0,
+    "unit_price": 67630.0,
+    "amount": 270520.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "VSE-ANG50-12",
+    "description": "MS angle 50x50x6 (per tonne) - lot 12",
+    "quantity": 2.0,
+    "unit_price": 51262.0,
+    "amount": 102524.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "VSE-TMT12-12",
+    "description": "TMT bar Fe500D 12 mm (per tonne) - lot 12",
+    "quantity": 3.0,
+    "unit_price": 64545.0,
+    "amount": 193635.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "VSE-MS08-13",
+    "description": "MS plate 8 mm (per tonne) - lot 13",
+    "quantity": 3.0,
+    "unit_price": 54397.0,
+    "amount": 163191.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "VSE-CHN75-13",
+    "description": "MS channel 75x40 (per tonne) - lot 13",
+    "quantity": 2.0,
+    "unit_price": 67630.0,
+    "amount": 135260.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "VSE-ANG50-13",
+    "description": "MS angle 50x50x6 (per tonne) - lot 13",
+    "quantity": 3.0,
+    "unit_price": 51262.0,
+    "amount": 153786.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "VSE-TMT12-13",
+    "description": "TMT bar Fe500D 12 mm (per tonne) - lot 13",
+    "quantity": 5.0,
+    "unit_price": 64545.0,
+    "amount": 322725.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 15817323.0,
+  "tax_rate": null,
+  "tax_amount": 790866.15,
+  "tax_breakdown": [],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 16608189.15,
+  "amount_in_words": "Rupees One Crore Sixty-Six Lakh EightThousand One Hundred Eighty-Nine andl Fifteen Paise Only",
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Vindhya Steel Enterprises",
+   "account_number": "79095596738659",
+   "ifsc": "CNRB0669503",
+   "swift": "CNRBINBB",
+   "bank_name": "Canara Bank"
+  },
+  "confidence": {
+   "vendor_name": 0.99,
+   "invoice_number": 0.99,
+   "invoice_date": 0.99,
+   "po_number": 0.99,
+   "line_items": 0.0,
+   "total": 0.99,
+   "bank": 0.99
+  }
+ },
+ "fills": [
+  {
+   "field": "due_date",
+   "value": "2026-12-31",
+   "source": "terms",
+   "how": "invoice date + 'Net 15'"
+  }
+ ],
+ "corrections": [],
+ "missing": [],
+ "timings": {
+  "intake": 0.9,
+  "read": 45530.9,
+  "extract": 46002.9,
+  "verify": 120.2,
+  "match": 7.7,
+  "D0": 1.1,
+  "D1": 6.0,
+  "D2": 2.2,
+  "D3": 1.7,
+  "D4": 0.9,
+  "decide": 0.9,
+  "resolve": 77.0,
+  "total": 91815.9,
+  "complete": 91815.9
+ },
+ "cost_usd": 0.0036763000000000004,
+ "cached": false,
+ "readers": {
+  "ocr": {
+   "ok": true,
+   "model": "groq:openai/gpt-oss-120b",
+   "ms": 45997,
+   "cached": false,
+   "error": null,
+   "tried": [
+    {
+     "model": "groq:openai/gpt-oss-120b",
+     "ok": true,
+     "ms": 45997,
+     "cached": false,
+     "error": null
+    }
+   ],
+   "engine": "doctr"
+  },
+  "vision": {
+   "ok": true,
+   "model": "gemini:gemini-3.1-flash-lite",
+   "ms": 17421,
+   "cached": false,
+   "error": null,
+   "tried": [
+    {
+     "model": "gemini:gemini-3.5-flash",
+     "ok": false,
+     "ms": 15060,
+     "cached": false,
+     "error": "Quota: InstructorRetryException: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate"
+    },
+    {
+     "model": "gemini:gemini-3.1-flash-lite",
+     "ok": true,
+     "ms": 17421,
+     "cached": false,
+     "error": null
+    }
+   ],
+   "engine": null
+  }
+ },
+ "quality": {
+  "kind": "scan",
+  "rotation": 0,
+  "skew": -0.4,
+  "perspective": false,
+  "blur": 1285.8,
+  "usable": true,
+  "pages": 3,
+  "ocr_engine": "doctr",
+  "ocr_conf": 0.98
+ },
+ "vendor_id": "T02",
+ "po_id": "PO-50004",
+ "po_source": "invoice",
+ "internal_ref": null,
+ "payable": 16608189.15,
+ "children": null,
+ "audit": [
+  {
+   "event": "intake",
+   "data": "{\"filename\": \"test-002-happy-multipage50.pdf\", \"sha256\": \"25bc0905f03fe8cb4d16b6df58e1049344d0d89482ef9955a5633b860519b2ad\", \"sender\": \"accounts@vindhyasteelenterprise.co.in\", \"bytes\": 2199196}"
+  },
+  {
+   "event": "decision",
+   "data": "{\"decision\": \"APPROVED\", \"reason\": \"All checks passed: duplicates (D1), bank (D2), 3-way match (D3) and data quality (D4). Work completed automatically: D4.1, D4.6. Signals noted (not blocking): D2.6 amount z-score 29.3 vs vendor history.\", \"failed\": [\"D2.6\"]}"
+  },
+  {
+   "event": "resolved",
+   "data": "{\"decision\": \"APPROVED\", \"payments\": [\"PAY-00001\"], \"notifications\": [], \"tasks\": []}"
+  }
+ ],
+ "notifications": [],
+ "tasks": [],
+ "wall_s": 91.82
+}

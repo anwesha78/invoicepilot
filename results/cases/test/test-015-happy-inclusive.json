@@ -1,0 +1,388 @@
+{
+ "case_id": "test-015-happy-inclusive",
+ "split": "test",
+ "gt": {
+  "case_id": "test-015-happy-inclusive",
+  "split": "test",
+  "scenario": "happy-inclusive",
+  "template": "letterhead",
+  "template_seen": false,
+  "format": "scan300",
+  "file": "test-015-happy-inclusive.pdf",
+  "file_type": "pdf",
+  "currency": "EUR",
+  "vendor_id": "TX1",
+  "sender_email": "accounts@harzfeldmaschinenbaugm.de",
+  "defences": [],
+  "defects": [],
+  "hard_negative": false,
+  "expected": {
+   "decision": "APPROVED",
+   "doc_type": "invoice",
+   "rule_ids": [],
+   "autofills": [],
+   "corrections": [],
+   "vendor_request": [],
+   "children": [],
+   "payable": null
+  },
+  "fields": {
+   "document_type": "invoice",
+   "vendor_name": "Harzfeld Maschinenbau GmbH",
+   "vendor_tax_id": "DE543099984",
+   "invoice_number": "HM1624",
+   "invoice_date": "2026-12-18",
+   "due_date": null,
+   "payment_terms": "Net 45",
+   "po_number": "PO-50030",
+   "currency": "EUR",
+   "billing_period": null,
+   "line_items": [
+    {
+     "item_code": "HM-LG40",
+     "description": "Linear guide rail 40 mm x 1 m",
+     "quantity": 4.0,
+     "unit_price": 464.36,
+     "amount": 1857.44
+    },
+    {
+     "item_code": "HM-SB2210",
+     "description": "Spindle bearing assembly SB-2210",
+     "quantity": 5.0,
+     "unit_price": 2185.89,
+     "amount": 10929.45
+    },
+    {
+     "item_code": "HM-CPL3",
+     "description": "Flexible coupling size 3",
+     "quantity": 10.0,
+     "unit_price": 143.2,
+     "amount": 1432.0
+    }
+   ],
+   "extra_charges": [],
+   "subtotal": null,
+   "tax_rate": 19.0,
+   "tax_amount": 2270.24,
+   "total": 14218.89,
+   "amount_in_words": null,
+   "prices_include_tax": true,
+   "bank": {
+    "account_holder": "Harzfeld Maschinenbau GmbH",
+    "account_number": "DE26140965451455414554",
+    "ifsc": null,
+    "swift": "COBADEFFXXX",
+    "bank_name": "Commerzbank AG"
+   }
+  },
+  "truth": {
+   "subtotal": 11948.65,
+   "tax_amount": 2270.24,
+   "total": 14218.89,
+   "vendor_id": "TX1",
+   "po_id": "PO-50030",
+   "invoice_number": "HM1624"
+  },
+  "preconditions": [],
+  "damage": {},
+  "note": "inclusive",
+  "extra": {},
+  "original": null
+ },
+ "ok": true,
+ "decision": "HOLD",
+ "reason": "Needs human review: D4.3 1 value(s) not found on the page: line_items.0.quantity.",
+ "kind": "HUMAN_REVIEW",
+ "rules": [
+  {
+   "rule_id": "D1.6",
+   "defence": "D1",
+   "name": "Cross-vendor",
+   "passed": false,
+   "severity": "signal",
+   "message": "Vendor record TX1 duplicates TX1D (Harzfeld Maschinenbau GmbH (Unit 2)): same tax ID / bank account. (invoices are de-duplicated across both records)",
+   "evidence": {
+    "duplicate_record": "TX1",
+    "original_record": "TX1D"
+   },
+   "weight": 0.1,
+   "na": false
+  },
+  {
+   "rule_id": "D4.3",
+   "defence": "D4",
+   "name": "Grounding",
+   "passed": false,
+   "severity": "hold",
+   "message": "1 value(s) not found on the page: line_items.0.quantity.",
+   "evidence": {
+    "ungrounded": [
+     "line_items.0.quantity"
+    ]
+   },
+   "weight": 0.0,
+   "na": false
+  }
+ ],
+ "ext": {
+  "document_type": "invoice",
+  "vendor_name": "Harzfeld Maschinenbau GmbH",
+  "vendor_tax_id": "DE543099984",
+  "vendor_address": "27Commercel Drive, Bremen",
+  "invoice_number": "HM1624",
+  "invoice_date": "2026-12-18",
+  "due_date": "2027-02-01",
+  "payment_terms": "Net45",
+  "po_number": "PO-50030",
+  "currency": "EUR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "HM-LG40",
+    "description": "Linear guide rail 40 mm x 1 m",
+    "quantity": 4.0,
+    "unit_price": 464.36,
+    "amount": 1857.44,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "HM-SB2210",
+    "description": "Spindle bearing assembly SB-2210",
+    "quantity": 5.0,
+    "unit_price": 2185.89,
+    "amount": 10929.45,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "HM-CPL3",
+    "description": "Flexible coupling size 3",
+    "quantity": 10.0,
+    "unit_price": 143.2,
+    "amount": 1432.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 14218.89,
+  "tax_rate": 19.0,
+  "tax_amount": 2270.24,
+  "tax_breakdown": [
+   {
+    "rate": 19.0,
+    "taxable": null,
+    "tax": 2270.24
+   }
+  ],
+  "prices_include_tax": true,
+  "discount": null,
+  "total": 14218.89,
+  "amount_in_words": null,
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Harzfeld Maschinenbau GmbH",
+   "account_number": "DE26140965451455414554",
+   "ifsc": null,
+   "swift": "COBADEFFXXX",
+   "bank_name": "Commerzbank. AG"
+  },
+  "confidence": {
+   "vendor_name": 0.99,
+   "invoice_number": 0.99,
+   "invoice_date": 0.99,
+   "po_number": 0.99,
+   "line_items": 0.98,
+   "total": 0.99,
+   "bank": 0.99
+  }
+ },
+ "ext_read": {
+  "document_type": "invoice",
+  "vendor_name": "Harzfeld Maschinenbau GmbH",
+  "vendor_tax_id": "DE543099984",
+  "vendor_address": "27Commercel Drive, Bremen",
+  "invoice_number": "HM1624",
+  "invoice_date": "2026-12-18",
+  "due_date": null,
+  "payment_terms": "Net45",
+  "po_number": "PO-50030",
+  "currency": "EUR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "HM-LG40",
+    "description": "Linear guide rail 40 mm x 1 m",
+    "quantity": 4.0,
+    "unit_price": 464.36,
+    "amount": 1857.44,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "HM-SB2210",
+    "description": "Spindle bearing assembly SB-2210",
+    "quantity": 5.0,
+    "unit_price": 2185.89,
+    "amount": 10929.45,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "HM-CPL3",
+    "description": "Flexible coupling size 3",
+    "quantity": 10.0,
+    "unit_price": 143.2,
+    "amount": 1432.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 14218.89,
+  "tax_rate": 19.0,
+  "tax_amount": 2270.24,
+  "tax_breakdown": [
+   {
+    "rate": 19.0,
+    "taxable": null,
+    "tax": 2270.24
+   }
+  ],
+  "prices_include_tax": true,
+  "discount": null,
+  "total": 14218.89,
+  "amount_in_words": null,
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Harzfeld Maschinenbau GmbH",
+   "account_number": "DE26140965451455414554",
+   "ifsc": null,
+   "swift": "COBADEFFXXX",
+   "bank_name": "Commerzbank. AG"
+  },
+  "confidence": {
+   "vendor_name": 0.99,
+   "invoice_number": 0.99,
+   "invoice_date": 0.99,
+   "po_number": 0.99,
+   "line_items": 0.98,
+   "total": 0.99,
+   "bank": 0.99
+  }
+ },
+ "fills": [
+  {
+   "field": "subtotal",
+   "value": 14218.89,
+   "source": "computed",
+   "how": "sum of line amounts + charges"
+  },
+  {
+   "field": "due_date",
+   "value": "2027-02-01",
+   "source": "terms",
+   "how": "invoice date + 'Net45'"
+  }
+ ],
+ "corrections": [],
+ "missing": [],
+ "timings": {
+  "intake": 2.3,
+  "read": 43649.6,
+  "extract": 57710.8,
+  "verify": 43.0,
+  "match": 16.8,
+  "D0": 5.9,
+  "D1": 13.8,
+  "D2": 6.0,
+  "D3": 3.0,
+  "D4": 2.0,
+  "decide": 1.6,
+  "resolve": 23.1,
+  "total": 101591.2,
+  "complete": 101591.2
+ },
+ "cost_usd": 0.0016613500000000002,
+ "cached": false,
+ "readers": {
+  "ocr": {
+   "ok": true,
+   "model": "groq:openai/gpt-oss-120b",
+   "ms": 9425,
+   "cached": false,
+   "error": null,
+   "tried": [
+    {
+     "model": "groq:openai/gpt-oss-120b",
+     "ok": true,
+     "ms": 9425,
+     "cached": false,
+     "error": null
+    }
+   ],
+   "engine": "doctr"
+  },
+  "vision": {
+   "ok": true,
+   "model": "gemini:gemini-3.1-flash-lite",
+   "ms": 5267,
+   "cached": false,
+   "error": null,
+   "tried": [
+    {
+     "model": "gemini:gemini-3.5-flash",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: gemini:gemini-3.5-flash rate-limited until 10:40"
+    },
+    {
+     "model": "gemini:gemini-3.1-flash-lite",
+     "ok": true,
+     "ms": 5267,
+     "cached": false,
+     "error": null
+    }
+   ],
+   "engine": null
+  }
+ },
+ "quality": {
+  "kind": "scan",
+  "rotation": 0,
+  "skew": -0.6,
+  "perspective": false,
+  "blur": 714.8,
+  "usable": true,
+  "pages": 1,
+  "ocr_engine": "doctr",
+  "ocr_conf": 0.977
+ },
+ "vendor_id": "TX1",
+ "po_id": "PO-50030",
+ "po_source": "invoice",
+ "internal_ref": null,
+ "payable": 14218.88,
+ "children": null,
+ "audit": [
+  {
+   "event": "intake",
+   "data": "{\"filename\": \"test-015-happy-inclusive.pdf\", \"sha256\": \"c59c88271a502fd62b3d402589a8a7e1ac7e0c2aea0a1b25be4aef0df1fe80bf\", \"sender\": \"accounts@harzfeldmaschinenbaugm.de\", \"bytes\": 640704}"
+  },
+  {
+   "event": "decision",
+   "data": "{\"decision\": \"HOLD\", \"reason\": \"Needs human review: D4.3 1 value(s) not found on the page: line_items.0.quantity.\", \"failed\": [\"D1.6\", \"D4.3\"]}"
+  },
+  {
+   "event": "resolved",
+   "data": "{\"decision\": \"HOLD\", \"payments\": [], \"notifications\": [], \"tasks\": [\"T-00001\"]}"
+  }
+ ],
+ "notifications": [],
+ "tasks": [
+  {
+   "type": "scan_review",
+   "title": "Review HM1624: Needs human review: D4.3 1 value(s) not found on the page: line_items.0.quantity.",
+   "assignee_role": "ap"
+  }
+ ],
+ "wall_s": 101.6
+}

@@ -1,0 +1,382 @@
+{
+ "case_id": "test-090-d2neg-verified-bank-change",
+ "split": "test",
+ "gt": {
+  "case_id": "test-090-d2neg-verified-bank-change",
+  "split": "test",
+  "scenario": "d2neg-verified-bank-change",
+  "template": "corporate",
+  "template_seen": true,
+  "format": "png",
+  "file": "test-090-d2neg-verified-bank-change.png",
+  "file_type": "png",
+  "currency": "INR",
+  "vendor_id": "T14",
+  "sender_email": "accounts@gangapackagingindustri.com",
+  "defences": [
+   "D2"
+  ],
+  "defects": [],
+  "hard_negative": true,
+  "expected": {
+   "decision": "APPROVED",
+   "doc_type": "invoice",
+   "rule_ids": [],
+   "autofills": [],
+   "corrections": [],
+   "vendor_request": [],
+   "children": [],
+   "payable": null
+  },
+  "fields": {
+   "document_type": "invoice",
+   "vendor_name": "Ganga Packaging Industries",
+   "vendor_tax_id": "32GULCH3944X1ZC",
+   "invoice_number": "GPI/26-27/1435",
+   "invoice_date": "2026-12-17",
+   "due_date": null,
+   "payment_terms": "Net 30",
+   "po_number": "PO-50169",
+   "currency": "INR",
+   "billing_period": null,
+   "line_items": [
+    {
+     "item_code": "GPI-TP48",
+     "description": "BOPP tape 48 mm x 65 m",
+     "quantity": 250.0,
+     "unit_price": 62.26,
+     "amount": 15565.0
+    },
+    {
+     "item_code": "GPI-BW01",
+     "description": "Bubble wrap roll 1 m x 100 m",
+     "quantity": 12.0,
+     "unit_price": 1601,
+     "amount": 19212.0
+    },
+    {
+     "item_code": "GPI-SW50",
+     "description": "Stretch wrap film 500 mm roll",
+     "quantity": 100.0,
+     "unit_price": 931,
+     "amount": 93100.0
+    }
+   ],
+   "extra_charges": [],
+   "subtotal": 127877.0,
+   "tax_rate": 12.0,
+   "tax_amount": 15345.24,
+   "total": 143222.24,
+   "amount_in_words": "Rupees One Lakh Forty-Three Thousand Two Hundred Twenty-Two and Twenty-Four Paise Only",
+   "prices_include_tax": false,
+   "bank": {
+    "account_holder": "Ganga Packaging Industries",
+    "account_number": "9790351354457",
+    "ifsc": "IDFB0598571",
+    "swift": "YESBINBB",
+    "bank_name": "IDFC First Bank"
+   }
+  },
+  "truth": {
+   "subtotal": 127877.0,
+   "tax_amount": 15345.24,
+   "total": 143222.24,
+   "vendor_id": "T14",
+   "po_id": "PO-50169",
+   "invoice_number": "GPI/26-27/1435"
+  },
+  "preconditions": [],
+  "damage": {},
+  "note": "",
+  "extra": {},
+  "original": null
+ },
+ "ok": true,
+ "decision": "APPROVED",
+ "reason": "All checks passed: duplicates (D1), bank (D2), 3-way match (D3) and data quality (D4). Work completed automatically: D4.6. Signals noted (not blocking): D2.6 amount z-score 41.5 vs vendor history; master bank changed 13 days ago (verified by C-FC).",
+ "kind": "STRAIGHT_THROUGH",
+ "rules": [
+  {
+   "rule_id": "D2.6",
+   "defence": "D2",
+   "name": "Behaviour",
+   "passed": false,
+   "severity": "signal",
+   "message": "amount z-score 41.5 vs vendor history; master bank changed 13 days ago (verified by C-FC).",
+   "evidence": {
+    "z_score": 41.53,
+    "history": 9,
+    "signals": [
+     "amount z-score 41.5 vs vendor history",
+     "master bank changed 13 days ago (verified by C-FC)"
+    ],
+    "verified_change": true
+   },
+   "weight": 0.15,
+   "na": false
+  }
+ ],
+ "ext": {
+  "document_type": "invoice",
+  "vendor_name": "Ganga Packaging Industries",
+  "vendor_tax_id": "32GULCH3944X1ZC",
+  "vendor_address": "13, Sitapura Industrial Area, Thrissur 239129, Kerala",
+  "invoice_number": "GPI/26-27/1435",
+  "invoice_date": "2026-12-17",
+  "due_date": "2027-01-16",
+  "payment_terms": "Net 30",
+  "po_number": "PO-50169",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "GPI-TP48",
+    "description": "BOPP tape 48 mm x 65 m",
+    "quantity": 250.0,
+    "unit_price": 62.26,
+    "amount": 15565.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "GPI-BW01",
+    "description": "Bubble wrap roll 1 m X 100 m",
+    "quantity": 12.0,
+    "unit_price": 1601.0,
+    "amount": 19212.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "GPI-SW50",
+    "description": "Stretch wrap film 500 mm roll",
+    "quantity": 100.0,
+    "unit_price": 931.0,
+    "amount": 93100.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 127877.0,
+  "tax_rate": 12.0,
+  "tax_amount": 15345.24,
+  "tax_breakdown": [
+   {
+    "rate": 12.0,
+    "taxable": 127877.0,
+    "tax": 15345.24
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 143222.24,
+  "amount_in_words": "Rupees Onel Lakh Forty-Three Thousand Two Hundred Twenty-Two and Twenty-Four Paise Only",
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Ganga Packaging Industries",
+   "account_number": "9790351354457",
+   "ifsc": "IDFB0598571",
+   "swift": "YESBINBB",
+   "bank_name": "IDFC First Bank"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "ext_read": {
+  "document_type": "invoice",
+  "vendor_name": "Ganga Packaging Industries",
+  "vendor_tax_id": "32GULCH3944X1ZC",
+  "vendor_address": "13, Sitapura Industrial Area, Thrissur 239129, Kerala",
+  "invoice_number": "GPI/26-27/1435",
+  "invoice_date": "2026-12-17",
+  "due_date": null,
+  "payment_terms": "Net 30",
+  "po_number": "PO-50169",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "GPI-TP48",
+    "description": "BOPP tape 48 mm x 65 m",
+    "quantity": 250.0,
+    "unit_price": 62.26,
+    "amount": 15565.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "GPI-BW01",
+    "description": "Bubble wrap roll 1 m X 100 m",
+    "quantity": 12.0,
+    "unit_price": 1601.0,
+    "amount": 19212.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "GPI-SW50",
+    "description": "Stretch wrap film 500 mm roll",
+    "quantity": 100.0,
+    "unit_price": 931.0,
+    "amount": 93100.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 127877.0,
+  "tax_rate": 12.0,
+  "tax_amount": 15345.24,
+  "tax_breakdown": [
+   {
+    "rate": 12.0,
+    "taxable": 127877.0,
+    "tax": 15345.24
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 143222.24,
+  "amount_in_words": "Rupees Onel Lakh Forty-Three Thousand Two Hundred Twenty-Two and Twenty-Four Paise Only",
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Ganga Packaging Industries",
+   "account_number": "9790351354457",
+   "ifsc": "IDFB0598571",
+   "swift": "YESBINBB",
+   "bank_name": "IDFC First Bank"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "fills": [
+  {
+   "field": "due_date",
+   "value": "2027-01-16",
+   "source": "terms",
+   "how": "invoice date + 'Net 30'"
+  }
+ ],
+ "corrections": [],
+ "missing": [],
+ "timings": {
+  "intake": 0.8,
+  "read": 6923.6,
+  "extract": 48815.0,
+  "verify": 15.9,
+  "match": 9.9,
+  "D0": 1.6,
+  "D1": 7.0,
+  "D2": 2.6,
+  "D3": 1.1,
+  "D4": 0.9,
+  "decide": 0.9,
+  "resolve": 17.7,
+  "total": 55848.2,
+  "complete": 55848.2
+ },
+ "cost_usd": 0.0009112,
+ "cached": false,
+ "readers": {
+  "ocr": {
+   "ok": true,
+   "model": "gemini:gemini-3.1-flash-lite",
+   "ms": 2311,
+   "cached": false,
+   "error": null,
+   "tried": [
+    {
+     "model": "groq:openai/gpt-oss-120b",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: groq:openai/gpt-oss-120b rate-limited until 20:09"
+    },
+    {
+     "model": "gemini:gemini-3.1-flash-lite",
+     "ok": true,
+     "ms": 2311,
+     "cached": false,
+     "error": null
+    }
+   ],
+   "engine": "doctr"
+  },
+  "vision": {
+   "ok": true,
+   "model": "gemini:gemini-3.5-flash-lite",
+   "ms": 5430,
+   "cached": false,
+   "error": null,
+   "tried": [
+    {
+     "model": "gemini:gemini-3.5-flash",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: gemini:gemini-3.5-flash rate-limited until 20:29"
+    },
+    {
+     "model": "gemini:gemini-3.1-flash-lite",
+     "ok": false,
+     "ms": 39196,
+     "cached": false,
+     "error": "InstructorRetryException: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}"
+    },
+    {
+     "model": "gemini:gemini-3.5-flash-lite",
+     "ok": true,
+     "ms": 5430,
+     "cached": false,
+     "error": null
+    }
+   ],
+   "engine": null
+  }
+ },
+ "quality": {
+  "kind": "scan",
+  "rotation": 0,
+  "skew": 0.0,
+  "perspective": false,
+  "blur": 1572.0,
+  "usable": true,
+  "pages": 1,
+  "ocr_engine": "doctr",
+  "ocr_conf": 0.99
+ },
+ "vendor_id": "T14",
+ "po_id": "PO-50169",
+ "po_source": "invoice",
+ "internal_ref": null,
+ "payable": 143222.24,
+ "children": null,
+ "audit": [
+  {
+   "event": "intake",
+   "data": "{\"filename\": \"test-090-d2neg-verified-bank-change.png\", \"sha256\": \"f4e6851e1445e625c3941555ff0f11ee0b8223545788ccec04e6b1751a5cb919\", \"sender\": \"accounts@gangapackagingindustri.com\", \"bytes\": 402374}"
+  },
+  {
+   "event": "decision",
+   "data": "{\"decision\": \"APPROVED\", \"reason\": \"All checks passed: duplicates (D1), bank (D2), 3-way match (D3) and data quality (D4). Work completed automatically: D4.6. Signals noted (not blocking): D2.6 amount z-score 41.5 vs vendor history; master bank changed 13 days ago (verified by C-FC).\", \"failed\": [\"D2.6\"]}"
+  },
+  {
+   "event": "resolved",
+   "data": "{\"decision\": \"APPROVED\", \"payments\": [\"PAY-00001\"], \"notifications\": [], \"tasks\": []}"
+  }
+ ],
+ "notifications": [],
+ "tasks": [],
+ "wall_s": 55.85
+}

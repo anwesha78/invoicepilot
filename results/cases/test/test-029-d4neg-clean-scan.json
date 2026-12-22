@@ -1,0 +1,379 @@
+{
+ "case_id": "test-029-d4neg-clean-scan",
+ "split": "test",
+ "gt": {
+  "case_id": "test-029-d4neg-clean-scan",
+  "split": "test",
+  "scenario": "d4neg-clean-scan",
+  "template": "minimal",
+  "template_seen": true,
+  "format": "png",
+  "file": "test-029-d4neg-clean-scan.png",
+  "file_type": "png",
+  "currency": "INR",
+  "vendor_id": "T03",
+  "sender_email": "accounts@saraswatipackagingente.in",
+  "defences": [
+   "D4"
+  ],
+  "defects": [],
+  "hard_negative": true,
+  "expected": {
+   "decision": "APPROVED",
+   "doc_type": "invoice",
+   "rule_ids": [],
+   "autofills": [],
+   "corrections": [],
+   "vendor_request": [],
+   "children": [],
+   "payable": null
+  },
+  "fields": {
+   "document_type": "invoice",
+   "vendor_name": "Saraswati Packaging Enterprises",
+   "vendor_tax_id": "29SDQCG3808A1ZY",
+   "invoice_number": "SPE1121",
+   "invoice_date": "2026-12-19",
+   "due_date": null,
+   "payment_terms": "Net 15",
+   "po_number": "PO-50061",
+   "currency": "INR",
+   "billing_period": null,
+   "line_items": [
+    {
+     "item_code": "SPE-CB5P",
+     "description": "Corrugated box 5-ply 18x12x12 in",
+     "quantity": 250.0,
+     "unit_price": 41.48,
+     "amount": 10370.0
+    },
+    {
+     "item_code": "SPE-TP48",
+     "description": "BOPP tape 48 mm x 65 m",
+     "quantity": 500.0,
+     "unit_price": 64.27,
+     "amount": 32135.0
+    },
+    {
+     "item_code": "SPE-ST16",
+     "description": "PP strapping roll 16 mm",
+     "quantity": 60.0,
+     "unit_price": 588,
+     "amount": 35280.0
+    }
+   ],
+   "extra_charges": [],
+   "subtotal": 77785.0,
+   "tax_rate": 18.0,
+   "tax_amount": 14001.3,
+   "total": 91786.3,
+   "amount_in_words": null,
+   "prices_include_tax": false,
+   "bank": {
+    "account_holder": "Saraswati Packaging Enterprises",
+    "account_number": "27019263910088",
+    "ifsc": "PUNB0565132",
+    "swift": "PUNBINBB",
+    "bank_name": "Punjab National Bank"
+   }
+  },
+  "truth": {
+   "subtotal": 77785.0,
+   "tax_amount": 14001.3,
+   "total": 91786.3,
+   "vendor_id": "T03",
+   "po_id": "PO-50061",
+   "invoice_number": "SPE1121"
+  },
+  "preconditions": [],
+  "damage": {},
+  "note": "",
+  "extra": {},
+  "original": null
+ },
+ "ok": true,
+ "decision": "APPROVED",
+ "reason": "All checks passed: duplicates (D1), bank (D2), 3-way match (D3) and data quality (D4). Work completed automatically: D4.6.",
+ "kind": "STRAIGHT_THROUGH",
+ "rules": [],
+ "ext": {
+  "document_type": "invoice",
+  "vendor_name": "SARASWATI PACKAGING ENTERPRISES",
+  "vendor_tax_id": "29SDQCG3808A1ZY",
+  "vendor_address": "140, Bommasandra Industrial Area, Mysuru 476099, Karnataka",
+  "invoice_number": "SPE1121",
+  "invoice_date": "2026-12-19",
+  "due_date": "2027-01-03",
+  "payment_terms": "Net 15",
+  "po_number": "PO-50061",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "SPE-CB5P",
+    "description": "Corrugated box 5-ply 18x12x12 in",
+    "quantity": 250.0,
+    "unit_price": 41.48,
+    "amount": 10370.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "SPE-TP48",
+    "description": "BOPP tape 48 mmx 65,m",
+    "quantity": 500.0,
+    "unit_price": 64.27,
+    "amount": 32135.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "SPE-ST16",
+    "description": "PP strapping roll 16 mm",
+    "quantity": 60.0,
+    "unit_price": 588.0,
+    "amount": 35280.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 77785.0,
+  "tax_rate": null,
+  "tax_amount": 14001.3,
+  "tax_breakdown": [
+   {
+    "rate": 9.0,
+    "taxable": null,
+    "tax": 7000.65
+   },
+   {
+    "rate": 9.0,
+    "taxable": null,
+    "tax": 7000.65
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 91786.3,
+  "amount_in_words": null,
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Saraswati Packaging Enterprises",
+   "account_number": "27019263910088",
+   "ifsc": "PUNB0565132",
+   "swift": "PUNBINBB",
+   "bank_name": "Punjab National Bank"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "ext_read": {
+  "document_type": "invoice",
+  "vendor_name": "SARASWATI PACKAGING ENTERPRISES",
+  "vendor_tax_id": "29SDQCG3808A1ZY",
+  "vendor_address": "140, Bommasandra Industrial Area, Mysuru 476099, Karnataka",
+  "invoice_number": "SPE1121",
+  "invoice_date": "2026-12-19",
+  "due_date": null,
+  "payment_terms": "Net 15",
+  "po_number": "PO-50061",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "SPE-CB5P",
+    "description": "Corrugated box 5-ply 18x12x12 in",
+    "quantity": 250.0,
+    "unit_price": 41.48,
+    "amount": 10370.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "SPE-TP48",
+    "description": "BOPP tape 48 mmx 65,m",
+    "quantity": 500.0,
+    "unit_price": 64.27,
+    "amount": 32135.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "SPE-ST16",
+    "description": "PP strapping roll 16 mm",
+    "quantity": 60.0,
+    "unit_price": 588.0,
+    "amount": 35280.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 77785.0,
+  "tax_rate": null,
+  "tax_amount": 14001.3,
+  "tax_breakdown": [
+   {
+    "rate": 9.0,
+    "taxable": null,
+    "tax": 7000.65
+   },
+   {
+    "rate": 9.0,
+    "taxable": null,
+    "tax": 7000.65
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 91786.3,
+  "amount_in_words": null,
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Saraswati Packaging Enterprises",
+   "account_number": "27019263910088",
+   "ifsc": "PUNB0565132",
+   "swift": "PUNBINBB",
+   "bank_name": "Punjab National Bank"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "fills": [
+  {
+   "field": "due_date",
+   "value": "2027-01-03",
+   "source": "terms",
+   "how": "invoice date + 'Net 15'"
+  }
+ ],
+ "corrections": [],
+ "missing": [],
+ "timings": {
+  "intake": 1.5,
+  "read": 7468.1,
+  "extract": 779399.4,
+  "verify": 15.3,
+  "match": 9.2,
+  "D0": 2.5,
+  "D1": 5.9,
+  "D2": 2.8,
+  "D3": 1.2,
+  "D4": 1.0,
+  "decide": 1.0,
+  "resolve": 24.6,
+  "total": 786996.1,
+  "complete": 786996.1
+ },
+ "cost_usd": 0.0009373000000000001,
+ "cached": false,
+ "readers": {
+  "ocr": {
+   "ok": true,
+   "model": "gemini:gemini-3.5-flash-lite",
+   "ms": 10619,
+   "cached": false,
+   "error": null,
+   "tried": [
+    {
+     "model": "groq:openai/gpt-oss-120b",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: groq:openai/gpt-oss-120b rate-limited until 20:09"
+    },
+    {
+     "model": "gemini:gemini-3.1-flash-lite",
+     "ok": false,
+     "ms": 405192,
+     "cached": false,
+     "error": "InstructorRetryException: 504 DEADLINE_EXCEEDED. {'error': {'code': 504, 'message': 'Deadline expired before operation could complete.', 'status': 'DEADLINE_EXCEEDED'}}"
+    },
+    {
+     "model": "gemini:gemini-3.5-flash-lite",
+     "ok": true,
+     "ms": 10619,
+     "cached": false,
+     "error": null
+    }
+   ],
+   "engine": "doctr"
+  },
+  "vision": {
+   "ok": true,
+   "model": "gemini:gemini-3.5-flash-lite",
+   "ms": 364476,
+   "cached": false,
+   "error": null,
+   "tried": [
+    {
+     "model": "gemini:gemini-3.5-flash",
+     "ok": false,
+     "ms": 363317,
+     "cached": false,
+     "error": "InstructorRetryException: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}"
+    },
+    {
+     "model": "gemini:gemini-3.1-flash-lite",
+     "ok": false,
+     "ms": 45094,
+     "cached": false,
+     "error": "InstructorRetryException: The read operation timed out"
+    },
+    {
+     "model": "gemini:gemini-3.5-flash-lite",
+     "ok": true,
+     "ms": 364476,
+     "cached": false,
+     "error": null
+    }
+   ],
+   "engine": null
+  }
+ },
+ "quality": {
+  "kind": "scan",
+  "rotation": 0,
+  "skew": 0.0,
+  "perspective": false,
+  "blur": 707.7,
+  "usable": true,
+  "pages": 1,
+  "ocr_engine": "doctr",
+  "ocr_conf": 0.978
+ },
+ "vendor_id": "T03",
+ "po_id": "PO-50061",
+ "po_source": "invoice",
+ "internal_ref": null,
+ "payable": 91786.3,
+ "children": null,
+ "audit": [
+  {
+   "event": "intake",
+   "data": "{\"filename\": \"test-029-d4neg-clean-scan.png\", \"sha256\": \"5d0a6a898f7898902baac253607d6a8a6bb3d5b141c8d348f67c8227de0e78f0\", \"sender\": \"accounts@saraswatipackagingente.in\", \"bytes\": 5365112}"
+  },
+  {
+   "event": "decision",
+   "data": "{\"decision\": \"APPROVED\", \"reason\": \"All checks passed: duplicates (D1), bank (D2), 3-way match (D3) and data quality (D4). Work completed automatically: D4.6.\", \"failed\": []}"
+  },
+  {
+   "event": "resolved",
+   "data": "{\"decision\": \"APPROVED\", \"payments\": [\"PAY-00001\"], \"notifications\": [], \"tasks\": []}"
+  }
+ ],
+ "notifications": [],
+ "tasks": [],
+ "wall_s": 787.0
+}

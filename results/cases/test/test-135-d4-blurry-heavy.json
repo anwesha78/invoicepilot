@@ -1,0 +1,551 @@
+{
+ "case_id": "test-135-d4-blurry-heavy",
+ "split": "test",
+ "gt": {
+  "case_id": "test-135-d4-blurry-heavy",
+  "split": "test",
+  "scenario": "d4-blurry-heavy",
+  "template": "gst_tax",
+  "template_seen": true,
+  "format": "blur_heavy",
+  "file": "test-135-d4-blurry-heavy.jpg",
+  "file_type": "jpg",
+  "currency": "INR",
+  "vendor_id": "T02",
+  "sender_email": "accounts@vindhyasteelenterprise.co.in",
+  "defences": [
+   "D4"
+  ],
+  "defects": [],
+  "hard_negative": false,
+  "expected": {
+   "decision": "HOLD",
+   "doc_type": "invoice",
+   "rule_ids": [
+    "D4.1",
+    "D4.3"
+   ],
+   "autofills": [],
+   "corrections": [],
+   "vendor_request": [],
+   "children": [],
+   "payable": null
+  },
+  "fields": {
+   "document_type": "invoice",
+   "vendor_name": "Vindhya Steel Enterprises",
+   "vendor_tax_id": "29VNXCF6034V1ZX",
+   "invoice_number": "INV-01633",
+   "invoice_date": "2026-12-20",
+   "due_date": null,
+   "payment_terms": "Net 15",
+   "po_number": "PO-50260",
+   "currency": "INR",
+   "billing_period": null,
+   "line_items": [
+    {
+     "item_code": "VSE-ANG50",
+     "description": "MS angle 50x50x6 (per tonne)",
+     "quantity": 5.0,
+     "unit_price": 51262,
+     "amount": 256310.0
+    },
+    {
+     "item_code": "VSE-TMT12",
+     "description": "TMT bar Fe500D 12 mm (per tonne)",
+     "quantity": 6.0,
+     "unit_price": 64545,
+     "amount": 387270.0
+    }
+   ],
+   "extra_charges": [],
+   "subtotal": 643580.0,
+   "tax_rate": 5.0,
+   "tax_amount": 32179.0,
+   "total": 675759.0,
+   "amount_in_words": "Rupees Six Lakh Seventy-Five Thousand Seven Hundred Fifty-Nine Only",
+   "prices_include_tax": false,
+   "bank": {
+    "account_holder": "Vindhya Steel Enterprises",
+    "account_number": "79095596738659",
+    "ifsc": "CNRB0669503",
+    "swift": "CNRBINBB",
+    "bank_name": "Canara Bank"
+   }
+  },
+  "truth": {
+   "subtotal": 643580.0,
+   "tax_amount": 32179.0,
+   "total": 675759.0,
+   "vendor_id": "T02",
+   "po_id": "PO-50260",
+   "invoice_number": "INV-01633"
+  },
+  "preconditions": [],
+  "damage": {},
+  "note": "",
+  "extra": {},
+  "original": null
+ },
+ "ok": true,
+ "decision": "REJECTED",
+ "reason": "D0.2 Classified as NOT_INVOICE (other); nothing to pay.",
+ "kind": "NOT_INVOICE",
+ "rules": [
+  {
+   "rule_id": "D0.2",
+   "defence": "D0",
+   "name": "Document type",
+   "passed": false,
+   "severity": "reject",
+   "message": "Classified as NOT_INVOICE (other); nothing to pay.",
+   "evidence": {
+    "llm": "other",
+    "title": null
+   },
+   "weight": 0.0,
+   "na": false
+  },
+  {
+   "rule_id": "D4.1",
+   "defence": "D4",
+   "name": "Image quality",
+   "passed": false,
+   "severity": "hold",
+   "message": "Image too degraded to read reliably (sharpness 2).",
+   "evidence": {
+    "kind": "scan",
+    "rotation": 0,
+    "skew": 0.0,
+    "perspective": false,
+    "blur": 1.5,
+    "usable": false,
+    "pages": 1,
+    "ocr_engine": "doctr",
+    "ocr_conf": 0.76
+   },
+   "weight": 0.0,
+   "na": false
+  },
+  {
+   "rule_id": "D4.3",
+   "defence": "D4",
+   "name": "Grounding",
+   "passed": false,
+   "severity": "hold",
+   "message": "6 value(s) not found on the page: line_items.0.quantity, line_items.0.unit_price, line_items.0.amount, line_items.1.quantity, line_items.1.unit_price, line_items.1.amount.",
+   "evidence": {
+    "ungrounded": [
+     "line_items.0.quantity",
+     "line_items.0.unit_price",
+     "line_items.0.amount",
+     "line_items.1.quantity",
+     "line_items.1.unit_price",
+     "line_items.1.amount"
+    ]
+   },
+   "weight": 0.0,
+   "na": false
+  },
+  {
+   "rule_id": "D4.4",
+   "defence": "D4",
+   "name": "Reader agreement",
+   "passed": false,
+   "severity": "hold",
+   "message": "Readers disagree on vendor_name, invoice_number, invoice_date, po_number, bank.account_number; cannot pick a value safely.",
+   "evidence": {
+    "disagree": [
+     "vendor_name",
+     "invoice_number",
+     "invoice_date",
+     "po_number",
+     "bank.account_number"
+    ],
+    "alternatives": {
+     "vendor_name": "Vaidya Steel Enterprises",
+     "invoice_number": "VSE/2223/1",
+     "invoice_date": "2022-10-08",
+     "po_number": "PO/2223/09",
+     "bank.account_number": "123456789012345"
+    }
+   },
+   "weight": 0.0,
+   "na": false
+  },
+  {
+   "rule_id": "D4.6",
+   "defence": "D4",
+   "name": "Fill / correct",
+   "passed": false,
+   "severity": "hold",
+   "message": "Cannot fill from trusted data: invoice_date (missing). Vendor request sent.",
+   "evidence": {
+    "missing": [
+     {
+      "field": "invoice_date",
+      "why": "missing"
+     }
+    ],
+    "fills": [
+     {
+      "field": "vendor_tax_id",
+      "value": "29VNXCF6034V1ZX",
+      "source": "vendor_master",
+      "how": "vendor master record"
+     },
+     {
+      "field": "vendor_name",
+      "value": "Vindhya Steel Enterprises",
+      "source": "vendor_master",
+      "how": "identified by sender_domain"
+     },
+     {
+      "field": "bank.account_number",
+      "value": "79095596738659",
+      "source": "vendor_master",
+      "how": "no bank details printed; verified master account"
+     },
+     {
+      "field": "currency",
+      "value": "INR",
+      "source": "vendor_master",
+      "how": "PO / vendor currency"
+     }
+    ],
+    "corrections": []
+   },
+   "weight": 0.0,
+   "na": false
+  },
+  {
+   "rule_id": "D4.7",
+   "defence": "D4",
+   "name": "PO",
+   "passed": false,
+   "severity": "hold",
+   "message": "No PO printed and no unique match: candidates PO-50004 (0.03), PO-50081 (0.03), PO-50260 (0.03).",
+   "evidence": {
+    "candidates": [
+     {
+      "po_id": "PO-50004",
+      "score": 0.03,
+      "items": 0.0,
+      "amount": 0.0,
+      "date": 0.3,
+      "balance_ok": false,
+      "remaining": 15817323.0,
+      "exact": false,
+      "fit": null
+     },
+     {
+      "po_id": "PO-50081",
+      "score": 0.03,
+      "items": 0.0,
+      "amount": 0.0,
+      "date": 0.3,
+      "balance_ok": false,
+      "remaining": 0.0,
+      "exact": false,
+      "fit": null
+     },
+     {
+      "po_id": "PO-50260",
+      "score": 0.03,
+      "items": 0.0,
+      "amount": 0.0,
+      "date": 0.3,
+      "balance_ok": false,
+      "remaining": 643580.0,
+      "exact": false,
+      "fit": null
+     },
+     {
+      "po_id": "PO-50326",
+      "score": 0.03,
+      "items": 0.0,
+      "amount": 0.0,
+      "date": 0.3,
+      "balance_ok": false,
+      "remaining": 0.0,
+      "exact": false,
+      "fit": null
+     },
+     {
+      "po_id": "PO-50332",
+      "score": 0.03,
+      "items": 0.0,
+      "amount": 0.0,
+      "date": 0.3,
+      "balance_ok": false,
+      "remaining": 696291.0,
+      "exact": false,
+      "fit": null
+     }
+    ],
+    "chosen": null,
+    "unique": false,
+    "gap": 0.0
+   },
+   "weight": 0.0,
+   "na": false
+  }
+ ],
+ "ext": {
+  "document_type": "other",
+  "vendor_name": "Vindhya Steel Enterprises",
+  "vendor_tax_id": "29VNXCF6034V1ZX",
+  "vendor_address": null,
+  "invoice_number": null,
+  "invoice_date": null,
+  "due_date": null,
+  "payment_terms": null,
+  "po_number": null,
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "VSE-MS-001",
+    "description": "MS Angle 50x50x6 mm x 6 meter",
+    "quantity": 5.0,
+    "unit_price": 11250.0,
+    "amount": 56250.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "VSE-MS-012",
+    "description": "MS Flat 75x8 mm x 6 meter",
+    "quantity": 10.0,
+    "unit_price": 12750.0,
+    "amount": 127500.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 183750.0,
+  "tax_rate": null,
+  "tax_amount": 33075.0,
+  "tax_breakdown": [],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 216825.0,
+  "amount_in_words": null,
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Vindhya Steel Enterprises",
+   "account_number": "79095596738659",
+   "ifsc": "CNRB0669503",
+   "swift": "CNRBINBB",
+   "bank_name": "Canara Bank"
+  },
+  "confidence": {
+   "vendor_name": 0.0,
+   "invoice_number": 0.0,
+   "invoice_date": 0.0,
+   "po_number": 0.0,
+   "line_items": 0.0,
+   "total": 0.0,
+   "bank": 0.0
+  }
+ },
+ "ext_read": {
+  "document_type": "other",
+  "vendor_name": null,
+  "vendor_tax_id": null,
+  "vendor_address": null,
+  "invoice_number": null,
+  "invoice_date": null,
+  "due_date": null,
+  "payment_terms": null,
+  "po_number": null,
+  "currency": null,
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "VSE-MS-001",
+    "description": "MS Angle 50x50x6 mm x 6 meter",
+    "quantity": 5.0,
+    "unit_price": 11250.0,
+    "amount": 56250.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "VSE-MS-012",
+    "description": "MS Flat 75x8 mm x 6 meter",
+    "quantity": 10.0,
+    "unit_price": 12750.0,
+    "amount": 127500.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 183750.0,
+  "tax_rate": null,
+  "tax_amount": 33075.0,
+  "tax_breakdown": [],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 216825.0,
+  "amount_in_words": null,
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": null,
+   "account_number": null,
+   "ifsc": null,
+   "swift": null,
+   "bank_name": null
+  },
+  "confidence": {
+   "vendor_name": 0.0,
+   "invoice_number": 0.0,
+   "invoice_date": 0.0,
+   "po_number": 0.0,
+   "line_items": 0.0,
+   "total": 0.0,
+   "bank": 0.0
+  }
+ },
+ "fills": [
+  {
+   "field": "vendor_tax_id",
+   "value": "29VNXCF6034V1ZX",
+   "source": "vendor_master",
+   "how": "vendor master record"
+  },
+  {
+   "field": "vendor_name",
+   "value": "Vindhya Steel Enterprises",
+   "source": "vendor_master",
+   "how": "identified by sender_domain"
+  },
+  {
+   "field": "bank.account_number",
+   "value": "79095596738659",
+   "source": "vendor_master",
+   "how": "no bank details printed; verified master account"
+  },
+  {
+   "field": "currency",
+   "value": "INR",
+   "source": "vendor_master",
+   "how": "PO / vendor currency"
+  }
+ ],
+ "corrections": [],
+ "missing": [
+  {
+   "field": "invoice_date",
+   "why": "missing"
+  }
+ ],
+ "timings": {
+  "intake": 2.0,
+  "read": 6647.5,
+  "extract": 10550.1,
+  "verify": 39.4,
+  "match": 27.1,
+  "D0": 1.1,
+  "D1": 5.7,
+  "D2": 1.9,
+  "D3": 0.9,
+  "D4": 1.1,
+  "decide": 0.9,
+  "resolve": 5.9,
+  "total": 17339.3,
+  "complete": 17339.3
+ },
+ "cost_usd": 0.0006436,
+ "cached": false,
+ "readers": {
+  "ocr": {
+   "ok": true,
+   "model": "gemini:gemini-3.1-flash-lite",
+   "ms": 1581,
+   "cached": false,
+   "error": null,
+   "tried": [
+    {
+     "model": "groq:openai/gpt-oss-120b",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: groq:openai/gpt-oss-120b rate-limited until 20:09"
+    },
+    {
+     "model": "gemini:gemini-3.1-flash-lite",
+     "ok": true,
+     "ms": 1581,
+     "cached": false,
+     "error": null
+    }
+   ],
+   "engine": "doctr"
+  },
+  "vision": {
+   "ok": true,
+   "model": "gemini:gemini-3.1-flash-lite",
+   "ms": 6758,
+   "cached": false,
+   "error": null,
+   "tried": [
+    {
+     "model": "gemini:gemini-3.5-flash",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: gemini:gemini-3.5-flash rate-limited until 20:29"
+    },
+    {
+     "model": "gemini:gemini-3.1-flash-lite",
+     "ok": true,
+     "ms": 6758,
+     "cached": false,
+     "error": null
+    }
+   ],
+   "engine": null
+  }
+ },
+ "quality": {
+  "kind": "scan",
+  "rotation": 0,
+  "skew": 0.0,
+  "perspective": false,
+  "blur": 1.5,
+  "usable": false,
+  "pages": 1,
+  "ocr_engine": "doctr",
+  "ocr_conf": 0.76
+ },
+ "vendor_id": "T02",
+ "po_id": null,
+ "po_source": "none",
+ "internal_ref": null,
+ "payable": null,
+ "children": null,
+ "audit": [
+  {
+   "event": "intake",
+   "data": "{\"filename\": \"test-135-d4-blurry-heavy.jpg\", \"sha256\": \"3d3faa1780c1b68124edb52f01163170041eaf00934d309038f5b92fad4c5e13\", \"sender\": \"accounts@vindhyasteelenterprise.co.in\", \"bytes\": 101136}"
+  },
+  {
+   "event": "decision",
+   "data": "{\"decision\": \"REJECTED\", \"reason\": \"D0.2 Classified as NOT_INVOICE (other); nothing to pay.\", \"failed\": [\"D0.2\", \"D4.1\", \"D4.3\", \"D4.4\", \"D4.6\", \"D4.7\"]}"
+  },
+  {
+   "event": "resolved",
+   "data": "{\"decision\": \"REJECTED\", \"payments\": [], \"notifications\": [], \"tasks\": [\"T-00001\"]}"
+  }
+ ],
+ "notifications": [],
+ "tasks": [
+  {
+   "type": "not_invoice",
+   "title": "Document is not an invoice (other); file or route",
+   "assignee_role": "ap"
+  }
+ ],
+ "wall_s": 17.34
+}

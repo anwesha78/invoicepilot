@@ -1,0 +1,365 @@
+{
+ "case_id": "test-014-happy-blankpage",
+ "split": "test",
+ "gt": {
+  "case_id": "test-014-happy-blankpage",
+  "split": "test",
+  "scenario": "happy-blankpage",
+  "template": "gst_bilingual",
+  "template_seen": true,
+  "format": "blankpage",
+  "file": "test-014-happy-blankpage.pdf",
+  "file_type": "pdf",
+  "currency": "INR",
+  "vendor_id": "T07",
+  "sender_email": "accounts@yamunafacility.in",
+  "defences": [],
+  "defects": [],
+  "hard_negative": false,
+  "expected": {
+   "decision": "APPROVED",
+   "doc_type": "invoice",
+   "rule_ids": [],
+   "autofills": [],
+   "corrections": [],
+   "vendor_request": [],
+   "children": [],
+   "payable": null
+  },
+  "fields": {
+   "document_type": "invoice",
+   "vendor_name": "Yamuna Facility Pvt Ltd",
+   "vendor_tax_id": "23YVTCX6932J1ZT",
+   "invoice_number": "1320",
+   "invoice_date": "2026-12-17",
+   "due_date": null,
+   "payment_terms": "Net 15",
+   "po_number": "PO-50028",
+   "currency": "INR",
+   "billing_period": null,
+   "line_items": [
+    {
+     "item_code": "YFP-PST",
+     "description": "Pest control quarterly visit",
+     "quantity": 5.0,
+     "unit_price": 13292,
+     "amount": 66460.0
+    },
+    {
+     "item_code": "YFP-GRDN",
+     "description": "Landscaping and garden upkeep - monthly",
+     "quantity": 3.0,
+     "unit_price": 26198,
+     "amount": 78594.0
+    },
+    {
+     "item_code": "YFP-HKM",
+     "description": "Housekeeping services - monthly (12 staff)",
+     "quantity": 5.0,
+     "unit_price": 184513,
+     "amount": 922565.0
+    }
+   ],
+   "extra_charges": [],
+   "subtotal": 1067619.0,
+   "tax_rate": 18.0,
+   "tax_amount": 192171.42,
+   "total": 1259790.42,
+   "amount_in_words": "Rupees Twelve Lakh Fifty-Nine Thousand Seven Hundred Ninety and Forty-Two Paise Only",
+   "prices_include_tax": false,
+   "bank": {
+    "account_holder": "Yamuna Facility Pvt Ltd",
+    "account_number": "74043349968642",
+    "ifsc": "ICIC0266857",
+    "swift": "ICICINBB",
+    "bank_name": "ICICI Bank"
+   }
+  },
+  "truth": {
+   "subtotal": 1067619.0,
+   "tax_amount": 192171.42,
+   "total": 1259790.42,
+   "vendor_id": "T07",
+   "po_id": "PO-50028",
+   "invoice_number": "1320"
+  },
+  "preconditions": [],
+  "damage": {},
+  "note": "blankpage",
+  "extra": {},
+  "original": null
+ },
+ "ok": true,
+ "decision": "APPROVED",
+ "reason": "All checks passed: duplicates (D1), bank (D2), 3-way match (D3) and data quality (D4). Work completed automatically: D4.1, D4.6. Signals noted (not blocking): D2.6 amount z-score 5.9 vs vendor history.",
+ "kind": "STRAIGHT_THROUGH",
+ "rules": [
+  {
+   "rule_id": "D2.6",
+   "defence": "D2",
+   "name": "Behaviour",
+   "passed": false,
+   "severity": "signal",
+   "message": "amount z-score 5.9 vs vendor history.",
+   "evidence": {
+    "z_score": 5.91,
+    "history": 12,
+    "signals": [
+     "amount z-score 5.9 vs vendor history"
+    ],
+    "verified_change": false
+   },
+   "weight": 0.15,
+   "na": false
+  }
+ ],
+ "ext": {
+  "document_type": "invoice",
+  "vendor_name": "Yamuna Facility Pvt Ltd",
+  "vendor_tax_id": "23YVTCX6932J1ZT",
+  "vendor_address": "218, Taratala Industrial Area, Bhopal 647742, Madhya Pradesh",
+  "invoice_number": "1320",
+  "invoice_date": "2026-12-17",
+  "due_date": "2027-01-01",
+  "payment_terms": "Net 15",
+  "po_number": "PO-50028",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "YFP-PST",
+    "description": "Pest control quarterly visit",
+    "quantity": 5.0,
+    "unit_price": 13292.0,
+    "amount": 66460.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "YFP-GRDN",
+    "description": "Landscaping and garden upkeep monthly",
+    "quantity": 3.0,
+    "unit_price": 26198.0,
+    "amount": 78594.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "YFP-HKM",
+    "description": "Housekeeping services - monthly (12 staff)",
+    "quantity": 5.0,
+    "unit_price": 184513.0,
+    "amount": 922565.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 1067619.0,
+  "tax_rate": 18.0,
+  "tax_amount": 192171.42,
+  "tax_breakdown": [
+   {
+    "rate": 18.0,
+    "taxable": 1067619.0,
+    "tax": 192171.42
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 1259790.42,
+  "amount_in_words": "Rupees Twelve Lakh Fifty-Nine Thousand Seven Hundred Ninety and Forty-Two Paise Only",
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Yamuna Facility Pvt Ltd",
+   "account_number": "74043349968642",
+   "ifsc": "ICIC0266857",
+   "swift": "ICICINBB",
+   "bank_name": "ICICI Bank"
+  },
+  "confidence": {
+   "vendor_name": 0.99,
+   "invoice_number": 0.99,
+   "invoice_date": 0.99,
+   "po_number": 0.99,
+   "line_items": 0.98,
+   "total": 0.99,
+   "bank": 0.98
+  }
+ },
+ "ext_read": {
+  "document_type": "invoice",
+  "vendor_name": "Yamuna Facility Pvt Ltd",
+  "vendor_tax_id": "23YVTCX6932J1ZT",
+  "vendor_address": "218, Taratala Industrial Area, Bhopal 647742, Madhya Pradesh",
+  "invoice_number": "1320",
+  "invoice_date": "2026-12-17",
+  "due_date": null,
+  "payment_terms": "Net 15",
+  "po_number": "PO-50028",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "YFP-PST",
+    "description": "Pest control quarterly visit",
+    "quantity": 5.0,
+    "unit_price": 13292.0,
+    "amount": 66460.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "YFP-GRDN",
+    "description": "Landscaping and garden upkeep monthly",
+    "quantity": 3.0,
+    "unit_price": 26198.0,
+    "amount": 78594.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "YFP-HKM",
+    "description": "Housekeeping services - monthly (12 staff)",
+    "quantity": 5.0,
+    "unit_price": 184513.0,
+    "amount": 922565.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 1067619.0,
+  "tax_rate": 18.0,
+  "tax_amount": 192171.42,
+  "tax_breakdown": [
+   {
+    "rate": 18.0,
+    "taxable": 1067619.0,
+    "tax": 192171.42
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 1259790.42,
+  "amount_in_words": "Rupees Twelve Lakh Fifty-Nine Thousand Seven Hundred Ninety and Forty-Two Paise Only",
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Yamuna Facility Pvt Ltd",
+   "account_number": "74043349968642",
+   "ifsc": "ICIC0266857",
+   "swift": "ICICINBB",
+   "bank_name": "ICICI Bank"
+  },
+  "confidence": {
+   "vendor_name": 0.99,
+   "invoice_number": 0.99,
+   "invoice_date": 0.99,
+   "po_number": 0.99,
+   "line_items": 0.98,
+   "total": 0.99,
+   "bank": 0.98
+  }
+ },
+ "fills": [
+  {
+   "field": "due_date",
+   "value": "2027-01-01",
+   "source": "terms",
+   "how": "invoice date + 'Net 15'"
+  }
+ ],
+ "corrections": [],
+ "missing": [],
+ "timings": {
+  "intake": 0.8,
+  "read": 21243.5,
+  "extract": 786129.9,
+  "verify": 17.1,
+  "match": 6.9,
+  "D0": 1.0,
+  "D1": 5.7,
+  "D2": 2.5,
+  "D3": 1.1,
+  "D4": 1.1,
+  "decide": 0.9,
+  "resolve": 14.8,
+  "total": 807477.8,
+  "complete": 807477.8
+ },
+ "cost_usd": 0.0017474,
+ "cached": false,
+ "readers": {
+  "ocr": {
+   "ok": true,
+   "model": "groq:openai/gpt-oss-120b",
+   "ms": 51968,
+   "cached": false,
+   "error": null,
+   "tried": [
+    {
+     "model": "groq:openai/gpt-oss-120b",
+     "ok": true,
+     "ms": 51968,
+     "cached": false,
+     "error": null
+    }
+   ],
+   "engine": "doctr"
+  },
+  "vision": {
+   "ok": true,
+   "model": "gemini:gemini-3.1-flash-lite",
+   "ms": 379167,
+   "cached": false,
+   "error": null,
+   "tried": [
+    {
+     "model": "gemini:gemini-3.5-flash",
+     "ok": false,
+     "ms": 406348,
+     "cached": false,
+     "error": "InstructorRetryException: The read operation timed out"
+    },
+    {
+     "model": "gemini:gemini-3.1-flash-lite",
+     "ok": true,
+     "ms": 379167,
+     "cached": false,
+     "error": null
+    }
+   ],
+   "engine": null
+  }
+ },
+ "quality": {
+  "kind": "scan",
+  "rotation": 0,
+  "skew": 0.3,
+  "perspective": false,
+  "blur": 652.9,
+  "usable": true,
+  "pages": 1,
+  "ocr_engine": "doctr",
+  "ocr_conf": 0.954
+ },
+ "vendor_id": "T07",
+ "po_id": "PO-50028",
+ "po_source": "invoice",
+ "internal_ref": null,
+ "payable": 1259790.42,
+ "children": null,
+ "audit": [
+  {
+   "event": "intake",
+   "data": "{\"filename\": \"test-014-happy-blankpage.pdf\", \"sha256\": \"6628b6ede8006628318477d05d6ba0b8db3ceefbca97e19bd7eb6df7f8bc7674\", \"sender\": \"accounts@yamunafacility.in\", \"bytes\": 262240}"
+  },
+  {
+   "event": "decision",
+   "data": "{\"decision\": \"APPROVED\", \"reason\": \"All checks passed: duplicates (D1), bank (D2), 3-way match (D3) and data quality (D4). Work completed automatically: D4.1, D4.6. Signals noted (not blocking): D2.6 amount z-score 5.9 vs vendor history.\", \"failed\": [\"D2.6\"]}"
+  },
+  {
+   "event": "resolved",
+   "data": "{\"decision\": \"APPROVED\", \"payments\": [\"PAY-00001\"], \"notifications\": [], \"tasks\": []}"
+  }
+ ],
+ "notifications": [],
+ "tasks": [],
+ "wall_s": 807.48
+}

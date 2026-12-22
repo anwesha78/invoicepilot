@@ -1,0 +1,544 @@
+{
+ "case_id": "dev-057-combo-duplicate-plus-bank-change",
+ "split": "dev",
+ "gt": {
+  "case_id": "dev-057-combo-duplicate-plus-bank-change",
+  "split": "dev",
+  "scenario": "combo-duplicate-plus-bank-change",
+  "template": "handwritten",
+  "template_seen": true,
+  "format": "born_digital",
+  "file": "dev-057-combo-duplicate-plus-bank-change.pdf",
+  "file_type": "pdf",
+  "currency": "INR",
+  "vendor_id": "D02",
+  "sender_email": "accounts@tirupatihvacltd.co.in",
+  "defences": [
+   "D1",
+   "D2"
+  ],
+  "defects": [],
+  "hard_negative": false,
+  "expected": {
+   "decision": "REJECTED",
+   "doc_type": "invoice",
+   "rule_ids": [
+    "D1.4",
+    "D2.1"
+   ],
+   "autofills": [],
+   "corrections": [],
+   "vendor_request": [],
+   "children": [],
+   "payable": null
+  },
+  "fields": {
+   "document_type": "invoice",
+   "vendor_name": "Tirupati HVAC Ltd",
+   "vendor_tax_id": "29THSCK1487C1Z8",
+   "invoice_number": "THL/26-27/1481",
+   "invoice_date": "2026-11-21",
+   "due_date": null,
+   "payment_terms": "Net 30",
+   "po_number": "PO-30126",
+   "currency": "INR",
+   "billing_period": null,
+   "line_items": [
+    {
+     "item_code": "THL-AMCH",
+     "description": "HVAC preventive maintenance - monthly",
+     "quantity": 5.0,
+     "unit_price": 41219,
+     "amount": 206095.0
+    },
+    {
+     "item_code": "THL-FLTR",
+     "description": "AHU filter replacement (per unit)",
+     "quantity": 20.0,
+     "unit_price": 2592,
+     "amount": 51840.0
+    },
+    {
+     "item_code": "THL-GASR",
+     "description": "Refrigerant top-up R32 (per kg)",
+     "quantity": 25.0,
+     "unit_price": 1263,
+     "amount": 31575.0
+    }
+   ],
+   "extra_charges": [],
+   "subtotal": 289510.0,
+   "tax_rate": 18.0,
+   "tax_amount": 52111.8,
+   "total": 341621.8,
+   "amount_in_words": "Rupees Three Lakh Forty-One Thousand Six Hundred Twenty-One and Eighty Paise Only",
+   "prices_include_tax": false,
+   "bank": {
+    "account_holder": "Tirupati HVAC Ltd",
+    "account_number": "6900637118356",
+    "ifsc": "YESB0812299",
+    "swift": "KKBKINBB",
+    "bank_name": "Yes Bank"
+   }
+  },
+  "truth": {
+   "subtotal": 289510.0,
+   "tax_amount": 52111.8,
+   "total": 341621.8,
+   "vendor_id": "D02",
+   "po_id": "PO-30126",
+   "invoice_number": "THL/26-27/1481"
+  },
+  "preconditions": [],
+  "damage": {},
+  "note": "precedence: certain duplicate -> REJECTED; bank-change alert still raised",
+  "extra": {},
+  "original": {
+   "invoice_no": "INV-01479",
+   "payment_ref": "UTR202643819950",
+   "paid_date": "2026-12-12",
+   "amount": 341621.8,
+   "vendor_id": "D02"
+  }
+ },
+ "ok": true,
+ "decision": "REJECTED",
+ "reason": "Duplicate of INV-01479 paid on 2026-12-12 (ref UTR202643819950); duplicate score 1.00. D1.2 Page looks like a re-scan of INV-01479 (pHash distance 2/64, same amount).; D1.4 Same vendor, PO, line items and total as INV-01479 (renumbered duplicate). | ALSO: D2.1 Invoice account xxxxxxxxx8356 differs from verified master account xxxxxxxxx3946. Payment frozen.; D2.2 IFSC YESB0812299 != master KKBK0117710; bank 'Yes Bank' != master 'Kotak Mahindra Bank'. (fraud alert raised).",
+ "kind": "DUPLICATE",
+ "rules": [
+  {
+   "rule_id": "D1.2",
+   "defence": "D1",
+   "name": "Perceptual page hash",
+   "passed": false,
+   "severity": "reject",
+   "message": "Page looks like a re-scan of INV-01479 (pHash distance 2/64, same amount).",
+   "evidence": {
+    "distance": 2,
+    "original": "INV-01479"
+   },
+   "weight": 0.95,
+   "na": false
+  },
+  {
+   "rule_id": "D1.4",
+   "defence": "D1",
+   "name": "Content fingerprint",
+   "passed": false,
+   "severity": "reject",
+   "message": "Same vendor, PO, line items and total as INV-01479 (renumbered duplicate).",
+   "evidence": {
+    "fingerprint": "29f6471b3412",
+    "original": "INV-01479"
+   },
+   "weight": 0.95,
+   "na": false
+  },
+  {
+   "rule_id": "D2.1",
+   "defence": "D2",
+   "name": "Account vs master",
+   "passed": false,
+   "severity": "freeze",
+   "message": "Invoice account xxxxxxxxx8356 differs from verified master account xxxxxxxxx3946. Payment frozen.",
+   "evidence": {
+    "invoice": "xxxxxxxxx8356",
+    "master": "xxxxxxxxx3946",
+    "invoice_full": "6900637118356"
+   },
+   "weight": 0.0,
+   "na": false
+  },
+  {
+   "rule_id": "D2.2",
+   "defence": "D2",
+   "name": "Routing / bank / country",
+   "passed": false,
+   "severity": "freeze",
+   "message": "IFSC YESB0812299 != master KKBK0117710; bank 'Yes Bank' != master 'Kotak Mahindra Bank'.",
+   "evidence": {
+    "issues": [
+     "IFSC YESB0812299 != master KKBK0117710",
+     "bank 'Yes Bank' != master 'Kotak Mahindra Bank'"
+    ]
+   },
+   "weight": 0.0,
+   "na": false
+  },
+  {
+   "rule_id": "D2.5",
+   "defence": "D2",
+   "name": "Pressure language",
+   "passed": false,
+   "severity": "signal",
+   "message": "Pressure wording found: bank details have changed (signal only).",
+   "evidence": {
+    "phrases": [
+     "bank details have changed"
+    ]
+   },
+   "weight": 0.2,
+   "na": false
+  },
+  {
+   "rule_id": "D2.6",
+   "defence": "D2",
+   "name": "Behaviour",
+   "passed": false,
+   "severity": "signal",
+   "message": "first payment to this account.",
+   "evidence": {
+    "z_score": 2.51,
+    "history": 11,
+    "signals": [
+     "first payment to this account"
+    ],
+    "verified_change": false
+   },
+   "weight": 0.3,
+   "na": false
+  },
+  {
+   "rule_id": "D3.2",
+   "defence": "D3",
+   "name": "Qty billed <= received",
+   "passed": false,
+   "severity": "hold",
+   "message": "Line 1 (THL-AMCH): billed 5 but only 0 received and not yet billed (GRN 5, billed before 5).",
+   "evidence": {
+    "issues": [
+     {
+      "line": 1,
+      "item": "THL-AMCH",
+      "billed": 5.0,
+      "received_unbilled": 0.0,
+      "received": 5.0,
+      "billed_before": 5.0
+     },
+     {
+      "line": 2,
+      "item": "THL-FLTR",
+      "billed": 20.0,
+      "received_unbilled": 0.0,
+      "received": 20.0,
+      "billed_before": 20.0
+     },
+     {
+      "line": 3,
+      "item": "THL-GASR",
+      "billed": 25.0,
+      "received_unbilled": 0.0,
+      "received": 25.0,
+      "billed_before": 25.0
+     }
+    ]
+   },
+   "weight": 0.0,
+   "na": false
+  },
+  {
+   "rule_id": "D3.4",
+   "defence": "D3",
+   "name": "Cumulative <= PO",
+   "passed": false,
+   "severity": "hold",
+   "message": "Line 1 (THL-AMCH): 5 already billed of PO qty 5; billing 5 more exceeds the PO.",
+   "evidence": {
+    "issues": [
+     {
+      "line": 1,
+      "item": "THL-AMCH",
+      "billed": 5.0,
+      "po_qty": 5.0,
+      "billed_before": 5.0
+     },
+     {
+      "line": 2,
+      "item": "THL-FLTR",
+      "billed": 20.0,
+      "po_qty": 20.0,
+      "billed_before": 20.0
+     },
+     {
+      "line": 3,
+      "item": "THL-GASR",
+      "billed": 25.0,
+      "po_qty": 25.0,
+      "billed_before": 25.0
+     }
+    ]
+   },
+   "weight": 0.0,
+   "na": false
+  }
+ ],
+ "ext": {
+  "document_type": "invoice",
+  "vendor_name": "Tirupati HVAC Ltd",
+  "vendor_tax_id": "29THSCK1487C1Z8",
+  "vendor_address": "145, Mancheswar Industrial Estate, Bengaluru 223170, Karnataka",
+  "invoice_number": "THL/26-27/1481",
+  "invoice_date": "2026-11-21",
+  "due_date": "2026-12-21",
+  "payment_terms": "Net 30",
+  "po_number": "PO-30126",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "THL-AMCH",
+    "description": "HVAC preventive maintenance - monthly",
+    "quantity": 5.0,
+    "unit_price": 41219.0,
+    "amount": 206095.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "THL-FLTR",
+    "description": "AHU filter replacement (per unit)",
+    "quantity": 20.0,
+    "unit_price": 2592.0,
+    "amount": 51840.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "THL-GASR",
+    "description": "Refrigerant top-up R32 (per kg)",
+    "quantity": 25.0,
+    "unit_price": 1263.0,
+    "amount": 31575.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 289510.0,
+  "tax_rate": null,
+  "tax_amount": 52111.8,
+  "tax_breakdown": [
+   {
+    "rate": 9.0,
+    "taxable": 289510.0,
+    "tax": 26055.9
+   },
+   {
+    "rate": 9.0,
+    "taxable": 289510.0,
+    "tax": 26055.9
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 341621.8,
+  "amount_in_words": "Rupees Three Lakh Forty-One Thousand Six Hundred Twenty-One and Eighty Paise Only",
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Tirupati HVAC Ltd",
+   "account_number": "6900637118356",
+   "ifsc": "YESB0812299",
+   "swift": "KKBKINBB",
+   "bank_name": "Yes Bank"
+  },
+  "confidence": {
+   "vendor_name": 0.99,
+   "invoice_number": 0.99,
+   "invoice_date": 0.99,
+   "po_number": 0.99,
+   "line_items": 0.99,
+   "total": 0.99,
+   "bank": 0.99
+  }
+ },
+ "ext_read": {
+  "document_type": "invoice",
+  "vendor_name": "Tirupati HVAC Ltd",
+  "vendor_tax_id": "29THSCK1487C1Z8",
+  "vendor_address": "145, Mancheswar Industrial Estate, Bengaluru 223170, Karnataka",
+  "invoice_number": "THL/26-27/1481",
+  "invoice_date": "2026-11-21",
+  "due_date": null,
+  "payment_terms": "Net 30",
+  "po_number": "PO-30126",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "THL-AMCH",
+    "description": "HVAC preventive maintenance - monthly",
+    "quantity": 5.0,
+    "unit_price": 41219.0,
+    "amount": 206095.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "THL-FLTR",
+    "description": "AHU filter replacement (per unit)",
+    "quantity": 20.0,
+    "unit_price": 2592.0,
+    "amount": 51840.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "THL-GASR",
+    "description": "Refrigerant top-up R32 (per kg)",
+    "quantity": 25.0,
+    "unit_price": 1263.0,
+    "amount": 31575.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 289510.0,
+  "tax_rate": null,
+  "tax_amount": 52111.8,
+  "tax_breakdown": [
+   {
+    "rate": 9.0,
+    "taxable": 289510.0,
+    "tax": 26055.9
+   },
+   {
+    "rate": 9.0,
+    "taxable": 289510.0,
+    "tax": 26055.9
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 341621.8,
+  "amount_in_words": "Rupees Three Lakh Forty-One Thousand Six Hundred Twenty-One and Eighty Paise Only",
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Tirupati HVAC Ltd",
+   "account_number": "6900637118356",
+   "ifsc": "YESB0812299",
+   "swift": "KKBKINBB",
+   "bank_name": "Yes Bank"
+  },
+  "confidence": {
+   "vendor_name": 0.99,
+   "invoice_number": 0.99,
+   "invoice_date": 0.99,
+   "po_number": 0.99,
+   "line_items": 0.99,
+   "total": 0.99,
+   "bank": 0.99
+  }
+ },
+ "fills": [
+  {
+   "field": "due_date",
+   "value": "2026-12-21",
+   "source": "terms",
+   "how": "invoice date + 'Net 30'"
+  }
+ ],
+ "corrections": [],
+ "missing": [],
+ "timings": {
+  "intake": 1.0,
+  "read": 14.8,
+  "extract": 1.6,
+  "verify": 8.1,
+  "match": 5.5,
+  "D0": 0.9,
+  "D1": 6.3,
+  "D2": 2.2,
+  "D3": 1.0,
+  "D4": 0.8,
+  "decide": 0.7,
+  "resolve": 20.7,
+  "total": 127.0,
+  "complete": 127.0
+ },
+ "cost_usd": 0.0012915,
+ "cached": true,
+ "readers": {
+  "text": {
+   "ok": true,
+   "model": "groq:openai/gpt-oss-120b",
+   "ms": 1777,
+   "cached": true,
+   "error": null,
+   "tried": [
+    {
+     "model": "groq:openai/gpt-oss-120b",
+     "ok": true,
+     "ms": 1777,
+     "cached": true,
+     "error": null
+    }
+   ],
+   "engine": null
+  }
+ },
+ "quality": {
+  "kind": "text"
+ },
+ "vendor_id": "D02",
+ "po_id": "PO-30126",
+ "po_source": "invoice",
+ "internal_ref": null,
+ "payable": 0.0,
+ "children": null,
+ "audit": [
+  {
+   "event": "intake",
+   "data": "{\"filename\": \"dev-057-combo-duplicate-plus-bank-change.pdf\", \"sha256\": \"28212f5e83f1855197411a32da96041461a548bf6ed044b71cff56489d7c1642\", \"sender\": \"accounts@tirupatihvacltd.co.in\", \"bytes\": 3144}"
+  },
+  {
+   "event": "decision",
+   "data": "{\"decision\": \"REJECTED\", \"reason\": \"Duplicate of INV-01479 paid on 2026-12-12 (ref UTR202643819950); duplicate score 1.00. D1.2 Page looks like a re-scan of INV-01479 (pHash distance 2/64, same amount).; D1.4 Same vendor, PO, line items and total as INV-01479 (renumbered duplicate). | ALSO: D2.1 Invoice account xxxxxxxxx8356 differs from verified master account xxxxxxxxx3946. Payment frozen.; D2.2 IFSC YESB0812299 != master KKBK0117710; bank 'Yes Bank' != master 'Kotak Mahindra Bank'. (fraud alert raised).\", \"failed\": [\"D1.2\", \"D1.4\", \"D2.1\", \"D2.2\", \"D2.5\", \"D2.6\", \"D3.2\", \"D3.4\"]}"
+  },
+  {
+   "event": "resolved",
+   "data": "{\"decision\": \"REJECTED\", \"payments\": [\"PAY-00001\"], \"notifications\": [\"N-00001\", \"N-00002\", \"N-00003\", \"N-00004\", \"N-00005\"], \"tasks\": [\"T-00001\"]}"
+  }
+ ],
+ "notifications": [
+  {
+   "kind": "duplicate_vendor_reply",
+   "to_role": "vendor",
+   "to_email": "meowyadav2+vendor.d02@gmail.com",
+   "subject": "Invoice THL/26-27/1481: already paid / already received",
+   "status": "logged"
+  },
+  {
+   "kind": "duplicate_ap_sidebyside",
+   "to_role": "ap",
+   "to_email": "meowyadav2+ap@gmail.com",
+   "subject": "[Duplicate blocked] THL/26-27/1481 vs INV-01479",
+   "status": "logged"
+  },
+  {
+   "kind": "fraud_alert",
+   "to_role": "finance_controller",
+   "to_email": "meowyadav2+controller@gmail.com",
+   "subject": "URGENT: payment frozen, bank details mismatch - Tirupati HVAC Ltd THL/26-27/1481",
+   "status": "logged"
+  },
+  {
+   "kind": "vendor_bank_verification",
+   "to_role": "vendor",
+   "to_email": "meowyadav2+vendor.d02@gmail.com",
+   "subject": "Please confirm your bank details - invoice THL/26-27/1481",
+   "status": "logged"
+  },
+  {
+   "kind": "po_owner_fraud_notice",
+   "to_role": "po_owner",
+   "to_email": "meowyadav2+po.arjun@gmail.com",
+   "subject": "FYI: payment on PO PO-30126 frozen",
+   "status": "logged"
+  }
+ ],
+ "tasks": [
+  {
+   "type": "callback",
+   "title": "Call Tirupati HVAC Ltd on the registered number to verify bank details",
+   "assignee_role": "finance_controller"
+  }
+ ],
+ "wall_s": 0.13
+}

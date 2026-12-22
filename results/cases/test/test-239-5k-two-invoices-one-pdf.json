@@ -1,0 +1,738 @@
+{
+ "case_id": "test-239-5k-two-invoices-one-pdf",
+ "split": "test",
+ "gt": {
+  "case_id": "test-239-5k-two-invoices-one-pdf",
+  "split": "test",
+  "scenario": "5k-two-invoices-one-pdf",
+  "template": "eu_vat",
+  "template_seen": true,
+  "format": "two_in_one",
+  "file": "test-239-5k-two-invoices-one-pdf.pdf",
+  "file_type": "pdf",
+  "currency": "EUR",
+  "vendor_id": "TX1",
+  "sender_email": "accounts@harzfeldmaschinenbaugm.de",
+  "defences": [],
+  "defects": [
+   "5k"
+  ],
+  "hard_negative": false,
+  "expected": {
+   "decision": "SPLIT",
+   "doc_type": "invoice",
+   "rule_ids": [
+    "D0.3"
+   ],
+   "autofills": [],
+   "corrections": [],
+   "vendor_request": [],
+   "children": [
+    {
+     "invoice_number": "HM-1657",
+     "decision": "APPROVED",
+     "vendor_id": "TX1",
+     "total": 17815.68
+    },
+    {
+     "invoice_number": "INV-01198",
+     "decision": "APPROVED",
+     "vendor_id": "TX6",
+     "total": 54227.19
+    }
+   ],
+   "payable": null
+  },
+  "fields": {
+   "document_type": "invoice",
+   "vendor_name": "Harzfeld Maschinenbau GmbH",
+   "vendor_tax_id": "DE543099984",
+   "invoice_number": "HM-1657",
+   "invoice_date": "2026-12-19",
+   "due_date": null,
+   "payment_terms": "Net 45",
+   "po_number": "PO-50466",
+   "currency": "EUR",
+   "billing_period": null,
+   "line_items": [
+    {
+     "item_code": "HM-CPL3",
+     "description": "Flexible coupling size 3",
+     "quantity": 4.0,
+     "unit_price": 120.34,
+     "amount": 481.36
+    },
+    {
+     "item_code": "HM-GR118",
+     "description": "Helical gear module 2.5, 118 T",
+     "quantity": 20.0,
+     "unit_price": 724.49,
+     "amount": 14489.8
+    }
+   ],
+   "extra_charges": [],
+   "subtotal": 14971.16,
+   "tax_rate": 19.0,
+   "tax_amount": 2844.52,
+   "total": 17815.68,
+   "amount_in_words": null,
+   "prices_include_tax": false,
+   "bank": {
+    "account_holder": "Harzfeld Maschinenbau GmbH",
+    "account_number": "DE26140965451455414554",
+    "ifsc": null,
+    "swift": "COBADEFFXXX",
+    "bank_name": "Commerzbank AG"
+   }
+  },
+  "truth": {
+   "subtotal": 14971.16,
+   "tax_amount": 2844.52,
+   "total": 17815.68,
+   "vendor_id": "TX1",
+   "po_id": "PO-50466",
+   "invoice_number": "HM-1657"
+  },
+  "preconditions": [],
+  "damage": {},
+  "note": "",
+  "extra": {},
+  "original": null,
+  "children_fields": [
+   {
+    "document_type": "invoice",
+    "vendor_name": "Harzfeld Maschinenbau GmbH",
+    "vendor_tax_id": "DE543099984",
+    "invoice_number": "HM-1657",
+    "invoice_date": "2026-12-19",
+    "due_date": null,
+    "payment_terms": "Net 45",
+    "po_number": "PO-50466",
+    "currency": "EUR",
+    "billing_period": null,
+    "line_items": [
+     {
+      "item_code": "HM-CPL3",
+      "description": "Flexible coupling size 3",
+      "quantity": 4.0,
+      "unit_price": 120.34,
+      "amount": 481.36
+     },
+     {
+      "item_code": "HM-GR118",
+      "description": "Helical gear module 2.5, 118 T",
+      "quantity": 20.0,
+      "unit_price": 724.49,
+      "amount": 14489.8
+     }
+    ],
+    "extra_charges": [],
+    "subtotal": 14971.16,
+    "tax_rate": 19.0,
+    "tax_amount": 2844.52,
+    "total": 17815.68,
+    "amount_in_words": null,
+    "prices_include_tax": false,
+    "bank": {
+     "account_holder": "Harzfeld Maschinenbau GmbH",
+     "account_number": "DE26140965451455414554",
+     "ifsc": null,
+     "swift": "COBADEFFXXX",
+     "bank_name": "Commerzbank AG"
+    }
+   },
+   {
+    "document_type": "invoice",
+    "vendor_name": "Prairie Line Analytics Inc.",
+    "vendor_tax_id": "81-2075907",
+    "invoice_number": "INV-01198",
+    "invoice_date": "2026-12-17",
+    "due_date": null,
+    "payment_terms": "Net 30",
+    "po_number": "PO-50469",
+    "currency": "USD",
+    "billing_period": null,
+    "line_items": [
+     {
+      "item_code": "PL-DSHM",
+      "description": "Analytics dashboard subscription - monthly",
+      "quantity": 10.0,
+      "unit_price": 4819.7,
+      "amount": 48197.0
+     },
+     {
+      "item_code": "PL-CONH",
+      "description": "Data consulting (per hour)",
+      "quantity": 10.0,
+      "unit_price": 189.74,
+      "amount": 1897.4
+     }
+    ],
+    "extra_charges": [],
+    "subtotal": 50094.4,
+    "tax_rate": 8.25,
+    "tax_amount": 4132.79,
+    "total": 54227.19,
+    "amount_in_words": null,
+    "prices_include_tax": false,
+    "bank": {
+     "account_holder": "Prairie Line Analytics Inc.",
+     "account_number": "329306819962",
+     "ifsc": null,
+     "swift": "BOFAUS3NXXX",
+     "bank_name": "Bank of America"
+    }
+   }
+  ]
+ },
+ "ok": true,
+ "decision": "SPLIT",
+ "reason": "File contained 2 invoices; split and processed separately: HM-1657 -> APPROVED; INV-01198 -> APPROVED",
+ "kind": null,
+ "rules": [],
+ "ext": {},
+ "ext_read": null,
+ "fills": null,
+ "corrections": null,
+ "missing": null,
+ "timings": {
+  "intake": 0.9,
+  "read": 23.4,
+  "decide": 0,
+  "complete": 24937.6
+ },
+ "cost_usd": 0,
+ "cached": null,
+ "readers": null,
+ "quality": null,
+ "vendor_id": null,
+ "po_id": null,
+ "po_source": null,
+ "internal_ref": null,
+ "payable": null,
+ "children": [
+  {
+   "run_id": "E-test-239-5k-two-invoices-one-pdf-1",
+   "decision": "APPROVED",
+   "invoice_number": "HM-1657",
+   "vendor": "HM Harzfeld Maschinenbau GmbH",
+   "total": 17815.68,
+   "reason": "All checks passed: duplicates (D1), bank (D2), 3-way match (D3) and data quality (D4). Work completed automatically: D4.6. Signals noted (not blocking): D1.6 Vendor record TX1 duplicates TX1D (Harzfeld Maschinenbau GmbH (Unit 2)): same tax ID / bank account. (invoices are de-duplicated across both records)"
+  },
+  {
+   "run_id": "E-test-239-5k-two-invoices-one-pdf-2",
+   "decision": "APPROVED",
+   "invoice_number": "INV-01198",
+   "vendor": "Prairie Line Analytics Inc.",
+   "total": 54227.19,
+   "reason": "All checks passed: duplicates (D1), bank (D2), 3-way match (D3) and data quality (D4). Work completed automatically: D4.6. Signals noted (not blocking): D2.4 Unknown sender domain harzfeldmaschinenbaugm.de (registered prairielineanalyticsin.com).; D2.6 amount z-score 51.3 vs vendor history."
+  }
+ ],
+ "audit": [
+  {
+   "event": "intake",
+   "data": "{\"filename\": \"test-239-5k-two-invoices-one-pdf.pdf\", \"sha256\": \"dc0f75150c6585b393c0f0ac0224b0714f963036c5efade8717e316bf2add510\", \"sender\": \"accounts@harzfeldmaschinenbaugm.de\", \"bytes\": 4931}"
+  },
+  {
+   "event": "decision",
+   "data": "{\"decision\": \"APPROVED\", \"reason\": \"All checks passed: duplicates (D1), bank (D2), 3-way match (D3) and data quality (D4). Work completed automatically: D4.6. Signals noted (not blocking): D1.6 Vendor record TX1 duplicates TX1D (Harzfeld Maschinenbau GmbH (Unit 2)): same tax ID / bank account. (invoices are de-duplicated across both records)\", \"failed\": [\"D1.6\"]}"
+  },
+  {
+   "event": "resolved",
+   "data": "{\"decision\": \"APPROVED\", \"payments\": [\"PAY-00001\"], \"notifications\": [], \"tasks\": []}"
+  },
+  {
+   "event": "decision",
+   "data": "{\"decision\": \"APPROVED\", \"reason\": \"All checks passed: duplicates (D1), bank (D2), 3-way match (D3) and data quality (D4). Work completed automatically: D4.6. Signals noted (not blocking): D2.4 Unknown sender domain harzfeldmaschinenbaugm.de (registered prairielineanalyticsin.com).; D2.6 amount z-score 51.3 vs vendor history.\", \"failed\": [\"D2.4\", \"D2.6\"]}"
+  },
+  {
+   "event": "resolved",
+   "data": "{\"decision\": \"APPROVED\", \"payments\": [\"PAY-00002\"], \"notifications\": [], \"tasks\": []}"
+  }
+ ],
+ "notifications": [],
+ "tasks": [],
+ "child_results": [
+  {
+   "ext": {
+    "document_type": "invoice",
+    "vendor_name": "HM Harzfeld Maschinenbau GmbH",
+    "vendor_tax_id": "DE543099984",
+    "vendor_address": "27 Commerce Drive, Bremen",
+    "invoice_number": "HM-1657",
+    "invoice_date": "2026-12-19",
+    "due_date": "2027-02-02",
+    "payment_terms": "Net 45",
+    "po_number": "PO-50466",
+    "currency": "EUR",
+    "billing_period": null,
+    "line_items": [
+     {
+      "item_code": "HM-CPL3",
+      "description": "Flexible coupling size 3",
+      "quantity": 4.0,
+      "unit_price": 120.34,
+      "amount": 481.36,
+      "quantity_printed": true
+     },
+     {
+      "item_code": "HM-GR118",
+      "description": "Helical gear module 2.5, 118 T",
+      "quantity": 20.0,
+      "unit_price": 724.49,
+      "amount": 14489.8,
+      "quantity_printed": true
+     }
+    ],
+    "extra_charges": [],
+    "subtotal": 14971.16,
+    "tax_rate": 19.0,
+    "tax_amount": 2844.52,
+    "tax_breakdown": [],
+    "prices_include_tax": false,
+    "discount": null,
+    "total": 17815.68,
+    "amount_in_words": null,
+    "original_invoice_ref": null,
+    "irn": null,
+    "bank": {
+     "account_holder": "Harzfeld Maschinenbau GmbH",
+     "account_number": "DE26140965451455414554",
+     "ifsc": null,
+     "swift": "COBADEFFXXX",
+     "bank_name": "Commerzbank AG"
+    },
+    "confidence": {
+     "vendor_name": 1.0,
+     "invoice_number": 1.0,
+     "invoice_date": 1.0,
+     "po_number": 1.0,
+     "line_items": 1.0,
+     "total": 1.0,
+     "bank": 1.0
+    }
+   },
+   "ext_read": {
+    "document_type": "invoice",
+    "vendor_name": "HM Harzfeld Maschinenbau GmbH",
+    "vendor_tax_id": "DE543099984",
+    "vendor_address": "27 Commerce Drive, Bremen",
+    "invoice_number": "HM-1657",
+    "invoice_date": "2026-12-19",
+    "due_date": null,
+    "payment_terms": "Net 45",
+    "po_number": "PO-50466",
+    "currency": "EUR",
+    "billing_period": null,
+    "line_items": [
+     {
+      "item_code": "HM-CPL3",
+      "description": "Flexible coupling size 3",
+      "quantity": 4.0,
+      "unit_price": 120.34,
+      "amount": 481.36,
+      "quantity_printed": true
+     },
+     {
+      "item_code": "HM-GR118",
+      "description": "Helical gear module 2.5, 118 T",
+      "quantity": 20.0,
+      "unit_price": 724.49,
+      "amount": 14489.8,
+      "quantity_printed": true
+     }
+    ],
+    "extra_charges": [],
+    "subtotal": 14971.16,
+    "tax_rate": 19.0,
+    "tax_amount": 2844.52,
+    "tax_breakdown": [],
+    "prices_include_tax": false,
+    "discount": null,
+    "total": 17815.68,
+    "amount_in_words": null,
+    "original_invoice_ref": null,
+    "irn": null,
+    "bank": {
+     "account_holder": "Harzfeld Maschinenbau GmbH",
+     "account_number": "DE26140965451455414554",
+     "ifsc": null,
+     "swift": "COBADEFFXXX",
+     "bank_name": "Commerzbank AG"
+    },
+    "confidence": {
+     "vendor_name": 1.0,
+     "invoice_number": 1.0,
+     "invoice_date": 1.0,
+     "po_number": 1.0,
+     "line_items": 1.0,
+     "total": 1.0,
+     "bank": 1.0
+    }
+   },
+   "fills": [
+    {
+     "field": "due_date",
+     "value": "2027-02-02",
+     "source": "terms",
+     "how": "invoice date + 'Net 45'"
+    }
+   ],
+   "corrections": [],
+   "missing": [],
+   "internal_ref": null,
+   "readers": {
+    "text": {
+     "ok": true,
+     "model": "gemini:gemini-3.1-flash-lite",
+     "ms": 1663,
+     "cached": false,
+     "error": null,
+     "tried": [
+      {
+       "model": "groq:openai/gpt-oss-120b",
+       "ok": false,
+       "ms": 0,
+       "cached": false,
+       "error": "QuotaSkip: groq:openai/gpt-oss-120b rate-limited until 20:09"
+      },
+      {
+       "model": "gemini:gemini-3.1-flash-lite",
+       "ok": true,
+       "ms": 1663,
+       "cached": false,
+       "error": null
+      }
+     ],
+     "engine": null
+    }
+   },
+   "quality": {
+    "kind": "text"
+   },
+   "agreement": {},
+   "decision": "APPROVED",
+   "d1": {
+    "score": 0.1,
+    "level": "none",
+    "original": null
+   },
+   "d2": {
+    "freeze": false,
+    "risk": 0
+   },
+   "d3": {
+    "lines": [
+     {
+      "inv_line": 1,
+      "po_line": 1,
+      "item_code": "HM-CPL3",
+      "match": "item_code",
+      "match_score": 100.0,
+      "status": "ok",
+      "qty_billed": 4.0,
+      "qty_received": 4.0,
+      "billed_before": 0.0,
+      "payable_qty": 4.0,
+      "invoice_price": 120.34,
+      "po_price": 120.34,
+      "accepted_price": 120.34,
+      "payable_net": 481.36,
+      "held_net": 0.0,
+      "tax_rate": 19.0,
+      "amended": false,
+      "reason": ""
+     },
+     {
+      "inv_line": 2,
+      "po_line": 2,
+      "item_code": "HM-GR118",
+      "match": "item_code",
+      "match_score": 100.0,
+      "status": "ok",
+      "qty_billed": 20.0,
+      "qty_received": 20.0,
+      "billed_before": 0.0,
+      "payable_qty": 20.0,
+      "invoice_price": 724.49,
+      "po_price": 724.49,
+      "accepted_price": 724.49,
+      "payable_net": 14489.8,
+      "held_net": 0.0,
+      "tax_rate": 19.0,
+      "amended": false,
+      "reason": ""
+     }
+    ],
+    "payable_net": 14971.16,
+    "payable_tax": 2844.52,
+    "held_net": 0.0,
+    "held_tax": 0.0,
+    "watches": [],
+    "partial": false,
+    "applicable": true,
+    "po_id": "PO-50466",
+    "tolerance": {
+     "pct": 0.02,
+     "abs": 10.0
+    }
+   },
+   "po_finder": {},
+   "po_source": "invoice",
+   "vendor_match": {
+    "tax_id": "DE543099984",
+    "tax_match": "TX1",
+    "name": "HM Harzfeld Maschinenbau GmbH",
+    "name_match": "TX1",
+    "name_score": 100.0,
+    "runner_up": 93.3,
+    "method": "tax_id"
+   },
+   "fingerprint": "f24c377244d542a1a0633fbe",
+   "page_count": 1,
+   "blank_pages": 0,
+   "run_id": "E-test-239-5k-two-invoices-one-pdf-1"
+  },
+  {
+   "ext": {
+    "document_type": "invoice",
+    "vendor_name": "Prairie Line Analytics Inc.",
+    "vendor_tax_id": "81-2075907",
+    "vendor_address": "87 Rue de la Gare, Columbus, OH",
+    "invoice_number": "INV-01198",
+    "invoice_date": "2026-12-17",
+    "due_date": "2027-01-16",
+    "payment_terms": "Net 30",
+    "po_number": "PO-50469",
+    "currency": "USD",
+    "billing_period": null,
+    "line_items": [
+     {
+      "item_code": "PL-DSHM",
+      "description": "Analytics dashboard subscription - monthly",
+      "quantity": 10.0,
+      "unit_price": 4819.7,
+      "amount": 48197.0,
+      "quantity_printed": true
+     },
+     {
+      "item_code": "PL-CONH",
+      "description": "Data consulting (per hour)",
+      "quantity": 10.0,
+      "unit_price": 189.74,
+      "amount": 1897.4,
+      "quantity_printed": true
+     }
+    ],
+    "extra_charges": [],
+    "subtotal": 50094.4,
+    "tax_rate": 8.25,
+    "tax_amount": 4132.79,
+    "tax_breakdown": [],
+    "prices_include_tax": false,
+    "discount": null,
+    "total": 54227.19,
+    "amount_in_words": null,
+    "original_invoice_ref": null,
+    "irn": null,
+    "bank": {
+     "account_holder": "Prairie Line Analytics Inc.",
+     "account_number": "329306819962",
+     "ifsc": null,
+     "swift": "BOFAUS3NXXX",
+     "bank_name": "Bank of America"
+    },
+    "confidence": {
+     "vendor_name": 1.0,
+     "invoice_number": 1.0,
+     "invoice_date": 1.0,
+     "po_number": 1.0,
+     "line_items": 1.0,
+     "total": 1.0,
+     "bank": 1.0
+    }
+   },
+   "ext_read": {
+    "document_type": "invoice",
+    "vendor_name": "Prairie Line Analytics Inc.",
+    "vendor_tax_id": "81-2075907",
+    "vendor_address": "87 Rue de la Gare, Columbus, OH",
+    "invoice_number": "INV-01198",
+    "invoice_date": "2026-12-17",
+    "due_date": null,
+    "payment_terms": "Net 30",
+    "po_number": "PO-50469",
+    "currency": "USD",
+    "billing_period": null,
+    "line_items": [
+     {
+      "item_code": "PL-DSHM",
+      "description": "Analytics dashboard subscription - monthly",
+      "quantity": 10.0,
+      "unit_price": 4819.7,
+      "amount": 48197.0,
+      "quantity_printed": true
+     },
+     {
+      "item_code": "PL-CONH",
+      "description": "Data consulting (per hour)",
+      "quantity": 10.0,
+      "unit_price": 189.74,
+      "amount": 1897.4,
+      "quantity_printed": true
+     }
+    ],
+    "extra_charges": [],
+    "subtotal": 50094.4,
+    "tax_rate": 8.25,
+    "tax_amount": 4132.79,
+    "tax_breakdown": [],
+    "prices_include_tax": false,
+    "discount": null,
+    "total": 54227.19,
+    "amount_in_words": null,
+    "original_invoice_ref": null,
+    "irn": null,
+    "bank": {
+     "account_holder": "Prairie Line Analytics Inc.",
+     "account_number": "329306819962",
+     "ifsc": null,
+     "swift": "BOFAUS3NXXX",
+     "bank_name": "Bank of America"
+    },
+    "confidence": {
+     "vendor_name": 1.0,
+     "invoice_number": 1.0,
+     "invoice_date": 1.0,
+     "po_number": 1.0,
+     "line_items": 1.0,
+     "total": 1.0,
+     "bank": 1.0
+    }
+   },
+   "fills": [
+    {
+     "field": "due_date",
+     "value": "2027-01-16",
+     "source": "terms",
+     "how": "invoice date + 'Net 30'"
+    }
+   ],
+   "corrections": [],
+   "missing": [],
+   "internal_ref": null,
+   "readers": {
+    "text": {
+     "ok": true,
+     "model": "gemini:gemini-3.1-flash-lite",
+     "ms": 5254,
+     "cached": false,
+     "error": null,
+     "tried": [
+      {
+       "model": "groq:openai/gpt-oss-120b",
+       "ok": false,
+       "ms": 0,
+       "cached": false,
+       "error": "QuotaSkip: groq:openai/gpt-oss-120b rate-limited until 20:09"
+      },
+      {
+       "model": "gemini:gemini-3.1-flash-lite",
+       "ok": true,
+       "ms": 5254,
+       "cached": false,
+       "error": null
+      }
+     ],
+     "engine": null
+    }
+   },
+   "quality": {
+    "kind": "text"
+   },
+   "agreement": {},
+   "decision": "APPROVED",
+   "d1": {
+    "score": 0.0,
+    "level": "none",
+    "original": null
+   },
+   "d2": {
+    "freeze": false,
+    "risk": 0.45
+   },
+   "d3": {
+    "lines": [
+     {
+      "inv_line": 1,
+      "po_line": 1,
+      "item_code": "PL-DSHM",
+      "match": "item_code",
+      "match_score": 100.0,
+      "status": "ok",
+      "qty_billed": 10.0,
+      "qty_received": 10.0,
+      "billed_before": 0.0,
+      "payable_qty": 10.0,
+      "invoice_price": 4819.7,
+      "po_price": 4819.7,
+      "accepted_price": 4819.7,
+      "payable_net": 48197.0,
+      "held_net": 0.0,
+      "tax_rate": 8.25,
+      "amended": false,
+      "reason": ""
+     },
+     {
+      "inv_line": 2,
+      "po_line": 2,
+      "item_code": "PL-CONH",
+      "match": "item_code",
+      "match_score": 100.0,
+      "status": "ok",
+      "qty_billed": 10.0,
+      "qty_received": 10.0,
+      "billed_before": 0.0,
+      "payable_qty": 10.0,
+      "invoice_price": 189.74,
+      "po_price": 189.74,
+      "accepted_price": 189.74,
+      "payable_net": 1897.4,
+      "held_net": 0.0,
+      "tax_rate": 8.25,
+      "amended": false,
+      "reason": ""
+     }
+    ],
+    "payable_net": 50094.4,
+    "payable_tax": 4132.79,
+    "held_net": 0.0,
+    "held_tax": 0.0,
+    "watches": [],
+    "partial": false,
+    "applicable": true,
+    "po_id": "PO-50469",
+    "tolerance": {
+     "pct": 0.02,
+     "abs": 10.0
+    }
+   },
+   "po_finder": {},
+   "po_source": "invoice",
+   "vendor_match": {
+    "tax_id": "81-2075907",
+    "tax_match": "TX6",
+    "name": "Prairie Line Analytics Inc.",
+    "name_match": "TX6",
+    "name_score": 100.0,
+    "runner_up": 70.0,
+    "method": "tax_id"
+   },
+   "fingerprint": "5d6fb1d624e76bd9c3e56bb4",
+   "page_count": 1,
+   "blank_pages": 0,
+   "run_id": "E-test-239-5k-two-invoices-one-pdf-2"
+  }
+ ],
+ "wall_s": 24.94
+}

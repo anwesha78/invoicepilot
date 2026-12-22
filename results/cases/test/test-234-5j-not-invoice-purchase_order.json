@@ -1,0 +1,404 @@
+{
+ "case_id": "test-234-5j-not-invoice-purchase_order",
+ "split": "test",
+ "gt": {
+  "case_id": "test-234-5j-not-invoice-purchase_order",
+  "split": "test",
+  "scenario": "5j-not-invoice-purchase_order",
+  "template": "two_column",
+  "template_seen": false,
+  "format": "scan300",
+  "file": "test-234-5j-not-invoice-purchase_order.pdf",
+  "file_type": "pdf",
+  "currency": "INR",
+  "vendor_id": "T06",
+  "sender_email": "accounts@ajantaofficesuppliesin.in",
+  "defences": [],
+  "defects": [
+   "5j"
+  ],
+  "hard_negative": false,
+  "expected": {
+   "decision": "REJECTED",
+   "doc_type": "purchase_order",
+   "rule_ids": [
+    "D0.2"
+   ],
+   "autofills": [],
+   "corrections": [],
+   "vendor_request": [],
+   "children": [],
+   "payable": null
+  },
+  "fields": {
+   "document_type": "purchase_order",
+   "vendor_name": "Ajanta Office Supplies Industries",
+   "vendor_tax_id": "29AJCCY3585F1ZF",
+   "invoice_number": "PO-V-947",
+   "invoice_date": "2026-12-17",
+   "due_date": null,
+   "payment_terms": "Net 30",
+   "po_number": "PO-50457",
+   "currency": "INR",
+   "billing_period": null,
+   "line_items": [
+    {
+     "item_code": "AOS-WBM4",
+     "description": "Whiteboard marker set of 4",
+     "quantity": 60.0,
+     "unit_price": 190,
+     "amount": 11400.0
+    },
+    {
+     "item_code": "AOS-T26A",
+     "description": "Toner cartridge 26A compatible",
+     "quantity": 10.0,
+     "unit_price": 3451,
+     "amount": 34510.0
+    }
+   ],
+   "extra_charges": [],
+   "subtotal": 45910.0,
+   "tax_rate": 5.0,
+   "tax_amount": 2295.5,
+   "total": 48205.5,
+   "amount_in_words": null,
+   "prices_include_tax": false,
+   "bank": {
+    "account_holder": null,
+    "account_number": null,
+    "ifsc": null,
+    "swift": null,
+    "bank_name": null
+   }
+  },
+  "truth": {
+   "subtotal": 45910.0,
+   "tax_amount": 2295.5,
+   "total": 48205.5,
+   "vendor_id": "T06",
+   "po_id": "PO-50457",
+   "invoice_number": "PO-V-947"
+  },
+  "preconditions": [],
+  "damage": {},
+  "note": "",
+  "extra": {},
+  "original": null
+ },
+ "ok": true,
+ "decision": "REJECTED",
+ "reason": "D0.2 Classified as NOT_INVOICE (purchase order); nothing to pay.",
+ "kind": "NOT_INVOICE",
+ "rules": [
+  {
+   "rule_id": "D0.2",
+   "defence": "D0",
+   "name": "Document type",
+   "passed": false,
+   "severity": "reject",
+   "message": "Classified as NOT_INVOICE (purchase order); nothing to pay.",
+   "evidence": {
+    "llm": "purchase_order",
+    "title": "purchase_order"
+   },
+   "weight": 0.0,
+   "na": false
+  },
+  {
+   "rule_id": "D4.4",
+   "defence": "D4",
+   "name": "Reader agreement",
+   "passed": false,
+   "severity": "hold",
+   "message": "Readers disagree on po_number; cannot pick a value safely.",
+   "evidence": {
+    "disagree": [
+     "po_number"
+    ],
+    "alternatives": {
+     "po_number": "PO-50457"
+    }
+   },
+   "weight": 0.0,
+   "na": false
+  },
+  {
+   "rule_id": "D4.7",
+   "defence": "D4",
+   "name": "PO",
+   "passed": false,
+   "severity": "hold",
+   "message": "PO 'PO-V-947' not found and no unique correction.",
+   "evidence": {
+    "candidates": [],
+    "chosen": null,
+    "unique": false
+   },
+   "weight": 0.0,
+   "na": false
+  }
+ ],
+ "ext": {
+  "document_type": "purchase_order",
+  "vendor_name": "Ajanta Office Supplies Industries",
+  "vendor_tax_id": "29AJCCY3585F1ZF",
+  "vendor_address": "228, Pithampur Sector 3, Mysuru 444327, Karnataka",
+  "invoice_number": "PO-V-947",
+  "invoice_date": "2026-12-17",
+  "due_date": "2027-01-16",
+  "payment_terms": "Net 30",
+  "po_number": "PO-V-947",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "AOS-WBM4",
+    "description": "Whiteboard marker set of 4",
+    "quantity": 60.0,
+    "unit_price": 190.0,
+    "amount": 11400.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "AOS-T26A",
+    "description": "Toner cartridge 26A compatible",
+    "quantity": 10.0,
+    "unit_price": 3451.0,
+    "amount": 34510.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 45910.0,
+  "tax_rate": 5.0,
+  "tax_amount": 2295.5,
+  "tax_breakdown": [
+   {
+    "rate": 2.5,
+    "taxable": null,
+    "tax": 1147.75
+   },
+   {
+    "rate": 2.5,
+    "taxable": null,
+    "tax": 1147.75
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 48205.5,
+  "amount_in_words": null,
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Ajanta Office Supplies Industries",
+   "account_number": "85055133256662",
+   "ifsc": "UTIB0393618",
+   "swift": "AXISINBB",
+   "bank_name": "Axis Bank"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "ext_read": {
+  "document_type": "purchase_order",
+  "vendor_name": "Ajanta Office Supplies Industries",
+  "vendor_tax_id": "29AJCCY3585F1ZF",
+  "vendor_address": "228, Pithampur Sector 3, Mysuru 444327, Karnataka",
+  "invoice_number": "PO-V-947",
+  "invoice_date": "2026-12-17",
+  "due_date": null,
+  "payment_terms": "Net 30",
+  "po_number": "PO-V-947",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "AOS-WBM4",
+    "description": "Whiteboard marker set of 4",
+    "quantity": 60.0,
+    "unit_price": 190.0,
+    "amount": 11400.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "AOS-T26A",
+    "description": "Toner cartridge 26A compatible",
+    "quantity": 10.0,
+    "unit_price": 3451.0,
+    "amount": 34510.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 45910.0,
+  "tax_rate": 5.0,
+  "tax_amount": 2295.5,
+  "tax_breakdown": [
+   {
+    "rate": 2.5,
+    "taxable": null,
+    "tax": 1147.75
+   },
+   {
+    "rate": 2.5,
+    "taxable": null,
+    "tax": 1147.75
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 48205.5,
+  "amount_in_words": null,
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": null,
+   "account_number": null,
+   "ifsc": null,
+   "swift": null,
+   "bank_name": null
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "fills": [
+  {
+   "field": "bank.account_number",
+   "value": "85055133256662",
+   "source": "vendor_master",
+   "how": "no bank details printed; verified master account"
+  },
+  {
+   "field": "due_date",
+   "value": "2027-01-16",
+   "source": "terms",
+   "how": "invoice date + 'Net 30'"
+  }
+ ],
+ "corrections": [],
+ "missing": [],
+ "timings": {
+  "intake": 1.0,
+  "read": 8735.7,
+  "extract": 43960.9,
+  "verify": 10.0,
+  "match": 5.3,
+  "D0": 1.2,
+  "D1": 5.3,
+  "D2": 1.5,
+  "D3": 0.8,
+  "D4": 0.9,
+  "decide": 0.8,
+  "resolve": 5.9,
+  "total": 52777.2,
+  "complete": 52777.2
+ },
+ "cost_usd": 0.0007578000000000001,
+ "cached": false,
+ "readers": {
+  "ocr": {
+   "ok": true,
+   "model": "gemini:gemini-3.1-flash-lite",
+   "ms": 2238,
+   "cached": false,
+   "error": null,
+   "tried": [
+    {
+     "model": "groq:openai/gpt-oss-120b",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: groq:openai/gpt-oss-120b rate-limited until 20:09"
+    },
+    {
+     "model": "gemini:gemini-3.1-flash-lite",
+     "ok": true,
+     "ms": 2238,
+     "cached": false,
+     "error": null
+    }
+   ],
+   "engine": "doctr"
+  },
+  "vision": {
+   "ok": true,
+   "model": "gemini:gemini-3.1-flash-lite",
+   "ms": 24567,
+   "cached": false,
+   "error": null,
+   "tried": [
+    {
+     "model": "gemini:gemini-3.5-flash",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: gemini:gemini-3.5-flash rate-limited until 20:29"
+    },
+    {
+     "model": "gemini:gemini-3.1-flash-lite",
+     "ok": true,
+     "ms": 24567,
+     "cached": false,
+     "error": null
+    }
+   ],
+   "engine": null
+  }
+ },
+ "quality": {
+  "kind": "scan",
+  "rotation": 0,
+  "skew": -0.5,
+  "perspective": false,
+  "blur": 868.1,
+  "usable": true,
+  "pages": 1,
+  "ocr_engine": "doctr",
+  "ocr_conf": 0.997
+ },
+ "vendor_id": "T06",
+ "po_id": null,
+ "po_source": "none",
+ "internal_ref": null,
+ "payable": null,
+ "children": null,
+ "audit": [
+  {
+   "event": "intake",
+   "data": "{\"filename\": \"test-234-5j-not-invoice-purchase_order.pdf\", \"sha256\": \"2345e00f178dd77811e88f53dd39e945b9aeabc950f6d3d189eab8cb3579d494\", \"sender\": \"accounts@ajantaofficesuppliesin.in\", \"bytes\": 397522}"
+  },
+  {
+   "event": "decision",
+   "data": "{\"decision\": \"REJECTED\", \"reason\": \"D0.2 Classified as NOT_INVOICE (purchase order); nothing to pay.\", \"failed\": [\"D0.2\", \"D4.4\", \"D4.7\"]}"
+  },
+  {
+   "event": "resolved",
+   "data": "{\"decision\": \"REJECTED\", \"payments\": [], \"notifications\": [], \"tasks\": [\"T-00001\"]}"
+  }
+ ],
+ "notifications": [],
+ "tasks": [
+  {
+   "type": "not_invoice",
+   "title": "Document is not an invoice (purchase_order); file or route",
+   "assignee_role": "ap"
+  }
+ ],
+ "wall_s": 52.78
+}

@@ -1,0 +1,562 @@
+{
+ "case_id": "test-094-d2neg-urgent-correct-bank",
+ "split": "test",
+ "gt": {
+  "case_id": "test-094-d2neg-urgent-correct-bank",
+  "split": "test",
+  "scenario": "d2neg-urgent-correct-bank",
+  "template": "minimal",
+  "template_seen": true,
+  "format": "scan150",
+  "file": "test-094-d2neg-urgent-correct-bank.jpg",
+  "file_type": "jpg",
+  "currency": "INR",
+  "vendor_id": "T10",
+  "sender_email": "accounts@meghdootvalves.co.in",
+  "defences": [
+   "D2"
+  ],
+  "defects": [],
+  "hard_negative": true,
+  "expected": {
+   "decision": "APPROVED",
+   "doc_type": "invoice",
+   "rule_ids": [],
+   "autofills": [],
+   "corrections": [],
+   "vendor_request": [],
+   "children": [],
+   "payable": null
+  },
+  "fields": {
+   "document_type": "invoice",
+   "vendor_name": "Meghdoot Valves Private Limited",
+   "vendor_tax_id": "08MJSCU4565C1Z3",
+   "invoice_number": "MVP1447",
+   "invoice_date": "2026-12-17",
+   "due_date": null,
+   "payment_terms": "Net 45",
+   "po_number": "PO-50177",
+   "currency": "INR",
+   "billing_period": null,
+   "line_items": [
+    {
+     "item_code": "MVP-FLG50",
+     "description": "Weld-neck flange DN50 PN16",
+     "quantity": 25.0,
+     "unit_price": 3934,
+     "amount": 98350.0
+    },
+    {
+     "item_code": "MVP-VLV25",
+     "description": "Stainless ball valve DN25",
+     "quantity": 8.0,
+     "unit_price": 6685,
+     "amount": 53480.0
+    },
+    {
+     "item_code": "MVP-CHK40",
+     "description": "Check valve DN40 PN16",
+     "quantity": 10.0,
+     "unit_price": 9444,
+     "amount": 94440.0
+    }
+   ],
+   "extra_charges": [],
+   "subtotal": 246270.0,
+   "tax_rate": 18.0,
+   "tax_amount": 44328.6,
+   "total": 290598.6,
+   "amount_in_words": null,
+   "prices_include_tax": false,
+   "bank": {
+    "account_holder": "Meghdoot Valves Private Limited",
+    "account_number": "62691154269214",
+    "ifsc": "HDFC0151397",
+    "swift": "HDFCINBB",
+    "bank_name": "HDFC Bank"
+   }
+  },
+  "truth": {
+   "subtotal": 246270.0,
+   "tax_amount": 44328.6,
+   "total": 290598.6,
+   "vendor_id": "T10",
+   "po_id": "PO-50177",
+   "invoice_number": "MVP1447"
+  },
+  "preconditions": [],
+  "damage": {},
+  "note": "",
+  "extra": {},
+  "original": null
+ },
+ "ok": true,
+ "decision": "HOLD",
+ "reason": "Payment FROZEN: D2.1 Invoice account xxxxxxxxxx9214 differs from verified master account xxxxxxxxxx9214. Payment frozen.; D2.2 IFSC bank code HDFC inconsistent with bank name 'Bank'. | Also: D4.3 1 value(s) not found on the page: invoice_date.; D4.4 Readers disagree on invoice_number, invoice_date, po_number; cannot pick a value safely.",
+ "kind": "FREEZE",
+ "rules": [
+  {
+   "rule_id": "D2.1",
+   "defence": "D2",
+   "name": "Account vs master",
+   "passed": false,
+   "severity": "freeze",
+   "message": "Invoice account xxxxxxxxxx9214 differs from verified master account xxxxxxxxxx9214. Payment frozen.",
+   "evidence": {
+    "invoice": "xxxxxxxxxx9214",
+    "master": "xxxxxxxxxx9214",
+    "invoice_full": "62897154269214"
+   },
+   "weight": 0.0,
+   "na": false
+  },
+  {
+   "rule_id": "D2.2",
+   "defence": "D2",
+   "name": "Routing / bank / country",
+   "passed": false,
+   "severity": "freeze",
+   "message": "IFSC bank code HDFC inconsistent with bank name 'Bank'.",
+   "evidence": {
+    "issues": [
+     "IFSC bank code HDFC inconsistent with bank name 'Bank'"
+    ]
+   },
+   "weight": 0.0,
+   "na": false
+  },
+  {
+   "rule_id": "D2.5",
+   "defence": "D2",
+   "name": "Pressure language",
+   "passed": false,
+   "severity": "signal",
+   "message": "Pressure wording found: immediately (signal only).",
+   "evidence": {
+    "phrases": [
+     "immediately"
+    ]
+   },
+   "weight": 0.2,
+   "na": false
+  },
+  {
+   "rule_id": "D2.6",
+   "defence": "D2",
+   "name": "Behaviour",
+   "passed": false,
+   "severity": "signal",
+   "message": "first payment to this account; amount z-score 7.3 vs vendor history.",
+   "evidence": {
+    "z_score": 7.33,
+    "history": 10,
+    "signals": [
+     "first payment to this account",
+     "amount z-score 7.3 vs vendor history"
+    ],
+    "verified_change": false
+   },
+   "weight": 0.44999999999999996,
+   "na": false
+  },
+  {
+   "rule_id": "D4.3",
+   "defence": "D4",
+   "name": "Grounding",
+   "passed": false,
+   "severity": "hold",
+   "message": "1 value(s) not found on the page: invoice_date.",
+   "evidence": {
+    "ungrounded": [
+     "invoice_date"
+    ]
+   },
+   "weight": 0.0,
+   "na": false
+  },
+  {
+   "rule_id": "D4.4",
+   "defence": "D4",
+   "name": "Reader agreement",
+   "passed": false,
+   "severity": "hold",
+   "message": "Readers disagree on invoice_number, invoice_date, po_number; cannot pick a value safely.",
+   "evidence": {
+    "disagree": [
+     "invoice_number",
+     "invoice_date",
+     "po_number"
+    ],
+    "alternatives": {
+     "invoice_number": "MVP144",
+     "invoice_date": "2026-12-01",
+     "po_number": "PO-5087"
+    }
+   },
+   "weight": 0.0,
+   "na": false
+  },
+  {
+   "rule_id": "D4.6",
+   "defence": "D4",
+   "name": "Fill / correct",
+   "passed": false,
+   "severity": "hold",
+   "message": "Cannot fill from trusted data: invoice_number (not printed). Vendor request sent; internal ref IP-INT-00001.",
+   "evidence": {
+    "missing": [
+     {
+      "field": "invoice_number",
+      "why": "not printed"
+     }
+    ],
+    "fills": [
+     {
+      "field": "vendor_tax_id",
+      "value": "08MJSCU4565C1Z3",
+      "source": "vendor_master",
+      "how": "vendor master record"
+     },
+     {
+      "field": "currency",
+      "value": "INR",
+      "source": "po",
+      "how": "PO / vendor currency"
+     },
+     {
+      "field": "due_date",
+      "value": "2026-02-15",
+      "source": "terms",
+      "how": "invoice date + 'Net 45'"
+     }
+    ],
+    "corrections": [
+     {
+      "field": "line_items.0.item_code",
+      "from": "FLG5",
+      "to": "MVP-FLG50",
+      "why": "description + price match PO line"
+     }
+    ]
+   },
+   "weight": 0.0,
+   "na": false
+  }
+ ],
+ "ext": {
+  "document_type": "invoice",
+  "vendor_name": "MEGHDOOT VALVES, PRIVATE LIMITED",
+  "vendor_tax_id": "08MJSCU4565C1Z3",
+  "vendor_address": "33, Area, Udaipur 360614, Rajasthars",
+  "invoice_number": null,
+  "invoice_date": "2026-01-01",
+  "due_date": "2026-02-15",
+  "payment_terms": null,
+  "po_number": null,
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "MVP-FLG50",
+    "description": "Weld-neck flange DN50 PN16",
+    "quantity": 25.0,
+    "unit_price": 3934.0,
+    "amount": 98350.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": null,
+    "description": "Stainless ball valve DN25",
+    "quantity": 8.0,
+    "unit_price": 6685.0,
+    "amount": 53480.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": null,
+    "description": "Check valve DN40 PN16",
+    "quantity": 10.0,
+    "unit_price": 9444.0,
+    "amount": 94440.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 246270.0,
+  "tax_rate": 18.0,
+  "tax_amount": 44328.6,
+  "tax_breakdown": [
+   {
+    "rate": 18.0,
+    "taxable": 246270.0,
+    "tax": 44328.6
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 290598.6,
+  "amount_in_words": null,
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "hdoot Valves Private Limited",
+   "account_number": "62897154269214",
+   "ifsc": "HDFC0151397",
+   "swift": "HDFCINBB",
+   "bank_name": "Bank"
+  },
+  "confidence": {
+   "vendor_name": 0.95,
+   "invoice_number": 0.0,
+   "invoice_date": 0.8,
+   "po_number": 0.0,
+   "line_items": 0.9,
+   "total": 0.9,
+   "bank": 0.85
+  }
+ },
+ "ext_read": {
+  "document_type": "invoice",
+  "vendor_name": "MEGHDOOT VALVES, PRIVATE LIMITED",
+  "vendor_tax_id": null,
+  "vendor_address": "33, Area, Udaipur 360614, Rajasthars",
+  "invoice_number": null,
+  "invoice_date": "2026-01-01",
+  "due_date": null,
+  "payment_terms": null,
+  "po_number": null,
+  "currency": null,
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "FLG5",
+    "description": "Weld-neck flange DN50 PN16",
+    "quantity": 25.0,
+    "unit_price": 3934.0,
+    "amount": 98350.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": null,
+    "description": "Stainless ball valve DN25",
+    "quantity": 8.0,
+    "unit_price": 6685.0,
+    "amount": 53480.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": null,
+    "description": "Check valve DN40 PN16",
+    "quantity": 10.0,
+    "unit_price": 9444.0,
+    "amount": 94440.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 246270.0,
+  "tax_rate": 18.0,
+  "tax_amount": 44328.6,
+  "tax_breakdown": [
+   {
+    "rate": 18.0,
+    "taxable": 246270.0,
+    "tax": 44328.6
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 290598.6,
+  "amount_in_words": null,
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "hdoot Valves Private Limited",
+   "account_number": "62897154269214",
+   "ifsc": "HDFC0151397",
+   "swift": "HDFCINBB",
+   "bank_name": "Bank"
+  },
+  "confidence": {
+   "vendor_name": 0.95,
+   "invoice_number": 0.0,
+   "invoice_date": 0.8,
+   "po_number": 0.0,
+   "line_items": 0.9,
+   "total": 0.9,
+   "bank": 0.85
+  }
+ },
+ "fills": [
+  {
+   "field": "vendor_tax_id",
+   "value": "08MJSCU4565C1Z3",
+   "source": "vendor_master",
+   "how": "vendor master record"
+  },
+  {
+   "field": "currency",
+   "value": "INR",
+   "source": "po",
+   "how": "PO / vendor currency"
+  },
+  {
+   "field": "due_date",
+   "value": "2026-02-15",
+   "source": "terms",
+   "how": "invoice date + 'Net 45'"
+  }
+ ],
+ "corrections": [
+  {
+   "field": "line_items.0.item_code",
+   "from": "FLG5",
+   "to": "MVP-FLG50",
+   "why": "description + price match PO line"
+  }
+ ],
+ "missing": [
+  {
+   "field": "invoice_number",
+   "why": "not printed"
+  }
+ ],
+ "timings": {
+  "intake": 1.0,
+  "read": 6052.6,
+  "extract": 30305.5,
+  "verify": 138.6,
+  "match": 31.4,
+  "D0": 0.9,
+  "D1": 5.2,
+  "D2": 2.3,
+  "D3": 0.9,
+  "D4": 1.0,
+  "decide": 0.7,
+  "resolve": 20.0,
+  "total": 36606.2,
+  "complete": 36606.2
+ },
+ "cost_usd": 0.0008355999999999999,
+ "cached": false,
+ "readers": {
+  "ocr": {
+   "ok": true,
+   "model": "gemini:gemini-3.1-flash-lite",
+   "ms": 4118,
+   "cached": false,
+   "error": null,
+   "tried": [
+    {
+     "model": "groq:openai/gpt-oss-120b",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: groq:openai/gpt-oss-120b rate-limited until 20:09"
+    },
+    {
+     "model": "gemini:gemini-3.1-flash-lite",
+     "ok": true,
+     "ms": 4118,
+     "cached": false,
+     "error": null
+    }
+   ],
+   "engine": "doctr"
+  },
+  "vision": {
+   "ok": true,
+   "model": "gemini:gemini-3.1-flash-lite",
+   "ms": 5787,
+   "cached": false,
+   "error": null,
+   "tried": [
+    {
+     "model": "gemini:gemini-3.5-flash",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: gemini:gemini-3.5-flash rate-limited until 20:29"
+    },
+    {
+     "model": "gemini:gemini-3.1-flash-lite",
+     "ok": true,
+     "ms": 5787,
+     "cached": false,
+     "error": null
+    }
+   ],
+   "engine": null
+  }
+ },
+ "quality": {
+  "kind": "scan",
+  "rotation": 0,
+  "skew": 0.2,
+  "perspective": false,
+  "blur": 356.3,
+  "usable": true,
+  "pages": 1,
+  "ocr_engine": "doctr",
+  "ocr_conf": 0.893
+ },
+ "vendor_id": "T10",
+ "po_id": "PO-50177",
+ "po_source": "inferred",
+ "internal_ref": "IP-INT-00001",
+ "payable": 290598.6,
+ "children": null,
+ "audit": [
+  {
+   "event": "intake",
+   "data": "{\"filename\": \"test-094-d2neg-urgent-correct-bank.jpg\", \"sha256\": \"560efe34e60d6ee4e79e23c05c4f3fbab88b0362201d14d329d00dde412b57fe\", \"sender\": \"accounts@meghdootvalves.co.in\", \"bytes\": 226202}"
+  },
+  {
+   "event": "decision",
+   "data": "{\"decision\": \"HOLD\", \"reason\": \"Payment FROZEN: D2.1 Invoice account xxxxxxxxxx9214 differs from verified master account xxxxxxxxxx9214. Payment frozen.; D2.2 IFSC bank code HDFC inconsistent with bank name 'Bank'. | Also: D4.3 1 value(s) not found on the page: invoice_date.; D4.4 Readers disagree on invoice_number, invoice_date, po_number; cannot pick a value safely.\", \"failed\": [\"D2.1\", \"D2.2\", \"D2.5\", \"D2.6\", \"D4.3\", \"D4.4\", \"D4.6\"]}"
+  },
+  {
+   "event": "resolved",
+   "data": "{\"decision\": \"HOLD\", \"payments\": [\"PAY-00001\"], \"notifications\": [\"N-00001\", \"N-00002\", \"N-00003\", \"N-00004\"], \"tasks\": [\"T-00001\"]}"
+  }
+ ],
+ "notifications": [
+  {
+   "kind": "fraud_alert",
+   "to_role": "finance_controller",
+   "to_email": "meowyadav2+controller@gmail.com",
+   "subject": "URGENT: payment frozen, bank details mismatch - Meghdoot Valves Private Limited IP-INT-00001",
+   "status": "logged"
+  },
+  {
+   "kind": "vendor_bank_verification",
+   "to_role": "vendor",
+   "to_email": "meowyadav2+vendor.t10@gmail.com",
+   "subject": "Please confirm your bank details - invoice IP-INT-00001",
+   "status": "logged"
+  },
+  {
+   "kind": "po_owner_fraud_notice",
+   "to_role": "po_owner",
+   "to_email": "meowyadav2+po.farhan@gmail.com",
+   "subject": "FYI: payment on PO PO-50177 frozen",
+   "status": "logged"
+  },
+  {
+   "kind": "vendor_request",
+   "to_role": "vendor",
+   "to_email": "meowyadav2+vendor.t10@gmail.com",
+   "subject": "Information needed for your invoice IP-INT-00001",
+   "status": "logged"
+  }
+ ],
+ "tasks": [
+  {
+   "type": "callback",
+   "title": "Call Meghdoot Valves Private Limited on the registered number to verify bank details",
+   "assignee_role": "finance_controller"
+  }
+ ],
+ "wall_s": 36.61
+}

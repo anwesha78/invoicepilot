@@ -1,0 +1,358 @@
+{
+ "case_id": "dev-067-5b-fade-page",
+ "split": "dev",
+ "gt": {
+  "case_id": "dev-067-5b-fade-page",
+  "split": "dev",
+  "scenario": "5b-fade-page",
+  "template": "minimal",
+  "template_seen": true,
+  "format": "scan300",
+  "file": "dev-067-5b-fade-page.pdf",
+  "file_type": "pdf",
+  "currency": "INR",
+  "vendor_id": "D08",
+  "sender_email": "accounts@godavaripackagingenter.in",
+  "defences": [
+   "D4"
+  ],
+  "defects": [
+   "5b"
+  ],
+  "hard_negative": false,
+  "expected": {
+   "decision": "APPROVED",
+   "doc_type": "invoice",
+   "rule_ids": [
+    "D4.1"
+   ],
+   "autofills": [],
+   "corrections": [],
+   "vendor_request": [],
+   "children": [],
+   "payable": null
+  },
+  "fields": {
+   "document_type": "invoice",
+   "vendor_name": "Godavari Packaging Enterprises",
+   "vendor_tax_id": "27GCWCD5214P1ZM",
+   "invoice_number": "GPE1667",
+   "invoice_date": "2026-12-17",
+   "due_date": null,
+   "payment_terms": "Net 15",
+   "po_number": "PO-30147",
+   "currency": "INR",
+   "billing_period": null,
+   "line_items": [
+    {
+     "item_code": "GPE-SW50",
+     "description": "Stretch wrap film 500 mm roll",
+     "quantity": 60.0,
+     "unit_price": 906,
+     "amount": 54360.0
+    },
+    {
+     "item_code": "GPE-PL12",
+     "description": "Wooden pallet 1200 x 1000 mm",
+     "quantity": 25.0,
+     "unit_price": 1070,
+     "amount": 26750.0
+    }
+   ],
+   "extra_charges": [],
+   "subtotal": 81110.0,
+   "tax_rate": 18.0,
+   "tax_amount": 14599.8,
+   "total": 95709.8,
+   "amount_in_words": null,
+   "prices_include_tax": false,
+   "bank": {
+    "account_holder": "Godavari Packaging Enterprises",
+    "account_number": "62099818963929",
+    "ifsc": "ICIC0585094",
+    "swift": "ICICINBB",
+    "bank_name": "ICICI Bank"
+   }
+  },
+  "truth": {
+   "subtotal": 81110.0,
+   "tax_amount": 14599.8,
+   "total": 95709.8,
+   "vendor_id": "D08",
+   "po_id": "PO-30147",
+   "invoice_number": "GPE1667"
+  },
+  "preconditions": [],
+  "damage": {
+   "kind": "fade",
+   "field": null
+  },
+  "note": "",
+  "extra": {},
+  "original": null
+ },
+ "ok": true,
+ "decision": "APPROVED",
+ "reason": "All checks passed: duplicates (D1), bank (D2), 3-way match (D3) and data quality (D4). Work completed automatically: D4.1, D4.6. Signals noted (not blocking): D2.6 amount z-score 65.6 vs vendor history.",
+ "kind": "STRAIGHT_THROUGH",
+ "rules": [
+  {
+   "rule_id": "D2.6",
+   "defence": "D2",
+   "name": "Behaviour",
+   "passed": false,
+   "severity": "signal",
+   "message": "amount z-score 65.6 vs vendor history.",
+   "evidence": {
+    "z_score": 65.59,
+    "history": 6,
+    "signals": [
+     "amount z-score 65.6 vs vendor history"
+    ],
+    "verified_change": false
+   },
+   "weight": 0.15,
+   "na": false
+  }
+ ],
+ "ext": {
+  "document_type": "invoice",
+  "vendor_name": "GODAVARI PACKAGING ENTERPRISES",
+  "vendor_tax_id": "27GCWCD5214P1ZM",
+  "vendor_address": "187, Sector 63, Thane 517306, Maharashtra",
+  "invoice_number": "GPE1667",
+  "invoice_date": "2026-12-17",
+  "due_date": "2027-01-01",
+  "payment_terms": "Net 15",
+  "po_number": "PO-30147",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "GPE-SW50",
+    "description": "Stretch wrap film 500 mm roll",
+    "quantity": 60.0,
+    "unit_price": 906.0,
+    "amount": 54360.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "GPE-PL12",
+    "description": "Wooden pallet 1200 x 1000 mm",
+    "quantity": 25.0,
+    "unit_price": 1070.0,
+    "amount": 26750.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 81110.0,
+  "tax_rate": 18.0,
+  "tax_amount": 14599.8,
+  "tax_breakdown": [
+   {
+    "rate": 18.0,
+    "taxable": 81110.0,
+    "tax": 14599.8
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 95709.8,
+  "amount_in_words": null,
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Godavari Packaging Enterprises",
+   "account_number": "62099818963929",
+   "ifsc": "ICIC0585094",
+   "swift": "ICICINBB",
+   "bank_name": "ICICI Bank"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "ext_read": {
+  "document_type": "invoice",
+  "vendor_name": "GODAVARI PACKAGING ENTERPRISES",
+  "vendor_tax_id": "27GCWCD5214P1ZM",
+  "vendor_address": "187, Sector 63, Thane 517306, Maharashtra",
+  "invoice_number": "GPE1667",
+  "invoice_date": "2026-12-17",
+  "due_date": null,
+  "payment_terms": "Net 15",
+  "po_number": "PO-30147",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "GPE-SW50",
+    "description": "Stretch wrap film 500 mm roll",
+    "quantity": 60.0,
+    "unit_price": 906.0,
+    "amount": 54360.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "GPE-PL12",
+    "description": "Wooden pallet 1200 x 1000 mm",
+    "quantity": 25.0,
+    "unit_price": 1070.0,
+    "amount": 26750.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 81110.0,
+  "tax_rate": 18.0,
+  "tax_amount": 14599.8,
+  "tax_breakdown": [
+   {
+    "rate": 18.0,
+    "taxable": 81110.0,
+    "tax": 14599.8
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 95709.8,
+  "amount_in_words": null,
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Godavari Packaging Enterprises",
+   "account_number": "62099818963929",
+   "ifsc": "ICIC0585094",
+   "swift": "ICICINBB",
+   "bank_name": "ICICI Bank"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "fills": [
+  {
+   "field": "due_date",
+   "value": "2027-01-01",
+   "source": "terms",
+   "how": "invoice date + 'Net 15'"
+  }
+ ],
+ "corrections": [],
+ "missing": [],
+ "timings": {
+  "intake": 1.1,
+  "read": 15492.6,
+  "extract": 9074.1,
+  "verify": 7.8,
+  "match": 9.5,
+  "D0": 1.0,
+  "D1": 7.2,
+  "D2": 2.9,
+  "D3": 0.9,
+  "D4": 0.9,
+  "decide": 0.9,
+  "resolve": 19.2,
+  "total": 24679.4,
+  "complete": 24679.4
+ },
+ "cost_usd": 0.0007903000000000001,
+ "cached": false,
+ "readers": {
+  "ocr": {
+   "ok": true,
+   "model": "gemini:gemini-3.1-flash-lite",
+   "ms": 8920,
+   "cached": false,
+   "error": null,
+   "tried": [
+    {
+     "model": "groq:openai/gpt-oss-120b",
+     "ok": false,
+     "ms": 151,
+     "cached": false,
+     "error": "InstructorRetryException: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m7w6s23tewj8sd47hezgkp3v` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 197415, Requested 4284. Please try again in 12m13.968s. Need more tokens? Upgrade to Dev T"
+    },
+    {
+     "model": "gemini:gemini-3.1-flash-lite",
+     "ok": true,
+     "ms": 8920,
+     "cached": false,
+     "error": null
+    }
+   ],
+   "engine": "doctr"
+  },
+  "vision": {
+   "ok": true,
+   "model": "gemini:gemini-3.1-flash-lite",
+   "ms": 6242,
+   "cached": true,
+   "error": null,
+   "tried": [
+    {
+     "model": "gemini:gemini-3.5-flash",
+     "ok": false,
+     "ms": 387,
+     "cached": false,
+     "error": "InstructorRetryException: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate"
+    },
+    {
+     "model": "gemini:gemini-3.1-flash-lite",
+     "ok": true,
+     "ms": 6242,
+     "cached": true,
+     "error": null
+    }
+   ],
+   "engine": null
+  }
+ },
+ "quality": {
+  "kind": "scan",
+  "rotation": 0,
+  "skew": -0.6,
+  "perspective": false,
+  "blur": 714.4,
+  "usable": true,
+  "pages": 1,
+  "ocr_engine": "doctr",
+  "ocr_conf": 0.972
+ },
+ "vendor_id": "D08",
+ "po_id": "PO-30147",
+ "po_source": "invoice",
+ "internal_ref": null,
+ "payable": 95709.8,
+ "children": null,
+ "audit": [
+  {
+   "event": "intake",
+   "data": "{\"filename\": \"dev-067-5b-fade-page.pdf\", \"sha256\": \"5f1778b58248b948934b08649ac10b45c1dc3ef52466bf15bbc291c6ed6e96fc\", \"sender\": \"accounts@godavaripackagingenter.in\", \"bytes\": 411748}"
+  },
+  {
+   "event": "decision",
+   "data": "{\"decision\": \"APPROVED\", \"reason\": \"All checks passed: duplicates (D1), bank (D2), 3-way match (D3) and data quality (D4). Work completed automatically: D4.1, D4.6. Signals noted (not blocking): D2.6 amount z-score 65.6 vs vendor history.\", \"failed\": [\"D2.6\"]}"
+  },
+  {
+   "event": "resolved",
+   "data": "{\"decision\": \"APPROVED\", \"payments\": [\"PAY-00001\"], \"notifications\": [], \"tasks\": []}"
+  }
+ ],
+ "notifications": [],
+ "tasks": [],
+ "wall_s": 24.68
+}

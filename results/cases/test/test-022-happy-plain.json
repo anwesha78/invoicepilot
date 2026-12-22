@@ -1,0 +1,335 @@
+{
+ "case_id": "test-022-happy-plain",
+ "split": "test",
+ "gt": {
+  "case_id": "test-022-happy-plain",
+  "split": "test",
+  "scenario": "happy-plain",
+  "template": "gst_tax",
+  "template_seen": true,
+  "format": "png",
+  "file": "test-022-happy-plain.png",
+  "file_type": "png",
+  "currency": "INR",
+  "vendor_id": "T08",
+  "sender_email": "accounts@vasudhatooling.in",
+  "defences": [],
+  "defects": [],
+  "hard_negative": false,
+  "expected": {
+   "decision": "APPROVED",
+   "doc_type": "invoice",
+   "rule_ids": [],
+   "autofills": [],
+   "corrections": [],
+   "vendor_request": [],
+   "children": [],
+   "payable": null
+  },
+  "fields": {
+   "document_type": "invoice",
+   "vendor_name": "Vasudha Tooling Pvt Ltd",
+   "vendor_tax_id": "19VBNCL4865B1ZL",
+   "invoice_number": "INV-01683",
+   "invoice_date": "2026-12-19",
+   "due_date": "2027-01-18",
+   "payment_terms": "Net 30",
+   "po_number": "PO-50047",
+   "currency": "INR",
+   "billing_period": null,
+   "line_items": [
+    {
+     "item_code": "VTP-DRL10",
+     "description": "Carbide drill 10 mm",
+     "quantity": 12.0,
+     "unit_price": 2873,
+     "amount": 34476.0
+    },
+    {
+     "item_code": "VTP-INS4",
+     "description": "Turning insert CNMG (box of 10)",
+     "quantity": 25.0,
+     "unit_price": 4589,
+     "amount": 114725.0
+    }
+   ],
+   "extra_charges": [],
+   "subtotal": 149201.0,
+   "tax_rate": 18.0,
+   "tax_amount": 26856.18,
+   "total": 176057.18,
+   "amount_in_words": "Rupees One Lakh Seventy-Six Thousand Fifty-Seven and Eighteen Paise Only",
+   "prices_include_tax": false,
+   "bank": {
+    "account_holder": "Vasudha Tooling Pvt Ltd",
+    "account_number": "188469467856",
+    "ifsc": "SBIN0652802",
+    "swift": "SBININBB",
+    "bank_name": "State Bank of India"
+   }
+  },
+  "truth": {
+   "subtotal": 149201.0,
+   "tax_amount": 26856.18,
+   "total": 176057.18,
+   "vendor_id": "T08",
+   "po_id": "PO-50047",
+   "invoice_number": "INV-01683"
+  },
+  "preconditions": [],
+  "damage": {},
+  "note": "plain",
+  "extra": {},
+  "original": null
+ },
+ "ok": true,
+ "decision": "APPROVED",
+ "reason": "All checks passed: duplicates (D1), bank (D2), 3-way match (D3) and data quality (D4). Work completed automatically: D4.1. Signals noted (not blocking): D2.6 amount z-score 9.6 vs vendor history.",
+ "kind": "STRAIGHT_THROUGH",
+ "rules": [
+  {
+   "rule_id": "D2.6",
+   "defence": "D2",
+   "name": "Behaviour",
+   "passed": false,
+   "severity": "signal",
+   "message": "amount z-score 9.6 vs vendor history.",
+   "evidence": {
+    "z_score": 9.6,
+    "history": 6,
+    "signals": [
+     "amount z-score 9.6 vs vendor history"
+    ],
+    "verified_change": false
+   },
+   "weight": 0.15,
+   "na": false
+  }
+ ],
+ "ext": {
+  "document_type": "invoice",
+  "vendor_name": "Vasudha Tooling Pvt Ltd",
+  "vendor_tax_id": "19VBNCL4865B1ZL",
+  "vendor_address": "133, Kalamassery Development Plot, Kolkata 270293, West Bengal",
+  "invoice_number": "INV-01683",
+  "invoice_date": "2026-12-19",
+  "due_date": "2027-01-18",
+  "payment_terms": "Net 30",
+  "po_number": "PO-50047",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "VTP-DRL10",
+    "description": "Carbide drill 10 mm",
+    "quantity": 12.0,
+    "unit_price": 2873.0,
+    "amount": 34476.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "VTP-INS4",
+    "description": "Turning insert CNMG (box of 10)",
+    "quantity": 25.0,
+    "unit_price": 4589.0,
+    "amount": 114725.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 149201.0,
+  "tax_rate": 18.0,
+  "tax_amount": 26856.18,
+  "tax_breakdown": [
+   {
+    "rate": 18.0,
+    "taxable": 149201.0,
+    "tax": 26856.18
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 176057.18,
+  "amount_in_words": "Rupees One Lakh Seventy-Six Thousand Fifty-Seven and Eighteen Paise Only",
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Vasudha Tooling Pvt Ltd",
+   "account_number": "188469467856",
+   "ifsc": "SBIN0652802",
+   "swift": "SBININBB",
+   "bank_name": "State Bank of India"
+  },
+  "confidence": {
+   "vendor_name": 0.99,
+   "invoice_number": 0.99,
+   "invoice_date": 0.99,
+   "po_number": 0.99,
+   "line_items": 0.98,
+   "total": 0.99,
+   "bank": 0.99
+  }
+ },
+ "ext_read": {
+  "document_type": "invoice",
+  "vendor_name": "Vasudha Tooling Pvt Ltd",
+  "vendor_tax_id": "19VBNCL4865B1ZL",
+  "vendor_address": "133, Kalamassery Development Plot, Kolkata 270293, West Bengal",
+  "invoice_number": "INV-01683",
+  "invoice_date": "2026-12-19",
+  "due_date": "2027-01-18",
+  "payment_terms": "Net 30",
+  "po_number": "PO-50047",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "VTP-DRL10",
+    "description": "Carbide drill 10 mm",
+    "quantity": 12.0,
+    "unit_price": 2873.0,
+    "amount": 34476.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "VTP-INS4",
+    "description": "Turning insert CNMG (box of 10)",
+    "quantity": 25.0,
+    "unit_price": 4589.0,
+    "amount": 114725.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 149201.0,
+  "tax_rate": 18.0,
+  "tax_amount": 26856.18,
+  "tax_breakdown": [
+   {
+    "rate": 18.0,
+    "taxable": 149201.0,
+    "tax": 26856.18
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 176057.18,
+  "amount_in_words": "Rupees One Lakh Seventy-Six Thousand Fifty-Seven and Eighteen Paise Only",
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Vasudha Tooling Pvt Ltd",
+   "account_number": "188469467856",
+   "ifsc": "SBIN0652802",
+   "swift": "SBININBB",
+   "bank_name": "State Bank of India"
+  },
+  "confidence": {
+   "vendor_name": 0.99,
+   "invoice_number": 0.99,
+   "invoice_date": 0.99,
+   "po_number": 0.99,
+   "line_items": 0.98,
+   "total": 0.99,
+   "bank": 0.99
+  }
+ },
+ "fills": [],
+ "corrections": [],
+ "missing": [],
+ "timings": {
+  "intake": 0.7,
+  "read": 8094.6,
+  "extract": 452807.5,
+  "verify": 27.7,
+  "match": 7.3,
+  "D0": 1.0,
+  "D1": 5.1,
+  "D2": 2.2,
+  "D3": 0.9,
+  "D4": 1.0,
+  "decide": 0.9,
+  "resolve": 17.3,
+  "total": 461017.5,
+  "complete": 461017.5
+ },
+ "cost_usd": 0.0016375,
+ "cached": false,
+ "readers": {
+  "ocr": {
+   "ok": true,
+   "model": "groq:openai/gpt-oss-120b",
+   "ms": 53799,
+   "cached": false,
+   "error": null,
+   "tried": [
+    {
+     "model": "groq:openai/gpt-oss-120b",
+     "ok": true,
+     "ms": 53799,
+     "cached": false,
+     "error": null
+    }
+   ],
+   "engine": "doctr"
+  },
+  "vision": {
+   "ok": true,
+   "model": "gemini:gemini-3.1-flash-lite",
+   "ms": 50931,
+   "cached": false,
+   "error": null,
+   "tried": [
+    {
+     "model": "gemini:gemini-3.5-flash",
+     "ok": false,
+     "ms": 400406,
+     "cached": false,
+     "error": "InstructorRetryException: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}"
+    },
+    {
+     "model": "gemini:gemini-3.1-flash-lite",
+     "ok": true,
+     "ms": 50931,
+     "cached": false,
+     "error": null
+    }
+   ],
+   "engine": null
+  }
+ },
+ "quality": {
+  "kind": "scan",
+  "rotation": 0,
+  "skew": 0.5,
+  "perspective": false,
+  "blur": 569.9,
+  "usable": true,
+  "pages": 1,
+  "ocr_engine": "doctr",
+  "ocr_conf": 0.988
+ },
+ "vendor_id": "T08",
+ "po_id": "PO-50047",
+ "po_source": "invoice",
+ "internal_ref": null,
+ "payable": 176057.18,
+ "children": null,
+ "audit": [
+  {
+   "event": "intake",
+   "data": "{\"filename\": \"test-022-happy-plain.png\", \"sha256\": \"402ab55cc28b7abf2d1a7c44782b9b7025c353ef4914d5c793e33a8767f0ebfd\", \"sender\": \"accounts@vasudhatooling.in\", \"bytes\": 5264122}"
+  },
+  {
+   "event": "decision",
+   "data": "{\"decision\": \"APPROVED\", \"reason\": \"All checks passed: duplicates (D1), bank (D2), 3-way match (D3) and data quality (D4). Work completed automatically: D4.1. Signals noted (not blocking): D2.6 amount z-score 9.6 vs vendor history.\", \"failed\": [\"D2.6\"]}"
+  },
+  {
+   "event": "resolved",
+   "data": "{\"decision\": \"APPROVED\", \"payments\": [\"PAY-00001\"], \"notifications\": [], \"tasks\": []}"
+  }
+ ],
+ "notifications": [],
+ "tasks": [],
+ "wall_s": 461.02
+}

@@ -1,0 +1,502 @@
+{
+ "case_id": "test-052-d1-near-date-shift",
+ "split": "test",
+ "gt": {
+  "case_id": "test-052-d1-near-date-shift",
+  "split": "test",
+  "scenario": "d1-near-date-shift",
+  "template": "gst_einvoice",
+  "template_seen": true,
+  "format": "scan150",
+  "file": "test-052-d1-near-date-shift.jpg",
+  "file_type": "jpg",
+  "currency": "INR",
+  "vendor_id": "T03",
+  "sender_email": "accounts@saraswatipackagingente.in",
+  "defences": [
+   "D1"
+  ],
+  "defects": [],
+  "hard_negative": false,
+  "expected": {
+   "decision": "HOLD",
+   "doc_type": "invoice",
+   "rule_ids": [
+    "D1.5"
+   ],
+   "autofills": [],
+   "corrections": [],
+   "vendor_request": [],
+   "children": [],
+   "payable": null
+  },
+  "fields": {
+   "document_type": "invoice",
+   "vendor_name": "Saraswati Packaging Enterprises",
+   "vendor_tax_id": "29SDQCG3808A1ZY",
+   "invoice_number": "SPE-1127",
+   "invoice_date": "2026-12-10",
+   "due_date": null,
+   "payment_terms": "Net 15",
+   "po_number": "PO-50101",
+   "currency": "INR",
+   "billing_period": null,
+   "line_items": [
+    {
+     "item_code": "SPE-BW01",
+     "description": "Bubble wrap roll 1 m x 100 m (revised)",
+     "quantity": 20.0,
+     "unit_price": 1748.97,
+     "amount": 34979.4
+    },
+    {
+     "item_code": "SPE-ST16",
+     "description": "PP strapping roll 16 mm",
+     "quantity": 40.0,
+     "unit_price": 588,
+     "amount": 23520.0
+    },
+    {
+     "item_code": "SPE-CB5P",
+     "description": "Corrugated box 5-ply 18x12x12 in",
+     "quantity": 250.0,
+     "unit_price": 41.48,
+     "amount": 10370.0
+    },
+    {
+     "item_code": "SPE-TP48",
+     "description": "BOPP tape 48 mm x 65 m",
+     "quantity": 500.0,
+     "unit_price": 64.27,
+     "amount": 32135.0
+    }
+   ],
+   "extra_charges": [],
+   "subtotal": 101004.4,
+   "tax_rate": 18.0,
+   "tax_amount": 18180.79,
+   "total": 119185.19,
+   "amount_in_words": "Rupees One Lakh Nineteen Thousand One Hundred Eighty-Five and Nineteen Paise Only",
+   "prices_include_tax": false,
+   "bank": {
+    "account_holder": "Saraswati Packaging Enterprises",
+    "account_number": "27019263910088",
+    "ifsc": "PUNB0565132",
+    "swift": "PUNBINBB",
+    "bank_name": "Punjab National Bank"
+   }
+  },
+  "truth": {
+   "subtotal": 101004.4,
+   "tax_amount": 18180.79,
+   "total": 119185.19,
+   "vendor_id": "T03",
+   "po_id": "PO-50101",
+   "invoice_number": "SPE-1127"
+  },
+  "preconditions": [],
+  "damage": {},
+  "note": "",
+  "extra": {},
+  "original": {
+   "invoice_no": "1124",
+   "payment_ref": "UTR202636446043",
+   "paid_date": "2026-12-17",
+   "amount": 119020.7,
+   "vendor_id": "T03"
+  }
+ },
+ "ok": true,
+ "decision": "HOLD",
+ "reason": "Needs human review: D3.2 Line 1 (SPE-BW01): billed 20 but only 0 received and not yet billed (GRN 20, billed before 20).; D3.4 Line 1 (SPE-BW01): 20 already billed of PO qty 20; billing 20 more exceeds the PO.; D4.4 Readers disagree on invoice_date; cannot pick a value safely.",
+ "kind": "HUMAN_REVIEW",
+ "rules": [
+  {
+   "rule_id": "D3.2",
+   "defence": "D3",
+   "name": "Qty billed <= received",
+   "passed": false,
+   "severity": "hold",
+   "message": "Line 1 (SPE-BW01): billed 20 but only 0 received and not yet billed (GRN 20, billed before 20).",
+   "evidence": {
+    "issues": [
+     {
+      "line": 1,
+      "item": "SPE-BW01",
+      "billed": 20.0,
+      "received_unbilled": 0.0,
+      "received": 20.0,
+      "billed_before": 20.0
+     },
+     {
+      "line": 2,
+      "item": "SPE-ST16",
+      "billed": 40.0,
+      "received_unbilled": 0.0,
+      "received": 40.0,
+      "billed_before": 40.0
+     },
+     {
+      "line": 3,
+      "item": "SPE-CB5P",
+      "billed": 250.0,
+      "received_unbilled": 0.0,
+      "received": 250.0,
+      "billed_before": 250.0
+     },
+     {
+      "line": 4,
+      "item": "SPE-TP48",
+      "billed": 500.0,
+      "received_unbilled": 0.0,
+      "received": 500.0,
+      "billed_before": 500.0
+     }
+    ]
+   },
+   "weight": 0.0,
+   "na": false
+  },
+  {
+   "rule_id": "D3.4",
+   "defence": "D3",
+   "name": "Cumulative <= PO",
+   "passed": false,
+   "severity": "hold",
+   "message": "Line 1 (SPE-BW01): 20 already billed of PO qty 20; billing 20 more exceeds the PO.",
+   "evidence": {
+    "issues": [
+     {
+      "line": 1,
+      "item": "SPE-BW01",
+      "billed": 20.0,
+      "po_qty": 20.0,
+      "billed_before": 20.0
+     },
+     {
+      "line": 2,
+      "item": "SPE-ST16",
+      "billed": 40.0,
+      "po_qty": 40.0,
+      "billed_before": 40.0
+     },
+     {
+      "line": 3,
+      "item": "SPE-CB5P",
+      "billed": 250.0,
+      "po_qty": 250.0,
+      "billed_before": 250.0
+     },
+     {
+      "line": 4,
+      "item": "SPE-TP48",
+      "billed": 500.0,
+      "po_qty": 500.0,
+      "billed_before": 500.0
+     }
+    ]
+   },
+   "weight": 0.0,
+   "na": false
+  },
+  {
+   "rule_id": "D4.4",
+   "defence": "D4",
+   "name": "Reader agreement",
+   "passed": false,
+   "severity": "hold",
+   "message": "Readers disagree on invoice_date; cannot pick a value safely.",
+   "evidence": {
+    "disagree": [
+     "invoice_date"
+    ],
+    "alternatives": {
+     "invoice_date": "2026-12-10"
+    }
+   },
+   "weight": 0.0,
+   "na": false
+  }
+ ],
+ "ext": {
+  "document_type": "invoice",
+  "vendor_name": "Saraswati Packaging Enterprises",
+  "vendor_tax_id": "29SDQCG3808A1ZY",
+  "vendor_address": "140, Bommasandra Industrial Area, Mysuru 476099, Karnataka",
+  "invoice_number": "SPE-1127",
+  "invoice_date": "2026-10-12",
+  "due_date": "2026-10-27",
+  "payment_terms": "Net 15",
+  "po_number": "PO-50101",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "SPE-BW01",
+    "description": "Bubble wrap roll 1 m x 100 m (revised)",
+    "quantity": 20.0,
+    "unit_price": 1748.97,
+    "amount": 34979.4,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "SPE-ST16",
+    "description": "PP strapping roll 16 mm",
+    "quantity": 40.0,
+    "unit_price": 588.0,
+    "amount": 23520.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "SPE-CB5P",
+    "description": "Corrugated box 5-ply 18x12x12 in",
+    "quantity": 250.0,
+    "unit_price": 41.48,
+    "amount": 10370.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "SPE-TP48",
+    "description": "BOPP tape 48 mm x 65 m",
+    "quantity": 500.0,
+    "unit_price": 64.27,
+    "amount": 32135.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 101004.4,
+  "tax_rate": null,
+  "tax_amount": 18180.79,
+  "tax_breakdown": [
+   {
+    "rate": 9.0,
+    "taxable": null,
+    "tax": 9090.4
+   },
+   {
+    "rate": 9.0,
+    "taxable": null,
+    "tax": 9090.39
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 119185.19,
+  "amount_in_words": "Rupees One Lakh Nineteen Thousand One Hundred Eighty-Five and Nineteen Paise Only",
+  "original_invoice_ref": null,
+  "irn": "645d7862b75caf21442leba0e6ce36e14139c4a36b9256e613f1ce78c899885b",
+  "bank": {
+   "account_holder": "Saraswati Packaging Enterprises",
+   "account_number": "27019263910088",
+   "ifsc": "PUNB0565132",
+   "swift": "PUNBINBB",
+   "bank_name": "Punjab National Bank"
+  },
+  "confidence": {
+   "vendor_name": 0.99,
+   "invoice_number": 0.99,
+   "invoice_date": 0.99,
+   "po_number": 0.99,
+   "line_items": 0.98,
+   "total": 0.99,
+   "bank": 0.99
+  }
+ },
+ "ext_read": {
+  "document_type": "invoice",
+  "vendor_name": "Saraswati Packaging Enterprises",
+  "vendor_tax_id": "29SDQCG3808A1ZY",
+  "vendor_address": "140, Bommasandra Industrial Area, Mysuru 476099, Karnataka",
+  "invoice_number": "SPE-1127",
+  "invoice_date": "2026-10-12",
+  "due_date": null,
+  "payment_terms": "Net 15",
+  "po_number": "PO-50101",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "SPE-BW01",
+    "description": "Bubble wrap roll 1 m x 100 m (revised)",
+    "quantity": 20.0,
+    "unit_price": 1748.97,
+    "amount": 34979.4,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "SPE-ST16",
+    "description": "PP strapping roll 16 mm",
+    "quantity": 40.0,
+    "unit_price": 588.0,
+    "amount": 23520.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "SPE-CB5P",
+    "description": "Corrugated box 5-ply 18x12x12 in",
+    "quantity": 250.0,
+    "unit_price": 41.48,
+    "amount": 10370.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "SPE-TP48",
+    "description": "BOPP tape 48 mm x 65 m",
+    "quantity": 500.0,
+    "unit_price": 64.27,
+    "amount": 32135.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 101004.4,
+  "tax_rate": null,
+  "tax_amount": 18180.79,
+  "tax_breakdown": [
+   {
+    "rate": 9.0,
+    "taxable": null,
+    "tax": 9090.4
+   },
+   {
+    "rate": 9.0,
+    "taxable": null,
+    "tax": 9090.39
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 119185.19,
+  "amount_in_words": "Rupees One Lakh Nineteen Thousand One Hundred Eighty-Five and Nineteen Paise Only",
+  "original_invoice_ref": null,
+  "irn": "645d7862b75caf21442leba0e6ce36e14139c4a36b9256e613f1ce78c899885b",
+  "bank": {
+   "account_holder": "Saraswati Packaging Enterprises",
+   "account_number": "27019263910088",
+   "ifsc": "PUNB0565132",
+   "swift": "PUNBINBB",
+   "bank_name": "Punjab National Bank"
+  },
+  "confidence": {
+   "vendor_name": 0.99,
+   "invoice_number": 0.99,
+   "invoice_date": 0.99,
+   "po_number": 0.99,
+   "line_items": 0.98,
+   "total": 0.99,
+   "bank": 0.99
+  }
+ },
+ "fills": [
+  {
+   "field": "due_date",
+   "value": "2026-10-27",
+   "source": "terms",
+   "how": "invoice date + 'Net 15'"
+  }
+ ],
+ "corrections": [],
+ "missing": [],
+ "timings": {
+  "intake": 0.9,
+  "read": 5469.3,
+  "extract": 368655.5,
+  "verify": 52.0,
+  "match": 7.2,
+  "D0": 1.8,
+  "D1": 4.9,
+  "D2": 2.4,
+  "D3": 1.1,
+  "D4": 1.0,
+  "decide": 0.9,
+  "resolve": 5.7,
+  "total": 374252.8,
+  "complete": 374252.8
+ },
+ "cost_usd": 0.00197135,
+ "cached": false,
+ "readers": {
+  "ocr": {
+   "ok": true,
+   "model": "groq:openai/gpt-oss-120b",
+   "ms": 47323,
+   "cached": true,
+   "error": null,
+   "tried": [
+    {
+     "model": "groq:openai/gpt-oss-120b",
+     "ok": true,
+     "ms": 47323,
+     "cached": true,
+     "error": null
+    }
+   ],
+   "engine": "doctr"
+  },
+  "vision": {
+   "ok": true,
+   "model": "gemini:gemini-3.1-flash-lite",
+   "ms": 368642,
+   "cached": false,
+   "error": null,
+   "tried": [
+    {
+     "model": "gemini:gemini-3.5-flash",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: gemini:gemini-3.5-flash rate-limited until 20:29"
+    },
+    {
+     "model": "gemini:gemini-3.1-flash-lite",
+     "ok": true,
+     "ms": 368642,
+     "cached": false,
+     "error": null
+    }
+   ],
+   "engine": null
+  }
+ },
+ "quality": {
+  "kind": "scan",
+  "rotation": 0,
+  "skew": 0.3,
+  "perspective": false,
+  "blur": 587.0,
+  "usable": true,
+  "pages": 1,
+  "ocr_engine": "doctr",
+  "ocr_conf": 0.986
+ },
+ "vendor_id": "T03",
+ "po_id": "PO-50101",
+ "po_source": "invoice",
+ "internal_ref": null,
+ "payable": 0.0,
+ "children": null,
+ "audit": [
+  {
+   "event": "intake",
+   "data": "{\"filename\": \"test-052-d1-near-date-shift.jpg\", \"sha256\": \"4b83b6ad0f77f1ce3a9f85c8663cdb0140ec99847362039a4f2a55d942e5fa45\", \"sender\": \"accounts@saraswatipackagingente.in\", \"bytes\": 150830}"
+  },
+  {
+   "event": "decision",
+   "data": "{\"decision\": \"HOLD\", \"reason\": \"Needs human review: D3.2 Line 1 (SPE-BW01): billed 20 but only 0 received and not yet billed (GRN 20, billed before 20).; D3.4 Line 1 (SPE-BW01): 20 already billed of PO qty 20; billing 20 more exceeds the PO.; D4.4 Readers disagree on invoice_date; cannot pick a value safely.\", \"failed\": [\"D3.2\", \"D3.4\", \"D4.4\"]}"
+  },
+  {
+   "event": "resolved",
+   "data": "{\"decision\": \"HOLD\", \"payments\": [], \"notifications\": [], \"tasks\": [\"T-00001\"]}"
+  }
+ ],
+ "notifications": [],
+ "tasks": [
+  {
+   "type": "scan_review",
+   "title": "Review SPE-1127: Needs human review: D3.2 Line 1 (SPE-BW01): billed 20 but only 0 received and not yet billed (GRN 20, billed before 20).; D3.4 Line 1 (SPE-B",
+   "assignee_role": "ap"
+  }
+ ],
+ "wall_s": 374.26
+}

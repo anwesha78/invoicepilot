@@ -1,0 +1,407 @@
+{
+ "case_id": "test-116-d3-wrong-tax-rate",
+ "split": "test",
+ "gt": {
+  "case_id": "test-116-d3-wrong-tax-rate",
+  "split": "test",
+  "scenario": "d3-wrong-tax-rate",
+  "template": "corporate",
+  "template_seen": true,
+  "format": "jpg",
+  "file": "test-116-d3-wrong-tax-rate.jpg",
+  "file_type": "jpg",
+  "currency": "INR",
+  "vendor_id": "T11",
+  "sender_email": "accounts@gomtihvacenterprises.in",
+  "defences": [
+   "D3"
+  ],
+  "defects": [],
+  "hard_negative": false,
+  "expected": {
+   "decision": "HOLD",
+   "doc_type": "invoice",
+   "rule_ids": [
+    "D3.6"
+   ],
+   "autofills": [],
+   "corrections": [],
+   "vendor_request": [],
+   "children": [],
+   "payable": null
+  },
+  "fields": {
+   "document_type": "invoice",
+   "vendor_name": "Gomti HVAC Enterprises",
+   "vendor_tax_id": "21GNXCR8212M1ZY",
+   "invoice_number": "GHE1768",
+   "invoice_date": "2026-12-18",
+   "due_date": null,
+   "payment_terms": "Net 30",
+   "po_number": "PO-50220",
+   "currency": "INR",
+   "billing_period": null,
+   "line_items": [
+    {
+     "item_code": "GHE-FLTR",
+     "description": "AHU filter replacement (per unit)",
+     "quantity": 10.0,
+     "unit_price": 2927,
+     "amount": 29270.0
+    },
+    {
+     "item_code": "GHE-GASR",
+     "description": "Refrigerant top-up R32 (per kg)",
+     "quantity": 12.0,
+     "unit_price": 1284,
+     "amount": 15408.0
+    },
+    {
+     "item_code": "GHE-AMCH",
+     "description": "HVAC preventive maintenance - monthly",
+     "quantity": 4.0,
+     "unit_price": 38075,
+     "amount": 152300.0
+    }
+   ],
+   "extra_charges": [],
+   "subtotal": 196978.0,
+   "tax_rate": 28.0,
+   "tax_amount": 55153.84,
+   "total": 252131.84,
+   "amount_in_words": "Rupees Two Lakh Fifty-Two Thousand One Hundred Thirty-One and Eighty-Four Paise Only",
+   "prices_include_tax": false,
+   "bank": {
+    "account_holder": "Gomti HVAC Enterprises",
+    "account_number": "11304617413275",
+    "ifsc": "CNRB0327680",
+    "swift": "CNRBINBB",
+    "bank_name": "Canara Bank"
+   }
+  },
+  "truth": {
+   "subtotal": 196978.0,
+   "tax_amount": 55153.84,
+   "total": 252131.84,
+   "vendor_id": "T11",
+   "po_id": "PO-50220",
+   "invoice_number": "GHE1768"
+  },
+  "preconditions": [],
+  "damage": {},
+  "note": "",
+  "extra": {},
+  "original": null
+ },
+ "ok": true,
+ "decision": "HOLD",
+ "reason": "Needs human review: D3.6 Tax rate [28.0]% differs from the rate expected on the PO (18%).",
+ "kind": "HUMAN_REVIEW",
+ "rules": [
+  {
+   "rule_id": "D2.6",
+   "defence": "D2",
+   "name": "Behaviour",
+   "passed": false,
+   "severity": "signal",
+   "message": "amount z-score 4.0 vs vendor history.",
+   "evidence": {
+    "z_score": 4.04,
+    "history": 29,
+    "signals": [
+     "amount z-score 4.0 vs vendor history"
+    ],
+    "verified_change": false
+   },
+   "weight": 0.15,
+   "na": false
+  },
+  {
+   "rule_id": "D3.6",
+   "defence": "D3",
+   "name": "Tax rate",
+   "passed": false,
+   "severity": "hold",
+   "message": "Tax rate [28.0]% differs from the rate expected on the PO (18%).",
+   "evidence": {
+    "invoice": [
+     28.0
+    ],
+    "expected": [
+     18.0
+    ]
+   },
+   "weight": 0.0,
+   "na": false
+  }
+ ],
+ "ext": {
+  "document_type": "invoice",
+  "vendor_name": "Gomti HVAC Enterprises",
+  "vendor_tax_id": "21GNXCR8212M1ZY",
+  "vendor_address": "54, Okhla Phase III, Cuttack 120645, Odisha",
+  "invoice_number": "GHE1768",
+  "invoice_date": "2026-12-18",
+  "due_date": "2027-01-17",
+  "payment_terms": "Net 30",
+  "po_number": "PO-50220",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "GHE-FLTR",
+    "description": "AHU filter replacement (per unit)",
+    "quantity": 10.0,
+    "unit_price": 2927.0,
+    "amount": 29270.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "GHE-GASR",
+    "description": "Refrigerant top-up R32 (per kg)",
+    "quantity": 12.0,
+    "unit_price": 1284.0,
+    "amount": 15408.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "GHE-AMCH",
+    "description": "HVAC preventive maintenance - monthly",
+    "quantity": 4.0,
+    "unit_price": 38075.0,
+    "amount": 152300.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 196978.0,
+  "tax_rate": 28.0,
+  "tax_amount": 55153.84,
+  "tax_breakdown": [
+   {
+    "rate": 28.0,
+    "taxable": 196978.0,
+    "tax": 55153.84
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 252131.84,
+  "amount_in_words": "Rupees Twol Lakh Fifty-Two Thousand One Hundred Thirty-One and Eighty-Four Paise Only",
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Gomti HVAC Enterprises",
+   "account_number": "11304617413275",
+   "ifsc": "CNRB0327680",
+   "swift": "CNRBINBB",
+   "bank_name": "Canaral Bank"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "ext_read": {
+  "document_type": "invoice",
+  "vendor_name": "Gomti HVAC Enterprises",
+  "vendor_tax_id": "21GNXCR8212M1ZY",
+  "vendor_address": "54, Okhla Phase III, Cuttack 120645, Odisha",
+  "invoice_number": "GHE1768",
+  "invoice_date": "2026-12-18",
+  "due_date": null,
+  "payment_terms": "Net 30",
+  "po_number": "PO-50220",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "GHE-FLTR",
+    "description": "AHU filter replacement (per unit)",
+    "quantity": 10.0,
+    "unit_price": 2927.0,
+    "amount": 29270.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "GHE-GASR",
+    "description": "Refrigerant top-up R32 (per kg)",
+    "quantity": 12.0,
+    "unit_price": 1284.0,
+    "amount": 15408.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "GHE-AMCH",
+    "description": "HVAC preventive maintenance - monthly",
+    "quantity": 4.0,
+    "unit_price": 38075.0,
+    "amount": 152300.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 196978.0,
+  "tax_rate": 28.0,
+  "tax_amount": 55153.84,
+  "tax_breakdown": [
+   {
+    "rate": 28.0,
+    "taxable": 196978.0,
+    "tax": 55153.84
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 252131.84,
+  "amount_in_words": "Rupees Twol Lakh Fifty-Two Thousand One Hundred Thirty-One and Eighty-Four Paise Only",
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Gomti HVAC Enterprises",
+   "account_number": "11304617413275",
+   "ifsc": "CNRB0327680",
+   "swift": "CNRBINBB",
+   "bank_name": "Canaral Bank"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "fills": [
+  {
+   "field": "due_date",
+   "value": "2027-01-17",
+   "source": "terms",
+   "how": "invoice date + 'Net 30'"
+  }
+ ],
+ "corrections": [],
+ "missing": [],
+ "timings": {
+  "intake": 0.7,
+  "read": 8039.4,
+  "extract": 52377.4,
+  "verify": 25.6,
+  "match": 9.6,
+  "D0": 1.3,
+  "D1": 6.6,
+  "D2": 2.6,
+  "D3": 1.0,
+  "D4": 1.0,
+  "decide": 0.9,
+  "resolve": 5.6,
+  "total": 60516.8,
+  "complete": 60516.8
+ },
+ "cost_usd": 0.0009018000000000001,
+ "cached": false,
+ "readers": {
+  "ocr": {
+   "ok": true,
+   "model": "gemini:gemini-3.1-flash-lite",
+   "ms": 1860,
+   "cached": false,
+   "error": null,
+   "tried": [
+    {
+     "model": "groq:openai/gpt-oss-120b",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: groq:openai/gpt-oss-120b rate-limited until 20:09"
+    },
+    {
+     "model": "gemini:gemini-3.1-flash-lite",
+     "ok": true,
+     "ms": 1860,
+     "cached": false,
+     "error": null
+    }
+   ],
+   "engine": "doctr"
+  },
+  "vision": {
+   "ok": true,
+   "model": "gemini:gemini-3.5-flash-lite",
+   "ms": 5982,
+   "cached": false,
+   "error": null,
+   "tried": [
+    {
+     "model": "gemini:gemini-3.5-flash",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: gemini:gemini-3.5-flash rate-limited until 20:29"
+    },
+    {
+     "model": "gemini:gemini-3.1-flash-lite",
+     "ok": false,
+     "ms": 24516,
+     "cached": false,
+     "error": "InstructorRetryException: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}"
+    },
+    {
+     "model": "gemini:gemini-3.5-flash-lite",
+     "ok": true,
+     "ms": 5982,
+     "cached": false,
+     "error": null
+    }
+   ],
+   "engine": null
+  }
+ },
+ "quality": {
+  "kind": "scan",
+  "rotation": 0,
+  "skew": 0.4,
+  "perspective": false,
+  "blur": 705.0,
+  "usable": true,
+  "pages": 1,
+  "ocr_engine": "doctr",
+  "ocr_conf": 0.985
+ },
+ "vendor_id": "T11",
+ "po_id": "PO-50220",
+ "po_source": "invoice",
+ "internal_ref": null,
+ "payable": 232434.04,
+ "children": null,
+ "audit": [
+  {
+   "event": "intake",
+   "data": "{\"filename\": \"test-116-d3-wrong-tax-rate.jpg\", \"sha256\": \"95aba3f220d83ae3431eca49bfb614555eae4f6c8c3a11633787cd93799bac30\", \"sender\": \"accounts@gomtihvacenterprises.in\", \"bytes\": 254105}"
+  },
+  {
+   "event": "decision",
+   "data": "{\"decision\": \"HOLD\", \"reason\": \"Needs human review: D3.6 Tax rate [28.0]% differs from the rate expected on the PO (18%).\", \"failed\": [\"D2.6\", \"D3.6\"]}"
+  },
+  {
+   "event": "resolved",
+   "data": "{\"decision\": \"HOLD\", \"payments\": [], \"notifications\": [], \"tasks\": [\"T-00001\"]}"
+  }
+ ],
+ "notifications": [],
+ "tasks": [
+  {
+   "type": "scan_review",
+   "title": "Review GHE1768: Needs human review: D3.6 Tax rate [28.0]% differs from the rate expected on the PO (18%).",
+   "assignee_role": "ap"
+  }
+ ],
+ "wall_s": 60.52
+}

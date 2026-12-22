@@ -1,0 +1,377 @@
+{
+ "case_id": "dev-041-d3-cumulative-over-po",
+ "split": "dev",
+ "gt": {
+  "case_id": "dev-041-d3-cumulative-over-po",
+  "split": "dev",
+  "scenario": "d3-cumulative-over-po",
+  "template": "corporate",
+  "template_seen": true,
+  "format": "born_digital",
+  "file": "dev-041-d3-cumulative-over-po.pdf",
+  "file_type": "pdf",
+  "currency": "EUR",
+  "vendor_id": "DX1",
+  "sender_email": "accounts@nordhafenmaschinenbaug.de",
+  "defences": [
+   "D3"
+  ],
+  "defects": [],
+  "hard_negative": false,
+  "expected": {
+   "decision": "PARTIAL",
+   "doc_type": "invoice",
+   "rule_ids": [
+    "D3.4"
+   ],
+   "autofills": [],
+   "corrections": [],
+   "vendor_request": [],
+   "children": [],
+   "payable": null
+  },
+  "fields": {
+   "document_type": "invoice",
+   "vendor_name": "Nordhafen Maschinenbau GmbH",
+   "vendor_tax_id": "DE550476837",
+   "invoice_number": "1545",
+   "invoice_date": "2026-12-17",
+   "due_date": null,
+   "payment_terms": "Net 45",
+   "po_number": "PO-30088",
+   "currency": "EUR",
+   "billing_period": null,
+   "line_items": [
+    {
+     "item_code": "NM-CPL3",
+     "description": "Flexible coupling size 3",
+     "quantity": 2,
+     "unit_price": 94.45,
+     "amount": 188.9
+    },
+    {
+     "item_code": "NM-GR118",
+     "description": "Helical gear module 2.5, 118 T",
+     "quantity": 4,
+     "unit_price": 673.1,
+     "amount": 2692.4
+    },
+    {
+     "item_code": "NM-LG40",
+     "description": "Linear guide rail 40 mm x 1 m",
+     "quantity": 10,
+     "unit_price": 412.85,
+     "amount": 4128.5
+    }
+   ],
+   "extra_charges": [],
+   "subtotal": 7009.8,
+   "tax_rate": 19.0,
+   "tax_amount": 1331.86,
+   "total": 8341.66,
+   "amount_in_words": null,
+   "prices_include_tax": false,
+   "bank": {
+    "account_holder": "Nordhafen Maschinenbau GmbH",
+    "account_number": "DE04218766437725678513",
+    "ifsc": null,
+    "swift": "HYVEDEMMXXX",
+    "bank_name": "UniCredit Bank GmbH"
+   }
+  },
+  "truth": {
+   "subtotal": 7009.8,
+   "tax_amount": 1331.86,
+   "total": 8341.66,
+   "vendor_id": "DX1",
+   "po_id": "PO-30088",
+   "invoice_number": "1545"
+  },
+  "preconditions": [],
+  "damage": {},
+  "note": "",
+  "extra": {},
+  "original": null
+ },
+ "ok": true,
+ "decision": "PARTIAL",
+ "reason": "Pay EUR 8,229.27 for received, correctly priced lines; hold EUR 112.40: D3.2 Line 1 (NM-CPL3): billed 2 but only 1 received and not yet billed (GRN 4, billed before 3).; D3.4 Line 1 (NM-CPL3): 3 already billed of PO qty 4; billing 2 more exceeds the PO.",
+ "kind": "PARTIAL",
+ "rules": [
+  {
+   "rule_id": "D3.2",
+   "defence": "D3",
+   "name": "Qty billed <= received",
+   "passed": false,
+   "severity": "partial",
+   "message": "Line 1 (NM-CPL3): billed 2 but only 1 received and not yet billed (GRN 4, billed before 3).",
+   "evidence": {
+    "issues": [
+     {
+      "line": 1,
+      "item": "NM-CPL3",
+      "billed": 2.0,
+      "received_unbilled": 1.0,
+      "received": 4.0,
+      "billed_before": 3.0
+     }
+    ]
+   },
+   "weight": 0.0,
+   "na": false
+  },
+  {
+   "rule_id": "D3.4",
+   "defence": "D3",
+   "name": "Cumulative <= PO",
+   "passed": false,
+   "severity": "partial",
+   "message": "Line 1 (NM-CPL3): 3 already billed of PO qty 4; billing 2 more exceeds the PO.",
+   "evidence": {
+    "issues": [
+     {
+      "line": 1,
+      "item": "NM-CPL3",
+      "billed": 2.0,
+      "po_qty": 4.0,
+      "billed_before": 3.0
+     }
+    ]
+   },
+   "weight": 0.0,
+   "na": false
+  }
+ ],
+ "ext": {
+  "document_type": "invoice",
+  "vendor_name": "NM Nordhafen Maschinenbau GmbH",
+  "vendor_tax_id": "DE550476837",
+  "vendor_address": "7 Hafenstrasse, Bremen",
+  "invoice_number": "1545",
+  "invoice_date": "2026-12-17",
+  "due_date": "2027-01-31",
+  "payment_terms": "Net 45",
+  "po_number": "PO-30088",
+  "currency": "EUR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "NM-CPL3",
+    "description": "Flexible coupling size 3",
+    "quantity": 2.0,
+    "unit_price": 94.45,
+    "amount": 188.9,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "NM-GR118",
+    "description": "Helical gear module 2.5, 118 T",
+    "quantity": 4.0,
+    "unit_price": 673.1,
+    "amount": 2692.4,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "NM-LG40",
+    "description": "Linear guide rail 40 mm x 1 m",
+    "quantity": 10.0,
+    "unit_price": 412.85,
+    "amount": 4128.5,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 7009.8,
+  "tax_rate": 19.0,
+  "tax_amount": 1331.86,
+  "tax_breakdown": [
+   {
+    "rate": 19.0,
+    "taxable": 7009.8,
+    "tax": 1331.86
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 8341.66,
+  "amount_in_words": null,
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Nordhafen Maschinenbau GmbH",
+   "account_number": "DE04218766437725678513",
+   "ifsc": null,
+   "swift": "HYVEDEMMXXX",
+   "bank_name": "UniCredit Bank GmbH"
+  },
+  "confidence": {
+   "vendor_name": 0.99,
+   "invoice_number": 0.99,
+   "invoice_date": 0.99,
+   "po_number": 0.99,
+   "line_items": 0.98,
+   "total": 0.99,
+   "bank": 0.99
+  }
+ },
+ "ext_read": {
+  "document_type": "invoice",
+  "vendor_name": "NM Nordhafen Maschinenbau GmbH",
+  "vendor_tax_id": "DE550476837",
+  "vendor_address": "7 Hafenstrasse, Bremen",
+  "invoice_number": "1545",
+  "invoice_date": "2026-12-17",
+  "due_date": null,
+  "payment_terms": "Net 45",
+  "po_number": "PO-30088",
+  "currency": "EUR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "NM-CPL3",
+    "description": "Flexible coupling size 3",
+    "quantity": 2.0,
+    "unit_price": 94.45,
+    "amount": 188.9,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "NM-GR118",
+    "description": "Helical gear module 2.5, 118 T",
+    "quantity": 4.0,
+    "unit_price": 673.1,
+    "amount": 2692.4,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "NM-LG40",
+    "description": "Linear guide rail 40 mm x 1 m",
+    "quantity": 10.0,
+    "unit_price": 412.85,
+    "amount": 4128.5,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 7009.8,
+  "tax_rate": 19.0,
+  "tax_amount": 1331.86,
+  "tax_breakdown": [
+   {
+    "rate": 19.0,
+    "taxable": 7009.8,
+    "tax": 1331.86
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 8341.66,
+  "amount_in_words": null,
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Nordhafen Maschinenbau GmbH",
+   "account_number": "DE04218766437725678513",
+   "ifsc": null,
+   "swift": "HYVEDEMMXXX",
+   "bank_name": "UniCredit Bank GmbH"
+  },
+  "confidence": {
+   "vendor_name": 0.99,
+   "invoice_number": 0.99,
+   "invoice_date": 0.99,
+   "po_number": 0.99,
+   "line_items": 0.98,
+   "total": 0.99,
+   "bank": 0.99
+  }
+ },
+ "fills": [
+  {
+   "field": "due_date",
+   "value": "2027-01-31",
+   "source": "terms",
+   "how": "invoice date + 'Net 45'"
+  }
+ ],
+ "corrections": [],
+ "missing": [],
+ "timings": {
+  "intake": 1.4,
+  "read": 24.8,
+  "extract": 2.1,
+  "verify": 14.2,
+  "match": 10.8,
+  "D0": 2.6,
+  "D1": 9.0,
+  "D2": 4.2,
+  "D3": 1.4,
+  "D4": 1.6,
+  "decide": 1.5,
+  "resolve": 44.1,
+  "total": 194.0,
+  "complete": 194.0
+ },
+ "cost_usd": 0.0011445,
+ "cached": true,
+ "readers": {
+  "text": {
+   "ok": true,
+   "model": "groq:openai/gpt-oss-120b",
+   "ms": 1549,
+   "cached": true,
+   "error": null,
+   "tried": [
+    {
+     "model": "groq:openai/gpt-oss-120b",
+     "ok": true,
+     "ms": 1549,
+     "cached": true,
+     "error": null
+    }
+   ],
+   "engine": null
+  }
+ },
+ "quality": {
+  "kind": "text"
+ },
+ "vendor_id": "DX1",
+ "po_id": "PO-30088",
+ "po_source": "invoice",
+ "internal_ref": null,
+ "payable": 8229.27,
+ "children": null,
+ "audit": [
+  {
+   "event": "intake",
+   "data": "{\"filename\": \"dev-041-d3-cumulative-over-po.pdf\", \"sha256\": \"d52eeb19e27f75fc40e3a4fdd01b03ea3c5b17f331dfd8d4f455468ec96dedec\", \"sender\": \"accounts@nordhafenmaschinenbaug.de\", \"bytes\": 3049}"
+  },
+  {
+   "event": "decision",
+   "data": "{\"decision\": \"PARTIAL\", \"reason\": \"Pay EUR 8,229.27 for received, correctly priced lines; hold EUR 112.40: D3.2 Line 1 (NM-CPL3): billed 2 but only 1 received and not yet billed (GRN 4, billed before 3).; D3.4 Line 1 (NM-CPL3): 3 already billed of PO qty 4; billing 2 more exceeds the PO.\", \"failed\": [\"D3.2\", \"D3.4\"]}"
+  },
+  {
+   "event": "resolved",
+   "data": "{\"decision\": \"PARTIAL\", \"payments\": [\"PAY-00001\"], \"notifications\": [\"N-00001\", \"N-00002\"], \"tasks\": []}"
+  }
+ ],
+ "notifications": [
+  {
+   "kind": "warehouse_check",
+   "to_role": "warehouse",
+   "to_email": "meowyadav2+warehouse@gmail.com",
+   "subject": "GRN check: PO PO-30088 / invoice 1545",
+   "status": "logged"
+  },
+  {
+   "kind": "po_owner_note",
+   "to_role": "po_owner",
+   "to_email": "meowyadav2+po.neha@gmail.com",
+   "subject": "PO PO-30088 is 100% consumed",
+   "status": "logged"
+  }
+ ],
+ "tasks": [],
+ "wall_s": 0.2
+}

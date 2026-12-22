@@ -1,0 +1,413 @@
+{
+ "case_id": "test-193-5c-calc-total",
+ "split": "test",
+ "gt": {
+  "case_id": "test-193-5c-calc-total",
+  "split": "test",
+  "scenario": "5c-calc-total",
+  "template": "two_column",
+  "template_seen": false,
+  "format": "scan300",
+  "file": "test-193-5c-calc-total.pdf",
+  "file_type": "pdf",
+  "currency": "INR",
+  "vendor_id": "T12",
+  "sender_email": "accounts@hampifastenersenterpri.in",
+  "defences": [
+   "D3"
+  ],
+  "defects": [
+   "5c"
+  ],
+  "hard_negative": false,
+  "expected": {
+   "decision": "HOLD",
+   "doc_type": "invoice",
+   "rule_ids": [
+    "D3.7"
+   ],
+   "autofills": [],
+   "corrections": [],
+   "vendor_request": [
+    "corrected_invoice"
+   ],
+   "children": [],
+   "payable": null
+  },
+  "fields": {
+   "document_type": "invoice",
+   "vendor_name": "Hampi Fasteners Enterprises",
+   "vendor_tax_id": "06HHHCX9683J1ZX",
+   "invoice_number": "INV-01683",
+   "invoice_date": "2026-12-18",
+   "due_date": null,
+   "payment_terms": "2/10 Net 30",
+   "po_number": "PO-50376",
+   "currency": "INR",
+   "billing_period": null,
+   "line_items": [
+    {
+     "item_code": "HFE-NT12",
+     "description": "Hex nut M12 grade 8 (box of 100)",
+     "quantity": 60.0,
+     "unit_price": 555,
+     "amount": 33300.0
+    },
+    {
+     "item_code": "HFE-SS08",
+     "description": "Socket head cap screw M8 x 30 (box of 100)",
+     "quantity": 50.0,
+     "unit_price": 976,
+     "amount": 48800.0
+    },
+    {
+     "item_code": "HFE-WS12",
+     "description": "Flat washer 12 mm (box of 200)",
+     "quantity": 60.0,
+     "unit_price": 421,
+     "amount": 25260.0
+    }
+   ],
+   "extra_charges": [],
+   "subtotal": 107360.0,
+   "tax_rate": 5.0,
+   "tax_amount": 5368.0,
+   "total": 113628.0,
+   "amount_in_words": null,
+   "prices_include_tax": false,
+   "bank": {
+    "account_holder": "Hampi Fasteners Enterprises",
+    "account_number": "78056279956588",
+    "ifsc": "KKBK0353177",
+    "swift": "KKBKINBB",
+    "bank_name": "Kotak Mahindra Bank"
+   }
+  },
+  "truth": {
+   "subtotal": 107360.0,
+   "tax_amount": 5368.0,
+   "total": 112728.0,
+   "vendor_id": "T12",
+   "po_id": "PO-50376",
+   "invoice_number": "INV-01683"
+  },
+  "preconditions": [],
+  "damage": {},
+  "note": "",
+  "extra": {
+   "arithmetic_error": "genuine"
+  },
+  "original": null
+ },
+ "ok": true,
+ "decision": "HOLD",
+ "reason": "Needs human review: D3.7 Vendor arithmetic error (confirmed on re-read): subtotal + tax = total: printed 113,628.00, should be 112,728.00. Corrected invoice requested.",
+ "kind": "HUMAN_REVIEW",
+ "rules": [
+  {
+   "rule_id": "D2.6",
+   "defence": "D2",
+   "name": "Behaviour",
+   "passed": false,
+   "severity": "signal",
+   "message": "amount z-score 5.9 vs vendor history.",
+   "evidence": {
+    "z_score": 5.92,
+    "history": 9,
+    "signals": [
+     "amount z-score 5.9 vs vendor history"
+    ],
+    "verified_change": false
+   },
+   "weight": 0.15,
+   "na": false
+  },
+  {
+   "rule_id": "D3.7",
+   "defence": "D3",
+   "name": "Arithmetic + currency",
+   "passed": false,
+   "severity": "hold",
+   "message": "Vendor arithmetic error (confirmed on re-read): subtotal + tax = total: printed 113,628.00, should be 112,728.00. Corrected invoice requested.",
+   "evidence": {
+    "checks": [
+     {
+      "check": "subtotal + tax = total",
+      "ok": false,
+      "expected": 112728.0,
+      "got": 113628.0,
+      "fields": [
+       "total",
+       "subtotal",
+       "tax_amount"
+      ]
+     }
+    ]
+   },
+   "weight": 0.0,
+   "na": false
+  }
+ ],
+ "ext": {
+  "document_type": "invoice",
+  "vendor_name": "Hampi Fasteners Enterprises",
+  "vendor_tax_id": "06HHHCX9683J1ZX",
+  "vendor_address": "175, Okhla Phase III, Faridabad 710695, Haryana",
+  "invoice_number": "INV-01683",
+  "invoice_date": "2026-12-18",
+  "due_date": "2027-01-17",
+  "payment_terms": "2/10 Net 30",
+  "po_number": "PO-50376",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "HFE-NT12",
+    "description": "Hex nut M12 grade 8 (box of 100).",
+    "quantity": 60.0,
+    "unit_price": 555.0,
+    "amount": 33300.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "HFE-SS08",
+    "description": "Socket head cap screw M8 x 30 (box of 100)",
+    "quantity": 50.0,
+    "unit_price": 976.0,
+    "amount": 48800.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "HFE-WS12",
+    "description": "Flat washer 12 mm (box of 200):",
+    "quantity": 60.0,
+    "unit_price": 421.0,
+    "amount": 25260.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 107360.0,
+  "tax_rate": null,
+  "tax_amount": 5368.0,
+  "tax_breakdown": [
+   {
+    "rate": 5.0,
+    "taxable": 107360.0,
+    "tax": 5368.0
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 113628.0,
+  "amount_in_words": null,
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Hampi Fasteners Enterprises",
+   "account_number": "78056279956588",
+   "ifsc": "KKBK0353177",
+   "swift": "KKBKINBB",
+   "bank_name": "Kotak Mahindra Bank"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "ext_read": {
+  "document_type": "invoice",
+  "vendor_name": "Hampi Fasteners Enterprises",
+  "vendor_tax_id": "06HHHCX9683J1ZX",
+  "vendor_address": "175, Okhla Phase III, Faridabad 710695, Haryana",
+  "invoice_number": "INV-01683",
+  "invoice_date": "2026-12-18",
+  "due_date": null,
+  "payment_terms": "2/10 Net 30",
+  "po_number": "PO-50376",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "HFE-NT12",
+    "description": "Hex nut M12 grade 8 (box of 100).",
+    "quantity": 60.0,
+    "unit_price": 555.0,
+    "amount": 33300.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "HFE-SS08",
+    "description": "Socket head cap screw M8 x 30 (box of 100)",
+    "quantity": 50.0,
+    "unit_price": 976.0,
+    "amount": 48800.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "HFE-WS12",
+    "description": "Flat washer 12 mm (box of 200):",
+    "quantity": 60.0,
+    "unit_price": 421.0,
+    "amount": 25260.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 107360.0,
+  "tax_rate": null,
+  "tax_amount": 5368.0,
+  "tax_breakdown": [
+   {
+    "rate": 5.0,
+    "taxable": 107360.0,
+    "tax": 5368.0
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 113628.0,
+  "amount_in_words": null,
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Hampi Fasteners Enterprises",
+   "account_number": "78056279956588",
+   "ifsc": "KKBK0353177",
+   "swift": "KKBKINBB",
+   "bank_name": "Kotak Mahindra Bank"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "fills": [
+  {
+   "field": "due_date",
+   "value": "2027-01-17",
+   "source": "terms",
+   "how": "invoice date + '2/10 Net 30'"
+  }
+ ],
+ "corrections": [],
+ "missing": [],
+ "timings": {
+  "intake": 0.8,
+  "read": 10701.2,
+  "extract": 12304.4,
+  "verify": 3605.5,
+  "match": 13.7,
+  "D0": 1.5,
+  "D1": 6.7,
+  "D2": 3.1,
+  "D3": 1.2,
+  "D4": 1.2,
+  "decide": 1.1,
+  "resolve": 6.8,
+  "total": 26707.2,
+  "complete": 26707.2
+ },
+ "cost_usd": 0.0012847000000000002,
+ "cached": false,
+ "readers": {
+  "ocr": {
+   "ok": true,
+   "model": "gemini:gemini-3.1-flash-lite",
+   "ms": 2758,
+   "cached": false,
+   "error": null,
+   "tried": [
+    {
+     "model": "groq:openai/gpt-oss-120b",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: groq:openai/gpt-oss-120b rate-limited until 20:09"
+    },
+    {
+     "model": "gemini:gemini-3.1-flash-lite",
+     "ok": true,
+     "ms": 2758,
+     "cached": false,
+     "error": null
+    }
+   ],
+   "engine": "doctr"
+  },
+  "vision": {
+   "ok": true,
+   "model": "gemini:gemini-3.1-flash-lite",
+   "ms": 5796,
+   "cached": false,
+   "error": null,
+   "tried": [
+    {
+     "model": "gemini:gemini-3.5-flash",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: gemini:gemini-3.5-flash rate-limited until 20:29"
+    },
+    {
+     "model": "gemini:gemini-3.1-flash-lite",
+     "ok": true,
+     "ms": 5796,
+     "cached": false,
+     "error": null
+    }
+   ],
+   "engine": null
+  }
+ },
+ "quality": {
+  "kind": "scan",
+  "rotation": 0,
+  "skew": 0.6,
+  "perspective": false,
+  "blur": 991.6,
+  "usable": true,
+  "pages": 1,
+  "ocr_engine": "doctr",
+  "ocr_conf": 0.983
+ },
+ "vendor_id": "T12",
+ "po_id": "PO-50376",
+ "po_source": "invoice",
+ "internal_ref": null,
+ "payable": 112728.0,
+ "children": null,
+ "audit": [
+  {
+   "event": "intake",
+   "data": "{\"filename\": \"test-193-5c-calc-total.pdf\", \"sha256\": \"31ce7a06d3dd8be3a2faeb0b1b5554655388a2690bdee2b88f53b6cd83f3660e\", \"sender\": \"accounts@hampifastenersenterpri.in\", \"bytes\": 616587}"
+  },
+  {
+   "event": "decision",
+   "data": "{\"decision\": \"HOLD\", \"reason\": \"Needs human review: D3.7 Vendor arithmetic error (confirmed on re-read): subtotal + tax = total: printed 113,628.00, should be 112,728.00. Corrected invoice requested.\", \"failed\": [\"D2.6\", \"D3.7\"]}"
+  },
+  {
+   "event": "resolved",
+   "data": "{\"decision\": \"HOLD\", \"payments\": [], \"notifications\": [], \"tasks\": [\"T-00001\"]}"
+  }
+ ],
+ "notifications": [],
+ "tasks": [
+  {
+   "type": "scan_review",
+   "title": "Review INV-01683: Needs human review: D3.7 Vendor arithmetic error (confirmed on re-read): subtotal + tax = total: printed 113,628.00, should be 112,728.00. C",
+   "assignee_role": "ap"
+  }
+ ],
+ "wall_s": 26.71
+}

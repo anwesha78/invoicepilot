@@ -1,0 +1,447 @@
+{
+ "case_id": "test-071-d2-changed-account",
+ "split": "test",
+ "gt": {
+  "case_id": "test-071-d2-changed-account",
+  "split": "test",
+  "scenario": "d2-changed-account",
+  "template": "freelancer",
+  "template_seen": false,
+  "format": "jpg",
+  "file": "test-071-d2-changed-account.jpg",
+  "file_type": "jpg",
+  "currency": "INR",
+  "vendor_id": "TF1",
+  "sender_email": "accounts@mirakulkarnidesignstud.in",
+  "defences": [
+   "D2"
+  ],
+  "defects": [],
+  "hard_negative": false,
+  "expected": {
+   "decision": "HOLD",
+   "doc_type": "invoice",
+   "rule_ids": [
+    "D2.1"
+   ],
+   "autofills": [],
+   "corrections": [],
+   "vendor_request": [],
+   "children": [],
+   "payable": null
+  },
+  "fields": {
+   "document_type": "invoice",
+   "vendor_name": "Mira Kulkarni Design Studio",
+   "vendor_tax_id": "08MPCCA1341Y1ZY",
+   "invoice_number": "MKD/26-27/1623",
+   "invoice_date": "2026-12-20",
+   "due_date": null,
+   "payment_terms": "Net 45",
+   "po_number": "PO-50137",
+   "currency": "INR",
+   "billing_period": null,
+   "line_items": [
+    {
+     "item_code": "MKD-LAPR",
+     "description": "Laptop refurbishment service",
+     "quantity": 5.0,
+     "unit_price": 3344,
+     "amount": 16720.0
+    },
+    {
+     "item_code": "MKD-AMCM",
+     "description": "IT support AMC - monthly fee (50 seats)",
+     "quantity": 6.0,
+     "unit_price": 72451,
+     "amount": 434706.0
+    },
+    {
+     "item_code": "MKD-NETA",
+     "description": "Network audit (per site)",
+     "quantity": 4.0,
+     "unit_price": 26924,
+     "amount": 107696.0
+    }
+   ],
+   "extra_charges": [],
+   "subtotal": 559122.0,
+   "tax_rate": 18.0,
+   "tax_amount": 100641.96,
+   "total": 659763.96,
+   "amount_in_words": null,
+   "prices_include_tax": false,
+   "bank": {
+    "account_holder": "Mira Kulkarni Design Studio",
+    "account_number": "3353780788823",
+    "ifsc": "YESB0976834",
+    "swift": "ICICINBB",
+    "bank_name": "Yes Bank"
+   }
+  },
+  "truth": {
+   "subtotal": 559122.0,
+   "tax_amount": 100641.96,
+   "total": 659763.96,
+   "vendor_id": "TF1",
+   "po_id": "PO-50137",
+   "invoice_number": "MKD/26-27/1623"
+  },
+  "preconditions": [],
+  "damage": {},
+  "note": "",
+  "extra": {},
+  "original": null
+ },
+ "ok": true,
+ "decision": "HOLD",
+ "reason": "Payment FROZEN: D2.1 Invoice account xxxxxxxxx8823 differs from verified master account xxxxxxxxxx7415. Payment frozen.; D2.2 IFSC YESB0976834 != master ICIC0810205; bank 'Yes Bank' != master 'ICICI Bank'.",
+ "kind": "FREEZE",
+ "rules": [
+  {
+   "rule_id": "D2.1",
+   "defence": "D2",
+   "name": "Account vs master",
+   "passed": false,
+   "severity": "freeze",
+   "message": "Invoice account xxxxxxxxx8823 differs from verified master account xxxxxxxxxx7415. Payment frozen.",
+   "evidence": {
+    "invoice": "xxxxxxxxx8823",
+    "master": "xxxxxxxxxx7415",
+    "invoice_full": "3353780788823"
+   },
+   "weight": 0.0,
+   "na": false
+  },
+  {
+   "rule_id": "D2.2",
+   "defence": "D2",
+   "name": "Routing / bank / country",
+   "passed": false,
+   "severity": "freeze",
+   "message": "IFSC YESB0976834 != master ICIC0810205; bank 'Yes Bank' != master 'ICICI Bank'.",
+   "evidence": {
+    "issues": [
+     "IFSC YESB0976834 != master ICIC0810205",
+     "bank 'Yes Bank' != master 'ICICI Bank'"
+    ]
+   },
+   "weight": 0.0,
+   "na": false
+  },
+  {
+   "rule_id": "D2.5",
+   "defence": "D2",
+   "name": "Pressure language",
+   "passed": false,
+   "severity": "signal",
+   "message": "Pressure wording found: bank details have changed, kindly update (signal only).",
+   "evidence": {
+    "phrases": [
+     "bank details have changed",
+     "kindly update"
+    ]
+   },
+   "weight": 0.2,
+   "na": false
+  },
+  {
+   "rule_id": "D2.6",
+   "defence": "D2",
+   "name": "Behaviour",
+   "passed": false,
+   "severity": "signal",
+   "message": "first payment to this account; amount z-score 3.4 vs vendor history.",
+   "evidence": {
+    "z_score": 3.43,
+    "history": 11,
+    "signals": [
+     "first payment to this account",
+     "amount z-score 3.4 vs vendor history"
+    ],
+    "verified_change": false
+   },
+   "weight": 0.44999999999999996,
+   "na": false
+  }
+ ],
+ "ext": {
+  "document_type": "invoice",
+  "vendor_name": "Mira Kulkarni Design Studio",
+  "vendor_tax_id": "08MPCCA1341Y1ZY",
+  "vendor_address": "163, Mancheswar) Industrial Estate, Udaipur 756119, Rajasthan",
+  "invoice_number": "MKD/26-27/1623",
+  "invoice_date": "2026-12-20",
+  "due_date": "2027-02-03",
+  "payment_terms": "Net 45",
+  "po_number": "PO-50137",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": null,
+    "description": "Laptop refurbishment service",
+    "quantity": 5.0,
+    "unit_price": 3344.0,
+    "amount": 16720.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": null,
+    "description": "IT support AMC- monthly fee (50 seats)",
+    "quantity": 6.0,
+    "unit_price": 72451.0,
+    "amount": 434706.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": null,
+    "description": "Network audit (per site)",
+    "quantity": 4.0,
+    "unit_price": 26924.0,
+    "amount": 107696.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 559122.0,
+  "tax_rate": 18.0,
+  "tax_amount": 100641.96,
+  "tax_breakdown": [],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 659763.96,
+  "amount_in_words": null,
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Mira Kulkarni Design Studio",
+   "account_number": "3353780788823",
+   "ifsc": "YESB0976834",
+   "swift": "ICICINBB",
+   "bank_name": "Yes Bank"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 0.95,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "ext_read": {
+  "document_type": "invoice",
+  "vendor_name": "Mira Kulkarni Design Studio",
+  "vendor_tax_id": "O8MPCCA1341Y1ZY",
+  "vendor_address": "163, Mancheswar) Industrial Estate, Udaipur 756119, Rajasthan",
+  "invoice_number": "MKD/26-27/1623",
+  "invoice_date": "2026-12-20",
+  "due_date": null,
+  "payment_terms": "Net 45",
+  "po_number": "PO-50137",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": null,
+    "description": "Laptop refurbishment service",
+    "quantity": 5.0,
+    "unit_price": 3344.0,
+    "amount": 16720.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": null,
+    "description": "IT support AMC- monthly fee (50 seats)",
+    "quantity": 6.0,
+    "unit_price": 72451.0,
+    "amount": 434706.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": null,
+    "description": "Network audit (per site)",
+    "quantity": 4.0,
+    "unit_price": 26924.0,
+    "amount": 107696.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 559122.0,
+  "tax_rate": 18.0,
+  "tax_amount": 100641.96,
+  "tax_breakdown": [],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 659763.96,
+  "amount_in_words": null,
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Mira Kulkarni Design Studio",
+   "account_number": "3353780788823",
+   "ifsc": "YESB0976834",
+   "swift": "ICICINBB",
+   "bank_name": "Yes Bank"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 0.95,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "fills": [
+  {
+   "field": "due_date",
+   "value": "2027-02-03",
+   "source": "terms",
+   "how": "invoice date + 'Net 45'"
+  }
+ ],
+ "corrections": [
+  {
+   "field": "vendor_tax_id",
+   "from": "O8MPCCA1341Y1ZY",
+   "to": "08MPCCA1341Y1ZY",
+   "why": "look-alike; unique candidate with valid check character, matches vendor master"
+  }
+ ],
+ "missing": [],
+ "timings": {
+  "intake": 1.0,
+  "read": 13705.8,
+  "extract": 17364.1,
+  "verify": 27.3,
+  "match": 9.4,
+  "D0": 1.3,
+  "D1": 6.4,
+  "D2": 2.6,
+  "D3": 1.2,
+  "D4": 1.0,
+  "decide": 0.9,
+  "resolve": 17.1,
+  "total": 31213.0,
+  "complete": 31213.0
+ },
+ "cost_usd": 0.0008172,
+ "cached": false,
+ "readers": {
+  "ocr": {
+   "ok": true,
+   "model": "gemini:gemini-3.1-flash-lite",
+   "ms": 3406,
+   "cached": false,
+   "error": null,
+   "tried": [
+    {
+     "model": "groq:openai/gpt-oss-120b",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: groq:openai/gpt-oss-120b rate-limited until 20:09"
+    },
+    {
+     "model": "gemini:gemini-3.1-flash-lite",
+     "ok": true,
+     "ms": 3406,
+     "cached": false,
+     "error": null
+    }
+   ],
+   "engine": "doctr"
+  },
+  "vision": {
+   "ok": true,
+   "model": "gemini:gemini-3.1-flash-lite",
+   "ms": 4353,
+   "cached": false,
+   "error": null,
+   "tried": [
+    {
+     "model": "gemini:gemini-3.5-flash",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: gemini:gemini-3.5-flash rate-limited until 20:29"
+    },
+    {
+     "model": "gemini:gemini-3.1-flash-lite",
+     "ok": true,
+     "ms": 4353,
+     "cached": false,
+     "error": null
+    }
+   ],
+   "engine": null
+  }
+ },
+ "quality": {
+  "kind": "scan",
+  "rotation": 0,
+  "skew": -0.5,
+  "perspective": false,
+  "blur": 423.2,
+  "usable": true,
+  "pages": 1,
+  "ocr_engine": "doctr",
+  "ocr_conf": 0.972
+ },
+ "vendor_id": "TF1",
+ "po_id": "PO-50137",
+ "po_source": "invoice",
+ "internal_ref": null,
+ "payable": 659763.96,
+ "children": null,
+ "audit": [
+  {
+   "event": "intake",
+   "data": "{\"filename\": \"test-071-d2-changed-account.jpg\", \"sha256\": \"8ab87bfe8823c15231be5e311aba2ecbe7fd761021047548805bc7da8b58d389\", \"sender\": \"accounts@mirakulkarnidesignstud.in\", \"bytes\": 322288}"
+  },
+  {
+   "event": "decision",
+   "data": "{\"decision\": \"HOLD\", \"reason\": \"Payment FROZEN: D2.1 Invoice account xxxxxxxxx8823 differs from verified master account xxxxxxxxxx7415. Payment frozen.; D2.2 IFSC YESB0976834 != master ICIC0810205; bank 'Yes Bank' != master 'ICICI Bank'.\", \"failed\": [\"D2.1\", \"D2.2\", \"D2.5\", \"D2.6\"]}"
+  },
+  {
+   "event": "resolved",
+   "data": "{\"decision\": \"HOLD\", \"payments\": [\"PAY-00001\"], \"notifications\": [\"N-00001\", \"N-00002\", \"N-00003\"], \"tasks\": [\"T-00001\"]}"
+  }
+ ],
+ "notifications": [
+  {
+   "kind": "fraud_alert",
+   "to_role": "finance_controller",
+   "to_email": "meowyadav2+controller@gmail.com",
+   "subject": "URGENT: payment frozen, bank details mismatch - Mira Kulkarni Design Studio MKD/26-27/1623",
+   "status": "logged"
+  },
+  {
+   "kind": "vendor_bank_verification",
+   "to_role": "vendor",
+   "to_email": "meowyadav2+vendor.tf1@gmail.com",
+   "subject": "Please confirm your bank details - invoice MKD/26-27/1623",
+   "status": "logged"
+  },
+  {
+   "kind": "po_owner_fraud_notice",
+   "to_role": "po_owner",
+   "to_email": "meowyadav2+po.neha@gmail.com",
+   "subject": "FYI: payment on PO PO-50137 frozen",
+   "status": "logged"
+  }
+ ],
+ "tasks": [
+  {
+   "type": "callback",
+   "title": "Call Mira Kulkarni Design Studio on the registered number to verify bank details",
+   "assignee_role": "finance_controller"
+  }
+ ],
+ "wall_s": 31.22
+}

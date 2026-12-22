@@ -1,0 +1,905 @@
+{
+ "case_id": "test-240-5k-two-invoices-one-pdf",
+ "split": "test",
+ "gt": {
+  "case_id": "test-240-5k-two-invoices-one-pdf",
+  "split": "test",
+  "scenario": "5k-two-invoices-one-pdf",
+  "template": "utility",
+  "template_seen": true,
+  "format": "two_in_one",
+  "file": "test-240-5k-two-invoices-one-pdf.pdf",
+  "file_type": "pdf",
+  "currency": "INR",
+  "vendor_id": "T05",
+  "sender_email": "accounts@nilgiriutilitiesenterp.in",
+  "defences": [],
+  "defects": [
+   "5k"
+  ],
+  "hard_negative": false,
+  "expected": {
+   "decision": "SPLIT",
+   "doc_type": "invoice",
+   "rule_ids": [
+    "D0.3"
+   ],
+   "autofills": [],
+   "corrections": [],
+   "vendor_request": [],
+   "children": [
+    {
+     "invoice_number": "1441",
+     "decision": "APPROVED",
+     "vendor_id": "T05",
+     "total": 216662.75
+    },
+    {
+     "invoice_number": "1289",
+     "decision": "PARTIAL",
+     "vendor_id": "TX4",
+     "total": 2396.09
+    }
+   ],
+   "payable": null
+  },
+  "fields": {
+   "document_type": "invoice",
+   "vendor_name": "Nilgiri Utilities Enterprises",
+   "vendor_tax_id": "29NAJCD8699W1ZJ",
+   "invoice_number": "1441",
+   "invoice_date": "2026-12-16",
+   "due_date": null,
+   "payment_terms": "Net 30",
+   "po_number": "PO-50470",
+   "currency": "INR",
+   "billing_period": "Nov 2026",
+   "line_items": [
+    {
+     "item_code": "NUE-BBND",
+     "description": "Leased line 200 Mbps - monthly rental",
+     "quantity": 5.0,
+     "unit_price": 32954,
+     "amount": 164770.0
+    },
+    {
+     "item_code": "NUE-PWR",
+     "description": "Electricity supply - HT connection (per kWh)",
+     "quantity": 200.0,
+     "unit_price": 9.65,
+     "amount": 1930.0
+    },
+    {
+     "item_code": "NUE-WTR",
+     "description": "Treated water supply (per kL)",
+     "quantity": 250.0,
+     "unit_price": 67.65,
+     "amount": 16912.5
+    }
+   ],
+   "extra_charges": [],
+   "subtotal": 183612.5,
+   "tax_rate": 18.0,
+   "tax_amount": 33050.25,
+   "total": 216662.75,
+   "amount_in_words": null,
+   "prices_include_tax": false,
+   "bank": {
+    "account_holder": "Nilgiri Utilities Enterprises",
+    "account_number": "25491134343416",
+    "ifsc": "ICIC0140141",
+    "swift": "ICICINBB",
+    "bank_name": "ICICI Bank"
+   }
+  },
+  "truth": {
+   "subtotal": 183612.5,
+   "tax_amount": 33050.25,
+   "total": 216662.75,
+   "vendor_id": "T05",
+   "po_id": "PO-50470",
+   "invoice_number": "1441"
+  },
+  "preconditions": [],
+  "damage": {},
+  "note": "",
+  "extra": {},
+  "original": null,
+  "children_fields": [
+   {
+    "document_type": "invoice",
+    "vendor_name": "Nilgiri Utilities Enterprises",
+    "vendor_tax_id": "29NAJCD8699W1ZJ",
+    "invoice_number": "1441",
+    "invoice_date": "2026-12-16",
+    "due_date": null,
+    "payment_terms": "Net 30",
+    "po_number": "PO-50470",
+    "currency": "INR",
+    "billing_period": "Nov 2026",
+    "line_items": [
+     {
+      "item_code": "NUE-BBND",
+      "description": "Leased line 200 Mbps - monthly rental",
+      "quantity": 5.0,
+      "unit_price": 32954,
+      "amount": 164770.0
+     },
+     {
+      "item_code": "NUE-PWR",
+      "description": "Electricity supply - HT connection (per kWh)",
+      "quantity": 200.0,
+      "unit_price": 9.65,
+      "amount": 1930.0
+     },
+     {
+      "item_code": "NUE-WTR",
+      "description": "Treated water supply (per kL)",
+      "quantity": 250.0,
+      "unit_price": 67.65,
+      "amount": 16912.5
+     }
+    ],
+    "extra_charges": [],
+    "subtotal": 183612.5,
+    "tax_rate": 18.0,
+    "tax_amount": 33050.25,
+    "total": 216662.75,
+    "amount_in_words": null,
+    "prices_include_tax": false,
+    "bank": {
+     "account_holder": "Nilgiri Utilities Enterprises",
+     "account_number": "25491134343416",
+     "ifsc": "ICIC0140141",
+     "swift": "ICICINBB",
+     "bank_name": "ICICI Bank"
+    }
+   },
+   {
+    "document_type": "invoice",
+    "vendor_name": "Tamsin & Hale Valves Ltd",
+    "vendor_tax_id": "GB582816219",
+    "invoice_number": "1289",
+    "invoice_date": "2026-12-20",
+    "due_date": null,
+    "payment_terms": "Net 30",
+    "po_number": "PO-50471",
+    "currency": "GBP",
+    "billing_period": null,
+    "line_items": [
+     {
+      "item_code": "T&-VLV25",
+      "description": "Stainless ball valve DN25",
+      "quantity": 25.0,
+      "unit_price": 70.01,
+      "amount": 1750.25
+     },
+     {
+      "item_code": "T&-FLG50",
+      "description": "Weld-neck flange DN50 PN16",
+      "quantity": 12.0,
+      "unit_price": 40.08,
+      "amount": 480.96
+     },
+     {
+      "item_code": "T&-CHK40",
+      "description": "Check valve DN40 PN16",
+      "quantity": 2.0,
+      "unit_price": 82.44,
+      "amount": 164.88
+     }
+    ],
+    "extra_charges": [],
+    "subtotal": 2396.09,
+    "tax_rate": 0.0,
+    "tax_amount": 0.0,
+    "total": 2396.09,
+    "amount_in_words": null,
+    "prices_include_tax": false,
+    "bank": {
+     "account_holder": "Tamsin & Hale Valves Ltd",
+     "account_number": "GB86BARC31013882883192",
+     "ifsc": null,
+     "swift": "LOYDGB2LXXX",
+     "bank_name": "Lloyds Bank"
+    }
+   }
+  ]
+ },
+ "ok": true,
+ "decision": "SPLIT",
+ "reason": "File contained 2 invoices; split and processed separately: 1441 -> APPROVED; 1289 -> PARTIAL",
+ "kind": null,
+ "rules": [],
+ "ext": {},
+ "ext_read": null,
+ "fills": null,
+ "corrections": null,
+ "missing": null,
+ "timings": {
+  "intake": 0.8,
+  "read": 20.5,
+  "decide": 0,
+  "complete": 82390.5
+ },
+ "cost_usd": 0,
+ "cached": null,
+ "readers": null,
+ "quality": null,
+ "vendor_id": null,
+ "po_id": null,
+ "po_source": null,
+ "internal_ref": null,
+ "payable": null,
+ "children": [
+  {
+   "run_id": "E-test-240-5k-two-invoices-one-pdf-1",
+   "decision": "APPROVED",
+   "invoice_number": "1441",
+   "vendor": "Nilgiri Utilities Enterprises",
+   "total": 216662.75,
+   "reason": "All checks passed: duplicates (D1), bank (D2), 3-way match (D3) and data quality (D4). Work completed automatically: D4.6. Signals noted (not blocking): D2.6 amount z-score 14.1 vs vendor history."
+  },
+  {
+   "run_id": "E-test-240-5k-two-invoices-one-pdf-2",
+   "decision": "PARTIAL",
+   "invoice_number": "1289",
+   "vendor": "T& Tamsin & Hale Valves Ltd",
+   "total": 2396.09,
+   "reason": "Pay GBP 1,695.99 for received, correctly priced lines; hold GBP 700.10: D3.2 Line 1 (T&-VLV25): billed 25 but only 15 received and not yet billed (GRN 15, billed before 0)."
+  }
+ ],
+ "audit": [
+  {
+   "event": "intake",
+   "data": "{\"filename\": \"test-240-5k-two-invoices-one-pdf.pdf\", \"sha256\": \"dd4971a4d1cffcf8d35d3d083635cdeb483d9d150084e5b8a82d4f4c13f314de\", \"sender\": \"accounts@nilgiriutilitiesenterp.in\", \"bytes\": 5036}"
+  },
+  {
+   "event": "decision",
+   "data": "{\"decision\": \"APPROVED\", \"reason\": \"All checks passed: duplicates (D1), bank (D2), 3-way match (D3) and data quality (D4). Work completed automatically: D4.6. Signals noted (not blocking): D2.6 amount z-score 14.1 vs vendor history.\", \"failed\": [\"D2.6\"]}"
+  },
+  {
+   "event": "resolved",
+   "data": "{\"decision\": \"APPROVED\", \"payments\": [\"PAY-00001\"], \"notifications\": [], \"tasks\": []}"
+  },
+  {
+   "event": "decision",
+   "data": "{\"decision\": \"PARTIAL\", \"reason\": \"Pay GBP 1,695.99 for received, correctly priced lines; hold GBP 700.10: D3.2 Line 1 (T&-VLV25): billed 25 but only 15 received and not yet billed (GRN 15, billed before 0).\", \"failed\": [\"D2.4\", \"D2.6\", \"D3.2\"]}"
+  },
+  {
+   "event": "resolved",
+   "data": "{\"decision\": \"PARTIAL\", \"payments\": [\"PAY-00002\"], \"notifications\": [\"N-00001\", \"N-00002\"], \"tasks\": []}"
+  }
+ ],
+ "notifications": [
+  {
+   "kind": "warehouse_check",
+   "to_role": "warehouse",
+   "to_email": "meowyadav2+warehouse@gmail.com",
+   "subject": "GRN check: PO PO-50471 / invoice 1289",
+   "status": "logged"
+  },
+  {
+   "kind": "po_owner_note",
+   "to_role": "po_owner",
+   "to_email": "meowyadav2+po.farhan@gmail.com",
+   "subject": "PO PO-50471 is 71% consumed",
+   "status": "logged"
+  }
+ ],
+ "tasks": [],
+ "child_results": [
+  {
+   "ext": {
+    "document_type": "invoice",
+    "vendor_name": "Nilgiri Utilities Enterprises",
+    "vendor_tax_id": "29NAJCD8699W1ZJ",
+    "vendor_address": "54, Bommasandra Industrial Area, Tumakuru 470848, Karnataka",
+    "invoice_number": "1441",
+    "invoice_date": "2026-12-16",
+    "due_date": "2027-01-15",
+    "payment_terms": "Net 30",
+    "po_number": "PO-50470",
+    "currency": "INR",
+    "billing_period": "Nov 2026",
+    "line_items": [
+     {
+      "item_code": null,
+      "description": "Leased line 200 Mbps - monthly rental",
+      "quantity": 5.0,
+      "unit_price": 32954.0,
+      "amount": 164770.0,
+      "quantity_printed": true
+     },
+     {
+      "item_code": null,
+      "description": "Electricity supply - HT connection (per kWh)",
+      "quantity": 200.0,
+      "unit_price": 9.65,
+      "amount": 1930.0,
+      "quantity_printed": true
+     },
+     {
+      "item_code": null,
+      "description": "Treated water supply (per kL)",
+      "quantity": 250.0,
+      "unit_price": 67.65,
+      "amount": 16912.5,
+      "quantity_printed": true
+     }
+    ],
+    "extra_charges": [],
+    "subtotal": 183612.5,
+    "tax_rate": 18.0,
+    "tax_amount": 33050.25,
+    "tax_breakdown": [
+     {
+      "rate": 9.0,
+      "taxable": 183612.5,
+      "tax": 16525.12
+     },
+     {
+      "rate": 9.0,
+      "taxable": 183612.5,
+      "tax": 16525.13
+     }
+    ],
+    "prices_include_tax": false,
+    "discount": null,
+    "total": 216662.75,
+    "amount_in_words": null,
+    "original_invoice_ref": null,
+    "irn": null,
+    "bank": {
+     "account_holder": "Nilgiri Utilities Enterprises",
+     "account_number": "25491134343416",
+     "ifsc": "ICIC0140141",
+     "swift": "ICICINBB",
+     "bank_name": "ICICI Bank"
+    },
+    "confidence": {
+     "vendor_name": 1.0,
+     "invoice_number": 1.0,
+     "invoice_date": 1.0,
+     "po_number": 1.0,
+     "line_items": 1.0,
+     "total": 1.0,
+     "bank": 1.0
+    }
+   },
+   "ext_read": {
+    "document_type": "invoice",
+    "vendor_name": "Nilgiri Utilities Enterprises",
+    "vendor_tax_id": "29NAJCD8699W1ZJ",
+    "vendor_address": "54, Bommasandra Industrial Area, Tumakuru 470848, Karnataka",
+    "invoice_number": "1441",
+    "invoice_date": "2026-12-16",
+    "due_date": null,
+    "payment_terms": "Net 30",
+    "po_number": "PO-50470",
+    "currency": "INR",
+    "billing_period": "Nov 2026",
+    "line_items": [
+     {
+      "item_code": null,
+      "description": "Leased line 200 Mbps - monthly rental",
+      "quantity": 5.0,
+      "unit_price": 32954.0,
+      "amount": 164770.0,
+      "quantity_printed": true
+     },
+     {
+      "item_code": null,
+      "description": "Electricity supply - HT connection (per kWh)",
+      "quantity": 200.0,
+      "unit_price": 9.65,
+      "amount": 1930.0,
+      "quantity_printed": true
+     },
+     {
+      "item_code": null,
+      "description": "Treated water supply (per kL)",
+      "quantity": 250.0,
+      "unit_price": 67.65,
+      "amount": 16912.5,
+      "quantity_printed": true
+     }
+    ],
+    "extra_charges": [],
+    "subtotal": 183612.5,
+    "tax_rate": 18.0,
+    "tax_amount": 33050.25,
+    "tax_breakdown": [
+     {
+      "rate": 9.0,
+      "taxable": 183612.5,
+      "tax": 16525.12
+     },
+     {
+      "rate": 9.0,
+      "taxable": 183612.5,
+      "tax": 16525.13
+     }
+    ],
+    "prices_include_tax": false,
+    "discount": null,
+    "total": 216662.75,
+    "amount_in_words": null,
+    "original_invoice_ref": null,
+    "irn": null,
+    "bank": {
+     "account_holder": "Nilgiri Utilities Enterprises",
+     "account_number": "25491134343416",
+     "ifsc": "ICIC0140141",
+     "swift": "ICICINBB",
+     "bank_name": "ICICI Bank"
+    },
+    "confidence": {
+     "vendor_name": 1.0,
+     "invoice_number": 1.0,
+     "invoice_date": 1.0,
+     "po_number": 1.0,
+     "line_items": 1.0,
+     "total": 1.0,
+     "bank": 1.0
+    }
+   },
+   "fills": [
+    {
+     "field": "due_date",
+     "value": "2027-01-15",
+     "source": "terms",
+     "how": "invoice date + 'Net 30'"
+    }
+   ],
+   "corrections": [],
+   "missing": [],
+   "internal_ref": null,
+   "readers": {
+    "text": {
+     "ok": true,
+     "model": "groq:openai/gpt-oss-20b",
+     "ms": 1538,
+     "cached": false,
+     "error": null,
+     "tried": [
+      {
+       "model": "groq:openai/gpt-oss-120b",
+       "ok": false,
+       "ms": 0,
+       "cached": false,
+       "error": "QuotaSkip: groq:openai/gpt-oss-120b rate-limited until 20:09"
+      },
+      {
+       "model": "gemini:gemini-3.1-flash-lite",
+       "ok": false,
+       "ms": 45024,
+       "cached": false,
+       "error": "InstructorRetryException: The read operation timed out"
+      },
+      {
+       "model": "gemini:gemini-3.5-flash-lite",
+       "ok": false,
+       "ms": 2934,
+       "cached": false,
+       "error": "InstructorRetryException: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}"
+      },
+      {
+       "model": "groq:openai/gpt-oss-20b",
+       "ok": true,
+       "ms": 1538,
+       "cached": false,
+       "error": null
+      }
+     ],
+     "engine": null
+    }
+   },
+   "quality": {
+    "kind": "text"
+   },
+   "agreement": {},
+   "decision": "APPROVED",
+   "d1": {
+    "score": 0.0,
+    "level": "none",
+    "original": null
+   },
+   "d2": {
+    "freeze": false,
+    "risk": 0.15
+   },
+   "d3": {
+    "lines": [
+     {
+      "inv_line": 1,
+      "po_line": 1,
+      "item_code": "NUE-BBND",
+      "match": "description_fuzzy",
+      "match_score": 100.0,
+      "status": "ok",
+      "qty_billed": 5.0,
+      "qty_received": 5.0,
+      "billed_before": 0.0,
+      "payable_qty": 5.0,
+      "invoice_price": 32954.0,
+      "po_price": 32954.0,
+      "accepted_price": 32954.0,
+      "payable_net": 164770.0,
+      "held_net": 0.0,
+      "tax_rate": 18.0,
+      "amended": false,
+      "reason": ""
+     },
+     {
+      "inv_line": 2,
+      "po_line": 2,
+      "item_code": "NUE-PWR",
+      "match": "description_fuzzy",
+      "match_score": 100.0,
+      "status": "ok",
+      "qty_billed": 200.0,
+      "qty_received": 200.0,
+      "billed_before": 0.0,
+      "payable_qty": 200.0,
+      "invoice_price": 9.65,
+      "po_price": 9.65,
+      "accepted_price": 9.65,
+      "payable_net": 1930.0,
+      "held_net": 0.0,
+      "tax_rate": 18.0,
+      "amended": false,
+      "reason": ""
+     },
+     {
+      "inv_line": 3,
+      "po_line": 3,
+      "item_code": "NUE-WTR",
+      "match": "description_fuzzy",
+      "match_score": 100.0,
+      "status": "ok",
+      "qty_billed": 250.0,
+      "qty_received": 250.0,
+      "billed_before": 0.0,
+      "payable_qty": 250.0,
+      "invoice_price": 67.65,
+      "po_price": 67.65,
+      "accepted_price": 67.65,
+      "payable_net": 16912.5,
+      "held_net": 0.0,
+      "tax_rate": 18.0,
+      "amended": false,
+      "reason": ""
+     }
+    ],
+    "payable_net": 183612.5,
+    "payable_tax": 33050.25,
+    "held_net": 0.0,
+    "held_tax": 0.0,
+    "watches": [],
+    "partial": false,
+    "applicable": true,
+    "po_id": "PO-50470",
+    "tolerance": {
+     "pct": 0.02,
+     "abs": 500.0
+    }
+   },
+   "po_finder": {},
+   "po_source": "invoice",
+   "vendor_match": {
+    "tax_id": "29NAJCD8699W1ZJ",
+    "tax_match": "T05",
+    "name": "Nilgiri Utilities Enterprises",
+    "name_match": "T05",
+    "name_score": 100.0,
+    "runner_up": 66.7,
+    "method": "tax_id"
+   },
+   "fingerprint": "72ff958278abdf67211ba508",
+   "page_count": 1,
+   "blank_pages": 0,
+   "run_id": "E-test-240-5k-two-invoices-one-pdf-1"
+  },
+  {
+   "ext": {
+    "document_type": "invoice",
+    "vendor_name": "T& Tamsin & Hale Valves Ltd",
+    "vendor_tax_id": "GB582816219",
+    "vendor_address": "88 Hafenstrasse, Coventry",
+    "invoice_number": "1289",
+    "invoice_date": "2026-12-20",
+    "due_date": "2027-01-19",
+    "payment_terms": "Net 30",
+    "po_number": "PO-50471",
+    "currency": "GBP",
+    "billing_period": null,
+    "line_items": [
+     {
+      "item_code": "T&-VLV25",
+      "description": "Stainless ball valve DN25",
+      "quantity": 25.0,
+      "unit_price": 70.01,
+      "amount": 1750.25,
+      "quantity_printed": true
+     },
+     {
+      "item_code": "T&-FLG50",
+      "description": "Weld-neck flange DN50 PN16",
+      "quantity": 12.0,
+      "unit_price": 40.08,
+      "amount": 480.96,
+      "quantity_printed": true
+     },
+     {
+      "item_code": "T&-CHK40",
+      "description": "Check valve DN40 PN16",
+      "quantity": 2.0,
+      "unit_price": 82.44,
+      "amount": 164.88,
+      "quantity_printed": true
+     }
+    ],
+    "extra_charges": [],
+    "subtotal": 2396.09,
+    "tax_rate": 0.0,
+    "tax_amount": 0.0,
+    "tax_breakdown": [
+     {
+      "rate": 0.0,
+      "taxable": 2396.09,
+      "tax": 0.0
+     }
+    ],
+    "prices_include_tax": false,
+    "discount": null,
+    "total": 2396.09,
+    "amount_in_words": null,
+    "original_invoice_ref": null,
+    "irn": null,
+    "bank": {
+     "account_holder": "Tamsin & Hale Valves Ltd",
+     "account_number": "GB86BARC31013882883192",
+     "ifsc": null,
+     "swift": "LOYDGB2LXXX",
+     "bank_name": "Lloyds Bank"
+    },
+    "confidence": {
+     "vendor_name": 1.0,
+     "invoice_number": 1.0,
+     "invoice_date": 1.0,
+     "po_number": 1.0,
+     "line_items": 1.0,
+     "total": 1.0,
+     "bank": 1.0
+    }
+   },
+   "ext_read": {
+    "document_type": "invoice",
+    "vendor_name": "T& Tamsin & Hale Valves Ltd",
+    "vendor_tax_id": "GB582816219",
+    "vendor_address": "88 Hafenstrasse, Coventry",
+    "invoice_number": "1289",
+    "invoice_date": "2026-12-20",
+    "due_date": null,
+    "payment_terms": "Net 30",
+    "po_number": "PO-50471",
+    "currency": "GBP",
+    "billing_period": null,
+    "line_items": [
+     {
+      "item_code": "T&-VLV25",
+      "description": "Stainless ball valve DN25",
+      "quantity": 25.0,
+      "unit_price": 70.01,
+      "amount": 1750.25,
+      "quantity_printed": true
+     },
+     {
+      "item_code": "T&-FLG50",
+      "description": "Weld-neck flange DN50 PN16",
+      "quantity": 12.0,
+      "unit_price": 40.08,
+      "amount": 480.96,
+      "quantity_printed": true
+     },
+     {
+      "item_code": "T&-CHK40",
+      "description": "Check valve DN40 PN16",
+      "quantity": 2.0,
+      "unit_price": 82.44,
+      "amount": 164.88,
+      "quantity_printed": true
+     }
+    ],
+    "extra_charges": [],
+    "subtotal": 2396.09,
+    "tax_rate": 0.0,
+    "tax_amount": 0.0,
+    "tax_breakdown": [
+     {
+      "rate": 0.0,
+      "taxable": 2396.09,
+      "tax": 0.0
+     }
+    ],
+    "prices_include_tax": false,
+    "discount": null,
+    "total": 2396.09,
+    "amount_in_words": null,
+    "original_invoice_ref": null,
+    "irn": null,
+    "bank": {
+     "account_holder": "Tamsin & Hale Valves Ltd",
+     "account_number": "GB86BARC31013882883192",
+     "ifsc": null,
+     "swift": "LOYDGB2LXXX",
+     "bank_name": "Lloyds Bank"
+    },
+    "confidence": {
+     "vendor_name": 1.0,
+     "invoice_number": 1.0,
+     "invoice_date": 1.0,
+     "po_number": 1.0,
+     "line_items": 1.0,
+     "total": 1.0,
+     "bank": 1.0
+    }
+   },
+   "fills": [
+    {
+     "field": "due_date",
+     "value": "2027-01-19",
+     "source": "terms",
+     "how": "invoice date + 'Net 30'"
+    }
+   ],
+   "corrections": [],
+   "missing": [],
+   "internal_ref": null,
+   "readers": {
+    "text": {
+     "ok": true,
+     "model": "gemini:gemini-3.1-flash-lite",
+     "ms": 2424,
+     "cached": false,
+     "error": null,
+     "tried": [
+      {
+       "model": "groq:openai/gpt-oss-120b",
+       "ok": false,
+       "ms": 0,
+       "cached": false,
+       "error": "QuotaSkip: groq:openai/gpt-oss-120b rate-limited until 20:09"
+      },
+      {
+       "model": "gemini:gemini-3.1-flash-lite",
+       "ok": true,
+       "ms": 2424,
+       "cached": false,
+       "error": null
+      }
+     ],
+     "engine": null
+    }
+   },
+   "quality": {
+    "kind": "text"
+   },
+   "agreement": {},
+   "decision": "PARTIAL",
+   "d1": {
+    "score": 0.0,
+    "level": "none",
+    "original": null
+   },
+   "d2": {
+    "freeze": false,
+    "risk": 0.45
+   },
+   "d3": {
+    "lines": [
+     {
+      "inv_line": 1,
+      "po_line": 1,
+      "item_code": "T&-VLV25",
+      "match": "item_code",
+      "match_score": 100.0,
+      "status": "held",
+      "qty_billed": 25.0,
+      "qty_received": 15.0,
+      "billed_before": 0.0,
+      "payable_qty": 15.0,
+      "invoice_price": 70.01,
+      "po_price": 70.01,
+      "accepted_price": 70.01,
+      "payable_net": 1050.15,
+      "held_net": 700.1,
+      "tax_rate": 0.0,
+      "amended": false,
+      "reason": "billed 25, received-not-billed 15"
+     },
+     {
+      "inv_line": 2,
+      "po_line": 2,
+      "item_code": "T&-FLG50",
+      "match": "item_code",
+      "match_score": 100.0,
+      "status": "ok",
+      "qty_billed": 12.0,
+      "qty_received": 12.0,
+      "billed_before": 0.0,
+      "payable_qty": 12.0,
+      "invoice_price": 40.08,
+      "po_price": 40.08,
+      "accepted_price": 40.08,
+      "payable_net": 480.96,
+      "held_net": 0.0,
+      "tax_rate": 0.0,
+      "amended": false,
+      "reason": ""
+     },
+     {
+      "inv_line": 3,
+      "po_line": 3,
+      "item_code": "T&-CHK40",
+      "match": "item_code",
+      "match_score": 100.0,
+      "status": "ok",
+      "qty_billed": 2.0,
+      "qty_received": 2.0,
+      "billed_before": 0.0,
+      "payable_qty": 2.0,
+      "invoice_price": 82.44,
+      "po_price": 82.44,
+      "accepted_price": 82.44,
+      "payable_net": 164.88,
+      "held_net": 0.0,
+      "tax_rate": 0.0,
+      "amended": false,
+      "reason": ""
+     }
+    ],
+    "payable_net": 1695.99,
+    "payable_tax": 0.0,
+    "held_net": 700.1,
+    "held_tax": 0.0,
+    "watches": [
+     {
+      "kind": "grn",
+      "po_line": 1,
+      "item_code": "T&-VLV25",
+      "qty_needed": 10.0,
+      "held_net": 700.1,
+      "reason": "awaiting GRN for 10 more",
+      "held_tax": 0.0,
+      "currency": "GBP"
+     }
+    ],
+    "partial": true,
+    "applicable": true,
+    "po_id": "PO-50471",
+    "tolerance": {
+     "pct": 0.02,
+     "abs": 10.0
+    }
+   },
+   "po_finder": {},
+   "po_source": "invoice",
+   "vendor_match": {
+    "tax_id": "GB582816219",
+    "tax_match": "TX4",
+    "name": "T& Tamsin & Hale Valves Ltd",
+    "name_match": "TX4",
+    "name_score": 100.0,
+    "runner_up": 61.9,
+    "method": "tax_id"
+   },
+   "fingerprint": "1a29dd449c3c25965ff6c700",
+   "page_count": 1,
+   "blank_pages": 0,
+   "run_id": "E-test-240-5k-two-invoices-one-pdf-2"
+  }
+ ],
+ "wall_s": 82.39
+}

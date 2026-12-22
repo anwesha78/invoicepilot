@@ -1,0 +1,353 @@
+{
+ "case_id": "dev-065-5b-blur-total",
+ "split": "dev",
+ "gt": {
+  "case_id": "dev-065-5b-blur-total",
+  "split": "dev",
+  "scenario": "5b-blur-total",
+  "template": "utility",
+  "template_seen": true,
+  "format": "scan300",
+  "file": "dev-065-5b-blur-total.pdf",
+  "file_type": "pdf",
+  "currency": "INR",
+  "vendor_id": "D02",
+  "sender_email": "accounts@tirupatihvacltd.co.in",
+  "defences": [
+   "D4"
+  ],
+  "defects": [
+   "5b"
+  ],
+  "hard_negative": false,
+  "expected": {
+   "decision": "APPROVED",
+   "doc_type": "invoice",
+   "rule_ids": [
+    "D4.5"
+   ],
+   "autofills": [
+    {
+     "field": "total",
+     "source": "computed"
+    }
+   ],
+   "corrections": [],
+   "vendor_request": [],
+   "children": [],
+   "payable": null
+  },
+  "fields": {
+   "document_type": "invoice",
+   "vendor_name": "Tirupati HVAC Ltd",
+   "vendor_tax_id": "29THSCK1487C1Z8",
+   "invoice_number": "THL-1482",
+   "invoice_date": "2026-12-19",
+   "due_date": null,
+   "payment_terms": "Net 30",
+   "po_number": "PO-30141",
+   "currency": "INR",
+   "billing_period": "Nov 2026",
+   "line_items": [
+    {
+     "item_code": "THL-GASR",
+     "description": "Refrigerant top-up R32 (per kg)",
+     "quantity": 5.0,
+     "unit_price": 1263,
+     "amount": 6315.0
+    },
+    {
+     "item_code": "THL-AMCH",
+     "description": "HVAC preventive maintenance - monthly",
+     "quantity": 5.0,
+     "unit_price": 41219,
+     "amount": 206095.0
+    }
+   ],
+   "extra_charges": [],
+   "subtotal": 212410.0,
+   "tax_rate": 18.0,
+   "tax_amount": 38233.8,
+   "total": 250643.8,
+   "amount_in_words": null,
+   "prices_include_tax": false,
+   "bank": {
+    "account_holder": "Tirupati HVAC Ltd",
+    "account_number": "9503343473946",
+    "ifsc": "KKBK0117710",
+    "swift": "KKBKINBB",
+    "bank_name": "Kotak Mahindra Bank"
+   }
+  },
+  "truth": {
+   "subtotal": 212410.0,
+   "tax_amount": 38233.8,
+   "total": 250643.8,
+   "vendor_id": "D02",
+   "po_id": "PO-30141",
+   "invoice_number": "THL-1482"
+  },
+  "preconditions": [],
+  "damage": {
+   "kind": "blur",
+   "field": "total",
+   "box_px": [
+    2094,
+    1403,
+    2313,
+    1463
+   ]
+  },
+  "note": "",
+  "extra": {},
+  "original": null
+ },
+ "ok": true,
+ "decision": "APPROVED",
+ "reason": "All checks passed: duplicates (D1), bank (D2), 3-way match (D3) and data quality (D4). Work completed automatically: D4.1, D4.6.",
+ "kind": "STRAIGHT_THROUGH",
+ "rules": [],
+ "ext": {
+  "document_type": "invoice",
+  "vendor_name": "Tirupati HVAC Ltd",
+  "vendor_tax_id": "29THSCK1487C1Z8",
+  "vendor_address": "145, Mancheswar Industrial Estate, Bengaluru 223170, Karnataka",
+  "invoice_number": "THL-1482",
+  "invoice_date": "2026-12-19",
+  "due_date": "2027-01-18",
+  "payment_terms": "Net 30",
+  "po_number": "PO-30141",
+  "currency": "INR",
+  "billing_period": "Nov 2026",
+  "line_items": [
+   {
+    "item_code": "THL-GASR",
+    "description": "Refrigerant top-up R32 (per kg)",
+    "quantity": 5.0,
+    "unit_price": 1263.0,
+    "amount": 6315.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "THL-AMCH",
+    "description": "HVAC preventive maintenance monthly",
+    "quantity": 5.0,
+    "unit_price": 41219.0,
+    "amount": 206095.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 212410.0,
+  "tax_rate": null,
+  "tax_amount": 38233.8,
+  "tax_breakdown": [
+   {
+    "rate": 9.0,
+    "taxable": 212410.0,
+    "tax": 19116.9
+   },
+   {
+    "rate": 9.0,
+    "taxable": 212410.0,
+    "tax": 19116.9
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 250643.8,
+  "amount_in_words": null,
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Tirupati HVAC Ltd",
+   "account_number": "9503343473946",
+   "ifsc": "KKBK0117710",
+   "swift": "KKBKINBB",
+   "bank_name": "Kotak Mahindra Bank"
+  },
+  "confidence": {
+   "vendor_name": 0.99,
+   "invoice_number": 0.99,
+   "invoice_date": 0.99,
+   "po_number": 0.99,
+   "line_items": 0.98,
+   "total": 0.99,
+   "bank": 0.99
+  }
+ },
+ "ext_read": {
+  "document_type": "invoice",
+  "vendor_name": "Tirupati HVAC Ltd",
+  "vendor_tax_id": "29THSCK1487C1Z8",
+  "vendor_address": "145, Mancheswar Industrial Estate, Bengaluru 223170, Karnataka",
+  "invoice_number": "THL-1482",
+  "invoice_date": "2026-12-19",
+  "due_date": null,
+  "payment_terms": "Net 30",
+  "po_number": "PO-30141",
+  "currency": "INR",
+  "billing_period": "Nov 2026",
+  "line_items": [
+   {
+    "item_code": "THL-GASR",
+    "description": "Refrigerant top-up R32 (per kg)",
+    "quantity": 5.0,
+    "unit_price": 1263.0,
+    "amount": 6315.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "THL-AMCH",
+    "description": "HVAC preventive maintenance monthly",
+    "quantity": 5.0,
+    "unit_price": 41219.0,
+    "amount": 206095.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 212410.0,
+  "tax_rate": null,
+  "tax_amount": 38233.8,
+  "tax_breakdown": [
+   {
+    "rate": 9.0,
+    "taxable": 212410.0,
+    "tax": 19116.9
+   },
+   {
+    "rate": 9.0,
+    "taxable": 212410.0,
+    "tax": 19116.9
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 250643.8,
+  "amount_in_words": null,
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Tirupati HVAC Ltd",
+   "account_number": "9503343473946",
+   "ifsc": "KKBK0117710",
+   "swift": "KKBKINBB",
+   "bank_name": "Kotak Mahindra Bank"
+  },
+  "confidence": {
+   "vendor_name": 0.99,
+   "invoice_number": 0.99,
+   "invoice_date": 0.99,
+   "po_number": 0.99,
+   "line_items": 0.98,
+   "total": 0.99,
+   "bank": 0.99
+  }
+ },
+ "fills": [
+  {
+   "field": "due_date",
+   "value": "2027-01-18",
+   "source": "terms",
+   "how": "invoice date + 'Net 30'"
+  }
+ ],
+ "corrections": [],
+ "missing": [],
+ "timings": {
+  "intake": 0.8,
+  "read": 12973.1,
+  "extract": 997.8,
+  "verify": 15.5,
+  "match": 13.4,
+  "D0": 1.2,
+  "D1": 10.6,
+  "D2": 4.1,
+  "D3": 2.7,
+  "D4": 1.4,
+  "decide": 1.2,
+  "resolve": 19.2,
+  "total": 14124.4,
+  "complete": 14124.4
+ },
+ "cost_usd": 0.0016377499999999999,
+ "cached": true,
+ "readers": {
+  "ocr": {
+   "ok": true,
+   "model": "groq:openai/gpt-oss-120b",
+   "ms": 1671,
+   "cached": true,
+   "error": null,
+   "tried": [
+    {
+     "model": "groq:openai/gpt-oss-120b",
+     "ok": true,
+     "ms": 1671,
+     "cached": true,
+     "error": null
+    }
+   ],
+   "engine": "doctr"
+  },
+  "vision": {
+   "ok": true,
+   "model": "gemini:gemini-3.1-flash-lite",
+   "ms": 8383,
+   "cached": true,
+   "error": null,
+   "tried": [
+    {
+     "model": "gemini:gemini-3.5-flash",
+     "ok": false,
+     "ms": 958,
+     "cached": false,
+     "error": "InstructorRetryException: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate"
+    },
+    {
+     "model": "gemini:gemini-3.1-flash-lite",
+     "ok": true,
+     "ms": 8383,
+     "cached": true,
+     "error": null
+    }
+   ],
+   "engine": null
+  }
+ },
+ "quality": {
+  "kind": "scan",
+  "rotation": 0,
+  "skew": -0.3,
+  "perspective": false,
+  "blur": 1057.6,
+  "usable": true,
+  "pages": 1,
+  "ocr_engine": "doctr",
+  "ocr_conf": 0.995
+ },
+ "vendor_id": "D02",
+ "po_id": "PO-30141",
+ "po_source": "invoice",
+ "internal_ref": null,
+ "payable": 250643.8,
+ "children": null,
+ "audit": [
+  {
+   "event": "intake",
+   "data": "{\"filename\": \"dev-065-5b-blur-total.pdf\", \"sha256\": \"64ec990f3b91952fe6e26e580ca9af3d4b2d4a7eb7de7da1a398529a562f039f\", \"sender\": \"accounts@tirupatihvacltd.co.in\", \"bytes\": 598435}"
+  },
+  {
+   "event": "decision",
+   "data": "{\"decision\": \"APPROVED\", \"reason\": \"All checks passed: duplicates (D1), bank (D2), 3-way match (D3) and data quality (D4). Work completed automatically: D4.1, D4.6.\", \"failed\": []}"
+  },
+  {
+   "event": "resolved",
+   "data": "{\"decision\": \"APPROVED\", \"payments\": [\"PAY-00001\"], \"notifications\": [], \"tasks\": []}"
+  }
+ ],
+ "notifications": [],
+ "tasks": [],
+ "wall_s": 14.13
+}

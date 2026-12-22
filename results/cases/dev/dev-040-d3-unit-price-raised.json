@@ -1,0 +1,399 @@
+{
+ "case_id": "dev-040-d3-unit-price-raised",
+ "split": "dev",
+ "gt": {
+  "case_id": "dev-040-d3-unit-price-raised",
+  "split": "dev",
+  "scenario": "d3-unit-price-raised",
+  "template": "minimal",
+  "template_seen": true,
+  "format": "png",
+  "file": "dev-040-d3-unit-price-raised.png",
+  "file_type": "png",
+  "currency": "INR",
+  "vendor_id": "D10",
+  "sender_email": "accounts@trivikramlabinstrument.in",
+  "defences": [
+   "D3"
+  ],
+  "defects": [],
+  "hard_negative": false,
+  "expected": {
+   "decision": "PARTIAL",
+   "doc_type": "invoice",
+   "rule_ids": [
+    "D3.3"
+   ],
+   "autofills": [],
+   "corrections": [],
+   "vendor_request": [],
+   "children": [],
+   "payable": 560062.22
+  },
+  "fields": {
+   "document_type": "invoice",
+   "vendor_name": "Trivikram Lab Instruments Traders",
+   "vendor_tax_id": "24TQRCJ4507P1ZJ",
+   "invoice_number": "TLI-1490",
+   "invoice_date": "2026-12-19",
+   "due_date": null,
+   "payment_terms": "2/10 Net 30",
+   "po_number": "PO-30086",
+   "currency": "INR",
+   "billing_period": null,
+   "line_items": [
+    {
+     "item_code": "TLI-PIP3",
+     "description": "Micropipette set (3 pcs)",
+     "quantity": 20,
+     "unit_price": 13606,
+     "amount": 272120
+    },
+    {
+     "item_code": "TLI-BAL220",
+     "description": "Analytical balance 220 g / 0.1 mg",
+     "quantity": 2,
+     "unit_price": 87176.52,
+     "amount": 174353.04
+    },
+    {
+     "item_code": "TLI-BKR5",
+     "description": "Borosilicate beaker set (5 pcs)",
+     "quantity": 25,
+     "unit_price": 1521,
+     "amount": 38025
+    }
+   ],
+   "extra_charges": [],
+   "subtotal": 484498.04,
+   "tax_rate": 18.0,
+   "tax_amount": 87209.65,
+   "total": 571707.69,
+   "amount_in_words": null,
+   "prices_include_tax": false,
+   "bank": {
+    "account_holder": "Trivikram Lab Instruments Traders",
+    "account_number": "63779868524473",
+    "ifsc": "SBIN0435907",
+    "swift": "SBININBB",
+    "bank_name": "State Bank of India"
+   }
+  },
+  "truth": {
+   "subtotal": 484498.04,
+   "tax_amount": 87209.65,
+   "total": 571707.69,
+   "vendor_id": "D10",
+   "po_id": "PO-30086",
+   "invoice_number": "TLI-1490"
+  },
+  "preconditions": [],
+  "damage": {},
+  "note": "",
+  "extra": {},
+  "original": null
+ },
+ "ok": true,
+ "decision": "PARTIAL",
+ "reason": "Pay INR 560,062.22 for received, correctly priced lines; hold INR 11,645.47: D3.3 Line 2 (TLI-BAL220): unit price 87,176.52 vs PO 82,242.00 (+9,869.04 > tolerance 500.00). Paying PO price.",
+ "kind": "PARTIAL",
+ "rules": [
+  {
+   "rule_id": "D3.3",
+   "defence": "D3",
+   "name": "Unit price vs PO",
+   "passed": false,
+   "severity": "partial",
+   "message": "Line 2 (TLI-BAL220): unit price 87,176.52 vs PO 82,242.00 (+9,869.04 > tolerance 500.00). Paying PO price.",
+   "evidence": {
+    "issues": [
+     {
+      "line": 2,
+      "item": "TLI-BAL220",
+      "invoice_price": 87176.52,
+      "po_price": 82242.0,
+      "delta": 9869.04,
+      "allowed": 500.0
+     }
+    ],
+    "tolerance": {
+     "pct": 0.02,
+     "abs": 500.0
+    }
+   },
+   "weight": 0.0,
+   "na": false
+  }
+ ],
+ "ext": {
+  "document_type": "invoice",
+  "vendor_name": "TRIVIKRAM LAB INSTRUMENTS TRADERS",
+  "vendor_tax_id": "24TQRCJ4507P1ZJ",
+  "vendor_address": "98, Pithampur Sector 3, Vadodara 655234, Gujarat",
+  "invoice_number": "TLI-1490",
+  "invoice_date": "2026-12-19",
+  "due_date": "2027-01-18",
+  "payment_terms": "2/10 Net 30",
+  "po_number": "PO-30086",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "TLI-PIP3",
+    "description": "Micropipette set (3 pcs)",
+    "quantity": 20.0,
+    "unit_price": 13606.0,
+    "amount": 272120.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "TLI-BAL220",
+    "description": "Analytical balance 2201g 10.1 mg",
+    "quantity": 2.0,
+    "unit_price": 87176.52,
+    "amount": 174353.04,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "TLI-BKR5",
+    "description": "Borosilicate beaker set (5 pcs).",
+    "quantity": 25.0,
+    "unit_price": 1521.0,
+    "amount": 38025.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 484498.04,
+  "tax_rate": 18.0,
+  "tax_amount": 87209.65,
+  "tax_breakdown": [
+   {
+    "rate": 18.0,
+    "taxable": 484498.04,
+    "tax": 87209.65
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 571707.69,
+  "amount_in_words": null,
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Trivikram Labi Instruments Traders",
+   "account_number": "63779868524473",
+   "ifsc": "SBIN0435907",
+   "swift": "SBININBB",
+   "bank_name": "State Bank jof India"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "ext_read": {
+  "document_type": "invoice",
+  "vendor_name": "TRIVIKRAM LAB INSTRUMENTS TRADERS",
+  "vendor_tax_id": "24TQRCJ4507P1ZJ",
+  "vendor_address": "98, Pithampur Sector 3, Vadodara 655234, Gujarat",
+  "invoice_number": "TLI-1490",
+  "invoice_date": "2026-12-19",
+  "due_date": null,
+  "payment_terms": "2/10 Net 30",
+  "po_number": "PO-30086",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "TLI-PIP3",
+    "description": "Micropipette set (3 pcs)",
+    "quantity": 20.0,
+    "unit_price": 13606.0,
+    "amount": 272120.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "TLI-BAL220",
+    "description": "Analytical balance 2201g 10.1 mg",
+    "quantity": 2.0,
+    "unit_price": 87176.52,
+    "amount": 174353.04,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "TLI-BKR5",
+    "description": "Borosilicate beaker set (5 pcs).",
+    "quantity": 25.0,
+    "unit_price": 1521.0,
+    "amount": 38025.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 484498.04,
+  "tax_rate": 18.0,
+  "tax_amount": 87209.65,
+  "tax_breakdown": [
+   {
+    "rate": 18.0,
+    "taxable": 484498.04,
+    "tax": 87209.65
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 571707.69,
+  "amount_in_words": null,
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Trivikram Labi Instruments Traders",
+   "account_number": "63779868524473",
+   "ifsc": "SBIN0435907",
+   "swift": "SBININBB",
+   "bank_name": "State Bank jof India"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "fills": [
+  {
+   "field": "due_date",
+   "value": "2027-01-18",
+   "source": "terms",
+   "how": "invoice date + '2/10 Net 30'"
+  }
+ ],
+ "corrections": [],
+ "missing": [],
+ "timings": {
+  "intake": 1.0,
+  "read": 14950.2,
+  "extract": 9107.1,
+  "verify": 11.1,
+  "match": 15.1,
+  "D0": 1.4,
+  "D1": 12.5,
+  "D2": 3.6,
+  "D3": 5.3,
+  "D4": 1.4,
+  "decide": 1.4,
+  "resolve": 36.7,
+  "total": 24239.1,
+  "complete": 24239.1
+ },
+ "cost_usd": 0.0008777,
+ "cached": false,
+ "readers": {
+  "ocr": {
+   "ok": true,
+   "model": "gemini:gemini-3.1-flash-lite",
+   "ms": 8756,
+   "cached": false,
+   "error": null,
+   "tried": [
+    {
+     "model": "groq:openai/gpt-oss-120b",
+     "ok": false,
+     "ms": 344,
+     "cached": false,
+     "error": "InstructorRetryException: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m7w6s23tewj8sd47hezgkp3v` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 197642, Requested 4325. Please try again in 14m9.744s. Need more tokens? Upgrade to Dev Ti"
+    },
+    {
+     "model": "gemini:gemini-3.1-flash-lite",
+     "ok": true,
+     "ms": 8756,
+     "cached": false,
+     "error": null
+    }
+   ],
+   "engine": "doctr"
+  },
+  "vision": {
+   "ok": true,
+   "model": "gemini:gemini-3.1-flash-lite",
+   "ms": 4485,
+   "cached": false,
+   "error": null,
+   "tried": [
+    {
+     "model": "gemini:gemini-3.5-flash",
+     "ok": false,
+     "ms": 784,
+     "cached": false,
+     "error": "InstructorRetryException: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate"
+    },
+    {
+     "model": "gemini:gemini-3.1-flash-lite",
+     "ok": true,
+     "ms": 4485,
+     "cached": false,
+     "error": null
+    }
+   ],
+   "engine": null
+  }
+ },
+ "quality": {
+  "kind": "scan",
+  "rotation": 0,
+  "skew": 0.6,
+  "perspective": false,
+  "blur": 391.0,
+  "usable": true,
+  "pages": 1,
+  "ocr_engine": "doctr",
+  "ocr_conf": 0.954
+ },
+ "vendor_id": "D10",
+ "po_id": "PO-30086",
+ "po_source": "invoice",
+ "internal_ref": null,
+ "payable": 560062.22,
+ "children": null,
+ "audit": [
+  {
+   "event": "intake",
+   "data": "{\"filename\": \"dev-040-d3-unit-price-raised.png\", \"sha256\": \"bc5b4351a94019a736bcc79a611a8baa5018c47128df8e6257033cc9785a55af\", \"sender\": \"accounts@trivikramlabinstrument.in\", \"bytes\": 5447906}"
+  },
+  {
+   "event": "decision",
+   "data": "{\"decision\": \"PARTIAL\", \"reason\": \"Pay INR 560,062.22 for received, correctly priced lines; hold INR 11,645.47: D3.3 Line 2 (TLI-BAL220): unit price 87,176.52 vs PO 82,242.00 (+9,869.04 > tolerance 500.00). Paying PO price.\", \"failed\": [\"D3.3\"]}"
+  },
+  {
+   "event": "resolved",
+   "data": "{\"decision\": \"PARTIAL\", \"payments\": [\"PAY-00001\"], \"notifications\": [\"N-00001\", \"N-00002\"], \"tasks\": []}"
+  }
+ ],
+ "notifications": [
+  {
+   "kind": "credit_note_request",
+   "to_role": "vendor",
+   "to_email": "meowyadav2+vendor.d10@gmail.com",
+   "subject": "Credit note request: invoice TLI-1490",
+   "status": "logged"
+  },
+  {
+   "kind": "po_owner_note",
+   "to_role": "po_owner",
+   "to_email": "meowyadav2+po.farhan@gmail.com",
+   "subject": "PO PO-30086 is 100% consumed",
+   "status": "logged"
+  }
+ ],
+ "tasks": [],
+ "wall_s": 24.24
+}

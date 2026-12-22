@@ -1,0 +1,355 @@
+{
+ "case_id": "test-008-happy-freight_on_po",
+ "split": "test",
+ "gt": {
+  "case_id": "test-008-happy-freight_on_po",
+  "split": "test",
+  "scenario": "happy-freight_on_po",
+  "template": "freelancer",
+  "template_seen": false,
+  "format": "born_digital",
+  "file": "test-008-happy-freight_on_po.pdf",
+  "file_type": "pdf",
+  "currency": "INR",
+  "vendor_id": "TF2",
+  "sender_email": "accounts@arnavsethidesignstudio.in",
+  "defences": [],
+  "defects": [],
+  "hard_negative": false,
+  "expected": {
+   "decision": "APPROVED",
+   "doc_type": "invoice",
+   "rule_ids": [],
+   "autofills": [],
+   "corrections": [],
+   "vendor_request": [],
+   "children": [],
+   "payable": null
+  },
+  "fields": {
+   "document_type": "invoice",
+   "vendor_name": "Arnav Sethi Design Studio",
+   "vendor_tax_id": "32AJVCL1745T1Z3",
+   "invoice_number": "ASD/26-27/1800",
+   "invoice_date": "2026-12-15",
+   "due_date": null,
+   "payment_terms": "Net 15",
+   "po_number": "PO-50016",
+   "currency": "INR",
+   "billing_period": null,
+   "line_items": [
+    {
+     "item_code": "ASD-LAPR",
+     "description": "Laptop refurbishment service",
+     "quantity": 8.0,
+     "unit_price": 3512,
+     "amount": 28096.0
+    },
+    {
+     "item_code": "ASD-AMCM",
+     "description": "IT support AMC - monthly fee (50 seats)",
+     "quantity": 3.0,
+     "unit_price": 63370,
+     "amount": 190110.0
+    },
+    {
+     "item_code": "ASD-NETA",
+     "description": "Network audit (per site)",
+     "quantity": 2.0,
+     "unit_price": 29761,
+     "amount": 59522.0
+    }
+   ],
+   "extra_charges": [
+    {
+     "description": "Freight charges",
+     "amount": 1800.0
+    }
+   ],
+   "subtotal": 279528.0,
+   "tax_rate": 18.0,
+   "tax_amount": 50315.04,
+   "total": 329843.04,
+   "amount_in_words": null,
+   "prices_include_tax": false,
+   "bank": {
+    "account_holder": "Arnav Sethi Design Studio",
+    "account_number": "54484495951954",
+    "ifsc": "UTIB0209080",
+    "swift": "AXISINBB",
+    "bank_name": "Axis Bank"
+   }
+  },
+  "truth": {
+   "subtotal": 279528.0,
+   "tax_amount": 50315.04,
+   "total": 329843.04,
+   "vendor_id": "TF2",
+   "po_id": "PO-50016",
+   "invoice_number": "ASD/26-27/1800"
+  },
+  "preconditions": [],
+  "damage": {},
+  "note": "freight_on_po",
+  "extra": {},
+  "original": null
+ },
+ "ok": true,
+ "decision": "APPROVED",
+ "reason": "All checks passed: duplicates (D1), bank (D2), 3-way match (D3) and data quality (D4). Work completed automatically: D4.6. Signals noted (not blocking): D2.6 amount z-score 10.4 vs vendor history.",
+ "kind": "STRAIGHT_THROUGH",
+ "rules": [
+  {
+   "rule_id": "D2.6",
+   "defence": "D2",
+   "name": "Behaviour",
+   "passed": false,
+   "severity": "signal",
+   "message": "amount z-score 10.4 vs vendor history.",
+   "evidence": {
+    "z_score": 10.45,
+    "history": 10,
+    "signals": [
+     "amount z-score 10.4 vs vendor history"
+    ],
+    "verified_change": false
+   },
+   "weight": 0.15,
+   "na": false
+  }
+ ],
+ "ext": {
+  "document_type": "invoice",
+  "vendor_name": "Arnav Sethi Design Studio",
+  "vendor_tax_id": "32AJVCL1745T1Z3",
+  "vendor_address": "17, Sitapura Industrial Area, Thrissur 135694, Kerala",
+  "invoice_number": "ASD/26-27/1800",
+  "invoice_date": "2026-12-15",
+  "due_date": "2026-12-30",
+  "payment_terms": "Net 15",
+  "po_number": "PO-50016",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": null,
+    "description": "Laptop refurbishment service",
+    "quantity": 8.0,
+    "unit_price": 3512.0,
+    "amount": 28096.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": null,
+    "description": "IT support AMC - monthly fee (50 seats)",
+    "quantity": 3.0,
+    "unit_price": 63370.0,
+    "amount": 190110.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": null,
+    "description": "Network audit (per site)",
+    "quantity": 2.0,
+    "unit_price": 29761.0,
+    "amount": 59522.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [
+   {
+    "description": "Freight charges",
+    "amount": 1800.0
+   }
+  ],
+  "subtotal": 279528.0,
+  "tax_rate": 18.0,
+  "tax_amount": 50315.04,
+  "tax_breakdown": [
+   {
+    "rate": 18.0,
+    "taxable": null,
+    "tax": 50315.04
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 329843.04,
+  "amount_in_words": null,
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Arnav Sethi Design Studio",
+   "account_number": "54484495951954",
+   "ifsc": "UTIB0209080",
+   "swift": "AXISINBB",
+   "bank_name": "Axis Bank"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "ext_read": {
+  "document_type": "invoice",
+  "vendor_name": "Arnav Sethi Design Studio",
+  "vendor_tax_id": "32AJVCL1745T1Z3",
+  "vendor_address": "17, Sitapura Industrial Area, Thrissur 135694, Kerala",
+  "invoice_number": "ASD/26-27/1800",
+  "invoice_date": "2026-12-15",
+  "due_date": null,
+  "payment_terms": "Net 15",
+  "po_number": "PO-50016",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": null,
+    "description": "Laptop refurbishment service",
+    "quantity": 8.0,
+    "unit_price": 3512.0,
+    "amount": 28096.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": null,
+    "description": "IT support AMC - monthly fee (50 seats)",
+    "quantity": 3.0,
+    "unit_price": 63370.0,
+    "amount": 190110.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": null,
+    "description": "Network audit (per site)",
+    "quantity": 2.0,
+    "unit_price": 29761.0,
+    "amount": 59522.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [
+   {
+    "description": "Freight charges",
+    "amount": 1800.0
+   }
+  ],
+  "subtotal": 279528.0,
+  "tax_rate": 18.0,
+  "tax_amount": 50315.04,
+  "tax_breakdown": [
+   {
+    "rate": 18.0,
+    "taxable": null,
+    "tax": 50315.04
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 329843.04,
+  "amount_in_words": null,
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Arnav Sethi Design Studio",
+   "account_number": "54484495951954",
+   "ifsc": "UTIB0209080",
+   "swift": "AXISINBB",
+   "bank_name": "Axis Bank"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "fills": [
+  {
+   "field": "due_date",
+   "value": "2026-12-30",
+   "source": "terms",
+   "how": "invoice date + 'Net 15'"
+  }
+ ],
+ "corrections": [],
+ "missing": [],
+ "timings": {
+  "intake": 0.8,
+  "read": 15.8,
+  "extract": 17754.7,
+  "verify": 24.8,
+  "match": 8.8,
+  "D0": 1.3,
+  "D1": 6.5,
+  "D2": 2.4,
+  "D3": 1.1,
+  "D4": 0.9,
+  "decide": 1.1,
+  "resolve": 13.8,
+  "total": 17876.0,
+  "complete": 17876.0
+ },
+ "cost_usd": 0.0004008,
+ "cached": false,
+ "readers": {
+  "text": {
+   "ok": true,
+   "model": "gemini:gemini-3.1-flash-lite",
+   "ms": 12302,
+   "cached": false,
+   "error": null,
+   "tried": [
+    {
+     "model": "groq:openai/gpt-oss-120b",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: groq:openai/gpt-oss-120b rate-limited until 07:42"
+    },
+    {
+     "model": "gemini:gemini-3.1-flash-lite",
+     "ok": true,
+     "ms": 12302,
+     "cached": false,
+     "error": null
+    }
+   ],
+   "engine": null
+  }
+ },
+ "quality": {
+  "kind": "text"
+ },
+ "vendor_id": "TF2",
+ "po_id": "PO-50016",
+ "po_source": "invoice",
+ "internal_ref": null,
+ "payable": 329843.04,
+ "children": null,
+ "audit": [
+  {
+   "event": "intake",
+   "data": "{\"filename\": \"test-008-happy-freight_on_po.pdf\", \"sha256\": \"fed32fd093af5984e232d902edd7e2b5fc18840e395ad1ca9e863bf6a0059bd5\", \"sender\": \"accounts@arnavsethidesignstudio.in\", \"bytes\": 2986}"
+  },
+  {
+   "event": "decision",
+   "data": "{\"decision\": \"APPROVED\", \"reason\": \"All checks passed: duplicates (D1), bank (D2), 3-way match (D3) and data quality (D4). Work completed automatically: D4.6. Signals noted (not blocking): D2.6 amount z-score 10.4 vs vendor history.\", \"failed\": [\"D2.6\"]}"
+  },
+  {
+   "event": "resolved",
+   "data": "{\"decision\": \"APPROVED\", \"payments\": [\"PAY-00001\"], \"notifications\": [], \"tasks\": []}"
+  }
+ ],
+ "notifications": [],
+ "tasks": [],
+ "wall_s": 17.88
+}

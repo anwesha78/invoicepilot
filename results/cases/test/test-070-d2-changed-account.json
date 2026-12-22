@@ -1,0 +1,435 @@
+{
+ "case_id": "test-070-d2-changed-account",
+ "split": "test",
+ "gt": {
+  "case_id": "test-070-d2-changed-account",
+  "split": "test",
+  "scenario": "d2-changed-account",
+  "template": "minimal",
+  "template_seen": true,
+  "format": "scan300",
+  "file": "test-070-d2-changed-account.pdf",
+  "file_type": "pdf",
+  "currency": "INR",
+  "vendor_id": "T12",
+  "sender_email": "accounts@hampifastenersenterpri.in",
+  "defences": [
+   "D2"
+  ],
+  "defects": [],
+  "hard_negative": false,
+  "expected": {
+   "decision": "HOLD",
+   "doc_type": "invoice",
+   "rule_ids": [
+    "D2.1"
+   ],
+   "autofills": [],
+   "corrections": [],
+   "vendor_request": [],
+   "children": [],
+   "payable": null
+  },
+  "fields": {
+   "document_type": "invoice",
+   "vendor_name": "Hampi Fasteners Enterprises",
+   "vendor_tax_id": "06HHHCX9683J1ZX",
+   "invoice_number": "INV-01670",
+   "invoice_date": "2026-12-17",
+   "due_date": null,
+   "payment_terms": "2/10 Net 30",
+   "po_number": "PO-50135",
+   "currency": "INR",
+   "billing_period": null,
+   "line_items": [
+    {
+     "item_code": "HFE-NT12",
+     "description": "Hex nut M12 grade 8 (box of 100)",
+     "quantity": 40.0,
+     "unit_price": 555,
+     "amount": 22200.0
+    },
+    {
+     "item_code": "HFE-WS12",
+     "description": "Flat washer 12 mm (box of 200)",
+     "quantity": 20.0,
+     "unit_price": 421,
+     "amount": 8420.0
+    },
+    {
+     "item_code": "HFE-SS08",
+     "description": "Socket head cap screw M8 x 30 (box of 100)",
+     "quantity": 100.0,
+     "unit_price": 976,
+     "amount": 97600.0
+    }
+   ],
+   "extra_charges": [],
+   "subtotal": 128220.0,
+   "tax_rate": 5.0,
+   "tax_amount": 6411.0,
+   "total": 134631.0,
+   "amount_in_words": null,
+   "prices_include_tax": false,
+   "bank": {
+    "account_holder": "Hampi Fasteners Enterprises",
+    "account_number": "670632651679",
+    "ifsc": "KKBK0795996",
+    "swift": "KKBKINBB",
+    "bank_name": "Kotak Mahindra Bank"
+   }
+  },
+  "truth": {
+   "subtotal": 128220.0,
+   "tax_amount": 6411.0,
+   "total": 134631.0,
+   "vendor_id": "T12",
+   "po_id": "PO-50135",
+   "invoice_number": "INV-01670"
+  },
+  "preconditions": [],
+  "damage": {},
+  "note": "",
+  "extra": {},
+  "original": null
+ },
+ "ok": true,
+ "decision": "HOLD",
+ "reason": "Payment FROZEN: D2.1 Invoice account xxxxxxxx1679 differs from verified master account xxxxxxxxxx6588. Payment frozen.; D2.2 IFSC KKBK0795996 != master KKBK0353177.",
+ "kind": "FREEZE",
+ "rules": [
+  {
+   "rule_id": "D2.1",
+   "defence": "D2",
+   "name": "Account vs master",
+   "passed": false,
+   "severity": "freeze",
+   "message": "Invoice account xxxxxxxx1679 differs from verified master account xxxxxxxxxx6588. Payment frozen.",
+   "evidence": {
+    "invoice": "xxxxxxxx1679",
+    "master": "xxxxxxxxxx6588",
+    "invoice_full": "670632651679"
+   },
+   "weight": 0.0,
+   "na": false
+  },
+  {
+   "rule_id": "D2.2",
+   "defence": "D2",
+   "name": "Routing / bank / country",
+   "passed": false,
+   "severity": "freeze",
+   "message": "IFSC KKBK0795996 != master KKBK0353177.",
+   "evidence": {
+    "issues": [
+     "IFSC KKBK0795996 != master KKBK0353177"
+    ]
+   },
+   "weight": 0.0,
+   "na": false
+  },
+  {
+   "rule_id": "D2.6",
+   "defence": "D2",
+   "name": "Behaviour",
+   "passed": false,
+   "severity": "signal",
+   "message": "first payment to this account; amount z-score 7.3 vs vendor history.",
+   "evidence": {
+    "z_score": 7.26,
+    "history": 9,
+    "signals": [
+     "first payment to this account",
+     "amount z-score 7.3 vs vendor history"
+    ],
+    "verified_change": false
+   },
+   "weight": 0.44999999999999996,
+   "na": false
+  }
+ ],
+ "ext": {
+  "document_type": "invoice",
+  "vendor_name": "HAMPI FASTENERS ENTERPRISES",
+  "vendor_tax_id": "06HHHCX9683J1ZX",
+  "vendor_address": "175, Okhla Phase III, Faridabad 710695, Haryana",
+  "invoice_number": "INV-01670",
+  "invoice_date": "2026-12-17",
+  "due_date": "2027-01-16",
+  "payment_terms": "2/10 Net 30",
+  "po_number": "PO-50135",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "HFE-NT12",
+    "description": "Hex nut M12 grade 8 (box of 100)",
+    "quantity": 40.0,
+    "unit_price": 555.0,
+    "amount": 22200.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "HFE-WS12",
+    "description": "Flat washer 12 mm (box of 200)",
+    "quantity": 20.0,
+    "unit_price": 421.0,
+    "amount": 8420.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "HFE-SS08",
+    "description": "Socket head cap screw M8 x 30 (box of100)",
+    "quantity": 100.0,
+    "unit_price": 976.0,
+    "amount": 97600.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 128220.0,
+  "tax_rate": null,
+  "tax_amount": 6411.0,
+  "tax_breakdown": [
+   {
+    "rate": 5.0,
+    "taxable": null,
+    "tax": 6411.0
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 134631.0,
+  "amount_in_words": null,
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Hampi Fasteners Enterprises",
+   "account_number": "670632651679",
+   "ifsc": "KKBK0795996",
+   "swift": "KKBKINBB",
+   "bank_name": "Kotak Mahindra Bank"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "ext_read": {
+  "document_type": "invoice",
+  "vendor_name": "HAMPI FASTENERS ENTERPRISES",
+  "vendor_tax_id": "06HHHCX9683J1ZX",
+  "vendor_address": "175, Okhla Phase III, Faridabad 710695, Haryana",
+  "invoice_number": "INV-01670",
+  "invoice_date": "2026-12-17",
+  "due_date": null,
+  "payment_terms": "2/10 Net 30",
+  "po_number": "PO-50135",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "HFE-NT12",
+    "description": "Hex nut M12 grade 8 (box of 100)",
+    "quantity": 40.0,
+    "unit_price": 555.0,
+    "amount": 22200.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "HFE-WS12",
+    "description": "Flat washer 12 mm (box of 200)",
+    "quantity": 20.0,
+    "unit_price": 421.0,
+    "amount": 8420.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "HFE-SS08",
+    "description": "Socket head cap screw M8 x 30 (box of100)",
+    "quantity": 100.0,
+    "unit_price": 976.0,
+    "amount": 97600.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 128220.0,
+  "tax_rate": null,
+  "tax_amount": 6411.0,
+  "tax_breakdown": [
+   {
+    "rate": 5.0,
+    "taxable": null,
+    "tax": 6411.0
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 134631.0,
+  "amount_in_words": null,
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Hampi Fasteners Enterprises",
+   "account_number": "670632651679",
+   "ifsc": "KKBK0795996",
+   "swift": "KKBKINBB",
+   "bank_name": "Kotak Mahindra Bank"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "fills": [
+  {
+   "field": "due_date",
+   "value": "2027-01-16",
+   "source": "terms",
+   "how": "invoice date + '2/10 Net 30'"
+  }
+ ],
+ "corrections": [],
+ "missing": [],
+ "timings": {
+  "intake": 0.8,
+  "read": 16212.9,
+  "extract": 27218.3,
+  "verify": 12.9,
+  "match": 8.2,
+  "D0": 1.1,
+  "D1": 5.6,
+  "D2": 2.5,
+  "D3": 1.0,
+  "D4": 1.2,
+  "decide": 1.2,
+  "resolve": 16.7,
+  "total": 43537.4,
+  "complete": 43537.4
+ },
+ "cost_usd": 0.0008582,
+ "cached": false,
+ "readers": {
+  "ocr": {
+   "ok": true,
+   "model": "gemini:gemini-3.1-flash-lite",
+   "ms": 3158,
+   "cached": false,
+   "error": null,
+   "tried": [
+    {
+     "model": "groq:openai/gpt-oss-120b",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: groq:openai/gpt-oss-120b rate-limited until 20:09"
+    },
+    {
+     "model": "gemini:gemini-3.1-flash-lite",
+     "ok": true,
+     "ms": 3158,
+     "cached": false,
+     "error": null
+    }
+   ],
+   "engine": "doctr"
+  },
+  "vision": {
+   "ok": true,
+   "model": "gemini:gemini-3.1-flash-lite",
+   "ms": 3411,
+   "cached": false,
+   "error": null,
+   "tried": [
+    {
+     "model": "gemini:gemini-3.5-flash",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: gemini:gemini-3.5-flash rate-limited until 20:29"
+    },
+    {
+     "model": "gemini:gemini-3.1-flash-lite",
+     "ok": true,
+     "ms": 3411,
+     "cached": false,
+     "error": null
+    }
+   ],
+   "engine": null
+  }
+ },
+ "quality": {
+  "kind": "scan",
+  "rotation": 0,
+  "skew": 0.4,
+  "perspective": false,
+  "blur": 853.0,
+  "usable": true,
+  "pages": 1,
+  "ocr_engine": "doctr",
+  "ocr_conf": 0.99
+ },
+ "vendor_id": "T12",
+ "po_id": "PO-50135",
+ "po_source": "invoice",
+ "internal_ref": null,
+ "payable": 134631.0,
+ "children": null,
+ "audit": [
+  {
+   "event": "intake",
+   "data": "{\"filename\": \"test-070-d2-changed-account.pdf\", \"sha256\": \"a27d712139ca10f4ff02f5e64792cf2e90767cb927d529274f3bfdf99396a8e3\", \"sender\": \"accounts@hampifastenersenterpri.in\", \"bytes\": 668507}"
+  },
+  {
+   "event": "decision",
+   "data": "{\"decision\": \"HOLD\", \"reason\": \"Payment FROZEN: D2.1 Invoice account xxxxxxxx1679 differs from verified master account xxxxxxxxxx6588. Payment frozen.; D2.2 IFSC KKBK0795996 != master KKBK0353177.\", \"failed\": [\"D2.1\", \"D2.2\", \"D2.6\"]}"
+  },
+  {
+   "event": "resolved",
+   "data": "{\"decision\": \"HOLD\", \"payments\": [\"PAY-00001\"], \"notifications\": [\"N-00001\", \"N-00002\", \"N-00003\"], \"tasks\": [\"T-00001\"]}"
+  }
+ ],
+ "notifications": [
+  {
+   "kind": "fraud_alert",
+   "to_role": "finance_controller",
+   "to_email": "meowyadav2+controller@gmail.com",
+   "subject": "URGENT: payment frozen, bank details mismatch - Hampi Fasteners Enterprises INV-01670",
+   "status": "logged"
+  },
+  {
+   "kind": "vendor_bank_verification",
+   "to_role": "vendor",
+   "to_email": "meowyadav2+vendor.t12@gmail.com",
+   "subject": "Please confirm your bank details - invoice INV-01670",
+   "status": "logged"
+  },
+  {
+   "kind": "po_owner_fraud_notice",
+   "to_role": "po_owner",
+   "to_email": "meowyadav2+po.farhan@gmail.com",
+   "subject": "FYI: payment on PO PO-50135 frozen",
+   "status": "logged"
+  }
+ ],
+ "tasks": [
+  {
+   "type": "callback",
+   "title": "Call Hampi Fasteners Enterprises on the registered number to verify bank details",
+   "assignee_role": "finance_controller"
+  }
+ ],
+ "wall_s": 43.54
+}

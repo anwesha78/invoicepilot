@@ -1,0 +1,462 @@
+{
+ "case_id": "test-086-d2-account-reused",
+ "split": "test",
+ "gt": {
+  "case_id": "test-086-d2-account-reused",
+  "split": "test",
+  "scenario": "d2-account-reused",
+  "template": "corporate",
+  "template_seen": true,
+  "format": "scan300",
+  "file": "test-086-d2-account-reused.pdf",
+  "file_type": "pdf",
+  "currency": "INR",
+  "vendor_id": "T04",
+  "sender_email": "accounts@tungabhadralabinstrume.com",
+  "defences": [
+   "D2"
+  ],
+  "defects": [],
+  "hard_negative": false,
+  "expected": {
+   "decision": "HOLD",
+   "doc_type": "invoice",
+   "rule_ids": [
+    "D2.7",
+    "D2.1"
+   ],
+   "autofills": [],
+   "corrections": [],
+   "vendor_request": [],
+   "children": [],
+   "payable": null
+  },
+  "fields": {
+   "document_type": "invoice",
+   "vendor_name": "Tungabhadra Lab Instruments Industries",
+   "vendor_tax_id": "23TZRCS2079X1Z7",
+   "invoice_number": "TLI1308",
+   "invoice_date": "2026-12-17",
+   "due_date": null,
+   "payment_terms": "Net 30",
+   "po_number": "PO-50161",
+   "currency": "INR",
+   "billing_period": null,
+   "line_items": [
+    {
+     "item_code": "TLI-BAL220",
+     "description": "Analytical balance 220 g / 0.1 mg",
+     "quantity": 4.0,
+     "unit_price": 88003,
+     "amount": 352012.0
+    },
+    {
+     "item_code": "TLI-BKR5",
+     "description": "Borosilicate beaker set (5 pcs)",
+     "quantity": 5.0,
+     "unit_price": 1184,
+     "amount": 5920.0
+    },
+    {
+     "item_code": "TLI-PHM1",
+     "description": "Benchtop pH meter with probe",
+     "quantity": 10.0,
+     "unit_price": 16873,
+     "amount": 168730.0
+    }
+   ],
+   "extra_charges": [],
+   "subtotal": 526662.0,
+   "tax_rate": 12.0,
+   "tax_amount": 63199.44,
+   "total": 589861.44,
+   "amount_in_words": "Rupees Five Lakh Eighty-Nine Thousand Eight Hundred Sixty-One and Forty-Four Paise Only",
+   "prices_include_tax": false,
+   "bank": {
+    "account_holder": "Tungabhadra Lab Instruments Industries",
+    "account_number": "47222716118644",
+    "ifsc": "KKBK0370963",
+    "swift": "KKBKINBB",
+    "bank_name": "Kotak Mahindra Bank"
+   }
+  },
+  "truth": {
+   "subtotal": 526662.0,
+   "tax_amount": 63199.44,
+   "total": 589861.44,
+   "vendor_id": "T04",
+   "po_id": "PO-50161",
+   "invoice_number": "TLI1308"
+  },
+  "preconditions": [],
+  "damage": {},
+  "note": "",
+  "extra": {},
+  "original": null
+ },
+ "ok": true,
+ "decision": "HOLD",
+ "reason": "Payment FROZEN: D2.1 Invoice account xxxxxxxxxx8644 differs from verified master account xxxxxxxxx9382. Payment frozen.; D2.2 IFSC KKBK0370963 != master KKBK0295906.; D2.7 Account xxxxxxxxxx8644 is registered to vendor Amrit IT Services Pvt Ltd (T01). | Also: D1.6 Invoice bank account belongs to another vendor record: Amrit IT Services Pvt Ltd (T01).",
+ "kind": "FREEZE",
+ "rules": [
+  {
+   "rule_id": "D1.6",
+   "defence": "D1",
+   "name": "Cross-vendor",
+   "passed": false,
+   "severity": "hold",
+   "message": "Invoice bank account belongs to another vendor record: Amrit IT Services Pvt Ltd (T01).",
+   "evidence": {
+    "other_vendor": "T01",
+    "field": "bank account"
+   },
+   "weight": 0.6,
+   "na": false
+  },
+  {
+   "rule_id": "D2.1",
+   "defence": "D2",
+   "name": "Account vs master",
+   "passed": false,
+   "severity": "freeze",
+   "message": "Invoice account xxxxxxxxxx8644 differs from verified master account xxxxxxxxx9382. Payment frozen.",
+   "evidence": {
+    "invoice": "xxxxxxxxxx8644",
+    "master": "xxxxxxxxx9382",
+    "invoice_full": "47222716118644"
+   },
+   "weight": 0.0,
+   "na": false
+  },
+  {
+   "rule_id": "D2.2",
+   "defence": "D2",
+   "name": "Routing / bank / country",
+   "passed": false,
+   "severity": "freeze",
+   "message": "IFSC KKBK0370963 != master KKBK0295906.",
+   "evidence": {
+    "issues": [
+     "IFSC KKBK0370963 != master KKBK0295906"
+    ]
+   },
+   "weight": 0.0,
+   "na": false
+  },
+  {
+   "rule_id": "D2.6",
+   "defence": "D2",
+   "name": "Behaviour",
+   "passed": false,
+   "severity": "signal",
+   "message": "first payment to this account.",
+   "evidence": {
+    "z_score": -1.57,
+    "history": 12,
+    "signals": [
+     "first payment to this account"
+    ],
+    "verified_change": false
+   },
+   "weight": 0.3,
+   "na": false
+  },
+  {
+   "rule_id": "D2.7",
+   "defence": "D2",
+   "name": "Account reuse",
+   "passed": false,
+   "severity": "freeze",
+   "message": "Account xxxxxxxxxx8644 is registered to vendor Amrit IT Services Pvt Ltd (T01).",
+   "evidence": {
+    "owner": "vendor Amrit IT Services Pvt Ltd (T01)"
+   },
+   "weight": 0.0,
+   "na": false
+  }
+ ],
+ "ext": {
+  "document_type": "invoice",
+  "vendor_name": "Tungabhadra Lab Instruments Industries",
+  "vendor_tax_id": "23TZRCS2079X1Z7",
+  "vendor_address": "183, Sector 63, Indore 226156, Madhya Pradesh",
+  "invoice_number": "TLI1308",
+  "invoice_date": "2026-12-17",
+  "due_date": "2027-01-16",
+  "payment_terms": "Net 30",
+  "po_number": "PO-50161",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "TLI-BAL220",
+    "description": "Analytical balance 220 g/0.1 mg",
+    "quantity": 4.0,
+    "unit_price": 88003.0,
+    "amount": 352012.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "TLI-BKR5",
+    "description": "Borosilicate beaker set (5 pcs)",
+    "quantity": 5.0,
+    "unit_price": 1184.0,
+    "amount": 5920.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "TLI-PHM1",
+    "description": "Benchtop pH meter with probe",
+    "quantity": 10.0,
+    "unit_price": 16873.0,
+    "amount": 168730.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 526662.0,
+  "tax_rate": 12.0,
+  "tax_amount": 63199.44,
+  "tax_breakdown": [
+   {
+    "rate": 12.0,
+    "taxable": 526662.0,
+    "tax": 63199.44
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 589861.44,
+  "amount_in_words": "Rupees Five Lakh Eighty-Nine Thousand Eight Hundred Sixty-One and Forty-Four Paise Only",
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Tungabhadra Lab Instruments Industries",
+   "account_number": "47222716118644",
+   "ifsc": "KKBK0370963",
+   "swift": "KKBKINBB",
+   "bank_name": "Kotak Mahindra Bank"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "ext_read": {
+  "document_type": "invoice",
+  "vendor_name": "Tungabhadra Lab Instruments Industries",
+  "vendor_tax_id": "23TZRCS2079X1Z7",
+  "vendor_address": "183, Sector 63, Indore 226156, Madhya Pradesh",
+  "invoice_number": "TLI1308",
+  "invoice_date": "2026-12-17",
+  "due_date": null,
+  "payment_terms": "Net 30",
+  "po_number": "PO-50161",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "TLI-BAL220",
+    "description": "Analytical balance 220 g/0.1 mg",
+    "quantity": 4.0,
+    "unit_price": 88003.0,
+    "amount": 352012.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "TLI-BKR5",
+    "description": "Borosilicate beaker set (5 pcs)",
+    "quantity": 5.0,
+    "unit_price": 1184.0,
+    "amount": 5920.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "TLI-PHM1",
+    "description": "Benchtop pH meter with probe",
+    "quantity": 10.0,
+    "unit_price": 16873.0,
+    "amount": 168730.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 526662.0,
+  "tax_rate": 12.0,
+  "tax_amount": 63199.44,
+  "tax_breakdown": [
+   {
+    "rate": 12.0,
+    "taxable": 526662.0,
+    "tax": 63199.44
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 589861.44,
+  "amount_in_words": "Rupees Five Lakh Eighty-Nine Thousand Eight Hundred Sixty-One and Forty-Four Paise Only",
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Tungabhadra Lab Instruments Industries",
+   "account_number": "47222716118644",
+   "ifsc": "KKBK0370963",
+   "swift": "KKBKINBB",
+   "bank_name": "Kotak Mahindra Bank"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "fills": [
+  {
+   "field": "due_date",
+   "value": "2027-01-16",
+   "source": "terms",
+   "how": "invoice date + 'Net 30'"
+  }
+ ],
+ "corrections": [],
+ "missing": [],
+ "timings": {
+  "intake": 0.7,
+  "read": 9168.8,
+  "extract": 11807.6,
+  "verify": 54.8,
+  "match": 8.1,
+  "D0": 1.3,
+  "D1": 5.8,
+  "D2": 1.6,
+  "D3": 1.0,
+  "D4": 0.9,
+  "decide": 0.8,
+  "resolve": 24.5,
+  "total": 21130.2,
+  "complete": 21130.2
+ },
+ "cost_usd": 0.0008836,
+ "cached": false,
+ "readers": {
+  "ocr": {
+   "ok": true,
+   "model": "gemini:gemini-3.1-flash-lite",
+   "ms": 2015,
+   "cached": false,
+   "error": null,
+   "tried": [
+    {
+     "model": "groq:openai/gpt-oss-120b",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: groq:openai/gpt-oss-120b rate-limited until 20:09"
+    },
+    {
+     "model": "gemini:gemini-3.1-flash-lite",
+     "ok": true,
+     "ms": 2015,
+     "cached": false,
+     "error": null
+    }
+   ],
+   "engine": "doctr"
+  },
+  "vision": {
+   "ok": true,
+   "model": "gemini:gemini-3.1-flash-lite",
+   "ms": 5301,
+   "cached": false,
+   "error": null,
+   "tried": [
+    {
+     "model": "gemini:gemini-3.5-flash",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: gemini:gemini-3.5-flash rate-limited until 20:29"
+    },
+    {
+     "model": "gemini:gemini-3.1-flash-lite",
+     "ok": true,
+     "ms": 5301,
+     "cached": false,
+     "error": null
+    }
+   ],
+   "engine": null
+  }
+ },
+ "quality": {
+  "kind": "scan",
+  "rotation": 0,
+  "skew": -0.5,
+  "perspective": false,
+  "blur": 1232.4,
+  "usable": true,
+  "pages": 1,
+  "ocr_engine": "doctr",
+  "ocr_conf": 0.997
+ },
+ "vendor_id": "T04",
+ "po_id": "PO-50161",
+ "po_source": "invoice",
+ "internal_ref": null,
+ "payable": 589861.44,
+ "children": null,
+ "audit": [
+  {
+   "event": "intake",
+   "data": "{\"filename\": \"test-086-d2-account-reused.pdf\", \"sha256\": \"0846794c8087242bfb92595218a1a1e013b58e57a9b660a8c2044c4654715af7\", \"sender\": \"accounts@tungabhadralabinstrume.com\", \"bytes\": 476852}"
+  },
+  {
+   "event": "decision",
+   "data": "{\"decision\": \"HOLD\", \"reason\": \"Payment FROZEN: D2.1 Invoice account xxxxxxxxxx8644 differs from verified master account xxxxxxxxx9382. Payment frozen.; D2.2 IFSC KKBK0370963 != master KKBK0295906.; D2.7 Account xxxxxxxxxx8644 is registered to vendor Amrit IT Services Pvt Ltd (T01). | Also: D1.6 Invoice bank account belongs to another vendor record: Amrit IT Services Pvt Ltd (T01).\", \"failed\": [\"D1.6\", \"D2.1\", \"D2.2\", \"D2.6\", \"D2.7\"]}"
+  },
+  {
+   "event": "resolved",
+   "data": "{\"decision\": \"HOLD\", \"payments\": [\"PAY-00001\"], \"notifications\": [\"N-00001\", \"N-00002\", \"N-00003\"], \"tasks\": [\"T-00001\"]}"
+  }
+ ],
+ "notifications": [
+  {
+   "kind": "fraud_alert",
+   "to_role": "finance_controller",
+   "to_email": "meowyadav2+controller@gmail.com",
+   "subject": "URGENT: payment frozen, bank details mismatch - Tungabhadra Lab Instruments Industries TLI1308",
+   "status": "logged"
+  },
+  {
+   "kind": "vendor_bank_verification",
+   "to_role": "vendor",
+   "to_email": "meowyadav2+vendor.t04@gmail.com",
+   "subject": "Please confirm your bank details - invoice TLI1308",
+   "status": "logged"
+  },
+  {
+   "kind": "po_owner_fraud_notice",
+   "to_role": "po_owner",
+   "to_email": "meowyadav2+po.neha@gmail.com",
+   "subject": "FYI: payment on PO PO-50161 frozen",
+   "status": "logged"
+  }
+ ],
+ "tasks": [
+  {
+   "type": "callback",
+   "title": "Call Tungabhadra Lab Instruments Industries on the registered number to verify bank details",
+   "assignee_role": "finance_controller"
+  }
+ ],
+ "wall_s": 21.13
+}

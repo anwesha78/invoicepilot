@@ -1,0 +1,317 @@
+{
+ "case_id": "test-221-5g-lookalike-invoice_number",
+ "split": "test",
+ "gt": {
+  "case_id": "test-221-5g-lookalike-invoice_number",
+  "split": "test",
+  "scenario": "5g-lookalike-invoice_number",
+  "template": "gst_bilingual",
+  "template_seen": true,
+  "format": "born_digital",
+  "file": "test-221-5g-lookalike-invoice_number.pdf",
+  "file_type": "pdf",
+  "currency": "INR",
+  "vendor_id": "T11",
+  "sender_email": "accounts@gomtihvacenterprises.in",
+  "defences": [
+   "D4"
+  ],
+  "defects": [
+   "5g"
+  ],
+  "hard_negative": false,
+  "expected": {
+   "decision": "APPROVED",
+   "doc_type": "invoice",
+   "rule_ids": [
+    "D4.6"
+   ],
+   "autofills": [],
+   "corrections": [
+    {
+     "field": "invoice_number",
+     "from": "INV-36O2B",
+     "to": "INV-36028"
+    }
+   ],
+   "vendor_request": [],
+   "children": [],
+   "payable": null
+  },
+  "fields": {
+   "document_type": "invoice",
+   "vendor_name": "Gomti HVAC Enterprises",
+   "vendor_tax_id": "21GNXCR8212M1ZY",
+   "invoice_number": "INV-36O2B",
+   "invoice_date": "2026-12-19",
+   "due_date": null,
+   "payment_terms": "Net 30",
+   "po_number": "PO-50432",
+   "currency": "INR",
+   "billing_period": null,
+   "line_items": [
+    {
+     "item_code": "GHE-AMCH",
+     "description": "HVAC preventive maintenance - monthly",
+     "quantity": 2.0,
+     "unit_price": 38075,
+     "amount": 76150.0
+    },
+    {
+     "item_code": "GHE-FLTR",
+     "description": "AHU filter replacement (per unit)",
+     "quantity": 25.0,
+     "unit_price": 2927,
+     "amount": 73175.0
+    }
+   ],
+   "extra_charges": [],
+   "subtotal": 149325.0,
+   "tax_rate": 18.0,
+   "tax_amount": 26878.5,
+   "total": 176203.5,
+   "amount_in_words": "Rupees One Lakh Seventy-Six Thousand Two Hundred Three and Fifty Paise Only",
+   "prices_include_tax": false,
+   "bank": {
+    "account_holder": "Gomti HVAC Enterprises",
+    "account_number": "11304617413275",
+    "ifsc": "CNRB0327680",
+    "swift": "CNRBINBB",
+    "bank_name": "Canara Bank"
+   }
+  },
+  "truth": {
+   "subtotal": 149325.0,
+   "tax_amount": 26878.5,
+   "total": 176203.5,
+   "vendor_id": "T11",
+   "po_id": "PO-50432",
+   "invoice_number": "INV-36028"
+  },
+  "preconditions": [],
+  "damage": {},
+  "note": "",
+  "extra": {},
+  "original": null
+ },
+ "ok": true,
+ "decision": "APPROVED",
+ "reason": "All checks passed: duplicates (D1), bank (D2), 3-way match (D3) and data quality (D4). Work completed automatically: D4.6.",
+ "kind": "STRAIGHT_THROUGH",
+ "rules": [],
+ "ext": {
+  "document_type": "invoice",
+  "vendor_name": "Gomti HVAC Enterprises",
+  "vendor_tax_id": "21GNXCR8212M1ZY",
+  "vendor_address": "54, Okhla Phase III, Cuttack 120645, Odisha",
+  "invoice_number": "INV-36028",
+  "invoice_date": "2026-12-19",
+  "due_date": "2027-01-18",
+  "payment_terms": "Net 30",
+  "po_number": "PO-50432",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "GHE-AMCH",
+    "description": "HVAC preventive maintenance - monthly",
+    "quantity": 2.0,
+    "unit_price": 38075.0,
+    "amount": 76150.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "GHE-FLTR",
+    "description": "AHU filter replacement (per unit)",
+    "quantity": 25.0,
+    "unit_price": 2927.0,
+    "amount": 73175.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 149325.0,
+  "tax_rate": 18.0,
+  "tax_amount": 26878.5,
+  "tax_breakdown": [
+   {
+    "rate": 18.0,
+    "taxable": 149325.0,
+    "tax": 26878.5
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 176203.5,
+  "amount_in_words": "Rupees One Lakh Seventy-Six Thousand Two Hundred Three and Fifty Paise Only",
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Gomti HVAC Enterprises",
+   "account_number": "11304617413275",
+   "ifsc": "CNRB0327680",
+   "swift": "CNRBINBB",
+   "bank_name": "Canara Bank"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "ext_read": {
+  "document_type": "invoice",
+  "vendor_name": "Gomti HVAC Enterprises",
+  "vendor_tax_id": "21GNXCR8212M1ZY",
+  "vendor_address": "54, Okhla Phase III, Cuttack 120645, Odisha",
+  "invoice_number": "INV-36O2B",
+  "invoice_date": "2026-12-19",
+  "due_date": null,
+  "payment_terms": "Net 30",
+  "po_number": "PO-50432",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "GHE-AMCH",
+    "description": "HVAC preventive maintenance - monthly",
+    "quantity": 2.0,
+    "unit_price": 38075.0,
+    "amount": 76150.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "GHE-FLTR",
+    "description": "AHU filter replacement (per unit)",
+    "quantity": 25.0,
+    "unit_price": 2927.0,
+    "amount": 73175.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 149325.0,
+  "tax_rate": 18.0,
+  "tax_amount": 26878.5,
+  "tax_breakdown": [
+   {
+    "rate": 18.0,
+    "taxable": 149325.0,
+    "tax": 26878.5
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 176203.5,
+  "amount_in_words": "Rupees One Lakh Seventy-Six Thousand Two Hundred Three and Fifty Paise Only",
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Gomti HVAC Enterprises",
+   "account_number": "11304617413275",
+   "ifsc": "CNRB0327680",
+   "swift": "CNRBINBB",
+   "bank_name": "Canara Bank"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "fills": [
+  {
+   "field": "due_date",
+   "value": "2027-01-18",
+   "source": "terms",
+   "how": "invoice date + 'Net 30'"
+  }
+ ],
+ "corrections": [
+  {
+   "field": "invoice_number",
+   "from": "INV-36O2B",
+   "to": "INV-36028",
+   "why": "OCR look-alike characters"
+  }
+ ],
+ "missing": [],
+ "timings": {
+  "intake": 0.8,
+  "read": 13.0,
+  "extract": 12954.2,
+  "verify": 31.2,
+  "match": 25.5,
+  "D0": 4.7,
+  "D1": 7.8,
+  "D2": 4.6,
+  "D3": 2.0,
+  "D4": 1.1,
+  "decide": 0.9,
+  "resolve": 11.7,
+  "total": 13110.3,
+  "complete": 13110.3
+ },
+ "cost_usd": 0.000377,
+ "cached": false,
+ "readers": {
+  "text": {
+   "ok": true,
+   "model": "gemini:gemini-3.1-flash-lite",
+   "ms": 2771,
+   "cached": false,
+   "error": null,
+   "tried": [
+    {
+     "model": "groq:openai/gpt-oss-120b",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: groq:openai/gpt-oss-120b rate-limited until 20:09"
+    },
+    {
+     "model": "gemini:gemini-3.1-flash-lite",
+     "ok": true,
+     "ms": 2771,
+     "cached": false,
+     "error": null
+    }
+   ],
+   "engine": null
+  }
+ },
+ "quality": {
+  "kind": "text"
+ },
+ "vendor_id": "T11",
+ "po_id": "PO-50432",
+ "po_source": "invoice",
+ "internal_ref": null,
+ "payable": 176203.5,
+ "children": null,
+ "audit": [
+  {
+   "event": "intake",
+   "data": "{\"filename\": \"test-221-5g-lookalike-invoice_number.pdf\", \"sha256\": \"21d4fa30a2c10a27748bd5b2f0e5b45eb5ec9052e408227c6496a8154b5a2f8a\", \"sender\": \"accounts@gomtihvacenterprises.in\", \"bytes\": 23697}"
+  },
+  {
+   "event": "decision",
+   "data": "{\"decision\": \"APPROVED\", \"reason\": \"All checks passed: duplicates (D1), bank (D2), 3-way match (D3) and data quality (D4). Work completed automatically: D4.6.\", \"failed\": []}"
+  },
+  {
+   "event": "resolved",
+   "data": "{\"decision\": \"APPROVED\", \"payments\": [\"PAY-00001\"], \"notifications\": [], \"tasks\": []}"
+  }
+ ],
+ "notifications": [],
+ "tasks": [],
+ "wall_s": 13.11
+}

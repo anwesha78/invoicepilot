@@ -13,6 +13,8 @@ from datetime import date, datetime, timedelta
 from . import config, mailer
 from .corrections import discount_terms, due_from_terms
 from .db import DB, init_db, snapshot_copy
+from .fmt import money as fmoney, regroup
+from .explain import _clean as tidy
 from .normalize import money, parse_date
 
 
@@ -174,7 +176,7 @@ def resolve(db: DB, run_id, ctx, inv, dec, s1, s2, s3, opts) -> dict:
         if vid:
             out["notifications"].append(notify(db, run_id, "duplicate_vendor_reply", contact(db, vendor_id=vid),
                 f"Invoice {ref}: already paid / already received",
-                f"Dear {v['legal_name']},\n\nWe received invoice {ref} for {cur} {ext.get('total') or 0:,.2f}. It duplicates invoice "
+                f"Dear {v['legal_name']},\n\nWe received invoice {ref} for {fmoney(ext.get('total') or 0, cur)}. It duplicates invoice "
                 f"{o.get('invoice_no')} which {paid}. We have not processed it again.\n\nIf this is a genuinely new charge, please reply with a new invoice "
                 f"number and the reason.\n\nAccounts Payable", opts))
         out["notifications"].append(notify(db, run_id, "duplicate_ap_sidebyside", contact(db, "ap"), f"[Duplicate blocked] {ref} vs {o.get('invoice_no')}",
@@ -188,7 +190,7 @@ def resolve(db: DB, run_id, ctx, inv, dec, s1, s2, s3, opts) -> dict:
     if inv.get("missing_unfillable") and vid and D != "REJECTED":
         miss = ", ".join(m["field"].replace("_", " ") for m in inv["missing_unfillable"])
         out["notifications"].append(notify(db, run_id, "vendor_request", contact(db, vendor_id=vid), f"Information needed for your invoice {ref}",
-            f"Dear {v['legal_name']},\n\nYour invoice ({cur} {ext.get('total') or 0:,.2f}"
+            f"Dear {v['legal_name']},\n\nYour invoice ({fmoney(ext.get('total') or 0, cur)}"
             f"{', internal reference ' + inv['internal_ref'] if inv.get('internal_ref') else ''}) is missing: {miss}.\n"
             f"Please reply with a corrected copy so we can complete payment.\n\nAccounts Payable", opts))
     _audit(db, run_id, "system", "resolved", dict(decision=D, payments=[p["payment_id"] for p in out["payments"]],
@@ -198,7 +200,7 @@ def resolve(db: DB, run_id, ctx, inv, dec, s1, s2, s3, opts) -> dict:
 
 def _sidebyside(ext, o, s1) -> str:
     rows = [("Invoice no.", ext.get("invoice_number"), o.get("invoice_no")), ("Date", ext.get("invoice_date"), o.get("invoice_date")),
-            ("PO", ext.get("po_number"), o.get("po_id")), ("Amount", ext.get("total"), o.get("amount")), ("Paid", "-", o.get("paid_date") or o.get("pay_status"))]
+            ("PO", ext.get("po_number"), o.get("po_id")), ("Amount", fmoney(ext.get("total"), ext.get("currency")), fmoney(o.get("amount"), ext.get("currency"))), ("Paid", "-", o.get("paid_date") or o.get("pay_status"))]
     t = "\n".join(f"  {a:<12} {str(b):<28} {str(c)}" for a, b, c in rows)
     return f"Side-by-side (new | original):\n{t}\n\nDuplicate score {s1.get('score', 0):.2f} ({s1.get('level')}). Layers fired: " + \
         ", ".join(s1.get("fired", [])) + "\nOpen the run in InvoicePilot to review."
@@ -217,20 +219,20 @@ def _partial_actions(db, run_id, ctx, ext, s3, ref, cur, opts, out):
     grn = [w for w in out["watches"] if w["kind"] == "grn"]
     if cn and v:
         amt = sum(w["held"] for w in cn)
-        lines = "\n".join(f"  - {w['reason']}: {cur} {w['held']:,.2f}" for w in cn)
+        lines = "\n".join(f"  - {regroup(w['reason'], cur)}: {fmoney(w['held'], cur)}" for w in cn)
         out["notifications"].append(notify(db, run_id, "credit_note_request", contact(db, vendor_id=v["vendor_id"]), f"Credit note request: invoice {ref}",
             f"Dear {v['legal_name']},\n\nWe are paying the agreed part of invoice {ref} now. The following exceeds PO {ctx.po_id}:\n{lines}\n\n"
-            f"Please issue a credit note for {cur} {amt:,.2f} (plus tax). The held amount will be released automatically once it is received.\n\nAccounts Payable", opts))
+            f"Please issue a credit note for {fmoney(amt, cur)} (plus tax). The held amount will be released automatically once it is received.\n\nAccounts Payable", opts))
     if grn:
-        lines = "\n".join(f"  - PO {ctx.po_id} line {w.get('watch_id')}: {w['reason']}" for w in grn)
+        lines = "\n".join(f"  - PO {ctx.po_id} line {w.get('watch_id')}: {regroup(w['reason'], cur)}" for w in grn)
         out["notifications"].append(notify(db, run_id, "warehouse_check", contact(db, "warehouse"), f"GRN check: PO {ctx.po_id} / invoice {ref}",
             f"Invoice {ref} bills more than has been received:\n{lines}\n\nIf the goods have arrived, please post the GRN; the held amount will be released "
             f"automatically.", opts))
     if ctx.po_id:
         pct = _po_consumed(db, ctx.po_id)
         out["notifications"].append(notify(db, run_id, "po_owner_note", po_owner(db, ctx.po_id), f"PO {ctx.po_id} is {pct:.0f}% consumed",
-            f"Invoice {ref} from {v['legal_name'] if v else 'vendor'} was partly paid. PO {ctx.po_id} is now {pct:.0f}% consumed. Held: {cur} "
-            f"{s3['held_net'] + s3['held_tax']:,.2f} ({len(cn)} credit-note, {len(grn)} GRN watches).", opts))
+            f"Invoice {ref} from {v['legal_name'] if v else 'vendor'} was partly paid. PO {ctx.po_id} is now {pct:.0f}% consumed. Held: "
+            f"{fmoney(s3['held_net'] + s3['held_tax'], cur)} ({len(cn)} credit-note, {len(grn)} GRN watches).", opts))
 
 
 def _freeze_actions(db, run_id, ctx, inv, ext, s2, ref, cur, today, opts, out):
@@ -242,7 +244,7 @@ def _freeze_actions(db, run_id, ctx, inv, ext, s2, ref, cur, today, opts, out):
     if v:
         out["payments"].append(_payment(db, run_id, v, ext, ext.get("total") or 0, today, status="frozen", note="FROZEN pending bank verification.", inv=inv))
     out["notifications"].append(notify(db, run_id, "fraud_alert", contact(db, "finance_controller"), f"URGENT: payment frozen, bank details mismatch - {vname} {ref}",
-        f"Invoice {ref} from {vname} ({cur} {ext.get('total') or 0:,.2f}) shows bank account {masked}"
+        f"Invoice {ref} from {vname} ({fmoney(ext.get('total') or 0, cur)}) shows bank account {masked}"
         f"{' / ' + bank['ifsc'] if bank.get('ifsc') else ''}, which does not match the vendor master"
         f"{' (master ends ' + v['bank_account'][-4:] + ')' if v and v.get('bank_account') else ''}.\nRisk score {s2.get('risk', 0):.2f}. Payment is FROZEN.\n"
         f"Verify by phone using the number on file only - never a number from the invoice or email. Please acknowledge.", opts, needs_ack=True))
@@ -267,7 +269,7 @@ def _review_actions(db, run_id, ctx, inv, ext, s1, dec, ref, cur, opts, out):
         out["notifications"].append(notify(db, run_id, "duplicate_ap_sidebyside", contact(db, "ap"), f"[Possible duplicate] {ref} vs {o.get('invoice_no')}",
                                            _sidebyside(ext, o, s1), opts))
     t = "scan_review" if inv.get("readers", {}).get("mode") == "scan" or (inv.get("quality") or {}).get("kind") not in (None, "digital") else "review"
-    out["tasks"].append(task(db, run_id, t, f"Review {ref}: {dec['reason'][:140]}", contact(db, "ap"), 24, data=dict(failed=dec["failed"])))
+    out["tasks"].append(task(db, run_id, t, f"Review {ref}: {tidy(dec['reason'], cur)[:160]}", contact(db, "ap"), 24, data=dict(failed=dec["failed"])))
 
 
 def unreadable(db: DB, run_id, vendor, error, opts) -> dict:
@@ -295,7 +297,7 @@ def _release_watch(db, w, how, opts) -> dict:
     db.x("UPDATE watches SET status='released', resolved_at=? WHERE watch_id=?", (_ts(db), w["watch_id"]))
     _audit(db, w["run_id"], "system", "watch_released", dict(watch=w["watch_id"], how=how, payment=p["payment_id"]))
     notify(db, w["run_id"], "release_notice", contact(db, "ap"), f"Held amount released: {w['watch_id']}",
-           f"{how}. Released {w['currency']} {amt:,.2f} from run {w['run_id']} (payment {p['payment_id']}).", opts)
+           f"{how}. Released {fmoney(amt, w['currency'])} from run {w['run_id']} (payment {p['payment_id']}).", opts)
     return dict(watch_id=w["watch_id"], payment=p)
 
 
@@ -411,7 +413,7 @@ def send_digest(db: DB, opts=None) -> dict | None:
                    WHERE d.sent=0 ORDER BY d.id""")
     if not rows:
         return None
-    lines = "\n".join(f"  {r['run_id']}  {r['decision']:<9} {(r['vendor_name'] or '')[:38]:<38} {r['invoice_no'] or '':<18} {r['currency'] or ''} {r['payable'] or 0:>14,.2f}"
+    lines = "\n".join(f"  {r['run_id']}  {r['decision']:<9} {(r['vendor_name'] or '')[:38]:<38} {r['invoice_no'] or '':<18} {fmoney(r['payable'] or 0, r['currency']):>16}"
                       for r in rows)
     n = notify(db, None, "ap_digest", contact(db, "ap"), f"AP daily digest: {len(rows)} invoice(s) payment-ready",
                f"Processed straight-through or partly paid today:\n\n{lines}\n\nPayment file: Export in InvoicePilot (CSV/JSON).", opts)

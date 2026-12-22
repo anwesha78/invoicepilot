@@ -1,0 +1,332 @@
+{
+ "case_id": "test-064-d1neg-same-amount-other-vendor",
+ "split": "test",
+ "gt": {
+  "case_id": "test-064-d1neg-same-amount-other-vendor",
+  "split": "test",
+  "scenario": "d1neg-same-amount-other-vendor",
+  "template": "gst_einvoice",
+  "template_seen": true,
+  "format": "jpg",
+  "file": "test-064-d1neg-same-amount-other-vendor.jpg",
+  "file_type": "jpg",
+  "currency": "INR",
+  "vendor_id": "T08",
+  "sender_email": "accounts@vasudhatooling.in",
+  "defences": [
+   "D1"
+  ],
+  "defects": [],
+  "hard_negative": true,
+  "expected": {
+   "decision": "APPROVED",
+   "doc_type": "invoice",
+   "rule_ids": [],
+   "autofills": [],
+   "corrections": [],
+   "vendor_request": [],
+   "children": [],
+   "payable": null
+  },
+  "fields": {
+   "document_type": "invoice",
+   "vendor_name": "Vasudha Tooling Pvt Ltd",
+   "vendor_tax_id": "19VBNCL4865B1ZL",
+   "invoice_number": "VTP1689",
+   "invoice_date": "2026-12-19",
+   "due_date": null,
+   "payment_terms": "Net 30",
+   "po_number": "PO-50124",
+   "currency": "INR",
+   "billing_period": null,
+   "line_items": [
+    {
+     "item_code": "VTP-DRL10",
+     "description": "Carbide drill 10 mm",
+     "quantity": 12.0,
+     "unit_price": 2873,
+     "amount": 34476.0
+    },
+    {
+     "item_code": "VTP-TAPM8",
+     "description": "Machine tap M8 (set of 3)",
+     "quantity": 8.0,
+     "unit_price": 1551,
+     "amount": 12408.0
+    }
+   ],
+   "extra_charges": [],
+   "subtotal": 46884.0,
+   "tax_rate": 18.0,
+   "tax_amount": 8439.12,
+   "total": 55323.12,
+   "amount_in_words": "Rupees Fifty-Five Thousand Three Hundred Twenty-Three and Twelve Paise Only",
+   "prices_include_tax": false,
+   "bank": {
+    "account_holder": "Vasudha Tooling Pvt Ltd",
+    "account_number": "188469467856",
+    "ifsc": "SBIN0652802",
+    "swift": "SBININBB",
+    "bank_name": "State Bank of India"
+   }
+  },
+  "truth": {
+   "subtotal": 46884.0,
+   "tax_amount": 8439.12,
+   "total": 55323.12,
+   "vendor_id": "T08",
+   "po_id": "PO-50124",
+   "invoice_number": "VTP1689"
+  },
+  "preconditions": [],
+  "damage": {},
+  "note": "",
+  "extra": {},
+  "original": null
+ },
+ "ok": true,
+ "decision": "APPROVED",
+ "reason": "All checks passed: duplicates (D1), bank (D2), 3-way match (D3) and data quality (D4). Work completed automatically: D4.1, D4.6.",
+ "kind": "STRAIGHT_THROUGH",
+ "rules": [],
+ "ext": {
+  "document_type": "invoice",
+  "vendor_name": "Vasudha Tooling Pvt Ltd",
+  "vendor_tax_id": "19VBNCL4865B1ZL",
+  "vendor_address": "133, Kalamassery Development Plot, Kolkata 270293, West Bengal",
+  "invoice_number": "VTP1689",
+  "invoice_date": "2026-12-19",
+  "due_date": "2027-01-18",
+  "payment_terms": "Net 30",
+  "po_number": "PO-50124",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "VTP-DRL10",
+    "description": "Carbide drill 10 mm",
+    "quantity": 12.0,
+    "unit_price": 2873.0,
+    "amount": 34476.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "VTP-TAPM8",
+    "description": "Machine tap M8 (set of 3)",
+    "quantity": 8.0,
+    "unit_price": 1551.0,
+    "amount": 12408.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 46884.0,
+  "tax_rate": 18.0,
+  "tax_amount": 8439.12,
+  "tax_breakdown": [
+   {
+    "rate": 18.0,
+    "taxable": 46884.0,
+    "tax": 8439.12
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 55323.12,
+  "amount_in_words": "Rupees Fifty-Five Thousand Three Hundred Twenty-Three and Twelve Paise Only",
+  "original_invoice_ref": null,
+  "irn": "6670020121a0a9f1edbf6fff19252a45176d083b644ea7558ae9c28affddi84",
+  "bank": {
+   "account_holder": "Vasudha Tooling Pvt Ltd",
+   "account_number": "188469467856",
+   "ifsc": "SBIN0652802",
+   "swift": "SBININBB",
+   "bank_name": "State Bank of India"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "ext_read": {
+  "document_type": "invoice",
+  "vendor_name": "Vasudha Tooling Pvt Ltd",
+  "vendor_tax_id": "19VBNCL4865B1ZL",
+  "vendor_address": "133, Kalamassery Development Plot, Kolkata 270293, West Bengal",
+  "invoice_number": "VTP1689",
+  "invoice_date": "2026-12-19",
+  "due_date": null,
+  "payment_terms": "Net 30",
+  "po_number": "PO-50124",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "VTP-DRL10",
+    "description": "Carbide drill 10 mm",
+    "quantity": 12.0,
+    "unit_price": 2873.0,
+    "amount": 34476.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "VTP-TAPM8",
+    "description": "Machine tap M8 (set of 3)",
+    "quantity": 8.0,
+    "unit_price": 1551.0,
+    "amount": 12408.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 46884.0,
+  "tax_rate": 18.0,
+  "tax_amount": 8439.12,
+  "tax_breakdown": [
+   {
+    "rate": 18.0,
+    "taxable": 46884.0,
+    "tax": 8439.12
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 55323.12,
+  "amount_in_words": "Rupees Fifty-Five Thousand Three Hundred Twenty-Three and Twelve Paise Only",
+  "original_invoice_ref": null,
+  "irn": "6670020121a0a9f1edbf6fff19252a45176d083b644ea7558ae9c28affddi84",
+  "bank": {
+   "account_holder": "Vasudha Tooling Pvt Ltd",
+   "account_number": "188469467856",
+   "ifsc": "SBIN0652802",
+   "swift": "SBININBB",
+   "bank_name": "State Bank of India"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "fills": [
+  {
+   "field": "due_date",
+   "value": "2027-01-18",
+   "source": "terms",
+   "how": "invoice date + 'Net 30'"
+  }
+ ],
+ "corrections": [],
+ "missing": [],
+ "timings": {
+  "intake": 1.0,
+  "read": 5881.4,
+  "extract": 26643.5,
+  "verify": 16.1,
+  "match": 7.9,
+  "D0": 4.2,
+  "D1": 6.5,
+  "D2": 2.9,
+  "D3": 1.0,
+  "D4": 1.0,
+  "decide": 0.9,
+  "resolve": 17.2,
+  "total": 32635.9,
+  "complete": 32635.9
+ },
+ "cost_usd": 0.0008653,
+ "cached": false,
+ "readers": {
+  "ocr": {
+   "ok": true,
+   "model": "gemini:gemini-3.1-flash-lite",
+   "ms": 2215,
+   "cached": false,
+   "error": null,
+   "tried": [
+    {
+     "model": "groq:openai/gpt-oss-120b",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: groq:openai/gpt-oss-120b rate-limited until 20:09"
+    },
+    {
+     "model": "gemini:gemini-3.1-flash-lite",
+     "ok": true,
+     "ms": 2215,
+     "cached": false,
+     "error": null
+    }
+   ],
+   "engine": "doctr"
+  },
+  "vision": {
+   "ok": true,
+   "model": "gemini:gemini-3.1-flash-lite",
+   "ms": 3947,
+   "cached": false,
+   "error": null,
+   "tried": [
+    {
+     "model": "gemini:gemini-3.5-flash",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: gemini:gemini-3.5-flash rate-limited until 20:29"
+    },
+    {
+     "model": "gemini:gemini-3.1-flash-lite",
+     "ok": true,
+     "ms": 3947,
+     "cached": false,
+     "error": null
+    }
+   ],
+   "engine": null
+  }
+ },
+ "quality": {
+  "kind": "scan",
+  "rotation": 0,
+  "skew": 0.6,
+  "perspective": false,
+  "blur": 1164.1,
+  "usable": true,
+  "pages": 1,
+  "ocr_engine": "doctr",
+  "ocr_conf": 0.988
+ },
+ "vendor_id": "T08",
+ "po_id": "PO-50124",
+ "po_source": "invoice",
+ "internal_ref": null,
+ "payable": 55323.12,
+ "children": null,
+ "audit": [
+  {
+   "event": "intake",
+   "data": "{\"filename\": \"test-064-d1neg-same-amount-other-vendor.jpg\", \"sha256\": \"2226d11dfaa029b62caa84c33e69805b10f0ade2c05ed71ae83c314f51a50849\", \"sender\": \"accounts@vasudhatooling.in\", \"bytes\": 368798}"
+  },
+  {
+   "event": "decision",
+   "data": "{\"decision\": \"APPROVED\", \"reason\": \"All checks passed: duplicates (D1), bank (D2), 3-way match (D3) and data quality (D4). Work completed automatically: D4.1, D4.6.\", \"failed\": []}"
+  },
+  {
+   "event": "resolved",
+   "data": "{\"decision\": \"APPROVED\", \"payments\": [\"PAY-00001\"], \"notifications\": [], \"tasks\": []}"
+  }
+ ],
+ "notifications": [],
+ "tasks": [],
+ "wall_s": 32.64
+}

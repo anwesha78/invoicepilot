@@ -1,0 +1,397 @@
+{
+ "case_id": "test-069-d2-changed-account",
+ "split": "test",
+ "gt": {
+  "case_id": "test-069-d2-changed-account",
+  "split": "test",
+  "scenario": "d2-changed-account",
+  "template": "handwritten",
+  "template_seen": true,
+  "format": "born_digital",
+  "file": "test-069-d2-changed-account.pdf",
+  "file_type": "pdf",
+  "currency": "INR",
+  "vendor_id": "T10",
+  "sender_email": "accounts@meghdootvalves.co.in",
+  "defences": [
+   "D2"
+  ],
+  "defects": [],
+  "hard_negative": false,
+  "expected": {
+   "decision": "HOLD",
+   "doc_type": "invoice",
+   "rule_ids": [
+    "D2.1"
+   ],
+   "autofills": [],
+   "corrections": [],
+   "vendor_request": [],
+   "children": [],
+   "payable": null
+  },
+  "fields": {
+   "document_type": "invoice",
+   "vendor_name": "Meghdoot Valves Private Limited",
+   "vendor_tax_id": "08MJSCU4565C1Z3",
+   "invoice_number": "INV-01442",
+   "invoice_date": "2026-12-15",
+   "due_date": null,
+   "payment_terms": "Net 45",
+   "po_number": "PO-50134",
+   "currency": "INR",
+   "billing_period": null,
+   "line_items": [
+    {
+     "item_code": "MVP-VLV25",
+     "description": "Stainless ball valve DN25",
+     "quantity": 12.0,
+     "unit_price": 6685,
+     "amount": 80220.0
+    },
+    {
+     "item_code": "MVP-CHK40",
+     "description": "Check valve DN40 PN16",
+     "quantity": 10.0,
+     "unit_price": 9444,
+     "amount": 94440.0
+    }
+   ],
+   "extra_charges": [],
+   "subtotal": 174660.0,
+   "tax_rate": 18.0,
+   "tax_amount": 31438.8,
+   "total": 206098.8,
+   "amount_in_words": "Rupees Two Lakh Six Thousand Ninety-Eight and Eighty Paise Only",
+   "prices_include_tax": false,
+   "bank": {
+    "account_holder": "Meghdoot Valves Private Limited",
+    "account_number": "2553668117835",
+    "ifsc": "IDFB0625211",
+    "swift": "HDFCINBB",
+    "bank_name": "IDFC First Bank"
+   }
+  },
+  "truth": {
+   "subtotal": 174660.0,
+   "tax_amount": 31438.8,
+   "total": 206098.8,
+   "vendor_id": "T10",
+   "po_id": "PO-50134",
+   "invoice_number": "INV-01442"
+  },
+  "preconditions": [],
+  "damage": {},
+  "note": "",
+  "extra": {},
+  "original": null
+ },
+ "ok": true,
+ "decision": "HOLD",
+ "reason": "Payment FROZEN: D2.1 Invoice account xxxxxxxxx7835 differs from verified master account xxxxxxxxxx9214. Payment frozen.; D2.2 IFSC IDFB0625211 != master HDFC0151397; bank 'IDFC First Bank' != master 'HDFC Bank'.",
+ "kind": "FREEZE",
+ "rules": [
+  {
+   "rule_id": "D2.1",
+   "defence": "D2",
+   "name": "Account vs master",
+   "passed": false,
+   "severity": "freeze",
+   "message": "Invoice account xxxxxxxxx7835 differs from verified master account xxxxxxxxxx9214. Payment frozen.",
+   "evidence": {
+    "invoice": "xxxxxxxxx7835",
+    "master": "xxxxxxxxxx9214",
+    "invoice_full": "2553668117835"
+   },
+   "weight": 0.0,
+   "na": false
+  },
+  {
+   "rule_id": "D2.2",
+   "defence": "D2",
+   "name": "Routing / bank / country",
+   "passed": false,
+   "severity": "freeze",
+   "message": "IFSC IDFB0625211 != master HDFC0151397; bank 'IDFC First Bank' != master 'HDFC Bank'.",
+   "evidence": {
+    "issues": [
+     "IFSC IDFB0625211 != master HDFC0151397",
+     "bank 'IDFC First Bank' != master 'HDFC Bank'"
+    ]
+   },
+   "weight": 0.0,
+   "na": false
+  },
+  {
+   "rule_id": "D2.5",
+   "defence": "D2",
+   "name": "Pressure language",
+   "passed": false,
+   "severity": "signal",
+   "message": "Pressure wording found: bank details have changed, kindly update (signal only).",
+   "evidence": {
+    "phrases": [
+     "bank details have changed",
+     "kindly update"
+    ]
+   },
+   "weight": 0.2,
+   "na": false
+  },
+  {
+   "rule_id": "D2.6",
+   "defence": "D2",
+   "name": "Behaviour",
+   "passed": false,
+   "severity": "signal",
+   "message": "first payment to this account; amount z-score 3.1 vs vendor history.",
+   "evidence": {
+    "z_score": 3.06,
+    "history": 10,
+    "signals": [
+     "first payment to this account",
+     "amount z-score 3.1 vs vendor history"
+    ],
+    "verified_change": false
+   },
+   "weight": 0.44999999999999996,
+   "na": false
+  }
+ ],
+ "ext": {
+  "document_type": "invoice",
+  "vendor_name": "MV Meghdoot Valves Private Limited",
+  "vendor_tax_id": "08MJSCU4565C1Z3",
+  "vendor_address": "33, Taratala Industrial Area, Udaipur 360614, Rajasthan",
+  "invoice_number": "INV-01442",
+  "invoice_date": "2026-12-15",
+  "due_date": "2027-01-29",
+  "payment_terms": "Net 45",
+  "po_number": "PO-50134",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "MVP-VLV25",
+    "description": "Stainless ball valve DN25",
+    "quantity": 12.0,
+    "unit_price": 6685.0,
+    "amount": 80220.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "MVP-CHK40",
+    "description": "Check valve DN40 PN16",
+    "quantity": 10.0,
+    "unit_price": 9444.0,
+    "amount": 94440.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 174660.0,
+  "tax_rate": 18.0,
+  "tax_amount": 31438.8,
+  "tax_breakdown": [
+   {
+    "rate": 18.0,
+    "taxable": 174660.0,
+    "tax": 31438.8
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 206098.8,
+  "amount_in_words": "Rupees Two Lakh Six Thousand Ninety-Eight and Eighty Paise Only",
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Meghdoot Valves Private Limited",
+   "account_number": "2553668117835",
+   "ifsc": "IDFB0625211",
+   "swift": "HDFCINBB",
+   "bank_name": "IDFC First Bank"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "ext_read": {
+  "document_type": "invoice",
+  "vendor_name": "MV Meghdoot Valves Private Limited",
+  "vendor_tax_id": "08MJSCU4565C1Z3",
+  "vendor_address": "33, Taratala Industrial Area, Udaipur 360614, Rajasthan",
+  "invoice_number": "INV-01442",
+  "invoice_date": "2026-12-15",
+  "due_date": null,
+  "payment_terms": "Net 45",
+  "po_number": "PO-50134",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "MVP-VLV25",
+    "description": "Stainless ball valve DN25",
+    "quantity": 12.0,
+    "unit_price": 6685.0,
+    "amount": 80220.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "MVP-CHK40",
+    "description": "Check valve DN40 PN16",
+    "quantity": 10.0,
+    "unit_price": 9444.0,
+    "amount": 94440.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 174660.0,
+  "tax_rate": 18.0,
+  "tax_amount": 31438.8,
+  "tax_breakdown": [
+   {
+    "rate": 18.0,
+    "taxable": 174660.0,
+    "tax": 31438.8
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 206098.8,
+  "amount_in_words": "Rupees Two Lakh Six Thousand Ninety-Eight and Eighty Paise Only",
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Meghdoot Valves Private Limited",
+   "account_number": "2553668117835",
+   "ifsc": "IDFB0625211",
+   "swift": "HDFCINBB",
+   "bank_name": "IDFC First Bank"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "fills": [
+  {
+   "field": "due_date",
+   "value": "2027-01-29",
+   "source": "terms",
+   "how": "invoice date + 'Net 45'"
+  }
+ ],
+ "corrections": [],
+ "missing": [],
+ "timings": {
+  "intake": 0.7,
+  "read": 17.6,
+  "extract": 15224.1,
+  "verify": 14.7,
+  "match": 6.3,
+  "D0": 1.2,
+  "D1": 6.3,
+  "D2": 2.5,
+  "D3": 1.0,
+  "D4": 1.0,
+  "decide": 0.8,
+  "resolve": 17.8,
+  "total": 15342.7,
+  "complete": 15342.7
+ },
+ "cost_usd": 0.00037410000000000004,
+ "cached": false,
+ "readers": {
+  "text": {
+   "ok": true,
+   "model": "gemini:gemini-3.1-flash-lite",
+   "ms": 4232,
+   "cached": false,
+   "error": null,
+   "tried": [
+    {
+     "model": "groq:openai/gpt-oss-120b",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: groq:openai/gpt-oss-120b rate-limited until 20:09"
+    },
+    {
+     "model": "gemini:gemini-3.1-flash-lite",
+     "ok": true,
+     "ms": 4232,
+     "cached": false,
+     "error": null
+    }
+   ],
+   "engine": null
+  }
+ },
+ "quality": {
+  "kind": "text"
+ },
+ "vendor_id": "T10",
+ "po_id": "PO-50134",
+ "po_source": "invoice",
+ "internal_ref": null,
+ "payable": 206098.8,
+ "children": null,
+ "audit": [
+  {
+   "event": "intake",
+   "data": "{\"filename\": \"test-069-d2-changed-account.pdf\", \"sha256\": \"4c2a49ca7aabb86e660a2917f8b5e5351e7872b75d7d60ecf9998f29aae3ea71\", \"sender\": \"accounts@meghdootvalves.co.in\", \"bytes\": 3134}"
+  },
+  {
+   "event": "decision",
+   "data": "{\"decision\": \"HOLD\", \"reason\": \"Payment FROZEN: D2.1 Invoice account xxxxxxxxx7835 differs from verified master account xxxxxxxxxx9214. Payment frozen.; D2.2 IFSC IDFB0625211 != master HDFC0151397; bank 'IDFC First Bank' != master 'HDFC Bank'.\", \"failed\": [\"D2.1\", \"D2.2\", \"D2.5\", \"D2.6\"]}"
+  },
+  {
+   "event": "resolved",
+   "data": "{\"decision\": \"HOLD\", \"payments\": [\"PAY-00001\"], \"notifications\": [\"N-00001\", \"N-00002\", \"N-00003\"], \"tasks\": [\"T-00001\"]}"
+  }
+ ],
+ "notifications": [
+  {
+   "kind": "fraud_alert",
+   "to_role": "finance_controller",
+   "to_email": "meowyadav2+controller@gmail.com",
+   "subject": "URGENT: payment frozen, bank details mismatch - Meghdoot Valves Private Limited INV-01442",
+   "status": "logged"
+  },
+  {
+   "kind": "vendor_bank_verification",
+   "to_role": "vendor",
+   "to_email": "meowyadav2+vendor.t10@gmail.com",
+   "subject": "Please confirm your bank details - invoice INV-01442",
+   "status": "logged"
+  },
+  {
+   "kind": "po_owner_fraud_notice",
+   "to_role": "po_owner",
+   "to_email": "meowyadav2+po.neha@gmail.com",
+   "subject": "FYI: payment on PO PO-50134 frozen",
+   "status": "logged"
+  }
+ ],
+ "tasks": [
+  {
+   "type": "callback",
+   "title": "Call Meghdoot Valves Private Limited on the registered number to verify bank details",
+   "assignee_role": "finance_controller"
+  }
+ ],
+ "wall_s": 15.35
+}

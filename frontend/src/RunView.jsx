@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
-import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
-import { AlertTriangle, Check, ChevronDown, Info, Minus, ShieldCheck, X } from 'lucide-react'
-import { Badge, ErrorBox, get, go, Loading, money, post, secs } from './api.jsx'
+import { motion, useReducedMotion } from 'framer-motion'
+import { AlertTriangle, Check, ChevronDown, History, Info, Minus, ShieldCheck, X } from 'lucide-react'
+import { amount, Badge, ErrorBox, fieldLabel, get, go, Loading, money, post, qty, regroup, RuleChip, secs } from './api.jsx'
 import PdfView from './PdfView.jsx'
 import Stamp from './Stamp.jsx'
 
@@ -71,8 +71,14 @@ export default function RunView({ runId, onDone }) {
   const rules = run?.rules || []
   const finished = ['done', 'error'].includes(run?.status)
   const byDef = (d) => rules.filter((r) => r.defence === d || r.rule_id.startsWith(d + '.'))
+  const ex = run?.explain || {}
+  const plain = Object.fromEntries([...(ex.points || []), ...(ex.notes || []), ...(ex.done || [])].map((p) => [p.rule_id, p.text]))
   const parent = runId.split('-').slice(0, 3).join('-')
-  const stampSub = run?.decision === 'PARTIAL' ? `pay ${money(run.payable)}` : run?.freeze ? 'pending call-back' : null
+  const cur = run?.currency || res.ext?.currency || 'INR'
+  const stampSub = run?.freeze ? 'Pending call-back' : run?.decision === 'PARTIAL' ? `Pay ${money(run.payable, cur)} now` : run?.decision === 'HOLD' ? 'Needs a reviewer'
+    : run?.decision === 'REJECTED' ? 'Not paid' : null
+  const avoid = Object.values(res.prov || {}).filter((p) => p && p.bbox && p.page === 1).map((p) => p.bbox)
+  const stamp = run?.decision ? <Stamp key={run.decision + run.freeze} decision={run.decision} freeze={run.freeze} sub={stampSub} /> : null
 
   return (
     <article aria-label={`Run ${runId}`} className="space-y-10">
@@ -82,18 +88,16 @@ export default function RunView({ runId, onDone }) {
         <div className="min-w-0">
           <div className="relative mx-auto max-w-[620px]" style={{ perspective: '1800px' }}>
             <div className="sheet relative origin-top transition-transform duration-500 ease-out [transform:rotateX(3deg)_rotateY(-4deg)_rotateZ(-.6deg)] hover:[transform:none] focus-within:[transform:none] motion-reduce:[transform:none]">
-              <div className="max-h-[78vh] overflow-auto rounded-[8px]">
-                <PdfView url={run?.view_pdf || (finished && /\.pdf$/i.test(run?.stored_path || '')) ? `/api/runs/${parent}/pdf` : null} highlight={hl} waiting={!finished} />
-              </div>
-              <div className="pointer-events-none absolute right-6 top-24 z-10 sm:right-10">
-                <AnimatePresence>{run?.decision && <Stamp key={run.decision + run.freeze} decision={run.decision} freeze={run.freeze} sub={stampSub} />}</AnimatePresence>
+              <div data-scroll className="max-h-[78vh] overflow-auto rounded-[8px]">
+                <PdfView url={run?.view_pdf || (finished && /\.pdf$/i.test(run?.stored_path || '')) ? `/api/runs/${parent}/pdf` : null} highlight={hl} waiting={!finished}
+                  stamp={stamp} avoid={avoid} />
               </div>
             </div>
           </div>
         </div>
 
         <aside className="space-y-5 lg:col-span-2 xl:col-span-1">
-          <Decision run={run} load={load} />
+          <Decision run={run} load={load} cur={cur} />
         </aside>
       </div>
 
@@ -102,14 +106,14 @@ export default function RunView({ runId, onDone }) {
           <h2 id="def-h" className="text-2xl">Four defences</h2>
           <p className="hidden text-sm text-ink-60 sm:block">Seven checks each. Rules decide; nothing is paid until every check has run.</p>
         </div>
-        <IntakeStrip rules={byDef('D0')} finished={finished} />
+        <IntakeStrip rules={byDef('D0')} finished={finished} plain={plain} />
         <div className="mt-5 grid gap-6 md:grid-cols-2 2xl:grid-cols-4">
-          {['D1', 'D2', 'D3', 'D4'].map((d, i) => <DefenceCard key={d} d={d} i={i} rules={byDef(d)} finished={finished} />)}
+          {['D1', 'D2', 'D3', 'D4'].map((d, i) => <DefenceCard key={d} d={d} i={i} rules={byDef(d)} finished={finished} plain={plain} />)}
         </div>
       </section>
 
-      {run?.result && <Fields run={run} res={res} hl={hl} setHl={setHl} />}
-      {run && <Work run={run} />}
+      {run?.result && <Fields run={run} res={res} hl={hl} setHl={setHl} cur={cur} />}
+      {run && <Work run={run} cur={cur} />}
     </article>
   )
 }
@@ -119,9 +123,10 @@ function Timeline({ events, run, finished, runId }) {
   let n = 0
   return (
     <nav aria-label="Pipeline stages" className="lg:sticky lg:top-6 lg:self-start">
-      <p className="eyebrow">Run</p>
+      <p className="eyebrow">{run?.demo ? 'Demo run' : 'Run'}</p>
+      {run?.demo && <div className="mt-1 font-serif text-[1.15rem] leading-snug">{run.demo.title}</div>}
       <div className="num mt-1 text-sm">{runId}</div>
-      <div className="mt-1 truncate text-xs text-ink-60" title={run?.filename}>{run?.filename || 'starting…'}</div>
+      <div className="mt-1 truncate text-xs text-ink-60" title={run?.filename}>{run?.demo ? `${run.demo.format_label} · ` : ''}{run?.filename || 'starting…'}</div>
       <ol className="mt-5 border-t border-ink">
         {GROUPS.map(([g, stages]) => (
           <li key={g}>
@@ -134,7 +139,8 @@ function Timeline({ events, run, finished, runId }) {
                 const failed = e?.status === 'error'
                 const running = !done && !failed && !!e?.start
                 const skipped = finished && !done && !running
-                const ms = e?.done?.ms ?? run?.timings?.[s]
+                // stage times are shown only once the run is finished and we know whether they are live or a cached replay
+                const ms = finished ? (run?.timings?.[s] ?? e?.done?.ms) : undefined
                 return (
                   <li key={s} className="relative flex items-center gap-3 border-b border-ink/10 py-[7px] text-sm">
                     <span className={`grid h-[18px] w-[18px] shrink-0 place-items-center rounded-full border transition-colors duration-300 ${failed ? 'border-oxblood bg-oxblood text-white' : done ? 'border-ink bg-ink text-ivory' : running ? 'border-terracotta motion-safe:animate-pulse' : 'border-ink-20'}`} aria-hidden>
@@ -152,15 +158,27 @@ function Timeline({ events, run, finished, runId }) {
         ))}
       </ol>
       <div className="mt-3 flex items-baseline justify-between border-t border-ink pt-2 text-sm" aria-live="polite">
-        <span className="text-ink-60">Total</span>
+        <span className="text-ink-60">{run?.replay ? 'Replay time' : 'Total'}</span>
         <span className="num">{run?.timings?.total ? secs(run.timings.total) : finished ? '–' : '…'}</span>
       </div>
+      {finished && run?.replay && <ReplayBadge replay={run.replay} />}
     </nav>
   )
 }
 
+function ReplayBadge({ replay }) {
+  const x = replay.live_p50_s
+  return (
+    <div className="mt-3 rounded-md border border-ink-20 bg-sand/60 px-2.5 py-2 text-[12px] leading-snug text-ink-70">
+      <div className="flex items-center gap-1.5 font-medium text-ink"><History size={13} strokeWidth={1.75} aria-hidden />Replayed from cache · live run ≈ {x != null ? `${Math.round(x)} s` : 'n/a'}</div>
+      <div className="mt-0.5 text-ink-60">Readers answered from recorded responses, so these times are not real latency.
+        {x != null && <> Live figure: median of {replay.n} uncached {replay.basis} runs in the frozen test.</>}</div>
+    </div>
+  )
+}
+
 // ------------------------------------------------------------------ decision
-function Decision({ run, load }) {
+function Decision({ run, load, cur }) {
   if (!run) return <Loading label="Starting the run…" />
   if (run.status === 'error') return <ErrorBox error={run.reason || 'The pipeline failed on this file.'} title="Run failed" />
   if (!run.decision) return (
@@ -180,17 +198,48 @@ function Decision({ run, load }) {
       <dl className="mt-3 grid grid-cols-[auto_1fr] gap-x-4 gap-y-1.5 text-sm">
         <dt className="text-ink-60">Invoice</dt><dd className="num text-right">{run.invoice_no || run.internal_ref || '–'}</dd>
         <dt className="text-ink-60">PO</dt><dd className="num text-right">{run.po_id || '–'}{run.po_inferred ? <span className="ml-1 font-sans text-xs text-ink-60">(inferred)</span> : ''}</dd>
-        <dt className="text-ink-60">Total</dt><dd className="num text-right">{money(run.total, run.currency)}</dd>
-        {run.decision === 'PARTIAL' && <><dt className="text-ink-60">Pay now</dt><dd className="num text-right text-sage-deep">{money(run.payable, run.currency)}</dd>
-          <dt className="text-ink-60">Held</dt><dd className="num text-right text-ochre-deep">{money(run.held, run.currency)}</dd></>}
+        <dt className="text-ink-60">Total</dt><dd className="num text-right">{money(run.total, cur)}</dd>
+        {run.decision === 'PARTIAL' && <><dt className="text-ink-60">Pay now</dt><dd className="num text-right text-sage-deep">{money(run.payable, cur)}</dd>
+          <dt className="text-ink-60">Held</dt><dd className="num text-right text-ochre-deep">{money(run.held, cur)}</dd></>}
       </dl>
-      <p className="mt-4 border-t border-ink/10 pt-3 text-sm leading-relaxed text-ink-70">{run.reason}</p>
+      <Reason ex={run.explain} rules={run.rules || []} fallback={run.reason} />
       {run.human_decision && <p className="mt-2 text-xs text-ink-60">Reviewer: {run.human_decision}</p>}
       {run.superseded ? <p className="mt-2 text-xs text-ink-60">Superseded by a later run.</p> : null}
       {run.children?.length > 0 && (
-        <ul className="mt-3 space-y-1 text-sm">{run.children.map((c) => <li key={c.run_id} className="flex items-center gap-2"><a className="link num" href={`#/run/${c.run_id}`}>{c.run_id}</a> <Badge d={c.decision} /> <span className="num ml-auto">{money(c.total)}</span></li>)}</ul>
+        <ul className="mt-3 space-y-1 text-sm">{run.children.map((c) => <li key={c.run_id} className="flex items-center gap-2"><a className="link num" href={`#/run/${c.run_id}`}>{c.run_id}</a> <Badge d={c.decision} /> <span className="num ml-auto">{money(c.total, cur)}</span></li>)}</ul>
       )}
       <Actions run={run} reload={load} />
+    </div>
+  )
+}
+
+// plain-English reason: one sentence, then one point per rule that drove the decision; raw rule output behind "evidence"
+
+function Reason({ ex, rules, fallback }) {
+  const [open, setOpen] = useState(null)
+  if (!ex?.headline) return <p className="mt-4 border-t border-ink/10 pt-3 text-sm leading-relaxed text-ink-70">{fallback}</p>
+  const byId = Object.fromEntries(rules.map((r) => [r.rule_id, r]))
+  const Item = ({ p }) => {
+    const r = byId[p.rule_id]
+    const k = p.rule_id + p.text
+    return (
+      <li className="text-[13.5px] leading-snug">
+        <div className="flex items-start gap-2">
+          <RuleChip id={p.rule_id} sev={p.severity} />
+          <span className="min-w-0 flex-1 text-ink">{p.text}</span>
+        </div>
+        {r && <button type="button" onClick={() => setOpen(open === k ? null : k)} aria-expanded={open === k} className="ml-[46px] mt-0.5 text-[11.5px] text-terracotta-deep underline decoration-dotted underline-offset-2">{open === k ? 'hide evidence' : 'evidence'}</button>}
+        {open === k && r && <div className="ml-[46px] mt-1 rounded bg-ivory p-2 text-[11px] text-ink-70"><div className="mb-1"><span className="font-semibold">Rule output:</span> {r.message}</div>
+          {r.evidence && Object.keys(r.evidence).length > 0 && <pre className="num overflow-x-auto whitespace-pre-wrap">{JSON.stringify(r.evidence, null, 2)}</pre>}</div>}
+      </li>
+    )
+  }
+  return (
+    <div className="mt-4 border-t border-ink/10 pt-3">
+      <p className="text-[15px] leading-snug text-ink">{ex.headline}</p>
+      {ex.points?.length > 0 && <ul className="mt-3 space-y-2.5">{ex.points.map((p) => <Item key={p.rule_id} p={p} />)}</ul>}
+      {ex.notes?.length > 0 && <><p className="eyebrow mt-4">Also noted, not blocking</p><ul className="mt-2 space-y-2">{ex.notes.map((p) => <Item key={p.rule_id} p={p} />)}</ul></>}
+      {ex.done?.length > 0 && <><p className="eyebrow mt-4">Done automatically</p><ul className="mt-2 space-y-2">{ex.done.map((p) => <Item key={p.rule_id} p={p} />)}</ul></>}
     </div>
   )
 }
@@ -203,7 +252,7 @@ function ruleIcon(r) {
   return [Info, 'text-ink-60', r.severity]
 }
 
-function CheckList({ rules, base = 0 }) {
+function CheckList({ rules, base = 0, plain = {} }) {
   const reduce = useReducedMotion()
   const [open, setOpen] = useState(null)
   return (
@@ -217,10 +266,11 @@ function CheckList({ rules, base = 0 }) {
               className="group flex w-full items-start gap-2 text-left disabled:cursor-default" title={ev ? 'Show evidence' : undefined}>
               <Icon size={15} strokeWidth={2} className={`mt-[2px] shrink-0 ${cls}`} aria-hidden />
               <span className="num w-9 shrink-0 text-[12px] text-ink-60">{r.rule_id}</span>
-              <span className={`min-w-0 ${r.passed ? 'text-ink-70' : 'font-medium text-ink'}`}><span className="sr-only">{word}: </span>{r.name}<span className="text-ink-60"> · {r.message}</span></span>
+              <span className={`min-w-0 ${r.passed ? 'text-ink-70' : 'font-medium text-ink'}`}><span className="sr-only">{word}: </span>{r.name}<span className="text-ink-60"> · {plain[r.rule_id] || r.message}</span></span>
               {ev && <ChevronDown size={14} className={`ml-auto mt-[3px] shrink-0 text-ink-60 transition-transform group-hover:text-ink ${open === r.rule_id ? 'rotate-180' : ''}`} aria-hidden />}
             </button>
-            {open === r.rule_id && <pre className="num ml-[68px] mt-1.5 overflow-x-auto whitespace-pre-wrap rounded bg-ivory p-2 text-[11px] text-ink-70">{JSON.stringify(r.evidence, null, 2)}</pre>}
+            {open === r.rule_id && <div className="ml-[68px] mt-1.5 rounded bg-ivory p-2 text-[11px] text-ink-70"><div className="mb-1"><span className="font-semibold">Rule output:</span> {r.message}</div>
+              <pre className="num overflow-x-auto whitespace-pre-wrap">{JSON.stringify(r.evidence, null, 2)}</pre></div>}
           </motion.li>
         )
       })}
@@ -228,19 +278,19 @@ function CheckList({ rules, base = 0 }) {
   )
 }
 
-function IntakeStrip({ rules, finished }) {
+function IntakeStrip({ rules, finished, plain = {} }) {
   const failed = rules.filter((r) => !r.passed)
   return (
     <div className="card flex flex-wrap items-center gap-x-5 gap-y-2 px-4 py-3 text-[13px]">
       <span className="flex items-center gap-2 font-serif text-base"><ShieldCheck size={16} strokeWidth={1.5} aria-hidden /> Intake</span>
       {!rules.length ? <span className="text-ink-60">{finished ? 'Not run.' : 'Waiting…'}</span>
         : rules.map((r) => { const [Icon, cls] = ruleIcon(r); return <span key={r.rule_id} className="flex items-center gap-1.5" title={r.message}><Icon size={14} className={cls} aria-hidden /><span className="num text-ink-60">{r.rule_id}</span>{r.name}</span> })}
-      {failed.length > 0 && <span className="w-full text-ink-70">{failed.map((r) => r.message).join(' ')}</span>}
+      {failed.length > 0 && <span className="w-full text-ink-70">{failed.map((r) => plain[r.rule_id] || r.message).join(' ')}</span>}
     </div>
   )
 }
 
-function DefenceCard({ d, i, rules, finished }) {
+function DefenceCard({ d, i, rules, finished, plain }) {
   const [name, q] = DEF[d]
   const fails = rules.filter((r) => !r.passed)
   const worst = fails.some((r) => ['freeze', 'reject'].includes(r.severity)) ? 'oxblood' : fails.some((r) => ['hold', 'partial'].includes(r.severity)) ? 'ochre' : null
@@ -258,7 +308,7 @@ function DefenceCard({ d, i, rules, finished }) {
         </header>
         <p className="mt-2 text-xs text-ink-60">{q}</p>
         <div className="mt-2">
-          {rules.length ? <CheckList rules={rules} base={i * 0.25} />
+          {rules.length ? <CheckList rules={rules} base={i * 0.25} plain={plain} />
             : <p className="py-3 text-sm text-ink-60">{finished ? 'Not run: the decision was reached earlier (for example a certain duplicate or an unreadable file).' : 'Waiting for the reader…'}</p>}
         </div>
       </section>
@@ -267,7 +317,10 @@ function DefenceCard({ d, i, rules, finished }) {
 }
 
 // ------------------------------------------------------------------ extracted values
-function Fields({ run, res, hl, setHl }) {
+const MONEY_FIELDS = ['subtotal', 'tax_amount', 'total']
+const show = (f, v, cur) => (MONEY_FIELDS.includes(f) ? money(v, cur) : f === 'tax_rate' && v !== null && v !== '' ? `${v}%` : fmt(v))
+
+function Fields({ run, res, hl, setHl, cur }) {
   const ext = res.ext || {}
   const prov = res.prov || {}
   const fills = Object.fromEntries((res.fills || []).map((f) => [f.field, f]))
@@ -287,14 +340,14 @@ function Fields({ run, res, hl, setHl }) {
               {rows.map((f) => {
                 const p = prov[f] || {}
                 const src = fills[f]?.source || p.source || 'invoice'
-                const v = fmt(getp(ext, f))
-                const loc = p.bbox && p.page ? () => setHl({ page: p.page, bbox: p.bbox, label: f }) : null
+                const v = show(f, getp(ext, f), cur)
+                const loc = p.bbox && p.page ? () => setHl({ page: p.page, bbox: p.bbox, key: f, label: fieldLabel(f) }) : null
                 return (
-                  <tr key={f} className={hl?.label === f ? 'bg-terracotta/[.06]' : ''}>
-                    <td className="whitespace-nowrap text-ink-60">{f.replace('bank.', 'bank ').replace(/_/g, ' ')}</td>
+                  <tr key={f} className={hl?.key === f ? 'bg-terracotta/[.06]' : ''}>
+                    <td className="whitespace-nowrap text-ink-60">{fieldLabel(f)}</td>
                     <td className={MONO.test(f) ? 'num' : ''}>
                       {loc ? <button onClick={loc} className="text-left underline decoration-ink/30 decoration-dotted underline-offset-4 hover:decoration-terracotta">{v}</button> : v}
-                      {corr[f] && <span className="ml-2 text-ink-60 line-through" title="value before correction">{fmt(corr[f].from)}</span>}
+                      {corr[f] && <span className="ml-2 text-ink-60 line-through" title="value before correction">{show(f, corr[f].from, cur)}</span>}
                     </td>
                     <td className="text-xs">
                       <span className={src === 'invoice' ? 'text-ink-70' : 'font-medium text-terracotta-deep'}>{SRC[src] || src.replace('_', ' ')}</span>
@@ -316,41 +369,41 @@ function Fields({ run, res, hl, setHl }) {
         </div>
         <div className="overflow-x-auto">
           <table className="ledger">
-            <thead><tr><th scope="col">#</th><th scope="col">Description</th><th scope="col" className="n">Qty</th><th scope="col" className="n">Rate</th><th scope="col" className="n">Amount</th></tr></thead>
+            <thead><tr><th scope="col">#</th><th scope="col">Description</th><th scope="col" className="n">Qty</th><th scope="col" className="n">Rate ({cur})</th><th scope="col" className="n">Amount ({cur})</th></tr></thead>
             <tbody>{(ext.line_items || []).map((l, i) => {
               const p = prov[`line_items.${i}.amount`] || prov[`line_items.${i}.description`]
-              const label = `line ${i + 1}`
+              const key = `line ${i + 1}`
               return (
-                <tr key={i} className={hl?.label === label ? 'bg-terracotta/[.06]' : ''}>
+                <tr key={i} className={hl?.key === key ? 'bg-terracotta/[.06]' : ''}>
                   <td className="num text-ink-60">{i + 1}</td>
-                  <td>{p?.bbox ? <button onClick={() => setHl({ page: p.page, bbox: p.bbox, label })} className="text-left underline decoration-ink/30 decoration-dotted underline-offset-4 hover:decoration-terracotta">{l.description}</button> : l.description}
+                  <td>{p?.bbox ? <button onClick={() => setHl({ page: p.page, bbox: p.bbox, key, label: `Line ${i + 1}` })} className="text-left underline decoration-ink/30 decoration-dotted underline-offset-4 hover:decoration-terracotta">{l.description}</button> : l.description}
                     {l.item_code && <span className="num ml-1 text-[11px] text-ink-60">{l.item_code}</span>}</td>
-                  <td className="n">{l.quantity}</td><td className="n">{money(l.unit_price)}</td><td className="n">{money(l.amount)}</td>
+                  <td className="n">{qty(l.quantity)}</td><td className="n">{amount(l.unit_price, cur)}</td><td className="n">{amount(l.amount, cur)}</td>
                 </tr>
               )
             })}</tbody>
           </table>
         </div>
-        {res.d3?.lines?.length > 0 && <D3Lines lines={res.d3.lines} />}
+        {res.d3?.lines?.length > 0 && <D3Lines lines={res.d3.lines} cur={cur} />}
       </div>
     </section>
   )
 }
 
-function D3Lines({ lines }) {
+function D3Lines({ lines, cur }) {
   return (
     <div className="mt-6 overflow-x-auto">
       <h3 className="mb-2 text-lg">3-way match, line by line</h3>
       <table className="ledger min-w-[640px]">
-        <thead><tr><th>Line</th><th className="n">Billed</th><th className="n">Received</th><th className="n">Before</th><th className="n">Pay qty</th><th className="n">Inv price</th><th className="n">PO price</th><th className="n">Pay</th><th className="n">Held</th></tr></thead>
+        <thead><tr><th>Line</th><th className="n">Billed</th><th className="n">Received</th><th className="n">Billed before</th><th className="n">Pay qty</th><th className="n">Invoice price</th><th className="n">PO price</th><th className="n">Pay ({cur})</th><th className="n">Held ({cur})</th></tr></thead>
         <tbody>{lines.map((l) => (
-          <tr key={l.inv_line} className={l.status === 'ok' ? '' : 'bg-ochre/[.10]'} title={l.reason}>
-            <td className="num">{l.inv_line}{l.item_code ? <span className="ml-1 text-[11px] text-ink-60">{l.item_code}</span> : null}</td><td className="n">{l.qty_billed}</td><td className="n">{l.qty_received ?? '–'}</td>
-            <td className="n">{l.billed_before ?? '–'}</td><td className="n">{l.payable_qty}</td><td className="n">{money(l.invoice_price)}</td>
-            <td className="n">{money(l.po_price)}</td><td className="n">{money(l.payable_net)}</td><td className="n">{money(l.held_net)}</td>
+          <tr key={l.inv_line} className={l.status === 'ok' ? '' : 'bg-ochre/[.10]'} title={regroup(l.reason, cur)}>
+            <td className="num">{l.inv_line}{l.item_code ? <span className="ml-1 text-[11px] text-ink-60">{l.item_code}</span> : null}</td><td className="n">{qty(l.qty_billed)}</td><td className="n">{qty(l.qty_received)}</td>
+            <td className="n">{qty(l.billed_before)}</td><td className="n">{qty(l.payable_qty)}</td><td className="n">{amount(l.invoice_price, cur)}</td>
+            <td className="n">{amount(l.po_price, cur)}</td><td className="n">{amount(l.payable_net, cur)}</td><td className="n">{amount(l.held_net, cur)}</td>
           </tr>))}</tbody>
       </table>
-      {lines.some((l) => l.status !== 'ok') && <ul className="mt-2 space-y-0.5 text-xs text-ink-70">{lines.filter((l) => l.status !== 'ok').map((l) => <li key={l.inv_line}>Line {l.inv_line}: {l.reason}</li>)}</ul>}
+      {lines.some((l) => l.status !== 'ok') && <ul className="mt-2 space-y-0.5 text-xs text-ink-70">{lines.filter((l) => l.status !== 'ok').map((l) => <li key={l.inv_line}>Line {l.inv_line}: {regroup(l.reason, cur)}</li>)}</ul>}
     </div>
   )
 }
@@ -421,7 +474,7 @@ function EditButton({ run, elapsed, busy, setBusy, setErr }) {
 }
 
 // ------------------------------------------------------------------ work completed
-function Work({ run }) {
+function Work({ run, cur }) {
   const has = run.payments?.length || run.notifications?.length || run.tasks?.length || run.watches?.length || run.gl?.length
   if (!has) return null
   const Row = ({ k, children }) => <li className="grid grid-cols-[92px_1fr] gap-3 border-b border-ink/10 py-2 text-sm"><span className="eyebrow pt-0.5">{k}</span><div className="min-w-0">{children}</div></li>
@@ -432,9 +485,9 @@ function Work({ run }) {
         <a className="link text-sm" href="#/tasks">Open the outbox</a>
       </div>
       <ul>
-        {run.payments?.map((p) => <Row key={p.payment_id} k="Payment"><span className="num">{p.payment_id}</span> · {p.status} · <span className="num">{money(p.amount, p.currency)}</span> on <span className="num">{p.scheduled_date}</span>{p.discount ? <> (discount <span className="num">{money(p.discount)}</span>)</> : ''} · to the master account ending <span className="num">{String(p.account || '').slice(-4)}</span><div className="text-xs text-ink-60">{p.note}</div></Row>)}
-        {run.gl?.length > 0 && <Row k="Ledger"><span className="num text-[13px]">{run.gl.map((g) => `${g.account} ${g.debit ? 'Dr ' + money(g.debit) : 'Cr ' + money(g.credit)}`).join('  ·  ')}</span></Row>}
-        {run.watches?.map((w) => <Row key={w.watch_id} k="Watch"><span className="num">{w.watch_id}</span> · {w.kind} · held <span className="num">{money(w.held_amount + (w.held_tax || 0), w.currency)}</span> · {w.status}<div className="text-xs text-ink-60">{w.note}</div></Row>)}
+        {run.payments?.map((p) => <Row key={p.payment_id} k="Payment"><span className="num">{p.payment_id}</span> · {p.status} · <span className="num">{money(p.amount, p.currency || cur)}</span> on <span className="num">{p.scheduled_date}</span>{p.discount ? <> (discount <span className="num">{money(p.discount, p.currency || cur)}</span>)</> : ''} · to the master account ending <span className="num">{String(p.account || '').slice(-4)}</span><div className="text-xs text-ink-60">{p.note}</div></Row>)}
+        {run.gl?.length > 0 && <Row k="Ledger"><span className="num text-[13px]">{run.gl.map((g) => `${g.account} ${g.debit ? 'Dr ' + money(g.debit, cur) : 'Cr ' + money(g.credit, cur)}`).join('  ·  ')}</span></Row>}
+        {run.watches?.map((w) => <Row key={w.watch_id} k="Watch"><span className="num">{w.watch_id}</span> · {w.kind} · held <span className="num">{money(w.held_amount + (w.held_tax || 0), w.currency || cur)}</span> · {w.status}<div className="text-xs text-ink-60">{regroup(w.note, w.currency || cur)}</div></Row>)}
         {run.notifications?.map((n) => <Row key={n.notif_id} k="Email">“{n.subject}” → {n.to_name}<div className="text-xs text-ink-60">{n.kind} · {n.status}{n.needs_ack ? (n.acked_at ? ' · acknowledged' : ' · awaiting acknowledgement') : ''}</div></Row>)}
         {run.tasks?.map((t) => <Row key={t.task_id} k="Task"><span className="num">{t.task_id}</span> · {t.title} → {t.assignee_name} · {t.status}{t.phone ? <> · <span className="num">{t.phone}</span></> : ''}{t.script && <div className="mt-1 text-xs text-ink-60">{t.script}</div>}</Row>)}
       </ul>

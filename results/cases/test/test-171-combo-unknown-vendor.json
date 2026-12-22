@@ -1,0 +1,334 @@
+{
+ "case_id": "test-171-combo-unknown-vendor",
+ "split": "test",
+ "gt": {
+  "case_id": "test-171-combo-unknown-vendor",
+  "split": "test",
+  "scenario": "combo-unknown-vendor",
+  "template": "minimal",
+  "template_seen": true,
+  "format": "born_digital",
+  "file": "test-171-combo-unknown-vendor.pdf",
+  "file_type": "pdf",
+  "currency": "INR",
+  "vendor_id": "UNKNOWN-test-2",
+  "sender_email": "accounts@shivalikofficesupplies.in",
+  "defences": [
+   "D4"
+  ],
+  "defects": [],
+  "hard_negative": false,
+  "expected": {
+   "decision": "HOLD",
+   "doc_type": "invoice",
+   "rule_ids": [
+    "D4.6"
+   ],
+   "autofills": [],
+   "corrections": [],
+   "vendor_request": [],
+   "children": [],
+   "payable": null
+  },
+  "fields": {
+   "document_type": "invoice",
+   "vendor_name": "Shivalik Office Supplies Industries",
+   "vendor_tax_id": "32SCQCC4509R1ZI",
+   "invoice_number": "SOS/26-27/1668",
+   "invoice_date": "2026-12-19",
+   "due_date": null,
+   "payment_terms": "Net 30",
+   "po_number": null,
+   "currency": "INR",
+   "billing_period": null,
+   "line_items": [
+    {
+     "item_code": "SOS-LAF1",
+     "description": "Box file lever arch",
+     "quantity": 10,
+     "unit_price": 163,
+     "amount": 1630
+    },
+    {
+     "item_code": "SOS-STPL",
+     "description": "Stapler heavy duty 24/6",
+     "quantity": 10,
+     "unit_price": 475,
+     "amount": 4750
+    }
+   ],
+   "extra_charges": [],
+   "subtotal": 6380.0,
+   "tax_rate": 12.0,
+   "tax_amount": 765.6,
+   "total": 7145.6,
+   "amount_in_words": null,
+   "prices_include_tax": false,
+   "bank": {
+    "account_holder": "Shivalik Office Supplies Industries",
+    "account_number": "14629747124781",
+    "ifsc": "CNRB0836065",
+    "swift": "CNRBINBB",
+    "bank_name": "Canara Bank"
+   }
+  },
+  "truth": {
+   "subtotal": 6380.0,
+   "tax_amount": 765.6,
+   "total": 7145.6,
+   "vendor_id": "UNKNOWN-test-2",
+   "po_id": null,
+   "invoice_number": "SOS/26-27/1668"
+  },
+  "preconditions": [],
+  "damage": {},
+  "note": "vendor not in master",
+  "extra": {},
+  "original": null
+ },
+ "ok": true,
+ "decision": "HOLD",
+ "reason": "Needs human review: D4.6 Vendor not found in vendor master ('SHIVALIK OFFICE SUPPLIES INDUSTRIES'); cannot verify bank or tax ID.; D4.7 No PO printed and no unique match.",
+ "kind": "HUMAN_REVIEW",
+ "rules": [
+  {
+   "rule_id": "D4.6",
+   "defence": "D4",
+   "name": "Fill / correct",
+   "passed": false,
+   "severity": "hold",
+   "message": "Vendor not found in vendor master ('SHIVALIK OFFICE SUPPLIES INDUSTRIES'); cannot verify bank or tax ID.",
+   "evidence": {
+    "vendor_match": {
+     "tax_id": "32SCQCC4509R1ZI",
+     "tax_match": null,
+     "name": "SHIVALIK OFFICE SUPPLIES INDUSTRIES",
+     "name_match": "T06",
+     "name_score": 81.1,
+     "runner_up": 48.8,
+     "method": "none"
+    }
+   },
+   "weight": 0.0,
+   "na": false
+  },
+  {
+   "rule_id": "D4.7",
+   "defence": "D4",
+   "name": "PO",
+   "passed": false,
+   "severity": "hold",
+   "message": "No PO printed and no unique match.",
+   "evidence": {},
+   "weight": 0.0,
+   "na": false
+  }
+ ],
+ "ext": {
+  "document_type": "invoice",
+  "vendor_name": "SHIVALIK OFFICE SUPPLIES INDUSTRIES",
+  "vendor_tax_id": "32SCQCC4509R1ZI",
+  "vendor_address": "227, Peenya Industrial Area, Thrissur 337548, Kerala",
+  "invoice_number": "SOS/26-27/1668",
+  "invoice_date": "2026-12-19",
+  "due_date": null,
+  "payment_terms": "Net 30",
+  "po_number": null,
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "SOS-LAF1",
+    "description": "Box file lever arch",
+    "quantity": 10.0,
+    "unit_price": 163.0,
+    "amount": 1630.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "SOS-STPL",
+    "description": "Stapler heavy duty 24/6",
+    "quantity": 10.0,
+    "unit_price": 475.0,
+    "amount": 4750.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 6380.0,
+  "tax_rate": null,
+  "tax_amount": 765.6,
+  "tax_breakdown": [
+   {
+    "rate": 12.0,
+    "taxable": null,
+    "tax": 765.6
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 7145.6,
+  "amount_in_words": null,
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Shivalik Office Supplies Industries",
+   "account_number": "14629747124781",
+   "ifsc": "CNRB0836065",
+   "swift": "CNRBINBB",
+   "bank_name": "Canara Bank"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "ext_read": {
+  "document_type": "invoice",
+  "vendor_name": "SHIVALIK OFFICE SUPPLIES INDUSTRIES",
+  "vendor_tax_id": "32SCQCC4509R1ZI",
+  "vendor_address": "227, Peenya Industrial Area, Thrissur 337548, Kerala",
+  "invoice_number": "SOS/26-27/1668",
+  "invoice_date": "2026-12-19",
+  "due_date": null,
+  "payment_terms": "Net 30",
+  "po_number": null,
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "SOS-LAF1",
+    "description": "Box file lever arch",
+    "quantity": 10.0,
+    "unit_price": 163.0,
+    "amount": 1630.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "SOS-STPL",
+    "description": "Stapler heavy duty 24/6",
+    "quantity": 10.0,
+    "unit_price": 475.0,
+    "amount": 4750.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 6380.0,
+  "tax_rate": null,
+  "tax_amount": 765.6,
+  "tax_breakdown": [
+   {
+    "rate": 12.0,
+    "taxable": null,
+    "tax": 765.6
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 7145.6,
+  "amount_in_words": null,
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Shivalik Office Supplies Industries",
+   "account_number": "14629747124781",
+   "ifsc": "CNRB0836065",
+   "swift": "CNRBINBB",
+   "bank_name": "Canara Bank"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "fills": [],
+ "corrections": [],
+ "missing": [],
+ "timings": {
+  "intake": 0.9,
+  "read": 14.2,
+  "extract": 39037.9,
+  "verify": 25.3,
+  "match": 5.1,
+  "D0": 1.5,
+  "D1": 7.4,
+  "D2": 1.0,
+  "D3": 1.0,
+  "D4": 1.0,
+  "decide": 1.0,
+  "resolve": 8.7,
+  "total": 39155.6,
+  "complete": 39155.6
+ },
+ "cost_usd": 0.0003409,
+ "cached": false,
+ "readers": {
+  "text": {
+   "ok": true,
+   "model": "gemini:gemini-3.1-flash-lite",
+   "ms": 28500,
+   "cached": false,
+   "error": null,
+   "tried": [
+    {
+     "model": "groq:openai/gpt-oss-120b",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: groq:openai/gpt-oss-120b rate-limited until 20:09"
+    },
+    {
+     "model": "gemini:gemini-3.1-flash-lite",
+     "ok": true,
+     "ms": 28500,
+     "cached": false,
+     "error": null
+    }
+   ],
+   "engine": null
+  }
+ },
+ "quality": {
+  "kind": "text"
+ },
+ "vendor_id": null,
+ "po_id": null,
+ "po_source": "none",
+ "internal_ref": null,
+ "payable": null,
+ "children": null,
+ "audit": [
+  {
+   "event": "intake",
+   "data": "{\"filename\": \"test-171-combo-unknown-vendor.pdf\", \"sha256\": \"1aadd37ee3e5001fc3c81d444524726df442e4f7b5fcfeb338f7ddd11d024c08\", \"sender\": \"accounts@shivalikofficesupplies.in\", \"bytes\": 2783}"
+  },
+  {
+   "event": "decision",
+   "data": "{\"decision\": \"HOLD\", \"reason\": \"Needs human review: D4.6 Vendor not found in vendor master ('SHIVALIK OFFICE SUPPLIES INDUSTRIES'); cannot verify bank or tax ID.; D4.7 No PO printed and no unique match.\", \"failed\": [\"D4.6\", \"D4.7\"]}"
+  },
+  {
+   "event": "resolved",
+   "data": "{\"decision\": \"HOLD\", \"payments\": [], \"notifications\": [], \"tasks\": [\"T-00001\"]}"
+  }
+ ],
+ "notifications": [],
+ "tasks": [
+  {
+   "type": "scan_review",
+   "title": "Review SOS/26-27/1668: Needs human review: D4.6 Vendor not found in vendor master ('SHIVALIK OFFICE SUPPLIES INDUSTRIES'); cannot verify bank or tax ID.; D4.7 No P",
+   "assignee_role": "ap"
+  }
+ ],
+ "wall_s": 39.16
+}

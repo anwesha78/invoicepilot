@@ -1,0 +1,374 @@
+{
+ "case_id": "test-034-d4neg-clean-scan",
+ "split": "test",
+ "gt": {
+  "case_id": "test-034-d4neg-clean-scan",
+  "split": "test",
+  "scenario": "d4neg-clean-scan",
+  "template": "gst_tax",
+  "template_seen": true,
+  "format": "scan300",
+  "file": "test-034-d4neg-clean-scan.pdf",
+  "file_type": "pdf",
+  "currency": "INR",
+  "vendor_id": "T17",
+  "sender_email": "accounts@prithviprinting.com",
+  "defences": [
+   "D4"
+  ],
+  "defects": [],
+  "hard_negative": true,
+  "expected": {
+   "decision": "APPROVED",
+   "doc_type": "invoice",
+   "rule_ids": [],
+   "autofills": [],
+   "corrections": [],
+   "vendor_request": [],
+   "children": [],
+   "payable": null
+  },
+  "fields": {
+   "document_type": "invoice",
+   "vendor_name": "Prithvi Printing Pvt Ltd",
+   "vendor_tax_id": "06PSRCG1411G1ZE",
+   "invoice_number": "PPP/26-27/1243",
+   "invoice_date": "2026-12-17",
+   "due_date": null,
+   "payment_terms": "Net 45",
+   "po_number": "PO-50069",
+   "currency": "INR",
+   "billing_period": null,
+   "line_items": [
+    {
+     "item_code": "PPP-LBL4",
+     "description": "Thermal labels 100x150 (roll of 500)",
+     "quantity": 60.0,
+     "unit_price": 473,
+     "amount": 28380.0
+    },
+    {
+     "item_code": "PPP-VCRD",
+     "description": "Visiting cards 350 gsm (box of 100)",
+     "quantity": 100.0,
+     "unit_price": 404,
+     "amount": 40400.0
+    },
+    {
+     "item_code": "PPP-BRO8",
+     "description": "Product brochure A4 8-page (per 100)",
+     "quantity": 8.0,
+     "unit_price": 2681,
+     "amount": 21448.0
+    }
+   ],
+   "extra_charges": [],
+   "subtotal": 90228.0,
+   "tax_rate": 12.0,
+   "tax_amount": 10827.36,
+   "total": 101055.36,
+   "amount_in_words": "Rupees One Lakh One Thousand Fifty-Five and Thirty-Six Paise Only",
+   "prices_include_tax": false,
+   "bank": {
+    "account_holder": "Prithvi Printing Pvt Ltd",
+    "account_number": "69411449822636",
+    "ifsc": "CNRB0223674",
+    "swift": "CNRBINBB",
+    "bank_name": "Canara Bank"
+   }
+  },
+  "truth": {
+   "subtotal": 90228.0,
+   "tax_amount": 10827.36,
+   "total": 101055.36,
+   "vendor_id": "T17",
+   "po_id": "PO-50069",
+   "invoice_number": "PPP/26-27/1243"
+  },
+  "preconditions": [],
+  "damage": {},
+  "note": "",
+  "extra": {},
+  "original": null
+ },
+ "ok": true,
+ "decision": "APPROVED",
+ "reason": "All checks passed: duplicates (D1), bank (D2), 3-way match (D3) and data quality (D4). Work completed automatically: D4.1, D4.6. Signals noted (not blocking): D2.6 amount z-score 3.3 vs vendor history.",
+ "kind": "STRAIGHT_THROUGH",
+ "rules": [
+  {
+   "rule_id": "D2.6",
+   "defence": "D2",
+   "name": "Behaviour",
+   "passed": false,
+   "severity": "signal",
+   "message": "amount z-score 3.3 vs vendor history.",
+   "evidence": {
+    "z_score": 3.33,
+    "history": 7,
+    "signals": [
+     "amount z-score 3.3 vs vendor history"
+    ],
+    "verified_change": false
+   },
+   "weight": 0.15,
+   "na": false
+  }
+ ],
+ "ext": {
+  "document_type": "invoice",
+  "vendor_name": "Prithvi Printing Pvt Ltd",
+  "vendor_tax_id": "06PSRCG1411G1ZE",
+  "vendor_address": "39, Udyog Vihar Phase IV, Faridabad 435651, Haryana",
+  "invoice_number": "PPP/26-27/1243",
+  "invoice_date": "2026-12-17",
+  "due_date": "2027-01-31",
+  "payment_terms": "Net 45",
+  "po_number": "PO-50069",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "PPP-LBL4",
+    "description": "Thermal labels 100x 150 (roll of 500)",
+    "quantity": 60.0,
+    "unit_price": 473.0,
+    "amount": 28380.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "PPP-VCRD",
+    "description": "Visiting cards 350 gsm (box of 100)",
+    "quantity": 100.0,
+    "unit_price": 404.0,
+    "amount": 40400.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "PPP-BRO8",
+    "description": "Product brochure A4 8-page (per 100)",
+    "quantity": 8.0,
+    "unit_price": 2681.0,
+    "amount": 21448.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 90228.0,
+  "tax_rate": 12.0,
+  "tax_amount": 10827.36,
+  "tax_breakdown": [
+   {
+    "rate": 12.0,
+    "taxable": 90228.0,
+    "tax": 10827.36
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 101055.36,
+  "amount_in_words": "Rupees One Lakh One Thousand Fifty-Five and Thirty-Six Paise Only",
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Prithvi Printing Pvt Ltd",
+   "account_number": "69411449822636",
+   "ifsc": "CNRB0223674",
+   "swift": "CNRBINBB",
+   "bank_name": "Canara Bank"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "ext_read": {
+  "document_type": "invoice",
+  "vendor_name": "Prithvi Printing Pvt Ltd",
+  "vendor_tax_id": "06PSRCG1411G1ZE",
+  "vendor_address": "39, Udyog Vihar Phase IV, Faridabad 435651, Haryana",
+  "invoice_number": "PPP/26-27/1243",
+  "invoice_date": "2026-12-17",
+  "due_date": null,
+  "payment_terms": "Net 45",
+  "po_number": "PO-50069",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "PPP-LBL4",
+    "description": "Thermal labels 100x 150 (roll of 500)",
+    "quantity": 60.0,
+    "unit_price": 473.0,
+    "amount": 28380.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "PPP-VCRD",
+    "description": "Visiting cards 350 gsm (box of 100)",
+    "quantity": 100.0,
+    "unit_price": 404.0,
+    "amount": 40400.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "PPP-BRO8",
+    "description": "Product brochure A4 8-page (per 100)",
+    "quantity": 8.0,
+    "unit_price": 2681.0,
+    "amount": 21448.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 90228.0,
+  "tax_rate": 12.0,
+  "tax_amount": 10827.36,
+  "tax_breakdown": [
+   {
+    "rate": 12.0,
+    "taxable": 90228.0,
+    "tax": 10827.36
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 101055.36,
+  "amount_in_words": "Rupees One Lakh One Thousand Fifty-Five and Thirty-Six Paise Only",
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Prithvi Printing Pvt Ltd",
+   "account_number": "69411449822636",
+   "ifsc": "CNRB0223674",
+   "swift": "CNRBINBB",
+   "bank_name": "Canara Bank"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "fills": [
+  {
+   "field": "due_date",
+   "value": "2027-01-31",
+   "source": "terms",
+   "how": "invoice date + 'Net 45'"
+  }
+ ],
+ "corrections": [],
+ "missing": [],
+ "timings": {
+  "intake": 0.9,
+  "read": 9310.0,
+  "extract": 376574.5,
+  "verify": 28.1,
+  "match": 9.4,
+  "D0": 1.2,
+  "D1": 6.1,
+  "D2": 3.3,
+  "D3": 1.0,
+  "D4": 2.0,
+  "decide": 0.7,
+  "resolve": 12.2,
+  "total": 385998.4,
+  "complete": 385998.4
+ },
+ "cost_usd": 0.0008987000000000001,
+ "cached": false,
+ "readers": {
+  "ocr": {
+   "ok": true,
+   "model": "gemini:gemini-3.1-flash-lite",
+   "ms": 366994,
+   "cached": false,
+   "error": null,
+   "tried": [
+    {
+     "model": "groq:openai/gpt-oss-120b",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: groq:openai/gpt-oss-120b rate-limited until 20:09"
+    },
+    {
+     "model": "gemini:gemini-3.1-flash-lite",
+     "ok": true,
+     "ms": 366994,
+     "cached": false,
+     "error": null
+    }
+   ],
+   "engine": "doctr"
+  },
+  "vision": {
+   "ok": true,
+   "model": "gemini:gemini-3.1-flash-lite",
+   "ms": 364217,
+   "cached": false,
+   "error": null,
+   "tried": [
+    {
+     "model": "gemini:gemini-3.5-flash",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: gemini:gemini-3.5-flash rate-limited until 20:29"
+    },
+    {
+     "model": "gemini:gemini-3.1-flash-lite",
+     "ok": true,
+     "ms": 364217,
+     "cached": false,
+     "error": null
+    }
+   ],
+   "engine": null
+  }
+ },
+ "quality": {
+  "kind": "scan",
+  "rotation": 0,
+  "skew": 0.5,
+  "perspective": false,
+  "blur": 1038.8,
+  "usable": true,
+  "pages": 1,
+  "ocr_engine": "doctr",
+  "ocr_conf": 0.989
+ },
+ "vendor_id": "T17",
+ "po_id": "PO-50069",
+ "po_source": "invoice",
+ "internal_ref": null,
+ "payable": 101055.36,
+ "children": null,
+ "audit": [
+  {
+   "event": "intake",
+   "data": "{\"filename\": \"test-034-d4neg-clean-scan.pdf\", \"sha256\": \"3f9479abab6c3b9281042968823b14b74576b1a6b1bd2b172472c785ff5122f4\", \"sender\": \"accounts@prithviprinting.com\", \"bytes\": 601543}"
+  },
+  {
+   "event": "decision",
+   "data": "{\"decision\": \"APPROVED\", \"reason\": \"All checks passed: duplicates (D1), bank (D2), 3-way match (D3) and data quality (D4). Work completed automatically: D4.1, D4.6. Signals noted (not blocking): D2.6 amount z-score 3.3 vs vendor history.\", \"failed\": [\"D2.6\"]}"
+  },
+  {
+   "event": "resolved",
+   "data": "{\"decision\": \"APPROVED\", \"payments\": [\"PAY-00001\"], \"notifications\": [], \"tasks\": []}"
+  }
+ ],
+ "notifications": [],
+ "tasks": [],
+ "wall_s": 386.0
+}

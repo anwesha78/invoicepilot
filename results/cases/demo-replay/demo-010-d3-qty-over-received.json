@@ -1,0 +1,381 @@
+{
+ "case_id": "demo-010-d3-qty-over-received",
+ "split": "demo",
+ "gt": {
+  "case_id": "demo-010-d3-qty-over-received",
+  "split": "demo",
+  "scenario": "d3-qty-over-received",
+  "template": "two_column",
+  "template_seen": false,
+  "format": "jpg",
+  "file": "demo-010-d3-qty-over-received.jpg",
+  "file_type": "jpg",
+  "currency": "INR",
+  "vendor_id": "M10",
+  "sender_email": "accounts@kaverilabinstrumentsll.in",
+  "defences": [
+   "D3"
+  ],
+  "defects": [],
+  "hard_negative": false,
+  "expected": {
+   "decision": "PARTIAL",
+   "doc_type": "invoice",
+   "rule_ids": [
+    "D3.2"
+   ],
+   "autofills": [],
+   "corrections": [],
+   "vendor_request": [],
+   "children": [],
+   "payable": 808858.4
+  },
+  "fields": {
+   "document_type": "invoice",
+   "vendor_name": "Kaveri Lab Instruments LLP",
+   "vendor_tax_id": "23KPLCH9964J1ZT",
+   "invoice_number": "KLI/26-27/1247",
+   "invoice_date": "2026-12-18",
+   "due_date": null,
+   "payment_terms": "Net 30",
+   "po_number": "PO-90023",
+   "currency": "INR",
+   "billing_period": null,
+   "line_items": [
+    {
+     "item_code": "KLI-BKR5",
+     "description": "Borosilicate beaker set (5 pcs)",
+     "quantity": 10.0,
+     "unit_price": 1297,
+     "amount": 12970.0
+    },
+    {
+     "item_code": "KLI-BAL220",
+     "description": "Analytical balance 220 g / 0.1 mg",
+     "quantity": 3.0,
+     "unit_price": 83698,
+     "amount": 251094.0
+    },
+    {
+     "item_code": "KLI-PHM1",
+     "description": "Benchtop pH meter with probe",
+     "quantity": 25.0,
+     "unit_price": 18429,
+     "amount": 460725.0
+    }
+   ],
+   "extra_charges": [],
+   "subtotal": 724789.0,
+   "tax_rate": 12.0,
+   "tax_amount": 86974.68,
+   "total": 811763.68,
+   "amount_in_words": null,
+   "prices_include_tax": false,
+   "bank": {
+    "account_holder": "Kaveri Lab Instruments LLP",
+    "account_number": "37035215363513",
+    "ifsc": "UTIB0467852",
+    "swift": "AXISINBB",
+    "bank_name": "Axis Bank"
+   }
+  },
+  "truth": {
+   "subtotal": 724789.0,
+   "tax_amount": 86974.68,
+   "total": 811763.68,
+   "vendor_id": "M10",
+   "po_id": "PO-90023",
+   "invoice_number": "KLI/26-27/1247"
+  },
+  "preconditions": [],
+  "damage": {},
+  "note": "",
+  "extra": {},
+  "original": null
+ },
+ "ok": true,
+ "decision": "PARTIAL",
+ "reason": "Pay INR 808,858.40 for received, correctly priced lines; hold INR 2,905.28: D3.2 Line 1 (KLI-BKR5): billed 10 but only 8 received and not yet billed (GRN 8, billed before 0).",
+ "kind": "PARTIAL",
+ "rules": [
+  {
+   "rule_id": "D3.2",
+   "defence": "D3",
+   "name": "Qty billed <= received",
+   "passed": false,
+   "severity": "partial",
+   "message": "Line 1 (KLI-BKR5): billed 10 but only 8 received and not yet billed (GRN 8, billed before 0).",
+   "evidence": {
+    "issues": [
+     {
+      "line": 1,
+      "item": "KLI-BKR5",
+      "billed": 10.0,
+      "received_unbilled": 8.0,
+      "received": 8.0,
+      "billed_before": 0.0
+     }
+    ]
+   },
+   "weight": 0.0,
+   "na": false
+  }
+ ],
+ "ext": {
+  "document_type": "invoice",
+  "vendor_name": "Kaveri Lab Instruments LLP",
+  "vendor_tax_id": "23KPLCH9964J1ZT",
+  "vendor_address": "161,Taratala Industrial Area, Indore 791637, Madhya Pradesh",
+  "invoice_number": "KLI/26-27/1247",
+  "invoice_date": "2026-12-18",
+  "due_date": "2027-01-17",
+  "payment_terms": "Net.30",
+  "po_number": "PO-90023",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "KLI-BKR5",
+    "description": "Borosilicate beaker set (5 pcs)",
+    "quantity": 10.0,
+    "unit_price": 1297.0,
+    "amount": 12970.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "KLI-BAL220",
+    "description": "Analytical balance 220 g / 0.1mg",
+    "quantity": 3.0,
+    "unit_price": 83698.0,
+    "amount": 251094.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "KLI-PHM1",
+    "description": "Benchtop pH meter with probe",
+    "quantity": 25.0,
+    "unit_price": 18429.0,
+    "amount": 460725.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 724789.0,
+  "tax_rate": 12.0,
+  "tax_amount": 86974.68,
+  "tax_breakdown": [
+   {
+    "rate": 12.0,
+    "taxable": 724789.0,
+    "tax": 86974.68
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 811763.68,
+  "amount_in_words": null,
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Kaveri Lab Instruments LLP",
+   "account_number": "37035215363513",
+   "ifsc": "UTIB0467852",
+   "swift": "AXISINBB",
+   "bank_name": "Axis Bank"
+  },
+  "confidence": {
+   "vendor_name": 0.99,
+   "invoice_number": 0.99,
+   "invoice_date": 0.99,
+   "po_number": 0.99,
+   "line_items": 0.98,
+   "total": 0.99,
+   "bank": 0.98
+  }
+ },
+ "ext_read": {
+  "document_type": "invoice",
+  "vendor_name": "Kaveri Lab Instruments LLP",
+  "vendor_tax_id": "23KPLCH9964J1ZT",
+  "vendor_address": "161,Taratala Industrial Area, Indore 791637, Madhya Pradesh",
+  "invoice_number": "KLI/26-27/1247",
+  "invoice_date": "2026-12-18",
+  "due_date": null,
+  "payment_terms": "Net.30",
+  "po_number": "PO-90023",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "KLI-BKR5",
+    "description": "Borosilicate beaker set (5 pcs)",
+    "quantity": 10.0,
+    "unit_price": 1297.0,
+    "amount": 12970.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "KLI-BAL220",
+    "description": "Analytical balance 220 g / 0.1mg",
+    "quantity": 3.0,
+    "unit_price": 83698.0,
+    "amount": 251094.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "KLI-PHM1",
+    "description": "Benchtop pH meter with probe",
+    "quantity": 25.0,
+    "unit_price": 18429.0,
+    "amount": 460725.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 724789.0,
+  "tax_rate": 12.0,
+  "tax_amount": 86974.68,
+  "tax_breakdown": [
+   {
+    "rate": 12.0,
+    "taxable": 724789.0,
+    "tax": 86974.68
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 811763.68,
+  "amount_in_words": null,
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Kaveri Lab Instruments LLP",
+   "account_number": "37035215363513",
+   "ifsc": "UTIB0467852",
+   "swift": "AXISINBB",
+   "bank_name": "Axis Bank"
+  },
+  "confidence": {
+   "vendor_name": 0.99,
+   "invoice_number": 0.99,
+   "invoice_date": 0.99,
+   "po_number": 0.99,
+   "line_items": 0.98,
+   "total": 0.99,
+   "bank": 0.98
+  }
+ },
+ "fills": [
+  {
+   "field": "due_date",
+   "value": "2027-01-17",
+   "source": "terms",
+   "how": "invoice date + 'Net.30'"
+  }
+ ],
+ "corrections": [],
+ "missing": [],
+ "timings": {
+  "intake": 1.0,
+  "read": 17.8,
+  "extract": 2.4,
+  "verify": 9.0,
+  "match": 6.6,
+  "D0": 1.2,
+  "D1": 5.5,
+  "D2": 2.7,
+  "D3": 1.0,
+  "D4": 0.9,
+  "decide": 0.8,
+  "resolve": 23.9,
+  "total": 124.4,
+  "complete": 124.4
+ },
+ "cost_usd": 0.00164295,
+ "cached": true,
+ "readers": {
+  "ocr": {
+   "ok": true,
+   "model": "groq:openai/gpt-oss-120b",
+   "ms": 7462,
+   "cached": true,
+   "error": null,
+   "tried": [
+    {
+     "model": "groq:openai/gpt-oss-120b",
+     "ok": true,
+     "ms": 7462,
+     "cached": true,
+     "error": null
+    }
+   ],
+   "engine": "doctr"
+  },
+  "vision": {
+   "ok": true,
+   "model": "gemini:gemini-3.1-flash-lite",
+   "ms": 27026,
+   "cached": true,
+   "error": null,
+   "tried": [
+    {
+     "model": "gemini:gemini-3.1-flash-lite",
+     "ok": true,
+     "ms": 27026,
+     "cached": true,
+     "error": null
+    }
+   ],
+   "engine": null
+  }
+ },
+ "quality": {
+  "kind": "scan",
+  "rotation": 0,
+  "skew": -0.4,
+  "perspective": false,
+  "blur": 606.6,
+  "usable": true,
+  "pages": 1,
+  "ocr_engine": "doctr",
+  "ocr_conf": 0.988
+ },
+ "vendor_id": "M10",
+ "po_id": "PO-90023",
+ "po_source": "invoice",
+ "internal_ref": null,
+ "payable": 808858.4,
+ "children": null,
+ "audit": [
+  {
+   "event": "intake",
+   "data": "{\"filename\": \"demo-010-d3-qty-over-received.jpg\", \"sha256\": \"d87bbc31a133961e1261ec39a4a08010f71b736244fae50c1366114ddf93761b\", \"sender\": \"accounts@kaverilabinstrumentsll.in\", \"bytes\": 297763}"
+  },
+  {
+   "event": "decision",
+   "data": "{\"decision\": \"PARTIAL\", \"reason\": \"Pay INR 808,858.40 for received, correctly priced lines; hold INR 2,905.28: D3.2 Line 1 (KLI-BKR5): billed 10 but only 8 received and not yet billed (GRN 8, billed before 0).\", \"failed\": [\"D3.2\"]}"
+  },
+  {
+   "event": "resolved",
+   "data": "{\"decision\": \"PARTIAL\", \"payments\": [\"PAY-00001\"], \"notifications\": [\"N-00001\", \"N-00002\"], \"tasks\": []}"
+  }
+ ],
+ "notifications": [
+  {
+   "kind": "warehouse_check",
+   "to_role": "warehouse",
+   "to_email": "meowyadav2+warehouse@gmail.com",
+   "subject": "GRN check: PO PO-90023 / invoice KLI/26-27/1247",
+   "status": "logged"
+  },
+  {
+   "kind": "po_owner_note",
+   "to_role": "po_owner",
+   "to_email": "meowyadav2+po.farhan@gmail.com",
+   "subject": "PO PO-90023 is 100% consumed",
+   "status": "logged"
+  }
+ ],
+ "tasks": [],
+ "wall_s": 0.13
+}

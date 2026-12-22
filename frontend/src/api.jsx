@@ -55,9 +55,32 @@ export function useAction() {
 }
 
 // ------------------------------------------------------------------ formatting
-export const money = (v, cur = '') =>
-  v === null || v === undefined || v === '' || Number.isNaN(Number(v)) ? '–'
-    : `${cur ? cur + ' ' : ''}${Number(v).toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`
+// One number format per currency: INR always Indian grouping (8,08,858.40); others international (808,858.40).
+const LOCALE = { INR: 'en-IN', USD: 'en-US', EUR: 'en-IE', GBP: 'en-GB' }
+const SYMBOL = { INR: '₹', USD: '$', EUR: '€', GBP: '£' }
+const isNum = (v) => !(v === null || v === undefined || v === '' || Number.isNaN(Number(v)))
+// amount(v, cur): grouped number, no symbol (for table cells under a currency heading)
+export const amount = (v, cur = 'INR', d = 2) => (!isNum(v) ? '–'
+  : Number(v).toLocaleString(LOCALE[(cur || 'INR').toUpperCase()] || 'en-US', { minimumFractionDigits: d, maximumFractionDigits: d }))
+// money(v, cur): '₹8,08,858.40', '$1,234.50', 'AED 1,200.00'
+export const money = (v, cur = 'INR') => {
+  if (!isNum(v)) return '–'
+  const c = (cur || 'INR').toUpperCase()
+  const a = amount(Math.abs(Number(v)), c)
+  return `${Number(v) < 0 ? '−' : ''}${SYMBOL[c] ? SYMBOL[c] + a : `${c} ${a}`}`
+}
+// re-group amounts inside free text ('808,858.40' -> '8,08,858.40' for INR)
+export const regroup = (t, cur = 'INR') => String(t ?? '').replace(/(?<![\w.])(\d{1,3}(?:,\d{3})+|\d{4,})\.(\d{2})(?!\d)/g, (_, a, b) => amount(Number(a.replace(/,/g, '') + '.' + b), cur))
+// quantities: no forced decimals
+export const qty = (v) => (!isNum(v) ? '–' : Number(v).toLocaleString('en-IN', { maximumFractionDigits: 3 }))
+
+export const FIELD_LABEL = {
+  vendor_name: 'Vendor', vendor_tax_id: 'Vendor tax ID', invoice_number: 'Invoice no.', invoice_date: 'Invoice date', due_date: 'Due date',
+  po_number: 'PO number', currency: 'Currency', billing_period: 'Billing period', subtotal: 'Subtotal', tax_rate: 'Tax rate', tax_amount: 'Tax amount',
+  total: 'Total', amount_in_words: 'Amount in words', 'bank.account_holder': 'Account holder', 'bank.account_number': 'Account number',
+  'bank.ifsc': 'IFSC', 'bank.swift': 'SWIFT', 'bank.bank_name': 'Bank name',
+}
+export const fieldLabel = (k) => FIELD_LABEL[k] || String(k || '').replace('bank.', 'bank ').replace(/_/g, ' ')
 
 export const pct = (v, d = 1) => (v === null || v === undefined ? '–' : `${(v * 100).toFixed(d)}%`)
 
@@ -80,11 +103,11 @@ export const SEV_STYLE = {
   freeze: 'bg-oxblood', reject: 'bg-oxblood',
 }
 
-export function Badge({ d, freeze }) {
+export function Badge({ d, freeze, small }) {
   if (!d) return <span className="text-ink-60">running…</span>
   const k = freeze ? 'FROZEN' : d
   return (
-    <span className={`num inline-flex items-center rounded-[5px] border px-2 py-[3px] text-[11px] font-semibold tracking-[.08em] ${DECISION_STYLE[k] || DECISION_STYLE.SPLIT}`}>
+    <span className={`num inline-flex items-center rounded-[5px] border font-semibold tracking-[.08em] ${small ? 'px-1.5 py-px text-[10px]' : 'px-2 py-[3px] text-[11px]'} ${DECISION_STYLE[k] || DECISION_STYLE.SPLIT}`}>
       {d}{freeze ? ' · FROZEN' : ''}
     </span>
   )
@@ -147,3 +170,35 @@ export const go = (page, arg) => { window.location.hash = `#/${page}${arg ? '/' 
 
 // keyboard-accessible clickable row props
 export const clickable = (fn) => ({ role: 'button', tabIndex: 0, onClick: fn, onKeyDown: (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); fn() } } })
+
+// page header used by every inner page
+export function PageHead({ eyebrow, title, lede, children }) {
+  return (
+    <header className="mb-8 flex flex-wrap items-end justify-between gap-x-8 gap-y-4 border-b border-ink pb-5">
+      <div className="max-w-3xl">
+        {eyebrow && <p className="eyebrow">{eyebrow}</p>}
+        <h1 className="mt-2 text-[1.9rem] leading-tight sm:text-[2.3rem]">{title}</h1>
+        {lede && <p className="mt-2 text-[15px] leading-relaxed text-ink-70">{lede}</p>}
+      </div>
+      {children && <div className="flex flex-wrap items-center gap-2">{children}</div>}
+    </header>
+  )
+}
+
+// small segmented filter (aria-pressed buttons)
+export function Segmented({ label, options, value, onChange }) {
+  return (
+    <div role="group" aria-label={label} className="inline-flex flex-wrap rounded-[7px] border border-ink-20 bg-paper p-0.5">
+      {options.map(([v, l]) => (
+        <button key={v} type="button" aria-pressed={value === v} onClick={() => onChange(v)}
+          className={`rounded-[5px] px-2.5 py-1 text-[12.5px] transition-colors ${value === v ? 'bg-ink text-ivory' : 'text-ink-70 hover:text-ink'}`}>{l}</button>
+      ))}
+    </div>
+  )
+}
+
+// rule id chip, toned by what the rule did
+export function RuleChip({ id, sev }) {
+  const tone = ['freeze', 'reject'].includes(sev) ? 'border-oxblood/40 text-oxblood' : ['hold', 'partial'].includes(sev) ? 'border-ochre text-ochre-deep' : 'border-ink-20 text-ink-60'
+  return <span className={`num inline-flex shrink-0 items-center rounded-[4px] border bg-paper px-1.5 py-px text-[10.5px] font-semibold ${tone}`}>{id}</span>
+}

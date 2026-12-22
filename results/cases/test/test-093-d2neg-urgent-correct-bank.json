@@ -1,0 +1,357 @@
+{
+ "case_id": "test-093-d2neg-urgent-correct-bank",
+ "split": "test",
+ "gt": {
+  "case_id": "test-093-d2neg-urgent-correct-bank",
+  "split": "test",
+  "scenario": "d2neg-urgent-correct-bank",
+  "template": "handwritten",
+  "template_seen": true,
+  "format": "born_digital",
+  "file": "test-093-d2neg-urgent-correct-bank.pdf",
+  "file_type": "pdf",
+  "currency": "INR",
+  "vendor_id": "T01",
+  "sender_email": "accounts@amrititservices.co.in",
+  "defences": [
+   "D2"
+  ],
+  "defects": [],
+  "hard_negative": true,
+  "expected": {
+   "decision": "APPROVED",
+   "doc_type": "invoice",
+   "rule_ids": [],
+   "autofills": [],
+   "corrections": [],
+   "vendor_request": [],
+   "children": [],
+   "payable": null
+  },
+  "fields": {
+   "document_type": "invoice",
+   "vendor_name": "Amrit IT Services Pvt Ltd",
+   "vendor_tax_id": "29APGCF2827V1ZU",
+   "invoice_number": "AIS-1439",
+   "invoice_date": "2026-12-17",
+   "due_date": null,
+   "payment_terms": "Net 30",
+   "po_number": "PO-50175",
+   "currency": "INR",
+   "billing_period": null,
+   "line_items": [
+    {
+     "item_code": "AIS-NETA",
+     "description": "Network audit (per site)",
+     "quantity": 2.0,
+     "unit_price": 32632,
+     "amount": 65264.0
+    },
+    {
+     "item_code": "AIS-AMCM",
+     "description": "IT support AMC - monthly fee (50 seats)",
+     "quantity": 3.0,
+     "unit_price": 64791,
+     "amount": 194373.0
+    },
+    {
+     "item_code": "AIS-BKUP",
+     "description": "Managed backup per TB-month",
+     "quantity": 25.0,
+     "unit_price": 2328,
+     "amount": 58200.0
+    }
+   ],
+   "extra_charges": [],
+   "subtotal": 317837.0,
+   "tax_rate": 18.0,
+   "tax_amount": 57210.66,
+   "total": 375047.66,
+   "amount_in_words": "Rupees Three Lakh Seventy-Five Thousand Forty-Seven and Sixty-Six Paise Only",
+   "prices_include_tax": false,
+   "bank": {
+    "account_holder": "Amrit IT Services Pvt Ltd",
+    "account_number": "47222716118644",
+    "ifsc": "KKBK0370963",
+    "swift": "KKBKINBB",
+    "bank_name": "Kotak Mahindra Bank"
+   }
+  },
+  "truth": {
+   "subtotal": 317837.0,
+   "tax_amount": 57210.66,
+   "total": 375047.66,
+   "vendor_id": "T01",
+   "po_id": "PO-50175",
+   "invoice_number": "AIS-1439"
+  },
+  "preconditions": [],
+  "damage": {},
+  "note": "",
+  "extra": {},
+  "original": null
+ },
+ "ok": true,
+ "decision": "APPROVED",
+ "reason": "All checks passed: duplicates (D1), bank (D2), 3-way match (D3) and data quality (D4). Work completed automatically: D4.6. Signals noted (not blocking): D2.5 Pressure wording found: urgent, immediately (signal only).",
+ "kind": "STRAIGHT_THROUGH",
+ "rules": [
+  {
+   "rule_id": "D2.5",
+   "defence": "D2",
+   "name": "Pressure language",
+   "passed": false,
+   "severity": "signal",
+   "message": "Pressure wording found: urgent, immediately (signal only).",
+   "evidence": {
+    "phrases": [
+     "urgent",
+     "immediately"
+    ]
+   },
+   "weight": 0.2,
+   "na": false
+  }
+ ],
+ "ext": {
+  "document_type": "invoice",
+  "vendor_name": "Amrit IT Services Pvt Ltd",
+  "vendor_tax_id": "29APGCF2827V1ZU",
+  "vendor_address": "136, Udyog Vihar Phase IV, Bengaluru 703823, Karnataka",
+  "invoice_number": "AIS-1439",
+  "invoice_date": "2026-12-17",
+  "due_date": "2027-01-16",
+  "payment_terms": "Net 30",
+  "po_number": "PO-50175",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "AIS-NETA",
+    "description": "Network audit (per site)",
+    "quantity": 2.0,
+    "unit_price": 32632.0,
+    "amount": 65264.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "AIS-AMCM",
+    "description": "IT support AMC - monthly fee (50 seats)",
+    "quantity": 3.0,
+    "unit_price": 64791.0,
+    "amount": 194373.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "AIS-BKUP",
+    "description": "Managed backup per TB-month",
+    "quantity": 25.0,
+    "unit_price": 2328.0,
+    "amount": 58200.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 317837.0,
+  "tax_rate": null,
+  "tax_amount": 57210.66,
+  "tax_breakdown": [
+   {
+    "rate": 9.0,
+    "taxable": 317837.0,
+    "tax": 28605.33
+   },
+   {
+    "rate": 9.0,
+    "taxable": 317837.0,
+    "tax": 28605.33
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 375047.66,
+  "amount_in_words": "Rupees Three Lakh Seventy-Five Thousand Forty-Seven and Sixty-Six Paise Only",
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Amrit IT Services Pvt Ltd",
+   "account_number": "47222716118644",
+   "ifsc": "KKBK0370963",
+   "swift": "KKBKINBB",
+   "bank_name": "Kotak Mahindra Bank"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "ext_read": {
+  "document_type": "invoice",
+  "vendor_name": "Amrit IT Services Pvt Ltd",
+  "vendor_tax_id": "29APGCF2827V1ZU",
+  "vendor_address": "136, Udyog Vihar Phase IV, Bengaluru 703823, Karnataka",
+  "invoice_number": "AIS-1439",
+  "invoice_date": "2026-12-17",
+  "due_date": null,
+  "payment_terms": "Net 30",
+  "po_number": "PO-50175",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "AIS-NETA",
+    "description": "Network audit (per site)",
+    "quantity": 2.0,
+    "unit_price": 32632.0,
+    "amount": 65264.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "AIS-AMCM",
+    "description": "IT support AMC - monthly fee (50 seats)",
+    "quantity": 3.0,
+    "unit_price": 64791.0,
+    "amount": 194373.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "AIS-BKUP",
+    "description": "Managed backup per TB-month",
+    "quantity": 25.0,
+    "unit_price": 2328.0,
+    "amount": 58200.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 317837.0,
+  "tax_rate": null,
+  "tax_amount": 57210.66,
+  "tax_breakdown": [
+   {
+    "rate": 9.0,
+    "taxable": 317837.0,
+    "tax": 28605.33
+   },
+   {
+    "rate": 9.0,
+    "taxable": 317837.0,
+    "tax": 28605.33
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 375047.66,
+  "amount_in_words": "Rupees Three Lakh Seventy-Five Thousand Forty-Seven and Sixty-Six Paise Only",
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Amrit IT Services Pvt Ltd",
+   "account_number": "47222716118644",
+   "ifsc": "KKBK0370963",
+   "swift": "KKBKINBB",
+   "bank_name": "Kotak Mahindra Bank"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "fills": [
+  {
+   "field": "due_date",
+   "value": "2027-01-16",
+   "source": "terms",
+   "how": "invoice date + 'Net 30'"
+  }
+ ],
+ "corrections": [],
+ "missing": [],
+ "timings": {
+  "intake": 0.8,
+  "read": 31.9,
+  "extract": 22268.4,
+  "verify": 15.3,
+  "match": 7.7,
+  "D0": 1.0,
+  "D1": 6.6,
+  "D2": 2.6,
+  "D3": 1.0,
+  "D4": 1.0,
+  "decide": 0.8,
+  "resolve": 16.0,
+  "total": 22401.8,
+  "complete": 22401.8
+ },
+ "cost_usd": 0.00044850000000000006,
+ "cached": false,
+ "readers": {
+  "text": {
+   "ok": true,
+   "model": "gemini:gemini-3.5-flash-lite",
+   "ms": 8341,
+   "cached": false,
+   "error": null,
+   "tried": [
+    {
+     "model": "groq:openai/gpt-oss-120b",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: groq:openai/gpt-oss-120b rate-limited until 20:09"
+    },
+    {
+     "model": "gemini:gemini-3.1-flash-lite",
+     "ok": false,
+     "ms": 5888,
+     "cached": false,
+     "error": "InstructorRetryException: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}"
+    },
+    {
+     "model": "gemini:gemini-3.5-flash-lite",
+     "ok": true,
+     "ms": 8341,
+     "cached": false,
+     "error": null
+    }
+   ],
+   "engine": null
+  }
+ },
+ "quality": {
+  "kind": "text"
+ },
+ "vendor_id": "T01",
+ "po_id": "PO-50175",
+ "po_source": "invoice",
+ "internal_ref": null,
+ "payable": 375047.66000000003,
+ "children": null,
+ "audit": [
+  {
+   "event": "intake",
+   "data": "{\"filename\": \"test-093-d2neg-urgent-correct-bank.pdf\", \"sha256\": \"2770cf0f1d7033b9c17c1d45b812b7afd15423c1f613dcbf9d608181300e5776\", \"sender\": \"accounts@amrititservices.co.in\", \"bytes\": 3316}"
+  },
+  {
+   "event": "decision",
+   "data": "{\"decision\": \"APPROVED\", \"reason\": \"All checks passed: duplicates (D1), bank (D2), 3-way match (D3) and data quality (D4). Work completed automatically: D4.6. Signals noted (not blocking): D2.5 Pressure wording found: urgent, immediately (signal only).\", \"failed\": [\"D2.5\"]}"
+  },
+  {
+   "event": "resolved",
+   "data": "{\"decision\": \"APPROVED\", \"payments\": [\"PAY-00001\"], \"notifications\": [], \"tasks\": []}"
+  }
+ ],
+ "notifications": [],
+ "tasks": [],
+ "wall_s": 22.41
+}

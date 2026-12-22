@@ -1,0 +1,412 @@
+{
+ "case_id": "test-225-5h-qr-mismatch-total",
+ "split": "test",
+ "gt": {
+  "case_id": "test-225-5h-qr-mismatch-total",
+  "split": "test",
+  "scenario": "5h-qr-mismatch-total",
+  "template": "gst_einvoice",
+  "template_seen": true,
+  "format": "scan300",
+  "file": "test-225-5h-qr-mismatch-total.pdf",
+  "file_type": "pdf",
+  "currency": "INR",
+  "vendor_id": "T08",
+  "sender_email": "accounts@vasudhatooling.in",
+  "defences": [
+   "D4"
+  ],
+  "defects": [
+   "5h"
+  ],
+  "hard_negative": false,
+  "expected": {
+   "decision": "HOLD",
+   "doc_type": "invoice",
+   "rule_ids": [
+    "D0.7"
+   ],
+   "autofills": [],
+   "corrections": [],
+   "vendor_request": [],
+   "children": [],
+   "payable": null
+  },
+  "fields": {
+   "document_type": "invoice",
+   "vendor_name": "Vasudha Tooling Pvt Ltd",
+   "vendor_tax_id": "19VBNCL4865B1ZL",
+   "invoice_number": "VTP-1713",
+   "invoice_date": "2026-12-15",
+   "due_date": null,
+   "payment_terms": "Net 30",
+   "po_number": "PO-50442",
+   "currency": "INR",
+   "billing_period": null,
+   "line_items": [
+    {
+     "item_code": "VTP-INS4",
+     "description": "Turning insert CNMG (box of 10)",
+     "quantity": 12.0,
+     "unit_price": 4589,
+     "amount": 55068.0
+    },
+    {
+     "item_code": "VTP-TAPM8",
+     "description": "Machine tap M8 (set of 3)",
+     "quantity": 5.0,
+     "unit_price": 1551,
+     "amount": 7755.0
+    },
+    {
+     "item_code": "VTP-DRL10",
+     "description": "Carbide drill 10 mm",
+     "quantity": 25.0,
+     "unit_price": 2873,
+     "amount": 71825.0
+    }
+   ],
+   "extra_charges": [],
+   "subtotal": 134648.0,
+   "tax_rate": 18.0,
+   "tax_amount": 24236.64,
+   "total": 158884.64,
+   "amount_in_words": "Rupees One Lakh Fifty-Eight Thousand Eight Hundred Eighty-Four and Sixty-Four Paise Only",
+   "prices_include_tax": false,
+   "bank": {
+    "account_holder": "Vasudha Tooling Pvt Ltd",
+    "account_number": "188469467856",
+    "ifsc": "SBIN0652802",
+    "swift": "SBININBB",
+    "bank_name": "State Bank of India"
+   }
+  },
+  "truth": {
+   "subtotal": 134648.0,
+   "tax_amount": 24236.64,
+   "total": 158884.64,
+   "vendor_id": "T08",
+   "po_id": "PO-50442",
+   "invoice_number": "VTP-1713"
+  },
+  "preconditions": [],
+  "damage": {},
+  "note": "",
+  "extra": {},
+  "original": null
+ },
+ "ok": true,
+ "decision": "HOLD",
+ "reason": "Needs human review: D0.7 QR total 135051.94 != printed 158884.64. Possible alteration.",
+ "kind": "HUMAN_REVIEW",
+ "rules": [
+  {
+   "rule_id": "D0.7",
+   "defence": "D0",
+   "name": "E-invoice QR",
+   "passed": false,
+   "severity": "hold",
+   "message": "QR total 135051.94 != printed 158884.64. Possible alteration.",
+   "evidence": {
+    "signature": "signature valid",
+    "diffs": [
+     "QR total 135051.94 != printed 158884.64"
+    ],
+    "qr": {
+     "SellerGstin": "19VBNCL4865B1ZL",
+     "BuyerGstin": "29AAPCA4821K1Z9",
+     "DocNo": "VTP-1713",
+     "DocTyp": "INV",
+     "DocDt": "15/12/2026",
+     "TotInvVal": 135051.94,
+     "ItemCnt": 3,
+     "MainHsnCode": "8209",
+     "Irn": "bee4f166e004f8104e754e50407e97388da0d220420b0ecad2ec9e404e1df57a",
+     "IrnDt": "2026-12-15 10:12:00"
+    }
+   },
+   "weight": 0.0,
+   "na": false
+  },
+  {
+   "rule_id": "D2.6",
+   "defence": "D2",
+   "name": "Behaviour",
+   "passed": false,
+   "severity": "signal",
+   "message": "amount z-score 8.0 vs vendor history.",
+   "evidence": {
+    "z_score": 8.02,
+    "history": 6,
+    "signals": [
+     "amount z-score 8.0 vs vendor history"
+    ],
+    "verified_change": false
+   },
+   "weight": 0.15,
+   "na": false
+  }
+ ],
+ "ext": {
+  "document_type": "invoice",
+  "vendor_name": "Vasudha Tooling Pvt Ltd",
+  "vendor_tax_id": "19VBNCL4865B1ZL",
+  "vendor_address": "133, Kalamassery Development Plot, Kolkata 270293, West Bengal",
+  "invoice_number": "VTP-1713",
+  "invoice_date": "2026-12-15",
+  "due_date": "2027-01-14",
+  "payment_terms": "Net 30",
+  "po_number": "PO-50442",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "VTP-INS4",
+    "description": "Turning insert CNMG (box of 10)",
+    "quantity": 12.0,
+    "unit_price": 4589.0,
+    "amount": 55068.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "VTP-TAPM8",
+    "description": "Machine tap M8 (set of 3)",
+    "quantity": 5.0,
+    "unit_price": 1551.0,
+    "amount": 7755.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "VTP-DRL10",
+    "description": "Carbide drill 10 mm",
+    "quantity": 25.0,
+    "unit_price": 2873.0,
+    "amount": 71825.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 134648.0,
+  "tax_rate": 18.0,
+  "tax_amount": 24236.64,
+  "tax_breakdown": [
+   {
+    "rate": 18.0,
+    "taxable": 134648.0,
+    "tax": 24236.64
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 158884.64,
+  "amount_in_words": "Rupees One Lakh Fifty-Eight Thousand Eight Hundred Eighty-Four and Sixty-Four Paise Only",
+  "original_invoice_ref": null,
+  "irn": "bee41166e00418104e754e50407e97388da0d220420b0ecad2ec9e404e1df57a",
+  "bank": {
+   "account_holder": "Vasudha Tooling Pvt Ltd",
+   "account_number": "188469467856",
+   "ifsc": "SBIN0652802",
+   "swift": "SBININBB",
+   "bank_name": "State Bank of India"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "ext_read": {
+  "document_type": "invoice",
+  "vendor_name": "Vasudha Tooling Pvt Ltd",
+  "vendor_tax_id": "19VBNCL4865B1ZL",
+  "vendor_address": "133, Kalamassery Development Plot, Kolkata 270293, West Bengal",
+  "invoice_number": "VTP-1713",
+  "invoice_date": "2026-12-15",
+  "due_date": null,
+  "payment_terms": "Net 30",
+  "po_number": "PO-50442",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "VTP-INS4",
+    "description": "Turning insert CNMG (box of 10)",
+    "quantity": 12.0,
+    "unit_price": 4589.0,
+    "amount": 55068.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "VTP-TAPM8",
+    "description": "Machine tap M8 (set of 3)",
+    "quantity": 5.0,
+    "unit_price": 1551.0,
+    "amount": 7755.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "VTP-DRL10",
+    "description": "Carbide drill 10 mm",
+    "quantity": 25.0,
+    "unit_price": 2873.0,
+    "amount": 71825.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 134648.0,
+  "tax_rate": 18.0,
+  "tax_amount": 24236.64,
+  "tax_breakdown": [
+   {
+    "rate": 18.0,
+    "taxable": 134648.0,
+    "tax": 24236.64
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 158884.64,
+  "amount_in_words": "Rupees One Lakh Fifty-Eight Thousand Eight Hundred Eighty-Four and Sixty-Four Paise Only",
+  "original_invoice_ref": null,
+  "irn": "bee41166e00418104e754e50407e97388da0d220420b0ecad2ec9e404e1df57a",
+  "bank": {
+   "account_holder": "Vasudha Tooling Pvt Ltd",
+   "account_number": "188469467856",
+   "ifsc": "SBIN0652802",
+   "swift": "SBININBB",
+   "bank_name": "State Bank of India"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "fills": [
+  {
+   "field": "due_date",
+   "value": "2027-01-14",
+   "source": "terms",
+   "how": "invoice date + 'Net 30'"
+  }
+ ],
+ "corrections": [],
+ "missing": [],
+ "timings": {
+  "intake": 0.7,
+  "read": 6935.4,
+  "extract": 48508.4,
+  "verify": 21.9,
+  "match": 8.6,
+  "D0": 1.8,
+  "D1": 8.9,
+  "D2": 3.2,
+  "D3": 1.1,
+  "D4": 1.2,
+  "decide": 0.9,
+  "resolve": 6.2,
+  "total": 55551.0,
+  "complete": 55551.0
+ },
+ "cost_usd": 0.0009574000000000002,
+ "cached": false,
+ "readers": {
+  "ocr": {
+   "ok": true,
+   "model": "gemini:gemini-3.1-flash-lite",
+   "ms": 18971,
+   "cached": false,
+   "error": null,
+   "tried": [
+    {
+     "model": "groq:openai/gpt-oss-120b",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: groq:openai/gpt-oss-120b rate-limited until 20:09"
+    },
+    {
+     "model": "gemini:gemini-3.1-flash-lite",
+     "ok": true,
+     "ms": 18971,
+     "cached": false,
+     "error": null
+    }
+   ],
+   "engine": "doctr"
+  },
+  "vision": {
+   "ok": true,
+   "model": "gemini:gemini-3.1-flash-lite",
+   "ms": 10721,
+   "cached": false,
+   "error": null,
+   "tried": [
+    {
+     "model": "gemini:gemini-3.5-flash",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: gemini:gemini-3.5-flash rate-limited until 20:29"
+    },
+    {
+     "model": "gemini:gemini-3.1-flash-lite",
+     "ok": true,
+     "ms": 10721,
+     "cached": false,
+     "error": null
+    }
+   ],
+   "engine": null
+  }
+ },
+ "quality": {
+  "kind": "scan",
+  "rotation": 0,
+  "skew": 0.3,
+  "perspective": false,
+  "blur": 2210.6,
+  "usable": true,
+  "pages": 1,
+  "ocr_engine": "doctr",
+  "ocr_conf": 0.991
+ },
+ "vendor_id": "T08",
+ "po_id": "PO-50442",
+ "po_source": "invoice",
+ "internal_ref": null,
+ "payable": 158884.64,
+ "children": null,
+ "audit": [
+  {
+   "event": "intake",
+   "data": "{\"filename\": \"test-225-5h-qr-mismatch-total.pdf\", \"sha256\": \"33dc8a04dcfc139271a38d2658578e3860ebad372359510bd269ad03b3634b2d\", \"sender\": \"accounts@vasudhatooling.in\", \"bytes\": 708876}"
+  },
+  {
+   "event": "decision",
+   "data": "{\"decision\": \"HOLD\", \"reason\": \"Needs human review: D0.7 QR total 135051.94 != printed 158884.64. Possible alteration.\", \"failed\": [\"D0.7\", \"D2.6\"]}"
+  },
+  {
+   "event": "resolved",
+   "data": "{\"decision\": \"HOLD\", \"payments\": [], \"notifications\": [], \"tasks\": [\"T-00001\"]}"
+  }
+ ],
+ "notifications": [],
+ "tasks": [
+  {
+   "type": "scan_review",
+   "title": "Review VTP-1713: Needs human review: D0.7 QR total 135051.94 != printed 158884.64. Possible alteration.",
+   "assignee_role": "ap"
+  }
+ ],
+ "wall_s": 55.56
+}

@@ -1,0 +1,793 @@
+{
+ "case_id": "test-241-5k-two-invoices-one-pdf",
+ "split": "test",
+ "gt": {
+  "case_id": "test-241-5k-two-invoices-one-pdf",
+  "split": "test",
+  "scenario": "5k-two-invoices-one-pdf",
+  "template": "minimal",
+  "template_seen": true,
+  "format": "two_in_one",
+  "file": "test-241-5k-two-invoices-one-pdf.pdf",
+  "file_type": "pdf",
+  "currency": "EUR",
+  "vendor_id": "TX1",
+  "sender_email": "accounts@harzfeldmaschinenbaugm.de",
+  "defences": [],
+  "defects": [
+   "5k"
+  ],
+  "hard_negative": false,
+  "expected": {
+   "decision": "SPLIT",
+   "doc_type": "invoice",
+   "rule_ids": [
+    "D0.3"
+   ],
+   "autofills": [],
+   "corrections": [],
+   "vendor_request": [],
+   "children": [
+    {
+     "invoice_number": "1658",
+     "decision": "APPROVED",
+     "vendor_id": "TX1",
+     "total": 12653.72
+    },
+    {
+     "invoice_number": "MKD-1644",
+     "decision": "APPROVED",
+     "vendor_id": "TF1",
+     "total": 623844.76
+    }
+   ],
+   "payable": null
+  },
+  "fields": {
+   "document_type": "invoice",
+   "vendor_name": "Harzfeld Maschinenbau GmbH",
+   "vendor_tax_id": "DE543099984",
+   "invoice_number": "1658",
+   "invoice_date": "2026-12-19",
+   "due_date": null,
+   "payment_terms": "Net 45",
+   "po_number": "PO-50474",
+   "currency": "EUR",
+   "billing_period": null,
+   "line_items": [
+    {
+     "item_code": "HM-SB2210",
+     "description": "Spindle bearing assembly SB-2210",
+     "quantity": 5.0,
+     "unit_price": 1836.88,
+     "amount": 9184.4
+    },
+    {
+     "item_code": "HM-GR118",
+     "description": "Helical gear module 2.5, 118 T",
+     "quantity": 2.0,
+     "unit_price": 724.49,
+     "amount": 1448.98
+    }
+   ],
+   "extra_charges": [],
+   "subtotal": 10633.38,
+   "tax_rate": 19.0,
+   "tax_amount": 2020.34,
+   "total": 12653.72,
+   "amount_in_words": null,
+   "prices_include_tax": false,
+   "bank": {
+    "account_holder": "Harzfeld Maschinenbau GmbH",
+    "account_number": "DE26140965451455414554",
+    "ifsc": null,
+    "swift": "COBADEFFXXX",
+    "bank_name": "Commerzbank AG"
+   }
+  },
+  "truth": {
+   "subtotal": 10633.38,
+   "tax_amount": 2020.34,
+   "total": 12653.72,
+   "vendor_id": "TX1",
+   "po_id": "PO-50474",
+   "invoice_number": "1658"
+  },
+  "preconditions": [],
+  "damage": {},
+  "note": "",
+  "extra": {},
+  "original": null,
+  "children_fields": [
+   {
+    "document_type": "invoice",
+    "vendor_name": "Harzfeld Maschinenbau GmbH",
+    "vendor_tax_id": "DE543099984",
+    "invoice_number": "1658",
+    "invoice_date": "2026-12-19",
+    "due_date": null,
+    "payment_terms": "Net 45",
+    "po_number": "PO-50474",
+    "currency": "EUR",
+    "billing_period": null,
+    "line_items": [
+     {
+      "item_code": "HM-SB2210",
+      "description": "Spindle bearing assembly SB-2210",
+      "quantity": 5.0,
+      "unit_price": 1836.88,
+      "amount": 9184.4
+     },
+     {
+      "item_code": "HM-GR118",
+      "description": "Helical gear module 2.5, 118 T",
+      "quantity": 2.0,
+      "unit_price": 724.49,
+      "amount": 1448.98
+     }
+    ],
+    "extra_charges": [],
+    "subtotal": 10633.38,
+    "tax_rate": 19.0,
+    "tax_amount": 2020.34,
+    "total": 12653.72,
+    "amount_in_words": null,
+    "prices_include_tax": false,
+    "bank": {
+     "account_holder": "Harzfeld Maschinenbau GmbH",
+     "account_number": "DE26140965451455414554",
+     "ifsc": null,
+     "swift": "COBADEFFXXX",
+     "bank_name": "Commerzbank AG"
+    }
+   },
+   {
+    "document_type": "invoice",
+    "vendor_name": "Mira Kulkarni Design Studio",
+    "vendor_tax_id": "08MPCCA1341Y1ZY",
+    "invoice_number": "MKD-1644",
+    "invoice_date": "2026-12-18",
+    "due_date": null,
+    "payment_terms": "Net 45",
+    "po_number": "PO-50477",
+    "currency": "INR",
+    "billing_period": null,
+    "line_items": [
+     {
+      "item_code": "MKD-LAPR",
+      "description": "Laptop refurbishment service",
+      "quantity": 12.0,
+      "unit_price": 3344,
+      "amount": 40128.0
+     },
+     {
+      "item_code": "MKD-NETA",
+      "description": "Network audit (per site)",
+      "quantity": 2.0,
+      "unit_price": 26924,
+      "amount": 53848.0
+     },
+     {
+      "item_code": "MKD-AMCM",
+      "description": "IT support AMC - monthly fee (50 seats)",
+      "quantity": 6.0,
+      "unit_price": 72451,
+      "amount": 434706.0
+     }
+    ],
+    "extra_charges": [],
+    "subtotal": 528682.0,
+    "tax_rate": 18.0,
+    "tax_amount": 95162.76,
+    "total": 623844.76,
+    "amount_in_words": null,
+    "prices_include_tax": false,
+    "bank": {
+     "account_holder": "Mira Kulkarni Design Studio",
+     "account_number": "73077560557415",
+     "ifsc": "ICIC0810205",
+     "swift": "ICICINBB",
+     "bank_name": "ICICI Bank"
+    }
+   }
+  ]
+ },
+ "ok": true,
+ "decision": "SPLIT",
+ "reason": "File contained 2 invoices; split and processed separately: 1658 -> APPROVED; MKD-1644 -> APPROVED",
+ "kind": null,
+ "rules": [],
+ "ext": {},
+ "ext_read": null,
+ "fills": null,
+ "corrections": null,
+ "missing": null,
+ "timings": {
+  "intake": 1.0,
+  "read": 18.8,
+  "decide": 0,
+  "complete": 11129.1
+ },
+ "cost_usd": 0,
+ "cached": null,
+ "readers": null,
+ "quality": null,
+ "vendor_id": null,
+ "po_id": null,
+ "po_source": null,
+ "internal_ref": null,
+ "payable": null,
+ "children": [
+  {
+   "run_id": "E-test-241-5k-two-invoices-one-pdf-1",
+   "decision": "APPROVED",
+   "invoice_number": "1658",
+   "vendor": "HARZFELD MASCHINENBAU GMBH",
+   "total": 12653.72,
+   "reason": "All checks passed: duplicates (D1), bank (D2), 3-way match (D3) and data quality (D4). Work completed automatically: D4.6. Signals noted (not blocking): D1.6 Vendor record TX1 duplicates TX1D (Harzfeld Maschinenbau GmbH (Unit 2)): same tax ID / bank account. (invoices are de-duplicated across both records)"
+  },
+  {
+   "run_id": "E-test-241-5k-two-invoices-one-pdf-2",
+   "decision": "APPROVED",
+   "invoice_number": "MKD-1644",
+   "vendor": "Mira Kulkarni Design Studio",
+   "total": 623844.76,
+   "reason": "All checks passed: duplicates (D1), bank (D2), 3-way match (D3) and data quality (D4). Work completed automatically: D4.6. Signals noted (not blocking): D2.4 Unknown sender domain harzfeldmaschinenbaugm.de (registered mirakulkarnidesignstud.in).; D2.6 amount z-score 3.2 vs vendor history."
+  }
+ ],
+ "audit": [
+  {
+   "event": "intake",
+   "data": "{\"filename\": \"test-241-5k-two-invoices-one-pdf.pdf\", \"sha256\": \"f8e496ca1798fcc9eec0babf879ce67c97bb21ef7e6745d54be7aa4b38921840\", \"sender\": \"accounts@harzfeldmaschinenbaugm.de\", \"bytes\": 4717}"
+  },
+  {
+   "event": "decision",
+   "data": "{\"decision\": \"APPROVED\", \"reason\": \"All checks passed: duplicates (D1), bank (D2), 3-way match (D3) and data quality (D4). Work completed automatically: D4.6. Signals noted (not blocking): D1.6 Vendor record TX1 duplicates TX1D (Harzfeld Maschinenbau GmbH (Unit 2)): same tax ID / bank account. (invoices are de-duplicated across both records)\", \"failed\": [\"D1.6\"]}"
+  },
+  {
+   "event": "resolved",
+   "data": "{\"decision\": \"APPROVED\", \"payments\": [\"PAY-00001\"], \"notifications\": [], \"tasks\": []}"
+  },
+  {
+   "event": "decision",
+   "data": "{\"decision\": \"APPROVED\", \"reason\": \"All checks passed: duplicates (D1), bank (D2), 3-way match (D3) and data quality (D4). Work completed automatically: D4.6. Signals noted (not blocking): D2.4 Unknown sender domain harzfeldmaschinenbaugm.de (registered mirakulkarnidesignstud.in).; D2.6 amount z-score 3.2 vs vendor history.\", \"failed\": [\"D2.4\", \"D2.6\"]}"
+  },
+  {
+   "event": "resolved",
+   "data": "{\"decision\": \"APPROVED\", \"payments\": [\"PAY-00002\"], \"notifications\": [], \"tasks\": []}"
+  }
+ ],
+ "notifications": [],
+ "tasks": [],
+ "child_results": [
+  {
+   "ext": {
+    "document_type": "invoice",
+    "vendor_name": "HARZFELD MASCHINENBAU GMBH",
+    "vendor_tax_id": "DE543099984",
+    "vendor_address": "27 Commerce Drive, Bremen",
+    "invoice_number": "1658",
+    "invoice_date": "2026-12-19",
+    "due_date": "2027-02-02",
+    "payment_terms": "Net 45",
+    "po_number": "PO-50474",
+    "currency": "EUR",
+    "billing_period": null,
+    "line_items": [
+     {
+      "item_code": "HM-SB2210",
+      "description": "Spindle bearing assembly SB-2210",
+      "quantity": 5.0,
+      "unit_price": 1836.88,
+      "amount": 9184.4,
+      "quantity_printed": true
+     },
+     {
+      "item_code": "HM-GR118",
+      "description": "Helical gear module 2.5, 118 T",
+      "quantity": 2.0,
+      "unit_price": 724.49,
+      "amount": 1448.98,
+      "quantity_printed": true
+     }
+    ],
+    "extra_charges": [],
+    "subtotal": 10633.38,
+    "tax_rate": 19.0,
+    "tax_amount": 2020.34,
+    "tax_breakdown": [],
+    "prices_include_tax": false,
+    "discount": null,
+    "total": 12653.72,
+    "amount_in_words": null,
+    "original_invoice_ref": null,
+    "irn": null,
+    "bank": {
+     "account_holder": "Harzfeld Maschinenbau GmbH",
+     "account_number": "DE26140965451455414554",
+     "ifsc": null,
+     "swift": "COBADEFFXXX",
+     "bank_name": "Commerzbank AG"
+    },
+    "confidence": {
+     "vendor_name": 1.0,
+     "invoice_number": 1.0,
+     "invoice_date": 1.0,
+     "po_number": 1.0,
+     "line_items": 1.0,
+     "total": 1.0,
+     "bank": 1.0
+    }
+   },
+   "ext_read": {
+    "document_type": "invoice",
+    "vendor_name": "HARZFELD MASCHINENBAU GMBH",
+    "vendor_tax_id": "DE543099984",
+    "vendor_address": "27 Commerce Drive, Bremen",
+    "invoice_number": "1658",
+    "invoice_date": "2026-12-19",
+    "due_date": null,
+    "payment_terms": "Net 45",
+    "po_number": "PO-50474",
+    "currency": "EUR",
+    "billing_period": null,
+    "line_items": [
+     {
+      "item_code": "HM-SB2210",
+      "description": "Spindle bearing assembly SB-2210",
+      "quantity": 5.0,
+      "unit_price": 1836.88,
+      "amount": 9184.4,
+      "quantity_printed": true
+     },
+     {
+      "item_code": "HM-GR118",
+      "description": "Helical gear module 2.5, 118 T",
+      "quantity": 2.0,
+      "unit_price": 724.49,
+      "amount": 1448.98,
+      "quantity_printed": true
+     }
+    ],
+    "extra_charges": [],
+    "subtotal": 10633.38,
+    "tax_rate": 19.0,
+    "tax_amount": 2020.34,
+    "tax_breakdown": [],
+    "prices_include_tax": false,
+    "discount": null,
+    "total": 12653.72,
+    "amount_in_words": null,
+    "original_invoice_ref": null,
+    "irn": null,
+    "bank": {
+     "account_holder": "Harzfeld Maschinenbau GmbH",
+     "account_number": "DE26140965451455414554",
+     "ifsc": null,
+     "swift": "COBADEFFXXX",
+     "bank_name": "Commerzbank AG"
+    },
+    "confidence": {
+     "vendor_name": 1.0,
+     "invoice_number": 1.0,
+     "invoice_date": 1.0,
+     "po_number": 1.0,
+     "line_items": 1.0,
+     "total": 1.0,
+     "bank": 1.0
+    }
+   },
+   "fills": [
+    {
+     "field": "due_date",
+     "value": "2027-02-02",
+     "source": "terms",
+     "how": "invoice date + 'Net 45'"
+    }
+   ],
+   "corrections": [],
+   "missing": [],
+   "internal_ref": null,
+   "readers": {
+    "text": {
+     "ok": true,
+     "model": "gemini:gemini-3.1-flash-lite",
+     "ms": 2069,
+     "cached": false,
+     "error": null,
+     "tried": [
+      {
+       "model": "groq:openai/gpt-oss-120b",
+       "ok": false,
+       "ms": 0,
+       "cached": false,
+       "error": "QuotaSkip: groq:openai/gpt-oss-120b rate-limited until 20:09"
+      },
+      {
+       "model": "gemini:gemini-3.1-flash-lite",
+       "ok": true,
+       "ms": 2069,
+       "cached": false,
+       "error": null
+      }
+     ],
+     "engine": null
+    }
+   },
+   "quality": {
+    "kind": "text"
+   },
+   "agreement": {},
+   "decision": "APPROVED",
+   "d1": {
+    "score": 0.1,
+    "level": "none",
+    "original": null
+   },
+   "d2": {
+    "freeze": false,
+    "risk": 0
+   },
+   "d3": {
+    "lines": [
+     {
+      "inv_line": 1,
+      "po_line": 1,
+      "item_code": "HM-SB2210",
+      "match": "item_code",
+      "match_score": 100.0,
+      "status": "ok",
+      "qty_billed": 5.0,
+      "qty_received": 5.0,
+      "billed_before": 0.0,
+      "payable_qty": 5.0,
+      "invoice_price": 1836.88,
+      "po_price": 1836.88,
+      "accepted_price": 1836.88,
+      "payable_net": 9184.4,
+      "held_net": 0.0,
+      "tax_rate": 19.0,
+      "amended": false,
+      "reason": ""
+     },
+     {
+      "inv_line": 2,
+      "po_line": 2,
+      "item_code": "HM-GR118",
+      "match": "item_code",
+      "match_score": 100.0,
+      "status": "ok",
+      "qty_billed": 2.0,
+      "qty_received": 2.0,
+      "billed_before": 0.0,
+      "payable_qty": 2.0,
+      "invoice_price": 724.49,
+      "po_price": 724.49,
+      "accepted_price": 724.49,
+      "payable_net": 1448.98,
+      "held_net": 0.0,
+      "tax_rate": 19.0,
+      "amended": false,
+      "reason": ""
+     }
+    ],
+    "payable_net": 10633.38,
+    "payable_tax": 2020.34,
+    "held_net": 0.0,
+    "held_tax": 0.0,
+    "watches": [],
+    "partial": false,
+    "applicable": true,
+    "po_id": "PO-50474",
+    "tolerance": {
+     "pct": 0.02,
+     "abs": 10.0
+    }
+   },
+   "po_finder": {},
+   "po_source": "invoice",
+   "vendor_match": {
+    "tax_id": "DE543099984",
+    "tax_match": "TX1",
+    "name": "HARZFELD MASCHINENBAU GMBH",
+    "name_match": "TX1",
+    "name_score": 100.0,
+    "runner_up": 100.0,
+    "method": "tax_id"
+   },
+   "fingerprint": "cf6ffbd05d0779616b4e28fc",
+   "page_count": 1,
+   "blank_pages": 0,
+   "run_id": "E-test-241-5k-two-invoices-one-pdf-1"
+  },
+  {
+   "ext": {
+    "document_type": "invoice",
+    "vendor_name": "Mira Kulkarni Design Studio",
+    "vendor_tax_id": "08MPCCA1341Y1ZY",
+    "vendor_address": "163, Mancheswar Industrial Estate, Udaipur 756119, Rajasthan",
+    "invoice_number": "MKD-1644",
+    "invoice_date": "2026-12-18",
+    "due_date": "2027-02-01",
+    "payment_terms": "Net 45",
+    "po_number": "PO-50477",
+    "currency": "INR",
+    "billing_period": null,
+    "line_items": [
+     {
+      "item_code": null,
+      "description": "Laptop refurbishment service",
+      "quantity": 12.0,
+      "unit_price": 3344.0,
+      "amount": 40128.0,
+      "quantity_printed": true
+     },
+     {
+      "item_code": null,
+      "description": "Network audit (per site)",
+      "quantity": 2.0,
+      "unit_price": 26924.0,
+      "amount": 53848.0,
+      "quantity_printed": true
+     },
+     {
+      "item_code": null,
+      "description": "IT support AMC - monthly fee (50 seats)",
+      "quantity": 6.0,
+      "unit_price": 72451.0,
+      "amount": 434706.0,
+      "quantity_printed": true
+     }
+    ],
+    "extra_charges": [],
+    "subtotal": 528682.0,
+    "tax_rate": 18.0,
+    "tax_amount": 95162.76,
+    "tax_breakdown": [
+     {
+      "rate": 18.0,
+      "taxable": 528682.0,
+      "tax": 95162.76
+     }
+    ],
+    "prices_include_tax": false,
+    "discount": null,
+    "total": 623844.76,
+    "amount_in_words": null,
+    "original_invoice_ref": null,
+    "irn": null,
+    "bank": {
+     "account_holder": "Mira Kulkarni Design Studio",
+     "account_number": "73077560557415",
+     "ifsc": "ICIC0810205",
+     "swift": "ICICINBB",
+     "bank_name": "ICICI Bank"
+    },
+    "confidence": {
+     "vendor_name": 1.0,
+     "invoice_number": 1.0,
+     "invoice_date": 1.0,
+     "po_number": 1.0,
+     "line_items": 1.0,
+     "total": 1.0,
+     "bank": 1.0
+    }
+   },
+   "ext_read": {
+    "document_type": "invoice",
+    "vendor_name": "Mira Kulkarni Design Studio",
+    "vendor_tax_id": "08MPCCA1341Y1ZY",
+    "vendor_address": "163, Mancheswar Industrial Estate, Udaipur 756119, Rajasthan",
+    "invoice_number": "MKD-1644",
+    "invoice_date": "2026-12-18",
+    "due_date": null,
+    "payment_terms": "Net 45",
+    "po_number": "PO-50477",
+    "currency": "INR",
+    "billing_period": null,
+    "line_items": [
+     {
+      "item_code": null,
+      "description": "Laptop refurbishment service",
+      "quantity": 12.0,
+      "unit_price": 3344.0,
+      "amount": 40128.0,
+      "quantity_printed": true
+     },
+     {
+      "item_code": null,
+      "description": "Network audit (per site)",
+      "quantity": 2.0,
+      "unit_price": 26924.0,
+      "amount": 53848.0,
+      "quantity_printed": true
+     },
+     {
+      "item_code": null,
+      "description": "IT support AMC - monthly fee (50 seats)",
+      "quantity": 6.0,
+      "unit_price": 72451.0,
+      "amount": 434706.0,
+      "quantity_printed": true
+     }
+    ],
+    "extra_charges": [],
+    "subtotal": 528682.0,
+    "tax_rate": 18.0,
+    "tax_amount": 95162.76,
+    "tax_breakdown": [
+     {
+      "rate": 18.0,
+      "taxable": 528682.0,
+      "tax": 95162.76
+     }
+    ],
+    "prices_include_tax": false,
+    "discount": null,
+    "total": 623844.76,
+    "amount_in_words": null,
+    "original_invoice_ref": null,
+    "irn": null,
+    "bank": {
+     "account_holder": "Mira Kulkarni Design Studio",
+     "account_number": "73077560557415",
+     "ifsc": "ICIC0810205",
+     "swift": "ICICINBB",
+     "bank_name": "ICICI Bank"
+    },
+    "confidence": {
+     "vendor_name": 1.0,
+     "invoice_number": 1.0,
+     "invoice_date": 1.0,
+     "po_number": 1.0,
+     "line_items": 1.0,
+     "total": 1.0,
+     "bank": 1.0
+    }
+   },
+   "fills": [
+    {
+     "field": "due_date",
+     "value": "2027-02-01",
+     "source": "terms",
+     "how": "invoice date + 'Net 45'"
+    }
+   ],
+   "corrections": [],
+   "missing": [],
+   "internal_ref": null,
+   "readers": {
+    "text": {
+     "ok": true,
+     "model": "gemini:gemini-3.1-flash-lite",
+     "ms": 3399,
+     "cached": false,
+     "error": null,
+     "tried": [
+      {
+       "model": "groq:openai/gpt-oss-120b",
+       "ok": false,
+       "ms": 0,
+       "cached": false,
+       "error": "QuotaSkip: groq:openai/gpt-oss-120b rate-limited until 20:09"
+      },
+      {
+       "model": "gemini:gemini-3.1-flash-lite",
+       "ok": true,
+       "ms": 3399,
+       "cached": false,
+       "error": null
+      }
+     ],
+     "engine": null
+    }
+   },
+   "quality": {
+    "kind": "text"
+   },
+   "agreement": {},
+   "decision": "APPROVED",
+   "d1": {
+    "score": 0.0,
+    "level": "none",
+    "original": null
+   },
+   "d2": {
+    "freeze": false,
+    "risk": 0.45
+   },
+   "d3": {
+    "lines": [
+     {
+      "inv_line": 1,
+      "po_line": 1,
+      "item_code": "MKD-LAPR",
+      "match": "description_fuzzy",
+      "match_score": 100.0,
+      "status": "ok",
+      "qty_billed": 12.0,
+      "qty_received": 12.0,
+      "billed_before": 0.0,
+      "payable_qty": 12.0,
+      "invoice_price": 3344.0,
+      "po_price": 3344.0,
+      "accepted_price": 3344.0,
+      "payable_net": 40128.0,
+      "held_net": 0.0,
+      "tax_rate": 18.0,
+      "amended": false,
+      "reason": ""
+     },
+     {
+      "inv_line": 2,
+      "po_line": 2,
+      "item_code": "MKD-NETA",
+      "match": "description_fuzzy",
+      "match_score": 100.0,
+      "status": "ok",
+      "qty_billed": 2.0,
+      "qty_received": 2.0,
+      "billed_before": 0.0,
+      "payable_qty": 2.0,
+      "invoice_price": 26924.0,
+      "po_price": 26924.0,
+      "accepted_price": 26924.0,
+      "payable_net": 53848.0,
+      "held_net": 0.0,
+      "tax_rate": 18.0,
+      "amended": false,
+      "reason": ""
+     },
+     {
+      "inv_line": 3,
+      "po_line": 3,
+      "item_code": "MKD-AMCM",
+      "match": "description_fuzzy",
+      "match_score": 100.0,
+      "status": "ok",
+      "qty_billed": 6.0,
+      "qty_received": 6.0,
+      "billed_before": 0.0,
+      "payable_qty": 6.0,
+      "invoice_price": 72451.0,
+      "po_price": 72451.0,
+      "accepted_price": 72451.0,
+      "payable_net": 434706.0,
+      "held_net": 0.0,
+      "tax_rate": 18.0,
+      "amended": false,
+      "reason": ""
+     }
+    ],
+    "payable_net": 528682.0,
+    "payable_tax": 95162.76,
+    "held_net": 0.0,
+    "held_tax": 0.0,
+    "watches": [],
+    "partial": false,
+    "applicable": true,
+    "po_id": "PO-50477",
+    "tolerance": {
+     "pct": 0.02,
+     "abs": 500.0
+    }
+   },
+   "po_finder": {},
+   "po_source": "invoice",
+   "vendor_match": {
+    "tax_id": "08MPCCA1341Y1ZY",
+    "tax_match": "TF1",
+    "name": "Mira Kulkarni Design Studio",
+    "name_match": "TF1",
+    "name_score": 100.0,
+    "runner_up": 73.1,
+    "method": "tax_id"
+   },
+   "fingerprint": "e8cd35be61d1e6b1e3a4a1a9",
+   "page_count": 1,
+   "blank_pages": 0,
+   "run_id": "E-test-241-5k-two-invoices-one-pdf-2"
+  }
+ ],
+ "wall_s": 11.13
+}

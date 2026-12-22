@@ -1,0 +1,324 @@
+{
+ "case_id": "test-077-d2-holder-mismatch",
+ "split": "test",
+ "gt": {
+  "case_id": "test-077-d2-holder-mismatch",
+  "split": "test",
+  "scenario": "d2-holder-mismatch",
+  "template": "gst_bilingual",
+  "template_seen": true,
+  "format": "born_digital",
+  "file": "test-077-d2-holder-mismatch.pdf",
+  "file_type": "pdf",
+  "currency": "INR",
+  "vendor_id": "T18",
+  "sender_email": "accounts@ellorafasteners.co.in",
+  "defences": [
+   "D2"
+  ],
+  "defects": [],
+  "hard_negative": false,
+  "expected": {
+   "decision": "HOLD",
+   "doc_type": "invoice",
+   "rule_ids": [
+    "D2.3"
+   ],
+   "autofills": [],
+   "corrections": [],
+   "vendor_request": [],
+   "children": [],
+   "payable": null
+  },
+  "fields": {
+   "document_type": "invoice",
+   "vendor_name": "Ellora Fasteners Pvt Ltd",
+   "vendor_tax_id": "06EEDCK4843Y1Z9",
+   "invoice_number": "EFP1733",
+   "invoice_date": "2026-12-16",
+   "due_date": null,
+   "payment_terms": "Net 45",
+   "po_number": "PO-50145",
+   "currency": "INR",
+   "billing_period": null,
+   "line_items": [
+    {
+     "item_code": "EFP-TR10",
+     "description": "Threaded rod M10 x 1 m",
+     "quantity": 50.0,
+     "unit_price": 184,
+     "amount": 9200.0
+    },
+    {
+     "item_code": "EFP-WS12",
+     "description": "Flat washer 12 mm (box of 200)",
+     "quantity": 20.0,
+     "unit_price": 413,
+     "amount": 8260.0
+    }
+   ],
+   "extra_charges": [],
+   "subtotal": 17460.0,
+   "tax_rate": 18.0,
+   "tax_amount": 3142.8,
+   "total": 20602.8,
+   "amount_in_words": "Rupees Twenty Thousand Six Hundred Two and Eighty Paise Only",
+   "prices_include_tax": false,
+   "bank": {
+    "account_holder": "R K Enterprises",
+    "account_number": "95234834977836",
+    "ifsc": "SBIN0511729",
+    "swift": "SBININBB",
+    "bank_name": "State Bank of India"
+   }
+  },
+  "truth": {
+   "subtotal": 17460.0,
+   "tax_amount": 3142.8,
+   "total": 20602.8,
+   "vendor_id": "T18",
+   "po_id": "PO-50145",
+   "invoice_number": "EFP1733"
+  },
+  "preconditions": [],
+  "damage": {},
+  "note": "",
+  "extra": {},
+  "original": null
+ },
+ "ok": true,
+ "decision": "HOLD",
+ "reason": "Needs human review: D2.3 Holder 'R K Enterprises' does not match legal name 'Ellora Fasteners Pvt Ltd' (similarity 43).",
+ "kind": "HUMAN_REVIEW",
+ "rules": [
+  {
+   "rule_id": "D2.3",
+   "defence": "D2",
+   "name": "Account holder",
+   "passed": false,
+   "severity": "hold",
+   "message": "Holder 'R K Enterprises' does not match legal name 'Ellora Fasteners Pvt Ltd' (similarity 43).",
+   "evidence": {
+    "holder": "R K Enterprises",
+    "legal": "Ellora Fasteners Pvt Ltd",
+    "score": 42.85714285714286
+   },
+   "weight": 0.4,
+   "na": false
+  }
+ ],
+ "ext": {
+  "document_type": "invoice",
+  "vendor_name": "Ellora Fasteners Pvt Ltd",
+  "vendor_tax_id": "06EEDCK4843Y1Z9",
+  "vendor_address": "91, Sector 63, Faridabad 398939, Haryana",
+  "invoice_number": "EFP1733",
+  "invoice_date": "2026-12-16",
+  "due_date": "2027-01-30",
+  "payment_terms": "Net 45",
+  "po_number": "PO-50145",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "EFP-TR10",
+    "description": "Threaded rod M10 x 1 m",
+    "quantity": 50.0,
+    "unit_price": 184.0,
+    "amount": 9200.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "EFP-WS12",
+    "description": "Flat washer 12 mm (box of 200)",
+    "quantity": 20.0,
+    "unit_price": 413.0,
+    "amount": 8260.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 17460.0,
+  "tax_rate": 18.0,
+  "tax_amount": 3142.8,
+  "tax_breakdown": [
+   {
+    "rate": 18.0,
+    "taxable": 17460.0,
+    "tax": 3142.8
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 20602.8,
+  "amount_in_words": "Rupees Twenty Thousand Six Hundred Two and Eighty Paise Only",
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "R K Enterprises",
+   "account_number": "95234834977836",
+   "ifsc": "SBIN0511729",
+   "swift": "SBININBB",
+   "bank_name": "State Bank of India"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "ext_read": {
+  "document_type": "invoice",
+  "vendor_name": "Ellora Fasteners Pvt Ltd",
+  "vendor_tax_id": "06EEDCK4843Y1Z9",
+  "vendor_address": "91, Sector 63, Faridabad 398939, Haryana",
+  "invoice_number": "EFP1733",
+  "invoice_date": "2026-12-16",
+  "due_date": null,
+  "payment_terms": "Net 45",
+  "po_number": "PO-50145",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "EFP-TR10",
+    "description": "Threaded rod M10 x 1 m",
+    "quantity": 50.0,
+    "unit_price": 184.0,
+    "amount": 9200.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "EFP-WS12",
+    "description": "Flat washer 12 mm (box of 200)",
+    "quantity": 20.0,
+    "unit_price": 413.0,
+    "amount": 8260.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 17460.0,
+  "tax_rate": 18.0,
+  "tax_amount": 3142.8,
+  "tax_breakdown": [
+   {
+    "rate": 18.0,
+    "taxable": 17460.0,
+    "tax": 3142.8
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 20602.8,
+  "amount_in_words": "Rupees Twenty Thousand Six Hundred Two and Eighty Paise Only",
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "R K Enterprises",
+   "account_number": "95234834977836",
+   "ifsc": "SBIN0511729",
+   "swift": "SBININBB",
+   "bank_name": "State Bank of India"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "fills": [
+  {
+   "field": "due_date",
+   "value": "2027-01-30",
+   "source": "terms",
+   "how": "invoice date + 'Net 45'"
+  }
+ ],
+ "corrections": [],
+ "missing": [],
+ "timings": {
+  "intake": 0.9,
+  "read": 21.1,
+  "extract": 19828.9,
+  "verify": 34.7,
+  "match": 8.4,
+  "D0": 1.3,
+  "D1": 6.9,
+  "D2": 2.7,
+  "D3": 1.1,
+  "D4": 1.0,
+  "decide": 0.8,
+  "resolve": 5.9,
+  "total": 19969.3,
+  "complete": 19969.3
+ },
+ "cost_usd": 0.00037420000000000004,
+ "cached": false,
+ "readers": {
+  "text": {
+   "ok": true,
+   "model": "gemini:gemini-3.1-flash-lite",
+   "ms": 9218,
+   "cached": false,
+   "error": null,
+   "tried": [
+    {
+     "model": "groq:openai/gpt-oss-120b",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: groq:openai/gpt-oss-120b rate-limited until 20:09"
+    },
+    {
+     "model": "gemini:gemini-3.1-flash-lite",
+     "ok": true,
+     "ms": 9218,
+     "cached": false,
+     "error": null
+    }
+   ],
+   "engine": null
+  }
+ },
+ "quality": {
+  "kind": "text"
+ },
+ "vendor_id": "T18",
+ "po_id": "PO-50145",
+ "po_source": "invoice",
+ "internal_ref": null,
+ "payable": 20602.8,
+ "children": null,
+ "audit": [
+  {
+   "event": "intake",
+   "data": "{\"filename\": \"test-077-d2-holder-mismatch.pdf\", \"sha256\": \"368a41ec607e37ab2a6b3a3ba6c5cad13bdadfc26c1924a958fc7e9ffe19b5d4\", \"sender\": \"accounts@ellorafasteners.co.in\", \"bytes\": 23634}"
+  },
+  {
+   "event": "decision",
+   "data": "{\"decision\": \"HOLD\", \"reason\": \"Needs human review: D2.3 Holder 'R K Enterprises' does not match legal name 'Ellora Fasteners Pvt Ltd' (similarity 43).\", \"failed\": [\"D2.3\"]}"
+  },
+  {
+   "event": "resolved",
+   "data": "{\"decision\": \"HOLD\", \"payments\": [], \"notifications\": [], \"tasks\": [\"T-00001\"]}"
+  }
+ ],
+ "notifications": [],
+ "tasks": [
+  {
+   "type": "scan_review",
+   "title": "Review EFP1733: Needs human review: D2.3 Holder 'R K Enterprises' does not match legal name 'Ellora Fasteners Pvt Ltd' (similarity 43).",
+   "assignee_role": "ap"
+  }
+ ],
+ "wall_s": 19.97
+}

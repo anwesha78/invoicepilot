@@ -1,0 +1,334 @@
+{
+ "case_id": "test-141-d4-phone-photo",
+ "split": "test",
+ "gt": {
+  "case_id": "test-141-d4-phone-photo",
+  "split": "test",
+  "scenario": "d4-phone-photo",
+  "template": "handwritten",
+  "template_seen": true,
+  "format": "photo",
+  "file": "test-141-d4-phone-photo.jpg",
+  "file_type": "jpg",
+  "currency": "INR",
+  "vendor_id": "T10",
+  "sender_email": "accounts@meghdootvalves.co.in",
+  "defences": [
+   "D4"
+  ],
+  "defects": [],
+  "hard_negative": false,
+  "expected": {
+   "decision": "APPROVED",
+   "doc_type": "invoice",
+   "rule_ids": [
+    "D4.1"
+   ],
+   "autofills": [],
+   "corrections": [],
+   "vendor_request": [],
+   "children": [],
+   "payable": null
+  },
+  "fields": {
+   "document_type": "invoice",
+   "vendor_name": "Meghdoot Valves Private Limited",
+   "vendor_tax_id": "08MJSCU4565C1Z3",
+   "invoice_number": "MVP-1454",
+   "invoice_date": "2026-12-20",
+   "due_date": null,
+   "payment_terms": "Net 45",
+   "po_number": "PO-50271",
+   "currency": "INR",
+   "billing_period": null,
+   "line_items": [
+    {
+     "item_code": "MVP-VLV25",
+     "description": "Stainless ball valve DN25",
+     "quantity": 10.0,
+     "unit_price": 6685,
+     "amount": 66850.0
+    },
+    {
+     "item_code": "MVP-CHK40",
+     "description": "Check valve DN40 PN16",
+     "quantity": 10.0,
+     "unit_price": 9444,
+     "amount": 94440.0
+    }
+   ],
+   "extra_charges": [],
+   "subtotal": 161290.0,
+   "tax_rate": 18.0,
+   "tax_amount": 29032.2,
+   "total": 190322.2,
+   "amount_in_words": "Rupees One Lakh Ninety Thousand Three Hundred Twenty-Two and Twenty Paise Only",
+   "prices_include_tax": false,
+   "bank": {
+    "account_holder": "Meghdoot Valves Private Limited",
+    "account_number": "62691154269214",
+    "ifsc": "HDFC0151397",
+    "swift": "HDFCINBB",
+    "bank_name": "HDFC Bank"
+   }
+  },
+  "truth": {
+   "subtotal": 161290.0,
+   "tax_amount": 29032.2,
+   "total": 190322.2,
+   "vendor_id": "T10",
+   "po_id": "PO-50271",
+   "invoice_number": "MVP-1454"
+  },
+  "preconditions": [],
+  "damage": {},
+  "note": "",
+  "extra": {},
+  "original": null
+ },
+ "ok": true,
+ "decision": "APPROVED",
+ "reason": "All checks passed: duplicates (D1), bank (D2), 3-way match (D3) and data quality (D4). Work completed automatically: D4.1, D4.6.",
+ "kind": "STRAIGHT_THROUGH",
+ "rules": [],
+ "ext": {
+  "document_type": "invoice",
+  "vendor_name": "Meghdoot Valves Private Limited",
+  "vendor_tax_id": "08MJSCU4565C1Z3",
+  "vendor_address": "33, Taratala Industrial Area, Udaipur 360614, Rajasthan",
+  "invoice_number": "MVP-1454",
+  "invoice_date": "2026-12-20",
+  "due_date": "2027-02-03",
+  "payment_terms": "Net 45",
+  "po_number": "PO-50271",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "MVP-VLV25",
+    "description": "Stainless ball valve DN25",
+    "quantity": 10.0,
+    "unit_price": 6685.0,
+    "amount": 66850.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "MVP-CHK40",
+    "description": "Check valve DN40 PN16",
+    "quantity": 10.0,
+    "unit_price": 9444.0,
+    "amount": 94440.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 161290.0,
+  "tax_rate": 18.0,
+  "tax_amount": 29032.2,
+  "tax_breakdown": [
+   {
+    "rate": 18.0,
+    "taxable": 161290.0,
+    "tax": 29032.2
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 190322.2,
+  "amount_in_words": "Rupees One Lakh Ninety Thousand Three Hundred Twenty-Two and Twenty Paise Only",
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Meghdoot Valves Private Limited",
+   "account_number": "62691154269214",
+   "ifsc": "HDFC0151397",
+   "swift": "HDFCINBB",
+   "bank_name": "HDFC Bank"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "ext_read": {
+  "document_type": "invoice",
+  "vendor_name": "Meghdoot Valves Private Limited",
+  "vendor_tax_id": "08MJSCU4565C1Z3",
+  "vendor_address": "33, Taratala Industrial Area, Udaipur 360614, Rajasthan",
+  "invoice_number": "MVP-1454",
+  "invoice_date": "2026-12-20",
+  "due_date": null,
+  "payment_terms": "Net 45",
+  "po_number": "PO-50271",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "MVP-VLV25",
+    "description": "Stainless ball valve DN25",
+    "quantity": 10.0,
+    "unit_price": 6685.0,
+    "amount": 66850.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "MVP-CHK40",
+    "description": "Check valve DN40 PN16",
+    "quantity": 10.0,
+    "unit_price": 9444.0,
+    "amount": 94440.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 161290.0,
+  "tax_rate": 18.0,
+  "tax_amount": 29032.2,
+  "tax_breakdown": [
+   {
+    "rate": 18.0,
+    "taxable": 161290.0,
+    "tax": 29032.2
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 190322.2,
+  "amount_in_words": "Rupees One Lakh Ninety Thousand Three Hundred Twenty-Two and Twenty Paise Only",
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Meghdoot Valves Private Limited",
+   "account_number": "62691154269214",
+   "ifsc": "HDFC0151397",
+   "swift": "HDFCINBB",
+   "bank_name": "HDFC Bank"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "fills": [
+  {
+   "field": "due_date",
+   "value": "2027-02-03",
+   "source": "terms",
+   "how": "invoice date + 'Net 45'"
+  }
+ ],
+ "corrections": [],
+ "missing": [],
+ "timings": {
+  "intake": 0.8,
+  "read": 9612.3,
+  "extract": 14898.9,
+  "verify": 34.0,
+  "match": 8.1,
+  "D0": 1.2,
+  "D1": 5.7,
+  "D2": 5.9,
+  "D3": 1.7,
+  "D4": 1.1,
+  "decide": 1.0,
+  "resolve": 11.6,
+  "total": 24643.9,
+  "complete": 24643.9
+ },
+ "cost_usd": 0.0007809000000000002,
+ "cached": false,
+ "readers": {
+  "ocr": {
+   "ok": true,
+   "model": "gemini:gemini-3.1-flash-lite",
+   "ms": 2346,
+   "cached": false,
+   "error": null,
+   "tried": [
+    {
+     "model": "groq:openai/gpt-oss-120b",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: groq:openai/gpt-oss-120b rate-limited until 20:09"
+    },
+    {
+     "model": "gemini:gemini-3.1-flash-lite",
+     "ok": true,
+     "ms": 2346,
+     "cached": false,
+     "error": null
+    }
+   ],
+   "engine": "doctr"
+  },
+  "vision": {
+   "ok": true,
+   "model": "gemini:gemini-3.1-flash-lite",
+   "ms": 8908,
+   "cached": false,
+   "error": null,
+   "tried": [
+    {
+     "model": "gemini:gemini-3.5-flash",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: gemini:gemini-3.5-flash rate-limited until 20:29"
+    },
+    {
+     "model": "gemini:gemini-3.1-flash-lite",
+     "ok": true,
+     "ms": 8908,
+     "cached": false,
+     "error": null
+    }
+   ],
+   "engine": null
+  }
+ },
+ "quality": {
+  "kind": "scan",
+  "rotation": 0,
+  "skew": 0.0,
+  "perspective": true,
+  "blur": 155.0,
+  "usable": true,
+  "pages": 1,
+  "ocr_engine": "doctr",
+  "ocr_conf": 0.994
+ },
+ "vendor_id": "T10",
+ "po_id": "PO-50271",
+ "po_source": "invoice",
+ "internal_ref": null,
+ "payable": 190322.2,
+ "children": null,
+ "audit": [
+  {
+   "event": "intake",
+   "data": "{\"filename\": \"test-141-d4-phone-photo.jpg\", \"sha256\": \"b15af1da73ae8750cdae709472a74d93c2e548e6fd6d024a841e6aa0d32abbd0\", \"sender\": \"accounts@meghdootvalves.co.in\", \"bytes\": 185111}"
+  },
+  {
+   "event": "decision",
+   "data": "{\"decision\": \"APPROVED\", \"reason\": \"All checks passed: duplicates (D1), bank (D2), 3-way match (D3) and data quality (D4). Work completed automatically: D4.1, D4.6.\", \"failed\": []}"
+  },
+  {
+   "event": "resolved",
+   "data": "{\"decision\": \"APPROVED\", \"payments\": [\"PAY-00001\"], \"notifications\": [], \"tasks\": []}"
+  }
+ ],
+ "notifications": [],
+ "tasks": [],
+ "wall_s": 24.65
+}

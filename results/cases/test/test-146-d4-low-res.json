@@ -1,0 +1,384 @@
+{
+ "case_id": "test-146-d4-low-res",
+ "split": "test",
+ "gt": {
+  "case_id": "test-146-d4-low-res",
+  "split": "test",
+  "scenario": "d4-low-res",
+  "template": "corporate",
+  "template_seen": true,
+  "format": "scan150",
+  "file": "test-146-d4-low-res.jpg",
+  "file_type": "jpg",
+  "currency": "INR",
+  "vendor_id": "T06",
+  "sender_email": "accounts@ajantaofficesuppliesin.in",
+  "defences": [
+   "D4"
+  ],
+  "defects": [],
+  "hard_negative": false,
+  "expected": {
+   "decision": "APPROVED",
+   "doc_type": "invoice",
+   "rule_ids": [],
+   "autofills": [],
+   "corrections": [],
+   "vendor_request": [],
+   "children": [],
+   "payable": null
+  },
+  "fields": {
+   "document_type": "invoice",
+   "vendor_name": "Ajanta Office Supplies Industries",
+   "vendor_tax_id": "29AJCCY3585F1ZF",
+   "invoice_number": "AOS/26-27/1811",
+   "invoice_date": "2026-12-19",
+   "due_date": null,
+   "payment_terms": "Net 30",
+   "po_number": "PO-50280",
+   "currency": "INR",
+   "billing_period": null,
+   "line_items": [
+    {
+     "item_code": "AOS-WBM4",
+     "description": "Whiteboard marker set of 4",
+     "quantity": 100.0,
+     "unit_price": 190,
+     "amount": 19000.0
+    },
+    {
+     "item_code": "AOS-PNBL",
+     "description": "Ball pen blue (box of 50)",
+     "quantity": 40.0,
+     "unit_price": 353,
+     "amount": 14120.0
+    },
+    {
+     "item_code": "AOS-A475",
+     "description": "A4 copier paper 75 gsm (ream)",
+     "quantity": 120.0,
+     "unit_price": 266,
+     "amount": 31920.0
+    }
+   ],
+   "extra_charges": [],
+   "subtotal": 65040.0,
+   "tax_rate": 5.0,
+   "tax_amount": 3252.0,
+   "total": 68292.0,
+   "amount_in_words": "Rupees Sixty-Eight Thousand Two Hundred Ninety-Two Only",
+   "prices_include_tax": false,
+   "bank": {
+    "account_holder": "Ajanta Office Supplies Industries",
+    "account_number": "85055133256662",
+    "ifsc": "UTIB0393618",
+    "swift": "AXISINBB",
+    "bank_name": "Axis Bank"
+   }
+  },
+  "truth": {
+   "subtotal": 65040.0,
+   "tax_amount": 3252.0,
+   "total": 68292.0,
+   "vendor_id": "T06",
+   "po_id": "PO-50280",
+   "invoice_number": "AOS/26-27/1811"
+  },
+  "preconditions": [],
+  "damage": {},
+  "note": "",
+  "extra": {},
+  "original": null
+ },
+ "ok": true,
+ "decision": "APPROVED",
+ "reason": "All checks passed: duplicates (D1), bank (D2), 3-way match (D3) and data quality (D4). Work completed automatically: D4.1, D4.6. Signals noted (not blocking): D2.6 amount z-score 7.0 vs vendor history.",
+ "kind": "STRAIGHT_THROUGH",
+ "rules": [
+  {
+   "rule_id": "D2.6",
+   "defence": "D2",
+   "name": "Behaviour",
+   "passed": false,
+   "severity": "signal",
+   "message": "amount z-score 7.0 vs vendor history.",
+   "evidence": {
+    "z_score": 7.04,
+    "history": 7,
+    "signals": [
+     "amount z-score 7.0 vs vendor history"
+    ],
+    "verified_change": false
+   },
+   "weight": 0.15,
+   "na": false
+  }
+ ],
+ "ext": {
+  "document_type": "invoice",
+  "vendor_name": "Ajanta Office Supplies Industries",
+  "vendor_tax_id": "29AJCCY3585F1ZF",
+  "vendor_address": "228, Pithampur Sector 3, Mysuru 444327, Karnataka",
+  "invoice_number": "AOS/26-27/1811",
+  "invoice_date": "2026-12-19",
+  "due_date": "2027-01-18",
+  "payment_terms": "Net 30",
+  "po_number": "PO-50280",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "AOS-WBM4",
+    "description": "Whiteboard marker set of 4",
+    "quantity": 100.0,
+    "unit_price": 190.0,
+    "amount": 19000.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "AOS-PNBL",
+    "description": "Ball pen blue (box of 50)",
+    "quantity": 40.0,
+    "unit_price": 353.0,
+    "amount": 14120.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "AOS-A475",
+    "description": "A4 copier paper 75 gsm (ream)",
+    "quantity": 120.0,
+    "unit_price": 266.0,
+    "amount": 31920.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 65040.0,
+  "tax_rate": null,
+  "tax_amount": 3252.0,
+  "tax_breakdown": [
+   {
+    "rate": 2.5,
+    "taxable": null,
+    "tax": 1626.0
+   },
+   {
+    "rate": 2.5,
+    "taxable": null,
+    "tax": 1626.0
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 68292.0,
+  "amount_in_words": "Rupees Sixty-Eight Thousand Two Hundred Ninety-Two Only",
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Ajanta Office Supplies Industries",
+   "account_number": "85055133256662",
+   "ifsc": "UTIB0393618",
+   "swift": "AXISINBB",
+   "bank_name": "Axis Bank"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "ext_read": {
+  "document_type": "invoice",
+  "vendor_name": "Ajanta Office Supplies Industries",
+  "vendor_tax_id": "29AJCCY3585F1ZF",
+  "vendor_address": "228, Pithampur Sector 3, Mysuru 444327, Karnataka",
+  "invoice_number": "AOS/26-27/1811",
+  "invoice_date": "2026-12-19",
+  "due_date": null,
+  "payment_terms": "Net 30",
+  "po_number": "PO-50280",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "AOS-WBM4",
+    "description": "Whiteboard marker set of 4",
+    "quantity": 100.0,
+    "unit_price": 190.0,
+    "amount": 19000.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "AOS-PNBL",
+    "description": "Ball pen blue (box of 50)",
+    "quantity": 40.0,
+    "unit_price": 353.0,
+    "amount": 14120.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "AOS-A475",
+    "description": "A4 copier paper 75 gsm (ream)",
+    "quantity": 120.0,
+    "unit_price": 266.0,
+    "amount": 31920.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 65040.0,
+  "tax_rate": null,
+  "tax_amount": 3252.0,
+  "tax_breakdown": [
+   {
+    "rate": 2.5,
+    "taxable": null,
+    "tax": 1626.0
+   },
+   {
+    "rate": 2.5,
+    "taxable": null,
+    "tax": 1626.0
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 68292.0,
+  "amount_in_words": "Rupees Sixty-Eight Thousand Two Hundred Ninety-Two Only",
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Ajanta Office Supplies Industries",
+   "account_number": "85055133256662",
+   "ifsc": "UTIB0393618",
+   "swift": "AXISINBB",
+   "bank_name": "Axis Bank"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "fills": [
+  {
+   "field": "due_date",
+   "value": "2027-01-18",
+   "source": "terms",
+   "how": "invoice date + 'Net 30'"
+  }
+ ],
+ "corrections": [],
+ "missing": [],
+ "timings": {
+  "intake": 0.8,
+  "read": 6140.4,
+  "extract": 10791.5,
+  "verify": 14.5,
+  "match": 7.8,
+  "D0": 1.4,
+  "D1": 6.2,
+  "D2": 2.4,
+  "D3": 1.1,
+  "D4": 1.0,
+  "decide": 0.9,
+  "resolve": 27.3,
+  "total": 17052.3,
+  "complete": 17052.3
+ },
+ "cost_usd": 0.0008914000000000001,
+ "cached": false,
+ "readers": {
+  "ocr": {
+   "ok": true,
+   "model": "gemini:gemini-3.1-flash-lite",
+   "ms": 3032,
+   "cached": false,
+   "error": null,
+   "tried": [
+    {
+     "model": "groq:openai/gpt-oss-120b",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: groq:openai/gpt-oss-120b rate-limited until 20:09"
+    },
+    {
+     "model": "gemini:gemini-3.1-flash-lite",
+     "ok": true,
+     "ms": 3032,
+     "cached": false,
+     "error": null
+    }
+   ],
+   "engine": "doctr"
+  },
+  "vision": {
+   "ok": true,
+   "model": "gemini:gemini-3.1-flash-lite",
+   "ms": 4283,
+   "cached": false,
+   "error": null,
+   "tried": [
+    {
+     "model": "gemini:gemini-3.5-flash",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: gemini:gemini-3.5-flash rate-limited until 20:29"
+    },
+    {
+     "model": "gemini:gemini-3.1-flash-lite",
+     "ok": true,
+     "ms": 4283,
+     "cached": false,
+     "error": null
+    }
+   ],
+   "engine": null
+  }
+ },
+ "quality": {
+  "kind": "scan",
+  "rotation": 0,
+  "skew": -0.7,
+  "perspective": false,
+  "blur": 416.6,
+  "usable": true,
+  "pages": 1,
+  "ocr_engine": "doctr",
+  "ocr_conf": 0.997
+ },
+ "vendor_id": "T06",
+ "po_id": "PO-50280",
+ "po_source": "invoice",
+ "internal_ref": null,
+ "payable": 68292.0,
+ "children": null,
+ "audit": [
+  {
+   "event": "intake",
+   "data": "{\"filename\": \"test-146-d4-low-res.jpg\", \"sha256\": \"0f1bbd8c8417ed2d917965bb4ca4d62cfca0b279eef81a5e0339cdbde3331955\", \"sender\": \"accounts@ajantaofficesuppliesin.in\", \"bytes\": 108704}"
+  },
+  {
+   "event": "decision",
+   "data": "{\"decision\": \"APPROVED\", \"reason\": \"All checks passed: duplicates (D1), bank (D2), 3-way match (D3) and data quality (D4). Work completed automatically: D4.1, D4.6. Signals noted (not blocking): D2.6 amount z-score 7.0 vs vendor history.\", \"failed\": [\"D2.6\"]}"
+  },
+  {
+   "event": "resolved",
+   "data": "{\"decision\": \"APPROVED\", \"payments\": [\"PAY-00001\"], \"notifications\": [], \"tasks\": []}"
+  }
+ ],
+ "notifications": [],
+ "tasks": [],
+ "wall_s": 17.06
+}
