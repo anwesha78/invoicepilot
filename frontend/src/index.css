@@ -1,1 +1,7 @@
 @import "tailwindcss";
+
+/* Tailwind v4 defaults borders to currentColor; restore a light hairline everywhere */
+@layer base {
+  *, ::after, ::before, ::backdrop, ::file-selector-button { border-color: var(--color-slate-200, #e2e8f0); }
+  :focus-visible { outline: 2px solid #0f172a; outline-offset: 2px; }
+}

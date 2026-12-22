@@ -21,6 +21,7 @@ from .db import DB
 
 app = FastAPI(title="InvoicePilot", version="1.0")
 DEMO_TODAY = date(2026, 12, 21)        # the synthetic world's "today" (POs, GRNs, payment history are dated around it)
+_started: set = set()
 _live: dict[str, list[queue.Queue]] = {}
 _lock = threading.Lock()
 
@@ -50,6 +51,7 @@ def _start(data: bytes, filename: str, sender: str | None, demo_case: str | None
     run_id = pipeline.new_run_id(d)
     with _lock:
         _live.setdefault(run_id, [])
+        _started.add(run_id)
 
     def cb(ev):
         _publish(ev.get("run_id", run_id), ev)
@@ -179,6 +181,8 @@ def run_detail(run_id: str):
     d = db()
     r = d.q1("SELECT * FROM runs WHERE run_id=?", (run_id,))
     if not r:
+        if run_id in _started:          # started a moment ago; the worker has not written its row yet
+            return dict(run_id=run_id, status="queued")
         raise HTTPException(404)
     r["result"] = _j(r["result"])
     r["timings"] = _j(r["timings"])
@@ -274,7 +278,11 @@ def impact():
 @app.get("/api/metrics")
 def metrics():
     p = config.RESULTS / "metrics.json"
-    return json.loads(p.read_text()) if p.exists() else {}
+    out = dict(splits=json.loads(p.read_text()) if p.exists() else {})
+    for k in ("readers", "fatura"):        # Table 6 (reader benchmark) and Table 5c (FATURA), once they have run
+        q = config.RESULTS / f"{k}.json"
+        out[k] = json.loads(q.read_text()) if q.exists() else None
+    return out
 
 
 @app.get("/api/metrics/report", response_class=HTMLResponse)
@@ -329,6 +337,7 @@ def _start_with_overrides(data, filename, sender, overrides: dict, parent: str) 
     d.x("UPDATE payments SET status='void' WHERE run_id=?", (parent,))
     run_id = pipeline.new_run_id(d)
     _live.setdefault(run_id, [])
+    _started.add(run_id)
 
     def work():
         try:

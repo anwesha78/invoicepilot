@@ -4,24 +4,24 @@ import workerUrl from 'pdfjs-dist/build/pdf.worker.min.mjs?url'
 
 pdfjs.GlobalWorkerOptions.workerSrc = workerUrl
 
-// Renders every page; `highlight` = {page, bbox:[x0,y0,x1,y1] normalised 0..1, label}. Scrolls the highlighted box into view.
-export default function PdfView({ url, highlight }) {
+// Renders every page; `highlight` = {page (1-based, as the backend's provenance), bbox:[x0,y0,x1,y1] normalised 0..1, label}.
+export default function PdfView({ url, highlight, waiting }) {
   const [doc, setDoc] = useState(null)
   const [err, setErr] = useState(null)
   useEffect(() => {
     setDoc(null); setErr(null)
     if (!url) return
     const t = pdfjs.getDocument(url)
-    t.promise.then(setDoc).catch((e) => setErr(String(e.message || e)))
+    t.promise.then(setDoc).catch((e) => { if (e?.name !== 'AbortException') setErr(String(e.message || e)) })
     return () => t.destroy()
   }, [url])
-  if (!url) return <div className="p-6 text-sm text-slate-400">No document yet.</div>
-  if (err) return <div className="p-6 text-sm text-slate-500">Preview unavailable ({err}).</div>
-  if (!doc) return <div className="p-6 text-sm text-slate-400">Loading PDF…</div>
+  if (!url) return <div className="p-6 text-sm text-slate-500">{waiting ? 'The document preview appears once the file has been read.' : 'No document to preview.'}</div>
+  if (err) return <div role="alert" className="p-6 text-sm text-slate-600">Preview unavailable: {err.includes('404') || err.includes('Missing') ? 'this file could not be rendered (corrupt, password-protected or not a PDF).' : err}</div>
+  if (!doc) return <div role="status" className="p-6 text-sm text-slate-500">Loading the document…</div>
   return (
     <div className="space-y-3">
       {Array.from({ length: doc.numPages }, (_, i) => (
-        <Page key={i} doc={doc} n={i + 1} hl={highlight && highlight.page === i ? highlight : null} />
+        <Page key={i} doc={doc} n={i + 1} hl={highlight && highlight.page === i + 1 ? highlight : null} />
       ))}
     </div>
   )
@@ -33,7 +33,9 @@ function Page({ doc, n, hl }) {
   const [size, setSize] = useState(null)
   useEffect(() => {
     let task
+    let live = true
     doc.getPage(n).then((p) => {
+      if (!live) return
       const width = canvas.current?.parentElement?.clientWidth || 600
       const v0 = p.getViewport({ scale: 1 })
       const vp = p.getViewport({ scale: (width / v0.width) * (window.devicePixelRatio || 1) })
@@ -42,14 +44,15 @@ function Page({ doc, n, hl }) {
       c.width = vp.width; c.height = vp.height
       c.style.width = '100%'
       task = p.render({ canvasContext: c.getContext('2d'), viewport: vp })
+      task.promise.catch(() => {})       // cancelled renders reject; not an error
       setSize({ w: vp.width, h: vp.height })
     })
-    return () => task && task.cancel()
+    return () => { live = false; if (task) task.cancel() }
   }, [doc, n])
   useEffect(() => { if (hl && box.current) box.current.scrollIntoView({ behavior: 'smooth', block: 'center' }) }, [hl])
   return (
     <div className="relative rounded border border-slate-200 bg-white shadow-sm">
-      <canvas ref={canvas} />
+      <canvas ref={canvas} role="img" aria-label={`Page ${n} of the invoice`} />
       {hl && hl.bbox && size && (
         <div ref={box} className="pointer-events-none absolute rounded-sm border-2 border-fuchsia-600 bg-fuchsia-400/20"
           style={{ left: `${hl.bbox[0] * 100 - 0.4}%`, top: `${hl.bbox[1] * 100 - 0.4}%`,
