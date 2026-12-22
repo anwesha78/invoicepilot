@@ -7,6 +7,7 @@ or prints the token itself.
   .venv/bin/hf auth login                       # paste the HF token in YOUR terminal
   .venv/bin/python scripts/deploy_hf.py --space <hf-username>/invoicepilot
   .venv/bin/python scripts/deploy_hf.py --space <hf-username>/invoicepilot --secrets-from-env   # optional, see below
+  .venv/bin/python scripts/deploy_hf.py --space <hf-username>/invoicepilot --public             # at submission
 
 --secrets-from-env copies the email/LLM keys from .env into the Space's encrypted secrets via the Hub API (nothing is
 printed). Without it, add them in the Space settings page by hand.
@@ -58,13 +59,16 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--space", required=True, help="<hf-username>/<space-name>")
     ap.add_argument("--secrets-from-env", action="store_true")
+    ap.add_argument("--public", action="store_true", help="make the Space public (default: private until submission)")
     ap.add_argument("--public-url", help="defaults to https://<user>-<space>.hf.space")
     a = ap.parse_args()
     from huggingface_hub import HfApi
     api = HfApi()
     who = api.whoami()["name"]                      # fails clearly if `hf auth login` was not run
     print(f"logged in to Hugging Face as {who}")
-    api.create_repo(a.space, repo_type="space", space_sdk="docker", exist_ok=True, private=False)
+    api.create_repo(a.space, repo_type="space", space_sdk="docker", exist_ok=True, private=not a.public)
+    if a.public:
+        api.update_repo_settings(a.space, repo_type="space", private=False)
     user, name = a.space.split("/")
     url = a.public_url or f"https://{user.lower()}-{name.lower().replace('_', '-')}.hf.space"
     api.add_space_variable(a.space, "PUBLIC_BASE_URL", url)
