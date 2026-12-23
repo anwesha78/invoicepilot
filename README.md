@@ -140,6 +140,11 @@ the final code, and errors found on test are written up in the error analysis ra
 
 ### Dataset changelog
 
+**Pre-registration (2026-12-24), written before test v3 exists or any v3 fix is made: Test v3 is the final evaluation. No fixes will
+be made after it; its results are reported as-is.** It is added because test v2 showed two more false approvals (an invalid tax ID
+whose bad check character is an OCR look-alike, and a crop that cut off the amounts); those defect types are added to dev and fixed
+there, and v3 is generated and frozen before any fix runs on it.
+
 **Dev extension and test v2 (2026-12-23).** The test-v1 error analysis found four defect types that dev did not contain (handwritten
 correction of the total, stain over the invoice number, stated tax rate different from the applied rate, typo PO with a second
 identical PO). That is why tuning never saw them. **These defect types were added to dev after the v1 error analysis** (16 dev

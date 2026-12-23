@@ -1,5 +1,9 @@
 ## Dataset changelog
 
+### Pre-registration — 2026-12-24 (written before test v3 was generated)
+
+**Test v3 is the final evaluation. No fixes will be made after it; its results are reported as-is.**
+
 ### Dev extension — 2026-12-23: 16 dev cases added after the test-v1 error analysis
 
 The test-v1 error analysis found four defect types that dev did not contain at all (dev's damage cases were only blur and fade),
