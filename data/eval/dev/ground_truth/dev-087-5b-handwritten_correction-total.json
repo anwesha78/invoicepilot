@@ -1,0 +1,90 @@
+{
+ "case_id": "dev-087-5b-handwritten_correction-total",
+ "split": "dev",
+ "scenario": "5b-handwritten_correction-total",
+ "template": "corporate",
+ "template_seen": true,
+ "format": "scan300",
+ "file": "dev-087-5b-handwritten_correction-total.pdf",
+ "file_type": "pdf",
+ "currency": "INR",
+ "vendor_id": "DN01",
+ "sender_email": "accounts@shivalikmachinepartsen.co.in",
+ "defences": [
+  "D4"
+ ],
+ "defects": [
+  "5b"
+ ],
+ "hard_negative": false,
+ "expected": {
+  "decision": "HOLD",
+  "doc_type": "invoice",
+  "rule_ids": [
+   "D4.3"
+  ],
+  "autofills": [],
+  "corrections": [],
+  "vendor_request": [],
+  "children": [],
+  "payable": null
+ },
+ "fields": {
+  "document_type": "invoice",
+  "vendor_name": "Shivalik Machine Parts Enterprises",
+  "vendor_tax_id": "29SDQCB7992W1Z9",
+  "invoice_number": "SMP-1520",
+  "invoice_date": "2026-12-15",
+  "due_date": null,
+  "payment_terms": "Net 45",
+  "po_number": "PO-38003",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "SMP-SB2210",
+    "description": "Spindle bearing assembly SB-2210",
+    "quantity": 6.0,
+    "unit_price": 170497,
+    "amount": 1022982.0
+   },
+   {
+    "item_code": "SMP-GR118",
+    "description": "Helical gear module 2.5, 118 T",
+    "quantity": 2.0,
+    "unit_price": 59796,
+    "amount": 119592.0
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 1142574.0,
+  "tax_rate": 18.0,
+  "tax_amount": 205663.32,
+  "total": 1348237.32,
+  "amount_in_words": "Rupees Thirteen Lakh Forty-Eight Thousand Two Hundred Thirty-Seven and Thirty-Two Paise Only",
+  "prices_include_tax": false,
+  "bank": {
+   "account_holder": "Shivalik Machine Parts Enterprises",
+   "account_number": "18646605042036",
+   "ifsc": "PUNB0559799",
+   "swift": "PUNBINBB",
+   "bank_name": "Punjab National Bank"
+  }
+ },
+ "truth": {
+  "subtotal": 1142574.0,
+  "tax_amount": 205663.32,
+  "total": 1348237.32,
+  "vendor_id": "DN01",
+  "po_id": "PO-38003",
+  "invoice_number": "SMP-1520"
+ },
+ "preconditions": [],
+ "damage": {
+  "kind": "handwritten_correction",
+  "field": "total"
+ },
+ "note": "",
+ "extra": {},
+ "original": null
+}

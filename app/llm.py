@@ -146,14 +146,37 @@ def _key(model: str, kind: str, payload: bytes) -> str:
 
 
 _clients: dict = {}
+_client_lock = threading.Lock()
+# Hard cap on ONE model call, all retries included (instructor validation retries + SDK retries): after this the call is abandoned and
+# the fallback chain moves to the next model. Set 2026-12-23 (after test v1); test v1 ran with no total cap (45 s per request, retries on top).
+CALL_BUDGET_S = float(os.getenv("LLM_CALL_BUDGET_S", "60"))
+from concurrent.futures import ThreadPoolExecutor, TimeoutError as _FutTimeout  # noqa: E402
+_pool = ThreadPoolExecutor(max_workers=8, thread_name_prefix="llm")
+
+
+def warm_clients():
+    """Build the provider clients once (imports + TLS setup take ~0.9 s on the first call of a cold process); called at server start."""
+    for prov, keyv in (("groq", config.GROQ_API_KEY), ("gemini", config.GEMINI_API_KEY)):
+        if keyv:
+            try:
+                _client(prov)
+            except Exception:  # noqa: BLE001 - warming is best effort
+                pass
 
 
 def _client(provider: str):
     if provider in _clients:
         return _clients[provider]
+    with _client_lock:
+        if provider not in _clients:
+            _clients[provider] = _make_client(provider)
+    return _clients[provider]
+
+
+def _make_client(provider: str):
     if provider == "groq":
         from groq import Groq
-        c = instructor.from_groq(Groq(api_key=config.GROQ_API_KEY, max_retries=1, timeout=45), mode=instructor.Mode.JSON)
+        c = instructor.from_groq(Groq(api_key=config.GROQ_API_KEY, max_retries=1, timeout=min(45, CALL_BUDGET_S)), mode=instructor.Mode.JSON)
     elif provider == "gemini":
         from google import genai
         from google.genai import types
@@ -163,7 +186,6 @@ def _client(provider: str):
                                   mode=instructor.Mode.GENAI_STRUCTURED_OUTPUTS)
     else:
         raise ValueError(provider)
-    _clients[provider] = c
     return c
 
 
@@ -191,7 +213,13 @@ def _call(spec: str, messages: list, kind: str, payload: bytes) -> LLMResult:
                 kwargs["reasoning_effort"] = "low"
         else:
             kwargs.update(model=model, generation_config={"temperature": 0})
-        obj, raw = _client(provider).chat.completions.create_with_completion(**kwargs)
+        fut = _pool.submit(_client(provider).chat.completions.create_with_completion, **kwargs)
+        try:
+            obj, raw = fut.result(timeout=max(1.0, CALL_BUDGET_S - (time.perf_counter() - t)))
+        except _FutTimeout:
+            fut.cancel()
+            return LLMResult(None, spec, (time.perf_counter() - t) * 1000, False,
+                             error=f"Timeout: no valid answer within {CALL_BUDGET_S:.0f} s (all retries included)")
         obj = InvoiceExtraction.model_validate(obj.model_dump())  # strict re-validation
     except Exception as e:  # network / validation failure -> caller treats as reader failure (never as approval)
         if is_quota_error(str(e)):

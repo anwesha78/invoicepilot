@@ -27,6 +27,13 @@ _live: dict[str, list[queue.Queue]] = {}
 _lock = threading.Lock()
 
 
+@app.on_event("startup")
+def _warm():
+    """Warm the LLM clients in the background so the first live run does not pay ~0.9 s of imports and TLS setup."""
+    from . import llm
+    threading.Thread(target=llm.warm_clients, daemon=True, name="llm-warm").start()
+
+
 def db() -> DB:
     if not config.DEMO_DB.exists():
         resolve.reset_demo()

@@ -87,6 +87,22 @@ def check(ctx: Ctx, inv: dict) -> list[RuleResult]:
         res.append(P("D4.6", D, "Fill / correct", "; ".join(parts) + ".", dict(fills=fills, corrections=corr, acted=True)))
     else:
         res.append(P("D4.6", D, "Fill / correct", "Nothing missing; nothing corrected.", na=True))
+    # 8 unexplained amounts on the page
+    un = inv.get("page_amounts") or []
+    if un:
+        res.append(F("D4.8", D, "Amounts on the page", "hold",
+                     f"{len(un)} amount(s) on the page not accounted for by the reading: " + ", ".join(u["text"] for u in un[:4]) +
+                     ". It may be a handwritten correction or a charge the reader missed; a person checks.", dict(amounts=un[:8])))
+    else:
+        res.append(P("D4.8", D, "Amounts on the page", "Every amount on the page is accounted for by the extracted values."))
+    # 9 marks over fields that nothing independent can confirm
+    mk = {k: v for k, v in (inv.get("field_marks") or {}).items() if v.get("marked")}
+    if mk:
+        res.append(F("D4.9", D, "Marks over fields", "hold",
+                     "A stain or ink mark covers the " + " and ".join(k.replace("_", " ") for k in mk) +
+                     "; nothing independent can confirm it, so the vendor is asked to confirm.", dict(fields=mk)))
+    else:
+        res.append(P("D4.9", D, "Marks over fields", "No stain or ink over the invoice number or date.", dict(scored=list((inv.get("field_marks") or {}).keys()))))
     # 7 PO finder
     if ext.get("document_type") == "credit_note":
         res.append(P("D4.7", D, "PO", "Credit note; PO not required.", na=True))

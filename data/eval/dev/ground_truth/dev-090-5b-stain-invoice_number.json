@@ -1,0 +1,112 @@
+{
+ "case_id": "dev-090-5b-stain-invoice_number",
+ "split": "dev",
+ "scenario": "5b-stain-invoice_number",
+ "template": "gst_bilingual",
+ "template_seen": true,
+ "format": "scan300",
+ "file": "dev-090-5b-stain-invoice_number.pdf",
+ "file_type": "pdf",
+ "currency": "INR",
+ "vendor_id": "DN04",
+ "sender_email": "accounts@gomtielectricals.co.in",
+ "defences": [
+  "D4"
+ ],
+ "defects": [
+  "5b"
+ ],
+ "hard_negative": false,
+ "expected": {
+  "decision": "HOLD",
+  "doc_type": "invoice",
+  "rule_ids": [
+   "D4.6"
+  ],
+  "autofills": [],
+  "corrections": [],
+  "vendor_request": [
+   "invoice_number"
+  ],
+  "children": [],
+  "payable": null
+ },
+ "fields": {
+  "document_type": "invoice",
+  "vendor_name": "Gomti Electricals Pvt Ltd",
+  "vendor_tax_id": "27GRSCR1798N1Z4",
+  "invoice_number": "1604",
+  "invoice_date": "2026-12-19",
+  "due_date": null,
+  "payment_terms": "Net 15",
+  "po_number": "PO-38009",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "GEP-RCD63",
+    "description": "RCCB 63A 4-pole 30 mA",
+    "quantity": 20.0,
+    "unit_price": 3821,
+    "amount": 76420.0
+   },
+   {
+    "item_code": "GEP-LED40",
+    "description": "LED panel light 40W 2x2",
+    "quantity": 8.0,
+    "unit_price": 1180,
+    "amount": 9440.0
+   },
+   {
+    "item_code": "GEP-MCB32",
+    "description": "MCB 32A 3-pole C-curve",
+    "quantity": 10.0,
+    "unit_price": 1878,
+    "amount": 18780.0
+   },
+   {
+    "item_code": "GEP-CBL4",
+    "description": "Armoured cable 4 sq mm 4-core (per m)",
+    "quantity": 50.0,
+    "unit_price": 371,
+    "amount": 18550.0
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 123190.0,
+  "tax_rate": 18.0,
+  "tax_amount": 22174.2,
+  "total": 145364.2,
+  "amount_in_words": "Rupees One Lakh Forty-Five Thousand Three Hundred Sixty-Four and Twenty Paise Only",
+  "prices_include_tax": false,
+  "bank": {
+   "account_holder": "Gomti Electricals Pvt Ltd",
+   "account_number": "31034172521353",
+   "ifsc": "ICIC0138255",
+   "swift": "ICICINBB",
+   "bank_name": "ICICI Bank"
+  }
+ },
+ "truth": {
+  "subtotal": 123190.0,
+  "tax_amount": 22174.2,
+  "total": 145364.2,
+  "vendor_id": "DN04",
+  "po_id": "PO-38009",
+  "invoice_number": "1604"
+ },
+ "preconditions": [],
+ "damage": {
+  "kind": "stain",
+  "field": "invoice_number",
+  "box_px": [
+   1871,
+   553,
+   1953,
+   602
+  ]
+ },
+ "note": "",
+ "extra": {},
+ "original": null
+}

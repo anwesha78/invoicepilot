@@ -22,7 +22,9 @@ from . import config, llm
 from .corrections import (correct_date, correct_po, due_from_terms, fix_lookalikes, fix_tax_id, labelled_invoice_no, vendor_name_correction)
 from .db import DB
 from .decide import decide
+from . import marks as page_marks
 from .grounding import PageIndex, ground_all
+from .verify import prove_quantities
 from .hashing import phash_gray
 from .match import build_ctx, grn_received, match_line, po_rows, runtime_billed
 from .normalize import fingerprint, levenshtein, money, norm_account, norm_id, norm_invoice_no, sha256_bytes
@@ -32,8 +34,9 @@ from .readers.text import has_text_layer, layout_text, pdf_words
 from .rules import d0_intake, d1_duplicates, d2_bank, d3_match, d4_messy
 from .verify import arithmetic, failing_fields, merge_readers, rebuild_missing, resolve_amount_disagreements
 
-TEXT_FALLBACKS = [config.TEXT_LLM, "gemini:gemini-3.1-flash-lite", "gemini:gemini-3.5-flash-lite", "groq:openai/gpt-oss-20b", "groq:qwen/qwen3.8-27b"]
-VISION_FALLBACKS = [config.VISION_LLM, "gemini:gemini-3.5-flash", "gemini:gemini-3.1-flash-lite", "gemini:gemini-3.5-flash-lite", "groq:qwen/qwen3.8-27b"]
+# Order changed 2026-12-23 after test v1 completed: gemini-3.5-flash-lite now ahead of gemini-3.1-flash-lite (test v1 ran with 3.1 first).
+TEXT_FALLBACKS = [config.TEXT_LLM, "gemini:gemini-3.5-flash-lite", "gemini:gemini-3.1-flash-lite", "groq:openai/gpt-oss-20b", "groq:qwen/qwen3.8-27b"]
+VISION_FALLBACKS = [config.VISION_LLM, "gemini:gemini-3.5-flash", "gemini:gemini-3.5-flash-lite", "gemini:gemini-3.1-flash-lite", "groq:qwen/qwen3.8-27b"]
 
 
 @dataclass
@@ -239,7 +242,7 @@ def read_document(data: bytes, filename: str, opts: Options) -> dict:
         return out
     t = time.perf_counter()
     for i, im in enumerate(fixed, 1):
-        words, _ = OCR.ocr(im, engine)
+        words, _ = OCR.ocr(_ocr_input(im), engine)
         out["pages"].append(dict(page=i, width=im.shape[1], height=im.shape[0], words=words))
     out["ocr_ms"] = (time.perf_counter() - t) * 1000
     out["images"] = fixed
@@ -259,8 +262,20 @@ def read_document(data: bytes, filename: str, opts: Options) -> dict:
 _SCAN_KEYS = ("mode", "pages", "blank_pages", "quality", "error", "ocr_ms", "qr", "phash")
 
 
+def _ocr_input(im):
+    """Low-resolution scans (< 180 dpi on an A4 short side of 8.27 in) are upscaled to ~300 dpi for OCR when OCR_UPSCALE is on.
+    Word boxes are normalised 0..1, so they still map onto the original image."""
+    if not config.OCR_UPSCALE:
+        return im
+    dpi = min(im.shape[:2]) / 8.27
+    if dpi >= 180:
+        return im
+    f = min(2.0, 300 / dpi)
+    return cv2.resize(im, None, fx=f, fy=f, interpolation=cv2.INTER_CUBIC)
+
+
 def _scan_dirs(data, engine):
-    key = f"{sha256_bytes(data)[:32]}_{engine}"
+    key = f"{sha256_bytes(data)[:32]}_{engine}" + ("_up" if config.OCR_UPSCALE else "")
     return key, [config.CACHE_DIR / "scan"] + ([Path(config.LLM_RECORD_DIR).parent / "scan"] if config.LLM_RECORD_DIR else [])
 
 
@@ -491,6 +506,9 @@ def _process_doc(db: DB, em: Emitter, run_id: str, doc: dict, sender_email, opts
                 v.update(source="human", corroborated=True)
             if agreement.get(p) in ("agree", "resolved_validation") or agreement.get(top) == "agree" or (p.startswith("line_items") and agreement.get("line_items") == "agree"):
                 v["corroborated"] = True
+        # a line quantity that cannot be found on the page (not printed, or OCR missed a small number) but equals exactly amount / unit price,
+        # both of which ARE on the page, is proven by arithmetic: recorded as a computed fill, not a grounding failure
+        fills += prove_quantities(ext, prov)
         # an amount that cannot be found on the page (stain, blur) but equals exactly what the other, grounded amounts compute
         # is verified by arithmetic
         if checks and all(c["ok"] for c in checks):
@@ -565,13 +583,23 @@ def _process_doc(db: DB, em: Emitter, run_id: str, doc: dict, sender_email, opts
         vc = vendor_name_correction(ctx, ext)
         if vc:
             corrections.append(vc)
+        if ext.get("po_number") and ctx.vendor and ctx.po_vendor_mismatch:
+            # the printed PO exists but belongs to another vendor: a typo can land on someone else's PO; try this vendor's own POs
+            # (same unique-by-content rule); if none qualifies the mismatch stands and D4.7 holds
+            c = correct_po(ctx, ext)
+            if c and c.get("po_id"):
+                corrections.append(dict(field="po_number", **{"from": ext["po_number"], "to": c["po_id"]},
+                                        why=f"printed PO belongs to another vendor; {c['kind']}; unique candidate among this vendor's POs, lines match"))
+                ctx.po_vendor_mismatch = False
+                _set_po(ctx, c["po_id"], "corrected")
         if ext.get("po_number") and not ctx.po_id and ctx.vendor:
             c = correct_po(ctx, ext)
             if c and c.get("po_id"):
                 corrections.append(dict(field="po_number", **{"from": ext["po_number"], "to": c["po_id"]}, why=f"{c['kind']}; unique candidate, lines match"))
                 _set_po(ctx, c["po_id"], "corrected")
             elif c:
-                ctx.po_finder = dict(candidates=[dict(po_id=x, score=0.0) for x in c.get("candidates", [])], chosen=None, unique=False)
+                ctx.po_finder = dict(candidates=[dict(po_id=x, score=0.0) for x in c.get("candidates", [])], chosen=None, unique=False,
+                                     ambiguous_content=bool(c.get("ambiguous_content")))
         if not ctx.po_id and not ext.get("po_number") and ctx.vendor and ext.get("document_type") != "credit_note":
             from .match import po_finder
             f = po_finder(db, ctx.vendor["vendor_id"], ext, None)
@@ -610,6 +638,10 @@ def _process_doc(db: DB, em: Emitter, run_id: str, doc: dict, sender_email, opts
                 prov[c["field"]]["corroborated"] = True
         st.data = dict(vendor=ctx.vendor["vendor_id"] if ctx.vendor else None, vendor_match=ctx.vendor_match, po=ctx.po_id, po_source=ctx.po_source,
                        po_finder=ctx.po_finder, fills=fills, corrections=corrections, missing=missing)
+    # page checks (test-v1 error analysis): amounts on the page the reading does not explain; foreign marks over unconfirmable fields
+    po_rates = sorted({float(p["tax_rate"] or 0) for p in ctx.po_lines or []})
+    page_amounts = page_marks.unexplained_amounts(idx, ext, doc["mode"] == "scan", po_rates)
+    field_marks = page_marks.marks_over_fields(doc.get("images") or [], prov, doc["mode"] == "text")
     vendor = ctx.vendor
     ent = (vendor.get("entity_id") or vendor["vendor_id"]) if vendor else "UNKNOWN"
     fp = fingerprint(ent, ctx.po_id or ext.get("po_number"), ext.get("line_items") or [], ext.get("total") or 0)
@@ -617,7 +649,7 @@ def _process_doc(db: DB, em: Emitter, run_id: str, doc: dict, sender_email, opts
                sha256=sha, phash=doc.get("phash") if doc_index == 1 else None, fingerprint=fp, sender_email=sender_email, page_text=idx.full_text,
                quality=doc["quality"], readers=readers, agreement=agreement, bank_printed=bank_printed, arith_unresolved=unresolved, rounding_fix=rounding,
                qr_token=doc.get("qr") if doc_index == 1 else None, n_pages=len(doc["pages"]) + doc.get("blank_pages", 0), blank_pages=doc.get("blank_pages", 0),
-               n_docs=n_docs, doc_index=doc_index, page_range=page_range)
+               n_docs=n_docs, doc_index=doc_index, page_range=page_range, page_amounts=page_amounts, field_marks=field_marks)
     if rounding:
         ext["total_printed"] = ext.get("total")
         ext["total"] = rounding["to"]

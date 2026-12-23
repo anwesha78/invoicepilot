@@ -1,0 +1,88 @@
+{
+ "case_id": "dev-092-5b-handwritten_note-page",
+ "split": "dev",
+ "scenario": "5b-handwritten_note-page",
+ "template": "us_sales_tax",
+ "template_seen": true,
+ "format": "born_digital",
+ "file": "dev-092-5b-handwritten_note-page.pdf",
+ "file_type": "pdf",
+ "currency": "USD",
+ "vendor_id": "DNX3",
+ "sender_email": "accounts@silverlakeanalyticsinc.com",
+ "defences": [
+  "D4"
+ ],
+ "defects": [
+  "5b"
+ ],
+ "hard_negative": false,
+ "expected": {
+  "decision": "APPROVED",
+  "doc_type": "invoice",
+  "rule_ids": [],
+  "autofills": [],
+  "corrections": [],
+  "vendor_request": [],
+  "children": [],
+  "payable": null
+ },
+ "fields": {
+  "document_type": "invoice",
+  "vendor_name": "Silver Lake Analytics Inc.",
+  "vendor_tax_id": "32-7687525",
+  "invoice_number": "1764",
+  "invoice_date": "2026-12-18",
+  "due_date": null,
+  "payment_terms": "Net 30",
+  "po_number": "PO-38011",
+  "currency": "USD",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "SL-CONH",
+    "description": "Data consulting (per hour)",
+    "quantity": 12.0,
+    "unit_price": 167.5,
+    "amount": 2010.0
+   },
+   {
+    "item_code": "SL-DSHM",
+    "description": "Analytics dashboard subscription - monthly",
+    "quantity": 12.0,
+    "unit_price": 4135.59,
+    "amount": 49627.08
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 51637.08,
+  "tax_rate": 8.25,
+  "tax_amount": 4260.06,
+  "total": 55897.14,
+  "amount_in_words": null,
+  "prices_include_tax": false,
+  "bank": {
+   "account_holder": "Silver Lake Analytics Inc.",
+   "account_number": "529578524328",
+   "ifsc": null,
+   "swift": "BOFAUS3NXXX",
+   "bank_name": "Bank of America"
+  }
+ },
+ "truth": {
+  "subtotal": 51637.08,
+  "tax_amount": 4260.06,
+  "total": 55897.14,
+  "vendor_id": "DNX3",
+  "po_id": "PO-38011",
+  "invoice_number": "1764"
+ },
+ "preconditions": [],
+ "damage": {
+  "kind": "handwritten_note",
+  "field": null
+ },
+ "note": "",
+ "extra": {},
+ "original": null
+}

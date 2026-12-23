@@ -14,7 +14,7 @@ from ..normalize import money, norm_name
 from .base import F, P, RuleResult
 
 D = "D3"
-NAMES = ["Line matching", "Qty billed <= received", "Unit price vs PO", "Cumulative <= PO", "Charges not on PO", "Tax rate", "Arithmetic + currency"]
+NAMES = ["Line matching", "Qty billed <= received", "Unit price vs PO", "Cumulative <= PO", "Charges not on PO", "Tax rate", "Arithmetic + currency", "Pay = invoice total"]
 
 
 def _na(msg):
@@ -191,6 +191,19 @@ def check(ctx: Ctx, inv: dict) -> tuple[list[RuleResult], dict]:
     summary = dict(lines=out_lines, payable_net=max(pay_net, 0.0), payable_tax=max(pay_tax, 0.0), held_net=held_net,
                    held_tax=money(held_net * rate_hold / 100), watches=[w for w in watches if w["held_net"] > 0.005],
                    partial=held_net > 0.01 and pay_net > 0.01, applicable=True, po_id=ctx.po_id, tolerance=tol)
+    # Safety: a clean approval pays exactly what the invoice says. If the computed amount (PO prices, PO tax rate) differs from the printed
+    # total and nothing explains it (a partial hold, or the rounding fix already applied to ext["total"]), a person decides (test-v1: the
+    # system paid 31,122 at the PO rate against a printed 33,196.80 and still called it APPROVED).
+    tot = ext.get("total")
+    pay_total = money(summary["payable_net"] + summary["payable_tax"])
+    if tot is not None and held_net <= 0.01 and ext.get("document_type", "invoice") == "invoice":
+        gap = round(pay_total - float(tot), 2)
+        if abs(gap) > 1.0 + abs(float(tot)) * 0.0005:
+            res.append(F("D3.8", D, "Pay = invoice total", "hold",
+                         f"Computed amount to pay {pay_total:,.2f} differs from the invoice total {float(tot):,.2f} by {gap:+,.2f}; "
+                         f"an approval must pay what the invoice states.", dict(payable=pay_total, total=float(tot), gap=gap)))
+        else:
+            res.append(P("D3.8", D, "Pay = invoice total", f"Amount to pay {pay_total:,.2f} equals the invoice total.", dict(payable=pay_total, total=float(tot))))
     if held_net > 0.01 and pay_net <= 0.01:
         for r in res:
             if not r.passed and r.severity == "partial":

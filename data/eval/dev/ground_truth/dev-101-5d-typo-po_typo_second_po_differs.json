@@ -1,0 +1,93 @@
+{
+ "case_id": "dev-101-5d-typo-po_typo_second_po_differs",
+ "split": "dev",
+ "scenario": "5d-typo-po_typo_second_po_differs",
+ "template": "us_sales_tax",
+ "template_seen": true,
+ "format": "born_digital",
+ "file": "dev-101-5d-typo-po_typo_second_po_differs.pdf",
+ "file_type": "pdf",
+ "currency": "USD",
+ "vendor_id": "DNX3",
+ "sender_email": "accounts@silverlakeanalyticsinc.com",
+ "defences": [
+  "D4"
+ ],
+ "defects": [
+  "5d"
+ ],
+ "hard_negative": true,
+ "expected": {
+  "decision": "APPROVED",
+  "doc_type": "invoice",
+  "rule_ids": [
+   "D4.6"
+  ],
+  "autofills": [],
+  "corrections": [
+   {
+    "field": "po_number",
+    "from": "PO-3803X",
+    "to": "PO-38031"
+   }
+  ],
+  "vendor_request": [],
+  "children": [],
+  "payable": null
+ },
+ "fields": {
+  "document_type": "invoice",
+  "vendor_name": "Silver Lake Analytics Inc.",
+  "vendor_tax_id": "32-7687525",
+  "invoice_number": "1765",
+  "invoice_date": "2026-12-15",
+  "due_date": null,
+  "payment_terms": "Net 30",
+  "po_number": "PO-3803X",
+  "currency": "USD",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "SL-DSHM",
+    "description": "Analytics dashboard subscription - monthly",
+    "quantity": 25.0,
+    "unit_price": 4135.59,
+    "amount": 103389.75
+   },
+   {
+    "item_code": "SL-CONH",
+    "description": "Data consulting (per hour)",
+    "quantity": 5.0,
+    "unit_price": 167.5,
+    "amount": 837.5
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 104227.25,
+  "tax_rate": 8.25,
+  "tax_amount": 8598.75,
+  "total": 112826.0,
+  "amount_in_words": null,
+  "prices_include_tax": false,
+  "bank": {
+   "account_holder": "Silver Lake Analytics Inc.",
+   "account_number": "529578524328",
+   "ifsc": null,
+   "swift": "BOFAUS3NXXX",
+   "bank_name": "Bank of America"
+  }
+ },
+ "truth": {
+  "subtotal": 104227.25,
+  "tax_amount": 8598.75,
+  "total": 112826.0,
+  "vendor_id": "DNX3",
+  "po_id": "PO-38031",
+  "invoice_number": "1765"
+ },
+ "preconditions": [],
+ "damage": {},
+ "note": "",
+ "extra": {},
+ "original": null
+}

@@ -1,0 +1,109 @@
+{
+ "case_id": "dev-098-5c-calc-rounding",
+ "split": "dev",
+ "scenario": "5c-calc-rounding",
+ "template": "gst_einvoice",
+ "template_seen": true,
+ "format": "scan300",
+ "file": "dev-098-5c-calc-rounding.pdf",
+ "file_type": "pdf",
+ "currency": "INR",
+ "vendor_id": "DN02",
+ "sender_email": "accounts@agastyafastenersltd.com",
+ "defences": [
+  "D3"
+ ],
+ "defects": [
+  "5c"
+ ],
+ "hard_negative": false,
+ "expected": {
+  "decision": "APPROVED",
+  "doc_type": "invoice",
+  "rule_ids": [
+   "D3.7"
+  ],
+  "autofills": [],
+  "corrections": [
+   {
+    "field": "total",
+    "from": 83297.2,
+    "to": 83296.2
+   }
+  ],
+  "vendor_request": [],
+  "children": [],
+  "payable": null
+ },
+ "fields": {
+  "document_type": "invoice",
+  "vendor_name": "Agastya Fasteners Ltd",
+  "vendor_tax_id": "29ATPCP6812K1ZO",
+  "invoice_number": "AFL-1785",
+  "invoice_date": "2026-12-15",
+  "due_date": null,
+  "payment_terms": "2/10 Net 30",
+  "po_number": "PO-38024",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "AFL-NT12",
+    "description": "Hex nut M12 grade 8 (box of 100)",
+    "quantity": 50.0,
+    "unit_price": 643,
+    "amount": 32150.0
+   },
+   {
+    "item_code": "AFL-HB12",
+    "description": "Hex bolt M12 x 50 zinc plated (box of 100)",
+    "quantity": 5.0,
+    "unit_price": 1380,
+    "amount": 6900.0
+   },
+   {
+    "item_code": "AFL-TR10",
+    "description": "Threaded rod M10 x 1 m",
+    "quantity": 60.0,
+    "unit_price": 239,
+    "amount": 14340.0
+   },
+   {
+    "item_code": "AFL-WS12",
+    "description": "Flat washer 12 mm (box of 200)",
+    "quantity": 50.0,
+    "unit_price": 344,
+    "amount": 17200.0
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 70590.0,
+  "tax_rate": 18.0,
+  "tax_amount": 12706.2,
+  "total": 83297.2,
+  "amount_in_words": "Rupees Eighty-Three Thousand Two Hundred Ninety-Seven and Twenty Paise Only",
+  "prices_include_tax": false,
+  "bank": {
+   "account_holder": "Agastya Fasteners Ltd",
+   "account_number": "96950102856453",
+   "ifsc": "CNRB0297043",
+   "swift": "CNRBINBB",
+   "bank_name": "Canara Bank"
+  }
+ },
+ "truth": {
+  "subtotal": 70590.0,
+  "tax_amount": 12706.2,
+  "total": 83296.2,
+  "vendor_id": "DN02",
+  "po_id": "PO-38024",
+  "invoice_number": "AFL-1785"
+ },
+ "preconditions": [],
+ "damage": {},
+ "note": "",
+ "extra": {
+  "arithmetic_error": "genuine"
+ },
+ "original": null
+}

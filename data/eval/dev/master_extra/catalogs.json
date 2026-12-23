@@ -1,0 +1,270 @@
+{
+"DN01": [
+{
+"item_code": "SMP-SB2210",
+"description": "Spindle bearing assembly SB-2210",
+"unit_price": 170497,
+"hsn": "8482"
+},
+{
+"item_code": "SMP-LG40",
+"description": "Linear guide rail 40 mm x 1 m",
+"unit_price": 39312,
+"hsn": "8483"
+},
+{
+"item_code": "SMP-GR118",
+"description": "Helical gear module 2.5, 118 T",
+"unit_price": 59796,
+"hsn": "8483"
+},
+{
+"item_code": "SMP-CPL3",
+"description": "Flexible coupling size 3",
+"unit_price": 10941,
+"hsn": "8483"
+}
+],
+"DN02": [
+{
+"item_code": "AFL-HB12",
+"description": "Hex bolt M12 x 50 zinc plated (box of 100)",
+"unit_price": 1380,
+"hsn": "7318"
+},
+{
+"item_code": "AFL-WS12",
+"description": "Flat washer 12 mm (box of 200)",
+"unit_price": 344,
+"hsn": "7318"
+},
+{
+"item_code": "AFL-NT12",
+"description": "Hex nut M12 grade 8 (box of 100)",
+"unit_price": 643,
+"hsn": "7318"
+},
+{
+"item_code": "AFL-TR10",
+"description": "Threaded rod M10 x 1 m",
+"unit_price": 239,
+"hsn": "7318"
+},
+{
+"item_code": "AFL-SS08",
+"description": "Socket head cap screw M8 x 30 (box of 100)",
+"unit_price": 1087,
+"hsn": "7318"
+}
+],
+"DN03": [
+{
+"item_code": "SPP-CB5P",
+"description": "Corrugated box 5-ply 18x12x12 in",
+"unit_price": 44.1,
+"hsn": "4819"
+},
+{
+"item_code": "SPP-PL12",
+"description": "Wooden pallet 1200 x 1000 mm",
+"unit_price": 1131,
+"hsn": "4415"
+},
+{
+"item_code": "SPP-TP48",
+"description": "BOPP tape 48 mm x 65 m",
+"unit_price": 86.09,
+"hsn": "3919"
+}
+],
+"DN04": [
+{
+"item_code": "GEP-RCD63",
+"description": "RCCB 63A 4-pole 30 mA",
+"unit_price": 3821,
+"hsn": "8536"
+},
+{
+"item_code": "GEP-SWB6",
+"description": "Modular switch board 6-module",
+"unit_price": 480,
+"hsn": "8536"
+},
+{
+"item_code": "GEP-CBL4",
+"description": "Armoured cable 4 sq mm 4-core (per m)",
+"unit_price": 371,
+"hsn": "8544"
+},
+{
+"item_code": "GEP-MCB32",
+"description": "MCB 32A 3-pole C-curve",
+"unit_price": 1878,
+"hsn": "8536"
+},
+{
+"item_code": "GEP-LED40",
+"description": "LED panel light 40W 2x2",
+"unit_price": 1180,
+"hsn": "9405"
+}
+],
+"DN05": [
+{
+"item_code": "NPP-BW01",
+"description": "Bubble wrap roll 1 m x 100 m",
+"unit_price": 1823,
+"hsn": "3921"
+},
+{
+"item_code": "NPP-ST16",
+"description": "PP strapping roll 16 mm",
+"unit_price": 657,
+"hsn": "3926"
+},
+{
+"item_code": "NPP-CB5P",
+"description": "Corrugated box 5-ply 18x12x12 in",
+"unit_price": 45.36,
+"hsn": "4819"
+}
+],
+"DN06": [
+{
+"item_code": "MHP-AMCH",
+"description": "HVAC preventive maintenance - monthly",
+"unit_price": 36562,
+"hsn": "9987"
+},
+{
+"item_code": "MHP-GASR",
+"description": "Refrigerant top-up R32 (per kg)",
+"unit_price": 1212,
+"hsn": "2903"
+},
+{
+"item_code": "MHP-FLTR",
+"description": "AHU filter replacement (per unit)",
+"unit_price": 2514,
+"hsn": "8421"
+}
+],
+"DN07": [
+{
+"item_code": "TSI-EARP",
+"description": "Ear plugs corded (box of 100)",
+"unit_price": 1347,
+"hsn": "3926"
+},
+{
+"item_code": "TSI-SHS3",
+"description": "Safety shoes S3 steel toe",
+"unit_price": 1114,
+"hsn": "6403"
+},
+{
+"item_code": "TSI-HLMW",
+"description": "Safety helmet ISI white ratchet",
+"unit_price": 275,
+"hsn": "6506"
+},
+{
+"item_code": "TSI-GLV5",
+"description": "Cut-resistant gloves level 5 (pair)",
+"unit_price": 333,
+"hsn": "6116"
+}
+],
+"DN08": [
+{
+"item_code": "SFP-NT12",
+"description": "Hex nut M12 grade 8 (box of 100)",
+"unit_price": 742,
+"hsn": "7318"
+},
+{
+"item_code": "SFP-WS12",
+"description": "Flat washer 12 mm (box of 200)",
+"unit_price": 444,
+"hsn": "7318"
+},
+{
+"item_code": "SFP-AN10",
+"description": "Anchor fastener 10 mm (pack of 50)",
+"unit_price": 1937,
+"hsn": "7318"
+},
+{
+"item_code": "SFP-SS08",
+"description": "Socket head cap screw M8 x 30 (box of 100)",
+"unit_price": 1173,
+"hsn": "7318"
+},
+{
+"item_code": "SFP-TR10",
+"description": "Threaded rod M10 x 1 m",
+"unit_price": 236,
+"hsn": "7318"
+}
+],
+"DNX1": [
+{
+"item_code": "MM-GR118",
+"description": "Helical gear module 2.5, 118 T",
+"unit_price": 708.54,
+"hsn": "8483"
+},
+{
+"item_code": "MM-LG40",
+"description": "Linear guide rail 40 mm x 1 m",
+"unit_price": 418.5,
+"hsn": "8483"
+},
+{
+"item_code": "MM-CPL3",
+"description": "Flexible coupling size 3",
+"unit_price": 90.93,
+"hsn": "8483"
+}
+],
+"DNX2": [
+{
+"item_code": "PV-VLV25",
+"description": "Stainless ball valve DN25",
+"unit_price": 64.7,
+"hsn": "8481"
+},
+{
+"item_code": "PV-GSK50",
+"description": "Spiral wound gasket DN50",
+"unit_price": 9.42,
+"hsn": "8484"
+},
+{
+"item_code": "PV-FLG50",
+"description": "Weld-neck flange DN50 PN16",
+"unit_price": 37.33,
+"hsn": "7307"
+},
+{
+"item_code": "PV-CHK40",
+"description": "Check valve DN40 PN16",
+"unit_price": 94.53,
+"hsn": "8481"
+}
+],
+"DNX3": [
+{
+"item_code": "SL-DSHM",
+"description": "Analytics dashboard subscription - monthly",
+"unit_price": 4135.59,
+"hsn": "9983"
+},
+{
+"item_code": "SL-CONH",
+"description": "Data consulting (per hour)",
+"unit_price": 167.5,
+"hsn": "9983"
+}
+]
+}

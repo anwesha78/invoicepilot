@@ -41,9 +41,11 @@ def recurring_exempt(ctx: Ctx, inv: dict, other: dict) -> dict | None:
     v = ctx.vendor
     if not v:
         return None
-    c = ctx.db.q1("SELECT * FROM contracts WHERE vendor_id=?", (v["vendor_id"],))
+    # a vendor can hold several recurring contracts: use the one on the invoice's PO (or, with no PO, the one on the prior invoice's PO)
+    po = ctx.po_id or other.get("po_id")
+    c = ctx.db.q1("SELECT * FROM contracts WHERE vendor_id=? AND po_id=?", (v["vendor_id"], po)) if po else None
     ext = inv["ext"]
-    if not c or (ctx.po_id and c["po_id"] != ctx.po_id):
+    if not c:
         return None
     bp, obp = (ext.get("billing_period") or "").strip().lower(), (other.get("billing_period") or "").strip().lower()
     if not bp or bp == obp:

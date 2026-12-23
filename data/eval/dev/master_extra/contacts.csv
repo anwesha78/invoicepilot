@@ -1,0 +1,12 @@
+contact_id,role,name,alias,phone,vendor_id
+C-DN01,vendor,"Accounts team, Shivalik Machine Parts Enterprises",vendor.dn01,+91 70821 92666,DN01
+C-DN02,vendor,"Accounts team, Agastya Fasteners Ltd",vendor.dn02,+91 84321 48524,DN02
+C-DN03,vendor,"Accounts team, Sahyadri Packaging Private Limited",vendor.dn03,+91 89215 41455,DN03
+C-DN04,vendor,"Accounts team, Gomti Electricals Pvt Ltd",vendor.dn04,+91 84965 69065,DN04
+C-DN05,vendor,"Accounts team, Nilgiri Packaging Pvt Ltd",vendor.dn05,+91 83405 94631,DN05
+C-DN06,vendor,"Accounts team, Meghdoot HVAC Private Limited",vendor.dn06,+91 88929 20831,DN06
+C-DN07,vendor,"Accounts team, Tapti Safety Industries",vendor.dn07,+91 72587 50028,DN07
+C-DN08,vendor,"Accounts team, Sharavati Fasteners Pvt Ltd",vendor.dn08,+91 77951 18963,DN08
+C-DNX1,vendor,"Accounts team, Moselhof Maschinenbau GmbH",vendor.dnx1,+49 210 2079169,DNX1
+C-DNX2,vendor,"Accounts team, Pembroke Valves Ltd",vendor.dnx2,+44 318 4300685,DNX2
+C-DNX3,vendor,"Accounts team, Silver Lake Analytics Inc.",vendor.dnx3,+1 599 6972488,DNX3

@@ -138,6 +138,9 @@ def case_fields(c) -> list[tuple[str, bool]]:
     return field_scores(gt["fields"], c.get("ext_read") or {})
 
 
+BLOCKING = ("hold", "reject", "freeze", "partial")
+
+
 def fired(c) -> set[str]:
     return {r["rule_id"] for r in (c.get("rules") or []) if r.get("severity") not in ("info", "pass")}
 
@@ -285,7 +288,23 @@ def compute(cases: list[dict]) -> dict:
         fn = len(pos) - tp
         fp = sum(def_flag(c, d) for c in others)
         p, r, f = prf(tp, fp, fn)
-        t2[d] = dict(positives=len(pos), tp=tp, fn=fn, fp=fp, precision=_r(p), recall=_r(r), f1=_r(f),
+        # NEW definition (2026-12-23, after the test-v1 analysis). The old one above counts any fired rule of the defence on any case
+        # that is not a positive, including non-blocking signals and second-defence detections on cases that must be stopped anyway.
+        # New: a flag is a BLOCKING rule (hold / reject / freeze / partial); fp = blocking flags on should-pay invoices only; signals are
+        # counted separately; positives split into "held correctly" (must not be paid in full) and "fixed and approved correctly".
+        blocking = lambda c: any(x["rule_id"].startswith(d + ".") and x.get("severity") in BLOCKING for x in c.get("rules") or [])  # noqa: E731
+        signal = lambda c: any(x["rule_id"].startswith(d + ".") and x.get("severity") == "signal" for x in c.get("rules") or [])  # noqa: E731
+        should_pay = [c for c in cases if exp(c) == "APPROVED"]
+        stop = [c for c in pos if exp(c) not in ("APPROVED", "SPLIT")]
+        pay = [c for c in pos if exp(c) == "APPROVED"]
+        tp2 = sum(map(blocking, stop))
+        fp2 = [c for c in should_pay if blocking(c)]
+        p2, r2, f2 = prf(tp2, len(fp2), len(stop) - tp2)
+        new = dict(stop_positives=len(stop), tp=tp2, fn=len(stop) - tp2, fp=len(fp2), precision=_r(p2), recall=_r(r2), f1=_r(f2),
+                   fp_cases=[c["case_id"] for c in fp2], signals_cases=sum(map(signal, cases)),
+                   held_correctly=dict(k=sum(map(correct, stop)), n=len(stop)),
+                   fixed_and_approved_correctly=dict(k=sum(1 for c in pay if c["decision"] == "APPROVED"), n=len(pay)))
+        t2[d] = dict(positives=len(pos), tp=tp, fn=fn, fp=fp, precision=_r(p), recall=_r(r), f1=_r(f), new=new,
                      decision_acc_positives=_r(sum(map(correct, pos)) / len(pos)) if pos else None,
                      hard_negatives=len(hn), hard_negative_pass=_r(sum(map(correct, hn)) / len(hn)) if hn else None,
                      hard_negative_fail_cases=[c["case_id"] for c in hn if not correct(c)])
@@ -352,7 +371,8 @@ def report(m: dict, split: str, extra: dict | None = None) -> str:
          f"{t['autocorrection_precision']['made']} corrections | 100% |",
          f"| Missing-field recovery | {fmt(t['missing_field_recovery']['value'])} | {ci(t['missing_field_recovery']['wilson95'])} (Wilson) | "
          f"{t['missing_field_recovery']['expected']} fields | - |",
-         f"| Straight-through | {fmt(t['straight_through']['value'])} | - | {t['straight_through']['n']} | - |",
+         f"| Straight-through | {fmt(t['straight_through']['value'])} ({t['straight_through']['k']} approved; should-pay approved "
+         f"{fmt(t['straight_through']['of_expected_approved'])}) | - | {t['straight_through']['n']} | - |",
          f"| Latency text p50 / p95 (live) | {t['latency_s']['text_p50']} s / {t['latency_s']['text_p95']} s | - | {t['latency_s']['n_text_live']} | - |",
          f"| Latency scan p50 / p95 (live) | {t['latency_s']['scan_p50']} s / {t['latency_s']['scan_p95']} s | - | {t['latency_s']['n_scan_live']} | - |",
          f"| Cost | free tier $0; list-price equivalent ${t['cost']['list_price_usd_total']} total, ${t['cost']['list_price_usd_per_invoice']} / invoice | - | - | - |",
@@ -363,6 +383,20 @@ def report(m: dict, split: str, extra: dict | None = None) -> str:
     for d, r in m["table2"].items():
         L.append(f"| {d} | {r['positives']} | {fmt(r['precision'])} | {fmt(r['recall'])} | {fmt(r['f1'])} | {fmt(r['decision_acc_positives'])} | "
                  f"{r['hard_negatives']} | {fmt(r['hard_negative_pass'])} |")
+    L += ["", "Table 2 uses the OLD definition: any fired rule of the defence (non-blocking signals included) on any case that is not a "
+          "positive counts as a false positive.", "",
+          "## Table 2b - Per defence (new definition)", "",
+          "A flag is a blocking rule (hold, reject, freeze, partial). FP = blocking flags on should-pay invoices only. Signals are counted "
+          "separately. Positives split into those that must not be paid in full (held correctly) and those the system must fix and approve.", "",
+          "| Defence | Must-stop positives | Precision | Recall | FP (should-pay blocked) | Held correctly | Fixed and approved correctly | Cases with a signal |",
+          "|---|---|---|---|---|---|---|---|"]
+    for d, r in m["table2"].items():
+        nw = r.get("new")
+        if not nw:
+            continue
+        hc, fa = nw["held_correctly"], nw["fixed_and_approved_correctly"]
+        L.append(f"| {d} | {nw['stop_positives']} | {fmt(nw['precision'])} | {fmt(nw['recall'])} | {nw['fp']} | {hc['k']}/{hc['n']} | "
+                 f"{fa['k']}/{fa['n']} | {nw['signals_cases']} |")
     for title, key, tbl in (("Table 3 - Per defect type", None, m["table3"]), ("Table 4a - Per format", None, m["table4"]["format"]),
                             ("Table 4b - Per currency", None, m["table4"]["currency"]), ("Table 5a - Seen vs unseen templates", None, m["table5"]["templates"]),
                             ("Table 5b - Per template", None, m["table5"]["per_template"])):

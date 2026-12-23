@@ -416,7 +416,8 @@ def _existing_used() -> set:
         with open(vf) as f:
             for r in csv.DictReader(f):
                 used.add(r["legal_name"])
-                used.update(r["legal_name"].split())
+                w = r["legal_name"].split()
+                used.update(" ".join(w[:k]) for k in range(1, len(w) + 1))      # every leading word run ("Cedar", "Cedar Ridge", ...)
     return used
 
 
@@ -468,10 +469,25 @@ def extend_dev():
     if (folder / "master_extra").exists():
         sys.exit("dev extension already exists")
     n0 = len(list((folder / "ground_truth").glob("*.json")))
+    old_names = set()
+    for vf in [MASTER / "vendors.csv"] + sorted(EVAL.glob("*/master_extra/vendors.csv")):
+        with open(vf) as f:
+            old_names |= {r["legal_name"] for r in csv.DictReader(f)}
+    import master as MS
+    # the default foreign name lists are used up by dev / test v1 / demo / test v2; extend them for this run only (the lists in
+    # master.py stay as they are, so every earlier set regenerates unchanged)
+    for cc, extra in {"DE": ["Moselhof"], "GB": ["Pembroke", "Whitcombe"], "US": ["Juniper Falls", "Silver Lake"], "FR": ["Vercors"]}.items():
+        MS.FOREIGN_WORDS[cc] = MS.FOREIGN_WORDS[cc] + [w for w in extra if w not in MS.FOREIGN_WORDS[cc]]
+    for seed in range(1101, 1200):       # dev seed family; the foreign name lists are nearly exhausted, so skip any seed whose pool reuses a name
+        pool = vendor_pool(seed, "DN", 8, ["DE", "GB", "US"], _existing_used(), freelancers=0, karnataka=2)
+        if not {v["legal_name"] for v in pool} & old_names:
+            break
+    else:
+        sys.exit("no dev seed gives a clash-free vendor pool")
     used = _existing_used()
-    pool = vendor_pool(1101, "DN", 8, ["DE", "GB", "US"], used, freelancers=0, karnataka=2)
     _tag(pool, "dev")
-    g = Gen("dev", 1101, pool, SEEN, 38000)
+    print("dev extension vendor seed", seed)
+    g = Gen("dev", seed, pool, SEEN, 38000)
     g.employees, g.vendor_updates, g.used_names, g.id_offset = _employees(), [], used, n0
     S.defects(g, ZERO_DEFECTS, Renderer(), pick=DEV_EXT_PICK)
     out = _write(g, folder)

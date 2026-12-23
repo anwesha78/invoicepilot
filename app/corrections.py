@@ -91,8 +91,17 @@ def correct_po(ctx: Ctx, ext: dict) -> dict | None:
         c = norm_id(r["po_id"])
         if Levenshtein.distance(c, t) <= 2 or (len(t) >= 5 and c.startswith(t)):
             cands.append(r["po_id"])
-    fits = {c: po_fit(ext.get("line_items") or [], po_rows(ctx.db, c), ctx.db, c) for c in cands}
-    return dict(po_id=unique_by_fit(fits), kind="typo", candidates=cands, exact=[c for c, f in fits.items() if f], fits=fits)
+    lines = ext.get("line_items") or []
+    fits = {c: po_fit(lines, po_rows(ctx.db, c), ctx.db, c) for c in cands}
+    pick = unique_by_fit(fits)
+    # Uniqueness is judged on content over ALL the vendor's open POs, not only over the spelling look-alikes: if another open PO fits
+    # the invoice just as well, the spelling alone would decide, which is a guess -> no correction, a person picks (test-v1 error analysis).
+    every = {r["po_id"]: po_fit(lines, po_rows(ctx.db, r["po_id"]), ctx.db, r["po_id"])
+             for r in ctx.db.q("SELECT DISTINCT po_id FROM pos WHERE vendor_id=? AND status='open'", (ctx.vendor["vendor_id"],))}
+    rivals = [c for c, f in every.items() if f and c != pick and (f == fits.get(pick) or fits.get(pick) != "full")]
+    if pick and rivals:
+        return dict(po_id=None, kind="typo", candidates=[pick] + rivals, exact=[pick] + rivals, fits=fits, ambiguous_content=True)
+    return dict(po_id=pick, kind="typo", candidates=cands, exact=[c for c, f in fits.items() if f], fits=fits)
 
 
 def correct_date(ctx: Ctx, iso: str | None) -> tuple[str | None, dict | None, str | None]:

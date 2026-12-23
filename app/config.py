@@ -29,6 +29,9 @@ GEMINI_API_KEY = os.getenv("GEMINI_API_KEY", "")
 TEXT_LLM = os.getenv("TEXT_LLM", "groq:openai/gpt-oss-120b")       # set after benchmark
 VISION_LLM = os.getenv("VISION_LLM", "gemini:gemini-3.5-flash")    # set after benchmark
 OCR_ENGINE = os.getenv("OCR_ENGINE", "doctr")                   # set after benchmark
+# Upscale low-resolution scans (< 180 dpi on the page's short side) to ~300 dpi before OCR only (the vision reader still gets the original).
+# Experiment from the test-v1 error analysis (150 dpi scans misread); kept only if dev improves with no new false approval.
+OCR_UPSCALE = os.getenv("OCR_UPSCALE", "0") == "1"
 PROMPT_VERSION = "v4"
 LLM_CACHE = os.getenv("LLM_CACHE", "1") == "1"
 # Replay: prefer any cached answer in the fallback chain before calling a model live (used for the recorded demo fixtures)

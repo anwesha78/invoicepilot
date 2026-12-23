@@ -1,0 +1,101 @@
+{
+ "case_id": "dev-093-5b-stain-total",
+ "split": "dev",
+ "scenario": "5b-stain-total",
+ "template": "utility",
+ "template_seen": true,
+ "format": "scan300",
+ "file": "dev-093-5b-stain-total.pdf",
+ "file_type": "pdf",
+ "currency": "INR",
+ "vendor_id": "DN06",
+ "sender_email": "accounts@meghdoothvac.com",
+ "defences": [
+  "D4"
+ ],
+ "defects": [
+  "5b"
+ ],
+ "hard_negative": false,
+ "expected": {
+  "decision": "APPROVED",
+  "doc_type": "invoice",
+  "rule_ids": [
+   "D4.5"
+  ],
+  "autofills": [
+   {
+    "field": "total",
+    "source": "computed"
+   }
+  ],
+  "corrections": [],
+  "vendor_request": [],
+  "children": [],
+  "payable": null
+ },
+ "fields": {
+  "document_type": "invoice",
+  "vendor_name": "Meghdoot HVAC Private Limited",
+  "vendor_tax_id": "33MHSCD3497P1Z0",
+  "invoice_number": "1749",
+  "invoice_date": "2026-12-16",
+  "due_date": null,
+  "payment_terms": "2/10 Net 30",
+  "po_number": "PO-38012",
+  "currency": "INR",
+  "billing_period": "Nov 2026",
+  "line_items": [
+   {
+    "item_code": "MHP-FLTR",
+    "description": "AHU filter replacement (per unit)",
+    "quantity": 25.0,
+    "unit_price": 2514,
+    "amount": 62850.0
+   },
+   {
+    "item_code": "MHP-GASR",
+    "description": "Refrigerant top-up R32 (per kg)",
+    "quantity": 8.0,
+    "unit_price": 1212,
+    "amount": 9696.0
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 72546.0,
+  "tax_rate": 18.0,
+  "tax_amount": 13058.28,
+  "total": 85604.28,
+  "amount_in_words": null,
+  "prices_include_tax": false,
+  "bank": {
+   "account_holder": "Meghdoot HVAC Private Limited",
+   "account_number": "70819823063793",
+   "ifsc": "CNRB0509947",
+   "swift": "CNRBINBB",
+   "bank_name": "Canara Bank"
+  }
+ },
+ "truth": {
+  "subtotal": 72546.0,
+  "tax_amount": 13058.28,
+  "total": 85604.28,
+  "vendor_id": "DN06",
+  "po_id": "PO-38012",
+  "invoice_number": "1749"
+ },
+ "preconditions": [],
+ "damage": {
+  "kind": "stain",
+  "field": "total",
+  "box_px": [
+   2119,
+   1349,
+   2313,
+   1409
+  ]
+ },
+ "note": "",
+ "extra": {},
+ "original": null
+}

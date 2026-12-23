@@ -49,6 +49,20 @@ def arithmetic(ext: dict) -> list[dict]:
         exp = money(sub * ext["tax_rate"] / 100)
         out.append(dict(check="subtotal x tax rate = tax", ok=abs(exp - ext["tax_amount"]) <= 1.0 + abs(exp) * 0.0005,
                         expected=exp, got=ext["tax_amount"], fields=["tax_rate", "tax_amount"]))
+    # every printed tax row must be its base x its own stated rate (CGST @ 2.5% must be 2.5% of the taxable value), and the rows must add
+    # up to the tax total. Without this, two 2.5% rows charging 6% each pass the rate check (2.5 + 2.5 = 5%, matches the PO): test-v1 error analysis.
+    brk = [b for b in ext.get("tax_breakdown") or [] if b.get("rate") is not None and b.get("tax") is not None]
+    no_base = [b for b in brk if b.get("taxable") is None]
+    if brk and (not no_base or len(brk) <= 2):
+        for j, b in enumerate(brk):
+            base = b["taxable"] if b.get("taxable") is not None else sub
+            exp = money(float(base) * float(b["rate"]) / 100)
+            out.append(dict(check=f"tax row {j + 1}: base x {float(b['rate']):g}% = tax", ok=abs(exp - b["tax"]) <= 1.0 + abs(exp) * 0.0005,
+                            expected=exp, got=b["tax"], fields=["tax_breakdown", "tax_amount"]))
+        if ext.get("tax_amount") is not None:
+            srow = money(sum(float(b["tax"]) for b in brk))
+            out.append(dict(check="sum of tax rows = tax total", ok=abs(srow - ext["tax_amount"]) <= _tol(srow) + 0.01,
+                            expected=srow, got=ext["tax_amount"], fields=["tax_breakdown", "tax_amount"]))
     if ext.get("total") is not None and ext.get("tax_amount") is not None:
         exp = money(sub + ext["tax_amount"])
         out.append(dict(check="subtotal + tax = total", ok=abs(exp - ext["total"]) <= _tol(exp) + 0.01,
@@ -234,3 +248,19 @@ def resolve_amount_disagreements(ext: dict, agree: dict) -> list[dict]:
             agree[path] = "rebuilt"
             notes.append(dict(field=path, chose=None, rejected=[cur, alt], why="readers disagree and neither reading is consistent; rebuilt from lines"))
     return notes
+
+
+def prove_quantities(ext: dict, prov: dict) -> list[dict]:
+    """A line quantity not found on the page (not printed, or OCR missed a small number) that equals amount / unit price exactly, where
+    both ARE on the page, is proven by arithmetic: returned as a 'computed' fill instead of failing grounding (test-v1 error analysis)."""
+    def seen(p):
+        return bool(p and (p.get("grounded") or p.get("corroborated")))
+    out = []
+    for i, ln in enumerate(ext.get("line_items") or []):
+        pq = prov.get(f"line_items.{i}.quantity")
+        if pq and not seen(pq) and seen(prov.get(f"line_items.{i}.unit_price")) and seen(prov.get(f"line_items.{i}.amount")) and \
+                ln.get("unit_price") and ln.get("quantity") and ln.get("amount") is not None and \
+                abs(ln["quantity"] * ln["unit_price"] - ln["amount"]) <= 0.011:
+            out.append(dict(field=f"line_items.{i}.quantity", value=ln["quantity"], source="computed",
+                            how="not found on the page; equals amount / unit price exactly"))
+    return out

@@ -1,0 +1,87 @@
+{
+ "case_id": "dev-100-5d-typo-po_two_candidates",
+ "split": "dev",
+ "scenario": "5d-typo-po_two_candidates",
+ "template": "eu_vat",
+ "template_seen": true,
+ "format": "scan300",
+ "file": "dev-100-5d-typo-po_two_candidates.pdf",
+ "file_type": "pdf",
+ "currency": "EUR",
+ "vendor_id": "DNX1",
+ "sender_email": "accounts@moselhofmaschinenbaugm.de",
+ "defences": [
+  "D4"
+ ],
+ "defects": [
+  "5d"
+ ],
+ "hard_negative": true,
+ "expected": {
+  "decision": "HOLD",
+  "doc_type": "invoice",
+  "rule_ids": [
+   "D4.6"
+  ],
+  "autofills": [],
+  "corrections": [],
+  "vendor_request": [],
+  "children": [],
+  "payable": null
+ },
+ "fields": {
+  "document_type": "invoice",
+  "vendor_name": "Moselhof Maschinenbau GmbH",
+  "vendor_tax_id": "DE301512862",
+  "invoice_number": "MM1119",
+  "invoice_date": "2026-12-16",
+  "due_date": null,
+  "payment_terms": "Net 30",
+  "po_number": "PO-3802X",
+  "currency": "EUR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "MM-CPL3",
+    "description": "Flexible coupling size 3",
+    "quantity": 5.0,
+    "unit_price": 90.93,
+    "amount": 454.65
+   },
+   {
+    "item_code": "MM-GR118",
+    "description": "Helical gear module 2.5, 118 T",
+    "quantity": 4.0,
+    "unit_price": 708.54,
+    "amount": 2834.16
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 3288.81,
+  "tax_rate": 19.0,
+  "tax_amount": 624.87,
+  "total": 3913.68,
+  "amount_in_words": null,
+  "prices_include_tax": false,
+  "bank": {
+   "account_holder": "Moselhof Maschinenbau GmbH",
+   "account_number": "DE76641795771791572299",
+   "ifsc": null,
+   "swift": "DEUTDEFFXXX",
+   "bank_name": "Deutsche Bank AG"
+  }
+ },
+ "truth": {
+  "subtotal": 3288.81,
+  "tax_amount": 624.87,
+  "total": 3913.68,
+  "vendor_id": "DNX1",
+  "po_id": "PO-38029",
+  "invoice_number": "MM1119"
+ },
+ "preconditions": [],
+ "damage": {},
+ "note": "",
+ "extra": {},
+ "original": null
+}

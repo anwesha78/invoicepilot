@@ -104,7 +104,12 @@ def rule_text(r: dict, cur: str, dup_of: str | None = None) -> str:
             return _sentence(f"Very similar to {ev['original']}, dated {nice_date(ev.get('their_date'))}: same PO and an amount within 1% "
                              f"({M(ev.get('our_amount'))} here, {M(ev.get('their_amount'))} there)")
         if rid == "D2.1" and "master" in ev:
-            return _sentence(f"Bank account on the invoice ({_last4(ev.get('invoice'))}) doesn't match the verified account ({_last4(ev.get('master'))})")
+            a, b = _last4(ev.get("invoice")), _last4(ev.get("master"))
+            if a == b:      # same last 4: show where they differ (masked, with only the differing digits revealed)
+                a, b = str(ev.get("invoice")), str(ev.get("master"))
+                return _sentence(f"Bank account on the invoice ({a}) doesn't match the verified account ({b}): same last four digits, "
+                                 f"different digits earlier")
+            return _sentence(f"Bank account on the invoice ({a}) doesn't match the verified account ({b})")
         if rid == "D2.2" and ev.get("issues"):
             bits = []
             for i in ev["issues"]:
@@ -162,7 +167,23 @@ def rule_text(r: dict, cur: str, dup_of: str | None = None) -> str:
                              + (f" (internal ref {ref.group(1)})" if ref else ""))
         if rid == "D4.7" and ev.get("candidates") and r.get("severity") == "hold":
             c = [x["po_id"] for x in ev["candidates"][:3]]
+            printed = re.search(r"PO '([^']+)' not found", msg)
+            if printed and ev.get("ambiguous_content"):
+                return _sentence(f"The printed PO {printed.group(1)} isn't on file, and {len(c)} of the vendor's open POs fit the invoice equally "
+                                 f"well ({_list(c)}), so a person picks the right one")
+            if printed:
+                return _sentence(f"The printed PO {printed.group(1)} isn't on file and no single PO of this vendor can replace it ({_list(c)})")
             return _sentence(f"No PO is printed and {len(c)} open POs fit equally well ({_list(c)})")
+        if rid == "D4.8" and ev.get("amounts"):
+            a = [x["text"] for x in ev["amounts"][:3]]
+            return _sentence(f"The page shows {'an amount' if len(a) == 1 else 'amounts'} the reading doesn't account for ({_list(a)}), such as a "
+                             f"handwritten correction, so a person checks before paying")
+        if rid == "D4.9" and ev.get("fields"):
+            return _sentence("A stain or ink mark covers the " + _list([field_label(k) for k in ev["fields"]]) +
+                             "; nothing on file can confirm it, so the vendor is asked to confirm")
+        if rid == "D3.8" and "payable" in ev:
+            return _sentence(f"The amount worked out to pay ({M(ev['payable'])}) differs from the invoice total ({M(ev['total'])}), "
+                             f"so it isn't approved automatically")
     except (KeyError, TypeError, ValueError):
         pass
     return _clean(msg, cur)

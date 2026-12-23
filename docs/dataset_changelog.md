@@ -1,5 +1,27 @@
 ## Dataset changelog
 
+### Dev extension — 2026-12-23: 16 dev cases added after the test-v1 error analysis
+
+The test-v1 error analysis found four defect types that dev did not contain at all (dev's damage cases were only blur and fade),
+which is why tuning never saw them and why test v2 exists. To verify the fixes on dev, not on test, dev gained 16 cases
+(`build.py --extend-dev`, dev seed family 1101+, first clash-free seed 1126; new dev-only vendors `DN01-DN08`, `DNX1-DNX3`; POs from
+38000), each failure type twice plus pass-cases that must still be approved:
+
+| case ids | kind | expected |
+|---|---|---|
+| dev-087, 088 | handwritten correction of the total | HOLD |
+| dev-089, 090 | stain over the invoice number | HOLD |
+| dev-091, 092 | handwritten remark that is not an amount | APPROVED |
+| dev-093 | stain over the total (rebuilt by arithmetic) | APPROVED |
+| dev-094 | stain over a line description | APPROVED |
+| dev-095, 096 | stated tax rate differs from the applied rate | HOLD |
+| dev-097, 098 | rounding difference on the total | APPROVED |
+| dev-099, 100 | typo PO; a second PO of the vendor has identical lines | HOLD |
+| dev-101, 102 | typo PO; a second PO has the same items with larger quantities | APPROVED |
+
+The original 86 dev cases are unchanged. The new rows live in `data/eval/dev/master_extra/`; `data/master/` is untouched. The default
+foreign name-word lists were used up, so this run alone added a few new words (Moselhof, Pembroke, Silver Lake, ...).
+
 ### Test v2 — 2026-12-23: fresh frozen test set, generated after the test-v1 error analysis
 
 **Why it exists.** Test v1 (254 cases, evaluated 2026-12-22) produced 4 false approvals out of 108 should-not-pay invoices. Their

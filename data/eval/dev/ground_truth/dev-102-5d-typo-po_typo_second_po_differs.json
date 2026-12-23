@@ -1,0 +1,93 @@
+{
+ "case_id": "dev-102-5d-typo-po_typo_second_po_differs",
+ "split": "dev",
+ "scenario": "5d-typo-po_typo_second_po_differs",
+ "template": "utility",
+ "template_seen": true,
+ "format": "scan300",
+ "file": "dev-102-5d-typo-po_typo_second_po_differs.pdf",
+ "file_type": "pdf",
+ "currency": "INR",
+ "vendor_id": "DN06",
+ "sender_email": "accounts@meghdoothvac.com",
+ "defences": [
+  "D4"
+ ],
+ "defects": [
+  "5d"
+ ],
+ "hard_negative": true,
+ "expected": {
+  "decision": "APPROVED",
+  "doc_type": "invoice",
+  "rule_ids": [
+   "D4.6"
+  ],
+  "autofills": [],
+  "corrections": [
+   {
+    "field": "po_number",
+    "from": "PO-3803X",
+    "to": "PO-38035"
+   }
+  ],
+  "vendor_request": [],
+  "children": [],
+  "payable": null
+ },
+ "fields": {
+  "document_type": "invoice",
+  "vendor_name": "Meghdoot HVAC Private Limited",
+  "vendor_tax_id": "33MHSCD3497P1Z0",
+  "invoice_number": "INV-01750",
+  "invoice_date": "2026-12-19",
+  "due_date": null,
+  "payment_terms": "2/10 Net 30",
+  "po_number": "PO-3803X",
+  "currency": "INR",
+  "billing_period": "Nov 2026",
+  "line_items": [
+   {
+    "item_code": "MHP-AMCH",
+    "description": "HVAC preventive maintenance - monthly",
+    "quantity": 3.0,
+    "unit_price": 36562,
+    "amount": 109686.0
+   },
+   {
+    "item_code": "MHP-GASR",
+    "description": "Refrigerant top-up R32 (per kg)",
+    "quantity": 8.0,
+    "unit_price": 1212,
+    "amount": 9696.0
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 119382.0,
+  "tax_rate": 18.0,
+  "tax_amount": 21488.76,
+  "total": 140870.76,
+  "amount_in_words": null,
+  "prices_include_tax": false,
+  "bank": {
+   "account_holder": "Meghdoot HVAC Private Limited",
+   "account_number": "70819823063793",
+   "ifsc": "CNRB0509947",
+   "swift": "CNRBINBB",
+   "bank_name": "Canara Bank"
+  }
+ },
+ "truth": {
+  "subtotal": 119382.0,
+  "tax_amount": 21488.76,
+  "total": 140870.76,
+  "vendor_id": "DN06",
+  "po_id": "PO-38035",
+  "invoice_number": "INV-01750"
+ },
+ "preconditions": [],
+ "damage": {},
+ "note": "",
+ "extra": {},
+ "original": null
+}

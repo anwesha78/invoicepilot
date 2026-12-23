@@ -24,6 +24,18 @@ def mask(a: str | None) -> str:
     return ("x" * max(len(a) - 4, 0) + a[-4:]) if a else "-"
 
 
+def mask_pair(a: str | None, b: str | None) -> tuple[str, str]:
+    """Mask two account numbers; when the masks would look identical (same last 4), also reveal the digits that differ."""
+    ma, mb = mask(a), mask(b)
+    na, nb = norm_account(a), norm_account(b)
+    if ma != mb or not na or not nb or na == nb:
+        return ma, mb
+    if len(na) != len(nb):
+        return f"{ma} ({len(na)} digits)", f"{mb} ({len(nb)} digits)"
+    keep = {i for i, (x, y) in enumerate(zip(na, nb)) if x != y} | set(range(len(na) - 4, len(na)))
+    return "".join(c if i in keep else "x" for i, c in enumerate(na)), "".join(c if i in keep else "x" for i, c in enumerate(nb))
+
+
 def check(ctx: Ctx, inv: dict) -> tuple[list[RuleResult], dict]:
     v = ctx.vendor
     ext = inv["ext"]
@@ -45,8 +57,8 @@ def check(ctx: Ctx, inv: dict) -> tuple[list[RuleResult], dict]:
         res.append(P("D2.1", D, "Account vs master", f"Account {mask(acct)} matches vendor master.", dict(invoice=mask(acct), master=mask(macct))))
     else:
         res.append(F("D2.1", D, "Account vs master", "freeze",
-                     f"Invoice account {mask(acct)} differs from verified master account {mask(macct)}. Payment frozen.",
-                     dict(invoice=mask(acct), master=mask(macct), invoice_full=acct)))
+                     f"Invoice account {mask_pair(acct, macct)[0]} differs from verified master account {mask_pair(acct, macct)[1]}. Payment frozen.",
+                     dict(invoice=mask_pair(acct, macct)[0], master=mask_pair(acct, macct)[1], invoice_full=acct)))
 
     # 2 routing: IFSC / SWIFT / bank name / country
     issues = []
