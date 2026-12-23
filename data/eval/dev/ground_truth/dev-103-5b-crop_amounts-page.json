@@ -1,0 +1,91 @@
+{
+ "case_id": "dev-103-5b-crop_amounts-page",
+ "split": "dev",
+ "scenario": "5b-crop_amounts-page",
+ "template": "corporate",
+ "template_seen": true,
+ "format": "scan300",
+ "file": "dev-103-5b-crop_amounts-page.pdf",
+ "file_type": "pdf",
+ "currency": "INR",
+ "vendor_id": "DM01",
+ "sender_email": "accounts@gangaprintingindustrie.com",
+ "defences": [
+  "D4"
+ ],
+ "defects": [
+  "5b"
+ ],
+ "hard_negative": false,
+ "expected": {
+  "decision": "HOLD",
+  "doc_type": "invoice",
+  "rule_ids": [
+   "D4.3"
+  ],
+  "autofills": [],
+  "corrections": [],
+  "vendor_request": [],
+  "children": [],
+  "payable": null
+ },
+ "fields": {
+  "document_type": "invoice",
+  "vendor_name": "Ganga Printing Industries",
+  "vendor_tax_id": "29GFZCX2812B1ZK",
+  "invoice_number": "GPI-1401",
+  "invoice_date": "2026-12-17",
+  "due_date": null,
+  "payment_terms": "Net 30",
+  "po_number": "PO-39001",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "GPI-BRO8",
+    "description": "Product brochure A4 8-page (per 100)",
+    "quantity": 8.0,
+    "unit_price": 3037,
+    "amount": 24296.0
+   },
+   {
+    "item_code": "GPI-LBL4",
+    "description": "Thermal labels 100x150 (roll of 500)",
+    "quantity": 50.0,
+    "unit_price": 513,
+    "amount": 25650.0
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 49946.0,
+  "tax_rate": 18.0,
+  "tax_amount": 8990.28,
+  "total": 58936.28,
+  "amount_in_words": "Rupees Fifty-Eight Thousand Nine Hundred Thirty-Six and Twenty-Eight Paise Only",
+  "prices_include_tax": false,
+  "bank": {
+   "account_holder": "Ganga Printing Industries",
+   "account_number": "55502321450104",
+   "ifsc": "CNRB0409369",
+   "swift": "CNRBINBB",
+   "bank_name": "Canara Bank"
+  }
+ },
+ "truth": {
+  "subtotal": 49946.0,
+  "tax_amount": 8990.28,
+  "total": 58936.28,
+  "vendor_id": "DM01",
+  "po_id": "PO-39001",
+  "invoice_number": "GPI-1401"
+ },
+ "preconditions": [],
+ "damage": {
+  "kind": "crop_amounts",
+  "field": null,
+  "crop_frac": 0.1507
+ },
+ "note": "",
+ "extra": {},
+ "original": null
+}

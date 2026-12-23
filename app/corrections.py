@@ -163,6 +163,18 @@ def fix_tax_id(tid: str | None, known: set | None = None) -> str | None:
     return cands.pop() if len(cands) == 1 else tid
 
 
+def tax_id_correction_allowed(read: str | None, fixed: str | None, readings: list) -> bool:
+    """A look-alike repair of a tax ID is allowed only if it leaves the check character as read, or every reader (at least two) read
+    the repaired value. A GSTIN that fails its check as read is otherwise never 'corrected' to a valid (master) value: it is held under
+    D0.5 and the vendor is asked (5e: an invalid GSTIN is never paid). Test-v2 error analysis, t2-100: printed check '0', read 'O',
+    repaired O -> D to the master GSTIN, approved."""
+    r, f = norm_id(read), norm_id(fixed)
+    if len(r) == len(f) == 15 and r[14] == f[14]:
+        return True
+    rs = [norm_id(x) for x in readings if x]
+    return len(rs) >= 2 and all(x == f for x in rs)
+
+
 def vendor_name_correction(ctx: Ctx, ext: dict) -> dict | None:
     v = ctx.vendor
     if not v or not ext.get("vendor_name"):

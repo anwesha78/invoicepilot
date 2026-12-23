@@ -264,3 +264,61 @@ def prove_quantities(ext: dict, prov: dict) -> list[dict]:
             out.append(dict(field=f"line_items.{i}.quantity", value=ln["quantity"], source="computed",
                             how="not found on the page; equals amount / unit price exactly"))
     return out
+
+
+# ---------------- amount proof (test-v2 error analysis, t2-084) ----------------
+_LINE_AMOUNT = re.compile(r"line_items\.\d+\.amount")
+
+
+def is_critical_amount(path: str) -> bool:
+    return path in ("subtotal", "tax_amount", "total") or bool(_LINE_AMOUNT.fullmatch(path))
+
+
+def prove_amounts(ext: dict, prov: dict, checks: list[dict]) -> list[str]:
+    """Reader agreement alone is not grounding: two readers can infer the same number that is not printed (a crop removed the amounts
+    column, both computed quantity x price). A critical amount (line amount, subtotal, tax, total) counts only if it is located on the
+    page, or proven by arithmetic from values that ARE located on the page:
+      * line amount = quantity x unit price, both located;
+      * subtotal = sum of the line amounts (each located or proven), or total - tax with the total located;
+      * tax = what the arithmetic checks expect from a located-or-proven subtotal;
+      * total = subtotal + tax, and only if the subtotal or every line amount is itself printed and located. Quantity x price proves
+        what the lines would cost, not what the vendor billed, so a total is never derived from derived amounts alone.
+    Proven amounts are marked in prov (how + corroborated). Returns the critical amounts that are neither located nor proven."""
+    def loc(p):
+        v = prov.get(p)
+        return bool(v and (v.get("grounded") or v.get("source") == "human"))
+
+    def seen(p):
+        v = prov.get(p)
+        return loc(p) or bool(v and v.get("proof"))
+
+    def mark(p, how):
+        prov.setdefault(p, dict(grounded=False, page=None, bbox=None, source="invoice")).update(proof=how, corroborated=True, how=how)
+
+    lines = ext.get("line_items") or []
+    amt_paths = [f"line_items.{i}.amount" for i, ln in enumerate(lines) if ln.get("amount") is not None]
+    for i, ln in enumerate(lines):
+        p = f"line_items.{i}.amount"
+        q, u, a = ln.get("quantity"), ln.get("unit_price"), ln.get("amount")
+        if a is None or seen(p) or q is None or u is None:
+            continue
+        if loc(f"line_items.{i}.quantity") and loc(f"line_items.{i}.unit_price") and abs(money(q * u) - a) <= 0.011:
+            mark(p, "not found on the page; equals quantity x unit price, both printed on the page")
+    arith_ok = bool(checks) and all(c["ok"] for c in checks)
+    sub, tax, tot = ext.get("subtotal"), ext.get("tax_amount"), ext.get("total")
+    lines_seen = bool(amt_paths) and all(seen(p) for p in amt_paths)
+    lines_loc = bool(amt_paths) and all(loc(p) for p in amt_paths)
+    if arith_ok:
+        for _ in range(2):          # subtotal <-> tax <-> total can unlock each other once
+            if sub is not None and not seen("subtotal"):
+                if lines_seen:
+                    mark("subtotal", "not found on the page; equals the sum of the line amounts")
+                elif loc("total") and (tax is None or seen("tax_amount")):
+                    mark("subtotal", "not found on the page; equals the printed total minus tax")
+            sub_ok = seen("subtotal") if sub is not None else lines_seen
+            if tax is not None and not seen("tax_amount") and sub_ok:
+                mark("tax_amount", "not found on the page; equals the tax the arithmetic checks expect from the subtotal")
+            if tot is not None and not seen("total") and sub_ok and (tax is None or seen("tax_amount")) and (loc("subtotal") or lines_loc):
+                mark("total", "not legible on the page; equals subtotal + tax, with the subtotal (or every line amount) printed")
+    paths = amt_paths + [k for k, v in (("subtotal", sub), ("tax_amount", tax), ("total", tot)) if v is not None]
+    return [p for p in paths if not seen(p)]

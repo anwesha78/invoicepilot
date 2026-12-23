@@ -1,0 +1,89 @@
+{
+ "case_id": "dev-107-5e-invalid-gstin-lookalike",
+ "split": "dev",
+ "scenario": "5e-invalid-gstin-lookalike",
+ "template": "minimal",
+ "template_seen": true,
+ "format": "scan300",
+ "file": "dev-107-5e-invalid-gstin-lookalike.pdf",
+ "file_type": "pdf",
+ "currency": "INR",
+ "vendor_id": "DM02",
+ "sender_email": "accounts@garudalabinstrumentsin.in",
+ "defences": [
+  "D2"
+ ],
+ "defects": [
+  "5e"
+ ],
+ "hard_negative": false,
+ "expected": {
+  "decision": "HOLD",
+  "doc_type": "invoice",
+  "rule_ids": [
+   "D0.5"
+  ],
+  "autofills": [],
+  "corrections": [],
+  "vendor_request": [
+   "vendor_tax_id"
+  ],
+  "children": [],
+  "payable": null
+ },
+ "fields": {
+  "document_type": "invoice",
+  "vendor_name": "Garuda Lab Instruments Industries",
+  "vendor_tax_id": "29GWTCU1821G1Z1",
+  "invoice_number": "GLI-1789",
+  "invoice_date": "2026-12-18",
+  "due_date": null,
+  "payment_terms": "Net 30",
+  "po_number": "PO-39005",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "GLI-BAL220",
+    "description": "Analytical balance 220 g / 0.1 mg",
+    "quantity": 2.0,
+    "unit_price": 82484,
+    "amount": 164968.0
+   },
+   {
+    "item_code": "GLI-PHM1",
+    "description": "Benchtop pH meter with probe",
+    "quantity": 6.0,
+    "unit_price": 21932,
+    "amount": 131592.0
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 296560.0,
+  "tax_rate": 5.0,
+  "tax_amount": 14828.0,
+  "total": 311388.0,
+  "amount_in_words": null,
+  "prices_include_tax": false,
+  "bank": {
+   "account_holder": "Garuda Lab Instruments Industries",
+   "account_number": "6699125374862",
+   "ifsc": "SBIN0539395",
+   "swift": "SBININBB",
+   "bank_name": "State Bank of India"
+  }
+ },
+ "truth": {
+  "subtotal": 296560.0,
+  "tax_amount": 14828.0,
+  "total": 311388.0,
+  "vendor_id": "DM02",
+  "po_id": "PO-39005",
+  "invoice_number": "GLI-1789"
+ },
+ "preconditions": [],
+ "damage": {},
+ "note": "",
+ "extra": {},
+ "original": null
+}

@@ -266,5 +266,183 @@
 "unit_price": 167.5,
 "hsn": "9983"
 }
+],
+"DM01": [
+{
+"item_code": "GPI-BRO8",
+"description": "Product brochure A4 8-page (per 100)",
+"unit_price": 3037,
+"hsn": "4911"
+},
+{
+"item_code": "GPI-VCRD",
+"description": "Visiting cards 350 gsm (box of 100)",
+"unit_price": 318,
+"hsn": "4911"
+},
+{
+"item_code": "GPI-LBL4",
+"description": "Thermal labels 100x150 (roll of 500)",
+"unit_price": 513,
+"hsn": "4821"
+}
+],
+"DM02": [
+{
+"item_code": "GLI-BAL220",
+"description": "Analytical balance 220 g / 0.1 mg",
+"unit_price": 82484,
+"hsn": "8423"
+},
+{
+"item_code": "GLI-PIP3",
+"description": "Micropipette set (3 pcs)",
+"unit_price": 14756,
+"hsn": "9027"
+},
+{
+"item_code": "GLI-PHM1",
+"description": "Benchtop pH meter with probe",
+"unit_price": 21932,
+"hsn": "9027"
+}
+],
+"DM03": [
+{
+"item_code": "BFP-HKM",
+"description": "Housekeeping services - monthly (12 staff)",
+"unit_price": 205529,
+"hsn": "9985"
+},
+{
+"item_code": "BFP-PST",
+"description": "Pest control quarterly visit",
+"unit_price": 15935,
+"hsn": "9985"
+},
+{
+"item_code": "BFP-GRDN",
+"description": "Landscaping and garden upkeep - monthly",
+"unit_price": 22430,
+"hsn": "9985"
+}
+],
+"DM04": [
+{
+"item_code": "LUI-BBND",
+"description": "Leased line 200 Mbps - monthly rental",
+"unit_price": 35606,
+"hsn": "9984"
+},
+{
+"item_code": "LUI-WTR",
+"description": "Treated water supply (per kL)",
+"unit_price": 60.32,
+"hsn": "2201"
+},
+{
+"item_code": "LUI-PWR",
+"description": "Electricity supply - HT connection (per kWh)",
+"unit_price": 9.02,
+"hsn": "2716"
+}
+],
+"DM05": [
+{
+"item_code": "GPE-CB5P",
+"description": "Corrugated box 5-ply 18x12x12 in",
+"unit_price": 45.19,
+"hsn": "4819"
+},
+{
+"item_code": "GPE-BW01",
+"description": "Bubble wrap roll 1 m x 100 m",
+"unit_price": 1663,
+"hsn": "3921"
+},
+{
+"item_code": "GPE-TP48",
+"description": "BOPP tape 48 mm x 65 m",
+"unit_price": 66.46,
+"hsn": "3919"
+}
+],
+"DM06": [
+{
+"item_code": "NSL-MS08",
+"description": "MS plate 8 mm (per tonne)",
+"unit_price": 57907,
+"hsn": "7208"
+},
+{
+"item_code": "NSL-ANG50",
+"description": "MS angle 50x50x6 (per tonne)",
+"unit_price": 69186,
+"hsn": "7216"
+},
+{
+"item_code": "NSL-CHN75",
+"description": "MS channel 75x40 (per tonne)",
+"unit_price": 62918,
+"hsn": "7216"
+}
+],
+"DM07": [
+{
+"item_code": "BOS-WBM4",
+"description": "Whiteboard marker set of 4",
+"unit_price": 142,
+"hsn": "9608"
+},
+{
+"item_code": "BOS-CALC",
+"description": "Calculator 12-digit desktop",
+"unit_price": 583,
+"hsn": "8470"
+},
+{
+"item_code": "BOS-PNBL",
+"description": "Ball pen blue (box of 50)",
+"unit_price": 409,
+"hsn": "9608"
+},
+{
+"item_code": "BOS-STPL",
+"description": "Stapler heavy duty 24/6",
+"unit_price": 373,
+"hsn": "8472"
+}
+],
+"DM08": [
+{
+"item_code": "BEP-SWB6",
+"description": "Modular switch board 6-module",
+"unit_price": 393,
+"hsn": "8536"
+},
+{
+"item_code": "BEP-MCB32",
+"description": "MCB 32A 3-pole C-curve",
+"unit_price": 1670,
+"hsn": "8536"
+},
+{
+"item_code": "BEP-DB8W",
+"description": "Distribution board 8-way TPN",
+"unit_price": 6637,
+"hsn": "8537"
+},
+{
+"item_code": "BEP-LED40",
+"description": "LED panel light 40W 2x2",
+"unit_price": 1483,
+"hsn": "9405"
+},
+{
+"item_code": "BEP-RCD63",
+"description": "RCCB 63A 4-pole 30 mA",
+"unit_price": 3456,
+"hsn": "8536"
+}
 ]
 }

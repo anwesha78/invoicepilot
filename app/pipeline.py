@@ -19,7 +19,8 @@ import fitz
 import numpy as np
 
 from . import config, llm
-from .corrections import (correct_date, correct_po, due_from_terms, fix_lookalikes, fix_tax_id, labelled_invoice_no, vendor_name_correction)
+from .corrections import (correct_date, correct_po, due_from_terms, fix_lookalikes, fix_tax_id, labelled_invoice_no, tax_id_correction_allowed,
+                          vendor_name_correction)
 from .db import DB
 from .decide import decide
 from . import marks as page_marks
@@ -32,7 +33,7 @@ from .readers import ocr as OCR
 from .readers.quality import is_blank, prepare
 from .readers.text import has_text_layer, layout_text, pdf_words
 from .rules import d0_intake, d1_duplicates, d2_bank, d3_match, d4_messy
-from .verify import arithmetic, failing_fields, merge_readers, rebuild_missing, resolve_amount_disagreements
+from .verify import arithmetic, failing_fields, is_critical_amount, merge_readers, prove_amounts, rebuild_missing, resolve_amount_disagreements
 
 # Order changed 2026-12-23 after test v1 completed: gemini-3.5-flash-lite now ahead of gemini-3.1-flash-lite (test v1 ran with 3.1 first).
 TEXT_FALLBACKS = [config.TEXT_LLM, "gemini:gemini-3.5-flash-lite", "gemini:gemini-3.1-flash-lite", "groq:openai/gpt-oss-20b", "groq:qwen/qwen3.8-27b"]
@@ -504,18 +505,15 @@ def _process_doc(db: DB, em: Emitter, run_id: str, doc: dict, sender_email, opts
             top = p.split(".")[0] if not p.startswith("bank.") else p
             if p in (opts.overrides or {}):
                 v.update(source="human", corroborated=True)
+            if is_critical_amount(p):
+                continue        # reader agreement alone is not grounding for an amount (t2-084): located, or proven below
             if agreement.get(p) in ("agree", "resolved_validation") or agreement.get(top) == "agree" or (p.startswith("line_items") and agreement.get("line_items") == "agree"):
                 v["corroborated"] = True
+        # an amount that cannot be found on the page (stain, blur) is accepted only if arithmetic proves it from values that ARE on the page
+        prove_amounts(ext, prov, checks)
         # a line quantity that cannot be found on the page (not printed, or OCR missed a small number) but equals exactly amount / unit price,
         # both of which ARE on the page, is proven by arithmetic: recorded as a computed fill, not a grounding failure
         fills += prove_quantities(ext, prov)
-        # an amount that cannot be found on the page (stain, blur) but equals exactly what the other, grounded amounts compute
-        # is verified by arithmetic
-        if checks and all(c["ok"] for c in checks):
-            for k in ("subtotal", "tax_amount", "total"):
-                pv = prov.get(k)
-                if pv and not pv.get("grounded") and ext.get(k) is not None:
-                    pv.update(corroborated=True, how="not legible on the page; equals the arithmetic of the grounded lines and tax")
         st.data = dict(arithmetic=checks, amount_disagreements=amount_notes, reread=reread, rounding=rounding, unresolved=len(unresolved), agreement=agreement,
                        grounded=sum(1 for v in prov.values() if v["grounded"]), total=len(prov))
     ext_read = json.loads(json.dumps(ext, default=str))     # what the readers produced (before corrections/fills) - for field accuracy
@@ -536,7 +534,7 @@ def _process_doc(db: DB, em: Emitter, run_id: str, doc: dict, sender_email, opts
                 ext["invoice_number"] = fx
         if ext.get("vendor_tax_id"):
             fx = fix_tax_id(ext["vendor_tax_id"], {r["tax_id"] for r in db.q("SELECT tax_id FROM vendors")})
-            if fx != ext["vendor_tax_id"]:
+            if fx != ext["vendor_tax_id"] and tax_id_correction_allowed(ext["vendor_tax_id"], fx, [x.get("vendor_tax_id") for x in (a, b) if x]):
                 corrections.append(dict(field="vendor_tax_id", **{"from": ext["vendor_tax_id"], "to": fx}, why="look-alike; unique candidate with valid check character, matches vendor master"))
                 ext["vendor_tax_id"] = fx
         b = ext.get("bank") or {}
@@ -636,6 +634,8 @@ def _process_doc(db: DB, em: Emitter, run_id: str, doc: dict, sender_email, opts
             if c["field"] in prov:
                 prov[c["field"]]["corrected_from"] = c["from"]
                 prov[c["field"]]["corroborated"] = True
+        # final amount proof, after fills (a computed total is subject to the same rule as a read one)
+        unproven_amounts = prove_amounts(ext, prov, arithmetic(ext)) if ext.get("document_type") in ("invoice", "credit_note", None) else []
         st.data = dict(vendor=ctx.vendor["vendor_id"] if ctx.vendor else None, vendor_match=ctx.vendor_match, po=ctx.po_id, po_source=ctx.po_source,
                        po_finder=ctx.po_finder, fills=fills, corrections=corrections, missing=missing)
     # page checks (test-v1 error analysis): amounts on the page the reading does not explain; foreign marks over unconfirmable fields
@@ -649,7 +649,8 @@ def _process_doc(db: DB, em: Emitter, run_id: str, doc: dict, sender_email, opts
                sha256=sha, phash=doc.get("phash") if doc_index == 1 else None, fingerprint=fp, sender_email=sender_email, page_text=idx.full_text,
                quality=doc["quality"], readers=readers, agreement=agreement, bank_printed=bank_printed, arith_unresolved=unresolved, rounding_fix=rounding,
                qr_token=doc.get("qr") if doc_index == 1 else None, n_pages=len(doc["pages"]) + doc.get("blank_pages", 0), blank_pages=doc.get("blank_pages", 0),
-               n_docs=n_docs, doc_index=doc_index, page_range=page_range, page_amounts=page_amounts, field_marks=field_marks)
+               n_docs=n_docs, doc_index=doc_index, page_range=page_range, page_amounts=page_amounts, field_marks=field_marks,
+               unproven_amounts=unproven_amounts)
     if rounding:
         ext["total_printed"] = ext.get("total")
         ext["total"] = rounding["to"]

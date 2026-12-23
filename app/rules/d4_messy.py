@@ -43,6 +43,9 @@ def check(ctx: Ctx, inv: dict) -> list[RuleResult]:
     prov = inv.get("prov") or {}
     ung = [p for p in CRITICAL + [k for k in prov if k.startswith("line_items.") and k.endswith((".quantity", ".unit_price", ".amount"))]
            if p in prov and prov[p].get("source", "invoice") == "invoice" and not prov[p].get("grounded") and not prov[p].get("corroborated")]
+    # critical amounts (line amounts, subtotal, tax, total; read or computed) that are neither on the page nor proven by arithmetic from
+    # values on the page (test-v2 error analysis: reader agreement alone is not grounding)
+    ung += [p for p in inv.get("unproven_amounts") or [] if p not in ung]
     if ung:
         res.append(F("D4.3", D, "Grounding", "hold", f"{len(ung)} value(s) not found on the page: {', '.join(ung[:6])}.", dict(ungrounded=ung)))
     else:

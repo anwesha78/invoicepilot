@@ -1,0 +1,96 @@
+{
+ "case_id": "dev-105-5b-crop_margin-page",
+ "split": "dev",
+ "scenario": "5b-crop_margin-page",
+ "template": "gst_einvoice",
+ "template_seen": true,
+ "format": "scan300",
+ "file": "dev-105-5b-crop_margin-page.pdf",
+ "file_type": "pdf",
+ "currency": "INR",
+ "vendor_id": "DM03",
+ "sender_email": "accounts@brahmaputrafacility.in",
+ "defences": [
+  "D4"
+ ],
+ "defects": [
+  "5b"
+ ],
+ "hard_negative": false,
+ "expected": {
+  "decision": "APPROVED",
+  "doc_type": "invoice",
+  "rule_ids": [],
+  "autofills": [],
+  "corrections": [],
+  "vendor_request": [],
+  "children": [],
+  "payable": null
+ },
+ "fields": {
+  "document_type": "invoice",
+  "vendor_name": "Brahmaputra Facility Private Limited",
+  "vendor_tax_id": "24BMMCL2240N1ZM",
+  "invoice_number": "BFP/26-27/1791",
+  "invoice_date": "2026-12-18",
+  "due_date": null,
+  "payment_terms": "Net 45",
+  "po_number": "PO-39003",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "BFP-HKM",
+    "description": "Housekeeping services - monthly (12 staff)",
+    "quantity": 2.0,
+    "unit_price": 205529,
+    "amount": 411058.0
+   },
+   {
+    "item_code": "BFP-PST",
+    "description": "Pest control quarterly visit",
+    "quantity": 20.0,
+    "unit_price": 15935,
+    "amount": 318700.0
+   },
+   {
+    "item_code": "BFP-GRDN",
+    "description": "Landscaping and garden upkeep - monthly",
+    "quantity": 5.0,
+    "unit_price": 22430,
+    "amount": 112150.0
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 841908.0,
+  "tax_rate": 18.0,
+  "tax_amount": 151543.44,
+  "total": 993451.44,
+  "amount_in_words": "Rupees Nine Lakh Ninety-Three Thousand Four Hundred Fifty-One and Forty-Four Paise Only",
+  "prices_include_tax": false,
+  "bank": {
+   "account_holder": "Brahmaputra Facility Private Limited",
+   "account_number": "21393411868826",
+   "ifsc": "IDFB0263803",
+   "swift": "IDFBINBB",
+   "bank_name": "IDFC First Bank"
+  }
+ },
+ "truth": {
+  "subtotal": 841908.0,
+  "tax_amount": 151543.44,
+  "total": 993451.44,
+  "vendor_id": "DM03",
+  "po_id": "PO-39003",
+  "invoice_number": "BFP/26-27/1791"
+ },
+ "preconditions": [],
+ "damage": {
+  "kind": "crop_margin",
+  "field": null,
+  "crop_frac": 0.0272
+ },
+ "note": "",
+ "extra": {},
+ "original": null
+}
