@@ -1,0 +1,431 @@
+{
+ "case_id": "t2-002-happy-multipage50",
+ "split": "t2",
+ "scenario": "happy-multipage50",
+ "template": "gst_tax",
+ "template_seen": true,
+ "format": "scan300",
+ "file": "t2-002-happy-multipage50.pdf",
+ "file_type": "pdf",
+ "currency": "INR",
+ "vendor_id": "W02",
+ "sender_email": "accounts@indusprintingltd.co.in",
+ "defences": [],
+ "defects": [],
+ "hard_negative": false,
+ "expected": {
+  "decision": "APPROVED",
+  "doc_type": "invoice",
+  "rule_ids": [],
+  "autofills": [],
+  "corrections": [],
+  "vendor_request": [],
+  "children": [],
+  "payable": null
+ },
+ "fields": {
+  "document_type": "invoice",
+  "vendor_name": "Indus Printing Ltd",
+  "vendor_tax_id": "29IWQCV9856E1ZY",
+  "invoice_number": "1320",
+  "invoice_date": "2026-12-17",
+  "due_date": null,
+  "payment_terms": "2/10 Net 30",
+  "po_number": "PO-70006",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "IPL-LBL4-01",
+    "description": "Thermal labels 100x150 (roll of 500) - lot 1",
+    "quantity": 4.0,
+    "unit_price": 548,
+    "amount": 2192.0
+   },
+   {
+    "item_code": "IPL-VCRD-01",
+    "description": "Visiting cards 350 gsm (box of 100) - lot 1",
+    "quantity": 2.0,
+    "unit_price": 361,
+    "amount": 722.0
+   },
+   {
+    "item_code": "IPL-BRO8-01",
+    "description": "Product brochure A4 8-page (per 100) - lot 1",
+    "quantity": 10.0,
+    "unit_price": 2977,
+    "amount": 29770.0
+   },
+   {
+    "item_code": "IPL-LBL4-02",
+    "description": "Thermal labels 100x150 (roll of 500) - lot 2",
+    "quantity": 10.0,
+    "unit_price": 548,
+    "amount": 5480.0
+   },
+   {
+    "item_code": "IPL-VCRD-02",
+    "description": "Visiting cards 350 gsm (box of 100) - lot 2",
+    "quantity": 4.0,
+    "unit_price": 361,
+    "amount": 1444.0
+   },
+   {
+    "item_code": "IPL-BRO8-02",
+    "description": "Product brochure A4 8-page (per 100) - lot 2",
+    "quantity": 2.0,
+    "unit_price": 2977,
+    "amount": 5954.0
+   },
+   {
+    "item_code": "IPL-LBL4-03",
+    "description": "Thermal labels 100x150 (roll of 500) - lot 3",
+    "quantity": 2.0,
+    "unit_price": 548,
+    "amount": 1096.0
+   },
+   {
+    "item_code": "IPL-VCRD-03",
+    "description": "Visiting cards 350 gsm (box of 100) - lot 3",
+    "quantity": 5.0,
+    "unit_price": 361,
+    "amount": 1805.0
+   },
+   {
+    "item_code": "IPL-BRO8-03",
+    "description": "Product brochure A4 8-page (per 100) - lot 3",
+    "quantity": 4.0,
+    "unit_price": 2977,
+    "amount": 11908.0
+   },
+   {
+    "item_code": "IPL-LBL4-04",
+    "description": "Thermal labels 100x150 (roll of 500) - lot 4",
+    "quantity": 2.0,
+    "unit_price": 548,
+    "amount": 1096.0
+   },
+   {
+    "item_code": "IPL-VCRD-04",
+    "description": "Visiting cards 350 gsm (box of 100) - lot 4",
+    "quantity": 10.0,
+    "unit_price": 361,
+    "amount": 3610.0
+   },
+   {
+    "item_code": "IPL-BRO8-04",
+    "description": "Product brochure A4 8-page (per 100) - lot 4",
+    "quantity": 4.0,
+    "unit_price": 2977,
+    "amount": 11908.0
+   },
+   {
+    "item_code": "IPL-LBL4-05",
+    "description": "Thermal labels 100x150 (roll of 500) - lot 5",
+    "quantity": 3.0,
+    "unit_price": 548,
+    "amount": 1644.0
+   },
+   {
+    "item_code": "IPL-VCRD-05",
+    "description": "Visiting cards 350 gsm (box of 100) - lot 5",
+    "quantity": 5.0,
+    "unit_price": 361,
+    "amount": 1805.0
+   },
+   {
+    "item_code": "IPL-BRO8-05",
+    "description": "Product brochure A4 8-page (per 100) - lot 5",
+    "quantity": 10.0,
+    "unit_price": 2977,
+    "amount": 29770.0
+   },
+   {
+    "item_code": "IPL-LBL4-06",
+    "description": "Thermal labels 100x150 (roll of 500) - lot 6",
+    "quantity": 2.0,
+    "unit_price": 548,
+    "amount": 1096.0
+   },
+   {
+    "item_code": "IPL-VCRD-06",
+    "description": "Visiting cards 350 gsm (box of 100) - lot 6",
+    "quantity": 5.0,
+    "unit_price": 361,
+    "amount": 1805.0
+   },
+   {
+    "item_code": "IPL-BRO8-06",
+    "description": "Product brochure A4 8-page (per 100) - lot 6",
+    "quantity": 5.0,
+    "unit_price": 2977,
+    "amount": 14885.0
+   },
+   {
+    "item_code": "IPL-LBL4-07",
+    "description": "Thermal labels 100x150 (roll of 500) - lot 7",
+    "quantity": 10.0,
+    "unit_price": 548,
+    "amount": 5480.0
+   },
+   {
+    "item_code": "IPL-VCRD-07",
+    "description": "Visiting cards 350 gsm (box of 100) - lot 7",
+    "quantity": 3.0,
+    "unit_price": 361,
+    "amount": 1083.0
+   },
+   {
+    "item_code": "IPL-BRO8-07",
+    "description": "Product brochure A4 8-page (per 100) - lot 7",
+    "quantity": 4.0,
+    "unit_price": 2977,
+    "amount": 11908.0
+   },
+   {
+    "item_code": "IPL-LBL4-08",
+    "description": "Thermal labels 100x150 (roll of 500) - lot 8",
+    "quantity": 4.0,
+    "unit_price": 548,
+    "amount": 2192.0
+   },
+   {
+    "item_code": "IPL-VCRD-08",
+    "description": "Visiting cards 350 gsm (box of 100) - lot 8",
+    "quantity": 3.0,
+    "unit_price": 361,
+    "amount": 1083.0
+   },
+   {
+    "item_code": "IPL-BRO8-08",
+    "description": "Product brochure A4 8-page (per 100) - lot 8",
+    "quantity": 5.0,
+    "unit_price": 2977,
+    "amount": 14885.0
+   },
+   {
+    "item_code": "IPL-LBL4-09",
+    "description": "Thermal labels 100x150 (roll of 500) - lot 9",
+    "quantity": 10.0,
+    "unit_price": 548,
+    "amount": 5480.0
+   },
+   {
+    "item_code": "IPL-VCRD-09",
+    "description": "Visiting cards 350 gsm (box of 100) - lot 9",
+    "quantity": 2.0,
+    "unit_price": 361,
+    "amount": 722.0
+   },
+   {
+    "item_code": "IPL-BRO8-09",
+    "description": "Product brochure A4 8-page (per 100) - lot 9",
+    "quantity": 10.0,
+    "unit_price": 2977,
+    "amount": 29770.0
+   },
+   {
+    "item_code": "IPL-LBL4-10",
+    "description": "Thermal labels 100x150 (roll of 500) - lot 10",
+    "quantity": 3.0,
+    "unit_price": 548,
+    "amount": 1644.0
+   },
+   {
+    "item_code": "IPL-VCRD-10",
+    "description": "Visiting cards 350 gsm (box of 100) - lot 10",
+    "quantity": 10.0,
+    "unit_price": 361,
+    "amount": 3610.0
+   },
+   {
+    "item_code": "IPL-BRO8-10",
+    "description": "Product brochure A4 8-page (per 100) - lot 10",
+    "quantity": 4.0,
+    "unit_price": 2977,
+    "amount": 11908.0
+   },
+   {
+    "item_code": "IPL-LBL4-11",
+    "description": "Thermal labels 100x150 (roll of 500) - lot 11",
+    "quantity": 4.0,
+    "unit_price": 548,
+    "amount": 2192.0
+   },
+   {
+    "item_code": "IPL-VCRD-11",
+    "description": "Visiting cards 350 gsm (box of 100) - lot 11",
+    "quantity": 5.0,
+    "unit_price": 361,
+    "amount": 1805.0
+   },
+   {
+    "item_code": "IPL-BRO8-11",
+    "description": "Product brochure A4 8-page (per 100) - lot 11",
+    "quantity": 3.0,
+    "unit_price": 2977,
+    "amount": 8931.0
+   },
+   {
+    "item_code": "IPL-LBL4-12",
+    "description": "Thermal labels 100x150 (roll of 500) - lot 12",
+    "quantity": 5.0,
+    "unit_price": 548,
+    "amount": 2740.0
+   },
+   {
+    "item_code": "IPL-VCRD-12",
+    "description": "Visiting cards 350 gsm (box of 100) - lot 12",
+    "quantity": 5.0,
+    "unit_price": 361,
+    "amount": 1805.0
+   },
+   {
+    "item_code": "IPL-BRO8-12",
+    "description": "Product brochure A4 8-page (per 100) - lot 12",
+    "quantity": 4.0,
+    "unit_price": 2977,
+    "amount": 11908.0
+   },
+   {
+    "item_code": "IPL-LBL4-13",
+    "description": "Thermal labels 100x150 (roll of 500) - lot 13",
+    "quantity": 3.0,
+    "unit_price": 548,
+    "amount": 1644.0
+   },
+   {
+    "item_code": "IPL-VCRD-13",
+    "description": "Visiting cards 350 gsm (box of 100) - lot 13",
+    "quantity": 3.0,
+    "unit_price": 361,
+    "amount": 1083.0
+   },
+   {
+    "item_code": "IPL-BRO8-13",
+    "description": "Product brochure A4 8-page (per 100) - lot 13",
+    "quantity": 4.0,
+    "unit_price": 2977,
+    "amount": 11908.0
+   },
+   {
+    "item_code": "IPL-LBL4-14",
+    "description": "Thermal labels 100x150 (roll of 500) - lot 14",
+    "quantity": 2.0,
+    "unit_price": 548,
+    "amount": 1096.0
+   },
+   {
+    "item_code": "IPL-VCRD-14",
+    "description": "Visiting cards 350 gsm (box of 100) - lot 14",
+    "quantity": 5.0,
+    "unit_price": 361,
+    "amount": 1805.0
+   },
+   {
+    "item_code": "IPL-BRO8-14",
+    "description": "Product brochure A4 8-page (per 100) - lot 14",
+    "quantity": 2.0,
+    "unit_price": 2977,
+    "amount": 5954.0
+   },
+   {
+    "item_code": "IPL-LBL4-15",
+    "description": "Thermal labels 100x150 (roll of 500) - lot 15",
+    "quantity": 5.0,
+    "unit_price": 548,
+    "amount": 2740.0
+   },
+   {
+    "item_code": "IPL-VCRD-15",
+    "description": "Visiting cards 350 gsm (box of 100) - lot 15",
+    "quantity": 10.0,
+    "unit_price": 361,
+    "amount": 3610.0
+   },
+   {
+    "item_code": "IPL-BRO8-15",
+    "description": "Product brochure A4 8-page (per 100) - lot 15",
+    "quantity": 5.0,
+    "unit_price": 2977,
+    "amount": 14885.0
+   },
+   {
+    "item_code": "IPL-LBL4-16",
+    "description": "Thermal labels 100x150 (roll of 500) - lot 16",
+    "quantity": 2.0,
+    "unit_price": 548,
+    "amount": 1096.0
+   },
+   {
+    "item_code": "IPL-VCRD-16",
+    "description": "Visiting cards 350 gsm (box of 100) - lot 16",
+    "quantity": 10.0,
+    "unit_price": 361,
+    "amount": 3610.0
+   },
+   {
+    "item_code": "IPL-BRO8-16",
+    "description": "Product brochure A4 8-page (per 100) - lot 16",
+    "quantity": 4.0,
+    "unit_price": 2977,
+    "amount": 11908.0
+   },
+   {
+    "item_code": "IPL-LBL4-17",
+    "description": "Thermal labels 100x150 (roll of 500) - lot 17",
+    "quantity": 4.0,
+    "unit_price": 548,
+    "amount": 2192.0
+   },
+   {
+    "item_code": "IPL-VCRD-17",
+    "description": "Visiting cards 350 gsm (box of 100) - lot 17",
+    "quantity": 10.0,
+    "unit_price": 361,
+    "amount": 3610.0
+   },
+   {
+    "item_code": "IPL-BRO8-17",
+    "description": "Product brochure A4 8-page (per 100) - lot 17",
+    "quantity": 3.0,
+    "unit_price": 2977,
+    "amount": 8931.0
+   },
+   {
+    "item_code": "IPL-LBL4-18",
+    "description": "Thermal labels 100x150 (roll of 500) - lot 18",
+    "quantity": 10.0,
+    "unit_price": 548,
+    "amount": 5480.0
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 328688.0,
+  "tax_rate": 18.0,
+  "tax_amount": 59163.84,
+  "total": 387851.84,
+  "amount_in_words": "Rupees Three Lakh Eighty-Seven Thousand Eight Hundred Fifty-One and Eighty-Four Paise Only",
+  "prices_include_tax": false,
+  "bank": {
+   "account_holder": "Indus Printing Ltd",
+   "account_number": "48783432911644",
+   "ifsc": "YESB0746187",
+   "swift": "YESBINBB",
+   "bank_name": "Yes Bank"
+  }
+ },
+ "truth": {
+  "subtotal": 328688.0,
+  "tax_amount": 59163.84,
+  "total": 387851.84,
+  "vendor_id": "W02",
+  "po_id": "PO-70006",
+  "invoice_number": "1320"
+ },
+ "preconditions": [],
+ "damage": {},
+ "note": "multipage50",
+ "extra": {},
+ "original": null
+}

@@ -93,6 +93,8 @@ def field_text(spec, field) -> str | None:
         return fmt_date(spec["invoice_date"], ds)
     if field == "invoice_number":
         return spec.get("invoice_number")
+    if field == "line_description":
+        return spec["lines"][0]["description"] if spec.get("lines") else None
     return None
 
 
@@ -116,7 +118,7 @@ def produce(case: dict, R: Renderer) -> tuple[bytes, str]:
         return pdf[: int(len(pdf) * 0.45)] + b"\x00\x13garbage-trailer", "pdf"
     if fmt in ("born_digital", "landscape") and not dmg:
         return pdf, "pdf"
-    if fmt == "born_digital" and dmg and dmg.get("kind") in ("stamp", "handwritten_correction"):
+    if fmt == "born_digital" and dmg and dmg.get("kind") in ("stamp", "handwritten_correction", "handwritten_note"):
         return pdf, "pdf"
     dpi = {"scan300": 300, "scan150": 150, "photo": 200}.get(fmt, 200)
     imgs = D.pdf_to_images(pdf, dpi)
@@ -234,9 +236,9 @@ VENDOR_COLS = ["vendor_id", "entity_id", "legal_name", "tax_id", "address", "ema
                "invoice_prefix", "payment_terms", "state", "country", "freelancer", "split"]
 
 
-def dump(name, rows, cols=None):
+def dump(name, rows, cols=None, dest=None):
     cols = cols or list(rows[0].keys())
-    with open(MASTER / f"{name}.csv", "w", newline="") as f:
+    with open((dest or MASTER) / f"{name}.csv", "w", newline="") as f:
         w = csv.DictWriter(f, fieldnames=cols, extrasaction="ignore")
         w.writeheader()
         for r in rows:
@@ -378,5 +380,134 @@ def main():
     print("vendor overlap dev/test:", tv & dv, "| amount overlap:", len(ta & da))
 
 
+
+# ---------------------------------------------------------------------------------------------------------------------------------
+# Extensions added after the test-v1 error analysis (2026-12-23). They never touch data/master or the v1 files: each writes its own
+# master rows to <split folder>/master_extra/, which the evaluator loads on top of data/master for that split only.
+#
+#   python data/generator/build.py --extend-dev     # 16 dev cases: the four v1 failure types + their pass-cases (dev seed, new dev vendors)
+#   python data/generator/build.py --test-v2        # fresh frozen test v2 (new seed, new vendors), own SHA-256 manifest
+
+V2_COUNTS = dict(
+    happy=9, clean_scans=5,
+    d1=dict(exact=2, rescan=2, renumber_fmt=1, renumber_new=2, near=1, vendor_record=1, same_day=1, recurring=2, same_amount_other_vendor=2, split_po=1),
+    d2=dict(changed=2, lookalike=1, holder=1, country=1, pressure_change=2, reused=1, verified_change=2, urgent_ok=2, no_bank=1),
+    d3=dict(qty_over=2, price_up=2, cumulative=1, fee=1, tax_rate=2, cancel_out=1, tolerance=2, partial_ok=1, amendment=1),
+    d4=dict(rotated=2, blurry=2, photo=2, lowres=2, nopo_unique=2, nopo_two=2, total_rebuild=2),
+    combined=dict(dup_bank=1, typo_over=1, credit_note=2, currency=1, unknown_vendor=1),
+    defects={"5a": 3, "5b": 8, "5c": 6, "5d": 7, "5e": 2, "5f": 2, "5g": 2, "5h": 2, "5i": 2, "5j": 2, "5k": 2, "5l": 2, "5m": 2},
+)
+# on top of the cyclic defaults above (which already contain one of each v1 failure type): one more of each failure type + pass-cases
+V2_PICK = {"5b": ["handwritten_correction-total", "stain-invoice_number", "handwritten_note-page", "handwritten_note-page", "stain-line_description"],
+           "5c": ["stated_vs_applied"], "5d": ["po_two_candidates", "po_typo_second_po_differs", "po_typo_second_po_differs"]}
+DEV_EXT_PICK = {"5b": ["handwritten_correction-total"] * 2 + ["stain-invoice_number"] * 2 + ["handwritten_note-page"] * 2 + ["stain-total", "stain-line_description"],
+                "5c": ["stated_vs_applied"] * 2 + ["rounding"] * 2,
+                "5d": ["po_two_candidates"] * 2 + ["po_typo_second_po_differs"] * 2}
+ZERO_DEFECTS = {k: 0 for k in TEST_COUNTS["defects"]}
+
+
+def _existing_used() -> set:
+    """Rebuild the name-word set of every vendor already in the master (dev, test v1, demo) so new pools never reuse a name."""
+    used: set = set()
+    vendor_pool(11, "D", 14, ["DE", "FR", "US", "GB"], used, freelancers=0, karnataka=2)
+    vendor_pool(22, "T", 18, ["DE", "FR", "US", "GB", "NL", "US"], used, freelancers=2, karnataka=3)
+    vendor_pool(33, "M", 10, ["DE", "US", "GB"], used, freelancers=0, karnataka=2)
+    for vf in [MASTER / "vendors.csv"] + sorted(EVAL.glob("*/master_extra/vendors.csv")):
+        with open(vf) as f:
+            for r in csv.DictReader(f):
+                used.add(r["legal_name"])
+                used.update(r["legal_name"].split())
+    return used
+
+
+def _employees():
+    import random
+    er = random.Random(5)
+    return [dict(employee_id=f"E{100 + i}", name=n, bank_account=str(er.randint(10**11, 10**13)), ifsc=f"HDFC0{er.randint(100000, 999999)}")
+            for i, n in enumerate(["Rohan Das", "Kavya Nair", "Amit Shah", "Pooja Reddy", "Sanjay Gupta"])]
+
+
+def _tag(pool, split):
+    for v in pool:
+        v["split"], v["entity_id"], v["bank_change_verified_by"] = split, v["vendor_id"], ""
+
+
+def _write_master_extra(dest: Path, g):
+    dest.mkdir(parents=True, exist_ok=True)
+    dump("vendors", g.vendors, VENDOR_COLS, dest)
+    for name, rows in (("pos", g.pos), ("grn", g.grn), ("paid_invoices", g.paid), ("contracts", g.contracts), ("po_amendments", g.amend)):
+        if rows:
+            dump(name, rows, None, dest)
+    dump("contacts", [dict(contact_id=f"C-{v['vendor_id']}", role="vendor", name=f"Accounts team, {v['legal_name']}", alias=f"vendor.{v['vendor_id'].lower()}",
+                           phone=v["phone"], vendor_id=v["vendor_id"]) for v in g.vendors], None, dest)
+    (dest / "catalogs.json").write_text(json.dumps({v["vendor_id"]: v["catalog"] for v in g.vendors if v.get("catalog")}, indent=0))
+
+
+def _write(g, folder: Path) -> list[dict]:
+    R = Renderer()
+    out = []
+    for i, c in enumerate(g.cases):
+        out.append(write_case(c, folder, R, set(SEEN)))
+        if i % 25 == 0:
+            print(f"  {g.split}: {i}/{len(g.cases)} {c['case_id']}", flush=True)
+    return out
+
+
+def _existing_totals(*folders) -> set:
+    tot = set()
+    for fo in folders:
+        for p in (fo / "ground_truth").glob("*.json"):
+            t = json.loads(p.read_text())["fields"].get("total")
+            if t:
+                tot.add(t)
+    return tot
+
+
+def extend_dev():
+    folder = EVAL / "dev"
+    if (folder / "master_extra").exists():
+        sys.exit("dev extension already exists")
+    n0 = len(list((folder / "ground_truth").glob("*.json")))
+    used = _existing_used()
+    pool = vendor_pool(1101, "DN", 8, ["DE", "GB", "US"], used, freelancers=0, karnataka=2)
+    _tag(pool, "dev")
+    g = Gen("dev", 1101, pool, SEEN, 38000)
+    g.employees, g.vendor_updates, g.used_names, g.id_offset = _employees(), [], used, n0
+    S.defects(g, ZERO_DEFECTS, Renderer(), pick=DEV_EXT_PICK)
+    out = _write(g, folder)
+    _write_master_extra(folder / "master_extra", g)
+    print("dev extension", len(out), dict(Counter(x["expected"]["decision"] for x in out)), [x["case_id"] for x in out])
+
+
+def test_v2():
+    folder = EVAL / "test_v2"
+    if folder.exists():
+        sys.exit("test v2 exists; refusing to regenerate (it is frozen)")
+    used = _existing_used()
+    pool = vendor_pool(44, "W", 18, ["DE", "FR", "US", "GB", "NL", "US"], used, freelancers=2, karnataka=3)
+    _tag(pool, "test_v2")
+    old_names = set()
+    for vf in [MASTER / "vendors.csv"] + sorted(EVAL.glob("*/master_extra/vendors.csv")):
+        with open(vf) as f:
+            old_names |= {r["legal_name"] for r in csv.DictReader(f)}
+    g = run_split("t2", pool, ALL_TEMPLATES, V2_COUNTS, 70000, 44, _employees(), used)
+    S.defects(g, ZERO_DEFECTS, Renderer(), pick=V2_PICK)
+    out = _write(g, folder)
+    _write_master_extra(folder / "master_extra", g)
+    manifest(folder)
+    # disjointness: names and amounts must not appear in dev (incl. its extension) or test v1
+    clash = {v["legal_name"] for v in g.vendors} & old_names
+    old_tot = _existing_totals(EVAL / "dev", EVAL / "test_frozen")
+    amt = {x["fields"]["total"] for x in out if x["fields"]["total"]} & old_tot
+    print("test v2", len(out), dict(Counter(x["expected"]["decision"] for x in out)))
+    print("vendor-name overlap with dev/v1/demo:", clash or "none", "| total-amount overlap with dev/v1:", len(amt))
+    print("defects:", dict(Counter(x["scenario"] for x in out if x["scenario"].startswith("5"))))
+
+
 if __name__ == "__main__":
-    main()
+    if "--extend-dev" in sys.argv:
+        extend_dev()
+    elif "--test-v2" in sys.argv:
+        test_v2()
+    else:
+        main()

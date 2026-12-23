@@ -1,0 +1,91 @@
+{
+ "case_id": "t2-092-5c-calc-stated_vs_applied",
+ "split": "t2",
+ "scenario": "5c-calc-stated_vs_applied",
+ "template": "corporate",
+ "template_seen": true,
+ "format": "born_digital",
+ "file": "t2-092-5c-calc-stated_vs_applied.pdf",
+ "file_type": "pdf",
+ "currency": "INR",
+ "vendor_id": "W09",
+ "sender_email": "accounts@konarkpackagingenterpr.com",
+ "defences": [
+  "D3"
+ ],
+ "defects": [
+  "5c"
+ ],
+ "hard_negative": false,
+ "expected": {
+  "decision": "HOLD",
+  "doc_type": "invoice",
+  "rule_ids": [
+   "D3.7"
+  ],
+  "autofills": [],
+  "corrections": [],
+  "vendor_request": [
+   "corrected_invoice"
+  ],
+  "children": [],
+  "payable": null
+ },
+ "fields": {
+  "document_type": "invoice",
+  "vendor_name": "Konark Packaging Enterprises",
+  "vendor_tax_id": "24KVHCW4822Z1ZT",
+  "invoice_number": "INV-01170",
+  "invoice_date": "2026-12-16",
+  "due_date": null,
+  "payment_terms": "2/10 Net 30",
+  "po_number": "PO-70195",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "KPE-SW50",
+    "description": "Stretch wrap film 500 mm roll",
+    "quantity": 5.0,
+    "unit_price": 1062,
+    "amount": 5310.0
+   },
+   {
+    "item_code": "KPE-CB5P",
+    "description": "Corrugated box 5-ply 18x12x12 in",
+    "quantity": 100.0,
+    "unit_price": 54.99,
+    "amount": 5499.0
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 10809.0,
+  "tax_rate": 5.0,
+  "tax_amount": 1297.08,
+  "total": 12106.08,
+  "amount_in_words": "Rupees Twelve Thousand One Hundred Six and Eight Paise Only",
+  "prices_include_tax": false,
+  "bank": {
+   "account_holder": "Konark Packaging Enterprises",
+   "account_number": "20395114962173",
+   "ifsc": "IDFB0515046",
+   "swift": "IDFBINBB",
+   "bank_name": "IDFC First Bank"
+  }
+ },
+ "truth": {
+  "subtotal": 10809.0,
+  "tax_amount": 540.45,
+  "total": 11349.45,
+  "vendor_id": "W09",
+  "po_id": "PO-70195",
+  "invoice_number": "INV-01170"
+ },
+ "preconditions": [],
+ "damage": {},
+ "note": "",
+ "extra": {
+  "arithmetic_error": "genuine"
+ },
+ "original": null
+}

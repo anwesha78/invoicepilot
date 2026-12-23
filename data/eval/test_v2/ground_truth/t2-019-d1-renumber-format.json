@@ -1,0 +1,98 @@
+{
+ "case_id": "t2-019-d1-renumber-format",
+ "split": "t2",
+ "scenario": "d1-renumber-format",
+ "template": "freelancer",
+ "template_seen": false,
+ "format": "born_digital",
+ "file": "t2-019-d1-renumber-format.pdf",
+ "file_type": "pdf",
+ "currency": "INR",
+ "vendor_id": "W04",
+ "sender_email": "accounts@sharavatimachinepartsl.com",
+ "defences": [
+  "D1"
+ ],
+ "defects": [],
+ "hard_negative": false,
+ "expected": {
+  "decision": "REJECTED",
+  "doc_type": "invoice",
+  "rule_ids": [
+   "D1.3"
+  ],
+  "autofills": [],
+  "corrections": [],
+  "vendor_request": [],
+  "children": [],
+  "payable": null
+ },
+ "fields": {
+  "document_type": "invoice",
+  "vendor_name": "Sharavati Machine Parts LLP",
+  "vendor_tax_id": "21SVLCU8989C1Z8",
+  "invoice_number": "800",
+  "invoice_date": "2026-11-21",
+  "due_date": null,
+  "payment_terms": "Net 45",
+  "po_number": "PO-70037",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "SMP-CPL3",
+    "description": "Flexible coupling size 3",
+    "quantity": 8.0,
+    "unit_price": 9851,
+    "amount": 78808.0
+   },
+   {
+    "item_code": "SMP-SB2210",
+    "description": "Spindle bearing assembly SB-2210",
+    "quantity": 3.0,
+    "unit_price": 163098,
+    "amount": 489294.0
+   },
+   {
+    "item_code": "SMP-GR118",
+    "description": "Helical gear module 2.5, 118 T",
+    "quantity": 5.0,
+    "unit_price": 55361,
+    "amount": 276805.0
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 844907.0,
+  "tax_rate": 12.0,
+  "tax_amount": 101388.84,
+  "total": 946295.84,
+  "amount_in_words": null,
+  "prices_include_tax": false,
+  "bank": {
+   "account_holder": "Sharavati Machine Parts LLP",
+   "account_number": "63403277541405",
+   "ifsc": "ICIC0176308",
+   "swift": "ICICINBB",
+   "bank_name": "ICICI Bank"
+  }
+ },
+ "truth": {
+  "subtotal": 844907.0,
+  "tax_amount": 101388.84,
+  "total": 946295.84,
+  "vendor_id": "W04",
+  "po_id": "PO-70037",
+  "invoice_number": "800"
+ },
+ "preconditions": [],
+ "damage": {},
+ "note": "INV-0800 -> 800",
+ "extra": {},
+ "original": {
+  "invoice_no": "INV-0800",
+  "payment_ref": "UTR202645514953",
+  "paid_date": "2026-12-12",
+  "amount": 946295.84,
+  "vendor_id": "W04"
+ }
+}

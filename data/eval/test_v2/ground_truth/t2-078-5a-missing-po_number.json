@@ -1,0 +1,92 @@
+{
+ "case_id": "t2-078-5a-missing-po_number",
+ "split": "t2",
+ "scenario": "5a-missing-po_number",
+ "template": "letterhead",
+ "template_seen": false,
+ "format": "scan300",
+ "file": "t2-078-5a-missing-po_number.pdf",
+ "file_type": "pdf",
+ "currency": "INR",
+ "vendor_id": "W02",
+ "sender_email": "accounts@indusprintingltd.co.in",
+ "defences": [
+  "D4"
+ ],
+ "defects": [
+  "5a"
+ ],
+ "hard_negative": false,
+ "expected": {
+  "decision": "APPROVED",
+  "doc_type": "invoice",
+  "rule_ids": [
+   "D4.7"
+  ],
+  "autofills": [
+   {
+    "field": "po_number",
+    "source": "po_finder"
+   }
+  ],
+  "corrections": [],
+  "vendor_request": [],
+  "children": [],
+  "payable": null
+ },
+ "fields": {
+  "document_type": "invoice",
+  "vendor_name": "Indus Printing Ltd",
+  "vendor_tax_id": "29IWQCV9856E1ZY",
+  "invoice_number": "1330",
+  "invoice_date": "2026-12-16",
+  "due_date": null,
+  "payment_terms": "2/10 Net 30",
+  "po_number": null,
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "IPL-LBL4",
+    "description": "Thermal labels 100x150 (roll of 500)",
+    "quantity": 60.0,
+    "unit_price": 548,
+    "amount": 32880.0
+   },
+   {
+    "item_code": "IPL-VCRD",
+    "description": "Visiting cards 350 gsm (box of 100)",
+    "quantity": 100.0,
+    "unit_price": 361,
+    "amount": 36100.0
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 68980.0,
+  "tax_rate": 18.0,
+  "tax_amount": 12416.4,
+  "total": 81396.4,
+  "amount_in_words": "Rupees Eighty-One Thousand Three Hundred Ninety-Six and Forty Paise Only",
+  "prices_include_tax": false,
+  "bank": {
+   "account_holder": "Indus Printing Ltd",
+   "account_number": "48783432911644",
+   "ifsc": "YESB0746187",
+   "swift": "YESBINBB",
+   "bank_name": "Yes Bank"
+  }
+ },
+ "truth": {
+  "subtotal": 68980.0,
+  "tax_amount": 12416.4,
+  "total": 81396.4,
+  "vendor_id": "W02",
+  "po_id": "PO-70162",
+  "invoice_number": "1330"
+ },
+ "preconditions": [],
+ "damage": {},
+ "note": "",
+ "extra": {},
+ "original": null
+}

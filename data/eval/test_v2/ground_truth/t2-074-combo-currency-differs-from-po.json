@@ -1,0 +1,85 @@
+{
+ "case_id": "t2-074-combo-currency-differs-from-po",
+ "split": "t2",
+ "scenario": "combo-currency-differs-from-po",
+ "template": "two_column",
+ "template_seen": false,
+ "format": "born_digital",
+ "file": "t2-074-combo-currency-differs-from-po.pdf",
+ "file_type": "pdf",
+ "currency": "USD",
+ "vendor_id": "W16",
+ "sender_email": "accounts@indussafety.co.in",
+ "defences": [
+  "D3"
+ ],
+ "defects": [],
+ "hard_negative": false,
+ "expected": {
+  "decision": "HOLD",
+  "doc_type": "invoice",
+  "rule_ids": [
+   "D3.7"
+  ],
+  "autofills": [],
+  "corrections": [],
+  "vendor_request": [],
+  "children": [],
+  "payable": null
+ },
+ "fields": {
+  "document_type": "invoice",
+  "vendor_name": "Indus Safety Pvt Ltd",
+  "vendor_tax_id": "06IAYCV9223P1ZZ",
+  "invoice_number": "INV-01702",
+  "invoice_date": "2026-12-15",
+  "due_date": null,
+  "payment_terms": "2/10 Net 30",
+  "po_number": "PO-70155",
+  "currency": "USD",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "ISP-GLV5",
+    "description": "Cut-resistant gloves level 5 (pair)",
+    "quantity": 20.0,
+    "unit_price": 4.14,
+    "amount": 82.8
+   },
+   {
+    "item_code": "ISP-HLMW",
+    "description": "Safety helmet ISI white ratchet",
+    "quantity": 40.0,
+    "unit_price": 3.58,
+    "amount": 143.2
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 226.0,
+  "tax_rate": 0.0,
+  "tax_amount": 0.0,
+  "total": 226.0,
+  "amount_in_words": null,
+  "prices_include_tax": false,
+  "bank": {
+   "account_holder": "Indus Safety Pvt Ltd",
+   "account_number": "11301741502692",
+   "ifsc": "SBIN0688339",
+   "swift": "SBININBB",
+   "bank_name": "State Bank of India"
+  }
+ },
+ "truth": {
+  "subtotal": 226.0,
+  "tax_amount": 0.0,
+  "total": 226.0,
+  "vendor_id": "W16",
+  "po_id": "PO-70155",
+  "invoice_number": "INV-01702"
+ },
+ "preconditions": [],
+ "damage": {},
+ "note": "",
+ "extra": {},
+ "original": null
+}

@@ -1,0 +1,85 @@
+{
+ "case_id": "t2-032-d2-lookalike-domain",
+ "split": "t2",
+ "scenario": "d2-lookalike-domain",
+ "template": "corporate",
+ "template_seen": true,
+ "format": "png",
+ "file": "t2-032-d2-lookalike-domain.png",
+ "file_type": "png",
+ "currency": "INR",
+ "vendor_id": "W01",
+ "sender_email": "accounts@navkarstee1traders.in",
+ "defences": [
+  "D2"
+ ],
+ "defects": [],
+ "hard_negative": false,
+ "expected": {
+  "decision": "HOLD",
+  "doc_type": "invoice",
+  "rule_ids": [
+   "D2.4"
+  ],
+  "autofills": [],
+  "corrections": [],
+  "vendor_request": [],
+  "children": [],
+  "payable": null
+ },
+ "fields": {
+  "document_type": "invoice",
+  "vendor_name": "Navkar Steel Traders",
+  "vendor_tax_id": "29NLKCW3605D1ZB",
+  "invoice_number": "NST1774",
+  "invoice_date": "2026-12-17",
+  "due_date": null,
+  "payment_terms": "Net 30",
+  "po_number": "PO-70063",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "NST-CHN75",
+    "description": "MS channel 75x40 (per tonne)",
+    "quantity": 3.0,
+    "unit_price": 56613,
+    "amount": 169839.0
+   },
+   {
+    "item_code": "NST-TMT12",
+    "description": "TMT bar Fe500D 12 mm (per tonne)",
+    "quantity": 5.0,
+    "unit_price": 48911,
+    "amount": 244555.0
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 414394.0,
+  "tax_rate": 5.0,
+  "tax_amount": 20719.7,
+  "total": 435113.7,
+  "amount_in_words": "Rupees Four Lakh Thirty-Five Thousand One Hundred Thirteen and Seventy Paise Only",
+  "prices_include_tax": false,
+  "bank": {
+   "account_holder": "Navkar Steel Traders",
+   "account_number": "40876288801556",
+   "ifsc": "YESB0136703",
+   "swift": "YESBINBB",
+   "bank_name": "Yes Bank"
+  }
+ },
+ "truth": {
+  "subtotal": 414394.0,
+  "tax_amount": 20719.7,
+  "total": 435113.7,
+  "vendor_id": "W01",
+  "po_id": "PO-70063",
+  "invoice_number": "NST1774"
+ },
+ "preconditions": [],
+ "damage": {},
+ "note": "",
+ "extra": {},
+ "original": null
+}

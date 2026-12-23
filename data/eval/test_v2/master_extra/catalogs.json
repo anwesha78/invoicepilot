@@ -1,0 +1,584 @@
+{
+"W01": [
+{
+"item_code": "NST-CHN75",
+"description": "MS channel 75x40 (per tonne)",
+"unit_price": 56613,
+"hsn": "7216"
+},
+{
+"item_code": "NST-MS08",
+"description": "MS plate 8 mm (per tonne)",
+"unit_price": 57612,
+"hsn": "7208"
+},
+{
+"item_code": "NST-TMT12",
+"description": "TMT bar Fe500D 12 mm (per tonne)",
+"unit_price": 48911,
+"hsn": "7214"
+},
+{
+"item_code": "NST-ANG50",
+"description": "MS angle 50x50x6 (per tonne)",
+"unit_price": 63954,
+"hsn": "7216"
+}
+],
+"W02": [
+{
+"item_code": "IPL-LBL4",
+"description": "Thermal labels 100x150 (roll of 500)",
+"unit_price": 548,
+"hsn": "4821"
+},
+{
+"item_code": "IPL-VCRD",
+"description": "Visiting cards 350 gsm (box of 100)",
+"unit_price": 361,
+"hsn": "4911"
+},
+{
+"item_code": "IPL-BRO8",
+"description": "Product brochure A4 8-page (per 100)",
+"unit_price": 2977,
+"hsn": "4911"
+}
+],
+"W03": [
+{
+"item_code": "NHE-GASR",
+"description": "Refrigerant top-up R32 (per kg)",
+"unit_price": 1087,
+"hsn": "2903"
+},
+{
+"item_code": "NHE-FLTR",
+"description": "AHU filter replacement (per unit)",
+"unit_price": 2216,
+"hsn": "8421"
+},
+{
+"item_code": "NHE-AMCH",
+"description": "HVAC preventive maintenance - monthly",
+"unit_price": 39727,
+"hsn": "9987"
+}
+],
+"W04": [
+{
+"item_code": "SMP-GR118",
+"description": "Helical gear module 2.5, 118 T",
+"unit_price": 55361,
+"hsn": "8483"
+},
+{
+"item_code": "SMP-SB2210",
+"description": "Spindle bearing assembly SB-2210",
+"unit_price": 163098,
+"hsn": "8482"
+},
+{
+"item_code": "SMP-CPL3",
+"description": "Flexible coupling size 3",
+"unit_price": 9851,
+"hsn": "8483"
+}
+],
+"W05": [
+{
+"item_code": "BOS-T26A",
+"description": "Toner cartridge 26A compatible",
+"unit_price": 3538,
+"hsn": "8443"
+},
+{
+"item_code": "BOS-PNBL",
+"description": "Ball pen blue (box of 50)",
+"unit_price": 403,
+"hsn": "9608"
+},
+{
+"item_code": "BOS-STPL",
+"description": "Stapler heavy duty 24/6",
+"unit_price": 402,
+"hsn": "8472"
+}
+],
+"W06": [
+{
+"item_code": "AFT-WS12",
+"description": "Flat washer 12 mm (box of 200)",
+"unit_price": 426,
+"hsn": "7318"
+},
+{
+"item_code": "AFT-NT12",
+"description": "Hex nut M12 grade 8 (box of 100)",
+"unit_price": 602,
+"hsn": "7318"
+},
+{
+"item_code": "AFT-AN10",
+"description": "Anchor fastener 10 mm (pack of 50)",
+"unit_price": 2101,
+"hsn": "7318"
+},
+{
+"item_code": "AFT-TR10",
+"description": "Threaded rod M10 x 1 m",
+"unit_price": 210,
+"hsn": "7318"
+}
+],
+"W07": [
+{
+"item_code": "GCL-HCL30",
+"description": "Hydrochloric acid 30% (35 kg can)",
+"unit_price": 1023,
+"hsn": "2806"
+},
+{
+"item_code": "GCL-DEGR",
+"description": "Industrial degreaser (20 L)",
+"unit_price": 3792,
+"hsn": "3402"
+},
+{
+"item_code": "GCL-NAOH",
+"description": "Caustic soda flakes (25 kg bag)",
+"unit_price": 1994,
+"hsn": "2815"
+}
+],
+"W08": [
+{
+"item_code": "TLI-BAL220",
+"description": "Analytical balance 220 g / 0.1 mg",
+"unit_price": 111378,
+"hsn": "8423"
+},
+{
+"item_code": "TLI-PHM1",
+"description": "Benchtop pH meter with probe",
+"unit_price": 17533,
+"hsn": "9027"
+},
+{
+"item_code": "TLI-BKR5",
+"description": "Borosilicate beaker set (5 pcs)",
+"unit_price": 1529,
+"hsn": "7017"
+}
+],
+"W09": [
+{
+"item_code": "KPE-SW50",
+"description": "Stretch wrap film 500 mm roll",
+"unit_price": 1062,
+"hsn": "3920"
+},
+{
+"item_code": "KPE-ST16",
+"description": "PP strapping roll 16 mm",
+"unit_price": 718,
+"hsn": "3926"
+},
+{
+"item_code": "KPE-CB5P",
+"description": "Corrugated box 5-ply 18x12x12 in",
+"unit_price": 54.99,
+"hsn": "4819"
+}
+],
+"W10": [
+{
+"item_code": "APP-TP48",
+"description": "BOPP tape 48 mm x 65 m",
+"unit_price": 82.83,
+"hsn": "3919"
+},
+{
+"item_code": "APP-SW50",
+"description": "Stretch wrap film 500 mm roll",
+"unit_price": 845,
+"hsn": "3920"
+},
+{
+"item_code": "APP-BW01",
+"description": "Bubble wrap roll 1 m x 100 m",
+"unit_price": 1706,
+"hsn": "3921"
+}
+],
+"W11": [
+{
+"item_code": "ATL-DRL10",
+"description": "Carbide drill 10 mm",
+"unit_price": 2327,
+"hsn": "8207"
+},
+{
+"item_code": "ATL-INS4",
+"description": "Turning insert CNMG (box of 10)",
+"unit_price": 5240,
+"hsn": "8209"
+},
+{
+"item_code": "ATL-TAPM8",
+"description": "Machine tap M8 (set of 3)",
+"unit_price": 1957,
+"hsn": "8207"
+},
+{
+"item_code": "ATL-EMIL",
+"description": "End mill 12 mm 4-flute",
+"unit_price": 2787,
+"hsn": "8207"
+}
+],
+"W12": [
+{
+"item_code": "PFP-AN10",
+"description": "Anchor fastener 10 mm (pack of 50)",
+"unit_price": 2448,
+"hsn": "7318"
+},
+{
+"item_code": "PFP-WS12",
+"description": "Flat washer 12 mm (box of 200)",
+"unit_price": 447,
+"hsn": "7318"
+},
+{
+"item_code": "PFP-TR10",
+"description": "Threaded rod M10 x 1 m",
+"unit_price": 249,
+"hsn": "7318"
+}
+],
+"W13": [
+{
+"item_code": "NLE-RETM",
+"description": "Monthly logistics retainer - hub operations",
+"unit_price": 81506,
+"hsn": "9965"
+},
+{
+"item_code": "NLE-WHS1",
+"description": "Warehousing per pallet-month",
+"unit_price": 719,
+"hsn": "9967"
+},
+{
+"item_code": "NLE-LCL1",
+"description": "LCL consolidation per CBM",
+"unit_price": 3344,
+"hsn": "9965"
+},
+{
+"item_code": "NLE-FTL32",
+"description": "FTL trip 32 ft container",
+"unit_price": 39075,
+"hsn": "9965"
+}
+],
+"W14": [
+{
+"item_code": "SUL-WTR",
+"description": "Treated water supply (per kL)",
+"unit_price": 62.97,
+"hsn": "2201"
+},
+{
+"item_code": "SUL-PWR",
+"description": "Electricity supply - HT connection (per kWh)",
+"unit_price": 9.54,
+"hsn": "2716"
+},
+{
+"item_code": "SUL-BBND",
+"description": "Leased line 200 Mbps - monthly rental",
+"unit_price": 34098,
+"hsn": "9984"
+}
+],
+"W15": [
+{
+"item_code": "NIS-LAPR",
+"description": "Laptop refurbishment service",
+"unit_price": 4277,
+"hsn": "9987"
+},
+{
+"item_code": "NIS-BKUP",
+"description": "Managed backup per TB-month",
+"unit_price": 2523,
+"hsn": "9983"
+},
+{
+"item_code": "NIS-NETA",
+"description": "Network audit (per site)",
+"unit_price": 31856,
+"hsn": "9983"
+},
+{
+"item_code": "NIS-AMCM",
+"description": "IT support AMC - monthly fee (50 seats)",
+"unit_price": 67386,
+"hsn": "9987"
+}
+],
+"W16": [
+{
+"item_code": "ISP-HLMW",
+"description": "Safety helmet ISI white ratchet",
+"unit_price": 301,
+"hsn": "6506"
+},
+{
+"item_code": "ISP-SHS3",
+"description": "Safety shoes S3 steel toe",
+"unit_price": 1293,
+"hsn": "6403"
+},
+{
+"item_code": "ISP-GLV5",
+"description": "Cut-resistant gloves level 5 (pair)",
+"unit_price": 348,
+"hsn": "6116"
+}
+],
+"W17": [
+{
+"item_code": "TET-DB8W",
+"description": "Distribution board 8-way TPN",
+"unit_price": 5462,
+"hsn": "8537"
+},
+{
+"item_code": "TET-SWB6",
+"description": "Modular switch board 6-module",
+"unit_price": 484,
+"hsn": "8536"
+},
+{
+"item_code": "TET-CBL4",
+"description": "Armoured cable 4 sq mm 4-core (per m)",
+"unit_price": 353,
+"hsn": "8544"
+}
+],
+"W18": [
+{
+"item_code": "TFP-GRDN",
+"description": "Landscaping and garden upkeep - monthly",
+"unit_price": 22228,
+"hsn": "9985"
+},
+{
+"item_code": "TFP-HKM",
+"description": "Housekeeping services - monthly (12 staff)",
+"unit_price": 213367,
+"hsn": "9985"
+},
+{
+"item_code": "TFP-PST",
+"description": "Pest control quarterly visit",
+"unit_price": 14028,
+"hsn": "9985"
+}
+],
+"WF1": [
+{
+"item_code": "TDD-NETA",
+"description": "Network audit (per site)",
+"unit_price": 27013,
+"hsn": "9983"
+},
+{
+"item_code": "TDD-BKUP",
+"description": "Managed backup per TB-month",
+"unit_price": 2481,
+"hsn": "9983"
+},
+{
+"item_code": "TDD-AMCM",
+"description": "IT support AMC - monthly fee (50 seats)",
+"unit_price": 68471,
+"hsn": "9987"
+},
+{
+"item_code": "TDD-LAPR",
+"description": "Laptop refurbishment service",
+"unit_price": 3980,
+"hsn": "9987"
+}
+],
+"WF2": [
+{
+"item_code": "KMD-AMCM",
+"description": "IT support AMC - monthly fee (50 seats)",
+"unit_price": 56848,
+"hsn": "9987"
+},
+{
+"item_code": "KMD-NETA",
+"description": "Network audit (per site)",
+"unit_price": 25550,
+"hsn": "9983"
+},
+{
+"item_code": "KMD-BKUP",
+"description": "Managed backup per TB-month",
+"unit_price": 2652,
+"hsn": "9983"
+},
+{
+"item_code": "KMD-LAPR",
+"description": "Laptop refurbishment service",
+"unit_price": 3579,
+"hsn": "9987"
+}
+],
+"WX1": [
+{
+"item_code": "LM-GR118",
+"description": "Helical gear module 2.5, 118 T",
+"unit_price": 518.31,
+"hsn": "8483"
+},
+{
+"item_code": "LM-SB2210",
+"description": "Spindle bearing assembly SB-2210",
+"unit_price": 1635.75,
+"hsn": "8482"
+},
+{
+"item_code": "LM-CPL3",
+"description": "Flexible coupling size 3",
+"unit_price": 100.9,
+"hsn": "8483"
+}
+],
+"WX2": [
+{
+"item_code": "GE-SNT3",
+"description": "Temperature sensor T3 (PT100)",
+"unit_price": 57.9,
+"hsn": "9025"
+},
+{
+"item_code": "GE-PCB7A",
+"description": "Controller PCB assembly rev 7A",
+"unit_price": 230.21,
+"hsn": "8537"
+},
+{
+"item_code": "GE-HAR12",
+"description": "Wiring harness 12-pin 1.5 m",
+"unit_price": 33.87,
+"hsn": "8544"
+},
+{
+"item_code": "GE-PSU24",
+"description": "DIN-rail power supply 24 V 5 A",
+"unit_price": 79.04,
+"hsn": "8504"
+}
+],
+"WX3": [
+{
+"item_code": "CR-CONH",
+"description": "Data consulting (per hour)",
+"unit_price": 216.69,
+"hsn": "9983"
+},
+{
+"item_code": "CR-DSHM",
+"description": "Analytics dashboard subscription - monthly",
+"unit_price": 4506.49,
+"hsn": "9983"
+}
+],
+"WX4": [
+{
+"item_code": "PV-FLG50",
+"description": "Weld-neck flange DN50 PN16",
+"unit_price": 47.51,
+"hsn": "7307"
+},
+{
+"item_code": "PV-VLV25",
+"description": "Stainless ball valve DN25",
+"unit_price": 73.87,
+"hsn": "8481"
+},
+{
+"item_code": "PV-CHK40",
+"description": "Check valve DN40 PN16",
+"unit_price": 83.91,
+"hsn": "8481"
+}
+],
+"WX5": [
+{
+"item_code": "VE-SNT3",
+"description": "Temperature sensor T3 (PT100)",
+"unit_price": 58.23,
+"hsn": "9025"
+},
+{
+"item_code": "VE-PCB7A",
+"description": "Controller PCB assembly rev 7A",
+"unit_price": 244.15,
+"hsn": "8537"
+},
+{
+"item_code": "VE-HAR12",
+"description": "Wiring harness 12-pin 1.5 m",
+"unit_price": 34.55,
+"hsn": "8544"
+},
+{
+"item_code": "VE-PSU24",
+"description": "DIN-rail power supply 24 V 5 A",
+"unit_price": 76.46,
+"hsn": "8504"
+}
+],
+"WX6": [
+{
+"item_code": "CR-DSHM",
+"description": "Analytics dashboard subscription - monthly",
+"unit_price": 4049.95,
+"hsn": "9983"
+},
+{
+"item_code": "CR-CONH",
+"description": "Data consulting (per hour)",
+"unit_price": 215.4,
+"hsn": "9983"
+}
+],
+"W17D": [
+{
+"item_code": "TET-DB8W",
+"description": "Distribution board 8-way TPN",
+"unit_price": 5462,
+"hsn": "8537"
+},
+{
+"item_code": "TET-SWB6",
+"description": "Modular switch board 6-module",
+"unit_price": 484,
+"hsn": "8536"
+},
+{
+"item_code": "TET-CBL4",
+"description": "Armoured cable 4 sq mm 4-core (per m)",
+"unit_price": 353,
+"hsn": "8544"
+}
+]
+}

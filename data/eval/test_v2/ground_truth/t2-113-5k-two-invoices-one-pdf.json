@@ -1,0 +1,212 @@
+{
+ "case_id": "t2-113-5k-two-invoices-one-pdf",
+ "split": "t2",
+ "scenario": "5k-two-invoices-one-pdf",
+ "template": "minimal",
+ "template_seen": true,
+ "format": "two_in_one",
+ "file": "t2-113-5k-two-invoices-one-pdf.pdf",
+ "file_type": "pdf",
+ "currency": "INR",
+ "vendor_id": "W07",
+ "sender_email": "accounts@gomtichemicalsllp.in",
+ "defences": [],
+ "defects": [
+  "5k"
+ ],
+ "hard_negative": false,
+ "expected": {
+  "decision": "SPLIT",
+  "doc_type": "invoice",
+  "rule_ids": [
+   "D0.3"
+  ],
+  "autofills": [],
+  "corrections": [],
+  "vendor_request": [],
+  "children": [
+   {
+    "invoice_number": "GCL/26-27/1651",
+    "decision": "APPROVED",
+    "vendor_id": "W07",
+    "total": 131434.3
+   },
+   {
+    "invoice_number": "KMD1426",
+    "decision": "PARTIAL",
+    "vendor_id": "WF2",
+    "total": 221004.0
+   }
+  ],
+  "payable": null
+ },
+ "fields": {
+  "document_type": "invoice",
+  "vendor_name": "Gomti Chemicals LLP",
+  "vendor_tax_id": "33GYCCK7275D1Z5",
+  "invoice_number": "GCL/26-27/1651",
+  "invoice_date": "2026-12-20",
+  "due_date": null,
+  "payment_terms": "Net 30",
+  "po_number": "PO-70246",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "GCL-DEGR",
+    "description": "Industrial degreaser (20 L)",
+    "quantity": 20.0,
+    "unit_price": 3792,
+    "amount": 75840.0
+   },
+   {
+    "item_code": "GCL-NAOH",
+    "description": "Caustic soda flakes (25 kg bag)",
+    "quantity": 5.0,
+    "unit_price": 1994,
+    "amount": 9970.0
+   },
+   {
+    "item_code": "GCL-HCL30",
+    "description": "Hydrochloric acid 30% (35 kg can)",
+    "quantity": 25.0,
+    "unit_price": 1023,
+    "amount": 25575.0
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 111385.0,
+  "tax_rate": 18.0,
+  "tax_amount": 20049.3,
+  "total": 131434.3,
+  "amount_in_words": null,
+  "prices_include_tax": false,
+  "bank": {
+   "account_holder": "Gomti Chemicals LLP",
+   "account_number": "50462901441216",
+   "ifsc": "IDFB0180952",
+   "swift": "IDFBINBB",
+   "bank_name": "IDFC First Bank"
+  }
+ },
+ "truth": {
+  "subtotal": 111385.0,
+  "tax_amount": 20049.3,
+  "total": 131434.3,
+  "vendor_id": "W07",
+  "po_id": "PO-70246",
+  "invoice_number": "GCL/26-27/1651"
+ },
+ "preconditions": [],
+ "damage": {},
+ "note": "",
+ "extra": {},
+ "original": null,
+ "children_fields": [
+  {
+   "document_type": "invoice",
+   "vendor_name": "Gomti Chemicals LLP",
+   "vendor_tax_id": "33GYCCK7275D1Z5",
+   "invoice_number": "GCL/26-27/1651",
+   "invoice_date": "2026-12-20",
+   "due_date": null,
+   "payment_terms": "Net 30",
+   "po_number": "PO-70246",
+   "currency": "INR",
+   "billing_period": null,
+   "line_items": [
+    {
+     "item_code": "GCL-DEGR",
+     "description": "Industrial degreaser (20 L)",
+     "quantity": 20.0,
+     "unit_price": 3792,
+     "amount": 75840.0
+    },
+    {
+     "item_code": "GCL-NAOH",
+     "description": "Caustic soda flakes (25 kg bag)",
+     "quantity": 5.0,
+     "unit_price": 1994,
+     "amount": 9970.0
+    },
+    {
+     "item_code": "GCL-HCL30",
+     "description": "Hydrochloric acid 30% (35 kg can)",
+     "quantity": 25.0,
+     "unit_price": 1023,
+     "amount": 25575.0
+    }
+   ],
+   "extra_charges": [],
+   "subtotal": 111385.0,
+   "tax_rate": 18.0,
+   "tax_amount": 20049.3,
+   "total": 131434.3,
+   "amount_in_words": null,
+   "prices_include_tax": false,
+   "bank": {
+    "account_holder": "Gomti Chemicals LLP",
+    "account_number": "50462901441216",
+    "ifsc": "IDFB0180952",
+    "swift": "IDFBINBB",
+    "bank_name": "IDFC First Bank"
+   }
+  },
+  {
+   "document_type": "invoice",
+   "vendor_name": "Kabir Menon Design Studio",
+   "vendor_tax_id": "32KDVCU8306W1ZO",
+   "invoice_number": "KMD1426",
+   "invoice_date": "2026-12-19",
+   "due_date": null,
+   "payment_terms": "Net 30",
+   "po_number": "PO-70248",
+   "currency": "INR",
+   "billing_period": null,
+   "line_items": [
+    {
+     "item_code": "KMD-NETA",
+     "description": "Network audit (per site)",
+     "quantity": 2.0,
+     "unit_price": 25550,
+     "amount": 51100.0
+    },
+    {
+     "item_code": "KMD-AMCM",
+     "description": "IT support AMC - monthly fee (50 seats)",
+     "quantity": 2.0,
+     "unit_price": 56848,
+     "amount": 113696.0
+    },
+    {
+     "item_code": "KMD-LAPR",
+     "description": "Laptop refurbishment service",
+     "quantity": 12.0,
+     "unit_price": 3579,
+     "amount": 42948.0
+    },
+    {
+     "item_code": "KMD-BKUP",
+     "description": "Managed backup per TB-month",
+     "quantity": 5.0,
+     "unit_price": 2652,
+     "amount": 13260.0
+    }
+   ],
+   "extra_charges": [],
+   "subtotal": 221004.0,
+   "tax_rate": 0.0,
+   "tax_amount": 0.0,
+   "total": 221004.0,
+   "amount_in_words": null,
+   "prices_include_tax": false,
+   "bank": {
+    "account_holder": "Kabir Menon Design Studio",
+    "account_number": "65053272412063",
+    "ifsc": "UTIB0709061",
+    "swift": "AXISINBB",
+    "bank_name": "Axis Bank"
+   }
+  }
+ ]
+}

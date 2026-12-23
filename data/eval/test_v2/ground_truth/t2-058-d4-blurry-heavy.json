@@ -1,0 +1,86 @@
+{
+ "case_id": "t2-058-d4-blurry-heavy",
+ "split": "t2",
+ "scenario": "d4-blurry-heavy",
+ "template": "gst_einvoice",
+ "template_seen": true,
+ "format": "blur_heavy",
+ "file": "t2-058-d4-blurry-heavy.jpg",
+ "file_type": "jpg",
+ "currency": "INR",
+ "vendor_id": "W06",
+ "sender_email": "accounts@agastyafastenerstrader.co.in",
+ "defences": [
+  "D4"
+ ],
+ "defects": [],
+ "hard_negative": false,
+ "expected": {
+  "decision": "HOLD",
+  "doc_type": "invoice",
+  "rule_ids": [
+   "D4.1",
+   "D4.3"
+  ],
+  "autofills": [],
+  "corrections": [],
+  "vendor_request": [],
+  "children": [],
+  "payable": null
+ },
+ "fields": {
+  "document_type": "invoice",
+  "vendor_name": "Agastya Fasteners Traders",
+  "vendor_tax_id": "33AQRCS5635K1ZX",
+  "invoice_number": "1706",
+  "invoice_date": "2026-12-19",
+  "due_date": null,
+  "payment_terms": "Net 15",
+  "po_number": "PO-70122",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "AFT-AN10",
+    "description": "Anchor fastener 10 mm (pack of 50)",
+    "quantity": 25.0,
+    "unit_price": 2101,
+    "amount": 52525.0
+   },
+   {
+    "item_code": "AFT-TR10",
+    "description": "Threaded rod M10 x 1 m",
+    "quantity": 120.0,
+    "unit_price": 210,
+    "amount": 25200.0
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 77725.0,
+  "tax_rate": 12.0,
+  "tax_amount": 9327.0,
+  "total": 87052.0,
+  "amount_in_words": "Rupees Eighty-Seven Thousand Fifty-Two Only",
+  "prices_include_tax": false,
+  "bank": {
+   "account_holder": "Agastya Fasteners Traders",
+   "account_number": "15890265196429",
+   "ifsc": "SBIN0941000",
+   "swift": "SBININBB",
+   "bank_name": "State Bank of India"
+  }
+ },
+ "truth": {
+  "subtotal": 77725.0,
+  "tax_amount": 9327.0,
+  "total": 87052.0,
+  "vendor_id": "W06",
+  "po_id": "PO-70122",
+  "invoice_number": "1706"
+ },
+ "preconditions": [],
+ "damage": {},
+ "note": "",
+ "extra": {},
+ "original": null
+}

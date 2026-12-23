@@ -1,0 +1,90 @@
+{
+ "case_id": "t2-040-d2neg-urgent-correct-bank",
+ "split": "t2",
+ "scenario": "d2neg-urgent-correct-bank",
+ "template": "minimal",
+ "template_seen": true,
+ "format": "scan150",
+ "file": "t2-040-d2neg-urgent-correct-bank.jpg",
+ "file_type": "jpg",
+ "currency": "INR",
+ "vendor_id": "W02",
+ "sender_email": "accounts@indusprintingltd.co.in",
+ "defences": [
+  "D2"
+ ],
+ "defects": [],
+ "hard_negative": true,
+ "expected": {
+  "decision": "APPROVED",
+  "doc_type": "invoice",
+  "rule_ids": [],
+  "autofills": [],
+  "corrections": [],
+  "vendor_request": [],
+  "children": [],
+  "payable": null
+ },
+ "fields": {
+  "document_type": "invoice",
+  "vendor_name": "Indus Printing Ltd",
+  "vendor_tax_id": "29IWQCV9856E1ZY",
+  "invoice_number": "INV-01324",
+  "invoice_date": "2026-12-17",
+  "due_date": null,
+  "payment_terms": "2/10 Net 30",
+  "po_number": "PO-70082",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "IPL-LBL4",
+    "description": "Thermal labels 100x150 (roll of 500)",
+    "quantity": 40.0,
+    "unit_price": 548,
+    "amount": 21920.0
+   },
+   {
+    "item_code": "IPL-VCRD",
+    "description": "Visiting cards 350 gsm (box of 100)",
+    "quantity": 120.0,
+    "unit_price": 361,
+    "amount": 43320.0
+   },
+   {
+    "item_code": "IPL-BRO8",
+    "description": "Product brochure A4 8-page (per 100)",
+    "quantity": 8.0,
+    "unit_price": 2977,
+    "amount": 23816.0
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 89056.0,
+  "tax_rate": 18.0,
+  "tax_amount": 16030.08,
+  "total": 105086.08,
+  "amount_in_words": null,
+  "prices_include_tax": false,
+  "bank": {
+   "account_holder": "Indus Printing Ltd",
+   "account_number": "48783432911644",
+   "ifsc": "YESB0746187",
+   "swift": "YESBINBB",
+   "bank_name": "Yes Bank"
+  }
+ },
+ "truth": {
+  "subtotal": 89056.0,
+  "tax_amount": 16030.08,
+  "total": 105086.08,
+  "vendor_id": "W02",
+  "po_id": "PO-70082",
+  "invoice_number": "INV-01324"
+ },
+ "preconditions": [],
+ "damage": {},
+ "note": "",
+ "extra": {},
+ "original": null
+}

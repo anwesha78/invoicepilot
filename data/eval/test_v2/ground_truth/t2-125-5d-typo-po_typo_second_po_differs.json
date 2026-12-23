@@ -1,0 +1,100 @@
+{
+ "case_id": "t2-125-5d-typo-po_typo_second_po_differs",
+ "split": "t2",
+ "scenario": "5d-typo-po_typo_second_po_differs",
+ "template": "freelancer",
+ "template_seen": false,
+ "format": "scan300",
+ "file": "t2-125-5d-typo-po_typo_second_po_differs.pdf",
+ "file_type": "pdf",
+ "currency": "INR",
+ "vendor_id": "WF1",
+ "sender_email": "accounts@tanvideshpandedesignst.co.in",
+ "defences": [
+  "D4"
+ ],
+ "defects": [
+  "5d"
+ ],
+ "hard_negative": true,
+ "expected": {
+  "decision": "APPROVED",
+  "doc_type": "invoice",
+  "rule_ids": [
+   "D4.6"
+  ],
+  "autofills": [],
+  "corrections": [
+   {
+    "field": "po_number",
+    "from": "PO-7027X",
+    "to": "PO-70276"
+   }
+  ],
+  "vendor_request": [],
+  "children": [],
+  "payable": null
+ },
+ "fields": {
+  "document_type": "invoice",
+  "vendor_name": "Tanvi Deshpande Design Studio",
+  "vendor_tax_id": "21TKJCU3903Y1ZI",
+  "invoice_number": "TDD/26-27/1310",
+  "invoice_date": "2026-12-18",
+  "due_date": null,
+  "payment_terms": "Net 30",
+  "po_number": "PO-7027X",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "TDD-LAPR",
+    "description": "Laptop refurbishment service",
+    "quantity": 10.0,
+    "unit_price": 3980,
+    "amount": 39800.0
+   },
+   {
+    "item_code": "TDD-NETA",
+    "description": "Network audit (per site)",
+    "quantity": 2.0,
+    "unit_price": 27013,
+    "amount": 54026.0
+   },
+   {
+    "item_code": "TDD-AMCM",
+    "description": "IT support AMC - monthly fee (50 seats)",
+    "quantity": 4.0,
+    "unit_price": 68471,
+    "amount": 273884.0
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 367710.0,
+  "tax_rate": 18.0,
+  "tax_amount": 66187.8,
+  "total": 433897.8,
+  "amount_in_words": null,
+  "prices_include_tax": false,
+  "bank": {
+   "account_holder": "Tanvi Deshpande Design Studio",
+   "account_number": "45246961892534",
+   "ifsc": "KKBK0145169",
+   "swift": "KKBKINBB",
+   "bank_name": "Kotak Mahindra Bank"
+  }
+ },
+ "truth": {
+  "subtotal": 367710.0,
+  "tax_amount": 66187.8,
+  "total": 433897.8,
+  "vendor_id": "WF1",
+  "po_id": "PO-70276",
+  "invoice_number": "TDD/26-27/1310"
+ },
+ "preconditions": [],
+ "damage": {},
+ "note": "",
+ "extra": {},
+ "original": null
+}

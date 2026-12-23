@@ -1,0 +1,85 @@
+{
+ "case_id": "t2-110-5j-not-invoice-quotation",
+ "split": "t2",
+ "scenario": "5j-not-invoice-quotation",
+ "template": "corporate",
+ "template_seen": true,
+ "format": "born_digital",
+ "file": "t2-110-5j-not-invoice-quotation.pdf",
+ "file_type": "pdf",
+ "currency": "INR",
+ "vendor_id": "W10",
+ "sender_email": "accounts@agastyapackaging.in",
+ "defences": [],
+ "defects": [
+  "5j"
+ ],
+ "hard_negative": false,
+ "expected": {
+  "decision": "REJECTED",
+  "doc_type": "quotation",
+  "rule_ids": [
+   "D0.2"
+  ],
+  "autofills": [],
+  "corrections": [],
+  "vendor_request": [],
+  "children": [],
+  "payable": null
+ },
+ "fields": {
+  "document_type": "quotation",
+  "vendor_name": "Agastya Packaging Private Limited",
+  "vendor_tax_id": "29AJTCC1000L1Z1",
+  "invoice_number": "Q-687",
+  "invoice_date": "2026-12-19",
+  "due_date": null,
+  "payment_terms": "Net 30",
+  "po_number": "PO-70238",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "APP-SW50",
+    "description": "Stretch wrap film 500 mm roll",
+    "quantity": 60.0,
+    "unit_price": 845,
+    "amount": 50700.0
+   },
+   {
+    "item_code": "APP-BW01",
+    "description": "Bubble wrap roll 1 m x 100 m",
+    "quantity": 12.0,
+    "unit_price": 1706,
+    "amount": 20472.0
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 71172.0,
+  "tax_rate": 12.0,
+  "tax_amount": 8540.64,
+  "total": 79712.64,
+  "amount_in_words": "Rupees Seventy-Nine Thousand Seven Hundred Twelve and Sixty-Four Paise Only",
+  "prices_include_tax": false,
+  "bank": {
+   "account_holder": null,
+   "account_number": null,
+   "ifsc": null,
+   "swift": null,
+   "bank_name": null
+  }
+ },
+ "truth": {
+  "subtotal": 71172.0,
+  "tax_amount": 8540.64,
+  "total": 79712.64,
+  "vendor_id": "W10",
+  "po_id": "PO-70238",
+  "invoice_number": "Q-687"
+ },
+ "preconditions": [],
+ "damage": {},
+ "note": "",
+ "extra": {},
+ "original": null
+}

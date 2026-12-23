@@ -1,0 +1,91 @@
+{
+ "case_id": "t2-089-5c-calc-tax",
+ "split": "t2",
+ "scenario": "5c-calc-tax",
+ "template": "freelancer",
+ "template_seen": false,
+ "format": "born_digital",
+ "file": "t2-089-5c-calc-tax.pdf",
+ "file_type": "pdf",
+ "currency": "INR",
+ "vendor_id": "WF1",
+ "sender_email": "accounts@tanvideshpandedesignst.co.in",
+ "defences": [
+  "D3"
+ ],
+ "defects": [
+  "5c"
+ ],
+ "hard_negative": false,
+ "expected": {
+  "decision": "HOLD",
+  "doc_type": "invoice",
+  "rule_ids": [
+   "D3.7"
+  ],
+  "autofills": [],
+  "corrections": [],
+  "vendor_request": [
+   "corrected_invoice"
+  ],
+  "children": [],
+  "payable": null
+ },
+ "fields": {
+  "document_type": "invoice",
+  "vendor_name": "Tanvi Deshpande Design Studio",
+  "vendor_tax_id": "21TKJCU3903Y1ZI",
+  "invoice_number": "1309",
+  "invoice_date": "2026-12-16",
+  "due_date": null,
+  "payment_terms": "Net 30",
+  "po_number": "PO-70188",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "TDD-BKUP",
+    "description": "Managed backup per TB-month",
+    "quantity": 5.0,
+    "unit_price": 2481,
+    "amount": 12405.0
+   },
+   {
+    "item_code": "TDD-LAPR",
+    "description": "Laptop refurbishment service",
+    "quantity": 12.0,
+    "unit_price": 3980,
+    "amount": 47760.0
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 60165.0,
+  "tax_rate": 18.0,
+  "tax_amount": 11912.67,
+  "total": 72077.67,
+  "amount_in_words": null,
+  "prices_include_tax": false,
+  "bank": {
+   "account_holder": "Tanvi Deshpande Design Studio",
+   "account_number": "45246961892534",
+   "ifsc": "KKBK0145169",
+   "swift": "KKBKINBB",
+   "bank_name": "Kotak Mahindra Bank"
+  }
+ },
+ "truth": {
+  "subtotal": 60165.0,
+  "tax_amount": 10829.7,
+  "total": 70994.7,
+  "vendor_id": "WF1",
+  "po_id": "PO-70188",
+  "invoice_number": "1309"
+ },
+ "preconditions": [],
+ "damage": {},
+ "note": "",
+ "extra": {
+  "arithmetic_error": "genuine"
+ },
+ "original": null
+}

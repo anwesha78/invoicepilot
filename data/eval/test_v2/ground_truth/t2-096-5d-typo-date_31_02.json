@@ -1,0 +1,101 @@
+{
+ "case_id": "t2-096-5d-typo-date_31_02",
+ "split": "t2",
+ "scenario": "5d-typo-date_31_02",
+ "template": "eu_vat",
+ "template_seen": true,
+ "format": "scan300",
+ "file": "t2-096-5d-typo-date_31_02.pdf",
+ "file_type": "pdf",
+ "currency": "EUR",
+ "vendor_id": "WX5",
+ "sender_email": "accounts@veldhovenelectronicsbv.nl",
+ "defences": [
+  "D4"
+ ],
+ "defects": [
+  "5d"
+ ],
+ "hard_negative": false,
+ "expected": {
+  "decision": "HOLD",
+  "doc_type": "invoice",
+  "rule_ids": [
+   "D4.6"
+  ],
+  "autofills": [],
+  "corrections": [],
+  "vendor_request": [],
+  "children": [],
+  "payable": null
+ },
+ "fields": {
+  "document_type": "invoice",
+  "vendor_name": "Veldhoven Electronics B.V.",
+  "vendor_tax_id": "NL800266069B01",
+  "invoice_number": "1581",
+  "invoice_date": "2026-02-31",
+  "due_date": null,
+  "payment_terms": "Net 30",
+  "po_number": "PO-70204",
+  "currency": "EUR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "VE-PCB7A",
+    "description": "Controller PCB assembly rev 7A",
+    "quantity": 4.0,
+    "unit_price": 244.15,
+    "amount": 976.6
+   },
+   {
+    "item_code": "VE-SNT3",
+    "description": "Temperature sensor T3 (PT100)",
+    "quantity": 4.0,
+    "unit_price": 58.23,
+    "amount": 232.92
+   },
+   {
+    "item_code": "VE-HAR12",
+    "description": "Wiring harness 12-pin 1.5 m",
+    "quantity": 5.0,
+    "unit_price": 34.55,
+    "amount": 172.75
+   },
+   {
+    "item_code": "VE-PSU24",
+    "description": "DIN-rail power supply 24 V 5 A",
+    "quantity": 12.0,
+    "unit_price": 76.46,
+    "amount": 917.52
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 2299.79,
+  "tax_rate": 0.0,
+  "tax_amount": 0.0,
+  "total": 2299.79,
+  "amount_in_words": null,
+  "prices_include_tax": false,
+  "bank": {
+   "account_holder": "Veldhoven Electronics B.V.",
+   "account_number": "NL3344864050514538",
+   "ifsc": null,
+   "swift": "RABONL2UXXX",
+   "bank_name": "Rabobank"
+  }
+ },
+ "truth": {
+  "subtotal": 2299.79,
+  "tax_amount": 0.0,
+  "total": 2299.79,
+  "vendor_id": "WX5",
+  "po_id": "PO-70204",
+  "invoice_number": "1581"
+ },
+ "preconditions": [],
+ "damage": {},
+ "note": "",
+ "extra": {},
+ "original": null
+}

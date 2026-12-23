@@ -1,0 +1,91 @@
+{
+ "case_id": "t2-088-5c-calc-subtotal",
+ "split": "t2",
+ "scenario": "5c-calc-subtotal",
+ "template": "minimal",
+ "template_seen": true,
+ "format": "born_digital",
+ "file": "t2-088-5c-calc-subtotal.pdf",
+ "file_type": "pdf",
+ "currency": "INR",
+ "vendor_id": "W11",
+ "sender_email": "accounts@aravallitoolingltd.co.in",
+ "defences": [
+  "D3"
+ ],
+ "defects": [
+  "5c"
+ ],
+ "hard_negative": false,
+ "expected": {
+  "decision": "HOLD",
+  "doc_type": "invoice",
+  "rule_ids": [
+   "D3.7"
+  ],
+  "autofills": [],
+  "corrections": [],
+  "vendor_request": [
+   "corrected_invoice"
+  ],
+  "children": [],
+  "payable": null
+ },
+ "fields": {
+  "document_type": "invoice",
+  "vendor_name": "Aravalli Tooling Ltd",
+  "vendor_tax_id": "36AQSCY4976G1ZJ",
+  "invoice_number": "1781",
+  "invoice_date": "2026-12-16",
+  "due_date": null,
+  "payment_terms": "2/10 Net 30",
+  "po_number": "PO-70186",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "ATL-INS4",
+    "description": "Turning insert CNMG (box of 10)",
+    "quantity": 10.0,
+    "unit_price": 5240,
+    "amount": 52400.0
+   },
+   {
+    "item_code": "ATL-DRL10",
+    "description": "Carbide drill 10 mm",
+    "quantity": 20.0,
+    "unit_price": 2327,
+    "amount": 46540.0
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 99940.0,
+  "tax_rate": 5.0,
+  "tax_amount": 4947.0,
+  "total": 104887.0,
+  "amount_in_words": null,
+  "prices_include_tax": false,
+  "bank": {
+   "account_holder": "Aravalli Tooling Ltd",
+   "account_number": "44171314622278",
+   "ifsc": "IDFB0862031",
+   "swift": "IDFBINBB",
+   "bank_name": "IDFC First Bank"
+  }
+ },
+ "truth": {
+  "subtotal": 98940.0,
+  "tax_amount": 4947.0,
+  "total": 103887.0,
+  "vendor_id": "W11",
+  "po_id": "PO-70186",
+  "invoice_number": "1781"
+ },
+ "preconditions": [],
+ "damage": {},
+ "note": "",
+ "extra": {
+  "arithmetic_error": "genuine"
+ },
+ "original": null
+}

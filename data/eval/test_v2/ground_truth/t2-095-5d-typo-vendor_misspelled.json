@@ -1,0 +1,100 @@
+{
+ "case_id": "t2-095-5d-typo-vendor_misspelled",
+ "split": "t2",
+ "scenario": "5d-typo-vendor_misspelled",
+ "template": "gst_bilingual",
+ "template_seen": true,
+ "format": "born_digital",
+ "file": "t2-095-5d-typo-vendor_misspelled.pdf",
+ "file_type": "pdf",
+ "currency": "INR",
+ "vendor_id": "W07",
+ "sender_email": "accounts@gomtichemicalsllp.in",
+ "defences": [
+  "D4"
+ ],
+ "defects": [
+  "5d"
+ ],
+ "hard_negative": false,
+ "expected": {
+  "decision": "APPROVED",
+  "doc_type": "invoice",
+  "rule_ids": [
+   "D4.6"
+  ],
+  "autofills": [],
+  "corrections": [
+   {
+    "field": "vendor_name",
+    "from": "Gomti Chemicels LLP",
+    "to": "Gomti Chemicals LLP"
+   }
+  ],
+  "vendor_request": [],
+  "children": [],
+  "payable": null
+ },
+ "fields": {
+  "document_type": "invoice",
+  "vendor_name": "Gomti Chemicels LLP",
+  "vendor_tax_id": "33GYCCK7275D1Z5",
+  "invoice_number": "GCL/26-27/1648",
+  "invoice_date": "2026-12-18",
+  "due_date": null,
+  "payment_terms": "Net 30",
+  "po_number": "PO-70201",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "GCL-HCL30",
+    "description": "Hydrochloric acid 30% (35 kg can)",
+    "quantity": 25.0,
+    "unit_price": 1023,
+    "amount": 25575.0
+   },
+   {
+    "item_code": "GCL-NAOH",
+    "description": "Caustic soda flakes (25 kg bag)",
+    "quantity": 10.0,
+    "unit_price": 1994,
+    "amount": 19940.0
+   },
+   {
+    "item_code": "GCL-DEGR",
+    "description": "Industrial degreaser (20 L)",
+    "quantity": 20.0,
+    "unit_price": 3792,
+    "amount": 75840.0
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 121355.0,
+  "tax_rate": 18.0,
+  "tax_amount": 21843.9,
+  "total": 143198.9,
+  "amount_in_words": "Rupees One Lakh Forty-Three Thousand One Hundred Ninety-Eight and Ninety Paise Only",
+  "prices_include_tax": false,
+  "bank": {
+   "account_holder": "Gomti Chemicals LLP",
+   "account_number": "50462901441216",
+   "ifsc": "IDFB0180952",
+   "swift": "IDFBINBB",
+   "bank_name": "IDFC First Bank"
+  }
+ },
+ "truth": {
+  "subtotal": 121355.0,
+  "tax_amount": 21843.9,
+  "total": 143198.9,
+  "vendor_id": "W07",
+  "po_id": "PO-70201",
+  "invoice_number": "GCL/26-27/1648"
+ },
+ "preconditions": [],
+ "damage": {},
+ "note": "",
+ "extra": {},
+ "original": null
+}

@@ -1,0 +1,90 @@
+{
+ "case_id": "t2-055-d3neg-approved-amendment",
+ "split": "t2",
+ "scenario": "d3neg-approved-amendment",
+ "template": "two_column",
+ "template_seen": false,
+ "format": "born_digital",
+ "file": "t2-055-d3neg-approved-amendment.pdf",
+ "file_type": "pdf",
+ "currency": "INR",
+ "vendor_id": "W03",
+ "sender_email": "accounts@narmadahvacenterprises.in",
+ "defences": [
+  "D3"
+ ],
+ "defects": [],
+ "hard_negative": true,
+ "expected": {
+  "decision": "APPROVED",
+  "doc_type": "invoice",
+  "rule_ids": [],
+  "autofills": [],
+  "corrections": [],
+  "vendor_request": [],
+  "children": [],
+  "payable": null
+ },
+ "fields": {
+  "document_type": "invoice",
+  "vendor_name": "Narmada HVAC Enterprises",
+  "vendor_tax_id": "29NMLCD4666W1Z9",
+  "invoice_number": "NHE-1440",
+  "invoice_date": "2026-12-17",
+  "due_date": null,
+  "payment_terms": "Net 45",
+  "po_number": "PO-70115",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "NHE-FLTR",
+    "description": "AHU filter replacement (per unit)",
+    "quantity": 8,
+    "unit_price": 2393.28,
+    "amount": 19146.24
+   },
+   {
+    "item_code": "NHE-GASR",
+    "description": "Refrigerant top-up R32 (per kg)",
+    "quantity": 10,
+    "unit_price": 1087,
+    "amount": 10870
+   },
+   {
+    "item_code": "NHE-AMCH",
+    "description": "HVAC preventive maintenance - monthly",
+    "quantity": 4,
+    "unit_price": 39727,
+    "amount": 158908
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 188924.24,
+  "tax_rate": 18.0,
+  "tax_amount": 34006.36,
+  "total": 222930.6,
+  "amount_in_words": null,
+  "prices_include_tax": false,
+  "bank": {
+   "account_holder": "Narmada HVAC Enterprises",
+   "account_number": "66803518248711",
+   "ifsc": "PUNB0228439",
+   "swift": "PUNBINBB",
+   "bank_name": "Punjab National Bank"
+  }
+ },
+ "truth": {
+  "subtotal": 188924.24,
+  "tax_amount": 34006.36,
+  "total": 222930.6,
+  "vendor_id": "W03",
+  "po_id": "PO-70115",
+  "invoice_number": "NHE-1440"
+ },
+ "preconditions": [],
+ "damage": {},
+ "note": "",
+ "extra": {},
+ "original": null
+}

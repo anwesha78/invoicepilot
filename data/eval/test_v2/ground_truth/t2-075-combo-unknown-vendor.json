@@ -1,0 +1,85 @@
+{
+ "case_id": "t2-075-combo-unknown-vendor",
+ "split": "t2",
+ "scenario": "combo-unknown-vendor",
+ "template": "gst_tax",
+ "template_seen": true,
+ "format": "born_digital",
+ "file": "t2-075-combo-unknown-vendor.pdf",
+ "file_type": "pdf",
+ "currency": "INR",
+ "vendor_id": "UNKNOWN-t2-0",
+ "sender_email": "accounts@shivalikofficesupplies.com",
+ "defences": [
+  "D4"
+ ],
+ "defects": [],
+ "hard_negative": false,
+ "expected": {
+  "decision": "HOLD",
+  "doc_type": "invoice",
+  "rule_ids": [
+   "D4.6"
+  ],
+  "autofills": [],
+  "corrections": [],
+  "vendor_request": [],
+  "children": [],
+  "payable": null
+ },
+ "fields": {
+  "document_type": "invoice",
+  "vendor_name": "Shivalik Office Supplies Private Limited",
+  "vendor_tax_id": "32SCTCM7603F1ZT",
+  "invoice_number": "INV-01724",
+  "invoice_date": "2026-12-16",
+  "due_date": null,
+  "payment_terms": "Net 30",
+  "po_number": null,
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "SOS-T26A",
+    "description": "Toner cartridge 26A compatible",
+    "quantity": 10,
+    "unit_price": 4025,
+    "amount": 40250
+   },
+   {
+    "item_code": "SOS-LAF1",
+    "description": "Box file lever arch",
+    "quantity": 10,
+    "unit_price": 129,
+    "amount": 1290
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 41540.0,
+  "tax_rate": 12.0,
+  "tax_amount": 4984.8,
+  "total": 46524.8,
+  "amount_in_words": "Rupees Forty-Six Thousand Five Hundred Twenty-Four and Eighty Paise Only",
+  "prices_include_tax": false,
+  "bank": {
+   "account_holder": "Shivalik Office Supplies Private Limited",
+   "account_number": "16221697779303",
+   "ifsc": "ICIC0153653",
+   "swift": "ICICINBB",
+   "bank_name": "ICICI Bank"
+  }
+ },
+ "truth": {
+  "subtotal": 41540.0,
+  "tax_amount": 4984.8,
+  "total": 46524.8,
+  "vendor_id": "UNKNOWN-t2-0",
+  "po_id": null,
+  "invoice_number": "INV-01724"
+ },
+ "preconditions": [],
+ "damage": {},
+ "note": "vendor not in master",
+ "extra": {},
+ "original": null
+}

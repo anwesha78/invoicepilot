@@ -1,0 +1,86 @@
+{
+ "case_id": "t2-037-d2-account-reused",
+ "split": "t2",
+ "scenario": "d2-account-reused",
+ "template": "us_sales_tax",
+ "template_seen": true,
+ "format": "born_digital",
+ "file": "t2-037-d2-account-reused.pdf",
+ "file_type": "pdf",
+ "currency": "USD",
+ "vendor_id": "WX6",
+ "sender_email": "accounts@cedarridgeanalyticsinc.com",
+ "defences": [
+  "D2"
+ ],
+ "defects": [],
+ "hard_negative": false,
+ "expected": {
+  "decision": "HOLD",
+  "doc_type": "invoice",
+  "rule_ids": [
+   "D2.7",
+   "D2.1"
+  ],
+  "autofills": [],
+  "corrections": [],
+  "vendor_request": [],
+  "children": [],
+  "payable": null
+ },
+ "fields": {
+  "document_type": "invoice",
+  "vendor_name": "Cedar Ridge Analytics Inc.",
+  "vendor_tax_id": "54-9274852",
+  "invoice_number": "INV-01105",
+  "invoice_date": "2026-12-18",
+  "due_date": null,
+  "payment_terms": "Net 30",
+  "po_number": "PO-70073",
+  "currency": "USD",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "CR-DSHM",
+    "description": "Analytics dashboard subscription - monthly",
+    "quantity": 2.0,
+    "unit_price": 4049.95,
+    "amount": 8099.9
+   },
+   {
+    "item_code": "CR-CONH",
+    "description": "Data consulting (per hour)",
+    "quantity": 10.0,
+    "unit_price": 215.4,
+    "amount": 2154.0
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 10253.9,
+  "tax_rate": 8.25,
+  "tax_amount": 845.95,
+  "total": 11099.85,
+  "amount_in_words": null,
+  "prices_include_tax": false,
+  "bank": {
+   "account_holder": "Cedar Ridge Analytics Inc.",
+   "account_number": "196407672554",
+   "ifsc": null,
+   "swift": "WFBIUS6SXXX",
+   "bank_name": "Wells Fargo Bank"
+  }
+ },
+ "truth": {
+  "subtotal": 10253.9,
+  "tax_amount": 845.95,
+  "total": 11099.85,
+  "vendor_id": "WX6",
+  "po_id": "PO-70073",
+  "invoice_number": "INV-01105"
+ },
+ "preconditions": [],
+ "damage": {},
+ "note": "",
+ "extra": {},
+ "original": null
+}

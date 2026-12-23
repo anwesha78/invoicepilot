@@ -1,0 +1,92 @@
+{
+ "case_id": "t2-057-d4-rotated",
+ "split": "t2",
+ "scenario": "d4-rotated",
+ "template": "gst_tax",
+ "template_seen": true,
+ "format": "rot180",
+ "file": "t2-057-d4-rotated.pdf",
+ "file_type": "pdf",
+ "currency": "INR",
+ "vendor_id": "W05",
+ "sender_email": "accounts@bhimaofficesuppliestra.in",
+ "defences": [
+  "D4"
+ ],
+ "defects": [],
+ "hard_negative": false,
+ "expected": {
+  "decision": "APPROVED",
+  "doc_type": "invoice",
+  "rule_ids": [
+   "D4.1"
+  ],
+  "autofills": [],
+  "corrections": [],
+  "vendor_request": [],
+  "children": [],
+  "payable": null
+ },
+ "fields": {
+  "document_type": "invoice",
+  "vendor_name": "Bhima Office Supplies Traders",
+  "vendor_tax_id": "09BFYCE1083L1ZL",
+  "invoice_number": "BOS1655",
+  "invoice_date": "2026-12-17",
+  "due_date": null,
+  "payment_terms": "Net 30",
+  "po_number": "PO-70120",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "BOS-STPL",
+    "description": "Stapler heavy duty 24/6",
+    "quantity": 50.0,
+    "unit_price": 402,
+    "amount": 20100.0
+   },
+   {
+    "item_code": "BOS-PNBL",
+    "description": "Ball pen blue (box of 50)",
+    "quantity": 20.0,
+    "unit_price": 403,
+    "amount": 8060.0
+   },
+   {
+    "item_code": "BOS-T26A",
+    "description": "Toner cartridge 26A compatible",
+    "quantity": 12.0,
+    "unit_price": 3538,
+    "amount": 42456.0
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 70616.0,
+  "tax_rate": 18.0,
+  "tax_amount": 12710.88,
+  "total": 83326.88,
+  "amount_in_words": "Rupees Eighty-Three Thousand Three Hundred Twenty-Six and Eighty-Eight Paise Only",
+  "prices_include_tax": false,
+  "bank": {
+   "account_holder": "Bhima Office Supplies Traders",
+   "account_number": "23538192120861",
+   "ifsc": "UTIB0297084",
+   "swift": "AXISINBB",
+   "bank_name": "Axis Bank"
+  }
+ },
+ "truth": {
+  "subtotal": 70616.0,
+  "tax_amount": 12710.88,
+  "total": 83326.88,
+  "vendor_id": "W05",
+  "po_id": "PO-70120",
+  "invoice_number": "BOS1655"
+ },
+ "preconditions": [],
+ "damage": {},
+ "note": "",
+ "extra": {},
+ "original": null
+}

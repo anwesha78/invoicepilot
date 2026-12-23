@@ -1,0 +1,105 @@
+{
+ "case_id": "t2-086-5b-stain-invoice_number",
+ "split": "t2",
+ "scenario": "5b-stain-invoice_number",
+ "template": "utility",
+ "template_seen": true,
+ "format": "scan300",
+ "file": "t2-086-5b-stain-invoice_number.pdf",
+ "file_type": "pdf",
+ "currency": "INR",
+ "vendor_id": "W15",
+ "sender_email": "accounts@narmadaitservicesllp.in",
+ "defences": [
+  "D4"
+ ],
+ "defects": [
+  "5b"
+ ],
+ "hard_negative": false,
+ "expected": {
+  "decision": "HOLD",
+  "doc_type": "invoice",
+  "rule_ids": [
+   "D4.6"
+  ],
+  "autofills": [],
+  "corrections": [],
+  "vendor_request": [
+   "invoice_number"
+  ],
+  "children": [],
+  "payable": null
+ },
+ "fields": {
+  "document_type": "invoice",
+  "vendor_name": "Narmada IT Services LLP",
+  "vendor_tax_id": "33NZTCT5240A1ZR",
+  "invoice_number": "1298",
+  "invoice_date": "2026-12-19",
+  "due_date": null,
+  "payment_terms": "Net 30",
+  "po_number": "PO-70181",
+  "currency": "INR",
+  "billing_period": "Nov 2026",
+  "line_items": [
+   {
+    "item_code": "NIS-LAPR",
+    "description": "Laptop refurbishment service",
+    "quantity": 25.0,
+    "unit_price": 4277,
+    "amount": 106925.0
+   },
+   {
+    "item_code": "NIS-BKUP",
+    "description": "Managed backup per TB-month",
+    "quantity": 25.0,
+    "unit_price": 2523,
+    "amount": 63075.0
+   },
+   {
+    "item_code": "NIS-NETA",
+    "description": "Network audit (per site)",
+    "quantity": 3.0,
+    "unit_price": 31856,
+    "amount": 95568.0
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 265568.0,
+  "tax_rate": 18.0,
+  "tax_amount": 47802.24,
+  "total": 313370.24,
+  "amount_in_words": null,
+  "prices_include_tax": false,
+  "bank": {
+   "account_holder": "Narmada IT Services LLP",
+   "account_number": "60194240632181",
+   "ifsc": "KKBK0743094",
+   "swift": "KKBKINBB",
+   "bank_name": "Kotak Mahindra Bank"
+  }
+ },
+ "truth": {
+  "subtotal": 265568.0,
+  "tax_amount": 47802.24,
+  "total": 313370.24,
+  "vendor_id": "W15",
+  "po_id": "PO-70181",
+  "invoice_number": "1298"
+ },
+ "preconditions": [],
+ "damage": {
+  "kind": "stain",
+  "field": "invoice_number",
+  "box_px": [
+   545,
+   511,
+   624,
+   560
+  ]
+ },
+ "note": "",
+ "extra": {},
+ "original": null
+}

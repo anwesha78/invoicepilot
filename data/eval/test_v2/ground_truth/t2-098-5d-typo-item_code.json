@@ -1,0 +1,93 @@
+{
+ "case_id": "t2-098-5d-typo-item_code",
+ "split": "t2",
+ "scenario": "5d-typo-item_code",
+ "template": "utility",
+ "template_seen": true,
+ "format": "scan300",
+ "file": "t2-098-5d-typo-item_code.pdf",
+ "file_type": "pdf",
+ "currency": "INR",
+ "vendor_id": "W03",
+ "sender_email": "accounts@narmadahvacenterprises.in",
+ "defences": [
+  "D4"
+ ],
+ "defects": [
+  "5d"
+ ],
+ "hard_negative": false,
+ "expected": {
+  "decision": "APPROVED",
+  "doc_type": "invoice",
+  "rule_ids": [
+   "D4.6"
+  ],
+  "autofills": [],
+  "corrections": [
+   {
+    "field": "line_items.0.item_code",
+    "from": "NHE-GARS",
+    "to": "NHE-GASR"
+   }
+  ],
+  "vendor_request": [],
+  "children": [],
+  "payable": null
+ },
+ "fields": {
+  "document_type": "invoice",
+  "vendor_name": "Narmada HVAC Enterprises",
+  "vendor_tax_id": "29NMLCD4666W1Z9",
+  "invoice_number": "1445",
+  "invoice_date": "2026-12-19",
+  "due_date": null,
+  "payment_terms": "Net 45",
+  "po_number": "PO-70208",
+  "currency": "INR",
+  "billing_period": "Nov 2026",
+  "line_items": [
+   {
+    "item_code": "NHE-GARS",
+    "description": "Refrigerant top-up R32 (per kg)",
+    "quantity": 20.0,
+    "unit_price": 1087,
+    "amount": 21740.0
+   },
+   {
+    "item_code": "NHE-FLTR",
+    "description": "AHU filter replacement (per unit)",
+    "quantity": 25.0,
+    "unit_price": 2216,
+    "amount": 55400.0
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 77140.0,
+  "tax_rate": 18.0,
+  "tax_amount": 13885.2,
+  "total": 91025.2,
+  "amount_in_words": null,
+  "prices_include_tax": false,
+  "bank": {
+   "account_holder": "Narmada HVAC Enterprises",
+   "account_number": "66803518248711",
+   "ifsc": "PUNB0228439",
+   "swift": "PUNBINBB",
+   "bank_name": "Punjab National Bank"
+  }
+ },
+ "truth": {
+  "subtotal": 77140.0,
+  "tax_amount": 13885.2,
+  "total": 91025.2,
+  "vendor_id": "W03",
+  "po_id": "PO-70208",
+  "invoice_number": "1445"
+ },
+ "preconditions": [],
+ "damage": {},
+ "note": "",
+ "extra": {},
+ "original": null
+}

@@ -1,0 +1,96 @@
+{
+ "case_id": "t2-101-5e-invalid-iban",
+ "split": "t2",
+ "scenario": "5e-invalid-iban",
+ "template": "eu_vat",
+ "template_seen": true,
+ "format": "born_digital",
+ "file": "t2-101-5e-invalid-iban.pdf",
+ "file_type": "pdf",
+ "currency": "EUR",
+ "vendor_id": "WX5",
+ "sender_email": "accounts@veldhovenelectronicsbv.nl",
+ "defences": [
+  "D2"
+ ],
+ "defects": [
+  "5e"
+ ],
+ "hard_negative": false,
+ "expected": {
+  "decision": "HOLD",
+  "doc_type": "invoice",
+  "rule_ids": [
+   "D0.5"
+  ],
+  "autofills": [],
+  "corrections": [],
+  "vendor_request": [
+   "bank.account_number"
+  ],
+  "children": [],
+  "payable": null
+ },
+ "fields": {
+  "document_type": "invoice",
+  "vendor_name": "Veldhoven Electronics B.V.",
+  "vendor_tax_id": "NL800266069B01",
+  "invoice_number": "VE-1583",
+  "invoice_date": "2026-12-15",
+  "due_date": null,
+  "payment_terms": "Net 30",
+  "po_number": "PO-70219",
+  "currency": "EUR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "VE-HAR12",
+    "description": "Wiring harness 12-pin 1.5 m",
+    "quantity": 4.0,
+    "unit_price": 34.55,
+    "amount": 138.2
+   },
+   {
+    "item_code": "VE-PSU24",
+    "description": "DIN-rail power supply 24 V 5 A",
+    "quantity": 12.0,
+    "unit_price": 76.46,
+    "amount": 917.52
+   },
+   {
+    "item_code": "VE-PCB7A",
+    "description": "Controller PCB assembly rev 7A",
+    "quantity": 2.0,
+    "unit_price": 244.15,
+    "amount": 488.3
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 1544.02,
+  "tax_rate": 0.0,
+  "tax_amount": 0.0,
+  "total": 1544.02,
+  "amount_in_words": null,
+  "prices_include_tax": false,
+  "bank": {
+   "account_holder": "Veldhoven Electronics B.V.",
+   "account_number": "NL3344864050514531",
+   "ifsc": null,
+   "swift": "RABONL2UXXX",
+   "bank_name": "Rabobank"
+  }
+ },
+ "truth": {
+  "subtotal": 1544.02,
+  "tax_amount": 0.0,
+  "total": 1544.02,
+  "vendor_id": "WX5",
+  "po_id": "PO-70219",
+  "invoice_number": "VE-1583"
+ },
+ "preconditions": [],
+ "damage": {},
+ "note": "",
+ "extra": {},
+ "original": null
+}

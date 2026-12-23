@@ -492,7 +492,15 @@ def combined(g: Gen, counts: dict, render):
 
 
 # ============================================================ DEFECTS 5a-5m
-def defects(g: Gen, counts: dict, render):
+# Extra kinds added after the test-v1 error analysis (2026-12-23). They are reachable only through an explicit `pick` list, so the
+# cyclic order used to build dev v1 and test v1 is unchanged.
+EXTRA_5B = [("handwritten_note", None, "APPROVED", []), ("stain", "line_description", "APPROVED", [])]
+EXTRA_5D = ["po_typo_second_po_differs"]
+
+
+def defects(g: Gen, counts: dict, render, pick: dict | None = None):
+    """pick: optional {"5b": [kind keys], "5c": [...], "5d": [...]} - explicit kinds instead of the cyclic default (dev extension, test v2)."""
+    pick = pick or {}
     def base(tpl=None, cur=None, cond=None, n=None):
         if tpl is None and cur == "INR":
             tpl = g.pick_template(["corporate", "gst_tax", "gst_einvoice", "gst_bilingual", "minimal", "letterhead", "two_column", "handwritten"])
@@ -525,8 +533,9 @@ def defects(g: Gen, counts: dict, render):
     dmg = [("blur", "total", "APPROVED", ["D4.5"]), ("blur", "invoice_date", "HOLD", ["D4.3"]), ("fade", None, "APPROVED", ["D4.1"]),
            ("stain", "total", "APPROVED", ["D4.5"]), ("stamp", None, "APPROVED", []), ("crop", None, "HOLD", ["D4.3"]),
            ("handwritten_correction", "total", "HOLD", ["D4.3"]), ("stain", "invoice_number", "HOLD", ["D4.6"])]
-    for i in range(counts.get("5b", 0)):
-        kind, field, dec, rules = dmg[i % len(dmg)]
+    by5b = {f"{k}-{f or 'page'}": (k, f, dc, r) for k, f, dc, r in dmg + EXTRA_5B}
+    seq5b = [by5b[k] for k in pick["5b"]] if "5b" in pick else [dmg[i % len(dmg)] for i in range(counts.get("5b", 0))]
+    for i, (kind, field, dec, rules) in enumerate(seq5b):
         tpl, v, po = base()
         s = g.spec(v, tpl, po)
         fmt = "scan300"
@@ -535,13 +544,16 @@ def defects(g: Gen, counts: dict, render):
         if kind == "handwritten_correction":
             s["handwritten_correction"] = dict(text=f"{s['printed_total'] * 0.93:,.2f}")
             fmt = "born_digital" if i % 2 else "scan300"
+        if kind == "handwritten_note":        # pass-case: a benign handwritten annotation that is not an amount
+            s["handwritten_note"] = dict(text=g.r.choice(["Checked - OK", "Recd. in stores", "Verified, R.M.", "OK to process"]))
+            fmt = "born_digital" if i % 2 else "scan300"
         g.add(f"5b-{kind}-{field or 'page'}", s, fmt, damage=dict(kind=kind, field=field), decision=dec, defects=["5b"], defences=["D4"], rules=rules,
               autofills=[dict(field="total", source="computed")] if dec == "APPROVED" and field == "total" else [],
               vendor_request=["invoice_number"] if field == "invoice_number" else (["invoice_date"] if field == "invoice_date" else []))
     # 5c calculation errors (genuine vendor errors)
     calc = ["line", "subtotal", "tax", "total", "rounding", "stated_vs_applied", "line", "rounding"]
-    for i in range(counts.get("5c", 0)):
-        kind = calc[i % len(calc)]
+    seq5c = list(pick["5c"]) if "5c" in pick else [calc[i % len(calc)] for i in range(counts.get("5c", 0))]
+    for i, kind in enumerate(seq5c):
         tpl, v, po = base(cur="INR" if kind == "stated_vs_applied" else None, cond=(lambda x: x["default_tax_rate"] > 0))
         s = g.spec(v, tpl, po)
         dec, rules, corr = "HOLD", ["D3.7"], []
@@ -574,8 +586,8 @@ def defects(g: Gen, counts: dict, render):
               vendor_request=["corrected_invoice"] if dec == "HOLD" else [], extra=dict(arithmetic_error="genuine"))
     # 5d typos
     typos = ["po_transposed", "po_truncated", "vendor_misspelled", "date_31_02", "year_2062", "item_code", "po_two_candidates", "vendor_misspelled"]
-    for i in range(counts.get("5d", 0)):
-        kind = typos[i % len(typos)]
+    seq5d = list(pick["5d"]) if "5d" in pick else [typos[i % len(typos)] for i in range(counts.get("5d", 0))]
+    for i, kind in enumerate(seq5d):
         tpl, v, po = base()
         s = g.spec(v, tpl, po, true_po=po)
         dec, rules, corr = "APPROVED", ["D4.6"], []
@@ -610,8 +622,16 @@ def defects(g: Gen, counts: dict, render):
             typo = po[:-1] + "X"
             s = _copy(s, po_number=typo)
             dec, rules = "HOLD", ["D4.6"]
+        elif kind == "po_typo_second_po_differs":
+            # pass-case for po_two_candidates: the vendor has a second open PO with the same items but larger quantities, so only
+            # the true PO fits the invoice exactly; the typo correction is unique by content
+            pl = g.po_lines(po)
+            g.new_po(v, [(dict(item_code=p["item_code"], description=p["description"], unit_price=p["unit_price"]), float(p["qty"]) + 3) for p in pl])
+            typo = po[:-1] + "X"
+            s = _copy(s, po_number=typo)
+            corr = [dict(field="po_number", **{"from": typo, "to": po})]
         g.add(f"5d-typo-{kind}", s, "born_digital" if i % 2 == 0 else "scan300", decision=dec, defects=["5d"], defences=["D4"], rules=rules,
-              corrections=corr, hard_negative=kind == "po_two_candidates")
+              corrections=corr, hard_negative=kind in ("po_two_candidates", "po_typo_second_po_differs"))
     # 5e invalid check digits
     for i in range(counts.get("5e", 0)):
         if i % 2 == 0:

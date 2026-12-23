@@ -1,0 +1,85 @@
+{
+ "case_id": "t2-049-d3-wrong-tax-rate",
+ "split": "t2",
+ "scenario": "d3-wrong-tax-rate",
+ "template": "letterhead",
+ "template_seen": false,
+ "format": "jpg",
+ "file": "t2-049-d3-wrong-tax-rate.jpg",
+ "file_type": "jpg",
+ "currency": "INR",
+ "vendor_id": "W04",
+ "sender_email": "accounts@sharavatimachinepartsl.com",
+ "defences": [
+  "D3"
+ ],
+ "defects": [],
+ "hard_negative": false,
+ "expected": {
+  "decision": "HOLD",
+  "doc_type": "invoice",
+  "rule_ids": [
+   "D3.6"
+  ],
+  "autofills": [],
+  "corrections": [],
+  "vendor_request": [],
+  "children": [],
+  "payable": null
+ },
+ "fields": {
+  "document_type": "invoice",
+  "vendor_name": "Sharavati Machine Parts LLP",
+  "vendor_tax_id": "21SVLCU8989C1Z8",
+  "invoice_number": "SMP/26-27/1639",
+  "invoice_date": "2026-12-15",
+  "due_date": null,
+  "payment_terms": "Net 45",
+  "po_number": "PO-70103",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "SMP-CPL3",
+    "description": "Flexible coupling size 3",
+    "quantity": 20.0,
+    "unit_price": 9851,
+    "amount": 197020.0
+   },
+   {
+    "item_code": "SMP-SB2210",
+    "description": "Spindle bearing assembly SB-2210",
+    "quantity": 5.0,
+    "unit_price": 163098,
+    "amount": 815490.0
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 1012510.0,
+  "tax_rate": 18.0,
+  "tax_amount": 182251.8,
+  "total": 1194761.8,
+  "amount_in_words": "Rupees Eleven Lakh Ninety-Four Thousand Seven Hundred Sixty-One and Eighty Paise Only",
+  "prices_include_tax": false,
+  "bank": {
+   "account_holder": "Sharavati Machine Parts LLP",
+   "account_number": "63403277541405",
+   "ifsc": "ICIC0176308",
+   "swift": "ICICINBB",
+   "bank_name": "ICICI Bank"
+  }
+ },
+ "truth": {
+  "subtotal": 1012510.0,
+  "tax_amount": 182251.8,
+  "total": 1194761.8,
+  "vendor_id": "W04",
+  "po_id": "PO-70103",
+  "invoice_number": "SMP/26-27/1639"
+ },
+ "preconditions": [],
+ "damage": {},
+ "note": "",
+ "extra": {},
+ "original": null
+}

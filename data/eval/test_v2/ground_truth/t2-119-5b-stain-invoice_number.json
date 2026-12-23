@@ -1,0 +1,98 @@
+{
+ "case_id": "t2-119-5b-stain-invoice_number",
+ "split": "t2",
+ "scenario": "5b-stain-invoice_number",
+ "template": "gst_bilingual",
+ "template_seen": true,
+ "format": "scan300",
+ "file": "t2-119-5b-stain-invoice_number.pdf",
+ "file_type": "pdf",
+ "currency": "INR",
+ "vendor_id": "W04",
+ "sender_email": "accounts@sharavatimachinepartsl.com",
+ "defences": [
+  "D4"
+ ],
+ "defects": [
+  "5b"
+ ],
+ "hard_negative": false,
+ "expected": {
+  "decision": "HOLD",
+  "doc_type": "invoice",
+  "rule_ids": [
+   "D4.6"
+  ],
+  "autofills": [],
+  "corrections": [],
+  "vendor_request": [
+   "invoice_number"
+  ],
+  "children": [],
+  "payable": null
+ },
+ "fields": {
+  "document_type": "invoice",
+  "vendor_name": "Sharavati Machine Parts LLP",
+  "vendor_tax_id": "21SVLCU8989C1Z8",
+  "invoice_number": "INV-01646",
+  "invoice_date": "2026-12-20",
+  "due_date": null,
+  "payment_terms": "Net 45",
+  "po_number": "PO-70262",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "SMP-GR118",
+    "description": "Helical gear module 2.5, 118 T",
+    "quantity": 3.0,
+    "unit_price": 55361,
+    "amount": 166083.0
+   },
+   {
+    "item_code": "SMP-CPL3",
+    "description": "Flexible coupling size 3",
+    "quantity": 25.0,
+    "unit_price": 9851,
+    "amount": 246275.0
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 412358.0,
+  "tax_rate": 12.0,
+  "tax_amount": 49482.96,
+  "total": 461840.96,
+  "amount_in_words": "Rupees Four Lakh Sixty-One Thousand Eight Hundred Forty and Ninety-Six Paise Only",
+  "prices_include_tax": false,
+  "bank": {
+   "account_holder": "Sharavati Machine Parts LLP",
+   "account_number": "63403277541405",
+   "ifsc": "ICIC0176308",
+   "swift": "ICICINBB",
+   "bank_name": "ICICI Bank"
+  }
+ },
+ "truth": {
+  "subtotal": 412358.0,
+  "tax_amount": 49482.96,
+  "total": 461840.96,
+  "vendor_id": "W04",
+  "po_id": "PO-70262",
+  "invoice_number": "INV-01646"
+ },
+ "preconditions": [],
+ "damage": {
+  "kind": "stain",
+  "field": "invoice_number",
+  "box_px": [
+   1871,
+   553,
+   2044,
+   602
+  ]
+ },
+ "note": "",
+ "extra": {},
+ "original": null
+}

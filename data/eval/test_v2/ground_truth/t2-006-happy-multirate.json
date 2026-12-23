@@ -1,0 +1,81 @@
+{
+ "case_id": "t2-006-happy-multirate",
+ "split": "t2",
+ "scenario": "happy-multirate",
+ "template": "corporate",
+ "template_seen": true,
+ "format": "landscape",
+ "file": "t2-006-happy-multirate.pdf",
+ "file_type": "pdf",
+ "currency": "INR",
+ "vendor_id": "W08",
+ "sender_email": "accounts@taptilabinstrumentstra.com",
+ "defences": [],
+ "defects": [],
+ "hard_negative": false,
+ "expected": {
+  "decision": "APPROVED",
+  "doc_type": "invoice",
+  "rule_ids": [],
+  "autofills": [],
+  "corrections": [],
+  "vendor_request": [],
+  "children": [],
+  "payable": null
+ },
+ "fields": {
+  "document_type": "invoice",
+  "vendor_name": "Tapti Lab Instruments Traders",
+  "vendor_tax_id": "32THWCW8111U1ZD",
+  "invoice_number": "TLI-1223",
+  "invoice_date": "2026-12-17",
+  "due_date": null,
+  "payment_terms": "Net 30",
+  "po_number": "PO-70015",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "TLI-BAL220",
+    "description": "Analytical balance 220 g / 0.1 mg",
+    "quantity": 6.0,
+    "unit_price": 111378,
+    "amount": 668268.0
+   },
+   {
+    "item_code": "TLI-PHM1",
+    "description": "Benchtop pH meter with probe",
+    "quantity": 12.0,
+    "unit_price": 17533,
+    "amount": 210396.0
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 878664.0,
+  "tax_rate": null,
+  "tax_amount": 71284.68,
+  "total": 949948.68,
+  "amount_in_words": "Rupees Nine Lakh Forty-Nine Thousand Nine Hundred Forty-Eight and Sixty-Eight Paise Only",
+  "prices_include_tax": false,
+  "bank": {
+   "account_holder": "Tapti Lab Instruments Traders",
+   "account_number": "94801971340158",
+   "ifsc": "ICIC0324677",
+   "swift": "ICICINBB",
+   "bank_name": "ICICI Bank"
+  }
+ },
+ "truth": {
+  "subtotal": 878664.0,
+  "tax_amount": 71284.68,
+  "total": 949948.68,
+  "vendor_id": "W08",
+  "po_id": "PO-70015",
+  "invoice_number": "TLI-1223"
+ },
+ "preconditions": [],
+ "damage": {},
+ "note": "multirate",
+ "extra": {},
+ "original": null
+}

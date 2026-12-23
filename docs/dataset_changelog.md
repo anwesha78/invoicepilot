@@ -1,6 +1,30 @@
 ## Dataset changelog
 
-### v2 — 2026-12-22: test set re-frozen (before any test evaluation)
+### Test v2 — 2026-12-23: fresh frozen test set, generated after the test-v1 error analysis
+
+**Why it exists.** Test v1 (254 cases, evaluated 2026-12-22) produced 4 false approvals out of 108 should-not-pay invoices. Their
+root causes (handwritten correction of the total, stain over the invoice number, stated tax rate different from the applied rate,
+typo PO with a second identical PO) were found by looking at test v1, and dev held no example of any of them. Fixes built from that
+analysis cannot be scored honestly on test v1, so v1 stays final (results unchanged, labelled "test v1") and v2 measures the fixed
+system on unseen data.
+
+**How it was made.** The same generator as v1 (`data/generator/build.py --test-v2`), new seed 44, a new vendor pool (prefix `W`, 26
+vendors) whose names share no word-plus-industry pair with dev, test v1 or demo, PO numbers from 70000. 126 cases, the same coverage
+mix as v1 at about half the size (`V2_COUNTS`), plus `V2_PICK`: one more of each v1 failure type and their pass-cases. Two of each v1
+failure type in total, and three new pass-case kinds (reachable only through an explicit pick, so v1 and dev regenerate unchanged):
+`5b-handwritten_note` (a handwritten remark that is not an amount, APPROVED), `5b-stain-line_description` (a stain away from any
+critical field, APPROVED), `5d-typo-po_typo_second_po_differs` (typo PO; the vendor's second PO has the same items with larger
+quantities, so only one PO fits exactly, APPROVED).
+
+**Isolation.** `data/master/` is untouched (test v1's manifest still passes). v2's own vendors, POs, GRNs, contracts and history are
+in `data/eval/test_v2/master_extra/`, which the evaluator loads on top of `data/master/` for v2 only. No vendor name and no invoice
+total is shared with dev or test v1 (checked by `tests/test_frozen_manifest.py`).
+
+**Frozen.** `data/eval/test_v2/MANIFEST.sha256` covers its files, ground truth, master_extra and the shared master CSVs; SHA-256 of the
+manifest file: `365703393f1ef67b761c123537580288427d81d10172ebe0803b0eb051e2ec52`. `eval/run.py` refuses `--split test_v2` without `--run-test-v2-once`; it is run once, after every fix is
+verified on dev.
+
+### Test v1 — 2026-12-22: test set re-frozen before any test evaluation (this is the evaluated "test v1")
 
 **What the bug was.** The hard-negative scenario `d2neg-verified-bank-change` changes a vendor's master bank account (a change the
 controller verified, so the invoice that shows the new account should be APPROVED). The generator picked that vendor from the
@@ -41,4 +65,4 @@ before any test evaluation and before any tuning on test.
 **New manifest.** `data/eval/test_frozen/MANIFEST.sha256` (254 files + ground truth); SHA-256 of the manifest file itself:
 `2099426464d59f8b35eeb240ab2434ce5e2dbac0648255d84f3f1f327001e1c7`. `tests/test_frozen_manifest.py` fails if any file changes.
 
-### v1 — frozen in commit 8e82942 (superseded, never evaluated)
+### Draft — frozen in commit 8e82942 (superseded by test v1 before any evaluation, never evaluated)

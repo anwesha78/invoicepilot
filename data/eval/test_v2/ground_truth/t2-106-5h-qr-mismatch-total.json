@@ -1,0 +1,87 @@
+{
+ "case_id": "t2-106-5h-qr-mismatch-total",
+ "split": "t2",
+ "scenario": "5h-qr-mismatch-total",
+ "template": "gst_einvoice",
+ "template_seen": true,
+ "format": "born_digital",
+ "file": "t2-106-5h-qr-mismatch-total.pdf",
+ "file_type": "pdf",
+ "currency": "INR",
+ "vendor_id": "W02",
+ "sender_email": "accounts@indusprintingltd.co.in",
+ "defences": [
+  "D4"
+ ],
+ "defects": [
+  "5h"
+ ],
+ "hard_negative": false,
+ "expected": {
+  "decision": "HOLD",
+  "doc_type": "invoice",
+  "rule_ids": [
+   "D0.7"
+  ],
+  "autofills": [],
+  "corrections": [],
+  "vendor_request": [],
+  "children": [],
+  "payable": null
+ },
+ "fields": {
+  "document_type": "invoice",
+  "vendor_name": "Indus Printing Ltd",
+  "vendor_tax_id": "29IWQCV9856E1ZY",
+  "invoice_number": "IPL1336",
+  "invoice_date": "2026-12-17",
+  "due_date": null,
+  "payment_terms": "2/10 Net 30",
+  "po_number": "PO-70230",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "IPL-LBL4",
+    "description": "Thermal labels 100x150 (roll of 500)",
+    "quantity": 60.0,
+    "unit_price": 548,
+    "amount": 32880.0
+   },
+   {
+    "item_code": "IPL-BRO8",
+    "description": "Product brochure A4 8-page (per 100)",
+    "quantity": 8.0,
+    "unit_price": 2977,
+    "amount": 23816.0
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 56696.0,
+  "tax_rate": 18.0,
+  "tax_amount": 10205.28,
+  "total": 66901.28,
+  "amount_in_words": "Rupees Sixty-Six Thousand Nine Hundred One and Twenty-Eight Paise Only",
+  "prices_include_tax": false,
+  "bank": {
+   "account_holder": "Indus Printing Ltd",
+   "account_number": "48783432911644",
+   "ifsc": "YESB0746187",
+   "swift": "YESBINBB",
+   "bank_name": "Yes Bank"
+  }
+ },
+ "truth": {
+  "subtotal": 56696.0,
+  "tax_amount": 10205.28,
+  "total": 66901.28,
+  "vendor_id": "W02",
+  "po_id": "PO-70230",
+  "invoice_number": "IPL1336"
+ },
+ "preconditions": [],
+ "damage": {},
+ "note": "",
+ "extra": {},
+ "original": null
+}

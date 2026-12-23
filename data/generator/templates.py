@@ -590,6 +590,13 @@ def render(spec: dict) -> bytes:
                 txt(0, 0, hc["text"], "Caveat", 16, "r", colors.HexColor("#1d4ed8"))
                 c.restoreState()
                 yy -= 10
+            if spec.get("handwritten_note"):      # benign annotation (not an amount) near the total
+                c.saveState()
+                c.translate(xv - 150, tot_y - 16)
+                c.rotate(3)
+                txt(0, 0, spec["handwritten_note"]["text"], "Caveat", 15, "l", colors.HexColor("#1d4ed8"))
+                c.restoreState()
+                yy -= 10
             if mode == "inclusive":
                 rate = spec["printed_rate"]
                 row(f"includes VAT {fmt_num(rate, ns, 0)}%", fmt_num(spec["printed_tax"], ns))

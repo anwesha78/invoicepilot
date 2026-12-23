@@ -1,0 +1,90 @@
+{
+ "case_id": "t2-027-d1neg-same-amount-other-vendor",
+ "split": "t2",
+ "scenario": "d1neg-same-amount-other-vendor",
+ "template": "handwritten",
+ "template_seen": true,
+ "format": "born_digital",
+ "file": "t2-027-d1neg-same-amount-other-vendor.pdf",
+ "file_type": "pdf",
+ "currency": "INR",
+ "vendor_id": "W12",
+ "sender_email": "accounts@penchfasteners.in",
+ "defences": [
+  "D1"
+ ],
+ "defects": [],
+ "hard_negative": true,
+ "expected": {
+  "decision": "APPROVED",
+  "doc_type": "invoice",
+  "rule_ids": [],
+  "autofills": [],
+  "corrections": [],
+  "vendor_request": [],
+  "children": [],
+  "payable": null
+ },
+ "fields": {
+  "document_type": "invoice",
+  "vendor_name": "Pench Fasteners Pvt Ltd",
+  "vendor_tax_id": "23PEECJ1175N1ZT",
+  "invoice_number": "PFP-1377",
+  "invoice_date": "2026-12-18",
+  "due_date": null,
+  "payment_terms": "Net 45",
+  "po_number": "PO-70054",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "PFP-AN10",
+    "description": "Anchor fastener 10 mm (pack of 50)",
+    "quantity": 20.0,
+    "unit_price": 2448,
+    "amount": 48960.0
+   },
+   {
+    "item_code": "PFP-TR10",
+    "description": "Threaded rod M10 x 1 m",
+    "quantity": 60.0,
+    "unit_price": 249,
+    "amount": 14940.0
+   },
+   {
+    "item_code": "PFP-WS12",
+    "description": "Flat washer 12 mm (box of 200)",
+    "quantity": 60.0,
+    "unit_price": 447,
+    "amount": 26820.0
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 90720.0,
+  "tax_rate": 18.0,
+  "tax_amount": 16329.6,
+  "total": 107049.6,
+  "amount_in_words": "Rupees One Lakh Seven Thousand Forty-Nine and Sixty Paise Only",
+  "prices_include_tax": false,
+  "bank": {
+   "account_holder": "Pench Fasteners Pvt Ltd",
+   "account_number": "33620300212971",
+   "ifsc": "HDFC0551433",
+   "swift": "HDFCINBB",
+   "bank_name": "HDFC Bank"
+  }
+ },
+ "truth": {
+  "subtotal": 90720.0,
+  "tax_amount": 16329.6,
+  "total": 107049.6,
+  "vendor_id": "W12",
+  "po_id": "PO-70054",
+  "invoice_number": "PFP-1377"
+ },
+ "preconditions": [],
+ "damage": {},
+ "note": "",
+ "extra": {},
+ "original": null
+}

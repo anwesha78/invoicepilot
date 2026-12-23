@@ -1,0 +1,108 @@
+{
+ "case_id": "t2-079-5b-blur-total",
+ "split": "t2",
+ "scenario": "5b-blur-total",
+ "template": "two_column",
+ "template_seen": false,
+ "format": "scan300",
+ "file": "t2-079-5b-blur-total.pdf",
+ "file_type": "pdf",
+ "currency": "EUR",
+ "vendor_id": "WX2",
+ "sender_email": "accounts@garonneelectronicssas.fr",
+ "defences": [
+  "D4"
+ ],
+ "defects": [
+  "5b"
+ ],
+ "hard_negative": false,
+ "expected": {
+  "decision": "APPROVED",
+  "doc_type": "invoice",
+  "rule_ids": [
+   "D4.5"
+  ],
+  "autofills": [
+   {
+    "field": "total",
+    "source": "computed"
+   }
+  ],
+  "corrections": [],
+  "vendor_request": [],
+  "children": [],
+  "payable": null
+ },
+ "fields": {
+  "document_type": "invoice",
+  "vendor_name": "Garonne Electronics SAS",
+  "vendor_tax_id": "FR75319423911",
+  "invoice_number": "GE/26-27/1142",
+  "invoice_date": "2026-12-16",
+  "due_date": null,
+  "payment_terms": "Net 30",
+  "po_number": "PO-70163",
+  "currency": "EUR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "GE-HAR12",
+    "description": "Wiring harness 12-pin 1.5 m",
+    "quantity": 2.0,
+    "unit_price": 33.87,
+    "amount": 67.74
+   },
+   {
+    "item_code": "GE-SNT3",
+    "description": "Temperature sensor T3 (PT100)",
+    "quantity": 4.0,
+    "unit_price": 57.9,
+    "amount": 231.6
+   },
+   {
+    "item_code": "GE-PCB7A",
+    "description": "Controller PCB assembly rev 7A",
+    "quantity": 10.0,
+    "unit_price": 230.21,
+    "amount": 2302.1
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 2601.44,
+  "tax_rate": 0.0,
+  "tax_amount": 0.0,
+  "total": 2601.44,
+  "amount_in_words": null,
+  "prices_include_tax": false,
+  "bank": {
+   "account_holder": "Garonne Electronics SAS",
+   "account_number": "FR7986057945360651354004485",
+   "ifsc": null,
+   "swift": "SOGEFRPPXXX",
+   "bank_name": "Societe Generale"
+  }
+ },
+ "truth": {
+  "subtotal": 2601.44,
+  "tax_amount": 0.0,
+  "total": 2601.44,
+  "vendor_id": "WX2",
+  "po_id": "PO-70163",
+  "invoice_number": "GE/26-27/1142"
+ },
+ "preconditions": [],
+ "damage": {
+  "kind": "blur",
+  "field": "total",
+  "box_px": [
+   1021,
+   1199,
+   1191,
+   1259
+  ]
+ },
+ "note": "",
+ "extra": {},
+ "original": null
+}

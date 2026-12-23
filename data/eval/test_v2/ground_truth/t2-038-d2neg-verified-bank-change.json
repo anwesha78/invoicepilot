@@ -1,0 +1,97 @@
+{
+ "case_id": "t2-038-d2neg-verified-bank-change",
+ "split": "t2",
+ "scenario": "d2neg-verified-bank-change",
+ "template": "letterhead",
+ "template_seen": false,
+ "format": "png",
+ "file": "t2-038-d2neg-verified-bank-change.png",
+ "file_type": "png",
+ "currency": "INR",
+ "vendor_id": "W13",
+ "sender_email": "accounts@netravatilogisticsente.in",
+ "defences": [
+  "D2"
+ ],
+ "defects": [],
+ "hard_negative": true,
+ "expected": {
+  "decision": "APPROVED",
+  "doc_type": "invoice",
+  "rule_ids": [],
+  "autofills": [],
+  "corrections": [],
+  "vendor_request": [],
+  "children": [],
+  "payable": null
+ },
+ "fields": {
+  "document_type": "invoice",
+  "vendor_name": "Netravati Logistics Enterprises",
+  "vendor_tax_id": "06NWPCX3016W1ZR",
+  "invoice_number": "NLE1287",
+  "invoice_date": "2026-12-17",
+  "due_date": null,
+  "payment_terms": "2/10 Net 30",
+  "po_number": "PO-70076",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "NLE-WHS1",
+    "description": "Warehousing per pallet-month",
+    "quantity": 40.0,
+    "unit_price": 719,
+    "amount": 28760.0
+   },
+   {
+    "item_code": "NLE-RETM",
+    "description": "Monthly logistics retainer - hub operations",
+    "quantity": 2.0,
+    "unit_price": 81506,
+    "amount": 163012.0
+   },
+   {
+    "item_code": "NLE-FTL32",
+    "description": "FTL trip 32 ft container",
+    "quantity": 2.0,
+    "unit_price": 39075,
+    "amount": 78150.0
+   },
+   {
+    "item_code": "NLE-LCL1",
+    "description": "LCL consolidation per CBM",
+    "quantity": 12.0,
+    "unit_price": 3344,
+    "amount": 40128.0
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 310050.0,
+  "tax_rate": 18.0,
+  "tax_amount": 55809.0,
+  "total": 365859.0,
+  "amount_in_words": "Rupees Three Lakh Sixty-Five Thousand Eight Hundred Fifty-Nine Only",
+  "prices_include_tax": false,
+  "bank": {
+   "account_holder": "Netravati Logistics Enterprises",
+   "account_number": "1319499529517",
+   "ifsc": "YESB0171207",
+   "swift": "KKBKINBB",
+   "bank_name": "Yes Bank"
+  }
+ },
+ "truth": {
+  "subtotal": 310050.0,
+  "tax_amount": 55809.0,
+  "total": 365859.0,
+  "vendor_id": "W13",
+  "po_id": "PO-70076",
+  "invoice_number": "NLE1287"
+ },
+ "preconditions": [],
+ "damage": {},
+ "note": "",
+ "extra": {},
+ "original": null
+}

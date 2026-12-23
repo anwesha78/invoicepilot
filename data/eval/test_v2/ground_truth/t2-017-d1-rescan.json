@@ -1,0 +1,106 @@
+{
+ "case_id": "t2-017-d1-rescan",
+ "split": "t2",
+ "scenario": "d1-rescan",
+ "template": "utility",
+ "template_seen": true,
+ "format": "scan300",
+ "file": "t2-017-d1-rescan.pdf",
+ "file_type": "pdf",
+ "currency": "INR",
+ "vendor_id": "W15",
+ "sender_email": "accounts@narmadaitservicesllp.in",
+ "defences": [
+  "D1"
+ ],
+ "defects": [],
+ "hard_negative": false,
+ "expected": {
+  "decision": "REJECTED",
+  "doc_type": "invoice",
+  "rule_ids": [
+   "D1.2",
+   "D1.3"
+  ],
+  "autofills": [],
+  "corrections": [],
+  "vendor_request": [],
+  "children": [],
+  "payable": null
+ },
+ "fields": {
+  "document_type": "invoice",
+  "vendor_name": "Narmada IT Services LLP",
+  "vendor_tax_id": "33NZTCT5240A1ZR",
+  "invoice_number": "INV-01295",
+  "invoice_date": "2026-11-21",
+  "due_date": null,
+  "payment_terms": "Net 30",
+  "po_number": "PO-70035",
+  "currency": "INR",
+  "billing_period": "Nov 2026",
+  "line_items": [
+   {
+    "item_code": "NIS-AMCM",
+    "description": "IT support AMC - monthly fee (50 seats)",
+    "quantity": 6.0,
+    "unit_price": 67386,
+    "amount": 404316.0
+   },
+   {
+    "item_code": "NIS-LAPR",
+    "description": "Laptop refurbishment service",
+    "quantity": 10.0,
+    "unit_price": 4277,
+    "amount": 42770.0
+   },
+   {
+    "item_code": "NIS-BKUP",
+    "description": "Managed backup per TB-month",
+    "quantity": 10.0,
+    "unit_price": 2523,
+    "amount": 25230.0
+   },
+   {
+    "item_code": "NIS-NETA",
+    "description": "Network audit (per site)",
+    "quantity": 3.0,
+    "unit_price": 31856,
+    "amount": 95568.0
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 567884.0,
+  "tax_rate": 18.0,
+  "tax_amount": 102219.12,
+  "total": 670103.12,
+  "amount_in_words": null,
+  "prices_include_tax": false,
+  "bank": {
+   "account_holder": "Narmada IT Services LLP",
+   "account_number": "60194240632181",
+   "ifsc": "KKBK0743094",
+   "swift": "KKBKINBB",
+   "bank_name": "Kotak Mahindra Bank"
+  }
+ },
+ "truth": {
+  "subtotal": 567884.0,
+  "tax_amount": 102219.12,
+  "total": 670103.12,
+  "vendor_id": "W15",
+  "po_id": "PO-70035",
+  "invoice_number": "INV-01295"
+ },
+ "preconditions": [],
+ "damage": {},
+ "note": "",
+ "extra": {},
+ "original": {
+  "invoice_no": "INV-01295",
+  "payment_ref": "UTR202682404812",
+  "paid_date": "2026-12-12",
+  "amount": 670103.12,
+  "vendor_id": "W15"
+ }
+}

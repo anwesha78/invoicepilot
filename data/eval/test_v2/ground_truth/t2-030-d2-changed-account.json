@@ -1,0 +1,85 @@
+{
+ "case_id": "t2-030-d2-changed-account",
+ "split": "t2",
+ "scenario": "d2-changed-account",
+ "template": "letterhead",
+ "template_seen": false,
+ "format": "scan300",
+ "file": "t2-030-d2-changed-account.pdf",
+ "file_type": "pdf",
+ "currency": "INR",
+ "vendor_id": "W07",
+ "sender_email": "accounts@gomtichemicalsllp.in",
+ "defences": [
+  "D2"
+ ],
+ "defects": [],
+ "hard_negative": false,
+ "expected": {
+  "decision": "HOLD",
+  "doc_type": "invoice",
+  "rule_ids": [
+   "D2.1"
+  ],
+  "autofills": [],
+  "corrections": [],
+  "vendor_request": [],
+  "children": [],
+  "payable": null
+ },
+ "fields": {
+  "document_type": "invoice",
+  "vendor_name": "Gomti Chemicals LLP",
+  "vendor_tax_id": "33GYCCK7275D1Z5",
+  "invoice_number": "1643",
+  "invoice_date": "2026-12-18",
+  "due_date": null,
+  "payment_terms": "Net 30",
+  "po_number": "PO-70059",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "GCL-DEGR",
+    "description": "Industrial degreaser (20 L)",
+    "quantity": 20.0,
+    "unit_price": 3792,
+    "amount": 75840.0
+   },
+   {
+    "item_code": "GCL-HCL30",
+    "description": "Hydrochloric acid 30% (35 kg can)",
+    "quantity": 20.0,
+    "unit_price": 1023,
+    "amount": 20460.0
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 96300.0,
+  "tax_rate": 18.0,
+  "tax_amount": 17334.0,
+  "total": 113634.0,
+  "amount_in_words": "Rupees One Lakh Thirteen Thousand Six Hundred Thirty-Four Only",
+  "prices_include_tax": false,
+  "bank": {
+   "account_holder": "Gomti Chemicals LLP",
+   "account_number": "5779188629412",
+   "ifsc": "YESB0397963",
+   "swift": "IDFBINBB",
+   "bank_name": "Yes Bank"
+  }
+ },
+ "truth": {
+  "subtotal": 96300.0,
+  "tax_amount": 17334.0,
+  "total": 113634.0,
+  "vendor_id": "W07",
+  "po_id": "PO-70059",
+  "invoice_number": "1643"
+ },
+ "preconditions": [],
+ "damage": {},
+ "note": "",
+ "extra": {},
+ "original": null
+}

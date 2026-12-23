@@ -1,0 +1,93 @@
+{
+ "case_id": "t2-008-happy-freight_on_po",
+ "split": "t2",
+ "scenario": "happy-freight_on_po",
+ "template": "freelancer",
+ "template_seen": false,
+ "format": "born_digital",
+ "file": "t2-008-happy-freight_on_po.pdf",
+ "file_type": "pdf",
+ "currency": "INR",
+ "vendor_id": "WF2",
+ "sender_email": "accounts@kabirmenondesignstudio.in",
+ "defences": [],
+ "defects": [],
+ "hard_negative": false,
+ "expected": {
+  "decision": "APPROVED",
+  "doc_type": "invoice",
+  "rule_ids": [],
+  "autofills": [],
+  "corrections": [],
+  "vendor_request": [],
+  "children": [],
+  "payable": null
+ },
+ "fields": {
+  "document_type": "invoice",
+  "vendor_name": "Kabir Menon Design Studio",
+  "vendor_tax_id": "32KDVCU8306W1ZO",
+  "invoice_number": "KMD1412",
+  "invoice_date": "2026-12-19",
+  "due_date": null,
+  "payment_terms": "Net 30",
+  "po_number": "PO-70019",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "KMD-BKUP",
+    "description": "Managed backup per TB-month",
+    "quantity": 5.0,
+    "unit_price": 2652,
+    "amount": 13260.0
+   },
+   {
+    "item_code": "KMD-LAPR",
+    "description": "Laptop refurbishment service",
+    "quantity": 10.0,
+    "unit_price": 3579,
+    "amount": 35790.0
+   },
+   {
+    "item_code": "KMD-AMCM",
+    "description": "IT support AMC - monthly fee (50 seats)",
+    "quantity": 4.0,
+    "unit_price": 56848,
+    "amount": 227392.0
+   }
+  ],
+  "extra_charges": [
+   {
+    "description": "Freight charges",
+    "amount": 1800.0
+   }
+  ],
+  "subtotal": 278242.0,
+  "tax_rate": 0.0,
+  "tax_amount": 0.0,
+  "total": 278242.0,
+  "amount_in_words": null,
+  "prices_include_tax": false,
+  "bank": {
+   "account_holder": "Kabir Menon Design Studio",
+   "account_number": "65053272412063",
+   "ifsc": "UTIB0709061",
+   "swift": "AXISINBB",
+   "bank_name": "Axis Bank"
+  }
+ },
+ "truth": {
+  "subtotal": 278242.0,
+  "tax_amount": 0.0,
+  "total": 278242.0,
+  "vendor_id": "WF2",
+  "po_id": "PO-70019",
+  "invoice_number": "KMD1412"
+ },
+ "preconditions": [],
+ "damage": {},
+ "note": "freight_on_po",
+ "extra": {},
+ "original": null
+}

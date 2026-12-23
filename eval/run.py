@@ -23,7 +23,9 @@ sys.path.insert(0, str(ROOT))
 from app import config, llm, pipeline  # noqa: E402
 from app.db import init_db, snapshot_copy  # noqa: E402
 
-SPLITS = {"dev": config.EVAL_DIR / "dev", "test": config.EVAL_DIR / "test_frozen", "demo": config.DEMO_DIR}
+SPLITS = {"dev": config.EVAL_DIR / "dev", "test": config.EVAL_DIR / "test_frozen", "test_v2": config.EVAL_DIR / "test_v2", "demo": config.DEMO_DIR}
+# test v2 stays locked until every fix is done and verified on dev (owner's instruction, 2026-12-23); unlock with the flag below
+V2_UNLOCK_FLAG = "--run-test-v2-once"
 TODAY = date(2026, 12, 21)        # the dataset's fixed "today"
 
 
@@ -87,6 +89,7 @@ def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("--split", default="dev", choices=list(SPLITS))
     ap.add_argument("--only", default="")
+    ap.add_argument(V2_UNLOCK_FLAG, action="store_true", dest="v2_unlock")
     ap.add_argument("--jobs", type=int, default=2)
     ap.add_argument("--text-model")
     ap.add_argument("--vision-model")
@@ -100,8 +103,11 @@ def main(argv=None):
     outdir.mkdir(parents=True, exist_ok=True)
     work = config.RUNTIME / "eval"
     work.mkdir(parents=True, exist_ok=True)
-    clean = work / "clean.db"
-    init_db(clean)
+    if a.split == "test_v2" and not a.v2_unlock:
+        sys.exit(f"test v2 is locked until all fixes are verified on dev; pass {V2_UNLOCK_FLAG} to run it.")
+    clean = work / f"clean-{a.split}.db"
+    extra = base / "master_extra"
+    init_db(clean, extra_dirs=[extra] if extra.exists() else None)
     gts = [Path(p) for p in sorted(glob.glob(str(base / "ground_truth" / "*.json"))) if a.only in Path(p).name]
     if a.skip_done:
         gts = [g for g in gts if not (outdir / g.name).exists() or json.loads((outdir / g.name).read_text()).get("decision") in ("ERROR", "DEFERRED")]

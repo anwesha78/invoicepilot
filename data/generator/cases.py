@@ -203,7 +203,7 @@ class Gen:
 
     def add(self, sid, spec, fmt, *, decision, defences=(), defects=(), hard_negative=False, rules=(), autofills=(), corrections=(),
             vendor_request=(), damage=None, pre=None, original=None, children=None, raw=None, note="", extra=None, payable=None):
-        cid = f"{self.split}-{len(self.cases) + 1:03d}-{sid}"
+        cid = f"{self.split}-{len(self.cases) + 1 + getattr(self, 'id_offset', 0):03d}-{sid}"
         case = dict(case_id=cid, split=self.split, scenario=sid, spec=spec, format=fmt, damage=damage or {},
                     expected=dict(decision=decision, doc_type=(spec or {}).get("doc_type", "invoice"), rule_ids=list(rules),
                                   autofills=list(autofills), corrections=list(corrections), vendor_request=list(vendor_request),

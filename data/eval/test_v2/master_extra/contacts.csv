@@ -1,0 +1,28 @@
+contact_id,role,name,alias,phone,vendor_id
+C-W01,vendor,"Accounts team, Navkar Steel Traders",vendor.w01,+91 73376 51343,W01
+C-W02,vendor,"Accounts team, Indus Printing Ltd",vendor.w02,+91 95854 99621,W02
+C-W03,vendor,"Accounts team, Narmada HVAC Enterprises",vendor.w03,+91 94149 98587,W03
+C-W04,vendor,"Accounts team, Sharavati Machine Parts LLP",vendor.w04,+91 82512 49602,W04
+C-W05,vendor,"Accounts team, Bhima Office Supplies Traders",vendor.w05,+91 92316 89665,W05
+C-W06,vendor,"Accounts team, Agastya Fasteners Traders",vendor.w06,+91 85486 72980,W06
+C-W07,vendor,"Accounts team, Gomti Chemicals LLP",vendor.w07,+91 71336 79574,W07
+C-W08,vendor,"Accounts team, Tapti Lab Instruments Traders",vendor.w08,+91 85947 87433,W08
+C-W09,vendor,"Accounts team, Konark Packaging Enterprises",vendor.w09,+91 85408 84524,W09
+C-W10,vendor,"Accounts team, Agastya Packaging Private Limited",vendor.w10,+91 70290 23428,W10
+C-W11,vendor,"Accounts team, Aravalli Tooling Ltd",vendor.w11,+91 82952 12704,W11
+C-W12,vendor,"Accounts team, Pench Fasteners Pvt Ltd",vendor.w12,+91 86738 14076,W12
+C-W13,vendor,"Accounts team, Netravati Logistics Enterprises",vendor.w13,+91 96763 45723,W13
+C-W14,vendor,"Accounts team, Satpura Utilities LLP",vendor.w14,+91 76839 39780,W14
+C-W15,vendor,"Accounts team, Narmada IT Services LLP",vendor.w15,+91 70648 44726,W15
+C-W16,vendor,"Accounts team, Indus Safety Pvt Ltd",vendor.w16,+91 76893 67368,W16
+C-W17,vendor,"Accounts team, Tapti Electricals Traders",vendor.w17,+91 84390 71420,W17
+C-W18,vendor,"Accounts team, Tungabhadra Facility Pvt Ltd",vendor.w18,+91 98420 39319,W18
+C-WF1,vendor,"Accounts team, Tanvi Deshpande Design Studio",vendor.wf1,+91 91440 67488,WF1
+C-WF2,vendor,"Accounts team, Kabir Menon Design Studio",vendor.wf2,+91 86127 36432,WF2
+C-WX1,vendor,"Accounts team, Lindau Maschinenbau GmbH",vendor.wx1,+49 676 7104440,WX1
+C-WX2,vendor,"Accounts team, Garonne Electronics SAS",vendor.wx2,+33 507 3458403,WX2
+C-WX3,vendor,"Accounts team, Cedar Ridge Analytics Inc.",vendor.wx3,+1 258 8274825,WX3
+C-WX4,vendor,"Accounts team, Pennine Valves Ltd",vendor.wx4,+44 401 8502263,WX4
+C-WX5,vendor,"Accounts team, Veldhoven Electronics B.V.",vendor.wx5,+31 551 3296188,WX5
+C-WX6,vendor,"Accounts team, Cedar Ridge Analytics Inc.",vendor.wx6,+1 408 3760592,WX6
+C-W17D,vendor,"Accounts team, Tapti Electricals Traders (Unit 2)",vendor.w17d,+91 84390 71420,W17D

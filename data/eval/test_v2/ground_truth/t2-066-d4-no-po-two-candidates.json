@@ -1,0 +1,85 @@
+{
+ "case_id": "t2-066-d4-no-po-two-candidates",
+ "split": "t2",
+ "scenario": "d4-no-po-two-candidates",
+ "template": "letterhead",
+ "template_seen": false,
+ "format": "scan150",
+ "file": "t2-066-d4-no-po-two-candidates.jpg",
+ "file_type": "jpg",
+ "currency": "INR",
+ "vendor_id": "W05",
+ "sender_email": "accounts@bhimaofficesuppliestra.in",
+ "defences": [
+  "D4"
+ ],
+ "defects": [],
+ "hard_negative": false,
+ "expected": {
+  "decision": "HOLD",
+  "doc_type": "invoice",
+  "rule_ids": [
+   "D4.7"
+  ],
+  "autofills": [],
+  "corrections": [],
+  "vendor_request": [],
+  "children": [],
+  "payable": null
+ },
+ "fields": {
+  "document_type": "invoice",
+  "vendor_name": "Bhima Office Supplies Traders",
+  "vendor_tax_id": "09BFYCE1083L1ZL",
+  "invoice_number": "BOS1657",
+  "invoice_date": "2026-12-18",
+  "due_date": null,
+  "payment_terms": "Net 30",
+  "po_number": null,
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "BOS-STPL",
+    "description": "Stapler heavy duty 24/6",
+    "quantity": 20.0,
+    "unit_price": 402,
+    "amount": 8040.0
+   },
+   {
+    "item_code": "BOS-T26A",
+    "description": "Toner cartridge 26A compatible",
+    "quantity": 20.0,
+    "unit_price": 3538,
+    "amount": 70760.0
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 78800.0,
+  "tax_rate": 18.0,
+  "tax_amount": 14184.0,
+  "total": 92984.0,
+  "amount_in_words": "Rupees Ninety-Two Thousand Nine Hundred Eighty-Four Only",
+  "prices_include_tax": false,
+  "bank": {
+   "account_holder": "Bhima Office Supplies Traders",
+   "account_number": "23538192120861",
+   "ifsc": "UTIB0297084",
+   "swift": "AXISINBB",
+   "bank_name": "Axis Bank"
+  }
+ },
+ "truth": {
+  "subtotal": 78800.0,
+  "tax_amount": 14184.0,
+  "total": 92984.0,
+  "vendor_id": "W05",
+  "po_id": "PO-70136",
+  "invoice_number": "BOS1657"
+ },
+ "preconditions": [],
+ "damage": {},
+ "note": "",
+ "extra": {},
+ "original": null
+}

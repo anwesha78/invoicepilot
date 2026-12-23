@@ -1,0 +1,83 @@
+{
+ "case_id": "t2-041-d2neg-urgent-correct-bank",
+ "split": "t2",
+ "scenario": "d2neg-urgent-correct-bank",
+ "template": "freelancer",
+ "template_seen": false,
+ "format": "born_digital",
+ "file": "t2-041-d2neg-urgent-correct-bank.pdf",
+ "file_type": "pdf",
+ "currency": "INR",
+ "vendor_id": "WF1",
+ "sender_email": "accounts@tanvideshpandedesignst.co.in",
+ "defences": [
+  "D2"
+ ],
+ "defects": [],
+ "hard_negative": true,
+ "expected": {
+  "decision": "APPROVED",
+  "doc_type": "invoice",
+  "rule_ids": [],
+  "autofills": [],
+  "corrections": [],
+  "vendor_request": [],
+  "children": [],
+  "payable": null
+ },
+ "fields": {
+  "document_type": "invoice",
+  "vendor_name": "Tanvi Deshpande Design Studio",
+  "vendor_tax_id": "21TKJCU3903Y1ZI",
+  "invoice_number": "TDD/26-27/1305",
+  "invoice_date": "2026-12-20",
+  "due_date": null,
+  "payment_terms": "Net 30",
+  "po_number": "PO-70084",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "TDD-BKUP",
+    "description": "Managed backup per TB-month",
+    "quantity": 12.0,
+    "unit_price": 2481,
+    "amount": 29772.0
+   },
+   {
+    "item_code": "TDD-NETA",
+    "description": "Network audit (per site)",
+    "quantity": 4.0,
+    "unit_price": 27013,
+    "amount": 108052.0
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 137824.0,
+  "tax_rate": 18.0,
+  "tax_amount": 24808.32,
+  "total": 162632.32,
+  "amount_in_words": null,
+  "prices_include_tax": false,
+  "bank": {
+   "account_holder": "Tanvi Deshpande Design Studio",
+   "account_number": "45246961892534",
+   "ifsc": "KKBK0145169",
+   "swift": "KKBKINBB",
+   "bank_name": "Kotak Mahindra Bank"
+  }
+ },
+ "truth": {
+  "subtotal": 137824.0,
+  "tax_amount": 24808.32,
+  "total": 162632.32,
+  "vendor_id": "WF1",
+  "po_id": "PO-70084",
+  "invoice_number": "TDD/26-27/1305"
+ },
+ "preconditions": [],
+ "damage": {},
+ "note": "",
+ "extra": {},
+ "original": null
+}

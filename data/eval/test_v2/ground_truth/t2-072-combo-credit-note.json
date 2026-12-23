@@ -1,0 +1,82 @@
+{
+ "case_id": "t2-072-combo-credit-note",
+ "split": "t2",
+ "scenario": "combo-credit-note",
+ "template": "credit_note",
+ "template_seen": true,
+ "format": "born_digital",
+ "file": "t2-072-combo-credit-note.pdf",
+ "file_type": "pdf",
+ "currency": "INR",
+ "vendor_id": "W03",
+ "sender_email": "accounts@narmadahvacenterprises.in",
+ "defences": [
+  "D3"
+ ],
+ "defects": [],
+ "hard_negative": false,
+ "expected": {
+  "decision": "APPROVED",
+  "doc_type": "credit_note",
+  "rule_ids": [],
+  "autofills": [],
+  "corrections": [],
+  "vendor_request": [],
+  "children": [],
+  "payable": null
+ },
+ "fields": {
+  "document_type": "credit_note",
+  "vendor_name": "Narmada HVAC Enterprises",
+  "vendor_tax_id": "29NMLCD4666W1Z9",
+  "invoice_number": "CN-893",
+  "invoice_date": "2026-12-18",
+  "due_date": null,
+  "payment_terms": "Net 45",
+  "po_number": "PO-70150",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "NHE-FLTR",
+    "description": "Return: AHU filter replacement (per unit)",
+    "quantity": 5.0,
+    "unit_price": 2216,
+    "amount": 11080.0
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 11080.0,
+  "tax_rate": 18.0,
+  "tax_amount": 1994.4,
+  "total": 13074.4,
+  "amount_in_words": "Rupees Thirteen Thousand Seventy-Four and Forty Paise Only",
+  "prices_include_tax": false,
+  "bank": {
+   "account_holder": "Narmada HVAC Enterprises",
+   "account_number": "66803518248711",
+   "ifsc": "PUNB0228439",
+   "swift": "PUNBINBB",
+   "bank_name": "Punjab National Bank"
+  }
+ },
+ "truth": {
+  "subtotal": 11080.0,
+  "tax_amount": 1994.4,
+  "total": 13074.4,
+  "vendor_id": "W03",
+  "po_id": "PO-70150",
+  "invoice_number": "CN-893"
+ },
+ "preconditions": [],
+ "damage": {},
+ "note": "credit note against a paid invoice -> recorded as vendor credit, no payment",
+ "extra": {},
+ "original": {
+  "invoice_no": "NHE/26-27/1443",
+  "payment_ref": "UTR202620066604",
+  "paid_date": "2026-12-12",
+  "amount": 218584.38,
+  "vendor_id": "W03"
+ }
+}

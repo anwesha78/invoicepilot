@@ -1,0 +1,88 @@
+{
+ "case_id": "t2-003-happy-landscape",
+ "split": "t2",
+ "scenario": "happy-landscape",
+ "template": "gst_einvoice",
+ "template_seen": true,
+ "format": "landscape",
+ "file": "t2-003-happy-landscape.pdf",
+ "file_type": "pdf",
+ "currency": "INR",
+ "vendor_id": "W03",
+ "sender_email": "accounts@narmadahvacenterprises.in",
+ "defences": [],
+ "defects": [],
+ "hard_negative": false,
+ "expected": {
+  "decision": "APPROVED",
+  "doc_type": "invoice",
+  "rule_ids": [],
+  "autofills": [],
+  "corrections": [],
+  "vendor_request": [],
+  "children": [],
+  "payable": null
+ },
+ "fields": {
+  "document_type": "invoice",
+  "vendor_name": "Narmada HVAC Enterprises",
+  "vendor_tax_id": "29NMLCD4666W1Z9",
+  "invoice_number": "INV-01435",
+  "invoice_date": "2026-12-15",
+  "due_date": null,
+  "payment_terms": "Net 45",
+  "po_number": "PO-70008",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "NHE-GASR",
+    "description": "Refrigerant top-up R32 (per kg)",
+    "quantity": 5.0,
+    "unit_price": 1087,
+    "amount": 5435.0
+   },
+   {
+    "item_code": "NHE-FLTR",
+    "description": "AHU filter replacement (per unit)",
+    "quantity": 12.0,
+    "unit_price": 2216,
+    "amount": 26592.0
+   },
+   {
+    "item_code": "NHE-AMCH",
+    "description": "HVAC preventive maintenance - monthly",
+    "quantity": 3.0,
+    "unit_price": 39727,
+    "amount": 119181.0
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 151208.0,
+  "tax_rate": 18.0,
+  "tax_amount": 27217.44,
+  "total": 178425.44,
+  "amount_in_words": "Rupees One Lakh Seventy-Eight Thousand Four Hundred Twenty-Five and Forty-Four Paise Only",
+  "prices_include_tax": false,
+  "bank": {
+   "account_holder": "Narmada HVAC Enterprises",
+   "account_number": "66803518248711",
+   "ifsc": "PUNB0228439",
+   "swift": "PUNBINBB",
+   "bank_name": "Punjab National Bank"
+  }
+ },
+ "truth": {
+  "subtotal": 151208.0,
+  "tax_amount": 27217.44,
+  "total": 178425.44,
+  "vendor_id": "W03",
+  "po_id": "PO-70008",
+  "invoice_number": "INV-01435"
+ },
+ "preconditions": [],
+ "damage": {},
+ "note": "landscape",
+ "extra": {},
+ "original": null
+}

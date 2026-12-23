@@ -1,0 +1,95 @@
+{
+ "case_id": "t2-120-5b-handwritten_note-page",
+ "split": "t2",
+ "scenario": "5b-handwritten_note-page",
+ "template": "eu_vat",
+ "template_seen": true,
+ "format": "scan300",
+ "file": "t2-120-5b-handwritten_note-page.pdf",
+ "file_type": "pdf",
+ "currency": "EUR",
+ "vendor_id": "WX2",
+ "sender_email": "accounts@garonneelectronicssas.fr",
+ "defences": [
+  "D4"
+ ],
+ "defects": [
+  "5b"
+ ],
+ "hard_negative": false,
+ "expected": {
+  "decision": "APPROVED",
+  "doc_type": "invoice",
+  "rule_ids": [],
+  "autofills": [],
+  "corrections": [],
+  "vendor_request": [],
+  "children": [],
+  "payable": null
+ },
+ "fields": {
+  "document_type": "invoice",
+  "vendor_name": "Garonne Electronics SAS",
+  "vendor_tax_id": "FR75319423911",
+  "invoice_number": "INV-01147",
+  "invoice_date": "2026-12-16",
+  "due_date": null,
+  "payment_terms": "Net 30",
+  "po_number": "PO-70265",
+  "currency": "EUR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "GE-PCB7A",
+    "description": "Controller PCB assembly rev 7A",
+    "quantity": 10.0,
+    "unit_price": 230.21,
+    "amount": 2302.1
+   },
+   {
+    "item_code": "GE-SNT3",
+    "description": "Temperature sensor T3 (PT100)",
+    "quantity": 12.0,
+    "unit_price": 57.9,
+    "amount": 694.8
+   },
+   {
+    "item_code": "GE-HAR12",
+    "description": "Wiring harness 12-pin 1.5 m",
+    "quantity": 20.0,
+    "unit_price": 33.87,
+    "amount": 677.4
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 3674.3,
+  "tax_rate": 0.0,
+  "tax_amount": 0.0,
+  "total": 3674.3,
+  "amount_in_words": null,
+  "prices_include_tax": false,
+  "bank": {
+   "account_holder": "Garonne Electronics SAS",
+   "account_number": "FR7986057945360651354004485",
+   "ifsc": null,
+   "swift": "SOGEFRPPXXX",
+   "bank_name": "Societe Generale"
+  }
+ },
+ "truth": {
+  "subtotal": 3674.3,
+  "tax_amount": 0.0,
+  "total": 3674.3,
+  "vendor_id": "WX2",
+  "po_id": "PO-70265",
+  "invoice_number": "INV-01147"
+ },
+ "preconditions": [],
+ "damage": {
+  "kind": "handwritten_note",
+  "field": null
+ },
+ "note": "",
+ "extra": {},
+ "original": null
+}

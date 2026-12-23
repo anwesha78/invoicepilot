@@ -118,7 +118,8 @@ class DB:
             return v
 
 
-def init_db(path: Path | str, master_dir: Path = MASTER_DIR) -> DB:
+def init_db(path: Path | str, master_dir: Path = MASTER_DIR, extra_dirs: list[Path] | None = None) -> DB:
+    """Load data/master; then append rows from each extra_dirs folder (an eval split's own master_extra/: dev extension, test v2)."""
     p = Path(path)
     for suf in ("", "-wal", "-shm", "-journal"):
         Path(str(p) + suf).unlink(missing_ok=True)
@@ -126,13 +127,16 @@ def init_db(path: Path | str, master_dir: Path = MASTER_DIR) -> DB:
     c = sqlite3.connect(str(p))
     c.executescript(SCHEMA)
     for table in ("vendors", "pos", "po_amendments", "grn", "paid_invoices", "contracts", "contacts", "employees"):
-        with open(master_dir / f"{table}.csv") as f:
-            rows = list(csv.DictReader(f))
-        if not rows:
-            continue
-        cols = list(rows[0].keys())
-        vals = [[(float(r[k]) if (k in NUMERIC and r[k] != "") else r[k]) for k in cols] for r in rows]
-        c.executemany(f"INSERT INTO {table}({','.join(cols)}) VALUES({','.join('?' * len(cols))})", vals)
+        for d in [master_dir] + list(extra_dirs or []):
+            if not (d / f"{table}.csv").exists():
+                continue
+            with open(d / f"{table}.csv") as f:
+                rows = list(csv.DictReader(f))
+            if not rows:
+                continue
+            cols = list(rows[0].keys())
+            vals = [[(float(r[k]) if (k in NUMERIC and r[k] != "") else r[k]) for k in cols] for r in rows]
+            c.executemany(f"INSERT INTO {table}({','.join(cols)}) VALUES({','.join('?' * len(cols))})", vals)
     c.commit()
     c.close()
     return DB(p)

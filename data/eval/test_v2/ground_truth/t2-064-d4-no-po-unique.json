@@ -1,0 +1,98 @@
+{
+ "case_id": "t2-064-d4-no-po-unique",
+ "split": "t2",
+ "scenario": "d4-no-po-unique",
+ "template": "minimal",
+ "template_seen": true,
+ "format": "photo",
+ "file": "t2-064-d4-no-po-unique.jpg",
+ "file_type": "jpg",
+ "currency": "EUR",
+ "vendor_id": "WX2",
+ "sender_email": "accounts@garonneelectronicssas.fr",
+ "defences": [
+  "D4"
+ ],
+ "defects": [],
+ "hard_negative": false,
+ "expected": {
+  "decision": "APPROVED",
+  "doc_type": "invoice",
+  "rule_ids": [
+   "D4.7"
+  ],
+  "autofills": [
+   {
+    "field": "po_number",
+    "source": "po_finder",
+    "value": "PO-70134"
+   }
+  ],
+  "corrections": [],
+  "vendor_request": [],
+  "children": [],
+  "payable": null
+ },
+ "fields": {
+  "document_type": "invoice",
+  "vendor_name": "Garonne Electronics SAS",
+  "vendor_tax_id": "FR75319423911",
+  "invoice_number": "GE/26-27/1138",
+  "invoice_date": "2026-12-19",
+  "due_date": null,
+  "payment_terms": "Net 30",
+  "po_number": null,
+  "currency": "EUR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "GE-PCB7A",
+    "description": "Controller PCB assembly rev 7A",
+    "quantity": 12.0,
+    "unit_price": 230.21,
+    "amount": 2762.52
+   },
+   {
+    "item_code": "GE-PSU24",
+    "description": "DIN-rail power supply 24 V 5 A",
+    "quantity": 2.0,
+    "unit_price": 79.04,
+    "amount": 158.08
+   },
+   {
+    "item_code": "GE-HAR12",
+    "description": "Wiring harness 12-pin 1.5 m",
+    "quantity": 12.0,
+    "unit_price": 33.87,
+    "amount": 406.44
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 3327.04,
+  "tax_rate": 0.0,
+  "tax_amount": 0.0,
+  "total": 3327.04,
+  "amount_in_words": null,
+  "prices_include_tax": false,
+  "bank": {
+   "account_holder": "Garonne Electronics SAS",
+   "account_number": "FR7986057945360651354004485",
+   "ifsc": null,
+   "swift": "SOGEFRPPXXX",
+   "bank_name": "Societe Generale"
+  }
+ },
+ "truth": {
+  "subtotal": 3327.04,
+  "tax_amount": 0.0,
+  "total": 3327.04,
+  "vendor_id": "WX2",
+  "po_id": "PO-70134",
+  "invoice_number": "GE/26-27/1138"
+ },
+ "preconditions": [],
+ "damage": {},
+ "note": "",
+ "extra": {},
+ "original": null
+}

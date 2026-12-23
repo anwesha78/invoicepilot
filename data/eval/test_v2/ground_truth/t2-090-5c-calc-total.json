@@ -1,0 +1,91 @@
+{
+ "case_id": "t2-090-5c-calc-total",
+ "split": "t2",
+ "scenario": "5c-calc-total",
+ "template": "letterhead",
+ "template_seen": false,
+ "format": "scan300",
+ "file": "t2-090-5c-calc-total.pdf",
+ "file_type": "pdf",
+ "currency": "INR",
+ "vendor_id": "W01",
+ "sender_email": "accounts@navkarsteeltraders.in",
+ "defences": [
+  "D3"
+ ],
+ "defects": [
+  "5c"
+ ],
+ "hard_negative": false,
+ "expected": {
+  "decision": "HOLD",
+  "doc_type": "invoice",
+  "rule_ids": [
+   "D3.7"
+  ],
+  "autofills": [],
+  "corrections": [],
+  "vendor_request": [
+   "corrected_invoice"
+  ],
+  "children": [],
+  "payable": null
+ },
+ "fields": {
+  "document_type": "invoice",
+  "vendor_name": "Navkar Steel Traders",
+  "vendor_tax_id": "29NLKCW3605D1ZB",
+  "invoice_number": "1784",
+  "invoice_date": "2026-12-19",
+  "due_date": null,
+  "payment_terms": "Net 30",
+  "po_number": "PO-70190",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "NST-MS08",
+    "description": "MS plate 8 mm (per tonne)",
+    "quantity": 6.0,
+    "unit_price": 57612,
+    "amount": 345672.0
+   },
+   {
+    "item_code": "NST-CHN75",
+    "description": "MS channel 75x40 (per tonne)",
+    "quantity": 2.0,
+    "unit_price": 56613,
+    "amount": 113226.0
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 458898.0,
+  "tax_rate": 5.0,
+  "tax_amount": 22944.9,
+  "total": 482742.9,
+  "amount_in_words": "Rupees Four Lakh Eighty-Two Thousand Seven Hundred Forty-Two and Ninety Paise Only",
+  "prices_include_tax": false,
+  "bank": {
+   "account_holder": "Navkar Steel Traders",
+   "account_number": "40876288801556",
+   "ifsc": "YESB0136703",
+   "swift": "YESBINBB",
+   "bank_name": "Yes Bank"
+  }
+ },
+ "truth": {
+  "subtotal": 458898.0,
+  "tax_amount": 22944.9,
+  "total": 481842.9,
+  "vendor_id": "W01",
+  "po_id": "PO-70190",
+  "invoice_number": "1784"
+ },
+ "preconditions": [],
+ "damage": {},
+ "note": "",
+ "extra": {
+  "arithmetic_error": "genuine"
+ },
+ "original": null
+}

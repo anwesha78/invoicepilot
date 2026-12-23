@@ -1,0 +1,184 @@
+{
+ "case_id": "t2-112-5k-two-invoices-one-pdf",
+ "split": "t2",
+ "scenario": "5k-two-invoices-one-pdf",
+ "template": "utility",
+ "template_seen": true,
+ "format": "two_in_one",
+ "file": "t2-112-5k-two-invoices-one-pdf.pdf",
+ "file_type": "pdf",
+ "currency": "INR",
+ "vendor_id": "W15",
+ "sender_email": "accounts@narmadaitservicesllp.in",
+ "defences": [],
+ "defects": [
+  "5k"
+ ],
+ "hard_negative": false,
+ "expected": {
+  "decision": "SPLIT",
+  "doc_type": "invoice",
+  "rule_ids": [
+   "D0.3"
+  ],
+  "autofills": [],
+  "corrections": [],
+  "vendor_request": [],
+  "children": [
+   {
+    "invoice_number": "1299",
+    "decision": "APPROVED",
+    "vendor_id": "W15",
+    "total": 74285.72
+   },
+   {
+    "invoice_number": "CR/26-27/1111",
+    "decision": "APPROVED",
+    "vendor_id": "WX6",
+    "total": 112399.82
+   }
+  ],
+  "payable": null
+ },
+ "fields": {
+  "document_type": "invoice",
+  "vendor_name": "Narmada IT Services LLP",
+  "vendor_tax_id": "33NZTCT5240A1ZR",
+  "invoice_number": "1299",
+  "invoice_date": "2026-12-20",
+  "due_date": null,
+  "payment_terms": "Net 30",
+  "po_number": "PO-70242",
+  "currency": "INR",
+  "billing_period": "Nov 2026",
+  "line_items": [
+   {
+    "item_code": "NIS-BKUP",
+    "description": "Managed backup per TB-month",
+    "quantity": 8.0,
+    "unit_price": 2523,
+    "amount": 20184.0
+   },
+   {
+    "item_code": "NIS-LAPR",
+    "description": "Laptop refurbishment service",
+    "quantity": 10.0,
+    "unit_price": 4277,
+    "amount": 42770.0
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 62954.0,
+  "tax_rate": 18.0,
+  "tax_amount": 11331.72,
+  "total": 74285.72,
+  "amount_in_words": null,
+  "prices_include_tax": false,
+  "bank": {
+   "account_holder": "Narmada IT Services LLP",
+   "account_number": "60194240632181",
+   "ifsc": "KKBK0743094",
+   "swift": "KKBKINBB",
+   "bank_name": "Kotak Mahindra Bank"
+  }
+ },
+ "truth": {
+  "subtotal": 62954.0,
+  "tax_amount": 11331.72,
+  "total": 74285.72,
+  "vendor_id": "W15",
+  "po_id": "PO-70242",
+  "invoice_number": "1299"
+ },
+ "preconditions": [],
+ "damage": {},
+ "note": "",
+ "extra": {},
+ "original": null,
+ "children_fields": [
+  {
+   "document_type": "invoice",
+   "vendor_name": "Narmada IT Services LLP",
+   "vendor_tax_id": "33NZTCT5240A1ZR",
+   "invoice_number": "1299",
+   "invoice_date": "2026-12-20",
+   "due_date": null,
+   "payment_terms": "Net 30",
+   "po_number": "PO-70242",
+   "currency": "INR",
+   "billing_period": "Nov 2026",
+   "line_items": [
+    {
+     "item_code": "NIS-BKUP",
+     "description": "Managed backup per TB-month",
+     "quantity": 8.0,
+     "unit_price": 2523,
+     "amount": 20184.0
+    },
+    {
+     "item_code": "NIS-LAPR",
+     "description": "Laptop refurbishment service",
+     "quantity": 10.0,
+     "unit_price": 4277,
+     "amount": 42770.0
+    }
+   ],
+   "extra_charges": [],
+   "subtotal": 62954.0,
+   "tax_rate": 18.0,
+   "tax_amount": 11331.72,
+   "total": 74285.72,
+   "amount_in_words": null,
+   "prices_include_tax": false,
+   "bank": {
+    "account_holder": "Narmada IT Services LLP",
+    "account_number": "60194240632181",
+    "ifsc": "KKBK0743094",
+    "swift": "KKBKINBB",
+    "bank_name": "Kotak Mahindra Bank"
+   }
+  },
+  {
+   "document_type": "invoice",
+   "vendor_name": "Cedar Ridge Analytics Inc.",
+   "vendor_tax_id": "54-9274852",
+   "invoice_number": "CR/26-27/1111",
+   "invoice_date": "2026-12-15",
+   "due_date": null,
+   "payment_terms": "Net 30",
+   "po_number": "PO-70243",
+   "currency": "USD",
+   "billing_period": null,
+   "line_items": [
+    {
+     "item_code": "CR-CONH",
+     "description": "Data consulting (per hour)",
+     "quantity": 12.0,
+     "unit_price": 215.4,
+     "amount": 2584.8
+    },
+    {
+     "item_code": "CR-DSHM",
+     "description": "Analytics dashboard subscription - monthly",
+     "quantity": 25.0,
+     "unit_price": 4049.95,
+     "amount": 101248.75
+    }
+   ],
+   "extra_charges": [],
+   "subtotal": 103833.55,
+   "tax_rate": 8.25,
+   "tax_amount": 8566.27,
+   "total": 112399.82,
+   "amount_in_words": null,
+   "prices_include_tax": false,
+   "bank": {
+    "account_holder": "Cedar Ridge Analytics Inc.",
+    "account_number": "339598550339",
+    "ifsc": null,
+    "swift": "BOFAUS3NXXX",
+    "bank_name": "Bank of America"
+   }
+  }
+ ]
+}

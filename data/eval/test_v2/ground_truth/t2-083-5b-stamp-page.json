@@ -1,0 +1,88 @@
+{
+ "case_id": "t2-083-5b-stamp-page",
+ "split": "t2",
+ "scenario": "5b-stamp-page",
+ "template": "gst_bilingual",
+ "template_seen": true,
+ "format": "scan300",
+ "file": "t2-083-5b-stamp-page.pdf",
+ "file_type": "pdf",
+ "currency": "INR",
+ "vendor_id": "W04",
+ "sender_email": "accounts@sharavatimachinepartsl.com",
+ "defences": [
+  "D4"
+ ],
+ "defects": [
+  "5b"
+ ],
+ "hard_negative": false,
+ "expected": {
+  "decision": "APPROVED",
+  "doc_type": "invoice",
+  "rule_ids": [],
+  "autofills": [],
+  "corrections": [],
+  "vendor_request": [],
+  "children": [],
+  "payable": null
+ },
+ "fields": {
+  "document_type": "invoice",
+  "vendor_name": "Sharavati Machine Parts LLP",
+  "vendor_tax_id": "21SVLCU8989C1Z8",
+  "invoice_number": "INV-01642",
+  "invoice_date": "2026-12-19",
+  "due_date": null,
+  "payment_terms": "Net 45",
+  "po_number": "PO-70173",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "SMP-CPL3",
+    "description": "Flexible coupling size 3",
+    "quantity": 12.0,
+    "unit_price": 9851,
+    "amount": 118212.0
+   },
+   {
+    "item_code": "SMP-GR118",
+    "description": "Helical gear module 2.5, 118 T",
+    "quantity": 3.0,
+    "unit_price": 55361,
+    "amount": 166083.0
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 284295.0,
+  "tax_rate": 12.0,
+  "tax_amount": 34115.4,
+  "total": 318410.4,
+  "amount_in_words": "Rupees Three Lakh Eighteen Thousand Four Hundred Ten and Forty Paise Only",
+  "prices_include_tax": false,
+  "bank": {
+   "account_holder": "Sharavati Machine Parts LLP",
+   "account_number": "63403277541405",
+   "ifsc": "ICIC0176308",
+   "swift": "ICICINBB",
+   "bank_name": "ICICI Bank"
+  }
+ },
+ "truth": {
+  "subtotal": 284295.0,
+  "tax_amount": 34115.4,
+  "total": 318410.4,
+  "vendor_id": "W04",
+  "po_id": "PO-70173",
+  "invoice_number": "INV-01642"
+ },
+ "preconditions": [],
+ "damage": {
+  "kind": "stamp",
+  "field": null
+ },
+ "note": "",
+ "extra": {},
+ "original": null
+}

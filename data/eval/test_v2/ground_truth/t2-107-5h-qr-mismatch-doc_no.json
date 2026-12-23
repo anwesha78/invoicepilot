@@ -1,0 +1,87 @@
+{
+ "case_id": "t2-107-5h-qr-mismatch-doc_no",
+ "split": "t2",
+ "scenario": "5h-qr-mismatch-doc_no",
+ "template": "gst_einvoice",
+ "template_seen": true,
+ "format": "scan300",
+ "file": "t2-107-5h-qr-mismatch-doc_no.pdf",
+ "file_type": "pdf",
+ "currency": "INR",
+ "vendor_id": "W10",
+ "sender_email": "accounts@agastyapackaging.in",
+ "defences": [
+  "D4"
+ ],
+ "defects": [
+  "5h"
+ ],
+ "hard_negative": false,
+ "expected": {
+  "decision": "HOLD",
+  "doc_type": "invoice",
+  "rule_ids": [
+   "D0.7"
+  ],
+  "autofills": [],
+  "corrections": [],
+  "vendor_request": [],
+  "children": [],
+  "payable": null
+ },
+ "fields": {
+  "document_type": "invoice",
+  "vendor_name": "Agastya Packaging Private Limited",
+  "vendor_tax_id": "29AJTCC1000L1Z1",
+  "invoice_number": "APP/26-27/1188",
+  "invoice_date": "2026-12-16",
+  "due_date": null,
+  "payment_terms": "Net 30",
+  "po_number": "PO-70233",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "APP-BW01",
+    "description": "Bubble wrap roll 1 m x 100 m",
+    "quantity": 20.0,
+    "unit_price": 1706,
+    "amount": 34120.0
+   },
+   {
+    "item_code": "APP-TP48",
+    "description": "BOPP tape 48 mm x 65 m",
+    "quantity": 500.0,
+    "unit_price": 82.83,
+    "amount": 41415.0
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 75535.0,
+  "tax_rate": 12.0,
+  "tax_amount": 9064.2,
+  "total": 84599.2,
+  "amount_in_words": "Rupees Eighty-Four Thousand Five Hundred Ninety-Nine and Twenty Paise Only",
+  "prices_include_tax": false,
+  "bank": {
+   "account_holder": "Agastya Packaging Private Limited",
+   "account_number": "88470928074920",
+   "ifsc": "PUNB0368596",
+   "swift": "PUNBINBB",
+   "bank_name": "Punjab National Bank"
+  }
+ },
+ "truth": {
+  "subtotal": 75535.0,
+  "tax_amount": 9064.2,
+  "total": 84599.2,
+  "vendor_id": "W10",
+  "po_id": "PO-70233",
+  "invoice_number": "APP/26-27/1188"
+ },
+ "preconditions": [],
+ "damage": {},
+ "note": "",
+ "extra": {},
+ "original": null
+}

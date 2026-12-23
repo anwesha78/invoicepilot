@@ -1,0 +1,90 @@
+{
+ "case_id": "t2-052-d3neg-within-tolerance",
+ "split": "t2",
+ "scenario": "d3neg-within-tolerance",
+ "template": "minimal",
+ "template_seen": true,
+ "format": "png",
+ "file": "t2-052-d3neg-within-tolerance.png",
+ "file_type": "png",
+ "currency": "INR",
+ "vendor_id": "W07",
+ "sender_email": "accounts@gomtichemicalsllp.in",
+ "defences": [
+  "D3"
+ ],
+ "defects": [],
+ "hard_negative": true,
+ "expected": {
+  "decision": "APPROVED",
+  "doc_type": "invoice",
+  "rule_ids": [],
+  "autofills": [],
+  "corrections": [],
+  "vendor_request": [],
+  "children": [],
+  "payable": null
+ },
+ "fields": {
+  "document_type": "invoice",
+  "vendor_name": "Gomti Chemicals LLP",
+  "vendor_tax_id": "33GYCCK7275D1Z5",
+  "invoice_number": "1647",
+  "invoice_date": "2026-12-17",
+  "due_date": null,
+  "payment_terms": "Net 30",
+  "po_number": "PO-70109",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "GCL-NAOH",
+    "description": "Caustic soda flakes (25 kg bag)",
+    "quantity": 10,
+    "unit_price": 2023.91,
+    "amount": 20239.1
+   },
+   {
+    "item_code": "GCL-DEGR",
+    "description": "Industrial degreaser (20 L)",
+    "quantity": 12,
+    "unit_price": 3792,
+    "amount": 45504
+   },
+   {
+    "item_code": "GCL-HCL30",
+    "description": "Hydrochloric acid 30% (35 kg can)",
+    "quantity": 20,
+    "unit_price": 1023,
+    "amount": 20460
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 86203.1,
+  "tax_rate": 18.0,
+  "tax_amount": 15516.56,
+  "total": 101719.66,
+  "amount_in_words": null,
+  "prices_include_tax": false,
+  "bank": {
+   "account_holder": "Gomti Chemicals LLP",
+   "account_number": "50462901441216",
+   "ifsc": "IDFB0180952",
+   "swift": "IDFBINBB",
+   "bank_name": "IDFC First Bank"
+  }
+ },
+ "truth": {
+  "subtotal": 86203.1,
+  "tax_amount": 15516.56,
+  "total": 101719.66,
+  "vendor_id": "W07",
+  "po_id": "PO-70109",
+  "invoice_number": "1647"
+ },
+ "preconditions": [],
+ "damage": {},
+ "note": "",
+ "extra": {},
+ "original": null
+}
