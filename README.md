@@ -84,7 +84,7 @@ lower of 2% or 10 for EUR/USD.
 | UI | React + Tailwind + PDF.js | live run view, click-to-locate fields, review queue, outbox, impact, metrics |
 | Text layer | PyMuPDF | born-digital PDFs need no OCR |
 | OCR | docTR (default); RapidOCR and PaddleOCR benchmarked | docTR keeps word spacing; see Table 6 |
-| LLM readers | Groq `gpt-oss-120b` (text), Gemini flash (vision), automatic fallback chain | free tiers; cached on disk by (model, prompt version, input) |
+| LLM readers | **In practice Gemini `3.5-flash-lite`** (text and scans), falling back to Gemini `3.1-flash-lite`; Groq `gpt-oss-120b` is tried first but is usually out of its free daily quota (see "Reading models" below) | free tiers; cached on disk by (model, prompt version, input) |
 | QR | OpenCV WeChat QR + RS256 signature check | IRP-signed e-invoice payload |
 | Matching | RapidFuzz, imagehash | vendor names, near-duplicates, page hashes |
 | Store | SQLite (separate demo DB, per-case snapshots in eval) | reproducible, resettable |
@@ -108,6 +108,31 @@ All numbers come from `make eval` → `results/metrics.json`, `results/report.md
   reader failed only because of quota or a network outage is marked DEFERRED and re-run; it is never scored. The report header shows
   coverage and which model did each read.
 
+### Reading models: what actually reads the invoices
+
+The fallback chain tries, in order: Groq `gpt-oss-120b`, Gemini `3.5-flash-lite`, Gemini `3.1-flash-lite`, Groq `gpt-oss-20b`, Groq
+`qwen3.8-27b` (scans: Gemini `3.5-flash` vision first). On free tiers the first entry is rarely available. Groq `gpt-oss-120b` has
+been over its daily quota in every window measured since 22 Dec 2026; the evaluation shares the same key and uses up the quota
+each time it resets. **The realistic default for live runs on the deployed app is Gemini `3.5-flash-lite`**, with `3.1-flash-lite`
+when 3.5-flash-lite returns 503 or hits its limit. Groq answers only when its daily quota happens to be free. Every run records the
+model that read it, and the report breaks accuracy down by reading model (Table 7).
+
+* **Test v1:** 77% of cases (195 of 254) were read by the **Gemini `3.1-flash-lite` fallback** because the Groq daily quota was used up
+  (Groq `gpt-oss-120b` 9%, Gemini `3.5-flash-lite` 6%, other Groq models 4%, no LLM reading needed 4%). Scans' vision reader:
+  `3.1-flash-lite` 79% (104 of 132).
+* **Test v2:** _filled in after its single run._
+
+**Configuration, test v1 vs current.** No decision logic changed between configurations other than the fixes listed under Results.
+
+| Setting | Test v1 run (22 Dec 2026) | Current (from 23 Dec 2026) |
+|---|---|---|
+| Text chain after Groq `gpt-oss-120b` | Gemini `3.1-flash-lite`, then `3.5-flash-lite` | Gemini `3.5-flash-lite`, then `3.1-flash-lite` |
+| Vision chain after `3.5-flash` | `3.1-flash-lite`, then `3.5-flash-lite` | `3.5-flash-lite`, then `3.1-flash-lite` |
+| Time cap per LLM call | 45 s per request, retries on top (no total cap) | 60 s total, all retries included; then the next model |
+| Groq SDK retries | 1 (slept ~40 s on a daily-quota 429) | 0 (the chain moves on) |
+| LLM client start-up | built on the first call (~0.9 s) | warmed when the server starts |
+| OCR upscaling of < 180 dpi scans | none | none (tried on dev: no decision change, so not adopted) |
+
 ### Results
 
 _Filled from `results/report.md` when the frozen-test campaign completes._ Tuning was done on dev only. The test set was run once with
@@ -115,7 +140,14 @@ the final code, and errors found on test are written up in the error analysis ra
 
 ### Dataset changelog
 
-**v2 (2026-12-22): test set re-frozen before any test evaluation.** A generator bug changed a vendor's master bank account (the
+**Dev extension and test v2 (2026-12-23).** The test-v1 error analysis found four defect types that dev did not contain (handwritten
+correction of the total, stain over the invoice number, stated tax rate different from the applied rate, typo PO with a second
+identical PO). That is why tuning never saw them. **These defect types were added to dev after the v1 error analysis** (16 dev
+cases with their pass-cases), and the fixes were verified on dev. Because the fixes come from looking at test v1, v1 cannot measure
+them honestly, so a fresh **test v2** (126 cases, new seed and vendors, no shared vendor name or amount) was generated and frozen
+before any fix ran on it. Test v1 results are kept unchanged.
+
+**Test v1 (2026-12-22): test set re-frozen before any test evaluation.** A generator bug changed a vendor's master bank account (the
 "verified bank change" hard negative) after other cases of the same vendor had already been rendered with the old account. So
 **9 test cases** printed a stale account under a label that ignored it: test-020, 058, 061 and 067 were labelled APPROVED but
 should hold, and test-037, 038, 044, 055 and 056 were duplicates that also printed a stale account. dev-026 had the same problem; the
