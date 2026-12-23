@@ -25,6 +25,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 FORMATS = ["born_digital", "scan300", "scan150", "photo", "rot90", "jpg", "png"]
 GAP_S = 8.0
+QUOTA = ROOT / "results" / "latency_quota.json"     # the sample's own quota memory (starts from the live one)
 
 ONE = r'''
 import json, sys, time, warnings
@@ -64,6 +65,9 @@ def main(argv=None):
     a = ap.parse_args(argv)
     by = files_by_format()
     out_p = ROOT / "results" / "latency_isolated.json"
+    live_q = ROOT / ".cache" / "quota.json"
+    if not QUOTA.exists() and live_q.exists():
+        shutil.copy(live_q, QUOTA)
     rows = json.loads(out_p.read_text()) if out_p.exists() else []
     done = {}
     for r in rows:
@@ -78,6 +82,10 @@ def main(argv=None):
         while i < a.per_format:
             g = files[i % len(files)]
             tmp = Path(tempfile.mkdtemp(prefix="lat-"))
+            # fresh LLM + OCR cache, but the server's quota memory carries over (a running server remembers a 429 across requests)
+            (tmp / "cache").mkdir(parents=True)
+            if QUOTA.exists():
+                shutil.copy(QUOTA, tmp / "cache" / "quota.json")
             env = dict(os.environ, CACHE_DIR=str(tmp / "cache"), RUNTIME_DIR=str(tmp / "rt"), EMAIL_MODE="log", LLM_CACHE_FIRST="0",
                        PADDLE_PDX_DISABLE_MODEL_SOURCE_CHECK="True", PYTHONPATH=str(ROOT))
             wait = GAP_S - (time.time() - last)
@@ -86,6 +94,8 @@ def main(argv=None):
             p = subprocess.run([sys.executable, "-W", "ignore", "-c", ONE, str(g), str(tmp / "rt" / "lat.db")], env=env, cwd=ROOT,
                                capture_output=True, text=True, timeout=600)
             last = time.time()
+            if (tmp / "cache" / "quota.json").exists():
+                shutil.copy(tmp / "cache" / "quota.json", QUOTA)
             shutil.rmtree(tmp, ignore_errors=True)
             line = next((x for x in p.stdout.splitlines()[::-1] if x.startswith("{")), None)
             if not line:

@@ -25,3 +25,4 @@ data/external/
 ui-preview/
 results/campaign.pid
 results/campaign.log
+results/latency_quota.json

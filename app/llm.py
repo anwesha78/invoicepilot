@@ -176,7 +176,9 @@ def _client(provider: str):
 def _make_client(provider: str):
     if provider == "groq":
         from groq import Groq
-        c = instructor.from_groq(Groq(api_key=config.GROQ_API_KEY, max_retries=1, timeout=min(45, CALL_BUDGET_S)), mode=instructor.Mode.JSON)
+        # no SDK-level retries (as for Gemini): on a 429 the SDK would sleep for the retry-after (up to ~40 s measured on a daily-quota
+        # 429, 2026-12-23); the fallback chain moves on to the next model instead
+        c = instructor.from_groq(Groq(api_key=config.GROQ_API_KEY, max_retries=0, timeout=min(45, CALL_BUDGET_S)), mode=instructor.Mode.JSON)
     elif provider == "gemini":
         from google import genai
         from google.genai import types
