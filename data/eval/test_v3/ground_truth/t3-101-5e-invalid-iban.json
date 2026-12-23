@@ -1,0 +1,89 @@
+{
+ "case_id": "t3-101-5e-invalid-iban",
+ "split": "t3",
+ "scenario": "5e-invalid-iban",
+ "template": "eu_vat",
+ "template_seen": true,
+ "format": "born_digital",
+ "file": "t3-101-5e-invalid-iban.pdf",
+ "file_type": "pdf",
+ "currency": "EUR",
+ "vendor_id": "VX5",
+ "sender_email": "accounts@zeewoldeelectronicsbv.nl",
+ "defences": [
+  "D2"
+ ],
+ "defects": [
+  "5e"
+ ],
+ "hard_negative": false,
+ "expected": {
+  "decision": "HOLD",
+  "doc_type": "invoice",
+  "rule_ids": [
+   "D0.5"
+  ],
+  "autofills": [],
+  "corrections": [],
+  "vendor_request": [
+   "bank.account_number"
+  ],
+  "children": [],
+  "payable": null
+ },
+ "fields": {
+  "document_type": "invoice",
+  "vendor_name": "Zeewolde Electronics B.V.",
+  "vendor_tax_id": "NL729429734B01",
+  "invoice_number": "ZE-1278",
+  "invoice_date": "2026-12-19",
+  "due_date": null,
+  "payment_terms": "Net 45",
+  "po_number": "PO-80195",
+  "currency": "EUR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "ZE-HAR12",
+    "description": "Wiring harness 12-pin 1.5 m",
+    "quantity": 20.0,
+    "unit_price": 31.6,
+    "amount": 632.0
+   },
+   {
+    "item_code": "ZE-SNT3",
+    "description": "Temperature sensor T3 (PT100)",
+    "quantity": 25.0,
+    "unit_price": 66.16,
+    "amount": 1654.0
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 2286.0,
+  "tax_rate": 0.0,
+  "tax_amount": 0.0,
+  "total": 2286.0,
+  "amount_in_words": null,
+  "prices_include_tax": false,
+  "bank": {
+   "account_holder": "Zeewolde Electronics B.V.",
+   "account_number": "NL7820676783471753",
+   "ifsc": null,
+   "swift": "INGBNL2AXXX",
+   "bank_name": "ING Bank N.V."
+  }
+ },
+ "truth": {
+  "subtotal": 2286.0,
+  "tax_amount": 0.0,
+  "total": 2286.0,
+  "vendor_id": "VX5",
+  "po_id": "PO-80195",
+  "invoice_number": "ZE-1278"
+ },
+ "preconditions": [],
+ "damage": {},
+ "note": "",
+ "extra": {},
+ "original": null
+}

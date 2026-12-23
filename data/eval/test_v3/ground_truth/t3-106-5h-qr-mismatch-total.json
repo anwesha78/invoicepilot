@@ -1,0 +1,87 @@
+{
+ "case_id": "t3-106-5h-qr-mismatch-total",
+ "split": "t3",
+ "scenario": "5h-qr-mismatch-total",
+ "template": "gst_einvoice",
+ "template_seen": true,
+ "format": "born_digital",
+ "file": "t3-106-5h-qr-mismatch-total.pdf",
+ "file_type": "pdf",
+ "currency": "INR",
+ "vendor_id": "V02",
+ "sender_email": "accounts@kaveriprintingenterpri.co.in",
+ "defences": [
+  "D4"
+ ],
+ "defects": [
+  "5h"
+ ],
+ "hard_negative": false,
+ "expected": {
+  "decision": "HOLD",
+  "doc_type": "invoice",
+  "rule_ids": [
+   "D0.7"
+  ],
+  "autofills": [],
+  "corrections": [],
+  "vendor_request": [],
+  "children": [],
+  "payable": null
+ },
+ "fields": {
+  "document_type": "invoice",
+  "vendor_name": "Kaveri Printing Enterprises",
+  "vendor_tax_id": "29KGHCH4285M1ZA",
+  "invoice_number": "KPE/26-27/1514",
+  "invoice_date": "2026-12-19",
+  "due_date": null,
+  "payment_terms": "Net 15",
+  "po_number": "PO-80205",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "KPE-VCRD",
+    "description": "Visiting cards 350 gsm (box of 100)",
+    "quantity": 100.0,
+    "unit_price": 337,
+    "amount": 33700.0
+   },
+   {
+    "item_code": "KPE-BRO8",
+    "description": "Product brochure A4 8-page (per 100)",
+    "quantity": 12.0,
+    "unit_price": 3352,
+    "amount": 40224.0
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 73924.0,
+  "tax_rate": 5.0,
+  "tax_amount": 3696.2,
+  "total": 77620.2,
+  "amount_in_words": "Rupees Seventy-Seven Thousand Six Hundred Twenty and Twenty Paise Only",
+  "prices_include_tax": false,
+  "bank": {
+   "account_holder": "Kaveri Printing Enterprises",
+   "account_number": "2559096217098",
+   "ifsc": "HDFC0474146",
+   "swift": "HDFCINBB",
+   "bank_name": "HDFC Bank"
+  }
+ },
+ "truth": {
+  "subtotal": 73924.0,
+  "tax_amount": 3696.2,
+  "total": 77620.2,
+  "vendor_id": "V02",
+  "po_id": "PO-80205",
+  "invoice_number": "KPE/26-27/1514"
+ },
+ "preconditions": [],
+ "damage": {},
+ "note": "",
+ "extra": {},
+ "original": null
+}

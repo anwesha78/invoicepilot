@@ -1,0 +1,107 @@
+{
+ "case_id": "t3-094-5d-typo-po_truncated",
+ "split": "t3",
+ "scenario": "5d-typo-po_truncated",
+ "template": "gst_einvoice",
+ "template_seen": true,
+ "format": "scan300",
+ "file": "t3-094-5d-typo-po_truncated.pdf",
+ "file_type": "pdf",
+ "currency": "INR",
+ "vendor_id": "V17",
+ "sender_email": "accounts@malabarlabinstrumentsi.in",
+ "defences": [
+  "D4"
+ ],
+ "defects": [
+  "5d"
+ ],
+ "hard_negative": false,
+ "expected": {
+  "decision": "APPROVED",
+  "doc_type": "invoice",
+  "rule_ids": [
+   "D4.6"
+  ],
+  "autofills": [],
+  "corrections": [
+   {
+    "field": "po_number",
+    "from": "PO-8018",
+    "to": "PO-80186"
+   }
+  ],
+  "vendor_request": [],
+  "children": [],
+  "payable": null
+ },
+ "fields": {
+  "document_type": "invoice",
+  "vendor_name": "Malabar Lab Instruments Industries",
+  "vendor_tax_id": "29MULCH8762J1ZB",
+  "invoice_number": "INV-01287",
+  "invoice_date": "2026-12-20",
+  "due_date": null,
+  "payment_terms": "Net 15",
+  "po_number": "PO-8018",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "MLI-BAL220",
+    "description": "Analytical balance 220 g / 0.1 mg",
+    "quantity": 2.0,
+    "unit_price": 97320,
+    "amount": 194640.0
+   },
+   {
+    "item_code": "MLI-BKR5",
+    "description": "Borosilicate beaker set (5 pcs)",
+    "quantity": 20.0,
+    "unit_price": 1502,
+    "amount": 30040.0
+   },
+   {
+    "item_code": "MLI-PIP3",
+    "description": "Micropipette set (3 pcs)",
+    "quantity": 12.0,
+    "unit_price": 12213,
+    "amount": 146556.0
+   },
+   {
+    "item_code": "MLI-PHM1",
+    "description": "Benchtop pH meter with probe",
+    "quantity": 8.0,
+    "unit_price": 17990,
+    "amount": 143920.0
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 515156.0,
+  "tax_rate": 18.0,
+  "tax_amount": 92728.08,
+  "total": 607884.08,
+  "amount_in_words": "Rupees Six Lakh Seven Thousand Eight Hundred Eighty-Four and Eight Paise Only",
+  "prices_include_tax": false,
+  "bank": {
+   "account_holder": "Malabar Lab Instruments Industries",
+   "account_number": "70966814197720",
+   "ifsc": "KKBK0792339",
+   "swift": "KKBKINBB",
+   "bank_name": "Kotak Mahindra Bank"
+  }
+ },
+ "truth": {
+  "subtotal": 515156.0,
+  "tax_amount": 92728.08,
+  "total": 607884.08,
+  "vendor_id": "V17",
+  "po_id": "PO-80186",
+  "invoice_number": "INV-01287"
+ },
+ "preconditions": [],
+ "damage": {},
+ "note": "",
+ "extra": {},
+ "original": null
+}

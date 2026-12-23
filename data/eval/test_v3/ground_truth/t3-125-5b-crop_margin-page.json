@@ -1,0 +1,89 @@
+{
+ "case_id": "t3-125-5b-crop_margin-page",
+ "split": "t3",
+ "scenario": "5b-crop_margin-page",
+ "template": "freelancer",
+ "template_seen": false,
+ "format": "scan300",
+ "file": "t3-125-5b-crop_margin-page.pdf",
+ "file_type": "pdf",
+ "currency": "INR",
+ "vendor_id": "VF1",
+ "sender_email": "accounts@ishitaraoconsulting.in",
+ "defences": [
+  "D4"
+ ],
+ "defects": [
+  "5b"
+ ],
+ "hard_negative": false,
+ "expected": {
+  "decision": "APPROVED",
+  "doc_type": "invoice",
+  "rule_ids": [],
+  "autofills": [],
+  "corrections": [],
+  "vendor_request": [],
+  "children": [],
+  "payable": null
+ },
+ "fields": {
+  "document_type": "invoice",
+  "vendor_name": "Ishita Rao Consulting",
+  "vendor_tax_id": "33IZXCZ2206X1ZJ",
+  "invoice_number": "INV-01480",
+  "invoice_date": "2026-12-18",
+  "due_date": null,
+  "payment_terms": "2/10 Net 30",
+  "po_number": "PO-80247",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "IRC-AMCM",
+    "description": "IT support AMC - monthly fee (50 seats)",
+    "quantity": 2.0,
+    "unit_price": 75611,
+    "amount": 151222.0
+   },
+   {
+    "item_code": "IRC-NETA",
+    "description": "Network audit (per site)",
+    "quantity": 6.0,
+    "unit_price": 33315,
+    "amount": 199890.0
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 351112.0,
+  "tax_rate": 18.0,
+  "tax_amount": 63200.16,
+  "total": 414312.16,
+  "amount_in_words": null,
+  "prices_include_tax": false,
+  "bank": {
+   "account_holder": "Ishita Rao Consulting",
+   "account_number": "43113099817081",
+   "ifsc": "ICIC0349772",
+   "swift": "ICICINBB",
+   "bank_name": "ICICI Bank"
+  }
+ },
+ "truth": {
+  "subtotal": 351112.0,
+  "tax_amount": 63200.16,
+  "total": 414312.16,
+  "vendor_id": "VF1",
+  "po_id": "PO-80247",
+  "invoice_number": "INV-01480"
+ },
+ "preconditions": [],
+ "damage": {
+  "kind": "crop_margin",
+  "field": null,
+  "crop_frac": 0.0272
+ },
+ "note": "",
+ "extra": {},
+ "original": null
+}

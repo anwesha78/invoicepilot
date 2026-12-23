@@ -1,0 +1,28 @@
+contact_id,role,name,alias,phone,vendor_id
+C-V01,vendor,"Accounts team, Bhima Fasteners LLP",vendor.v01,+91 76774 42470,V01
+C-V02,vendor,"Accounts team, Kaveri Printing Enterprises",vendor.v02,+91 80618 18895,V02
+C-V03,vendor,"Accounts team, Sharavati Packaging Industries",vendor.v03,+91 76349 51835,V03
+C-V04,vendor,"Accounts team, Navkar Valves Traders",vendor.v04,+91 93684 69603,V04
+C-V05,vendor,"Accounts team, Shivalik Furniture Industries",vendor.v05,+91 77732 99826,V05
+C-V06,vendor,"Accounts team, Amrit Fasteners Pvt Ltd",vendor.v06,+91 85487 55807,V06
+C-V07,vendor,"Accounts team, Ganga Electricals LLP",vendor.v07,+91 70980 32802,V07
+C-V08,vendor,"Accounts team, Narmada Utilities Traders",vendor.v08,+91 94764 95486,V08
+C-V09,vendor,"Accounts team, Ajanta Steel Private Limited",vendor.v09,+91 96382 65313,V09
+C-V10,vendor,"Accounts team, Pench Chemicals Ltd",vendor.v10,+91 70184 21502,V10
+C-V11,vendor,"Accounts team, Shivalik Safety Ltd",vendor.v11,+91 86442 86831,V11
+C-V12,vendor,"Accounts team, Sahyadri Packaging Pvt Ltd",vendor.v12,+91 88497 58523,V12
+C-V13,vendor,"Accounts team, Netravati Facility Industries",vendor.v13,+91 91332 34359,V13
+C-V14,vendor,"Accounts team, Aravalli HVAC Enterprises",vendor.v14,+91 82985 82387,V14
+C-V15,vendor,"Accounts team, Vindhya Packaging Pvt Ltd",vendor.v15,+91 72960 89223,V15
+C-V16,vendor,"Accounts team, Prithvi Tooling Industries",vendor.v16,+91 76108 16967,V16
+C-V17,vendor,"Accounts team, Malabar Lab Instruments Industries",vendor.v17,+91 71391 44655,V17
+C-V18,vendor,"Accounts team, Malabar Logistics Industries",vendor.v18,+91 74768 56597,V18
+C-VF1,vendor,"Accounts team, Ishita Rao Consulting",vendor.vf1,+91 99397 32452,VF1
+C-VF2,vendor,"Accounts team, Rohit Bhandari Design Studio",vendor.vf2,+91 76716 43121,VF2
+C-VX1,vendor,"Accounts team, Weserland Maschinenbau GmbH",vendor.vx1,+49 609 4530961,VX1
+C-VX2,vendor,"Accounts team, Aubrac Electronics SAS",vendor.vx2,+33 244 5076039,VX2
+C-VX3,vendor,"Accounts team, Copper Hill Analytics Inc.",vendor.vx3,+1 770 3710154,VX3
+C-VX4,vendor,"Accounts team, Kingsbury Valves Ltd",vendor.vx4,+44 548 5280907,VX4
+C-VX5,vendor,"Accounts team, Zeewolde Electronics B.V.",vendor.vx5,+31 138 5990535,VX5
+C-VX6,vendor,"Accounts team, Stone Harbor Analytics Inc.",vendor.vx6,+1 421 1862892,VX6
+C-V17D,vendor,"Accounts team, Malabar Lab Instruments Industries (Unit 2)",vendor.v17d,+91 71391 44655,V17D

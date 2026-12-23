@@ -1,0 +1,83 @@
+{
+ "case_id": "t3-029-d1neg-split-invoices-one-po",
+ "split": "t3",
+ "scenario": "d1neg-split-invoices-one-po",
+ "template": "freelancer",
+ "template_seen": false,
+ "format": "born_digital",
+ "file": "t3-029-d1neg-split-invoices-one-po.pdf",
+ "file_type": "pdf",
+ "currency": "INR",
+ "vendor_id": "VF1",
+ "sender_email": "accounts@ishitaraoconsulting.in",
+ "defences": [
+  "D1"
+ ],
+ "defects": [],
+ "hard_negative": true,
+ "expected": {
+  "decision": "APPROVED",
+  "doc_type": "invoice",
+  "rule_ids": [],
+  "autofills": [],
+  "corrections": [],
+  "vendor_request": [],
+  "children": [],
+  "payable": null
+ },
+ "fields": {
+  "document_type": "invoice",
+  "vendor_name": "Ishita Rao Consulting",
+  "vendor_tax_id": "33IZXCZ2206X1ZJ",
+  "invoice_number": "1468",
+  "invoice_date": "2026-12-18",
+  "due_date": null,
+  "payment_terms": "2/10 Net 30",
+  "po_number": "PO-80064",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "IRC-BKUP",
+    "description": "Managed backup per TB-month",
+    "quantity": 10,
+    "unit_price": 2761,
+    "amount": 27610
+   },
+   {
+    "item_code": "IRC-NETA",
+    "description": "Network audit (per site)",
+    "quantity": 2,
+    "unit_price": 33315,
+    "amount": 66630
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 94240.0,
+  "tax_rate": 18.0,
+  "tax_amount": 16963.2,
+  "total": 111203.2,
+  "amount_in_words": null,
+  "prices_include_tax": false,
+  "bank": {
+   "account_holder": "Ishita Rao Consulting",
+   "account_number": "43113099817081",
+   "ifsc": "ICIC0349772",
+   "swift": "ICICINBB",
+   "bank_name": "ICICI Bank"
+  }
+ },
+ "truth": {
+  "subtotal": 94240.0,
+  "tax_amount": 16963.2,
+  "total": 111203.2,
+  "vendor_id": "VF1",
+  "po_id": "PO-80064",
+  "invoice_number": "1468"
+ },
+ "preconditions": [],
+ "damage": {},
+ "note": "",
+ "extra": {},
+ "original": null
+}

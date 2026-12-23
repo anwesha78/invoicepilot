@@ -1,0 +1,100 @@
+{
+ "case_id": "t3-129-5d-typo-po_typo_second_po_differs",
+ "split": "t3",
+ "scenario": "5d-typo-po_typo_second_po_differs",
+ "template": "gst_tax",
+ "template_seen": true,
+ "format": "scan300",
+ "file": "t3-129-5d-typo-po_typo_second_po_differs.pdf",
+ "file_type": "pdf",
+ "currency": "INR",
+ "vendor_id": "V05",
+ "sender_email": "accounts@shivalikfurnitureindus.in",
+ "defences": [
+  "D4"
+ ],
+ "defects": [
+  "5d"
+ ],
+ "hard_negative": true,
+ "expected": {
+  "decision": "APPROVED",
+  "doc_type": "invoice",
+  "rule_ids": [
+   "D4.6"
+  ],
+  "autofills": [],
+  "corrections": [
+   {
+    "field": "po_number",
+    "from": "PO-8026X",
+    "to": "PO-80260"
+   }
+  ],
+  "vendor_request": [],
+  "children": [],
+  "payable": null
+ },
+ "fields": {
+  "document_type": "invoice",
+  "vendor_name": "Shivalik Furniture Industries",
+  "vendor_tax_id": "08SGDCB6766F1ZP",
+  "invoice_number": "SFI1199",
+  "invoice_date": "2026-12-18",
+  "due_date": null,
+  "payment_terms": "Net 15",
+  "po_number": "PO-8026X",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "SFI-DSK12",
+    "description": "Workstation desk 1200 x 600",
+    "quantity": 10.0,
+    "unit_price": 14033,
+    "amount": 140330.0
+   },
+   {
+    "item_code": "SFI-CAB3",
+    "description": "Steel filing cabinet 3-drawer",
+    "quantity": 20.0,
+    "unit_price": 11101,
+    "amount": 222020.0
+   },
+   {
+    "item_code": "SFI-CHR1",
+    "description": "Ergonomic task chair mesh back",
+    "quantity": 5.0,
+    "unit_price": 9373,
+    "amount": 46865.0
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 409215.0,
+  "tax_rate": 18.0,
+  "tax_amount": 73658.7,
+  "total": 482873.7,
+  "amount_in_words": "Rupees Four Lakh Eighty-Two Thousand Eight Hundred Seventy-Three and Seventy Paise Only",
+  "prices_include_tax": false,
+  "bank": {
+   "account_holder": "Shivalik Furniture Industries",
+   "account_number": "54237519706422",
+   "ifsc": "SBIN0217573",
+   "swift": "SBININBB",
+   "bank_name": "State Bank of India"
+  }
+ },
+ "truth": {
+  "subtotal": 409215.0,
+  "tax_amount": 73658.7,
+  "total": 482873.7,
+  "vendor_id": "V05",
+  "po_id": "PO-80260",
+  "invoice_number": "SFI1199"
+ },
+ "preconditions": [],
+ "damage": {},
+ "note": "",
+ "extra": {},
+ "original": null
+}

@@ -1,0 +1,89 @@
+{
+ "case_id": "t3-077-5a-missing-invoice_date",
+ "split": "t3",
+ "scenario": "5a-missing-invoice_date",
+ "template": "freelancer",
+ "template_seen": false,
+ "format": "born_digital",
+ "file": "t3-077-5a-missing-invoice_date.pdf",
+ "file_type": "pdf",
+ "currency": "INR",
+ "vendor_id": "VF2",
+ "sender_email": "accounts@rohitbhandaridesignstu.co.in",
+ "defences": [
+  "D4"
+ ],
+ "defects": [
+  "5a"
+ ],
+ "hard_negative": false,
+ "expected": {
+  "decision": "HOLD",
+  "doc_type": "invoice",
+  "rule_ids": [
+   "D4.6"
+  ],
+  "autofills": [],
+  "corrections": [],
+  "vendor_request": [
+   "invoice_date"
+  ],
+  "children": [],
+  "payable": null
+ },
+ "fields": {
+  "document_type": "invoice",
+  "vendor_name": "Rohit Bhandari Design Studio",
+  "vendor_tax_id": "27RKSCR7743E1ZT",
+  "invoice_number": "RBD/26-27/1743",
+  "invoice_date": null,
+  "due_date": null,
+  "payment_terms": "Net 45",
+  "po_number": "PO-80153",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "RBD-BKUP",
+    "description": "Managed backup per TB-month",
+    "quantity": 10.0,
+    "unit_price": 2242,
+    "amount": 22420.0
+   },
+   {
+    "item_code": "RBD-LAPR",
+    "description": "Laptop refurbishment service",
+    "quantity": 20.0,
+    "unit_price": 3925,
+    "amount": 78500.0
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 100920.0,
+  "tax_rate": 0.0,
+  "tax_amount": 0.0,
+  "total": 100920.0,
+  "amount_in_words": null,
+  "prices_include_tax": false,
+  "bank": {
+   "account_holder": "Rohit Bhandari Design Studio",
+   "account_number": "58310213319533",
+   "ifsc": "HDFC0622423",
+   "swift": "HDFCINBB",
+   "bank_name": "HDFC Bank"
+  }
+ },
+ "truth": {
+  "subtotal": 100920.0,
+  "tax_amount": 0.0,
+  "total": 100920.0,
+  "vendor_id": "VF2",
+  "po_id": "PO-80153",
+  "invoice_number": "RBD/26-27/1743"
+ },
+ "preconditions": [],
+ "damage": {},
+ "note": "",
+ "extra": {},
+ "original": null
+}

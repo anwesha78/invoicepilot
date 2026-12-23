@@ -1,0 +1,99 @@
+{
+ "case_id": "t3-030-d2-changed-account",
+ "split": "t3",
+ "scenario": "d2-changed-account",
+ "template": "letterhead",
+ "template_seen": false,
+ "format": "scan300",
+ "file": "t3-030-d2-changed-account.pdf",
+ "file_type": "pdf",
+ "currency": "INR",
+ "vendor_id": "V07",
+ "sender_email": "accounts@gangaelectricalsllp.com",
+ "defences": [
+  "D2"
+ ],
+ "defects": [],
+ "hard_negative": false,
+ "expected": {
+  "decision": "HOLD",
+  "doc_type": "invoice",
+  "rule_ids": [
+   "D2.1"
+  ],
+  "autofills": [],
+  "corrections": [],
+  "vendor_request": [],
+  "children": [],
+  "payable": null
+ },
+ "fields": {
+  "document_type": "invoice",
+  "vendor_name": "Ganga Electricals LLP",
+  "vendor_tax_id": "27GVBCH1198D1ZE",
+  "invoice_number": "INV-01110",
+  "invoice_date": "2026-12-17",
+  "due_date": null,
+  "payment_terms": "2/10 Net 30",
+  "po_number": "PO-80067",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "GEL-DB8W",
+    "description": "Distribution board 8-way TPN",
+    "quantity": 25.0,
+    "unit_price": 6586,
+    "amount": 164650.0
+   },
+   {
+    "item_code": "GEL-MCB32",
+    "description": "MCB 32A 3-pole C-curve",
+    "quantity": 20.0,
+    "unit_price": 2215,
+    "amount": 44300.0
+   },
+   {
+    "item_code": "GEL-CBL4",
+    "description": "Armoured cable 4 sq mm 4-core (per m)",
+    "quantity": 20.0,
+    "unit_price": 314,
+    "amount": 6280.0
+   },
+   {
+    "item_code": "GEL-SWB6",
+    "description": "Modular switch board 6-module",
+    "quantity": 40.0,
+    "unit_price": 439,
+    "amount": 17560.0
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 232790.0,
+  "tax_rate": 18.0,
+  "tax_amount": 41902.2,
+  "total": 274692.2,
+  "amount_in_words": "Rupees Two Lakh Seventy-Four Thousand Six Hundred Ninety-Two and Twenty Paise Only",
+  "prices_include_tax": false,
+  "bank": {
+   "account_holder": "Ganga Electricals LLP",
+   "account_number": "1044518708995",
+   "ifsc": "YESB0393617",
+   "swift": "YESBINBB",
+   "bank_name": "Yes Bank"
+  }
+ },
+ "truth": {
+  "subtotal": 232790.0,
+  "tax_amount": 41902.2,
+  "total": 274692.2,
+  "vendor_id": "V07",
+  "po_id": "PO-80067",
+  "invoice_number": "INV-01110"
+ },
+ "preconditions": [],
+ "damage": {},
+ "note": "",
+ "extra": {},
+ "original": null
+}

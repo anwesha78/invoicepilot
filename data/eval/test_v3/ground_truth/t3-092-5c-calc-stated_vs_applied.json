@@ -1,0 +1,98 @@
+{
+ "case_id": "t3-092-5c-calc-stated_vs_applied",
+ "split": "t3",
+ "scenario": "5c-calc-stated_vs_applied",
+ "template": "corporate",
+ "template_seen": true,
+ "format": "born_digital",
+ "file": "t3-092-5c-calc-stated_vs_applied.pdf",
+ "file_type": "pdf",
+ "currency": "INR",
+ "vendor_id": "V09",
+ "sender_email": "accounts@ajantasteel.co.in",
+ "defences": [
+  "D3"
+ ],
+ "defects": [
+  "5c"
+ ],
+ "hard_negative": false,
+ "expected": {
+  "decision": "HOLD",
+  "doc_type": "invoice",
+  "rule_ids": [
+   "D3.7"
+  ],
+  "autofills": [],
+  "corrections": [],
+  "vendor_request": [
+   "corrected_invoice"
+  ],
+  "children": [],
+  "payable": null
+ },
+ "fields": {
+  "document_type": "invoice",
+  "vendor_name": "Ajanta Steel Private Limited",
+  "vendor_tax_id": "32AEQCG1935K1Z6",
+  "invoice_number": "INV-01760",
+  "invoice_date": "2026-12-19",
+  "due_date": null,
+  "payment_terms": "2/10 Net 30",
+  "po_number": "PO-80182",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "ASP-MS08",
+    "description": "MS plate 8 mm (per tonne)",
+    "quantity": 4.0,
+    "unit_price": 57918,
+    "amount": 231672.0
+   },
+   {
+    "item_code": "ASP-ANG50",
+    "description": "MS angle 50x50x6 (per tonne)",
+    "quantity": 6.0,
+    "unit_price": 55830,
+    "amount": 334980.0
+   },
+   {
+    "item_code": "ASP-CHN75",
+    "description": "MS channel 75x40 (per tonne)",
+    "quantity": 3.0,
+    "unit_price": 71353,
+    "amount": 214059.0
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 780711.0,
+  "tax_rate": 18.0,
+  "tax_amount": 93685.32,
+  "total": 874396.32,
+  "amount_in_words": "Rupees Eight Lakh Seventy-Four Thousand Three Hundred Ninety-Six and Thirty-Two Paise Only",
+  "prices_include_tax": false,
+  "bank": {
+   "account_holder": "Ajanta Steel Private Limited",
+   "account_number": "50153759915477",
+   "ifsc": "ICIC0869617",
+   "swift": "ICICINBB",
+   "bank_name": "ICICI Bank"
+  }
+ },
+ "truth": {
+  "subtotal": 780711.0,
+  "tax_amount": 140527.98,
+  "total": 921238.98,
+  "vendor_id": "V09",
+  "po_id": "PO-80182",
+  "invoice_number": "INV-01760"
+ },
+ "preconditions": [],
+ "damage": {},
+ "note": "",
+ "extra": {
+  "arithmetic_error": "genuine"
+ },
+ "original": null
+}

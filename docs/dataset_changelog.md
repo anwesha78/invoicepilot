@@ -4,6 +4,26 @@
 
 **Test v3 is the final evaluation. No fixes will be made after it; its results are reported as-is.**
 
+### Test v3 — 2026-12-24: fresh frozen set, generated before any v2 fix
+
+The test-v2 error analysis found two false approvals of types that dev did not contain: an invalid GSTIN whose wrong check character
+is an OCR look-alike of the right one (t2-100), and a crop that cut off every printed amount (t2-084). It also found a generator bug:
+two vendor records in test v2 share the legal name "Cedar Ridge Analytics Inc." (WX3, WX6), which caused the wrong hold t2-121.
+
+* **Generator fix:** no split may create two vendor records with the same legal name. When a word list runs out, a deterministic fallback
+  picks the first unused name, and if none is left the generator stops. The duplicate-vendor-record scenario still builds its twin
+  separately, under a different printed name. A pytest checks dev and test v3. Test v2 stays frozen with its clash and is reported as-is.
+* **New kinds (reachable only through explicit pick lists, so no earlier set changes):** `5b-crop_amounts` (the right side is cut just left
+  of every printed line amount, subtotal and total, expected HOLD D4.3) and its pass-case `5b-crop_margin` (only blank margin is cut,
+  expected APPROVED); `5e-invalid-gstin-lookalike` (the check character is replaced by its OCR look-alike, e.g. 5 -> S, Z -> 2,
+  expected HOLD D0.5 and a vendor request) and its pass-case `5e-valid-gstin-lookalike-check` (a valid GSTIN whose check character is
+  look-alike-prone, expected APPROVED).
+* **Test v3:** `build.py --test-v3`. Seed 55, prefix t3, POs from 80000, 18 Indian, 6 foreign and 2 freelancer vendors (new foreign name
+  words used only here). Same coverage mix as v2 (the cyclic defaults, plus one more of each v1 failure type with pass-cases) plus the
+  two v2 failure types twice each with two pass-cases each: **134 cases** (APPROVED 65, HOLD 43, REJECTED 15, PARTIAL 9, SPLIT 2). No
+  vendor name or total is shared with dev, test v1 or test v2. Own `MANIFEST.sha256` (files, ground truth, master_extra, shared master),
+  checked by `tests/test_frozen_manifest.py`. `eval/run.py` refuses test v3 without `--run-test-v3-once`, and refuses any second run.
+
 ### Dev extension — 2026-12-23: 16 dev cases added after the test-v1 error analysis
 
 The test-v1 error analysis found four defect types that dev did not contain at all (dev's damage cases were only blur and fade),

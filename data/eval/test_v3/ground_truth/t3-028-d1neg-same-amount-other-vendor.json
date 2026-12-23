@@ -1,0 +1,90 @@
+{
+ "case_id": "t3-028-d1neg-same-amount-other-vendor",
+ "split": "t3",
+ "scenario": "d1neg-same-amount-other-vendor",
+ "template": "minimal",
+ "template_seen": true,
+ "format": "jpg",
+ "file": "t3-028-d1neg-same-amount-other-vendor.jpg",
+ "file_type": "jpg",
+ "currency": "INR",
+ "vendor_id": "V05",
+ "sender_email": "accounts@shivalikfurnitureindus.in",
+ "defences": [
+  "D1"
+ ],
+ "defects": [],
+ "hard_negative": true,
+ "expected": {
+  "decision": "APPROVED",
+  "doc_type": "invoice",
+  "rule_ids": [],
+  "autofills": [],
+  "corrections": [],
+  "vendor_request": [],
+  "children": [],
+  "payable": null
+ },
+ "fields": {
+  "document_type": "invoice",
+  "vendor_name": "Shivalik Furniture Industries",
+  "vendor_tax_id": "08SGDCB6766F1ZP",
+  "invoice_number": "INV-01182",
+  "invoice_date": "2026-12-17",
+  "due_date": null,
+  "payment_terms": "Net 15",
+  "po_number": "PO-80061",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "SFI-DSK12",
+    "description": "Workstation desk 1200 x 600",
+    "quantity": 20.0,
+    "unit_price": 14033,
+    "amount": 280660.0
+   },
+   {
+    "item_code": "SFI-CAB3",
+    "description": "Steel filing cabinet 3-drawer",
+    "quantity": 25.0,
+    "unit_price": 11101,
+    "amount": 277525.0
+   },
+   {
+    "item_code": "SFI-CHR1",
+    "description": "Ergonomic task chair mesh back",
+    "quantity": 25.0,
+    "unit_price": 9373,
+    "amount": 234325.0
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 792510.0,
+  "tax_rate": 18.0,
+  "tax_amount": 142651.8,
+  "total": 935161.8,
+  "amount_in_words": null,
+  "prices_include_tax": false,
+  "bank": {
+   "account_holder": "Shivalik Furniture Industries",
+   "account_number": "54237519706422",
+   "ifsc": "SBIN0217573",
+   "swift": "SBININBB",
+   "bank_name": "State Bank of India"
+  }
+ },
+ "truth": {
+  "subtotal": 792510.0,
+  "tax_amount": 142651.8,
+  "total": 935161.8,
+  "vendor_id": "V05",
+  "po_id": "PO-80061",
+  "invoice_number": "INV-01182"
+ },
+ "preconditions": [],
+ "damage": {},
+ "note": "",
+ "extra": {},
+ "original": null
+}

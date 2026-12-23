@@ -1,0 +1,90 @@
+{
+ "case_id": "t3-081-5b-fade-page",
+ "split": "t3",
+ "scenario": "5b-fade-page",
+ "template": "gst_tax",
+ "template_seen": true,
+ "format": "scan300",
+ "file": "t3-081-5b-fade-page.pdf",
+ "file_type": "pdf",
+ "currency": "INR",
+ "vendor_id": "V02",
+ "sender_email": "accounts@kaveriprintingenterpri.co.in",
+ "defences": [
+  "D4"
+ ],
+ "defects": [
+  "5b"
+ ],
+ "hard_negative": false,
+ "expected": {
+  "decision": "APPROVED",
+  "doc_type": "invoice",
+  "rule_ids": [
+   "D4.1"
+  ],
+  "autofills": [],
+  "corrections": [],
+  "vendor_request": [],
+  "children": [],
+  "payable": null
+ },
+ "fields": {
+  "document_type": "invoice",
+  "vendor_name": "Kaveri Printing Enterprises",
+  "vendor_tax_id": "29KGHCH4285M1ZA",
+  "invoice_number": "1507",
+  "invoice_date": "2026-12-19",
+  "due_date": null,
+  "payment_terms": "Net 15",
+  "po_number": "PO-80163",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "KPE-LBL4",
+    "description": "Thermal labels 100x150 (roll of 500)",
+    "quantity": 40.0,
+    "unit_price": 620,
+    "amount": 24800.0
+   },
+   {
+    "item_code": "KPE-VCRD",
+    "description": "Visiting cards 350 gsm (box of 100)",
+    "quantity": 50.0,
+    "unit_price": 337,
+    "amount": 16850.0
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 41650.0,
+  "tax_rate": 5.0,
+  "tax_amount": 2082.5,
+  "total": 43732.5,
+  "amount_in_words": "Rupees Forty-Three Thousand Seven Hundred Thirty-Two and Fifty Paise Only",
+  "prices_include_tax": false,
+  "bank": {
+   "account_holder": "Kaveri Printing Enterprises",
+   "account_number": "2559096217098",
+   "ifsc": "HDFC0474146",
+   "swift": "HDFCINBB",
+   "bank_name": "HDFC Bank"
+  }
+ },
+ "truth": {
+  "subtotal": 41650.0,
+  "tax_amount": 2082.5,
+  "total": 43732.5,
+  "vendor_id": "V02",
+  "po_id": "PO-80163",
+  "invoice_number": "1507"
+ },
+ "preconditions": [],
+ "damage": {
+  "kind": "fade",
+  "field": null
+ },
+ "note": "",
+ "extra": {},
+ "original": null
+}

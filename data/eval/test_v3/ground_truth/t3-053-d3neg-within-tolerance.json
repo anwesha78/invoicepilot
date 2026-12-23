@@ -1,0 +1,90 @@
+{
+ "case_id": "t3-053-d3neg-within-tolerance",
+ "split": "t3",
+ "scenario": "d3neg-within-tolerance",
+ "template": "freelancer",
+ "template_seen": false,
+ "format": "born_digital",
+ "file": "t3-053-d3neg-within-tolerance.pdf",
+ "file_type": "pdf",
+ "currency": "INR",
+ "vendor_id": "VF2",
+ "sender_email": "accounts@rohitbhandaridesignstu.co.in",
+ "defences": [
+  "D3"
+ ],
+ "defects": [],
+ "hard_negative": true,
+ "expected": {
+  "decision": "APPROVED",
+  "doc_type": "invoice",
+  "rule_ids": [],
+  "autofills": [],
+  "corrections": [],
+  "vendor_request": [],
+  "children": [],
+  "payable": null
+ },
+ "fields": {
+  "document_type": "invoice",
+  "vendor_name": "Rohit Bhandari Design Studio",
+  "vendor_tax_id": "27RKSCR7743E1ZT",
+  "invoice_number": "RBD-1742",
+  "invoice_date": "2026-12-15",
+  "due_date": null,
+  "payment_terms": "Net 45",
+  "po_number": "PO-80106",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "RBD-LAPR",
+    "description": "Laptop refurbishment service",
+    "quantity": 8,
+    "unit_price": 3975.0,
+    "amount": 31800.0
+   },
+   {
+    "item_code": "RBD-BKUP",
+    "description": "Managed backup per TB-month",
+    "quantity": 5,
+    "unit_price": 2242,
+    "amount": 11210
+   },
+   {
+    "item_code": "RBD-AMCM",
+    "description": "IT support AMC - monthly fee (50 seats)",
+    "quantity": 6,
+    "unit_price": 60363,
+    "amount": 362178
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 405188.0,
+  "tax_rate": 0.0,
+  "tax_amount": 0.0,
+  "total": 405188.0,
+  "amount_in_words": null,
+  "prices_include_tax": false,
+  "bank": {
+   "account_holder": "Rohit Bhandari Design Studio",
+   "account_number": "58310213319533",
+   "ifsc": "HDFC0622423",
+   "swift": "HDFCINBB",
+   "bank_name": "HDFC Bank"
+  }
+ },
+ "truth": {
+  "subtotal": 405188.0,
+  "tax_amount": 0.0,
+  "total": 405188.0,
+  "vendor_id": "VF2",
+  "po_id": "PO-80106",
+  "invoice_number": "RBD-1742"
+ },
+ "preconditions": [],
+ "damage": {},
+ "note": "",
+ "extra": {},
+ "original": null
+}

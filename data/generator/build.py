@@ -25,7 +25,7 @@ import numpy as np  # noqa: E402
 import degrade as D  # noqa: E402
 import scenarios as S  # noqa: E402
 from cases import Gen, gt_fields, truth  # noqa: E402
-from master import TODAY, vendor_pool  # noqa: E402
+from master import TODAY, _name_key, vendor_pool  # noqa: E402
 from templates import ALL_TEMPLATES, SEEN, T, UNSEEN, fmt_date, fmt_num, irp_public_pem, render  # noqa: E402
 
 from app.hashing import first_page_image, phash_gray  # noqa: E402
@@ -98,6 +98,22 @@ def field_text(spec, field) -> str | None:
     return None
 
 
+def crop_fraction(pdf: bytes, spec: dict, kind: str) -> float:
+    """crop_amounts: cut the right side just left of every printed money figure (each line amount, the subtotal and the total), so no
+    amount the vendor billed is left on the page. crop_margin: cut only blank right margin (pass-case: nothing printed is lost)."""
+    doc = fitz.open(stream=pdf, filetype="pdf")
+    width = doc[0].rect.width
+    if kind == "crop_margin":
+        right = max(w[2] for pg in doc for w in pg.get_text("words"))
+        return (width - right) * 0.45 / width
+    ns = T[spec["template"]]["num"]
+    figs = [spec.get("printed_total"), spec.get("printed_subtotal")] + [ln.get("amount") for ln in spec.get("lines") or []]
+    xs = [r.x0 for v in figs if v for pg in doc for r in pg.search_for(fmt_num(v, ns))]
+    if not xs:
+        raise ValueError("crop_amounts: no printed amount located")
+    return 1 - (min(xs) - 3) / width
+
+
 def produce(case: dict, R: Renderer) -> tuple[bytes, str]:
     spec, fmt, dmg = case["spec"], case["format"], case["damage"]
     sd = seed_of(case["case_id"])
@@ -137,6 +153,10 @@ def produce(case: dict, R: Renderer) -> tuple[bytes, str]:
             case["damage"]["box_px"] = list(box) if box else None
         if k == "crop":
             imgs = [D.crop_right(im, 0.16) for im in imgs]
+        if k in ("crop_amounts", "crop_margin"):     # added after the test-v2 error analysis: crop placed by where the text actually is
+            frac = crop_fraction(pdf, spec, k)
+            imgs = [D.crop_right(im, frac) for im in imgs]
+            case["damage"]["crop_frac"] = round(frac, 4)
     out = []
     for i, im in enumerate(imgs):
         if fmt in ("scan300", "landscape", "jpg", "png", "blankpage") or (dmg and fmt == "scan300"):
@@ -416,6 +436,7 @@ def _existing_used() -> set:
         with open(vf) as f:
             for r in csv.DictReader(f):
                 used.add(r["legal_name"])
+                used.add(_name_key(r["legal_name"]))
                 w = r["legal_name"].split()
                 used.update(" ".join(w[:k]) for k in range(1, len(w) + 1))      # every leading word run ("Cedar", "Cedar Ridge", ...)
     return used
@@ -520,10 +541,126 @@ def test_v2():
     print("defects:", dict(Counter(x["scenario"] for x in out if x["scenario"].startswith("5"))))
 
 
+# ---------------------------------------------------------------------------------------------------------------------------------
+# Added after the test-v2 error analysis (2026-12-24). Test v3 is pre-registered as the final evaluation (README, dataset changelog).
+#
+#   python data/generator/build.py --extend-dev2    # 8 dev cases: the two v2 failure types + their pass-cases (dev seed, new dev vendors)
+#   python data/generator/build.py --test-v3        # fresh frozen test v3 (new seed, new vendors), own SHA-256 manifest
+
+DEV_EXT2_PICK = {"5b": ["crop_amounts-page"] * 2 + ["crop_margin-page"] * 2,
+                 "5e": ["gstin_lookalike"] * 2 + ["gstin_lookalike_valid"] * 2}
+# v3 = the v2 coverage mix (cyclic defaults + one more of each v1 failure type with pass-cases) + the two v2 failure types with pass-cases
+V3_COUNTS = V2_COUNTS
+V3_PICK = {"5b": V2_PICK["5b"] + ["crop_amounts-page"] * 2 + ["crop_margin-page"] * 2,
+           "5c": V2_PICK["5c"], "5d": V2_PICK["5d"],
+           "5e": ["gstin_lookalike"] * 2 + ["gstin_lookalike_valid"] * 2}
+# foreign name words never used by dev, test v1, demo, test v2 or the dev extensions (the lists in master.py stay unchanged)
+V3_FOREIGN = {"DE": ["Schwarzach", "Ostwald"], "FR": ["Vendome", "Aubrac"], "NL": ["Zeewolde", "Lingedal"],
+              "US": ["Red Canyon", "Copper Hill", "Stone Harbor"], "GB": ["Hartwell", "Kingsbury"]}
+
+
+def assert_unique_vendor_names(split_folder: Path | None):
+    """No split may hold two vendor records with the same legal name (base master + the split's master_extra). The duplicate-vendor-record
+    scenario is not an exception in practice: its twin carries a different printed name ('... (Unit 2)') and an entity_id link."""
+    files = [MASTER / "vendors.csv"] + ([split_folder / "master_extra" / "vendors.csv"] if split_folder else [])
+    names = Counter()
+    for vf in files:
+        if vf.exists():
+            with open(vf) as f:
+                names.update(" ".join(r["legal_name"].lower().split()) for r in csv.DictReader(f))
+    dup = [n for n, k in names.items() if k > 1]
+    if dup:
+        raise SystemExit(f"duplicate vendor legal names in {split_folder}: {dup}")
+
+
+def _append_master_extra(dest: Path, g):
+    """Like _write_master_extra, but appends to an existing master_extra (second dev extension)."""
+    def rows_of(name):
+        p = dest / f"{name}.csv"
+        if not p.exists():
+            return [], None
+        with open(p) as f:
+            rd = csv.DictReader(f)
+            return list(rd), rd.fieldnames
+    for name, new, cols in (("vendors", g.vendors, VENDOR_COLS), ("pos", g.pos, None), ("grn", g.grn, None), ("paid_invoices", g.paid, None),
+                            ("contracts", g.contracts, None), ("po_amendments", g.amend, None),
+                            ("contacts", [dict(contact_id=f"C-{v['vendor_id']}", role="vendor", name=f"Accounts team, {v['legal_name']}",
+                                               alias=f"vendor.{v['vendor_id'].lower()}", phone=v["phone"], vendor_id=v["vendor_id"]) for v in g.vendors], None)):
+        old, ocols = rows_of(name)
+        if not new and not old:
+            continue
+        dump(name, old + list(new), cols or ocols or list(new[0].keys()), dest)
+    cat = dest / "catalogs.json"
+    c = json.loads(cat.read_text()) if cat.exists() else {}
+    c.update({v["vendor_id"]: v["catalog"] for v in g.vendors if v.get("catalog")})
+    cat.write_text(json.dumps(c, indent=0))
+
+
+def extend_dev2():
+    folder = EVAL / "dev"
+    if any((folder / "ground_truth").glob("*crop_amounts*")):
+        sys.exit("dev extension 2 already exists")
+    n0 = len(list((folder / "ground_truth").glob("*.json")))
+    old_names = _all_names()
+    for seed in range(1201, 1300):       # dev seed family; Indian vendors only (the 5e cases need GSTINs)
+        pool = vendor_pool(seed, "DM", 8, [], _existing_used(), freelancers=0, karnataka=2)
+        if not {v["legal_name"] for v in pool} & old_names:
+            break
+    else:
+        sys.exit("no dev seed gives a clash-free vendor pool")
+    used = _existing_used()
+    _tag(pool, "dev")
+    print("dev extension 2 vendor seed", seed)
+    g = Gen("dev", seed, pool, SEEN, 39000)
+    g.employees, g.vendor_updates, g.used_names, g.id_offset = _employees(), [], used, n0
+    S.defects(g, ZERO_DEFECTS, Renderer(), pick=DEV_EXT2_PICK)
+    out = _write(g, folder)
+    _append_master_extra(folder / "master_extra", g)
+    assert_unique_vendor_names(folder)
+    print("dev extension 2", len(out), dict(Counter(x["expected"]["decision"] for x in out)), [x["case_id"] for x in out])
+
+
+def _all_names() -> set:
+    names = set()
+    for vf in [MASTER / "vendors.csv"] + sorted(EVAL.glob("*/master_extra/vendors.csv")):
+        with open(vf) as f:
+            names |= {r["legal_name"] for r in csv.DictReader(f)}
+    return names
+
+
+def test_v3():
+    folder = EVAL / "test_v3"
+    if folder.exists():
+        sys.exit("test v3 exists; refusing to regenerate (it is frozen)")
+    old_names = _all_names()
+    used = _existing_used()          # rebuilt from the unchanged word lists first ...
+    import master as MS               # ... then the new words are added, so only this pool can use them
+    for cc, extra in V3_FOREIGN.items():
+        MS.FOREIGN_WORDS[cc] = MS.FOREIGN_WORDS[cc] + [w for w in extra if w not in MS.FOREIGN_WORDS[cc]]
+    pool = vendor_pool(55, "V", 18, ["DE", "FR", "US", "GB", "NL", "US"], used, freelancers=2, karnataka=3)
+    _tag(pool, "test_v3")
+    g = run_split("t3", pool, ALL_TEMPLATES, V3_COUNTS, 80000, 55, _employees(), used)
+    S.defects(g, ZERO_DEFECTS, Renderer(), pick=V3_PICK)
+    out = _write(g, folder)
+    _write_master_extra(folder / "master_extra", g)
+    assert_unique_vendor_names(folder)
+    manifest(folder)
+    clash = {v["legal_name"] for v in g.vendors} & old_names
+    old_tot = _existing_totals(EVAL / "dev", EVAL / "test_frozen", EVAL / "test_v2")
+    amt = {x["fields"]["total"] for x in out if x["fields"]["total"]} & old_tot
+    print("test v3", len(out), dict(Counter(x["expected"]["decision"] for x in out)))
+    print("vendor-name overlap with dev/v1/v2/demo:", clash or "none", "| total-amount overlap with dev/v1/v2:", len(amt))
+    print("defects:", dict(Counter(x["scenario"] for x in out if x["scenario"].startswith("5"))))
+
+
 if __name__ == "__main__":
     if "--extend-dev" in sys.argv:
         extend_dev()
+    elif "--extend-dev2" in sys.argv:
+        extend_dev2()
     elif "--test-v2" in sys.argv:
         test_v2()
+    elif "--test-v3" in sys.argv:
+        test_v3()
     else:
         main()

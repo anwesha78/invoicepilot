@@ -1,0 +1,90 @@
+{
+ "case_id": "t3-011-d4neg-clean-scan",
+ "split": "t3",
+ "scenario": "d4neg-clean-scan",
+ "template": "corporate",
+ "template_seen": true,
+ "format": "png",
+ "file": "t3-011-d4neg-clean-scan.png",
+ "file_type": "png",
+ "currency": "INR",
+ "vendor_id": "V10",
+ "sender_email": "accounts@penchchemicalsltd.co.in",
+ "defences": [
+  "D4"
+ ],
+ "defects": [],
+ "hard_negative": true,
+ "expected": {
+  "decision": "APPROVED",
+  "doc_type": "invoice",
+  "rule_ids": [],
+  "autofills": [],
+  "corrections": [],
+  "vendor_request": [],
+  "children": [],
+  "payable": null
+ },
+ "fields": {
+  "document_type": "invoice",
+  "vendor_name": "Pench Chemicals Ltd",
+  "vendor_tax_id": "09PQGCK5085W1Z0",
+  "invoice_number": "INV-01558",
+  "invoice_date": "2026-12-16",
+  "due_date": null,
+  "payment_terms": "Net 15",
+  "po_number": "PO-80024",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "PCL-DEGR",
+    "description": "Industrial degreaser (20 L)",
+    "quantity": 12.0,
+    "unit_price": 3906,
+    "amount": 46872.0
+   },
+   {
+    "item_code": "PCL-HCL30",
+    "description": "Hydrochloric acid 30% (35 kg can)",
+    "quantity": 10.0,
+    "unit_price": 1134,
+    "amount": 11340.0
+   },
+   {
+    "item_code": "PCL-NAOH",
+    "description": "Caustic soda flakes (25 kg bag)",
+    "quantity": 5.0,
+    "unit_price": 2161,
+    "amount": 10805.0
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 69017.0,
+  "tax_rate": 12.0,
+  "tax_amount": 8282.04,
+  "total": 77299.04,
+  "amount_in_words": "Rupees Seventy-Seven Thousand Two Hundred Ninety-Nine and Four Paise Only",
+  "prices_include_tax": false,
+  "bank": {
+   "account_holder": "Pench Chemicals Ltd",
+   "account_number": "90380423392050",
+   "ifsc": "PUNB0952194",
+   "swift": "PUNBINBB",
+   "bank_name": "Punjab National Bank"
+  }
+ },
+ "truth": {
+  "subtotal": 69017.0,
+  "tax_amount": 8282.04,
+  "total": 77299.04,
+  "vendor_id": "V10",
+  "po_id": "PO-80024",
+  "invoice_number": "INV-01558"
+ },
+ "preconditions": [],
+ "damage": {},
+ "note": "",
+ "extra": {},
+ "original": null
+}

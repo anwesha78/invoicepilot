@@ -1,0 +1,91 @@
+{
+ "case_id": "t3-124-5b-crop_amounts-page",
+ "split": "t3",
+ "scenario": "5b-crop_amounts-page",
+ "template": "minimal",
+ "template_seen": true,
+ "format": "scan300",
+ "file": "t3-124-5b-crop_amounts-page.pdf",
+ "file_type": "pdf",
+ "currency": "INR",
+ "vendor_id": "V03",
+ "sender_email": "accounts@sharavatipackagingindu.co.in",
+ "defences": [
+  "D4"
+ ],
+ "defects": [
+  "5b"
+ ],
+ "hard_negative": false,
+ "expected": {
+  "decision": "HOLD",
+  "doc_type": "invoice",
+  "rule_ids": [
+   "D4.3"
+  ],
+  "autofills": [],
+  "corrections": [],
+  "vendor_request": [],
+  "children": [],
+  "payable": null
+ },
+ "fields": {
+  "document_type": "invoice",
+  "vendor_name": "Sharavati Packaging Industries",
+  "vendor_tax_id": "29SRACM9287U1ZP",
+  "invoice_number": "SPI1340",
+  "invoice_date": "2026-12-20",
+  "due_date": null,
+  "payment_terms": "Net 30",
+  "po_number": "PO-80245",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "SPI-BW01",
+    "description": "Bubble wrap roll 1 m x 100 m",
+    "quantity": 12.0,
+    "unit_price": 1931,
+    "amount": 23172.0
+   },
+   {
+    "item_code": "SPI-PL12",
+    "description": "Wooden pallet 1200 x 1000 mm",
+    "quantity": 25.0,
+    "unit_price": 1266,
+    "amount": 31650.0
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 54822.0,
+  "tax_rate": 5.0,
+  "tax_amount": 2741.1,
+  "total": 57563.1,
+  "amount_in_words": null,
+  "prices_include_tax": false,
+  "bank": {
+   "account_holder": "Sharavati Packaging Industries",
+   "account_number": "52799275316098",
+   "ifsc": "SBIN0710811",
+   "swift": "SBININBB",
+   "bank_name": "State Bank of India"
+  }
+ },
+ "truth": {
+  "subtotal": 54822.0,
+  "tax_amount": 2741.1,
+  "total": 57563.1,
+  "vendor_id": "V03",
+  "po_id": "PO-80245",
+  "invoice_number": "SPI1340"
+ },
+ "preconditions": [],
+ "damage": {
+  "kind": "crop_amounts",
+  "field": null,
+  "crop_frac": 0.1675
+ },
+ "note": "",
+ "extra": {},
+ "original": null
+}

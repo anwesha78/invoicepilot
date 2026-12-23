@@ -1,0 +1,90 @@
+{
+ "case_id": "t3-118-5b-handwritten_correction-total",
+ "split": "t3",
+ "scenario": "5b-handwritten_correction-total",
+ "template": "gst_einvoice",
+ "template_seen": true,
+ "format": "scan300",
+ "file": "t3-118-5b-handwritten_correction-total.pdf",
+ "file_type": "pdf",
+ "currency": "INR",
+ "vendor_id": "V03",
+ "sender_email": "accounts@sharavatipackagingindu.co.in",
+ "defences": [
+  "D4"
+ ],
+ "defects": [
+  "5b"
+ ],
+ "hard_negative": false,
+ "expected": {
+  "decision": "HOLD",
+  "doc_type": "invoice",
+  "rule_ids": [
+   "D4.3"
+  ],
+  "autofills": [],
+  "corrections": [],
+  "vendor_request": [],
+  "children": [],
+  "payable": null
+ },
+ "fields": {
+  "document_type": "invoice",
+  "vendor_name": "Sharavati Packaging Industries",
+  "vendor_tax_id": "29SRACM9287U1ZP",
+  "invoice_number": "SPI1339",
+  "invoice_date": "2026-12-15",
+  "due_date": null,
+  "payment_terms": "Net 30",
+  "po_number": "PO-80237",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "SPI-PL12",
+    "description": "Wooden pallet 1200 x 1000 mm",
+    "quantity": 12.0,
+    "unit_price": 1266,
+    "amount": 15192.0
+   },
+   {
+    "item_code": "SPI-ST16",
+    "description": "PP strapping roll 16 mm",
+    "quantity": 50.0,
+    "unit_price": 754,
+    "amount": 37700.0
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 52892.0,
+  "tax_rate": 5.0,
+  "tax_amount": 2644.6,
+  "total": 55536.6,
+  "amount_in_words": "Rupees Fifty-Five Thousand Five Hundred Thirty-Six and Sixty Paise Only",
+  "prices_include_tax": false,
+  "bank": {
+   "account_holder": "Sharavati Packaging Industries",
+   "account_number": "52799275316098",
+   "ifsc": "SBIN0710811",
+   "swift": "SBININBB",
+   "bank_name": "State Bank of India"
+  }
+ },
+ "truth": {
+  "subtotal": 52892.0,
+  "tax_amount": 2644.6,
+  "total": 55536.6,
+  "vendor_id": "V03",
+  "po_id": "PO-80237",
+  "invoice_number": "SPI1339"
+ },
+ "preconditions": [],
+ "damage": {
+  "kind": "handwritten_correction",
+  "field": "total"
+ },
+ "note": "",
+ "extra": {},
+ "original": null
+}

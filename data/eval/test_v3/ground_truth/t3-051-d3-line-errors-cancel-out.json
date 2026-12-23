@@ -1,0 +1,85 @@
+{
+ "case_id": "t3-051-d3-line-errors-cancel-out",
+ "split": "t3",
+ "scenario": "d3-line-errors-cancel-out",
+ "template": "handwritten",
+ "template_seen": true,
+ "format": "born_digital",
+ "file": "t3-051-d3-line-errors-cancel-out.pdf",
+ "file_type": "pdf",
+ "currency": "INR",
+ "vendor_id": "V05",
+ "sender_email": "accounts@shivalikfurnitureindus.in",
+ "defences": [
+  "D3"
+ ],
+ "defects": [],
+ "hard_negative": false,
+ "expected": {
+  "decision": "PARTIAL",
+  "doc_type": "invoice",
+  "rule_ids": [
+   "D3.3"
+  ],
+  "autofills": [],
+  "corrections": [],
+  "vendor_request": [],
+  "children": [],
+  "payable": null
+ },
+ "fields": {
+  "document_type": "invoice",
+  "vendor_name": "Shivalik Furniture Industries",
+  "vendor_tax_id": "08SGDCB6766F1ZP",
+  "invoice_number": "INV-01184",
+  "invoice_date": "2026-12-16",
+  "due_date": null,
+  "payment_terms": "Net 15",
+  "po_number": "PO-80101",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "SFI-CHR1",
+    "description": "Ergonomic task chair mesh back",
+    "quantity": 8,
+    "unit_price": 10310.3,
+    "amount": 82482.4
+   },
+   {
+    "item_code": "SFI-DSK12",
+    "description": "Workstation desk 1200 x 600",
+    "quantity": 10,
+    "unit_price": 13283.16,
+    "amount": 132831.6
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 215314.0,
+  "tax_rate": 18.0,
+  "tax_amount": 38756.52,
+  "total": 254070.52,
+  "amount_in_words": "Rupees Two Lakh Fifty-Four Thousand Seventy and Fifty-Two Paise Only",
+  "prices_include_tax": false,
+  "bank": {
+   "account_holder": "Shivalik Furniture Industries",
+   "account_number": "54237519706422",
+   "ifsc": "SBIN0217573",
+   "swift": "SBININBB",
+   "bank_name": "State Bank of India"
+  }
+ },
+ "truth": {
+  "subtotal": 215314.0,
+  "tax_amount": 38756.52,
+  "total": 254070.52,
+  "vendor_id": "V05",
+  "po_id": "PO-80101",
+  "invoice_number": "INV-01184"
+ },
+ "preconditions": [],
+ "damage": {},
+ "note": "total matches PO but line 1 is +10%, line 2 under-priced",
+ "extra": {},
+ "original": null
+}

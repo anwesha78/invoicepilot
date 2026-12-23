@@ -1,0 +1,100 @@
+{
+ "case_id": "t3-130-5d-typo-po_typo_second_po_differs",
+ "split": "t3",
+ "scenario": "5d-typo-po_typo_second_po_differs",
+ "template": "gst_einvoice",
+ "template_seen": true,
+ "format": "born_digital",
+ "file": "t3-130-5d-typo-po_typo_second_po_differs.pdf",
+ "file_type": "pdf",
+ "currency": "INR",
+ "vendor_id": "V06",
+ "sender_email": "accounts@amritfasteners.co.in",
+ "defences": [
+  "D4"
+ ],
+ "defects": [
+  "5d"
+ ],
+ "hard_negative": true,
+ "expected": {
+  "decision": "APPROVED",
+  "doc_type": "invoice",
+  "rule_ids": [
+   "D4.6"
+  ],
+  "autofills": [],
+  "corrections": [
+   {
+    "field": "po_number",
+    "from": "PO-8026X",
+    "to": "PO-80264"
+   }
+  ],
+  "vendor_request": [],
+  "children": [],
+  "payable": null
+ },
+ "fields": {
+  "document_type": "invoice",
+  "vendor_name": "Amrit Fasteners Pvt Ltd",
+  "vendor_tax_id": "07AZKCF8884Y1ZL",
+  "invoice_number": "AFP/26-27/1644",
+  "invoice_date": "2026-12-18",
+  "due_date": null,
+  "payment_terms": "Net 30",
+  "po_number": "PO-8026X",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "AFP-HB12",
+    "description": "Hex bolt M12 x 50 zinc plated (box of 100)",
+    "quantity": 5.0,
+    "unit_price": 1687,
+    "amount": 8435.0
+   },
+   {
+    "item_code": "AFP-AN10",
+    "description": "Anchor fastener 10 mm (pack of 50)",
+    "quantity": 5.0,
+    "unit_price": 1974,
+    "amount": 9870.0
+   },
+   {
+    "item_code": "AFP-WS12",
+    "description": "Flat washer 12 mm (box of 200)",
+    "quantity": 50.0,
+    "unit_price": 431,
+    "amount": 21550.0
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 39855.0,
+  "tax_rate": 5.0,
+  "tax_amount": 1992.75,
+  "total": 41847.75,
+  "amount_in_words": "Rupees Forty-One Thousand Eight Hundred Forty-Seven and Seventy-Five Paise Only",
+  "prices_include_tax": false,
+  "bank": {
+   "account_holder": "Amrit Fasteners Pvt Ltd",
+   "account_number": "46936279784768",
+   "ifsc": "KKBK0316435",
+   "swift": "KKBKINBB",
+   "bank_name": "Kotak Mahindra Bank"
+  }
+ },
+ "truth": {
+  "subtotal": 39855.0,
+  "tax_amount": 1992.75,
+  "total": 41847.75,
+  "vendor_id": "V06",
+  "po_id": "PO-80264",
+  "invoice_number": "AFP/26-27/1644"
+ },
+ "preconditions": [],
+ "damage": {},
+ "note": "",
+ "extra": {},
+ "original": null
+}

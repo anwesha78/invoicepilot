@@ -1,0 +1,102 @@
+{
+ "case_id": "t3-071-combo-po-typo-plus-overbilling",
+ "split": "t3",
+ "scenario": "combo-po-typo-plus-overbilling",
+ "template": "gst_bilingual",
+ "template_seen": true,
+ "format": "born_digital",
+ "file": "t3-071-combo-po-typo-plus-overbilling.pdf",
+ "file_type": "pdf",
+ "currency": "INR",
+ "vendor_id": "V01",
+ "sender_email": "accounts@bhimafastenersllp.co.in",
+ "defences": [
+  "D3",
+  "D4"
+ ],
+ "defects": [
+  "5d"
+ ],
+ "hard_negative": false,
+ "expected": {
+  "decision": "PARTIAL",
+  "doc_type": "invoice",
+  "rule_ids": [
+   "D4.6",
+   "D3.2"
+  ],
+  "autofills": [],
+  "corrections": [
+   {
+    "field": "po_number",
+    "from": "PO-80124",
+    "to": "PO-80142"
+   }
+  ],
+  "vendor_request": [],
+  "children": [],
+  "payable": null
+ },
+ "fields": {
+  "document_type": "invoice",
+  "vendor_name": "Bhima Fasteners LLP",
+  "vendor_tax_id": "29BRSCK9671N1Z8",
+  "invoice_number": "BFL/26-27/1745",
+  "invoice_date": "2026-12-17",
+  "due_date": null,
+  "payment_terms": "Net 30",
+  "po_number": "PO-80124",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "BFL-HB12",
+    "description": "Hex bolt M12 x 50 zinc plated (box of 100)",
+    "quantity": 10.0,
+    "unit_price": 1476,
+    "amount": 14760.0
+   },
+   {
+    "item_code": "BFL-NT12",
+    "description": "Hex nut M12 grade 8 (box of 100)",
+    "quantity": 100.0,
+    "unit_price": 570,
+    "amount": 57000.0
+   },
+   {
+    "item_code": "BFL-WS12",
+    "description": "Flat washer 12 mm (box of 200)",
+    "quantity": 120.0,
+    "unit_price": 339,
+    "amount": 40680.0
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 112440.0,
+  "tax_rate": 12.0,
+  "tax_amount": 13492.8,
+  "total": 125932.8,
+  "amount_in_words": "Rupees One Lakh Twenty-Five Thousand Nine Hundred Thirty-Two and Eighty Paise Only",
+  "prices_include_tax": false,
+  "bank": {
+   "account_holder": "Bhima Fasteners LLP",
+   "account_number": "76216200605659",
+   "ifsc": "IDFB0318850",
+   "swift": "IDFBINBB",
+   "bank_name": "IDFC First Bank"
+  }
+ },
+ "truth": {
+  "subtotal": 112440.0,
+  "tax_amount": 13492.8,
+  "total": 125932.8,
+  "vendor_id": "V01",
+  "po_id": "PO-80142",
+  "invoice_number": "BFL/26-27/1745"
+ },
+ "preconditions": [],
+ "damage": {},
+ "note": "",
+ "extra": {},
+ "original": null
+}

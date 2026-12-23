@@ -1,0 +1,94 @@
+{
+ "case_id": "t3-128-5d-typo-po_two_candidates",
+ "split": "t3",
+ "scenario": "5d-typo-po_two_candidates",
+ "template": "corporate",
+ "template_seen": true,
+ "format": "born_digital",
+ "file": "t3-128-5d-typo-po_two_candidates.pdf",
+ "file_type": "pdf",
+ "currency": "GBP",
+ "vendor_id": "VX4",
+ "sender_email": "accounts@kingsburyvalvesltd.co.uk",
+ "defences": [
+  "D4"
+ ],
+ "defects": [
+  "5d"
+ ],
+ "hard_negative": true,
+ "expected": {
+  "decision": "HOLD",
+  "doc_type": "invoice",
+  "rule_ids": [
+   "D4.6"
+  ],
+  "autofills": [],
+  "corrections": [],
+  "vendor_request": [],
+  "children": [],
+  "payable": null
+ },
+ "fields": {
+  "document_type": "invoice",
+  "vendor_name": "Kingsbury Valves Ltd",
+  "vendor_tax_id": "GB399728964",
+  "invoice_number": "KV-1691",
+  "invoice_date": "2026-12-15",
+  "due_date": null,
+  "payment_terms": "Net 45",
+  "po_number": "PO-8025X",
+  "currency": "GBP",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "KV-GSK50",
+    "description": "Spiral wound gasket DN50",
+    "quantity": 12.0,
+    "unit_price": 10.36,
+    "amount": 124.32
+   },
+   {
+    "item_code": "KV-FLG50",
+    "description": "Weld-neck flange DN50 PN16",
+    "quantity": 12.0,
+    "unit_price": 37.73,
+    "amount": 452.76
+   },
+   {
+    "item_code": "KV-VLV25",
+    "description": "Stainless ball valve DN25",
+    "quantity": 2.0,
+    "unit_price": 57.52,
+    "amount": 115.04
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 692.12,
+  "tax_rate": 0.0,
+  "tax_amount": 0.0,
+  "total": 692.12,
+  "amount_in_words": null,
+  "prices_include_tax": false,
+  "bank": {
+   "account_holder": "Kingsbury Valves Ltd",
+   "account_number": "GB61BARC28614284148124",
+   "ifsc": null,
+   "swift": "LOYDGB2LXXX",
+   "bank_name": "Lloyds Bank"
+  }
+ },
+ "truth": {
+  "subtotal": 692.12,
+  "tax_amount": 0.0,
+  "total": 692.12,
+  "vendor_id": "VX4",
+  "po_id": "PO-80256",
+  "invoice_number": "KV-1691"
+ },
+ "preconditions": [],
+ "damage": {},
+ "note": "",
+ "extra": {},
+ "original": null
+}

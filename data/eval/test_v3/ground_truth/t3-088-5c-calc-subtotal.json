@@ -1,0 +1,98 @@
+{
+ "case_id": "t3-088-5c-calc-subtotal",
+ "split": "t3",
+ "scenario": "5c-calc-subtotal",
+ "template": "minimal",
+ "template_seen": true,
+ "format": "born_digital",
+ "file": "t3-088-5c-calc-subtotal.pdf",
+ "file_type": "pdf",
+ "currency": "INR",
+ "vendor_id": "V11",
+ "sender_email": "accounts@shivaliksafetyltd.com",
+ "defences": [
+  "D3"
+ ],
+ "defects": [
+  "5c"
+ ],
+ "hard_negative": false,
+ "expected": {
+  "decision": "HOLD",
+  "doc_type": "invoice",
+  "rule_ids": [
+   "D3.7"
+  ],
+  "autofills": [],
+  "corrections": [],
+  "vendor_request": [
+   "corrected_invoice"
+  ],
+  "children": [],
+  "payable": null
+ },
+ "fields": {
+  "document_type": "invoice",
+  "vendor_name": "Shivalik Safety Ltd",
+  "vendor_tax_id": "23SPRCD9940X1ZZ",
+  "invoice_number": "1629",
+  "invoice_date": "2026-12-18",
+  "due_date": null,
+  "payment_terms": "2/10 Net 30",
+  "po_number": "PO-80174",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "SSL-SHS3",
+    "description": "Safety shoes S3 steel toe",
+    "quantity": 25.0,
+    "unit_price": 1120,
+    "amount": 28000.0
+   },
+   {
+    "item_code": "SSL-EARP",
+    "description": "Ear plugs corded (box of 100)",
+    "quantity": 20.0,
+    "unit_price": 1379,
+    "amount": 27580.0
+   },
+   {
+    "item_code": "SSL-GLV5",
+    "description": "Cut-resistant gloves level 5 (pair)",
+    "quantity": 120.0,
+    "unit_price": 315,
+    "amount": 37800.0
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 94380.0,
+  "tax_rate": 5.0,
+  "tax_amount": 4669.0,
+  "total": 99049.0,
+  "amount_in_words": null,
+  "prices_include_tax": false,
+  "bank": {
+   "account_holder": "Shivalik Safety Ltd",
+   "account_number": "66076251325984",
+   "ifsc": "CNRB0608251",
+   "swift": "CNRBINBB",
+   "bank_name": "Canara Bank"
+  }
+ },
+ "truth": {
+  "subtotal": 93380.0,
+  "tax_amount": 4669.0,
+  "total": 98049.0,
+  "vendor_id": "V11",
+  "po_id": "PO-80174",
+  "invoice_number": "1629"
+ },
+ "preconditions": [],
+ "damage": {},
+ "note": "",
+ "extra": {
+  "arithmetic_error": "genuine"
+ },
+ "original": null
+}

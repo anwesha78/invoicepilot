@@ -1,0 +1,89 @@
+{
+ "case_id": "t3-100-5e-invalid-gstin",
+ "split": "t3",
+ "scenario": "5e-invalid-gstin",
+ "template": "corporate",
+ "template_seen": true,
+ "format": "png",
+ "file": "t3-100-5e-invalid-gstin.png",
+ "file_type": "png",
+ "currency": "INR",
+ "vendor_id": "V08",
+ "sender_email": "accounts@narmadautilitiestrader.in",
+ "defences": [
+  "D2"
+ ],
+ "defects": [
+  "5e"
+ ],
+ "hard_negative": false,
+ "expected": {
+  "decision": "HOLD",
+  "doc_type": "invoice",
+  "rule_ids": [
+   "D0.5"
+  ],
+  "autofills": [],
+  "corrections": [],
+  "vendor_request": [
+   "vendor_tax_id"
+  ],
+  "children": [],
+  "payable": null
+ },
+ "fields": {
+  "document_type": "invoice",
+  "vendor_name": "Narmada Utilities Traders",
+  "vendor_tax_id": "06NFSCF9439F1Z0",
+  "invoice_number": "INV-01166",
+  "invoice_date": "2026-12-20",
+  "due_date": null,
+  "payment_terms": "Net 45",
+  "po_number": "PO-80193",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "NUT-WTR",
+    "description": "Treated water supply (per kL)",
+    "quantity": 100.0,
+    "unit_price": 65.29,
+    "amount": 6529.0
+   },
+   {
+    "item_code": "NUT-PWR",
+    "description": "Electricity supply - HT connection (per kWh)",
+    "quantity": 100.0,
+    "unit_price": 10.55,
+    "amount": 1055.0
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 7584.0,
+  "tax_rate": 18.0,
+  "tax_amount": 1365.12,
+  "total": 8949.12,
+  "amount_in_words": "Rupees Eight Thousand Nine Hundred Forty-Nine and Twelve Paise Only",
+  "prices_include_tax": false,
+  "bank": {
+   "account_holder": "Narmada Utilities Traders",
+   "account_number": "76047796744341",
+   "ifsc": "IDFB0128857",
+   "swift": "IDFBINBB",
+   "bank_name": "IDFC First Bank"
+  }
+ },
+ "truth": {
+  "subtotal": 7584.0,
+  "tax_amount": 1365.12,
+  "total": 8949.12,
+  "vendor_id": "V08",
+  "po_id": "PO-80193",
+  "invoice_number": "INV-01166"
+ },
+ "preconditions": [],
+ "damage": {},
+ "note": "",
+ "extra": {},
+ "original": null
+}

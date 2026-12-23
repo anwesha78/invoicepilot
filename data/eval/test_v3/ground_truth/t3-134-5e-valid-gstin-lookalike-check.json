@@ -1,0 +1,99 @@
+{
+ "case_id": "t3-134-5e-valid-gstin-lookalike-check",
+ "split": "t3",
+ "scenario": "5e-valid-gstin-lookalike-check",
+ "template": "gst_einvoice",
+ "template_seen": true,
+ "format": "png",
+ "file": "t3-134-5e-valid-gstin-lookalike-check.png",
+ "file_type": "png",
+ "currency": "INR",
+ "vendor_id": "V17",
+ "sender_email": "accounts@malabarlabinstrumentsi.in",
+ "defences": [
+  "D2"
+ ],
+ "defects": [
+  "5e"
+ ],
+ "hard_negative": true,
+ "expected": {
+  "decision": "APPROVED",
+  "doc_type": "invoice",
+  "rule_ids": [],
+  "autofills": [],
+  "corrections": [],
+  "vendor_request": [],
+  "children": [],
+  "payable": null
+ },
+ "fields": {
+  "document_type": "invoice",
+  "vendor_name": "Malabar Lab Instruments Industries",
+  "vendor_tax_id": "29MULCH8762J1ZB",
+  "invoice_number": "1288",
+  "invoice_date": "2026-12-17",
+  "due_date": null,
+  "payment_terms": "Net 15",
+  "po_number": "PO-80277",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "MLI-BKR5",
+    "description": "Borosilicate beaker set (5 pcs)",
+    "quantity": 20.0,
+    "unit_price": 1502,
+    "amount": 30040.0
+   },
+   {
+    "item_code": "MLI-BAL220",
+    "description": "Analytical balance 220 g / 0.1 mg",
+    "quantity": 4.0,
+    "unit_price": 97320,
+    "amount": 389280.0
+   },
+   {
+    "item_code": "MLI-PHM1",
+    "description": "Benchtop pH meter with probe",
+    "quantity": 8.0,
+    "unit_price": 17990,
+    "amount": 143920.0
+   },
+   {
+    "item_code": "MLI-PIP3",
+    "description": "Micropipette set (3 pcs)",
+    "quantity": 12.0,
+    "unit_price": 12213,
+    "amount": 146556.0
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 709796.0,
+  "tax_rate": 18.0,
+  "tax_amount": 127763.28,
+  "total": 837559.28,
+  "amount_in_words": "Rupees Eight Lakh Thirty-Seven Thousand Five Hundred Fifty-Nine and Twenty-Eight Paise Only",
+  "prices_include_tax": false,
+  "bank": {
+   "account_holder": "Malabar Lab Instruments Industries",
+   "account_number": "70966814197720",
+   "ifsc": "KKBK0792339",
+   "swift": "KKBKINBB",
+   "bank_name": "Kotak Mahindra Bank"
+  }
+ },
+ "truth": {
+  "subtotal": 709796.0,
+  "tax_amount": 127763.28,
+  "total": 837559.28,
+  "vendor_id": "V17",
+  "po_id": "PO-80277",
+  "invoice_number": "1288"
+ },
+ "preconditions": [],
+ "damage": {},
+ "note": "",
+ "extra": {},
+ "original": null
+}

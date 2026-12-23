@@ -326,6 +326,19 @@ def bad_gstin(g: str) -> str:
     return g[:14] + next(ch for ch in alt if ch != good and ch != gstin_checksum(g[:14]))
 
 
+# OCR look-alikes of a GSTIN check character (digits and letters both occur in the check position)
+LOOKALIKE_CHECK = {"0": "O", "O": "0", "D": "0", "Q": "0", "1": "I", "I": "1", "L": "1", "5": "S", "S": "5", "8": "B", "B": "8",
+                   "2": "Z", "Z": "2", "6": "G", "G": "6", "U": "V", "V": "U"}
+
+
+def lookalike_bad_gstin(g: str) -> str:
+    """Invalid GSTIN whose wrong check character is an OCR look-alike of the right one (e.g. right 'D', printed '0'): a reader that
+    misreads it back, or a look-alike repair, lands on the valid master GSTIN (test-v2 error analysis, t2-100)."""
+    bad = LOOKALIKE_CHECK[g[14]]
+    assert bad != g[14] and gstin_checksum(g[:14]) != bad
+    return g[:14] + bad
+
+
 def bad_iban(i: str) -> str:
     digits = list(i)
     digits[-1] = str((int(digits[-1]) + 3) % 10)

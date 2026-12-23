@@ -1,0 +1,92 @@
+{
+ "case_id": "t3-046-d3-unit-price-raised",
+ "split": "t3",
+ "scenario": "d3-unit-price-raised",
+ "template": "gst_einvoice",
+ "template_seen": true,
+ "format": "born_digital",
+ "file": "t3-046-d3-unit-price-raised.pdf",
+ "file_type": "pdf",
+ "currency": "INR",
+ "vendor_id": "V03",
+ "sender_email": "accounts@sharavatipackagingindu.co.in",
+ "defences": [
+  "D3"
+ ],
+ "defects": [],
+ "hard_negative": false,
+ "expected": {
+  "decision": "PARTIAL",
+  "doc_type": "invoice",
+  "rule_ids": [
+   "D3.3"
+  ],
+  "autofills": [],
+  "corrections": [],
+  "vendor_request": [],
+  "children": [],
+  "payable": 138731.25
+ },
+ "fields": {
+  "document_type": "invoice",
+  "vendor_name": "Sharavati Packaging Industries",
+  "vendor_tax_id": "29SRACM9287U1ZP",
+  "invoice_number": "INV-01324",
+  "invoice_date": "2026-12-17",
+  "due_date": null,
+  "payment_terms": "Net 30",
+  "po_number": "PO-80093",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "SPI-SW50",
+    "description": "Stretch wrap film 500 mm roll",
+    "quantity": 40,
+    "unit_price": 917,
+    "amount": 36680
+   },
+   {
+    "item_code": "SPI-CB5P",
+    "description": "Corrugated box 5-ply 18x12x12 in",
+    "quantity": 500,
+    "unit_price": 43.3,
+    "amount": 21650.0
+   },
+   {
+    "item_code": "SPI-ST16",
+    "description": "PP strapping roll 16 mm",
+    "quantity": 100,
+    "unit_price": 754,
+    "amount": 75400
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 133730.0,
+  "tax_rate": 5.0,
+  "tax_amount": 6686.5,
+  "total": 140416.5,
+  "amount_in_words": "Rupees One Lakh Forty Thousand Four Hundred Sixteen and Fifty Paise Only",
+  "prices_include_tax": false,
+  "bank": {
+   "account_holder": "Sharavati Packaging Industries",
+   "account_number": "52799275316098",
+   "ifsc": "SBIN0710811",
+   "swift": "SBININBB",
+   "bank_name": "State Bank of India"
+  }
+ },
+ "truth": {
+  "subtotal": 133730.0,
+  "tax_amount": 6686.5,
+  "total": 140416.5,
+  "vendor_id": "V03",
+  "po_id": "PO-80093",
+  "invoice_number": "INV-01324"
+ },
+ "preconditions": [],
+ "damage": {},
+ "note": "",
+ "extra": {},
+ "original": null
+}

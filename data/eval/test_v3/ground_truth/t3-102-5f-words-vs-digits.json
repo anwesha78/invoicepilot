@@ -1,0 +1,96 @@
+{
+ "case_id": "t3-102-5f-words-vs-digits",
+ "split": "t3",
+ "scenario": "5f-words-vs-digits",
+ "template": "gst_tax",
+ "template_seen": true,
+ "format": "scan300",
+ "file": "t3-102-5f-words-vs-digits.pdf",
+ "file_type": "pdf",
+ "currency": "INR",
+ "vendor_id": "V05",
+ "sender_email": "accounts@shivalikfurnitureindus.in",
+ "defences": [
+  "D4"
+ ],
+ "defects": [
+  "5f"
+ ],
+ "hard_negative": false,
+ "expected": {
+  "decision": "HOLD",
+  "doc_type": "invoice",
+  "rule_ids": [
+   "D0.6"
+  ],
+  "autofills": [],
+  "corrections": [],
+  "vendor_request": [
+   "corrected_invoice"
+  ],
+  "children": [],
+  "payable": null
+ },
+ "fields": {
+  "document_type": "invoice",
+  "vendor_name": "Shivalik Furniture Industries",
+  "vendor_tax_id": "08SGDCB6766F1ZP",
+  "invoice_number": "SFI-1195",
+  "invoice_date": "2026-12-17",
+  "due_date": null,
+  "payment_terms": "Net 15",
+  "po_number": "PO-80197",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "SFI-DSK12",
+    "description": "Workstation desk 1200 x 600",
+    "quantity": 10.0,
+    "unit_price": 14033,
+    "amount": 140330.0
+   },
+   {
+    "item_code": "SFI-CAB3",
+    "description": "Steel filing cabinet 3-drawer",
+    "quantity": 10.0,
+    "unit_price": 11101,
+    "amount": 111010.0
+   },
+   {
+    "item_code": "SFI-CHR1",
+    "description": "Ergonomic task chair mesh back",
+    "quantity": 20.0,
+    "unit_price": 9373,
+    "amount": 187460.0
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 438800.0,
+  "tax_rate": 18.0,
+  "tax_amount": 78984.0,
+  "total": 517784.0,
+  "amount_in_words": "Rupees Fifty-One Lakh Seventy-Seven Thousand Eight Hundred Forty Only",
+  "prices_include_tax": false,
+  "bank": {
+   "account_holder": "Shivalik Furniture Industries",
+   "account_number": "54237519706422",
+   "ifsc": "SBIN0217573",
+   "swift": "SBININBB",
+   "bank_name": "State Bank of India"
+  }
+ },
+ "truth": {
+  "subtotal": 438800.0,
+  "tax_amount": 78984.0,
+  "total": 517784.0,
+  "vendor_id": "V05",
+  "po_id": "PO-80197",
+  "invoice_number": "SFI-1195"
+ },
+ "preconditions": [],
+ "damage": {},
+ "note": "",
+ "extra": {},
+ "original": null
+}

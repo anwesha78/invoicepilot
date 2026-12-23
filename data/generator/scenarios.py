@@ -7,7 +7,8 @@ from __future__ import annotations
 
 from datetime import date, timedelta
 
-from cases import (Gen, attach_einvoice, bad_gstin, bad_iban, d, finalize, foreign_iban, lookalike_domain, lookalike_id)
+from cases import (LOOKALIKE_CHECK, Gen, attach_einvoice, bad_gstin, bad_iban, d, finalize, foreign_iban, lookalike_bad_gstin, lookalike_domain,
+                   lookalike_id)
 from templates import amount_words
 
 SCAN_FMTS = ["scan300", "scan150", "photo", "rot90", "rot180", "jpg", "png"]
@@ -494,8 +495,13 @@ def combined(g: Gen, counts: dict, render):
 # ============================================================ DEFECTS 5a-5m
 # Extra kinds added after the test-v1 error analysis (2026-12-23). They are reachable only through an explicit `pick` list, so the
 # cyclic order used to build dev v1 and test v1 is unchanged.
-EXTRA_5B = [("handwritten_note", None, "APPROVED", []), ("stain", "line_description", "APPROVED", [])]
+EXTRA_5B = [("handwritten_note", None, "APPROVED", []), ("stain", "line_description", "APPROVED", []),
+            # added after the test-v2 error analysis (2026-12-24): a crop that removes every printed amount, and a margin-only crop
+            ("crop_amounts", None, "HOLD", ["D4.3"]), ("crop_margin", None, "APPROVED", [])]
 EXTRA_5D = ["po_typo_second_po_differs"]
+# 5e kinds reachable only through `pick` (test-v2 error analysis): an invalid GSTIN whose wrong check character is an OCR look-alike of
+# the right one (must be held, never corrected), and its pass-case, a valid GSTIN whose check character is look-alike-prone.
+EXTRA_5E = ["gstin_lookalike", "gstin_lookalike_valid"]
 
 
 def defects(g: Gen, counts: dict, render, pick: dict | None = None):
@@ -633,8 +639,17 @@ def defects(g: Gen, counts: dict, render, pick: dict | None = None):
         g.add(f"5d-typo-{kind}", s, "born_digital" if i % 2 == 0 else "scan300", decision=dec, defects=["5d"], defences=["D4"], rules=rules,
               corrections=corr, hard_negative=kind in ("po_two_candidates", "po_typo_second_po_differs"))
     # 5e invalid check digits
-    for i in range(counts.get("5e", 0)):
-        if i % 2 == 0:
+    seq5e = list(pick["5e"]) if "5e" in pick else [("gstin", "iban")[i % 2] for i in range(counts.get("5e", 0))]
+    for i, kind5e in enumerate(seq5e):
+        if kind5e in EXTRA_5E:
+            tpl, v, po = base(cur="INR", cond=lambda x: x["tax_id"][14] in LOOKALIKE_CHECK)
+            bad = kind5e == "gstin_lookalike"
+            s = g.spec(v, tpl, po, printed_tax_id=lookalike_bad_gstin(v["tax_id"])) if bad else g.spec(v, tpl, po)
+            g.add("5e-invalid-gstin-lookalike" if bad else "5e-valid-gstin-lookalike-check", s, "scan300" if i % 2 == 0 else "png",
+                  decision="HOLD" if bad else "APPROVED", defects=["5e"], defences=["D2"], rules=["D0.5"] if bad else [],
+                  vendor_request=["vendor_tax_id"] if bad else [], hard_negative=not bad)
+            continue
+        if kind5e == "gstin":
             tpl, v, po = base(cur="INR")
             s = g.spec(v, tpl, po, printed_tax_id=bad_gstin(v["tax_id"]))
             what = "gstin"

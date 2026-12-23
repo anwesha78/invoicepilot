@@ -1,0 +1,91 @@
+{
+ "case_id": "t3-021-d1-renumber-new",
+ "split": "t3",
+ "scenario": "d1-renumber-new",
+ "template": "gst_tax",
+ "template_seen": true,
+ "format": "png",
+ "file": "t3-021-d1-renumber-new.png",
+ "file_type": "png",
+ "currency": "INR",
+ "vendor_id": "V05",
+ "sender_email": "accounts@shivalikfurnitureindus.in",
+ "defences": [
+  "D1"
+ ],
+ "defects": [],
+ "hard_negative": false,
+ "expected": {
+  "decision": "REJECTED",
+  "doc_type": "invoice",
+  "rule_ids": [
+   "D1.4"
+  ],
+  "autofills": [],
+  "corrections": [],
+  "vendor_request": [],
+  "children": [],
+  "payable": null
+ },
+ "fields": {
+  "document_type": "invoice",
+  "vendor_name": "Shivalik Furniture Industries",
+  "vendor_tax_id": "08SGDCB6766F1ZP",
+  "invoice_number": "1178",
+  "invoice_date": "2026-12-20",
+  "due_date": null,
+  "payment_terms": "Net 15",
+  "po_number": "PO-80044",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "SFI-CHR1",
+    "description": "Ergonomic task chair mesh back",
+    "quantity": 20.0,
+    "unit_price": 9373,
+    "amount": 187460.0
+   },
+   {
+    "item_code": "SFI-DSK12",
+    "description": "Workstation desk 1200 x 600",
+    "quantity": 25.0,
+    "unit_price": 14033,
+    "amount": 350825.0
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 538285.0,
+  "tax_rate": 18.0,
+  "tax_amount": 96891.3,
+  "total": 635176.3,
+  "amount_in_words": "Rupees Six Lakh Thirty-Five Thousand One Hundred Seventy-Six and Thirty Paise Only",
+  "prices_include_tax": false,
+  "bank": {
+   "account_holder": "Shivalik Furniture Industries",
+   "account_number": "54237519706422",
+   "ifsc": "SBIN0217573",
+   "swift": "SBININBB",
+   "bank_name": "State Bank of India"
+  }
+ },
+ "truth": {
+  "subtotal": 538285.0,
+  "tax_amount": 96891.3,
+  "total": 635176.3,
+  "vendor_id": "V05",
+  "po_id": "PO-80044",
+  "invoice_number": "1178"
+ },
+ "preconditions": [],
+ "damage": {},
+ "note": "",
+ "extra": {},
+ "original": {
+  "invoice_no": "SFI1176",
+  "payment_ref": "UTR202649371642",
+  "paid_date": "2026-12-12",
+  "amount": 635176.3,
+  "vendor_id": "V05"
+ }
+}

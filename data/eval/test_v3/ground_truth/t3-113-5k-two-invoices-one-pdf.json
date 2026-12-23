@@ -1,0 +1,184 @@
+{
+ "case_id": "t3-113-5k-two-invoices-one-pdf",
+ "split": "t3",
+ "scenario": "5k-two-invoices-one-pdf",
+ "template": "minimal",
+ "template_seen": true,
+ "format": "two_in_one",
+ "file": "t3-113-5k-two-invoices-one-pdf.pdf",
+ "file_type": "pdf",
+ "currency": "INR",
+ "vendor_id": "V07",
+ "sender_email": "accounts@gangaelectricalsllp.com",
+ "defences": [],
+ "defects": [
+  "5k"
+ ],
+ "hard_negative": false,
+ "expected": {
+  "decision": "SPLIT",
+  "doc_type": "invoice",
+  "rule_ids": [
+   "D0.3"
+  ],
+  "autofills": [],
+  "corrections": [],
+  "vendor_request": [],
+  "children": [
+   {
+    "invoice_number": "GEL1118",
+    "decision": "APPROVED",
+    "vendor_id": "V07",
+    "total": 67094.8
+   },
+   {
+    "invoice_number": "RBD1747",
+    "decision": "PARTIAL",
+    "vendor_id": "VF2",
+    "total": 50460.0
+   }
+  ],
+  "payable": null
+ },
+ "fields": {
+  "document_type": "invoice",
+  "vendor_name": "Ganga Electricals LLP",
+  "vendor_tax_id": "27GVBCH1198D1ZE",
+  "invoice_number": "GEL1118",
+  "invoice_date": "2026-12-18",
+  "due_date": null,
+  "payment_terms": "2/10 Net 30",
+  "po_number": "PO-80221",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "GEL-MCB32",
+    "description": "MCB 32A 3-pole C-curve",
+    "quantity": 20.0,
+    "unit_price": 2215,
+    "amount": 44300.0
+   },
+   {
+    "item_code": "GEL-CBL4",
+    "description": "Armoured cable 4 sq mm 4-core (per m)",
+    "quantity": 40.0,
+    "unit_price": 314,
+    "amount": 12560.0
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 56860.0,
+  "tax_rate": 18.0,
+  "tax_amount": 10234.8,
+  "total": 67094.8,
+  "amount_in_words": null,
+  "prices_include_tax": false,
+  "bank": {
+   "account_holder": "Ganga Electricals LLP",
+   "account_number": "9904988660448",
+   "ifsc": "YESB0993236",
+   "swift": "YESBINBB",
+   "bank_name": "Yes Bank"
+  }
+ },
+ "truth": {
+  "subtotal": 56860.0,
+  "tax_amount": 10234.8,
+  "total": 67094.8,
+  "vendor_id": "V07",
+  "po_id": "PO-80221",
+  "invoice_number": "GEL1118"
+ },
+ "preconditions": [],
+ "damage": {},
+ "note": "",
+ "extra": {},
+ "original": null,
+ "children_fields": [
+  {
+   "document_type": "invoice",
+   "vendor_name": "Ganga Electricals LLP",
+   "vendor_tax_id": "27GVBCH1198D1ZE",
+   "invoice_number": "GEL1118",
+   "invoice_date": "2026-12-18",
+   "due_date": null,
+   "payment_terms": "2/10 Net 30",
+   "po_number": "PO-80221",
+   "currency": "INR",
+   "billing_period": null,
+   "line_items": [
+    {
+     "item_code": "GEL-MCB32",
+     "description": "MCB 32A 3-pole C-curve",
+     "quantity": 20.0,
+     "unit_price": 2215,
+     "amount": 44300.0
+    },
+    {
+     "item_code": "GEL-CBL4",
+     "description": "Armoured cable 4 sq mm 4-core (per m)",
+     "quantity": 40.0,
+     "unit_price": 314,
+     "amount": 12560.0
+    }
+   ],
+   "extra_charges": [],
+   "subtotal": 56860.0,
+   "tax_rate": 18.0,
+   "tax_amount": 10234.8,
+   "total": 67094.8,
+   "amount_in_words": null,
+   "prices_include_tax": false,
+   "bank": {
+    "account_holder": "Ganga Electricals LLP",
+    "account_number": "9904988660448",
+    "ifsc": "YESB0993236",
+    "swift": "YESBINBB",
+    "bank_name": "Yes Bank"
+   }
+  },
+  {
+   "document_type": "invoice",
+   "vendor_name": "Rohit Bhandari Design Studio",
+   "vendor_tax_id": "27RKSCR7743E1ZT",
+   "invoice_number": "RBD1747",
+   "invoice_date": "2026-12-16",
+   "due_date": null,
+   "payment_terms": "Net 45",
+   "po_number": "PO-80222",
+   "currency": "INR",
+   "billing_period": null,
+   "line_items": [
+    {
+     "item_code": "RBD-BKUP",
+     "description": "Managed backup per TB-month",
+     "quantity": 5.0,
+     "unit_price": 2242,
+     "amount": 11210.0
+    },
+    {
+     "item_code": "RBD-LAPR",
+     "description": "Laptop refurbishment service",
+     "quantity": 10.0,
+     "unit_price": 3925,
+     "amount": 39250.0
+    }
+   ],
+   "extra_charges": [],
+   "subtotal": 50460.0,
+   "tax_rate": 0.0,
+   "tax_amount": 0.0,
+   "total": 50460.0,
+   "amount_in_words": null,
+   "prices_include_tax": false,
+   "bank": {
+    "account_holder": "Rohit Bhandari Design Studio",
+    "account_number": "58310213319533",
+    "ifsc": "HDFC0622423",
+    "swift": "HDFCINBB",
+    "bank_name": "HDFC Bank"
+   }
+  }
+ ]
+}

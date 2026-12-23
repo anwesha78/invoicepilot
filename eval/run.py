@@ -23,9 +23,11 @@ sys.path.insert(0, str(ROOT))
 from app import config, llm, pipeline  # noqa: E402
 from app.db import init_db, snapshot_copy  # noqa: E402
 
-SPLITS = {"dev": config.EVAL_DIR / "dev", "test": config.EVAL_DIR / "test_frozen", "test_v2": config.EVAL_DIR / "test_v2", "demo": config.DEMO_DIR}
+SPLITS = {"dev": config.EVAL_DIR / "dev", "test": config.EVAL_DIR / "test_frozen", "test_v2": config.EVAL_DIR / "test_v2",
+          "test_v3": config.EVAL_DIR / "test_v3", "demo": config.DEMO_DIR}
 # test v2 stays locked until every fix is done and verified on dev (owner's instruction, 2026-12-23); unlock with the flag below
 V2_UNLOCK_FLAG = "--run-test-v2-once"
+V3_UNLOCK_FLAG = "--run-test-v3-once"     # test v3: pre-registered final evaluation, locked until the v2 fixes pass on dev
 TODAY = date(2026, 12, 21)        # the dataset's fixed "today"
 
 
@@ -90,6 +92,7 @@ def main(argv=None):
     ap.add_argument("--split", default="dev", choices=list(SPLITS))
     ap.add_argument("--only", default="")
     ap.add_argument(V2_UNLOCK_FLAG, action="store_true", dest="v2_unlock")
+    ap.add_argument(V3_UNLOCK_FLAG, action="store_true", dest="v3_unlock")
     ap.add_argument("--jobs", type=int, default=2)
     ap.add_argument("--text-model")
     ap.add_argument("--vision-model")
@@ -105,6 +108,10 @@ def main(argv=None):
     work.mkdir(parents=True, exist_ok=True)
     if a.split == "test_v2" and not a.v2_unlock:
         sys.exit(f"test v2 is locked until all fixes are verified on dev; pass {V2_UNLOCK_FLAG} to run it.")
+    if a.split == "test_v3" and not a.v3_unlock:
+        sys.exit(f"test v3 (the pre-registered final evaluation) is locked until the fixes pass on dev; pass {V3_UNLOCK_FLAG} to run it.")
+    if a.split in ("test_v2", "test_v3") and any(outdir.glob("*.json")) and not a.skip_done:
+        sys.exit(f"{a.split} has already been run once; only --skip-done (finish cases deferred for quota) is allowed.")
     clean = work / f"clean-{a.split}.db"
     extra = base / "master_extra"
     init_db(clean, extra_dirs=[extra] if extra.exists() else None)

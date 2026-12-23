@@ -1,0 +1,184 @@
+{
+ "case_id": "t3-112-5k-two-invoices-one-pdf",
+ "split": "t3",
+ "scenario": "5k-two-invoices-one-pdf",
+ "template": "utility",
+ "template_seen": true,
+ "format": "two_in_one",
+ "file": "t3-112-5k-two-invoices-one-pdf.pdf",
+ "file_type": "pdf",
+ "currency": "USD",
+ "vendor_id": "VX3",
+ "sender_email": "accounts@copperhillanalyticsinc.com",
+ "defences": [],
+ "defects": [
+  "5k"
+ ],
+ "hard_negative": false,
+ "expected": {
+  "decision": "SPLIT",
+  "doc_type": "invoice",
+  "rule_ids": [
+   "D0.3"
+  ],
+  "autofills": [],
+  "corrections": [],
+  "vendor_request": [],
+  "children": [
+   {
+    "invoice_number": "CH-1274",
+    "decision": "APPROVED",
+    "vendor_id": "VX3",
+    "total": 13471.97
+   },
+   {
+    "invoice_number": "SH1303",
+    "decision": "APPROVED",
+    "vendor_id": "VX6",
+    "total": 95728.78
+   }
+  ],
+  "payable": null
+ },
+ "fields": {
+  "document_type": "invoice",
+  "vendor_name": "Copper Hill Analytics Inc.",
+  "vendor_tax_id": "19-9847093",
+  "invoice_number": "CH-1274",
+  "invoice_date": "2026-12-16",
+  "due_date": null,
+  "payment_terms": "Net 30",
+  "po_number": "PO-80218",
+  "currency": "USD",
+  "billing_period": "Nov 2026",
+  "line_items": [
+   {
+    "item_code": "CH-DSHM",
+    "description": "Analytics dashboard subscription - monthly",
+    "quantity": 2.0,
+    "unit_price": 4081.92,
+    "amount": 8163.84
+   },
+   {
+    "item_code": "CH-CONH",
+    "description": "Data consulting (per hour)",
+    "quantity": 20.0,
+    "unit_price": 214.07,
+    "amount": 4281.4
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 12445.24,
+  "tax_rate": 8.25,
+  "tax_amount": 1026.73,
+  "total": 13471.97,
+  "amount_in_words": null,
+  "prices_include_tax": false,
+  "bank": {
+   "account_holder": "Copper Hill Analytics Inc.",
+   "account_number": "292531804604",
+   "ifsc": null,
+   "swift": "CHASUS33XXX",
+   "bank_name": "JPMorgan Chase Bank"
+  }
+ },
+ "truth": {
+  "subtotal": 12445.24,
+  "tax_amount": 1026.73,
+  "total": 13471.97,
+  "vendor_id": "VX3",
+  "po_id": "PO-80218",
+  "invoice_number": "CH-1274"
+ },
+ "preconditions": [],
+ "damage": {},
+ "note": "",
+ "extra": {},
+ "original": null,
+ "children_fields": [
+  {
+   "document_type": "invoice",
+   "vendor_name": "Copper Hill Analytics Inc.",
+   "vendor_tax_id": "19-9847093",
+   "invoice_number": "CH-1274",
+   "invoice_date": "2026-12-16",
+   "due_date": null,
+   "payment_terms": "Net 30",
+   "po_number": "PO-80218",
+   "currency": "USD",
+   "billing_period": "Nov 2026",
+   "line_items": [
+    {
+     "item_code": "CH-DSHM",
+     "description": "Analytics dashboard subscription - monthly",
+     "quantity": 2.0,
+     "unit_price": 4081.92,
+     "amount": 8163.84
+    },
+    {
+     "item_code": "CH-CONH",
+     "description": "Data consulting (per hour)",
+     "quantity": 20.0,
+     "unit_price": 214.07,
+     "amount": 4281.4
+    }
+   ],
+   "extra_charges": [],
+   "subtotal": 12445.24,
+   "tax_rate": 8.25,
+   "tax_amount": 1026.73,
+   "total": 13471.97,
+   "amount_in_words": null,
+   "prices_include_tax": false,
+   "bank": {
+    "account_holder": "Copper Hill Analytics Inc.",
+    "account_number": "292531804604",
+    "ifsc": null,
+    "swift": "CHASUS33XXX",
+    "bank_name": "JPMorgan Chase Bank"
+   }
+  },
+  {
+   "document_type": "invoice",
+   "vendor_name": "Stone Harbor Analytics Inc.",
+   "vendor_tax_id": "70-9276316",
+   "invoice_number": "SH1303",
+   "invoice_date": "2026-12-18",
+   "due_date": null,
+   "payment_terms": "Net 30",
+   "po_number": "PO-80220",
+   "currency": "USD",
+   "billing_period": null,
+   "line_items": [
+    {
+     "item_code": "SH-CONH",
+     "description": "Data consulting (per hour)",
+     "quantity": 25.0,
+     "unit_price": 178.97,
+     "amount": 4474.25
+    },
+    {
+     "item_code": "SH-DSHM",
+     "description": "Analytics dashboard subscription - monthly",
+     "quantity": 20.0,
+     "unit_price": 4197.94,
+     "amount": 83958.8
+    }
+   ],
+   "extra_charges": [],
+   "subtotal": 88433.05,
+   "tax_rate": 8.25,
+   "tax_amount": 7295.73,
+   "total": 95728.78,
+   "amount_in_words": null,
+   "prices_include_tax": false,
+   "bank": {
+    "account_holder": "Stone Harbor Analytics Inc.",
+    "account_number": "882393652861",
+    "ifsc": null,
+    "swift": "CHASUS33XXX",
+    "bank_name": "JPMorgan Chase Bank"
+   }
+  }
+ ]
+}

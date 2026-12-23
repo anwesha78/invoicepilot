@@ -1,0 +1,108 @@
+{
+ "case_id": "t3-082-5b-stain-total",
+ "split": "t3",
+ "scenario": "5b-stain-total",
+ "template": "gst_einvoice",
+ "template_seen": true,
+ "format": "scan300",
+ "file": "t3-082-5b-stain-total.pdf",
+ "file_type": "pdf",
+ "currency": "INR",
+ "vendor_id": "V12",
+ "sender_email": "accounts@sahyadripackaging.in",
+ "defences": [
+  "D4"
+ ],
+ "defects": [
+  "5b"
+ ],
+ "hard_negative": false,
+ "expected": {
+  "decision": "APPROVED",
+  "doc_type": "invoice",
+  "rule_ids": [
+   "D4.5"
+  ],
+  "autofills": [
+   {
+    "field": "total",
+    "source": "computed"
+   }
+  ],
+  "corrections": [],
+  "vendor_request": [],
+  "children": [],
+  "payable": null
+ },
+ "fields": {
+  "document_type": "invoice",
+  "vendor_name": "Sahyadri Packaging Pvt Ltd",
+  "vendor_tax_id": "33SYZCH9586H1ZR",
+  "invoice_number": "1618",
+  "invoice_date": "2026-12-18",
+  "due_date": null,
+  "payment_terms": "Net 30",
+  "po_number": "PO-80164",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "SPP-SW50",
+    "description": "Stretch wrap film 500 mm roll",
+    "quantity": 120.0,
+    "unit_price": 802,
+    "amount": 96240.0
+   },
+   {
+    "item_code": "SPP-CB5P",
+    "description": "Corrugated box 5-ply 18x12x12 in",
+    "quantity": 500.0,
+    "unit_price": 52.99,
+    "amount": 26495.0
+   },
+   {
+    "item_code": "SPP-PL12",
+    "description": "Wooden pallet 1200 x 1000 mm",
+    "quantity": 25.0,
+    "unit_price": 1223,
+    "amount": 30575.0
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 153310.0,
+  "tax_rate": 18.0,
+  "tax_amount": 27595.8,
+  "total": 180905.8,
+  "amount_in_words": "Rupees One Lakh Eighty Thousand Nine Hundred Five and Eighty Paise Only",
+  "prices_include_tax": false,
+  "bank": {
+   "account_holder": "Sahyadri Packaging Pvt Ltd",
+   "account_number": "91701255263228",
+   "ifsc": "YESB0610633",
+   "swift": "YESBINBB",
+   "bank_name": "Yes Bank"
+  }
+ },
+ "truth": {
+  "subtotal": 153310.0,
+  "tax_amount": 27595.8,
+  "total": 180905.8,
+  "vendor_id": "V12",
+  "po_id": "PO-80164",
+  "invoice_number": "1618"
+ },
+ "preconditions": [],
+ "damage": {
+  "kind": "stain",
+  "field": "total",
+  "box_px": [
+   2082,
+   2024,
+   2313,
+   2084
+  ]
+ },
+ "note": "",
+ "extra": {},
+ "original": null
+}

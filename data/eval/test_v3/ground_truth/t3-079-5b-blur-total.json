@@ -1,0 +1,108 @@
+{
+ "case_id": "t3-079-5b-blur-total",
+ "split": "t3",
+ "scenario": "5b-blur-total",
+ "template": "two_column",
+ "template_seen": false,
+ "format": "scan300",
+ "file": "t3-079-5b-blur-total.pdf",
+ "file_type": "pdf",
+ "currency": "EUR",
+ "vendor_id": "VX2",
+ "sender_email": "accounts@aubracelectronicssas.fr",
+ "defences": [
+  "D4"
+ ],
+ "defects": [
+  "5b"
+ ],
+ "hard_negative": false,
+ "expected": {
+  "decision": "APPROVED",
+  "doc_type": "invoice",
+  "rule_ids": [
+   "D4.5"
+  ],
+  "autofills": [
+   {
+    "field": "total",
+    "source": "computed"
+   }
+  ],
+  "corrections": [],
+  "vendor_request": [],
+  "children": [],
+  "payable": null
+ },
+ "fields": {
+  "document_type": "invoice",
+  "vendor_name": "Aubrac Electronics SAS",
+  "vendor_tax_id": "FR10457223318",
+  "invoice_number": "1645",
+  "invoice_date": "2026-12-17",
+  "due_date": null,
+  "payment_terms": "Net 45",
+  "po_number": "PO-80158",
+  "currency": "EUR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "AE-PCB7A",
+    "description": "Controller PCB assembly rev 7A",
+    "quantity": 4.0,
+    "unit_price": 260.33,
+    "amount": 1041.32
+   },
+   {
+    "item_code": "AE-SNT3",
+    "description": "Temperature sensor T3 (PT100)",
+    "quantity": 2.0,
+    "unit_price": 67.81,
+    "amount": 135.62
+   },
+   {
+    "item_code": "AE-HAR12",
+    "description": "Wiring harness 12-pin 1.5 m",
+    "quantity": 5.0,
+    "unit_price": 33.08,
+    "amount": 165.4
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 1342.34,
+  "tax_rate": 0.0,
+  "tax_amount": 0.0,
+  "total": 1342.34,
+  "amount_in_words": null,
+  "prices_include_tax": false,
+  "bank": {
+   "account_holder": "Aubrac Electronics SAS",
+   "account_number": "FR8055286877620486323411011",
+   "ifsc": null,
+   "swift": "SOGEFRPPXXX",
+   "bank_name": "Societe Generale"
+  }
+ },
+ "truth": {
+  "subtotal": 1342.34,
+  "tax_amount": 0.0,
+  "total": 1342.34,
+  "vendor_id": "VX2",
+  "po_id": "PO-80158",
+  "invoice_number": "1645"
+ },
+ "preconditions": [],
+ "damage": {
+  "kind": "blur",
+  "field": "total",
+  "box_px": [
+   1021,
+   1199,
+   1191,
+   1259
+  ]
+ },
+ "note": "",
+ "extra": {},
+ "original": null
+}

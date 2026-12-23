@@ -1,0 +1,91 @@
+{
+ "case_id": "t3-089-5c-calc-tax",
+ "split": "t3",
+ "scenario": "5c-calc-tax",
+ "template": "freelancer",
+ "template_seen": false,
+ "format": "born_digital",
+ "file": "t3-089-5c-calc-tax.pdf",
+ "file_type": "pdf",
+ "currency": "INR",
+ "vendor_id": "VF1",
+ "sender_email": "accounts@ishitaraoconsulting.in",
+ "defences": [
+  "D3"
+ ],
+ "defects": [
+  "5c"
+ ],
+ "hard_negative": false,
+ "expected": {
+  "decision": "HOLD",
+  "doc_type": "invoice",
+  "rule_ids": [
+   "D3.7"
+  ],
+  "autofills": [],
+  "corrections": [],
+  "vendor_request": [
+   "corrected_invoice"
+  ],
+  "children": [],
+  "payable": null
+ },
+ "fields": {
+  "document_type": "invoice",
+  "vendor_name": "Ishita Rao Consulting",
+  "vendor_tax_id": "33IZXCZ2206X1ZJ",
+  "invoice_number": "IRC-1477",
+  "invoice_date": "2026-12-17",
+  "due_date": null,
+  "payment_terms": "2/10 Net 30",
+  "po_number": "PO-80176",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "IRC-NETA",
+    "description": "Network audit (per site)",
+    "quantity": 4.0,
+    "unit_price": 33315,
+    "amount": 133260.0
+   },
+   {
+    "item_code": "IRC-LAPR",
+    "description": "Laptop refurbishment service",
+    "quantity": 25.0,
+    "unit_price": 3847,
+    "amount": 96175.0
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 229435.0,
+  "tax_rate": 18.0,
+  "tax_amount": 45428.13,
+  "total": 274863.13,
+  "amount_in_words": null,
+  "prices_include_tax": false,
+  "bank": {
+   "account_holder": "Ishita Rao Consulting",
+   "account_number": "43113099817081",
+   "ifsc": "ICIC0349772",
+   "swift": "ICICINBB",
+   "bank_name": "ICICI Bank"
+  }
+ },
+ "truth": {
+  "subtotal": 229435.0,
+  "tax_amount": 41298.3,
+  "total": 270733.3,
+  "vendor_id": "VF1",
+  "po_id": "PO-80176",
+  "invoice_number": "IRC-1477"
+ },
+ "preconditions": [],
+ "damage": {},
+ "note": "",
+ "extra": {
+  "arithmetic_error": "genuine"
+ },
+ "original": null
+}

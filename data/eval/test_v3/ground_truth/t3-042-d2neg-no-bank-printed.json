@@ -1,0 +1,88 @@
+{
+ "case_id": "t3-042-d2neg-no-bank-printed",
+ "split": "t3",
+ "scenario": "d2neg-no-bank-printed",
+ "template": "letterhead",
+ "template_seen": false,
+ "format": "born_digital",
+ "file": "t3-042-d2neg-no-bank-printed.pdf",
+ "file_type": "pdf",
+ "currency": "INR",
+ "vendor_id": "V04",
+ "sender_email": "accounts@navkarvalvestraders.com",
+ "defences": [
+  "D2"
+ ],
+ "defects": [],
+ "hard_negative": true,
+ "expected": {
+  "decision": "APPROVED",
+  "doc_type": "invoice",
+  "rule_ids": [],
+  "autofills": [
+   {
+    "field": "bank.account_number",
+    "source": "vendor_master"
+   }
+  ],
+  "corrections": [],
+  "vendor_request": [],
+  "children": [],
+  "payable": null
+ },
+ "fields": {
+  "document_type": "invoice",
+  "vendor_name": "Navkar Valves Traders",
+  "vendor_tax_id": "23NJGCS7724Y1ZG",
+  "invoice_number": "1749",
+  "invoice_date": "2026-12-19",
+  "due_date": null,
+  "payment_terms": "Net 45",
+  "po_number": "PO-80086",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "NVT-FLG50",
+    "description": "Weld-neck flange DN50 PN16",
+    "quantity": 25.0,
+    "unit_price": 5213,
+    "amount": 130325.0
+   },
+   {
+    "item_code": "NVT-CHK40",
+    "description": "Check valve DN40 PN16",
+    "quantity": 12.0,
+    "unit_price": 7856,
+    "amount": 94272.0
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 224597.0,
+  "tax_rate": 18.0,
+  "tax_amount": 40427.46,
+  "total": 265024.46,
+  "amount_in_words": "Rupees Two Lakh Sixty-Five Thousand Twenty-Four and Forty-Six Paise Only",
+  "prices_include_tax": false,
+  "bank": {
+   "account_holder": null,
+   "account_number": null,
+   "ifsc": null,
+   "swift": null,
+   "bank_name": null
+  }
+ },
+ "truth": {
+  "subtotal": 224597.0,
+  "tax_amount": 40427.46,
+  "total": 265024.46,
+  "vendor_id": "V04",
+  "po_id": "PO-80086",
+  "invoice_number": "1749"
+ },
+ "preconditions": [],
+ "damage": {},
+ "note": "",
+ "extra": {},
+ "original": null
+}

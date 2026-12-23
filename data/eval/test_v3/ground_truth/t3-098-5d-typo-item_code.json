@@ -1,0 +1,93 @@
+{
+ "case_id": "t3-098-5d-typo-item_code",
+ "split": "t3",
+ "scenario": "5d-typo-item_code",
+ "template": "utility",
+ "template_seen": true,
+ "format": "scan300",
+ "file": "t3-098-5d-typo-item_code.pdf",
+ "file_type": "pdf",
+ "currency": "INR",
+ "vendor_id": "V18",
+ "sender_email": "accounts@malabarlogisticsindust.in",
+ "defences": [
+  "D4"
+ ],
+ "defects": [
+  "5d"
+ ],
+ "hard_negative": false,
+ "expected": {
+  "decision": "APPROVED",
+  "doc_type": "invoice",
+  "rule_ids": [
+   "D4.6"
+  ],
+  "autofills": [],
+  "corrections": [
+   {
+    "field": "line_items.0.item_code",
+    "from": "MLI-FTL23",
+    "to": "MLI-FTL32"
+   }
+  ],
+  "vendor_request": [],
+  "children": [],
+  "payable": null
+ },
+ "fields": {
+  "document_type": "invoice",
+  "vendor_name": "Malabar Logistics Industries",
+  "vendor_tax_id": "32MDGCA1843M1Z9",
+  "invoice_number": "INV-01680",
+  "invoice_date": "2026-12-15",
+  "due_date": null,
+  "payment_terms": "Net 45",
+  "po_number": "PO-80190",
+  "currency": "INR",
+  "billing_period": "Nov 2026",
+  "line_items": [
+   {
+    "item_code": "MLI-FTL23",
+    "description": "FTL trip 32 ft container",
+    "quantity": 5.0,
+    "unit_price": 45976,
+    "amount": 229880.0
+   },
+   {
+    "item_code": "MLI-WHS1",
+    "description": "Warehousing per pallet-month",
+    "quantity": 20.0,
+    "unit_price": 562,
+    "amount": 11240.0
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 241120.0,
+  "tax_rate": 18.0,
+  "tax_amount": 43401.6,
+  "total": 284521.6,
+  "amount_in_words": null,
+  "prices_include_tax": false,
+  "bank": {
+   "account_holder": "Malabar Logistics Industries",
+   "account_number": "22004574335752",
+   "ifsc": "ICIC0845992",
+   "swift": "ICICINBB",
+   "bank_name": "ICICI Bank"
+  }
+ },
+ "truth": {
+  "subtotal": 241120.0,
+  "tax_amount": 43401.6,
+  "total": 284521.6,
+  "vendor_id": "V18",
+  "po_id": "PO-80190",
+  "invoice_number": "INV-01680"
+ },
+ "preconditions": [],
+ "damage": {},
+ "note": "",
+ "extra": {},
+ "original": null
+}

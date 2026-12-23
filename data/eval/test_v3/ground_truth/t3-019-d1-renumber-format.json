@@ -1,0 +1,98 @@
+{
+ "case_id": "t3-019-d1-renumber-format",
+ "split": "t3",
+ "scenario": "d1-renumber-format",
+ "template": "freelancer",
+ "template_seen": false,
+ "format": "born_digital",
+ "file": "t3-019-d1-renumber-format.pdf",
+ "file_type": "pdf",
+ "currency": "INR",
+ "vendor_id": "V04",
+ "sender_email": "accounts@navkarvalvestraders.com",
+ "defences": [
+  "D1"
+ ],
+ "defects": [],
+ "hard_negative": false,
+ "expected": {
+  "decision": "REJECTED",
+  "doc_type": "invoice",
+  "rule_ids": [
+   "D1.3"
+  ],
+  "autofills": [],
+  "corrections": [],
+  "vendor_request": [],
+  "children": [],
+  "payable": null
+ },
+ "fields": {
+  "document_type": "invoice",
+  "vendor_name": "Navkar Valves Traders",
+  "vendor_tax_id": "23NJGCS7724Y1ZG",
+  "invoice_number": "800",
+  "invoice_date": "2026-11-21",
+  "due_date": null,
+  "payment_terms": "Net 45",
+  "po_number": "PO-80041",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "NVT-VLV25",
+    "description": "Stainless ball valve DN25",
+    "quantity": 25.0,
+    "unit_price": 7306,
+    "amount": 182650.0
+   },
+   {
+    "item_code": "NVT-GSK50",
+    "description": "Spiral wound gasket DN50",
+    "quantity": 5.0,
+    "unit_price": 1061,
+    "amount": 5305.0
+   },
+   {
+    "item_code": "NVT-CHK40",
+    "description": "Check valve DN40 PN16",
+    "quantity": 25.0,
+    "unit_price": 7856,
+    "amount": 196400.0
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 384355.0,
+  "tax_rate": 18.0,
+  "tax_amount": 69183.9,
+  "total": 453538.9,
+  "amount_in_words": null,
+  "prices_include_tax": false,
+  "bank": {
+   "account_holder": "Navkar Valves Traders",
+   "account_number": "38994878036012",
+   "ifsc": "SBIN0976878",
+   "swift": "SBININBB",
+   "bank_name": "State Bank of India"
+  }
+ },
+ "truth": {
+  "subtotal": 384355.0,
+  "tax_amount": 69183.9,
+  "total": 453538.9,
+  "vendor_id": "V04",
+  "po_id": "PO-80041",
+  "invoice_number": "800"
+ },
+ "preconditions": [],
+ "damage": {},
+ "note": "INV-0800 -> 800",
+ "extra": {},
+ "original": {
+  "invoice_no": "INV-0800",
+  "payment_ref": "UTR202644191705",
+  "paid_date": "2026-12-12",
+  "amount": 453538.9,
+  "vendor_id": "V04"
+ }
+}

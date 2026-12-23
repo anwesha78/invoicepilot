@@ -1,0 +1,88 @@
+{
+ "case_id": "t3-003-happy-landscape",
+ "split": "t3",
+ "scenario": "happy-landscape",
+ "template": "gst_einvoice",
+ "template_seen": true,
+ "format": "landscape",
+ "file": "t3-003-happy-landscape.pdf",
+ "file_type": "pdf",
+ "currency": "INR",
+ "vendor_id": "V03",
+ "sender_email": "accounts@sharavatipackagingindu.co.in",
+ "defences": [],
+ "defects": [],
+ "hard_negative": false,
+ "expected": {
+  "decision": "APPROVED",
+  "doc_type": "invoice",
+  "rule_ids": [],
+  "autofills": [],
+  "corrections": [],
+  "vendor_request": [],
+  "children": [],
+  "payable": null
+ },
+ "fields": {
+  "document_type": "invoice",
+  "vendor_name": "Sharavati Packaging Industries",
+  "vendor_tax_id": "29SRACM9287U1ZP",
+  "invoice_number": "SPI1319",
+  "invoice_date": "2026-12-19",
+  "due_date": null,
+  "payment_terms": "Net 30",
+  "po_number": "PO-80004",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "SPI-CB5P",
+    "description": "Corrugated box 5-ply 18x12x12 in",
+    "quantity": 250.0,
+    "unit_price": 40.09,
+    "amount": 10022.5
+   },
+   {
+    "item_code": "SPI-ST16",
+    "description": "PP strapping roll 16 mm",
+    "quantity": 60.0,
+    "unit_price": 754,
+    "amount": 45240.0
+   },
+   {
+    "item_code": "SPI-PL12",
+    "description": "Wooden pallet 1200 x 1000 mm",
+    "quantity": 20.0,
+    "unit_price": 1266,
+    "amount": 25320.0
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 80582.5,
+  "tax_rate": 5.0,
+  "tax_amount": 4029.12,
+  "total": 84611.62,
+  "amount_in_words": "Rupees Eighty-Four Thousand Six Hundred Eleven and Sixty-Two Paise Only",
+  "prices_include_tax": false,
+  "bank": {
+   "account_holder": "Sharavati Packaging Industries",
+   "account_number": "52799275316098",
+   "ifsc": "SBIN0710811",
+   "swift": "SBININBB",
+   "bank_name": "State Bank of India"
+  }
+ },
+ "truth": {
+  "subtotal": 80582.5,
+  "tax_amount": 4029.12,
+  "total": 84611.62,
+  "vendor_id": "V03",
+  "po_id": "PO-80004",
+  "invoice_number": "SPI1319"
+ },
+ "preconditions": [],
+ "damage": {},
+ "note": "landscape",
+ "extra": {},
+ "original": null
+}

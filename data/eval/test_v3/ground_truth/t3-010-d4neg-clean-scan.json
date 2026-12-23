@@ -1,0 +1,90 @@
+{
+ "case_id": "t3-010-d4neg-clean-scan",
+ "split": "t3",
+ "scenario": "d4neg-clean-scan",
+ "template": "two_column",
+ "template_seen": false,
+ "format": "scan300",
+ "file": "t3-010-d4neg-clean-scan.pdf",
+ "file_type": "pdf",
+ "currency": "INR",
+ "vendor_id": "V10",
+ "sender_email": "accounts@penchchemicalsltd.co.in",
+ "defences": [
+  "D4"
+ ],
+ "defects": [],
+ "hard_negative": true,
+ "expected": {
+  "decision": "APPROVED",
+  "doc_type": "invoice",
+  "rule_ids": [],
+  "autofills": [],
+  "corrections": [],
+  "vendor_request": [],
+  "children": [],
+  "payable": null
+ },
+ "fields": {
+  "document_type": "invoice",
+  "vendor_name": "Pench Chemicals Ltd",
+  "vendor_tax_id": "09PQGCK5085W1Z0",
+  "invoice_number": "PCL/26-27/1555",
+  "invoice_date": "2026-12-15",
+  "due_date": null,
+  "payment_terms": "Net 15",
+  "po_number": "PO-80021",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "PCL-IPA35",
+    "description": "Isopropyl alcohol 99% (35 L drum)",
+    "quantity": 10.0,
+    "unit_price": 8835,
+    "amount": 88350.0
+   },
+   {
+    "item_code": "PCL-HCL30",
+    "description": "Hydrochloric acid 30% (35 kg can)",
+    "quantity": 5.0,
+    "unit_price": 1134,
+    "amount": 5670.0
+   },
+   {
+    "item_code": "PCL-DEGR",
+    "description": "Industrial degreaser (20 L)",
+    "quantity": 8.0,
+    "unit_price": 3906,
+    "amount": 31248.0
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 125268.0,
+  "tax_rate": 12.0,
+  "tax_amount": 15032.16,
+  "total": 140300.16,
+  "amount_in_words": null,
+  "prices_include_tax": false,
+  "bank": {
+   "account_holder": "Pench Chemicals Ltd",
+   "account_number": "90380423392050",
+   "ifsc": "PUNB0952194",
+   "swift": "PUNBINBB",
+   "bank_name": "Punjab National Bank"
+  }
+ },
+ "truth": {
+  "subtotal": 125268.0,
+  "tax_amount": 15032.16,
+  "total": 140300.16,
+  "vendor_id": "V10",
+  "po_id": "PO-80021",
+  "invoice_number": "PCL/26-27/1555"
+ },
+ "preconditions": [],
+ "damage": {},
+ "note": "",
+ "extra": {},
+ "original": null
+}

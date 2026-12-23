@@ -1,0 +1,81 @@
+{
+ "case_id": "t3-007-happy-discount",
+ "split": "t3",
+ "scenario": "happy-discount",
+ "template": "minimal",
+ "template_seen": true,
+ "format": "born_digital",
+ "file": "t3-007-happy-discount.pdf",
+ "file_type": "pdf",
+ "currency": "INR",
+ "vendor_id": "V07",
+ "sender_email": "accounts@gangaelectricalsllp.com",
+ "defences": [],
+ "defects": [],
+ "hard_negative": false,
+ "expected": {
+  "decision": "APPROVED",
+  "doc_type": "invoice",
+  "rule_ids": [],
+  "autofills": [],
+  "corrections": [],
+  "vendor_request": [],
+  "children": [],
+  "payable": null
+ },
+ "fields": {
+  "document_type": "invoice",
+  "vendor_name": "Ganga Electricals LLP",
+  "vendor_tax_id": "27GVBCH1198D1ZE",
+  "invoice_number": "GEL/26-27/1106",
+  "invoice_date": "2026-12-18",
+  "due_date": "2027-01-17",
+  "payment_terms": "2/10 Net 30",
+  "po_number": "PO-80013",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "GEL-SWB6",
+    "description": "Modular switch board 6-module",
+    "quantity": 40.0,
+    "unit_price": 439,
+    "amount": 17560.0
+   },
+   {
+    "item_code": "GEL-MCB32",
+    "description": "MCB 32A 3-pole C-curve",
+    "quantity": 10.0,
+    "unit_price": 2215,
+    "amount": 22150.0
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 38915.8,
+  "tax_rate": 18.0,
+  "tax_amount": 7004.84,
+  "total": 45920.64,
+  "amount_in_words": null,
+  "prices_include_tax": false,
+  "bank": {
+   "account_holder": "Ganga Electricals LLP",
+   "account_number": "9904988660448",
+   "ifsc": "YESB0993236",
+   "swift": "YESBINBB",
+   "bank_name": "Yes Bank"
+  }
+ },
+ "truth": {
+  "subtotal": 38915.8,
+  "tax_amount": 7004.84,
+  "total": 45920.64,
+  "vendor_id": "V07",
+  "po_id": "PO-80013",
+  "invoice_number": "GEL/26-27/1106"
+ },
+ "preconditions": [],
+ "damage": {},
+ "note": "discount",
+ "extra": {},
+ "original": null
+}

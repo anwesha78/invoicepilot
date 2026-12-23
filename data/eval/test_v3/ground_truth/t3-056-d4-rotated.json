@@ -1,0 +1,92 @@
+{
+ "case_id": "t3-056-d4-rotated",
+ "split": "t3",
+ "scenario": "d4-rotated",
+ "template": "corporate",
+ "template_seen": true,
+ "format": "rot90",
+ "file": "t3-056-d4-rotated.jpg",
+ "file_type": "jpg",
+ "currency": "EUR",
+ "vendor_id": "VX1",
+ "sender_email": "accounts@weserlandmaschinenbaug.de",
+ "defences": [
+  "D4"
+ ],
+ "defects": [],
+ "hard_negative": false,
+ "expected": {
+  "decision": "APPROVED",
+  "doc_type": "invoice",
+  "rule_ids": [
+   "D4.1"
+  ],
+  "autofills": [],
+  "corrections": [],
+  "vendor_request": [],
+  "children": [],
+  "payable": null
+ },
+ "fields": {
+  "document_type": "invoice",
+  "vendor_name": "Weserland Maschinenbau GmbH",
+  "vendor_tax_id": "DE506145229",
+  "invoice_number": "WM/26-27/1520",
+  "invoice_date": "2026-12-17",
+  "due_date": null,
+  "payment_terms": "Net 45",
+  "po_number": "PO-80113",
+  "currency": "EUR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "WM-CPL3",
+    "description": "Flexible coupling size 3",
+    "quantity": 5.0,
+    "unit_price": 97.84,
+    "amount": 489.2
+   },
+   {
+    "item_code": "WM-LG40",
+    "description": "Linear guide rail 40 mm x 1 m",
+    "quantity": 12.0,
+    "unit_price": 389.18,
+    "amount": 4670.16
+   },
+   {
+    "item_code": "WM-GR118",
+    "description": "Helical gear module 2.5, 118 T",
+    "quantity": 5.0,
+    "unit_price": 526.9,
+    "amount": 2634.5
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 7793.86,
+  "tax_rate": 19.0,
+  "tax_amount": 1480.83,
+  "total": 9274.69,
+  "amount_in_words": null,
+  "prices_include_tax": false,
+  "bank": {
+   "account_holder": "Weserland Maschinenbau GmbH",
+   "account_number": "DE05392790567952588882",
+   "ifsc": null,
+   "swift": "COBADEFFXXX",
+   "bank_name": "Commerzbank AG"
+  }
+ },
+ "truth": {
+  "subtotal": 7793.86,
+  "tax_amount": 1480.83,
+  "total": 9274.69,
+  "vendor_id": "VX1",
+  "po_id": "PO-80113",
+  "invoice_number": "WM/26-27/1520"
+ },
+ "preconditions": [],
+ "damage": {},
+ "note": "",
+ "extra": {},
+ "original": null
+}

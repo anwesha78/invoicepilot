@@ -1,0 +1,82 @@
+{
+ "case_id": "t3-072-combo-credit-note",
+ "split": "t3",
+ "scenario": "combo-credit-note",
+ "template": "credit_note",
+ "template_seen": true,
+ "format": "born_digital",
+ "file": "t3-072-combo-credit-note.pdf",
+ "file_type": "pdf",
+ "currency": "INR",
+ "vendor_id": "V03",
+ "sender_email": "accounts@sharavatipackagingindu.co.in",
+ "defences": [
+  "D3"
+ ],
+ "defects": [],
+ "hard_negative": false,
+ "expected": {
+  "decision": "APPROVED",
+  "doc_type": "credit_note",
+  "rule_ids": [],
+  "autofills": [],
+  "corrections": [],
+  "vendor_request": [],
+  "children": [],
+  "payable": null
+ },
+ "fields": {
+  "document_type": "credit_note",
+  "vendor_name": "Sharavati Packaging Industries",
+  "vendor_tax_id": "29SRACM9287U1ZP",
+  "invoice_number": "CN-673",
+  "invoice_date": "2026-12-20",
+  "due_date": null,
+  "payment_terms": "Net 30",
+  "po_number": "PO-80144",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "SPI-BW01",
+    "description": "Return: Bubble wrap roll 1 m x 100 m",
+    "quantity": 2.0,
+    "unit_price": 1931,
+    "amount": 3862.0
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 3862.0,
+  "tax_rate": 5.0,
+  "tax_amount": 193.1,
+  "total": 4055.1,
+  "amount_in_words": "Rupees Four Thousand Fifty-Five and Ten Paise Only",
+  "prices_include_tax": false,
+  "bank": {
+   "account_holder": "Sharavati Packaging Industries",
+   "account_number": "52799275316098",
+   "ifsc": "SBIN0710811",
+   "swift": "SBININBB",
+   "bank_name": "State Bank of India"
+  }
+ },
+ "truth": {
+  "subtotal": 3862.0,
+  "tax_amount": 193.1,
+  "total": 4055.1,
+  "vendor_id": "V03",
+  "po_id": "PO-80144",
+  "invoice_number": "CN-673"
+ },
+ "preconditions": [],
+ "damage": {},
+ "note": "credit note against a paid invoice -> recorded as vendor credit, no payment",
+ "extra": {},
+ "original": {
+  "invoice_no": "SPI/26-27/1329",
+  "payment_ref": "UTR202641253810",
+  "paid_date": "2026-12-12",
+  "amount": 61898.55,
+  "vendor_id": "V03"
+ }
+}

@@ -1,0 +1,81 @@
+{
+ "case_id": "t3-009-happy-zero",
+ "split": "t3",
+ "scenario": "happy-zero",
+ "template": "letterhead",
+ "template_seen": false,
+ "format": "scan300",
+ "file": "t3-009-happy-zero.pdf",
+ "file_type": "pdf",
+ "currency": "GBP",
+ "vendor_id": "VX4",
+ "sender_email": "accounts@kingsburyvalvesltd.co.uk",
+ "defences": [],
+ "defects": [],
+ "hard_negative": false,
+ "expected": {
+  "decision": "APPROVED",
+  "doc_type": "invoice",
+  "rule_ids": [],
+  "autofills": [],
+  "corrections": [],
+  "vendor_request": [],
+  "children": [],
+  "payable": null
+ },
+ "fields": {
+  "document_type": "invoice",
+  "vendor_name": "Kingsbury Valves Ltd",
+  "vendor_tax_id": "GB399728964",
+  "invoice_number": "KV-1689",
+  "invoice_date": "2026-12-19",
+  "due_date": null,
+  "payment_terms": "Net 45",
+  "po_number": "PO-80019",
+  "currency": "GBP",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "KV-VLV25",
+    "description": "Stainless ball valve DN25",
+    "quantity": 20.0,
+    "unit_price": 57.52,
+    "amount": 1150.4
+   },
+   {
+    "item_code": "KV-GSK50",
+    "description": "Spiral wound gasket DN50",
+    "quantity": 12.0,
+    "unit_price": 10.36,
+    "amount": 124.32
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 1274.72,
+  "tax_rate": 0.0,
+  "tax_amount": 0.0,
+  "total": 1274.72,
+  "amount_in_words": null,
+  "prices_include_tax": false,
+  "bank": {
+   "account_holder": "Kingsbury Valves Ltd",
+   "account_number": "GB61BARC28614284148124",
+   "ifsc": null,
+   "swift": "LOYDGB2LXXX",
+   "bank_name": "Lloyds Bank"
+  }
+ },
+ "truth": {
+  "subtotal": 1274.72,
+  "tax_amount": 0.0,
+  "total": 1274.72,
+  "vendor_id": "VX4",
+  "po_id": "PO-80019",
+  "invoice_number": "KV-1689"
+ },
+ "preconditions": [],
+ "damage": {},
+ "note": "zero",
+ "extra": {},
+ "original": null
+}

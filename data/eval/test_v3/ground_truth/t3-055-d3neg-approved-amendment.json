@@ -1,0 +1,90 @@
+{
+ "case_id": "t3-055-d3neg-approved-amendment",
+ "split": "t3",
+ "scenario": "d3neg-approved-amendment",
+ "template": "two_column",
+ "template_seen": false,
+ "format": "born_digital",
+ "file": "t3-055-d3neg-approved-amendment.pdf",
+ "file_type": "pdf",
+ "currency": "INR",
+ "vendor_id": "V03",
+ "sender_email": "accounts@sharavatipackagingindu.co.in",
+ "defences": [
+  "D3"
+ ],
+ "defects": [],
+ "hard_negative": true,
+ "expected": {
+  "decision": "APPROVED",
+  "doc_type": "invoice",
+  "rule_ids": [],
+  "autofills": [],
+  "corrections": [],
+  "vendor_request": [],
+  "children": [],
+  "payable": null
+ },
+ "fields": {
+  "document_type": "invoice",
+  "vendor_name": "Sharavati Packaging Industries",
+  "vendor_tax_id": "29SRACM9287U1ZP",
+  "invoice_number": "SPI1328",
+  "invoice_date": "2026-12-15",
+  "due_date": null,
+  "payment_terms": "Net 30",
+  "po_number": "PO-80111",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "SPI-CB5P",
+    "description": "Corrugated box 5-ply 18x12x12 in",
+    "quantity": 250,
+    "unit_price": 43.3,
+    "amount": 10825.0
+   },
+   {
+    "item_code": "SPI-TP48",
+    "description": "BOPP tape 48 mm x 65 m",
+    "quantity": 200,
+    "unit_price": 81.62,
+    "amount": 16324.0
+   },
+   {
+    "item_code": "SPI-SW50",
+    "description": "Stretch wrap film 500 mm roll",
+    "quantity": 100,
+    "unit_price": 917,
+    "amount": 91700
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 118849.0,
+  "tax_rate": 5.0,
+  "tax_amount": 5942.45,
+  "total": 124791.45,
+  "amount_in_words": null,
+  "prices_include_tax": false,
+  "bank": {
+   "account_holder": "Sharavati Packaging Industries",
+   "account_number": "52799275316098",
+   "ifsc": "SBIN0710811",
+   "swift": "SBININBB",
+   "bank_name": "State Bank of India"
+  }
+ },
+ "truth": {
+  "subtotal": 118849.0,
+  "tax_amount": 5942.45,
+  "total": 124791.45,
+  "vendor_id": "V03",
+  "po_id": "PO-80111",
+  "invoice_number": "SPI1328"
+ },
+ "preconditions": [],
+ "damage": {},
+ "note": "",
+ "extra": {},
+ "original": null
+}

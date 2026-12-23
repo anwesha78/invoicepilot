@@ -1,0 +1,3 @@
+contract_id,vendor_id,po_id,description,billing_cycle,amount,start_date,end_date,invoice_prefix
+CT-PO-80052,VX3,PO-80052,Analytics dashboard subscription - monthly,monthly,4081.92,2026-01-01,2026-12-31,CH
+CT-PO-80055,V08,PO-80055,Electricity supply - HT connection (per kWh),monthly,10.55,2026-01-01,2026-12-31,NUT

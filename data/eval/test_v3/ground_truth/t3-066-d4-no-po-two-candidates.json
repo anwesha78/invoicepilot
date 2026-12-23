@@ -1,0 +1,85 @@
+{
+ "case_id": "t3-066-d4-no-po-two-candidates",
+ "split": "t3",
+ "scenario": "d4-no-po-two-candidates",
+ "template": "letterhead",
+ "template_seen": false,
+ "format": "scan150",
+ "file": "t3-066-d4-no-po-two-candidates.jpg",
+ "file_type": "jpg",
+ "currency": "INR",
+ "vendor_id": "V05",
+ "sender_email": "accounts@shivalikfurnitureindus.in",
+ "defences": [
+  "D4"
+ ],
+ "defects": [],
+ "hard_negative": false,
+ "expected": {
+  "decision": "HOLD",
+  "doc_type": "invoice",
+  "rule_ids": [
+   "D4.7"
+  ],
+  "autofills": [],
+  "corrections": [],
+  "vendor_request": [],
+  "children": [],
+  "payable": null
+ },
+ "fields": {
+  "document_type": "invoice",
+  "vendor_name": "Shivalik Furniture Industries",
+  "vendor_tax_id": "08SGDCB6766F1ZP",
+  "invoice_number": "INV-01188",
+  "invoice_date": "2026-12-17",
+  "due_date": null,
+  "payment_terms": "Net 15",
+  "po_number": null,
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "SFI-CHR1",
+    "description": "Ergonomic task chair mesh back",
+    "quantity": 20.0,
+    "unit_price": 9373,
+    "amount": 187460.0
+   },
+   {
+    "item_code": "SFI-CAB3",
+    "description": "Steel filing cabinet 3-drawer",
+    "quantity": 5.0,
+    "unit_price": 11101,
+    "amount": 55505.0
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 242965.0,
+  "tax_rate": 18.0,
+  "tax_amount": 43733.7,
+  "total": 286698.7,
+  "amount_in_words": "Rupees Two Lakh Eighty-Six Thousand Six Hundred Ninety-Eight and Seventy Paise Only",
+  "prices_include_tax": false,
+  "bank": {
+   "account_holder": "Shivalik Furniture Industries",
+   "account_number": "54237519706422",
+   "ifsc": "SBIN0217573",
+   "swift": "SBININBB",
+   "bank_name": "State Bank of India"
+  }
+ },
+ "truth": {
+  "subtotal": 242965.0,
+  "tax_amount": 43733.7,
+  "total": 286698.7,
+  "vendor_id": "V05",
+  "po_id": "PO-80128",
+  "invoice_number": "INV-01188"
+ },
+ "preconditions": [],
+ "damage": {},
+ "note": "",
+ "extra": {},
+ "original": null
+}

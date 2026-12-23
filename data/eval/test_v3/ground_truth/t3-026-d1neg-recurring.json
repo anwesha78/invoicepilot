@@ -1,0 +1,76 @@
+{
+ "case_id": "t3-026-d1neg-recurring",
+ "split": "t3",
+ "scenario": "d1neg-recurring",
+ "template": "utility",
+ "template_seen": true,
+ "format": "scan300",
+ "file": "t3-026-d1neg-recurring.pdf",
+ "file_type": "pdf",
+ "currency": "INR",
+ "vendor_id": "V08",
+ "sender_email": "accounts@narmadautilitiestrader.in",
+ "defences": [
+  "D1"
+ ],
+ "defects": [],
+ "hard_negative": true,
+ "expected": {
+  "decision": "APPROVED",
+  "doc_type": "invoice",
+  "rule_ids": [],
+  "autofills": [],
+  "corrections": [],
+  "vendor_request": [],
+  "children": [],
+  "payable": null
+ },
+ "fields": {
+  "document_type": "invoice",
+  "vendor_name": "Narmada Utilities Traders",
+  "vendor_tax_id": "06NFSCF9439F1ZH",
+  "invoice_number": "NUT-M0331",
+  "invoice_date": "2026-11-28",
+  "due_date": null,
+  "payment_terms": "Net 45",
+  "po_number": "PO-80055",
+  "currency": "INR",
+  "billing_period": "Nov 2026",
+  "line_items": [
+   {
+    "item_code": "NUT-PWR",
+    "description": "Electricity supply - HT connection (per kWh)",
+    "quantity": 1,
+    "unit_price": 10.55,
+    "amount": 10.55
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 10.55,
+  "tax_rate": 18.0,
+  "tax_amount": 1.9,
+  "total": 12.45,
+  "amount_in_words": null,
+  "prices_include_tax": false,
+  "bank": {
+   "account_holder": "Narmada Utilities Traders",
+   "account_number": "76047796744341",
+   "ifsc": "IDFB0128857",
+   "swift": "IDFBINBB",
+   "bank_name": "IDFC First Bank"
+  }
+ },
+ "truth": {
+  "subtotal": 10.55,
+  "tax_amount": 1.9,
+  "total": 12.45,
+  "vendor_id": "V08",
+  "po_id": "PO-80055",
+  "invoice_number": "NUT-M0331"
+ },
+ "preconditions": [],
+ "damage": {},
+ "note": "",
+ "extra": {},
+ "original": null
+}

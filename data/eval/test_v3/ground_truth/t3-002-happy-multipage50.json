@@ -1,0 +1,431 @@
+{
+ "case_id": "t3-002-happy-multipage50",
+ "split": "t3",
+ "scenario": "happy-multipage50",
+ "template": "gst_tax",
+ "template_seen": true,
+ "format": "scan300",
+ "file": "t3-002-happy-multipage50.pdf",
+ "file_type": "pdf",
+ "currency": "INR",
+ "vendor_id": "V02",
+ "sender_email": "accounts@kaveriprintingenterpri.co.in",
+ "defences": [],
+ "defects": [],
+ "hard_negative": false,
+ "expected": {
+  "decision": "APPROVED",
+  "doc_type": "invoice",
+  "rule_ids": [],
+  "autofills": [],
+  "corrections": [],
+  "vendor_request": [],
+  "children": [],
+  "payable": null
+ },
+ "fields": {
+  "document_type": "invoice",
+  "vendor_name": "Kaveri Printing Enterprises",
+  "vendor_tax_id": "29KGHCH4285M1ZA",
+  "invoice_number": "1495",
+  "invoice_date": "2026-12-15",
+  "due_date": null,
+  "payment_terms": "Net 15",
+  "po_number": "PO-80003",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "KPE-LBL4-01",
+    "description": "Thermal labels 100x150 (roll of 500) - lot 1",
+    "quantity": 3.0,
+    "unit_price": 620,
+    "amount": 1860.0
+   },
+   {
+    "item_code": "KPE-BRO8-01",
+    "description": "Product brochure A4 8-page (per 100) - lot 1",
+    "quantity": 5.0,
+    "unit_price": 3352,
+    "amount": 16760.0
+   },
+   {
+    "item_code": "KPE-VCRD-01",
+    "description": "Visiting cards 350 gsm (box of 100) - lot 1",
+    "quantity": 2.0,
+    "unit_price": 337,
+    "amount": 674.0
+   },
+   {
+    "item_code": "KPE-LBL4-02",
+    "description": "Thermal labels 100x150 (roll of 500) - lot 2",
+    "quantity": 5.0,
+    "unit_price": 620,
+    "amount": 3100.0
+   },
+   {
+    "item_code": "KPE-BRO8-02",
+    "description": "Product brochure A4 8-page (per 100) - lot 2",
+    "quantity": 10.0,
+    "unit_price": 3352,
+    "amount": 33520.0
+   },
+   {
+    "item_code": "KPE-VCRD-02",
+    "description": "Visiting cards 350 gsm (box of 100) - lot 2",
+    "quantity": 5.0,
+    "unit_price": 337,
+    "amount": 1685.0
+   },
+   {
+    "item_code": "KPE-LBL4-03",
+    "description": "Thermal labels 100x150 (roll of 500) - lot 3",
+    "quantity": 4.0,
+    "unit_price": 620,
+    "amount": 2480.0
+   },
+   {
+    "item_code": "KPE-BRO8-03",
+    "description": "Product brochure A4 8-page (per 100) - lot 3",
+    "quantity": 3.0,
+    "unit_price": 3352,
+    "amount": 10056.0
+   },
+   {
+    "item_code": "KPE-VCRD-03",
+    "description": "Visiting cards 350 gsm (box of 100) - lot 3",
+    "quantity": 2.0,
+    "unit_price": 337,
+    "amount": 674.0
+   },
+   {
+    "item_code": "KPE-LBL4-04",
+    "description": "Thermal labels 100x150 (roll of 500) - lot 4",
+    "quantity": 10.0,
+    "unit_price": 620,
+    "amount": 6200.0
+   },
+   {
+    "item_code": "KPE-BRO8-04",
+    "description": "Product brochure A4 8-page (per 100) - lot 4",
+    "quantity": 2.0,
+    "unit_price": 3352,
+    "amount": 6704.0
+   },
+   {
+    "item_code": "KPE-VCRD-04",
+    "description": "Visiting cards 350 gsm (box of 100) - lot 4",
+    "quantity": 4.0,
+    "unit_price": 337,
+    "amount": 1348.0
+   },
+   {
+    "item_code": "KPE-LBL4-05",
+    "description": "Thermal labels 100x150 (roll of 500) - lot 5",
+    "quantity": 10.0,
+    "unit_price": 620,
+    "amount": 6200.0
+   },
+   {
+    "item_code": "KPE-BRO8-05",
+    "description": "Product brochure A4 8-page (per 100) - lot 5",
+    "quantity": 5.0,
+    "unit_price": 3352,
+    "amount": 16760.0
+   },
+   {
+    "item_code": "KPE-VCRD-05",
+    "description": "Visiting cards 350 gsm (box of 100) - lot 5",
+    "quantity": 10.0,
+    "unit_price": 337,
+    "amount": 3370.0
+   },
+   {
+    "item_code": "KPE-LBL4-06",
+    "description": "Thermal labels 100x150 (roll of 500) - lot 6",
+    "quantity": 4.0,
+    "unit_price": 620,
+    "amount": 2480.0
+   },
+   {
+    "item_code": "KPE-BRO8-06",
+    "description": "Product brochure A4 8-page (per 100) - lot 6",
+    "quantity": 2.0,
+    "unit_price": 3352,
+    "amount": 6704.0
+   },
+   {
+    "item_code": "KPE-VCRD-06",
+    "description": "Visiting cards 350 gsm (box of 100) - lot 6",
+    "quantity": 10.0,
+    "unit_price": 337,
+    "amount": 3370.0
+   },
+   {
+    "item_code": "KPE-LBL4-07",
+    "description": "Thermal labels 100x150 (roll of 500) - lot 7",
+    "quantity": 3.0,
+    "unit_price": 620,
+    "amount": 1860.0
+   },
+   {
+    "item_code": "KPE-BRO8-07",
+    "description": "Product brochure A4 8-page (per 100) - lot 7",
+    "quantity": 4.0,
+    "unit_price": 3352,
+    "amount": 13408.0
+   },
+   {
+    "item_code": "KPE-VCRD-07",
+    "description": "Visiting cards 350 gsm (box of 100) - lot 7",
+    "quantity": 2.0,
+    "unit_price": 337,
+    "amount": 674.0
+   },
+   {
+    "item_code": "KPE-LBL4-08",
+    "description": "Thermal labels 100x150 (roll of 500) - lot 8",
+    "quantity": 5.0,
+    "unit_price": 620,
+    "amount": 3100.0
+   },
+   {
+    "item_code": "KPE-BRO8-08",
+    "description": "Product brochure A4 8-page (per 100) - lot 8",
+    "quantity": 2.0,
+    "unit_price": 3352,
+    "amount": 6704.0
+   },
+   {
+    "item_code": "KPE-VCRD-08",
+    "description": "Visiting cards 350 gsm (box of 100) - lot 8",
+    "quantity": 4.0,
+    "unit_price": 337,
+    "amount": 1348.0
+   },
+   {
+    "item_code": "KPE-LBL4-09",
+    "description": "Thermal labels 100x150 (roll of 500) - lot 9",
+    "quantity": 10.0,
+    "unit_price": 620,
+    "amount": 6200.0
+   },
+   {
+    "item_code": "KPE-BRO8-09",
+    "description": "Product brochure A4 8-page (per 100) - lot 9",
+    "quantity": 2.0,
+    "unit_price": 3352,
+    "amount": 6704.0
+   },
+   {
+    "item_code": "KPE-VCRD-09",
+    "description": "Visiting cards 350 gsm (box of 100) - lot 9",
+    "quantity": 5.0,
+    "unit_price": 337,
+    "amount": 1685.0
+   },
+   {
+    "item_code": "KPE-LBL4-10",
+    "description": "Thermal labels 100x150 (roll of 500) - lot 10",
+    "quantity": 3.0,
+    "unit_price": 620,
+    "amount": 1860.0
+   },
+   {
+    "item_code": "KPE-BRO8-10",
+    "description": "Product brochure A4 8-page (per 100) - lot 10",
+    "quantity": 2.0,
+    "unit_price": 3352,
+    "amount": 6704.0
+   },
+   {
+    "item_code": "KPE-VCRD-10",
+    "description": "Visiting cards 350 gsm (box of 100) - lot 10",
+    "quantity": 3.0,
+    "unit_price": 337,
+    "amount": 1011.0
+   },
+   {
+    "item_code": "KPE-LBL4-11",
+    "description": "Thermal labels 100x150 (roll of 500) - lot 11",
+    "quantity": 5.0,
+    "unit_price": 620,
+    "amount": 3100.0
+   },
+   {
+    "item_code": "KPE-BRO8-11",
+    "description": "Product brochure A4 8-page (per 100) - lot 11",
+    "quantity": 2.0,
+    "unit_price": 3352,
+    "amount": 6704.0
+   },
+   {
+    "item_code": "KPE-VCRD-11",
+    "description": "Visiting cards 350 gsm (box of 100) - lot 11",
+    "quantity": 3.0,
+    "unit_price": 337,
+    "amount": 1011.0
+   },
+   {
+    "item_code": "KPE-LBL4-12",
+    "description": "Thermal labels 100x150 (roll of 500) - lot 12",
+    "quantity": 3.0,
+    "unit_price": 620,
+    "amount": 1860.0
+   },
+   {
+    "item_code": "KPE-BRO8-12",
+    "description": "Product brochure A4 8-page (per 100) - lot 12",
+    "quantity": 10.0,
+    "unit_price": 3352,
+    "amount": 33520.0
+   },
+   {
+    "item_code": "KPE-VCRD-12",
+    "description": "Visiting cards 350 gsm (box of 100) - lot 12",
+    "quantity": 5.0,
+    "unit_price": 337,
+    "amount": 1685.0
+   },
+   {
+    "item_code": "KPE-LBL4-13",
+    "description": "Thermal labels 100x150 (roll of 500) - lot 13",
+    "quantity": 5.0,
+    "unit_price": 620,
+    "amount": 3100.0
+   },
+   {
+    "item_code": "KPE-BRO8-13",
+    "description": "Product brochure A4 8-page (per 100) - lot 13",
+    "quantity": 10.0,
+    "unit_price": 3352,
+    "amount": 33520.0
+   },
+   {
+    "item_code": "KPE-VCRD-13",
+    "description": "Visiting cards 350 gsm (box of 100) - lot 13",
+    "quantity": 2.0,
+    "unit_price": 337,
+    "amount": 674.0
+   },
+   {
+    "item_code": "KPE-LBL4-14",
+    "description": "Thermal labels 100x150 (roll of 500) - lot 14",
+    "quantity": 2.0,
+    "unit_price": 620,
+    "amount": 1240.0
+   },
+   {
+    "item_code": "KPE-BRO8-14",
+    "description": "Product brochure A4 8-page (per 100) - lot 14",
+    "quantity": 4.0,
+    "unit_price": 3352,
+    "amount": 13408.0
+   },
+   {
+    "item_code": "KPE-VCRD-14",
+    "description": "Visiting cards 350 gsm (box of 100) - lot 14",
+    "quantity": 4.0,
+    "unit_price": 337,
+    "amount": 1348.0
+   },
+   {
+    "item_code": "KPE-LBL4-15",
+    "description": "Thermal labels 100x150 (roll of 500) - lot 15",
+    "quantity": 5.0,
+    "unit_price": 620,
+    "amount": 3100.0
+   },
+   {
+    "item_code": "KPE-BRO8-15",
+    "description": "Product brochure A4 8-page (per 100) - lot 15",
+    "quantity": 5.0,
+    "unit_price": 3352,
+    "amount": 16760.0
+   },
+   {
+    "item_code": "KPE-VCRD-15",
+    "description": "Visiting cards 350 gsm (box of 100) - lot 15",
+    "quantity": 3.0,
+    "unit_price": 337,
+    "amount": 1011.0
+   },
+   {
+    "item_code": "KPE-LBL4-16",
+    "description": "Thermal labels 100x150 (roll of 500) - lot 16",
+    "quantity": 10.0,
+    "unit_price": 620,
+    "amount": 6200.0
+   },
+   {
+    "item_code": "KPE-BRO8-16",
+    "description": "Product brochure A4 8-page (per 100) - lot 16",
+    "quantity": 2.0,
+    "unit_price": 3352,
+    "amount": 6704.0
+   },
+   {
+    "item_code": "KPE-VCRD-16",
+    "description": "Visiting cards 350 gsm (box of 100) - lot 16",
+    "quantity": 4.0,
+    "unit_price": 337,
+    "amount": 1348.0
+   },
+   {
+    "item_code": "KPE-LBL4-17",
+    "description": "Thermal labels 100x150 (roll of 500) - lot 17",
+    "quantity": 10.0,
+    "unit_price": 620,
+    "amount": 6200.0
+   },
+   {
+    "item_code": "KPE-BRO8-17",
+    "description": "Product brochure A4 8-page (per 100) - lot 17",
+    "quantity": 10.0,
+    "unit_price": 3352,
+    "amount": 33520.0
+   },
+   {
+    "item_code": "KPE-VCRD-17",
+    "description": "Visiting cards 350 gsm (box of 100) - lot 17",
+    "quantity": 2.0,
+    "unit_price": 337,
+    "amount": 674.0
+   },
+   {
+    "item_code": "KPE-LBL4-18",
+    "description": "Thermal labels 100x150 (roll of 500) - lot 18",
+    "quantity": 3.0,
+    "unit_price": 620,
+    "amount": 1860.0
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 353750.0,
+  "tax_rate": 5.0,
+  "tax_amount": 17687.5,
+  "total": 371437.5,
+  "amount_in_words": "Rupees Three Lakh Seventy-One Thousand Four Hundred Thirty-Seven and Fifty Paise Only",
+  "prices_include_tax": false,
+  "bank": {
+   "account_holder": "Kaveri Printing Enterprises",
+   "account_number": "2559096217098",
+   "ifsc": "HDFC0474146",
+   "swift": "HDFCINBB",
+   "bank_name": "HDFC Bank"
+  }
+ },
+ "truth": {
+  "subtotal": 353750.0,
+  "tax_amount": 17687.5,
+  "total": 371437.5,
+  "vendor_id": "V02",
+  "po_id": "PO-80003",
+  "invoice_number": "1495"
+ },
+ "preconditions": [],
+ "damage": {},
+ "note": "multipage50",
+ "extra": {},
+ "original": null
+}

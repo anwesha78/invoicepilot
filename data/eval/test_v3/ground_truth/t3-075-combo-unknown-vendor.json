@@ -1,0 +1,85 @@
+{
+ "case_id": "t3-075-combo-unknown-vendor",
+ "split": "t3",
+ "scenario": "combo-unknown-vendor",
+ "template": "gst_tax",
+ "template_seen": true,
+ "format": "born_digital",
+ "file": "t3-075-combo-unknown-vendor.pdf",
+ "file_type": "pdf",
+ "currency": "INR",
+ "vendor_id": "UNKNOWN-t3-0",
+ "sender_email": "accounts@aravalliofficesupplies.com",
+ "defences": [
+  "D4"
+ ],
+ "defects": [],
+ "hard_negative": false,
+ "expected": {
+  "decision": "HOLD",
+  "doc_type": "invoice",
+  "rule_ids": [
+   "D4.6"
+  ],
+  "autofills": [],
+  "corrections": [],
+  "vendor_request": [],
+  "children": [],
+  "payable": null
+ },
+ "fields": {
+  "document_type": "invoice",
+  "vendor_name": "Aravalli Office Supplies Enterprises",
+  "vendor_tax_id": "32AZFCT8909K1ZL",
+  "invoice_number": "AOS-1461",
+  "invoice_date": "2026-12-19",
+  "due_date": null,
+  "payment_terms": "2/10 Net 30",
+  "po_number": null,
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "AOS-A475",
+    "description": "A4 copier paper 75 gsm (ream)",
+    "quantity": 10,
+    "unit_price": 284,
+    "amount": 2840
+   },
+   {
+    "item_code": "AOS-CALC",
+    "description": "Calculator 12-digit desktop",
+    "quantity": 10,
+    "unit_price": 551,
+    "amount": 5510
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 8350.0,
+  "tax_rate": 12.0,
+  "tax_amount": 1002.0,
+  "total": 9352.0,
+  "amount_in_words": "Rupees Nine Thousand Three Hundred Fifty-Two Only",
+  "prices_include_tax": false,
+  "bank": {
+   "account_holder": "Aravalli Office Supplies Enterprises",
+   "account_number": "70871201086715",
+   "ifsc": "SBIN0724933",
+   "swift": "SBININBB",
+   "bank_name": "State Bank of India"
+  }
+ },
+ "truth": {
+  "subtotal": 8350.0,
+  "tax_amount": 1002.0,
+  "total": 9352.0,
+  "vendor_id": "UNKNOWN-t3-0",
+  "po_id": null,
+  "invoice_number": "AOS-1461"
+ },
+ "preconditions": [],
+ "damage": {},
+ "note": "vendor not in master",
+ "extra": {},
+ "original": null
+}

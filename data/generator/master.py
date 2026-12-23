@@ -125,6 +125,20 @@ def _domain(name):
     return base
 
 
+def _name_key(name: str) -> str:
+    return "NAME:" + " ".join(name.lower().split())
+
+
+def _name_taken(name: str, used: set) -> bool:
+    """Two vendor records may never share a legal name (the only deliberate exception, the duplicate-vendor-record scenario, builds its
+    twin outside this function and with a different printed name). Test v2 had one such clash (WX3 / WX6), found in its error analysis."""
+    return _name_key(name) in used
+
+
+def _exhausted(country):
+    raise ValueError(f"vendor name pool exhausted ({country}); extend the word list for this split")
+
+
 def make_vendor(r: random.Random, vid: str, used: set, country="IN", industry=None, state=None, freelancer=False):
     ind = industry or r.choice(list(INDUSTRIES))
     cat, items = INDUSTRIES[ind]
@@ -133,6 +147,8 @@ def make_vendor(r: random.Random, vid: str, used: set, country="IN", industry=No
             person = r.choice([p for p in FREELANCERS if p not in used])
             used.add(person)
             name = f"{person} Design Studio" if r.random() < 0.5 else f"{person} Consulting"
+            if _name_taken(name, used):
+                name = next((n for n in (f"{person} Design Studio", f"{person} Consulting") if not _name_taken(n, used)), None) or _exhausted(country)
         else:
             for _ in range(500):
                 w = r.choice(PREFIX_WORDS)
@@ -141,6 +157,10 @@ def make_vendor(r: random.Random, vid: str, used: set, country="IN", industry=No
             used.add(w)
             used.add(f"{w}|{ind}")
             name = f"{w} {ind} {r.choice(IN_SUFFIX)}".replace("Lab ", "Lab Instruments ").replace("Office ", "Office Supplies ")
+            if _name_taken(name, used):     # deterministic fallback (no extra random draws, so earlier pools regenerate unchanged)
+                name = next((n for x in PREFIX_WORDS for sfx in IN_SUFFIX
+                             for n in [f"{x} {ind} {sfx}".replace("Lab ", "Lab Instruments ").replace("Office ", "Office Supplies ")]
+                             if x not in used and not _name_taken(n, used)), None) or _exhausted(country)
         st = state or r.choice(list(STATES))
         sname, cities = STATES[st]
         city = r.choice(cities)
@@ -159,7 +179,11 @@ def make_vendor(r: random.Random, vid: str, used: set, country="IN", industry=No
         spec = FOREIGN[country]
         w = r.choice([x for x in FOREIGN_WORDS[country] if x not in used] or FOREIGN_WORDS[country])
         used.add(w)
-        name = f"{w} {ind if ind != 'Machine Parts' else 'Maschinenbau' if country == 'DE' else 'Machine Parts'} {spec['suffix']}"
+        label = ind if ind != 'Machine Parts' else 'Maschinenbau' if country == 'DE' else 'Machine Parts'
+        name = f"{w} {label} {spec['suffix']}"
+        if _name_taken(name, used):         # word list used up: take the first word that gives an unused legal name, else stop
+            name = next((n for x in FOREIGN_WORDS[country] for n in [f"{x} {label} {spec['suffix']}"] if not _name_taken(n, used)), None) \
+                or _exhausted(country)
         swift, bname = r.choice(spec["banks"])
         if country == "US":
             acct, tax = str(r.randint(10**9, 10**12)), f"{r.randint(10, 99)}-{r.randint(1000000, 9999999)}"
@@ -174,6 +198,7 @@ def make_vendor(r: random.Random, vid: str, used: set, country="IN", industry=No
                  last_bank_change_date=(TODAY - timedelta(days=r.randint(200, 1100))).isoformat(), currency=spec["cur"],
                  default_tax_rate=spec["vat"], category=cat, industry=ind, invoice_prefix="".join(x[0] for x in name.split()[:2]).upper(),
                  payment_terms=r.choice(["Net 30", "Net 30", "Net 45"]), state="", country=country, freelancer=0)
+    used.add(_name_key(v["legal_name"]))
     # vendor-specific catalog: subset of industry items, price jitter so amounts never repeat across vendors
     fx = {"INR": 1.0, "EUR": 1 / 92.0, "USD": 1 / 84.0, "GBP": 1 / 107.0}[v["currency"]]
     chosen = r.sample(items, k=min(len(items), r.randint(min(3, len(items)), len(items))))

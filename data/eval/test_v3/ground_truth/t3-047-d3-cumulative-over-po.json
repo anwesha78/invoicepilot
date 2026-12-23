@@ -1,0 +1,92 @@
+{
+ "case_id": "t3-047-d3-cumulative-over-po",
+ "split": "t3",
+ "scenario": "d3-cumulative-over-po",
+ "template": "gst_bilingual",
+ "template_seen": true,
+ "format": "scan150",
+ "file": "t3-047-d3-cumulative-over-po.jpg",
+ "file_type": "jpg",
+ "currency": "INR",
+ "vendor_id": "V04",
+ "sender_email": "accounts@navkarvalvestraders.com",
+ "defences": [
+  "D3"
+ ],
+ "defects": [],
+ "hard_negative": false,
+ "expected": {
+  "decision": "PARTIAL",
+  "doc_type": "invoice",
+  "rule_ids": [
+   "D3.4"
+  ],
+  "autofills": [],
+  "corrections": [],
+  "vendor_request": [],
+  "children": [],
+  "payable": null
+ },
+ "fields": {
+  "document_type": "invoice",
+  "vendor_name": "Navkar Valves Traders",
+  "vendor_tax_id": "23NJGCS7724Y1ZG",
+  "invoice_number": "1755",
+  "invoice_date": "2026-12-17",
+  "due_date": null,
+  "payment_terms": "Net 45",
+  "po_number": "PO-80094",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "NVT-GSK50",
+    "description": "Spiral wound gasket DN50",
+    "quantity": 12,
+    "unit_price": 1061,
+    "amount": 12732
+   },
+   {
+    "item_code": "NVT-VLV25",
+    "description": "Stainless ball valve DN25",
+    "quantity": 10,
+    "unit_price": 7306,
+    "amount": 73060
+   },
+   {
+    "item_code": "NVT-CHK40",
+    "description": "Check valve DN40 PN16",
+    "quantity": 8,
+    "unit_price": 7856,
+    "amount": 62848
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 148640.0,
+  "tax_rate": 18.0,
+  "tax_amount": 26755.2,
+  "total": 175395.2,
+  "amount_in_words": "Rupees One Lakh Seventy-Five Thousand Three Hundred Ninety-Five and Twenty Paise Only",
+  "prices_include_tax": false,
+  "bank": {
+   "account_holder": "Navkar Valves Traders",
+   "account_number": "38994878036012",
+   "ifsc": "SBIN0976878",
+   "swift": "SBININBB",
+   "bank_name": "State Bank of India"
+  }
+ },
+ "truth": {
+  "subtotal": 148640.0,
+  "tax_amount": 26755.2,
+  "total": 175395.2,
+  "vendor_id": "V04",
+  "po_id": "PO-80094",
+  "invoice_number": "1755"
+ },
+ "preconditions": [],
+ "damage": {},
+ "note": "",
+ "extra": {},
+ "original": null
+}

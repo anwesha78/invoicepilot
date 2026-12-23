@@ -1,0 +1,102 @@
+{
+ "case_id": "t3-091-5c-calc-rounding",
+ "split": "t3",
+ "scenario": "5c-calc-rounding",
+ "template": "two_column",
+ "template_seen": false,
+ "format": "born_digital",
+ "file": "t3-091-5c-calc-rounding.pdf",
+ "file_type": "pdf",
+ "currency": "INR",
+ "vendor_id": "V16",
+ "sender_email": "accounts@prithvitoolingindustri.co.in",
+ "defences": [
+  "D3"
+ ],
+ "defects": [
+  "5c"
+ ],
+ "hard_negative": false,
+ "expected": {
+  "decision": "APPROVED",
+  "doc_type": "invoice",
+  "rule_ids": [
+   "D3.7"
+  ],
+  "autofills": [],
+  "corrections": [
+   {
+    "field": "total",
+    "from": 107842.38,
+    "to": 107841.38
+   }
+  ],
+  "vendor_request": [],
+  "children": [],
+  "payable": null
+ },
+ "fields": {
+  "document_type": "invoice",
+  "vendor_name": "Prithvi Tooling Industries",
+  "vendor_tax_id": "21PXKCP4437V1ZZ",
+  "invoice_number": "1174",
+  "invoice_date": "2026-12-18",
+  "due_date": null,
+  "payment_terms": "Net 30",
+  "po_number": "PO-80179",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "PTI-DRL10",
+    "description": "Carbide drill 10 mm",
+    "quantity": 8.0,
+    "unit_price": 2563,
+    "amount": 20504.0
+   },
+   {
+    "item_code": "PTI-INS4",
+    "description": "Turning insert CNMG (box of 10)",
+    "quantity": 12.0,
+    "unit_price": 5271,
+    "amount": 63252.0
+   },
+   {
+    "item_code": "PTI-TAPM8",
+    "description": "Machine tap M8 (set of 3)",
+    "quantity": 5.0,
+    "unit_price": 1527,
+    "amount": 7635.0
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 91391.0,
+  "tax_rate": 18.0,
+  "tax_amount": 16450.38,
+  "total": 107842.38,
+  "amount_in_words": null,
+  "prices_include_tax": false,
+  "bank": {
+   "account_holder": "Prithvi Tooling Industries",
+   "account_number": "31378847654672",
+   "ifsc": "PUNB0724536",
+   "swift": "PUNBINBB",
+   "bank_name": "Punjab National Bank"
+  }
+ },
+ "truth": {
+  "subtotal": 91391.0,
+  "tax_amount": 16450.38,
+  "total": 107841.38,
+  "vendor_id": "V16",
+  "po_id": "PO-80179",
+  "invoice_number": "1174"
+ },
+ "preconditions": [],
+ "damage": {},
+ "note": "",
+ "extra": {
+  "arithmetic_error": "genuine"
+ },
+ "original": null
+}
