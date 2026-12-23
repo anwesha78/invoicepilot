@@ -308,6 +308,26 @@ def compute(cases: list[dict]) -> dict:
                      decision_acc_positives=_r(sum(map(correct, pos)) / len(pos)) if pos else None,
                      hard_negatives=len(hn), hard_negative_pass=_r(sum(map(correct, hn)) / len(hn)) if hn else None,
                      hard_negative_fail_cases=[c["case_id"] for c in hn if not correct(c)])
+    # Table 7 by reading model: which model actually read each case (so set-to-set differences can be attributed to rules vs model mix)
+    def text_model(c):
+        rd = c.get("readers") or {}
+        r = rd.get("text") or rd.get("ocr") or {}
+        m = r.get("model") if r.get("ok") else None
+        if not m:
+            return "no text/OCR reading"
+        role = "primary" if m == "groq:openai/gpt-oss-120b" else "fallback"
+        return f"{m} ({role})"
+
+    def vision_model(c):
+        r = (c.get("readers") or {}).get("vision")
+        if not r:
+            return "no vision reader (text PDF)"
+        return r.get("model") if r.get("ok") else "vision failed"
+    t7 = dict(text_or_ocr=_group(cases, lambda c: [text_model(c)], correct, fields_all),
+              provider=_group(cases, lambda c: ["Groq primary (gpt-oss-120b)" if text_model(c).startswith("groq:openai/gpt-oss-120b") else
+                                                  "Gemini fallback" if text_model(c).startswith("gemini") else
+                                                  "Groq fallback" if text_model(c).startswith("groq") else "no text/OCR reading"], correct, fields_all),
+              vision=_group(cases, lambda c: [vision_model(c)], correct, fields_all))
     # Table 3 per defect
     t3 = _group(cases, lambda c: c["gt"].get("defects") or [], correct, fields_all)
     # Table 4 per format / currency
@@ -324,7 +344,7 @@ def compute(cases: list[dict]) -> dict:
                    fired=sorted(fired(c)), reason=(c.get("reason") or "")[:300], format=c["gt"]["format"], defects=c["gt"].get("defects"))
               for c in cases if not correct(c)]
     field_err = Counter(f for _, fs in fields_all for f, ok in fs if not ok)
-    return dict(table1=t1, table2=t2, table3=t3, table4=t4, table5=t5, confusion={k: dict(v) for k, v in cm.items()}, errors=errors,
+    return dict(table1=t1, table2=t2, table3=t3, table4=t4, table5=t5, table7=t7, confusion={k: dict(v) for k, v in cm.items()}, errors=errors,
                 field_errors=dict(field_err.most_common()))
 
 
@@ -399,7 +419,10 @@ def report(m: dict, split: str, extra: dict | None = None) -> str:
                  f"{fa['k']}/{fa['n']} | {nw['signals_cases']} |")
     for title, key, tbl in (("Table 3 - Per defect type", None, m["table3"]), ("Table 4a - Per format", None, m["table4"]["format"]),
                             ("Table 4b - Per currency", None, m["table4"]["currency"]), ("Table 5a - Seen vs unseen templates", None, m["table5"]["templates"]),
-                            ("Table 5b - Per template", None, m["table5"]["per_template"])):
+                            ("Table 5b - Per template", None, m["table5"]["per_template"]),
+                            ("Table 7a - By reading provider (text / OCR reader)", None, (m.get("table7") or {}).get("provider", {})),
+                            ("Table 7b - By text / OCR reading model", None, (m.get("table7") or {}).get("text_or_ocr", {})),
+                            ("Table 7c - By vision reading model (scans)", None, (m.get("table7") or {}).get("vision", {}))):
         L += ["", f"## {title}", "", "| Group | n | Decision acc | Field acc | False approvals |", "|---|---|---|---|---|"]
         for k, r in tbl.items():
             L.append(f"| {k} | {r['n']} | {fmt(r['decision_acc'])} | {fmt(r['field_acc'])} | {r['false_approvals']} |")
