@@ -1,0 +1,337 @@
+{
+ "case_id": "t2-009-happy-zero",
+ "split": "test_v2",
+ "gt": {
+  "case_id": "t2-009-happy-zero",
+  "split": "t2",
+  "scenario": "happy-zero",
+  "template": "letterhead",
+  "template_seen": false,
+  "format": "scan300",
+  "file": "t2-009-happy-zero.pdf",
+  "file_type": "pdf",
+  "currency": "GBP",
+  "vendor_id": "WX4",
+  "sender_email": "accounts@penninevalvesltd.co.uk",
+  "defences": [],
+  "defects": [],
+  "hard_negative": false,
+  "expected": {
+   "decision": "APPROVED",
+   "doc_type": "invoice",
+   "rule_ids": [],
+   "autofills": [],
+   "corrections": [],
+   "vendor_request": [],
+   "children": [],
+   "payable": null
+  },
+  "fields": {
+   "document_type": "invoice",
+   "vendor_name": "Pennine Valves Ltd",
+   "vendor_tax_id": "GB764774139",
+   "invoice_number": "PV1136",
+   "invoice_date": "2026-12-16",
+   "due_date": null,
+   "payment_terms": "Net 30",
+   "po_number": "PO-70020",
+   "currency": "GBP",
+   "billing_period": null,
+   "line_items": [
+    {
+     "item_code": "PV-CHK40",
+     "description": "Check valve DN40 PN16",
+     "quantity": 2.0,
+     "unit_price": 83.91,
+     "amount": 167.82
+    },
+    {
+     "item_code": "PV-VLV25",
+     "description": "Stainless ball valve DN25",
+     "quantity": 25.0,
+     "unit_price": 73.87,
+     "amount": 1846.75
+    }
+   ],
+   "extra_charges": [],
+   "subtotal": 2014.57,
+   "tax_rate": 0.0,
+   "tax_amount": 0.0,
+   "total": 2014.57,
+   "amount_in_words": null,
+   "prices_include_tax": false,
+   "bank": {
+    "account_holder": "Pennine Valves Ltd",
+    "account_number": "GB59BARC04596385051215",
+    "ifsc": null,
+    "swift": "LOYDGB2LXXX",
+    "bank_name": "Lloyds Bank"
+   }
+  },
+  "truth": {
+   "subtotal": 2014.57,
+   "tax_amount": 0.0,
+   "total": 2014.57,
+   "vendor_id": "WX4",
+   "po_id": "PO-70020",
+   "invoice_number": "PV1136"
+  },
+  "preconditions": [],
+  "damage": {},
+  "note": "zero",
+  "extra": {},
+  "original": null
+ },
+ "ok": true,
+ "decision": "APPROVED",
+ "reason": "All checks passed: duplicates (D1), bank (D2), 3-way match (D3) and data quality (D4). Work completed automatically: D4.6.",
+ "kind": "STRAIGHT_THROUGH",
+ "rules": [],
+ "ext": {
+  "document_type": "invoice",
+  "vendor_name": "Pennine Valves Ltd",
+  "vendor_tax_id": "GB764774139",
+  "vendor_address": "133 Rue de la Gare, Coventry",
+  "invoice_number": "PV1136",
+  "invoice_date": "2026-12-16",
+  "due_date": "2027-01-15",
+  "payment_terms": "Net 30",
+  "po_number": "PO-70020",
+  "currency": "GBP",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "PV-CHK40",
+    "description": "Check valve DN40 PN16",
+    "quantity": 2.0,
+    "unit_price": 83.91,
+    "amount": 167.82,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "PV-VLV25",
+    "description": "Stainless ball valve DN25",
+    "quantity": 25.0,
+    "unit_price": 73.87,
+    "amount": 1846.75,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 2014.57,
+  "tax_rate": 0.0,
+  "tax_amount": 0.0,
+  "tax_breakdown": [
+   {
+    "rate": 0.0,
+    "taxable": 2014.57,
+    "tax": 0.0
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 2014.57,
+  "amount_in_words": null,
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Pennine Valves Ltd",
+   "account_number": "GB59BARC04596385051215",
+   "ifsc": null,
+   "swift": "LOYDGB2LXXX",
+   "bank_name": "Lloyds Bank"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "ext_read": {
+  "document_type": "invoice",
+  "vendor_name": "Pennine Valves Ltd",
+  "vendor_tax_id": "GB764774139",
+  "vendor_address": "133 Rue de la Gare, Coventry",
+  "invoice_number": "PV1136",
+  "invoice_date": "2026-12-16",
+  "due_date": null,
+  "payment_terms": "Net 30",
+  "po_number": "PO-70020",
+  "currency": "GBP",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "PV-CHK40",
+    "description": "Check valve DN40 PN16",
+    "quantity": 2.0,
+    "unit_price": 83.91,
+    "amount": 167.82,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "PV-VLV25",
+    "description": "Stainless ball valve DN25",
+    "quantity": 25.0,
+    "unit_price": 73.87,
+    "amount": 1846.75,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 2014.57,
+  "tax_rate": 0.0,
+  "tax_amount": 0.0,
+  "tax_breakdown": [
+   {
+    "rate": 0.0,
+    "taxable": 2014.57,
+    "tax": 0.0
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 2014.57,
+  "amount_in_words": null,
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Pennine Valves Ltd",
+   "account_number": "GB59BARC04596385051215",
+   "ifsc": null,
+   "swift": "LOYDGB2LXXX",
+   "bank_name": "Lloyds Bank"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "fills": [
+  {
+   "field": "due_date",
+   "value": "2027-01-15",
+   "source": "terms",
+   "how": "invoice date + 'Net 30'"
+  }
+ ],
+ "corrections": [],
+ "missing": [],
+ "timings": {
+  "intake": 0.8,
+  "read": 7782.9,
+  "extract": 15478.0,
+  "verify": 28.3,
+  "match": 10.3,
+  "D0": 1.2,
+  "D1": 7.7,
+  "D2": 2.8,
+  "D3": 1.0,
+  "D4": 1.2,
+  "decide": 0.9,
+  "resolve": 13.7,
+  "total": 23388.1,
+  "complete": 23388.1
+ },
+ "cost_usd": 0.0007365000000000001,
+ "cached": false,
+ "readers": {
+  "ocr": {
+   "ok": true,
+   "model": "gemini:gemini-3.5-flash-lite",
+   "ms": 10398,
+   "cached": false,
+   "error": null,
+   "tried": [
+    {
+     "model": "groq:openai/gpt-oss-120b",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: groq:openai/gpt-oss-120b rate-limited until 23:22"
+    },
+    {
+     "model": "gemini:gemini-3.5-flash-lite",
+     "ok": true,
+     "ms": 10398,
+     "cached": false,
+     "error": null
+    }
+   ],
+   "engine": "doctr"
+  },
+  "vision": {
+   "ok": true,
+   "model": "gemini:gemini-3.1-flash-lite",
+   "ms": 2463,
+   "cached": false,
+   "error": null,
+   "tried": [
+    {
+     "model": "gemini:gemini-3.5-flash",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: gemini:gemini-3.5-flash rate-limited until 23:23"
+    },
+    {
+     "model": "gemini:gemini-3.5-flash-lite",
+     "ok": false,
+     "ms": 3622,
+     "cached": false,
+     "error": "InstructorRetryException: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}"
+    },
+    {
+     "model": "gemini:gemini-3.1-flash-lite",
+     "ok": true,
+     "ms": 2463,
+     "cached": false,
+     "error": null
+    }
+   ],
+   "engine": null
+  }
+ },
+ "quality": {
+  "kind": "scan",
+  "rotation": 0,
+  "skew": 0.2,
+  "perspective": false,
+  "blur": 658.8,
+  "usable": true,
+  "pages": 1,
+  "ocr_engine": "doctr",
+  "ocr_conf": 0.99
+ },
+ "vendor_id": "WX4",
+ "po_id": "PO-70020",
+ "po_source": "invoice",
+ "internal_ref": null,
+ "payable": 2014.57,
+ "children": null,
+ "audit": [
+  {
+   "event": "intake",
+   "data": "{\"filename\": \"t2-009-happy-zero.pdf\", \"sha256\": \"2b150d50aa73390082653f8dfae50727d10882417bc159135ed045abfa46c906\", \"sender\": \"accounts@penninevalvesltd.co.uk\", \"bytes\": 397796}"
+  },
+  {
+   "event": "decision",
+   "data": "{\"decision\": \"APPROVED\", \"reason\": \"All checks passed: duplicates (D1), bank (D2), 3-way match (D3) and data quality (D4). Work completed automatically: D4.6.\", \"failed\": []}"
+  },
+  {
+   "event": "resolved",
+   "data": "{\"decision\": \"APPROVED\", \"payments\": [\"PAY-00001\"], \"notifications\": [], \"tasks\": []}"
+  }
+ ],
+ "notifications": [],
+ "tasks": [],
+ "wall_s": 23.39
+}

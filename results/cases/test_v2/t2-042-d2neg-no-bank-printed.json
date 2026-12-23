@@ -1,0 +1,334 @@
+{
+ "case_id": "t2-042-d2neg-no-bank-printed",
+ "split": "test_v2",
+ "gt": {
+  "case_id": "t2-042-d2neg-no-bank-printed",
+  "split": "t2",
+  "scenario": "d2neg-no-bank-printed",
+  "template": "letterhead",
+  "template_seen": false,
+  "format": "born_digital",
+  "file": "t2-042-d2neg-no-bank-printed.pdf",
+  "file_type": "pdf",
+  "currency": "INR",
+  "vendor_id": "W04",
+  "sender_email": "accounts@sharavatimachinepartsl.com",
+  "defences": [
+   "D2"
+  ],
+  "defects": [],
+  "hard_negative": true,
+  "expected": {
+   "decision": "APPROVED",
+   "doc_type": "invoice",
+   "rule_ids": [],
+   "autofills": [
+    {
+     "field": "bank.account_number",
+     "source": "vendor_master"
+    }
+   ],
+   "corrections": [],
+   "vendor_request": [],
+   "children": [],
+   "payable": null
+  },
+  "fields": {
+   "document_type": "invoice",
+   "vendor_name": "Sharavati Machine Parts LLP",
+   "vendor_tax_id": "21SVLCU8989C1Z8",
+   "invoice_number": "SMP-1631",
+   "invoice_date": "2026-12-18",
+   "due_date": null,
+   "payment_terms": "Net 45",
+   "po_number": "PO-70087",
+   "currency": "INR",
+   "billing_period": null,
+   "line_items": [
+    {
+     "item_code": "SMP-CPL3",
+     "description": "Flexible coupling size 3",
+     "quantity": 12.0,
+     "unit_price": 9851,
+     "amount": 118212.0
+    },
+    {
+     "item_code": "SMP-SB2210",
+     "description": "Spindle bearing assembly SB-2210",
+     "quantity": 5.0,
+     "unit_price": 163098,
+     "amount": 815490.0
+    },
+    {
+     "item_code": "SMP-GR118",
+     "description": "Helical gear module 2.5, 118 T",
+     "quantity": 3.0,
+     "unit_price": 55361,
+     "amount": 166083.0
+    }
+   ],
+   "extra_charges": [],
+   "subtotal": 1099785.0,
+   "tax_rate": 12.0,
+   "tax_amount": 131974.2,
+   "total": 1231759.2,
+   "amount_in_words": "Rupees Twelve Lakh Thirty-One Thousand Seven Hundred Fifty-Nine and Twenty Paise Only",
+   "prices_include_tax": false,
+   "bank": {
+    "account_holder": null,
+    "account_number": null,
+    "ifsc": null,
+    "swift": null,
+    "bank_name": null
+   }
+  },
+  "truth": {
+   "subtotal": 1099785.0,
+   "tax_amount": 131974.2,
+   "total": 1231759.2,
+   "vendor_id": "W04",
+   "po_id": "PO-70087",
+   "invoice_number": "SMP-1631"
+  },
+  "preconditions": [],
+  "damage": {},
+  "note": "",
+  "extra": {},
+  "original": null
+ },
+ "ok": true,
+ "decision": "APPROVED",
+ "reason": "All checks passed: duplicates (D1), bank (D2), 3-way match (D3) and data quality (D4). Work completed automatically: D4.6.",
+ "kind": "STRAIGHT_THROUGH",
+ "rules": [],
+ "ext": {
+  "document_type": "invoice",
+  "vendor_name": "Sharavati Machine Parts LLP",
+  "vendor_tax_id": "21SVLCU8989C1Z8",
+  "vendor_address": "73, Ambattur Industrial Estate, Cuttack 424447, Odisha",
+  "invoice_number": "SMP-1631",
+  "invoice_date": "2026-12-18",
+  "due_date": "2027-02-01",
+  "payment_terms": "Net 45",
+  "po_number": "PO-70087",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "SMP-CPL3",
+    "description": "Flexible coupling size 3",
+    "quantity": 12.0,
+    "unit_price": 9851.0,
+    "amount": 118212.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "SMP-SB2210",
+    "description": "Spindle bearing assembly SB-2210",
+    "quantity": 5.0,
+    "unit_price": 163098.0,
+    "amount": 815490.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "SMP-GR118",
+    "description": "Helical gear module 2.5, 118 T",
+    "quantity": 3.0,
+    "unit_price": 55361.0,
+    "amount": 166083.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 1099785.0,
+  "tax_rate": 12.0,
+  "tax_amount": 131974.2,
+  "tax_breakdown": [
+   {
+    "rate": 12.0,
+    "taxable": 1099785.0,
+    "tax": 131974.2
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 1231759.2,
+  "amount_in_words": "Rupees Twelve Lakh Thirty-One Thousand Seven Hundred Fifty-Nine and Twenty Paise Only",
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Sharavati Machine Parts LLP",
+   "account_number": "63403277541405",
+   "ifsc": "ICIC0176308",
+   "swift": "ICICINBB",
+   "bank_name": "ICICI Bank"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "ext_read": {
+  "document_type": "invoice",
+  "vendor_name": "Sharavati Machine Parts LLP",
+  "vendor_tax_id": "21SVLCU8989C1Z8",
+  "vendor_address": "73, Ambattur Industrial Estate, Cuttack 424447, Odisha",
+  "invoice_number": "SMP-1631",
+  "invoice_date": "2026-12-18",
+  "due_date": null,
+  "payment_terms": "Net 45",
+  "po_number": "PO-70087",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "SMP-CPL3",
+    "description": "Flexible coupling size 3",
+    "quantity": 12.0,
+    "unit_price": 9851.0,
+    "amount": 118212.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "SMP-SB2210",
+    "description": "Spindle bearing assembly SB-2210",
+    "quantity": 5.0,
+    "unit_price": 163098.0,
+    "amount": 815490.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "SMP-GR118",
+    "description": "Helical gear module 2.5, 118 T",
+    "quantity": 3.0,
+    "unit_price": 55361.0,
+    "amount": 166083.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 1099785.0,
+  "tax_rate": 12.0,
+  "tax_amount": 131974.2,
+  "tax_breakdown": [
+   {
+    "rate": 12.0,
+    "taxable": 1099785.0,
+    "tax": 131974.2
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 1231759.2,
+  "amount_in_words": "Rupees Twelve Lakh Thirty-One Thousand Seven Hundred Fifty-Nine and Twenty Paise Only",
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": null,
+   "account_number": null,
+   "ifsc": null,
+   "swift": null,
+   "bank_name": null
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "fills": [
+  {
+   "field": "bank.account_number",
+   "value": "63403277541405",
+   "source": "vendor_master",
+   "how": "no bank details printed; verified master account"
+  },
+  {
+   "field": "due_date",
+   "value": "2027-02-01",
+   "source": "terms",
+   "how": "invoice date + 'Net 45'"
+  }
+ ],
+ "corrections": [],
+ "missing": [],
+ "timings": {
+  "intake": 0.9,
+  "read": 15.6,
+  "extract": 3620.0,
+  "verify": 28.0,
+  "match": 8.4,
+  "D0": 1.2,
+  "D1": 7.0,
+  "D2": 2.1,
+  "D3": 1.2,
+  "D4": 1.1,
+  "decide": 1.0,
+  "resolve": 15.1,
+  "total": 3751.6,
+  "complete": 3751.6
+ },
+ "cost_usd": 0.0004147,
+ "cached": false,
+ "readers": {
+  "text": {
+   "ok": true,
+   "model": "gemini:gemini-3.5-flash-lite",
+   "ms": 2122,
+   "cached": false,
+   "error": null,
+   "tried": [
+    {
+     "model": "groq:openai/gpt-oss-120b",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: groq:openai/gpt-oss-120b rate-limited until 23:22"
+    },
+    {
+     "model": "gemini:gemini-3.5-flash-lite",
+     "ok": true,
+     "ms": 2122,
+     "cached": false,
+     "error": null
+    }
+   ],
+   "engine": null
+  }
+ },
+ "quality": {
+  "kind": "text"
+ },
+ "vendor_id": "W04",
+ "po_id": "PO-70087",
+ "po_source": "invoice",
+ "internal_ref": null,
+ "payable": 1231759.2,
+ "children": null,
+ "audit": [
+  {
+   "event": "intake",
+   "data": "{\"filename\": \"t2-042-d2neg-no-bank-printed.pdf\", \"sha256\": \"ff78a99de5b886a2900c013b0bad9b908ef0a8aeb3d95789747166663b15b68f\", \"sender\": \"accounts@sharavatimachinepartsl.com\", \"bytes\": 3331}"
+  },
+  {
+   "event": "decision",
+   "data": "{\"decision\": \"APPROVED\", \"reason\": \"All checks passed: duplicates (D1), bank (D2), 3-way match (D3) and data quality (D4). Work completed automatically: D4.6.\", \"failed\": []}"
+  },
+  {
+   "event": "resolved",
+   "data": "{\"decision\": \"APPROVED\", \"payments\": [\"PAY-00001\"], \"notifications\": [], \"tasks\": []}"
+  }
+ ],
+ "notifications": [],
+ "tasks": [],
+ "wall_s": 3.76
+}

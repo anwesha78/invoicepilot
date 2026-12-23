@@ -1,0 +1,458 @@
+{
+ "case_id": "t2-123-5c-calc-stated_vs_applied",
+ "split": "test_v2",
+ "gt": {
+  "case_id": "t2-123-5c-calc-stated_vs_applied",
+  "split": "t2",
+  "scenario": "5c-calc-stated_vs_applied",
+  "template": "handwritten",
+  "template_seen": true,
+  "format": "scan300",
+  "file": "t2-123-5c-calc-stated_vs_applied.pdf",
+  "file_type": "pdf",
+  "currency": "INR",
+  "vendor_id": "W12",
+  "sender_email": "accounts@penchfasteners.in",
+  "defences": [
+   "D3"
+  ],
+  "defects": [
+   "5c"
+  ],
+  "hard_negative": false,
+  "expected": {
+   "decision": "HOLD",
+   "doc_type": "invoice",
+   "rule_ids": [
+    "D3.7"
+   ],
+   "autofills": [],
+   "corrections": [],
+   "vendor_request": [
+    "corrected_invoice"
+   ],
+   "children": [],
+   "payable": null
+  },
+  "fields": {
+   "document_type": "invoice",
+   "vendor_name": "Pench Fasteners Pvt Ltd",
+   "vendor_tax_id": "23PEECJ1175N1ZT",
+   "invoice_number": "PFP/26-27/1385",
+   "invoice_date": "2026-12-19",
+   "due_date": null,
+   "payment_terms": "Net 45",
+   "po_number": "PO-70270",
+   "currency": "INR",
+   "billing_period": null,
+   "line_items": [
+    {
+     "item_code": "PFP-WS12",
+     "description": "Flat washer 12 mm (box of 200)",
+     "quantity": 100.0,
+     "unit_price": 447,
+     "amount": 44700.0
+    },
+    {
+     "item_code": "PFP-AN10",
+     "description": "Anchor fastener 10 mm (pack of 50)",
+     "quantity": 8.0,
+     "unit_price": 2448,
+     "amount": 19584.0
+    },
+    {
+     "item_code": "PFP-TR10",
+     "description": "Threaded rod M10 x 1 m",
+     "quantity": 60.0,
+     "unit_price": 249,
+     "amount": 14940.0
+    }
+   ],
+   "extra_charges": [],
+   "subtotal": 79224.0,
+   "tax_rate": 18.0,
+   "tax_amount": 9506.88,
+   "total": 88730.88,
+   "amount_in_words": "Rupees Eighty-Eight Thousand Seven Hundred Thirty and Eighty-Eight Paise Only",
+   "prices_include_tax": false,
+   "bank": {
+    "account_holder": "Pench Fasteners Pvt Ltd",
+    "account_number": "33620300212971",
+    "ifsc": "HDFC0551433",
+    "swift": "HDFCINBB",
+    "bank_name": "HDFC Bank"
+   }
+  },
+  "truth": {
+   "subtotal": 79224.0,
+   "tax_amount": 14260.32,
+   "total": 93484.32,
+   "vendor_id": "W12",
+   "po_id": "PO-70270",
+   "invoice_number": "PFP/26-27/1385"
+  },
+  "preconditions": [],
+  "damage": {},
+  "note": "",
+  "extra": {
+   "arithmetic_error": "genuine"
+  },
+  "original": null
+ },
+ "ok": true,
+ "decision": "HOLD",
+ "reason": "Needs human review: D3.7 Vendor arithmetic error (confirmed on re-read): subtotal x tax rate = tax: printed 9,506.88, should be 14,260.32; tax row 1: base x 18% = tax: printed 9,506.88, should be 14,260.32. Corrected invoice requested.; D3.8 Computed amount to pay 93,484.32 differs from the invoice total 88,730.88 by +4,753.44; an approval must pay what the invoice states.",
+ "kind": "HUMAN_REVIEW",
+ "rules": [
+  {
+   "rule_id": "D2.6",
+   "defence": "D2",
+   "name": "Behaviour",
+   "passed": false,
+   "severity": "signal",
+   "message": "amount z-score 16.3 vs vendor history.",
+   "evidence": {
+    "z_score": 16.28,
+    "history": 9,
+    "signals": [
+     "amount z-score 16.3 vs vendor history"
+    ],
+    "verified_change": false
+   },
+   "weight": 0.15,
+   "na": false
+  },
+  {
+   "rule_id": "D3.7",
+   "defence": "D3",
+   "name": "Arithmetic + currency",
+   "passed": false,
+   "severity": "hold",
+   "message": "Vendor arithmetic error (confirmed on re-read): subtotal x tax rate = tax: printed 9,506.88, should be 14,260.32; tax row 1: base x 18% = tax: printed 9,506.88, should be 14,260.32. Corrected invoice requested.",
+   "evidence": {
+    "checks": [
+     {
+      "check": "subtotal x tax rate = tax",
+      "ok": false,
+      "expected": 14260.32,
+      "got": 9506.88,
+      "fields": [
+       "tax_rate",
+       "tax_amount"
+      ]
+     },
+     {
+      "check": "tax row 1: base x 18% = tax",
+      "ok": false,
+      "expected": 14260.32,
+      "got": 9506.88,
+      "fields": [
+       "tax_breakdown",
+       "tax_amount"
+      ]
+     }
+    ]
+   },
+   "weight": 0.0,
+   "na": false
+  },
+  {
+   "rule_id": "D3.8",
+   "defence": "D3",
+   "name": "Pay = invoice total",
+   "passed": false,
+   "severity": "hold",
+   "message": "Computed amount to pay 93,484.32 differs from the invoice total 88,730.88 by +4,753.44; an approval must pay what the invoice states.",
+   "evidence": {
+    "payable": 93484.32,
+    "total": 88730.88,
+    "gap": 4753.44
+   },
+   "weight": 0.0,
+   "na": false
+  }
+ ],
+ "ext": {
+  "document_type": "invoice",
+  "vendor_name": "Pench Fasteners Pvt Ltd",
+  "vendor_tax_id": "23PEECJ1175N1ZT",
+  "vendor_address": "88, MIDC Phase II, Indore 317837, Madhya Pradesh",
+  "invoice_number": "PFP/26-27/1385",
+  "invoice_date": "2026-12-19",
+  "due_date": "2027-02-02",
+  "payment_terms": "Net 45",
+  "po_number": "PO-70270",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "PFP-WS12",
+    "description": "Flat washer 12 mm (box of 200)",
+    "quantity": 100.0,
+    "unit_price": 447.0,
+    "amount": 44700.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "PFP-AN10",
+    "description": "Anchor fastener 10 mm (pack of 50)",
+    "quantity": 8.0,
+    "unit_price": 2448.0,
+    "amount": 19584.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "PFP-TR10",
+    "description": "Threaded rod M10 x 1 m",
+    "quantity": 60.0,
+    "unit_price": 249.0,
+    "amount": 14940.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 79224.0,
+  "tax_rate": 18.0,
+  "tax_amount": 9506.88,
+  "tax_breakdown": [
+   {
+    "rate": 18.0,
+    "taxable": 79224.0,
+    "tax": 9506.88
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 88730.88,
+  "amount_in_words": "Rupees Eighty-Eight Thousand Seven Hundred Thirty and Eighty-Eight Paise Only",
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Pench Fasteners Pvt Ltd",
+   "account_number": "33620300212971",
+   "ifsc": "HDFC0551433",
+   "swift": "HDFCINBB",
+   "bank_name": "HDFC Bank"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "ext_read": {
+  "document_type": "invoice",
+  "vendor_name": "Pench Fasteners Pvt Ltd",
+  "vendor_tax_id": "23PEECJ1175N1ZT",
+  "vendor_address": "88, MIDC Phase II, Indore 317837, Madhya Pradesh",
+  "invoice_number": "PFP/26-27/1385",
+  "invoice_date": "2026-12-19",
+  "due_date": null,
+  "payment_terms": "Net 45",
+  "po_number": "PO-70270",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "PFP-WS12",
+    "description": "Flat washer 12 mm (box of 200)",
+    "quantity": 100.0,
+    "unit_price": 447.0,
+    "amount": 44700.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "PFP-AN10",
+    "description": "Anchor fastener 10 mm (pack of 50)",
+    "quantity": 8.0,
+    "unit_price": 2448.0,
+    "amount": 19584.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "PFP-TR10",
+    "description": "Threaded rod M10 x 1 m",
+    "quantity": 60.0,
+    "unit_price": 249.0,
+    "amount": 14940.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 79224.0,
+  "tax_rate": 18.0,
+  "tax_amount": 9506.88,
+  "tax_breakdown": [
+   {
+    "rate": 18.0,
+    "taxable": 79224.0,
+    "tax": 9506.88
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 88730.88,
+  "amount_in_words": "Rupees Eighty-Eight Thousand Seven Hundred Thirty and Eighty-Eight Paise Only",
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Pench Fasteners Pvt Ltd",
+   "account_number": "33620300212971",
+   "ifsc": "HDFC0551433",
+   "swift": "HDFCINBB",
+   "bank_name": "HDFC Bank"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "fills": [
+  {
+   "field": "due_date",
+   "value": "2027-02-02",
+   "source": "terms",
+   "how": "invoice date + 'Net 45'"
+  }
+ ],
+ "corrections": [],
+ "missing": [],
+ "timings": {
+  "intake": 2.8,
+  "read": 9181.3,
+  "extract": 27466.5,
+  "verify": 2526.2,
+  "match": 10.2,
+  "D0": 1.3,
+  "D1": 7.5,
+  "D2": 2.6,
+  "D3": 1.1,
+  "D4": 1.1,
+  "decide": 0.9,
+  "resolve": 5.4,
+  "total": 39262.5,
+  "complete": 39262.5
+ },
+ "cost_usd": 0.0013588500000000002,
+ "cached": false,
+ "readers": {
+  "ocr": {
+   "ok": true,
+   "model": "groq:openai/gpt-oss-20b",
+   "ms": 1246,
+   "cached": false,
+   "error": null,
+   "tried": [
+    {
+     "model": "groq:openai/gpt-oss-120b",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: groq:openai/gpt-oss-120b rate-limited until 23:22"
+    },
+    {
+     "model": "gemini:gemini-3.5-flash-lite",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: gemini:gemini-3.5-flash-lite rate-limited until 01:32"
+    },
+    {
+     "model": "gemini:gemini-3.1-flash-lite",
+     "ok": false,
+     "ms": 5227,
+     "cached": false,
+     "error": "InstructorRetryException: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}"
+    },
+    {
+     "model": "groq:openai/gpt-oss-20b",
+     "ok": true,
+     "ms": 1246,
+     "cached": false,
+     "error": null
+    }
+   ],
+   "engine": "doctr"
+  },
+  "vision": {
+   "ok": true,
+   "model": "gemini:gemini-3.1-flash-lite",
+   "ms": 6560,
+   "cached": false,
+   "error": null,
+   "tried": [
+    {
+     "model": "gemini:gemini-3.5-flash",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: gemini:gemini-3.5-flash rate-limited until 23:23"
+    },
+    {
+     "model": "gemini:gemini-3.5-flash-lite",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: gemini:gemini-3.5-flash-lite rate-limited until 01:32"
+    },
+    {
+     "model": "gemini:gemini-3.1-flash-lite",
+     "ok": true,
+     "ms": 6560,
+     "cached": false,
+     "error": null
+    }
+   ],
+   "engine": null
+  }
+ },
+ "quality": {
+  "kind": "scan",
+  "rotation": 0,
+  "skew": -0.2,
+  "perspective": false,
+  "blur": 1173.9,
+  "usable": true,
+  "pages": 1,
+  "ocr_engine": "doctr",
+  "ocr_conf": 0.994
+ },
+ "vendor_id": "W12",
+ "po_id": "PO-70270",
+ "po_source": "invoice",
+ "internal_ref": null,
+ "payable": 93484.32,
+ "children": null,
+ "audit": [
+  {
+   "event": "intake",
+   "data": "{\"filename\": \"t2-123-5c-calc-stated_vs_applied.pdf\", \"sha256\": \"c59dc204b75c154bf38a19490e6270f8f494956c32b26da69b0929edefa57e5e\", \"sender\": \"accounts@penchfasteners.in\", \"bytes\": 645400}"
+  },
+  {
+   "event": "decision",
+   "data": "{\"decision\": \"HOLD\", \"reason\": \"Needs human review: D3.7 Vendor arithmetic error (confirmed on re-read): subtotal x tax rate = tax: printed 9,506.88, should be 14,260.32; tax row 1: base x 18% = tax: printed 9,506.88, should be 14,260.32. Corrected invoice requested.; D3.8 Computed amount to pay 93,484.32 differs from the invoice total 88,730.88 by +4,753.44; an approval must pay what the invoice states.\", \"failed\": [\"D2.6\", \"D3.7\", \"D3.8\"]}"
+  },
+  {
+   "event": "resolved",
+   "data": "{\"decision\": \"HOLD\", \"payments\": [], \"notifications\": [], \"tasks\": [\"T-00001\"]}"
+  }
+ ],
+ "notifications": [],
+ "tasks": [
+  {
+   "type": "scan_review",
+   "title": "Review PFP/26-27/1385: Needs human review: D3.7 Vendor arithmetic error (confirmed on re-read): subtotal x tax rate = tax: printed 9,506.88, should be 14,260.32, tax row 1: base x 18%",
+   "assignee_role": "ap"
+  }
+ ],
+ "wall_s": 39.27
+}

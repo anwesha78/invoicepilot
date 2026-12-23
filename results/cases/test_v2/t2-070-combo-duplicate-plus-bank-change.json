@@ -1,0 +1,534 @@
+{
+ "case_id": "t2-070-combo-duplicate-plus-bank-change",
+ "split": "test_v2",
+ "gt": {
+  "case_id": "t2-070-combo-duplicate-plus-bank-change",
+  "split": "t2",
+  "scenario": "combo-duplicate-plus-bank-change",
+  "template": "gst_einvoice",
+  "template_seen": true,
+  "format": "born_digital",
+  "file": "t2-070-combo-duplicate-plus-bank-change.pdf",
+  "file_type": "pdf",
+  "currency": "INR",
+  "vendor_id": "W09",
+  "sender_email": "accounts@konarkpackagingenterpr.com",
+  "defences": [
+   "D1",
+   "D2"
+  ],
+  "defects": [],
+  "hard_negative": false,
+  "expected": {
+   "decision": "REJECTED",
+   "doc_type": "invoice",
+   "rule_ids": [
+    "D1.4",
+    "D2.1"
+   ],
+   "autofills": [],
+   "corrections": [],
+   "vendor_request": [],
+   "children": [],
+   "payable": null
+  },
+  "fields": {
+   "document_type": "invoice",
+   "vendor_name": "Konark Packaging Enterprises",
+   "vendor_tax_id": "24KVHCW4822Z1ZT",
+   "invoice_number": "KPE1169",
+   "invoice_date": "2026-11-21",
+   "due_date": null,
+   "payment_terms": "2/10 Net 30",
+   "po_number": "PO-70145",
+   "currency": "INR",
+   "billing_period": null,
+   "line_items": [
+    {
+     "item_code": "KPE-ST16",
+     "description": "PP strapping roll 16 mm",
+     "quantity": 40.0,
+     "unit_price": 718,
+     "amount": 28720.0
+    },
+    {
+     "item_code": "KPE-CB5P",
+     "description": "Corrugated box 5-ply 18x12x12 in",
+     "quantity": 200.0,
+     "unit_price": 54.99,
+     "amount": 10998.0
+    },
+    {
+     "item_code": "KPE-SW50",
+     "description": "Stretch wrap film 500 mm roll",
+     "quantity": 12.0,
+     "unit_price": 1062,
+     "amount": 12744.0
+    }
+   ],
+   "extra_charges": [],
+   "subtotal": 52462.0,
+   "tax_rate": 5.0,
+   "tax_amount": 2623.1,
+   "total": 55085.1,
+   "amount_in_words": "Rupees Fifty-Five Thousand Eighty-Five and Ten Paise Only",
+   "prices_include_tax": false,
+   "bank": {
+    "account_holder": "Konark Packaging Enterprises",
+    "account_number": "5265842860608",
+    "ifsc": "YESB0671730",
+    "swift": "IDFBINBB",
+    "bank_name": "Yes Bank"
+   }
+  },
+  "truth": {
+   "subtotal": 52462.0,
+   "tax_amount": 2623.1,
+   "total": 55085.1,
+   "vendor_id": "W09",
+   "po_id": "PO-70145",
+   "invoice_number": "KPE1169"
+  },
+  "preconditions": [],
+  "damage": {},
+  "note": "precedence: certain duplicate -> REJECTED; bank-change alert still raised",
+  "extra": {},
+  "original": {
+   "invoice_no": "KPE-1165",
+   "payment_ref": "UTR202685683315",
+   "paid_date": "2026-12-12",
+   "amount": 55085.1,
+   "vendor_id": "W09"
+  }
+ },
+ "ok": true,
+ "decision": "REJECTED",
+ "reason": "Duplicate of KPE-1165 paid on 2026-12-12 (ref UTR202685683315); duplicate score 0.95. D1.4 Same vendor, PO, line items and total as KPE-1165 (renumbered duplicate). | ALSO: D2.1 Invoice account xxxxxxxxx0608 differs from verified master account xxxxxxxxxx2173. Payment frozen.; D2.2 IFSC YESB0671730 != master IDFB0515046; bank 'Yes Bank' != master 'IDFC First Bank'. (fraud alert raised).",
+ "kind": "DUPLICATE",
+ "rules": [
+  {
+   "rule_id": "D1.4",
+   "defence": "D1",
+   "name": "Content fingerprint",
+   "passed": false,
+   "severity": "reject",
+   "message": "Same vendor, PO, line items and total as KPE-1165 (renumbered duplicate).",
+   "evidence": {
+    "fingerprint": "cb3d45f918fb",
+    "original": "KPE-1165"
+   },
+   "weight": 0.95,
+   "na": false
+  },
+  {
+   "rule_id": "D2.1",
+   "defence": "D2",
+   "name": "Account vs master",
+   "passed": false,
+   "severity": "freeze",
+   "message": "Invoice account xxxxxxxxx0608 differs from verified master account xxxxxxxxxx2173. Payment frozen.",
+   "evidence": {
+    "invoice": "xxxxxxxxx0608",
+    "master": "xxxxxxxxxx2173",
+    "invoice_full": "5265842860608"
+   },
+   "weight": 0.0,
+   "na": false
+  },
+  {
+   "rule_id": "D2.2",
+   "defence": "D2",
+   "name": "Routing / bank / country",
+   "passed": false,
+   "severity": "freeze",
+   "message": "IFSC YESB0671730 != master IDFB0515046; bank 'Yes Bank' != master 'IDFC First Bank'.",
+   "evidence": {
+    "issues": [
+     "IFSC YESB0671730 != master IDFB0515046",
+     "bank 'Yes Bank' != master 'IDFC First Bank'"
+    ]
+   },
+   "weight": 0.0,
+   "na": false
+  },
+  {
+   "rule_id": "D2.5",
+   "defence": "D2",
+   "name": "Pressure language",
+   "passed": false,
+   "severity": "signal",
+   "message": "Pressure wording found: bank details have changed (signal only).",
+   "evidence": {
+    "phrases": [
+     "bank details have changed"
+    ]
+   },
+   "weight": 0.2,
+   "na": false
+  },
+  {
+   "rule_id": "D2.6",
+   "defence": "D2",
+   "name": "Behaviour",
+   "passed": false,
+   "severity": "signal",
+   "message": "first payment to this account.",
+   "evidence": {
+    "z_score": 2.93,
+    "history": 10,
+    "signals": [
+     "first payment to this account"
+    ],
+    "verified_change": false
+   },
+   "weight": 0.3,
+   "na": false
+  },
+  {
+   "rule_id": "D3.2",
+   "defence": "D3",
+   "name": "Qty billed <= received",
+   "passed": false,
+   "severity": "hold",
+   "message": "Line 1 (KPE-ST16): billed 40 but only 0 received and not yet billed (GRN 40, billed before 40).",
+   "evidence": {
+    "issues": [
+     {
+      "line": 1,
+      "item": "KPE-ST16",
+      "billed": 40.0,
+      "received_unbilled": 0.0,
+      "received": 40.0,
+      "billed_before": 40.0
+     },
+     {
+      "line": 2,
+      "item": "KPE-CB5P",
+      "billed": 200.0,
+      "received_unbilled": 0.0,
+      "received": 200.0,
+      "billed_before": 200.0
+     },
+     {
+      "line": 3,
+      "item": "KPE-SW50",
+      "billed": 12.0,
+      "received_unbilled": 0.0,
+      "received": 12.0,
+      "billed_before": 12.0
+     }
+    ]
+   },
+   "weight": 0.0,
+   "na": false
+  },
+  {
+   "rule_id": "D3.4",
+   "defence": "D3",
+   "name": "Cumulative <= PO",
+   "passed": false,
+   "severity": "hold",
+   "message": "Line 1 (KPE-ST16): 40 already billed of PO qty 40; billing 40 more exceeds the PO.",
+   "evidence": {
+    "issues": [
+     {
+      "line": 1,
+      "item": "KPE-ST16",
+      "billed": 40.0,
+      "po_qty": 40.0,
+      "billed_before": 40.0
+     },
+     {
+      "line": 2,
+      "item": "KPE-CB5P",
+      "billed": 200.0,
+      "po_qty": 200.0,
+      "billed_before": 200.0
+     },
+     {
+      "line": 3,
+      "item": "KPE-SW50",
+      "billed": 12.0,
+      "po_qty": 12.0,
+      "billed_before": 12.0
+     }
+    ]
+   },
+   "weight": 0.0,
+   "na": false
+  }
+ ],
+ "ext": {
+  "document_type": "invoice",
+  "vendor_name": "Konark Packaging Enterprises",
+  "vendor_tax_id": "24KVHCW4822Z1ZT",
+  "vendor_address": "137, Taratala Industrial Area, Vadodara 321927, Gujarat",
+  "invoice_number": "KPE1169",
+  "invoice_date": "2026-11-21",
+  "due_date": "2026-12-21",
+  "payment_terms": "2/10 Net 30",
+  "po_number": "PO-70145",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "KPE-ST16",
+    "description": "PP strapping roll 16 mm",
+    "quantity": 40.0,
+    "unit_price": 718.0,
+    "amount": 28720.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "KPE-CB5P",
+    "description": "Corrugated box 5-ply 18x12x12 in",
+    "quantity": 200.0,
+    "unit_price": 54.99,
+    "amount": 10998.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "KPE-SW50",
+    "description": "Stretch wrap film 500 mm roll",
+    "quantity": 12.0,
+    "unit_price": 1062.0,
+    "amount": 12744.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 52462.0,
+  "tax_rate": null,
+  "tax_amount": 2623.1,
+  "tax_breakdown": [
+   {
+    "rate": 5.0,
+    "taxable": 52462.0,
+    "tax": 2623.1
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 55085.1,
+  "amount_in_words": "Rupees Fifty-Five Thousand Eighty-Five and Ten Paise Only",
+  "original_invoice_ref": null,
+  "irn": "9cc7cd3fa0e002866c81cf49e96a59f6d99865040066d021f1e2f94fbeace23c",
+  "bank": {
+   "account_holder": "Konark Packaging Enterprises",
+   "account_number": "5265842860608",
+   "ifsc": "YESB0671730",
+   "swift": "IDFBINBB",
+   "bank_name": "Yes Bank"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "ext_read": {
+  "document_type": "invoice",
+  "vendor_name": "Konark Packaging Enterprises",
+  "vendor_tax_id": "24KVHCW4822Z1ZT",
+  "vendor_address": "137, Taratala Industrial Area, Vadodara 321927, Gujarat",
+  "invoice_number": "KPE1169",
+  "invoice_date": "2026-11-21",
+  "due_date": null,
+  "payment_terms": "2/10 Net 30",
+  "po_number": "PO-70145",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "KPE-ST16",
+    "description": "PP strapping roll 16 mm",
+    "quantity": 40.0,
+    "unit_price": 718.0,
+    "amount": 28720.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "KPE-CB5P",
+    "description": "Corrugated box 5-ply 18x12x12 in",
+    "quantity": 200.0,
+    "unit_price": 54.99,
+    "amount": 10998.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "KPE-SW50",
+    "description": "Stretch wrap film 500 mm roll",
+    "quantity": 12.0,
+    "unit_price": 1062.0,
+    "amount": 12744.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 52462.0,
+  "tax_rate": null,
+  "tax_amount": 2623.1,
+  "tax_breakdown": [
+   {
+    "rate": 5.0,
+    "taxable": 52462.0,
+    "tax": 2623.1
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 55085.1,
+  "amount_in_words": "Rupees Fifty-Five Thousand Eighty-Five and Ten Paise Only",
+  "original_invoice_ref": null,
+  "irn": "9cc7cd3fa0e002866c81cf49e96a59f6d99865040066d021f1e2f94fbeace23c",
+  "bank": {
+   "account_holder": "Konark Packaging Enterprises",
+   "account_number": "5265842860608",
+   "ifsc": "YESB0671730",
+   "swift": "IDFBINBB",
+   "bank_name": "Yes Bank"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "fills": [
+  {
+   "field": "due_date",
+   "value": "2026-12-21",
+   "source": "terms",
+   "how": "invoice date + '2/10 Net 30'"
+  }
+ ],
+ "corrections": [],
+ "missing": [],
+ "timings": {
+  "intake": 0.8,
+  "read": 74.9,
+  "extract": 8064.4,
+  "verify": 31.9,
+  "match": 8.8,
+  "D0": 2.2,
+  "D1": 8.0,
+  "D2": 2.6,
+  "D3": 1.1,
+  "D4": 1.0,
+  "decide": 0.9,
+  "resolve": 22.3,
+  "total": 8269.2,
+  "complete": 8269.2
+ },
+ "cost_usd": 0.0004443,
+ "cached": false,
+ "readers": {
+  "text": {
+   "ok": true,
+   "model": "gemini:gemini-3.1-flash-lite",
+   "ms": 2187,
+   "cached": false,
+   "error": null,
+   "tried": [
+    {
+     "model": "groq:openai/gpt-oss-120b",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: groq:openai/gpt-oss-120b rate-limited until 23:22"
+    },
+    {
+     "model": "gemini:gemini-3.5-flash-lite",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: gemini:gemini-3.5-flash-lite rate-limited until 01:32"
+    },
+    {
+     "model": "gemini:gemini-3.1-flash-lite",
+     "ok": true,
+     "ms": 2187,
+     "cached": false,
+     "error": null
+    }
+   ],
+   "engine": null
+  }
+ },
+ "quality": {
+  "kind": "text"
+ },
+ "vendor_id": "W09",
+ "po_id": "PO-70145",
+ "po_source": "invoice",
+ "internal_ref": null,
+ "payable": 0.0,
+ "children": null,
+ "audit": [
+  {
+   "event": "intake",
+   "data": "{\"filename\": \"t2-070-combo-duplicate-plus-bank-change.pdf\", \"sha256\": \"0013e250f7eee09b2c7c354273926ac4324f6f4ba11f1f3d5573e14258ccc57b\", \"sender\": \"accounts@konarkpackagingenterpr.com\", \"bytes\": 35145}"
+  },
+  {
+   "event": "decision",
+   "data": "{\"decision\": \"REJECTED\", \"reason\": \"Duplicate of KPE-1165 paid on 2026-12-12 (ref UTR202685683315); duplicate score 0.95. D1.4 Same vendor, PO, line items and total as KPE-1165 (renumbered duplicate). | ALSO: D2.1 Invoice account xxxxxxxxx0608 differs from verified master account xxxxxxxxxx2173. Payment frozen.; D2.2 IFSC YESB0671730 != master IDFB0515046; bank 'Yes Bank' != master 'IDFC First Bank'. (fraud alert raised).\", \"failed\": [\"D1.4\", \"D2.1\", \"D2.2\", \"D2.5\", \"D2.6\", \"D3.2\", \"D3.4\"]}"
+  },
+  {
+   "event": "resolved",
+   "data": "{\"decision\": \"REJECTED\", \"payments\": [\"PAY-00001\"], \"notifications\": [\"N-00001\", \"N-00002\", \"N-00003\", \"N-00004\", \"N-00005\"], \"tasks\": [\"T-00001\"]}"
+  }
+ ],
+ "notifications": [
+  {
+   "kind": "duplicate_vendor_reply",
+   "to_role": "vendor",
+   "to_email": "meowyadav2+vendor.w09@gmail.com",
+   "subject": "Invoice KPE1169: already paid / already received",
+   "status": "logged"
+  },
+  {
+   "kind": "duplicate_ap_sidebyside",
+   "to_role": "ap",
+   "to_email": "meowyadav2+ap@gmail.com",
+   "subject": "[Duplicate blocked] KPE1169 vs KPE-1165",
+   "status": "logged"
+  },
+  {
+   "kind": "fraud_alert",
+   "to_role": "finance_controller",
+   "to_email": "meowyadav2+controller@gmail.com",
+   "subject": "URGENT: payment frozen, bank details mismatch - Konark Packaging Enterprises KPE1169",
+   "status": "logged"
+  },
+  {
+   "kind": "vendor_bank_verification",
+   "to_role": "vendor",
+   "to_email": "meowyadav2+vendor.w09@gmail.com",
+   "subject": "Please confirm your bank details - invoice KPE1169",
+   "status": "logged"
+  },
+  {
+   "kind": "po_owner_fraud_notice",
+   "to_role": "po_owner",
+   "to_email": "meowyadav2+po.farhan@gmail.com",
+   "subject": "FYI: payment on PO PO-70145 frozen",
+   "status": "logged"
+  }
+ ],
+ "tasks": [
+  {
+   "type": "callback",
+   "title": "Call Konark Packaging Enterprises on the registered number to verify bank details",
+   "assignee_role": "finance_controller"
+  }
+ ],
+ "wall_s": 8.27
+}

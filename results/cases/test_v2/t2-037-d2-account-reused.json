@@ -1,0 +1,334 @@
+{
+ "case_id": "t2-037-d2-account-reused",
+ "split": "test_v2",
+ "gt": {
+  "case_id": "t2-037-d2-account-reused",
+  "split": "t2",
+  "scenario": "d2-account-reused",
+  "template": "us_sales_tax",
+  "template_seen": true,
+  "format": "born_digital",
+  "file": "t2-037-d2-account-reused.pdf",
+  "file_type": "pdf",
+  "currency": "USD",
+  "vendor_id": "WX6",
+  "sender_email": "accounts@cedarridgeanalyticsinc.com",
+  "defences": [
+   "D2"
+  ],
+  "defects": [],
+  "hard_negative": false,
+  "expected": {
+   "decision": "HOLD",
+   "doc_type": "invoice",
+   "rule_ids": [
+    "D2.7",
+    "D2.1"
+   ],
+   "autofills": [],
+   "corrections": [],
+   "vendor_request": [],
+   "children": [],
+   "payable": null
+  },
+  "fields": {
+   "document_type": "invoice",
+   "vendor_name": "Cedar Ridge Analytics Inc.",
+   "vendor_tax_id": "54-9274852",
+   "invoice_number": "INV-01105",
+   "invoice_date": "2026-12-18",
+   "due_date": null,
+   "payment_terms": "Net 30",
+   "po_number": "PO-70073",
+   "currency": "USD",
+   "billing_period": null,
+   "line_items": [
+    {
+     "item_code": "CR-DSHM",
+     "description": "Analytics dashboard subscription - monthly",
+     "quantity": 2.0,
+     "unit_price": 4049.95,
+     "amount": 8099.9
+    },
+    {
+     "item_code": "CR-CONH",
+     "description": "Data consulting (per hour)",
+     "quantity": 10.0,
+     "unit_price": 215.4,
+     "amount": 2154.0
+    }
+   ],
+   "extra_charges": [],
+   "subtotal": 10253.9,
+   "tax_rate": 8.25,
+   "tax_amount": 845.95,
+   "total": 11099.85,
+   "amount_in_words": null,
+   "prices_include_tax": false,
+   "bank": {
+    "account_holder": "Cedar Ridge Analytics Inc.",
+    "account_number": "196407672554",
+    "ifsc": null,
+    "swift": "WFBIUS6SXXX",
+    "bank_name": "Wells Fargo Bank"
+   }
+  },
+  "truth": {
+   "subtotal": 10253.9,
+   "tax_amount": 845.95,
+   "total": 11099.85,
+   "vendor_id": "WX6",
+   "po_id": "PO-70073",
+   "invoice_number": "INV-01105"
+  },
+  "preconditions": [],
+  "damage": {},
+  "note": "",
+  "extra": {},
+  "original": null
+ },
+ "ok": true,
+ "decision": "HOLD",
+ "reason": "Needs human review: D1.6 Invoice bank account belongs to another vendor record: Cedar Ridge Analytics Inc. (WX3).; D4.6 Vendor not found in vendor master ('Cedar Ridge Analytics Inc.'); cannot verify bank or tax ID.",
+ "kind": "HUMAN_REVIEW",
+ "rules": [
+  {
+   "rule_id": "D1.6",
+   "defence": "D1",
+   "name": "Cross-vendor",
+   "passed": false,
+   "severity": "hold",
+   "message": "Invoice bank account belongs to another vendor record: Cedar Ridge Analytics Inc. (WX3).",
+   "evidence": {
+    "other_vendor": "WX3",
+    "field": "bank account"
+   },
+   "weight": 0.6,
+   "na": false
+  },
+  {
+   "rule_id": "D4.6",
+   "defence": "D4",
+   "name": "Fill / correct",
+   "passed": false,
+   "severity": "hold",
+   "message": "Vendor not found in vendor master ('Cedar Ridge Analytics Inc.'); cannot verify bank or tax ID.",
+   "evidence": {
+    "vendor_match": {
+     "tax_id": "54-9274852",
+     "tax_match": "WX6",
+     "name": "Cedar Ridge Analytics Inc.",
+     "name_match": "WX3",
+     "name_score": 100.0,
+     "runner_up": 100.0,
+     "conflict": true
+    }
+   },
+   "weight": 0.0,
+   "na": false
+  }
+ ],
+ "ext": {
+  "document_type": "invoice",
+  "vendor_name": "Cedar Ridge Analytics Inc.",
+  "vendor_tax_id": "54-9274852",
+  "vendor_address": "42 Mill Lane, Columbus, OH",
+  "invoice_number": "INV-01105",
+  "invoice_date": "2026-12-18",
+  "due_date": null,
+  "payment_terms": "Net 30",
+  "po_number": "PO-70073",
+  "currency": "USD",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "CR-DSHM",
+    "description": "Analytics dashboard subscription - monthly",
+    "quantity": 2.0,
+    "unit_price": 4049.95,
+    "amount": 8099.9,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "CR-CONH",
+    "description": "Data consulting (per hour)",
+    "quantity": 10.0,
+    "unit_price": 215.4,
+    "amount": 2154.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 10253.9,
+  "tax_rate": 8.25,
+  "tax_amount": 845.95,
+  "tax_breakdown": [],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 11099.85,
+  "amount_in_words": null,
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Cedar Ridge Analytics Inc.",
+   "account_number": "196407672554",
+   "ifsc": null,
+   "swift": "WFBIUS6SXXX",
+   "bank_name": "Wells Fargo Bank"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "ext_read": {
+  "document_type": "invoice",
+  "vendor_name": "Cedar Ridge Analytics Inc.",
+  "vendor_tax_id": "54-9274852",
+  "vendor_address": "42 Mill Lane, Columbus, OH",
+  "invoice_number": "INV-01105",
+  "invoice_date": "2026-12-18",
+  "due_date": null,
+  "payment_terms": "Net 30",
+  "po_number": "PO-70073",
+  "currency": "USD",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "CR-DSHM",
+    "description": "Analytics dashboard subscription - monthly",
+    "quantity": 2.0,
+    "unit_price": 4049.95,
+    "amount": 8099.9,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "CR-CONH",
+    "description": "Data consulting (per hour)",
+    "quantity": 10.0,
+    "unit_price": 215.4,
+    "amount": 2154.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 10253.9,
+  "tax_rate": 8.25,
+  "tax_amount": 845.95,
+  "tax_breakdown": [],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 11099.85,
+  "amount_in_words": null,
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Cedar Ridge Analytics Inc.",
+   "account_number": "196407672554",
+   "ifsc": null,
+   "swift": "WFBIUS6SXXX",
+   "bank_name": "Wells Fargo Bank"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "fills": [],
+ "corrections": [],
+ "missing": [],
+ "timings": {
+  "intake": 0.8,
+  "read": 23.6,
+  "extract": 14505.3,
+  "verify": 12.9,
+  "match": 9.3,
+  "D0": 1.7,
+  "D1": 7.0,
+  "D2": 1.0,
+  "D3": 1.2,
+  "D4": 1.2,
+  "decide": 1.7,
+  "resolve": 9.6,
+  "total": 14636.7,
+  "complete": 14636.7
+ },
+ "cost_usd": 0.0003366,
+ "cached": false,
+ "readers": {
+  "text": {
+   "ok": true,
+   "model": "gemini:gemini-3.5-flash-lite",
+   "ms": 1693,
+   "cached": false,
+   "error": null,
+   "tried": [
+    {
+     "model": "groq:openai/gpt-oss-120b",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: groq:openai/gpt-oss-120b rate-limited until 23:22"
+    },
+    {
+     "model": "gemini:gemini-3.5-flash-lite",
+     "ok": true,
+     "ms": 1693,
+     "cached": false,
+     "error": null
+    }
+   ],
+   "engine": null
+  }
+ },
+ "quality": {
+  "kind": "text"
+ },
+ "vendor_id": null,
+ "po_id": "PO-70073",
+ "po_source": "invoice",
+ "internal_ref": null,
+ "payable": 11099.85,
+ "children": null,
+ "audit": [
+  {
+   "event": "intake",
+   "data": "{\"filename\": \"t2-037-d2-account-reused.pdf\", \"sha256\": \"dac87f648bc3d335c9684f0650462ee6ca03b01a6650759b8b301874da85170e\", \"sender\": \"accounts@cedarridgeanalyticsinc.com\", \"bytes\": 2873}"
+  },
+  {
+   "event": "decision",
+   "data": "{\"decision\": \"HOLD\", \"reason\": \"Needs human review: D1.6 Invoice bank account belongs to another vendor record: Cedar Ridge Analytics Inc. (WX3).; D4.6 Vendor not found in vendor master ('Cedar Ridge Analytics Inc.'); cannot verify bank or tax ID.\", \"failed\": [\"D1.6\", \"D4.6\"]}"
+  },
+  {
+   "event": "resolved",
+   "data": "{\"decision\": \"HOLD\", \"payments\": [], \"notifications\": [\"N-00001\"], \"tasks\": [\"T-00001\"]}"
+  }
+ ],
+ "notifications": [
+  {
+   "kind": "duplicate_ap_sidebyside",
+   "to_role": "ap",
+   "to_email": "meowyadav2+ap@gmail.com",
+   "subject": "[Possible duplicate] INV-01105 vs None",
+   "status": "logged"
+  }
+ ],
+ "tasks": [
+  {
+   "type": "scan_review",
+   "title": "Review INV-01105: Needs human review: D1.6 Invoice bank account belongs to another vendor record: Cedar Ridge Analytics Inc. (WX3), D4.6 Vendor not found in vendor master (Cedar ",
+   "assignee_role": "ap"
+  }
+ ],
+ "wall_s": 14.64
+}

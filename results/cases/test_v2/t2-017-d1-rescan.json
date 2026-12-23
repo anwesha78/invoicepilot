@@ -1,0 +1,526 @@
+{
+ "case_id": "t2-017-d1-rescan",
+ "split": "test_v2",
+ "gt": {
+  "case_id": "t2-017-d1-rescan",
+  "split": "t2",
+  "scenario": "d1-rescan",
+  "template": "utility",
+  "template_seen": true,
+  "format": "scan300",
+  "file": "t2-017-d1-rescan.pdf",
+  "file_type": "pdf",
+  "currency": "INR",
+  "vendor_id": "W15",
+  "sender_email": "accounts@narmadaitservicesllp.in",
+  "defences": [
+   "D1"
+  ],
+  "defects": [],
+  "hard_negative": false,
+  "expected": {
+   "decision": "REJECTED",
+   "doc_type": "invoice",
+   "rule_ids": [
+    "D1.2",
+    "D1.3"
+   ],
+   "autofills": [],
+   "corrections": [],
+   "vendor_request": [],
+   "children": [],
+   "payable": null
+  },
+  "fields": {
+   "document_type": "invoice",
+   "vendor_name": "Narmada IT Services LLP",
+   "vendor_tax_id": "33NZTCT5240A1ZR",
+   "invoice_number": "INV-01295",
+   "invoice_date": "2026-11-21",
+   "due_date": null,
+   "payment_terms": "Net 30",
+   "po_number": "PO-70035",
+   "currency": "INR",
+   "billing_period": "Nov 2026",
+   "line_items": [
+    {
+     "item_code": "NIS-AMCM",
+     "description": "IT support AMC - monthly fee (50 seats)",
+     "quantity": 6.0,
+     "unit_price": 67386,
+     "amount": 404316.0
+    },
+    {
+     "item_code": "NIS-LAPR",
+     "description": "Laptop refurbishment service",
+     "quantity": 10.0,
+     "unit_price": 4277,
+     "amount": 42770.0
+    },
+    {
+     "item_code": "NIS-BKUP",
+     "description": "Managed backup per TB-month",
+     "quantity": 10.0,
+     "unit_price": 2523,
+     "amount": 25230.0
+    },
+    {
+     "item_code": "NIS-NETA",
+     "description": "Network audit (per site)",
+     "quantity": 3.0,
+     "unit_price": 31856,
+     "amount": 95568.0
+    }
+   ],
+   "extra_charges": [],
+   "subtotal": 567884.0,
+   "tax_rate": 18.0,
+   "tax_amount": 102219.12,
+   "total": 670103.12,
+   "amount_in_words": null,
+   "prices_include_tax": false,
+   "bank": {
+    "account_holder": "Narmada IT Services LLP",
+    "account_number": "60194240632181",
+    "ifsc": "KKBK0743094",
+    "swift": "KKBKINBB",
+    "bank_name": "Kotak Mahindra Bank"
+   }
+  },
+  "truth": {
+   "subtotal": 567884.0,
+   "tax_amount": 102219.12,
+   "total": 670103.12,
+   "vendor_id": "W15",
+   "po_id": "PO-70035",
+   "invoice_number": "INV-01295"
+  },
+  "preconditions": [],
+  "damage": {},
+  "note": "",
+  "extra": {},
+  "original": {
+   "invoice_no": "INV-01295",
+   "payment_ref": "UTR202682404812",
+   "paid_date": "2026-12-12",
+   "amount": 670103.12,
+   "vendor_id": "W15"
+  }
+ },
+ "ok": true,
+ "decision": "REJECTED",
+ "reason": "Duplicate of INV-01295 paid on 2026-12-12 (ref UTR202682404812); duplicate score 1.00. D1.3 Invoice no. 'INV-01295' normalises to '1295', same as INV-01295 from this vendor.; D1.4 Same vendor, PO, line items and total as INV-01295 (renumbered duplicate).",
+ "kind": "DUPLICATE",
+ "rules": [
+  {
+   "rule_id": "D1.3",
+   "defence": "D1",
+   "name": "Normalised invoice no.",
+   "passed": false,
+   "severity": "reject",
+   "message": "Invoice no. 'INV-01295' normalises to '1295', same as INV-01295 from this vendor.",
+   "evidence": {
+    "normalised": "1295",
+    "original": "INV-01295"
+   },
+   "weight": 1.0,
+   "na": false
+  },
+  {
+   "rule_id": "D1.4",
+   "defence": "D1",
+   "name": "Content fingerprint",
+   "passed": false,
+   "severity": "reject",
+   "message": "Same vendor, PO, line items and total as INV-01295 (renumbered duplicate).",
+   "evidence": {
+    "fingerprint": "c87b30fe3b03",
+    "original": "INV-01295"
+   },
+   "weight": 0.95,
+   "na": false
+  },
+  {
+   "rule_id": "D3.2",
+   "defence": "D3",
+   "name": "Qty billed <= received",
+   "passed": false,
+   "severity": "hold",
+   "message": "Line 1 (NIS-AMCM): billed 6 but only 0 received and not yet billed (GRN 6, billed before 6).",
+   "evidence": {
+    "issues": [
+     {
+      "line": 1,
+      "item": "NIS-AMCM",
+      "billed": 6.0,
+      "received_unbilled": 0.0,
+      "received": 6.0,
+      "billed_before": 6.0
+     },
+     {
+      "line": 2,
+      "item": "NIS-LAPR",
+      "billed": 10.0,
+      "received_unbilled": 0.0,
+      "received": 10.0,
+      "billed_before": 10.0
+     },
+     {
+      "line": 3,
+      "item": "NIS-BKUP",
+      "billed": 10.0,
+      "received_unbilled": 0.0,
+      "received": 10.0,
+      "billed_before": 10.0
+     },
+     {
+      "line": 4,
+      "item": "NIS-NETA",
+      "billed": 3.0,
+      "received_unbilled": 0.0,
+      "received": 3.0,
+      "billed_before": 3.0
+     }
+    ]
+   },
+   "weight": 0.0,
+   "na": false
+  },
+  {
+   "rule_id": "D3.4",
+   "defence": "D3",
+   "name": "Cumulative <= PO",
+   "passed": false,
+   "severity": "hold",
+   "message": "Line 1 (NIS-AMCM): 6 already billed of PO qty 6; billing 6 more exceeds the PO.",
+   "evidence": {
+    "issues": [
+     {
+      "line": 1,
+      "item": "NIS-AMCM",
+      "billed": 6.0,
+      "po_qty": 6.0,
+      "billed_before": 6.0
+     },
+     {
+      "line": 2,
+      "item": "NIS-LAPR",
+      "billed": 10.0,
+      "po_qty": 10.0,
+      "billed_before": 10.0
+     },
+     {
+      "line": 3,
+      "item": "NIS-BKUP",
+      "billed": 10.0,
+      "po_qty": 10.0,
+      "billed_before": 10.0
+     },
+     {
+      "line": 4,
+      "item": "NIS-NETA",
+      "billed": 3.0,
+      "po_qty": 3.0,
+      "billed_before": 3.0
+     }
+    ]
+   },
+   "weight": 0.0,
+   "na": false
+  }
+ ],
+ "ext": {
+  "document_type": "invoice",
+  "vendor_name": "Narmada IT Services LLP",
+  "vendor_tax_id": "33NZTCT5240A1ZR",
+  "vendor_address": "30, Bommasandra Industrial Area, Hosur 460659, Tamil Nadu",
+  "invoice_number": "INV-01295",
+  "invoice_date": "2026-11-21",
+  "due_date": "2026-12-21",
+  "payment_terms": "Net 30",
+  "po_number": "PO-70035",
+  "currency": "INR",
+  "billing_period": "Nov 2026",
+  "line_items": [
+   {
+    "item_code": "NIS-AMCM",
+    "description": "IT support AMC monthly fee (50 seats)",
+    "quantity": 6.0,
+    "unit_price": 67386.0,
+    "amount": 404316.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "NIS-LAPR",
+    "description": "Laptop refurbishment service",
+    "quantity": 10.0,
+    "unit_price": 4277.0,
+    "amount": 42770.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "NIS-BKUP",
+    "description": "Managed backup per TB-month",
+    "quantity": 10.0,
+    "unit_price": 2523.0,
+    "amount": 25230.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "NIS-NETA",
+    "description": "Network audit (per site)",
+    "quantity": 3.0,
+    "unit_price": 31856.0,
+    "amount": 95568.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 567884.0,
+  "tax_rate": 18.0,
+  "tax_amount": 102219.12,
+  "tax_breakdown": [
+   {
+    "rate": 18.0,
+    "taxable": 567884.0,
+    "tax": 102219.12
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 670103.12,
+  "amount_in_words": null,
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Narmada IT Services LLP",
+   "account_number": "60194240632181",
+   "ifsc": "KKBK0743094",
+   "swift": "KKBKINBB",
+   "bank_name": "Kotak Mahindra Bank"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "ext_read": {
+  "document_type": "invoice",
+  "vendor_name": "Narmada IT Services LLP",
+  "vendor_tax_id": "33NZTCT5240A1ZR",
+  "vendor_address": "30, Bommasandra Industrial Area, Hosur 460659, Tamil Nadu",
+  "invoice_number": "INV-01295",
+  "invoice_date": "2026-11-21",
+  "due_date": null,
+  "payment_terms": "Net 30",
+  "po_number": "PO-70035",
+  "currency": "INR",
+  "billing_period": "Nov 2026",
+  "line_items": [
+   {
+    "item_code": "NIS-AMCM",
+    "description": "IT support AMC monthly fee (50 seats)",
+    "quantity": 6.0,
+    "unit_price": 67386.0,
+    "amount": 404316.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "NIS-LAPR",
+    "description": "Laptop refurbishment service",
+    "quantity": 10.0,
+    "unit_price": 4277.0,
+    "amount": 42770.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "NIS-BKUP",
+    "description": "Managed backup per TB-month",
+    "quantity": 10.0,
+    "unit_price": 2523.0,
+    "amount": 25230.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "NIS-NETA",
+    "description": "Network audit (per site)",
+    "quantity": 3.0,
+    "unit_price": 31856.0,
+    "amount": 95568.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 567884.0,
+  "tax_rate": 18.0,
+  "tax_amount": 102219.12,
+  "tax_breakdown": [
+   {
+    "rate": 18.0,
+    "taxable": 567884.0,
+    "tax": 102219.12
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 670103.12,
+  "amount_in_words": null,
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Narmada IT Services LLP",
+   "account_number": "60194240632181",
+   "ifsc": "KKBK0743094",
+   "swift": "KKBKINBB",
+   "bank_name": "Kotak Mahindra Bank"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "fills": [
+  {
+   "field": "due_date",
+   "value": "2026-12-21",
+   "source": "terms",
+   "how": "invoice date + 'Net 30'"
+  }
+ ],
+ "corrections": [],
+ "missing": [],
+ "timings": {
+  "intake": 0.9,
+  "read": 9396.6,
+  "extract": 19410.4,
+  "verify": 30.8,
+  "match": 11.4,
+  "D0": 2.2,
+  "D1": 9.5,
+  "D2": 3.3,
+  "D3": 1.1,
+  "D4": 1.0,
+  "decide": 0.9,
+  "resolve": 9.1,
+  "total": 28937.3,
+  "complete": 28937.3
+ },
+ "cost_usd": 0.0009575,
+ "cached": false,
+ "readers": {
+  "ocr": {
+   "ok": true,
+   "model": "gemini:gemini-3.1-flash-lite",
+   "ms": 4288,
+   "cached": false,
+   "error": null,
+   "tried": [
+    {
+     "model": "groq:openai/gpt-oss-120b",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: groq:openai/gpt-oss-120b rate-limited until 23:22"
+    },
+    {
+     "model": "gemini:gemini-3.5-flash-lite",
+     "ok": false,
+     "ms": 1896,
+     "cached": false,
+     "error": "InstructorRetryException: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}"
+    },
+    {
+     "model": "gemini:gemini-3.1-flash-lite",
+     "ok": true,
+     "ms": 4288,
+     "cached": false,
+     "error": null
+    }
+   ],
+   "engine": "doctr"
+  },
+  "vision": {
+   "ok": true,
+   "model": "gemini:gemini-3.5-flash-lite",
+   "ms": 12905,
+   "cached": false,
+   "error": null,
+   "tried": [
+    {
+     "model": "gemini:gemini-3.5-flash",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: gemini:gemini-3.5-flash rate-limited until 23:23"
+    },
+    {
+     "model": "gemini:gemini-3.5-flash-lite",
+     "ok": true,
+     "ms": 12905,
+     "cached": false,
+     "error": null
+    }
+   ],
+   "engine": null
+  }
+ },
+ "quality": {
+  "kind": "scan",
+  "rotation": 0,
+  "skew": -0.5,
+  "perspective": false,
+  "blur": 1207.4,
+  "usable": true,
+  "pages": 1,
+  "ocr_engine": "doctr",
+  "ocr_conf": 0.996
+ },
+ "vendor_id": "W15",
+ "po_id": "PO-70035",
+ "po_source": "invoice",
+ "internal_ref": null,
+ "payable": 0.0,
+ "children": null,
+ "audit": [
+  {
+   "event": "intake",
+   "data": "{\"filename\": \"t2-017-d1-rescan.pdf\", \"sha256\": \"5ab1726eef49d03b8920fcf4536232f6734fc670b86b1a9b9f69bc4e971052d7\", \"sender\": \"accounts@narmadaitservicesllp.in\", \"bytes\": 465309}"
+  },
+  {
+   "event": "decision",
+   "data": "{\"decision\": \"REJECTED\", \"reason\": \"Duplicate of INV-01295 paid on 2026-12-12 (ref UTR202682404812); duplicate score 1.00. D1.3 Invoice no. 'INV-01295' normalises to '1295', same as INV-01295 from this vendor.; D1.4 Same vendor, PO, line items and total as INV-01295 (renumbered duplicate).\", \"failed\": [\"D1.3\", \"D1.4\", \"D3.2\", \"D3.4\"]}"
+  },
+  {
+   "event": "resolved",
+   "data": "{\"decision\": \"REJECTED\", \"payments\": [], \"notifications\": [\"N-00001\", \"N-00002\"], \"tasks\": []}"
+  }
+ ],
+ "notifications": [
+  {
+   "kind": "duplicate_vendor_reply",
+   "to_role": "vendor",
+   "to_email": "meowyadav2+vendor.w15@gmail.com",
+   "subject": "Invoice INV-01295: already paid / already received",
+   "status": "logged"
+  },
+  {
+   "kind": "duplicate_ap_sidebyside",
+   "to_role": "ap",
+   "to_email": "meowyadav2+ap@gmail.com",
+   "subject": "[Duplicate blocked] INV-01295 vs INV-01295",
+   "status": "logged"
+  }
+ ],
+ "tasks": [],
+ "wall_s": 28.94
+}

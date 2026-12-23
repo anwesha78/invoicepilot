@@ -1,0 +1,406 @@
+{
+ "case_id": "t2-067-d4-no-po-two-candidates",
+ "split": "test_v2",
+ "gt": {
+  "case_id": "t2-067-d4-no-po-two-candidates",
+  "split": "t2",
+  "scenario": "d4-no-po-two-candidates",
+  "template": "two_column",
+  "template_seen": false,
+  "format": "born_digital",
+  "file": "t2-067-d4-no-po-two-candidates.pdf",
+  "file_type": "pdf",
+  "currency": "INR",
+  "vendor_id": "W16",
+  "sender_email": "accounts@indussafety.co.in",
+  "defences": [
+   "D4"
+  ],
+  "defects": [],
+  "hard_negative": false,
+  "expected": {
+   "decision": "HOLD",
+   "doc_type": "invoice",
+   "rule_ids": [
+    "D4.7"
+   ],
+   "autofills": [],
+   "corrections": [],
+   "vendor_request": [],
+   "children": [],
+   "payable": null
+  },
+  "fields": {
+   "document_type": "invoice",
+   "vendor_name": "Indus Safety Pvt Ltd",
+   "vendor_tax_id": "06IAYCV9223P1ZZ",
+   "invoice_number": "ISP-1698",
+   "invoice_date": "2026-12-20",
+   "due_date": null,
+   "payment_terms": "2/10 Net 30",
+   "po_number": null,
+   "currency": "INR",
+   "billing_period": null,
+   "line_items": [
+    {
+     "item_code": "ISP-GLV5",
+     "description": "Cut-resistant gloves level 5 (pair)",
+     "quantity": 40.0,
+     "unit_price": 348,
+     "amount": 13920.0
+    },
+    {
+     "item_code": "ISP-SHS3",
+     "description": "Safety shoes S3 steel toe",
+     "quantity": 8.0,
+     "unit_price": 1293,
+     "amount": 10344.0
+    }
+   ],
+   "extra_charges": [],
+   "subtotal": 24264.0,
+   "tax_rate": 5.0,
+   "tax_amount": 1213.2,
+   "total": 25477.2,
+   "amount_in_words": null,
+   "prices_include_tax": false,
+   "bank": {
+    "account_holder": "Indus Safety Pvt Ltd",
+    "account_number": "11301741502692",
+    "ifsc": "SBIN0688339",
+    "swift": "SBININBB",
+    "bank_name": "State Bank of India"
+   }
+  },
+  "truth": {
+   "subtotal": 24264.0,
+   "tax_amount": 1213.2,
+   "total": 25477.2,
+   "vendor_id": "W16",
+   "po_id": "PO-70139",
+   "invoice_number": "ISP-1698"
+  },
+  "preconditions": [],
+  "damage": {},
+  "note": "",
+  "extra": {},
+  "original": null
+ },
+ "ok": true,
+ "decision": "HOLD",
+ "reason": "Needs human review: D4.7 No PO printed and no unique match: candidates PO-70139 (0.93), PO-70140 (0.93), PO-70192 (0.77).",
+ "kind": "HUMAN_REVIEW",
+ "rules": [
+  {
+   "rule_id": "D2.6",
+   "defence": "D2",
+   "name": "Behaviour",
+   "passed": false,
+   "severity": "signal",
+   "message": "amount z-score 4.2 vs vendor history.",
+   "evidence": {
+    "z_score": 4.15,
+    "history": 9,
+    "signals": [
+     "amount z-score 4.2 vs vendor history"
+    ],
+    "verified_change": false
+   },
+   "weight": 0.15,
+   "na": false
+  },
+  {
+   "rule_id": "D4.7",
+   "defence": "D4",
+   "name": "PO",
+   "passed": false,
+   "severity": "hold",
+   "message": "No PO printed and no unique match: candidates PO-70139 (0.93), PO-70140 (0.93), PO-70192 (0.77).",
+   "evidence": {
+    "candidates": [
+     {
+      "po_id": "PO-70139",
+      "score": 0.93,
+      "items": 1.0,
+      "amount": 1.0,
+      "date": 0.3,
+      "balance_ok": true,
+      "remaining": 24264.0,
+      "exact": true,
+      "fit": "full"
+     },
+     {
+      "po_id": "PO-70140",
+      "score": 0.93,
+      "items": 1.0,
+      "amount": 1.0,
+      "date": 0.3,
+      "balance_ok": true,
+      "remaining": 24264.0,
+      "exact": true,
+      "fit": "full"
+     },
+     {
+      "po_id": "PO-70192",
+      "score": 0.77,
+      "items": 1.0,
+      "amount": 0.47,
+      "date": 0.3,
+      "balance_ok": true,
+      "remaining": 37244.0,
+      "exact": true,
+      "fit": "lines"
+     },
+     {
+      "po_id": "PO-70141",
+      "score": 0.63,
+      "items": 1.0,
+      "amount": 0.0,
+      "date": 0.3,
+      "balance_ok": true,
+      "remaining": 50976.0,
+      "exact": true,
+      "fit": "lines"
+     },
+     {
+      "po_id": "PO-70125",
+      "score": 0.68,
+      "items": 1.0,
+      "amount": 0.67,
+      "date": 0.3,
+      "balance_ok": false,
+      "remaining": 32354.0,
+      "exact": false,
+      "fit": null
+     }
+    ],
+    "chosen": null,
+    "unique": false,
+    "gap": 0.0
+   },
+   "weight": 0.0,
+   "na": false
+  }
+ ],
+ "ext": {
+  "document_type": "invoice",
+  "vendor_name": "Indus Safety Pvt Ltd",
+  "vendor_tax_id": "06IAYCV9223P1ZZ",
+  "vendor_address": "153, SIPCOT Industrial Park, Gurugram 120660, Haryana",
+  "invoice_number": "ISP-1698",
+  "invoice_date": "2026-12-20",
+  "due_date": "2027-01-19",
+  "payment_terms": "2/10 Net 30",
+  "po_number": null,
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "ISP-GLV5",
+    "description": "Cut-resistant gloves level 5 (pair)",
+    "quantity": 40.0,
+    "unit_price": 348.0,
+    "amount": 13920.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "ISP-SHS3",
+    "description": "Safety shoes S3 steel toe",
+    "quantity": 8.0,
+    "unit_price": 1293.0,
+    "amount": 10344.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 24264.0,
+  "tax_rate": 5.0,
+  "tax_amount": 1213.2,
+  "tax_breakdown": [
+   {
+    "rate": 5.0,
+    "taxable": 24264.0,
+    "tax": 1213.2
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 25477.2,
+  "amount_in_words": null,
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Indus Safety Pvt Ltd",
+   "account_number": "11301741502692",
+   "ifsc": "SBIN0688339",
+   "swift": "SBININBB",
+   "bank_name": "State Bank of India"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "ext_read": {
+  "document_type": "invoice",
+  "vendor_name": "Indus Safety Pvt Ltd",
+  "vendor_tax_id": "06IAYCV9223P1ZZ",
+  "vendor_address": "153, SIPCOT Industrial Park, Gurugram 120660, Haryana",
+  "invoice_number": "ISP-1698",
+  "invoice_date": "2026-12-20",
+  "due_date": null,
+  "payment_terms": "2/10 Net 30",
+  "po_number": null,
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "ISP-GLV5",
+    "description": "Cut-resistant gloves level 5 (pair)",
+    "quantity": 40.0,
+    "unit_price": 348.0,
+    "amount": 13920.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "ISP-SHS3",
+    "description": "Safety shoes S3 steel toe",
+    "quantity": 8.0,
+    "unit_price": 1293.0,
+    "amount": 10344.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 24264.0,
+  "tax_rate": 5.0,
+  "tax_amount": 1213.2,
+  "tax_breakdown": [
+   {
+    "rate": 5.0,
+    "taxable": 24264.0,
+    "tax": 1213.2
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 25477.2,
+  "amount_in_words": null,
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Indus Safety Pvt Ltd",
+   "account_number": "11301741502692",
+   "ifsc": "SBIN0688339",
+   "swift": "SBININBB",
+   "bank_name": "State Bank of India"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "fills": [
+  {
+   "field": "due_date",
+   "value": "2027-01-19",
+   "source": "terms",
+   "how": "invoice date + '2/10 Net 30'"
+  }
+ ],
+ "corrections": [],
+ "missing": [],
+ "timings": {
+  "intake": 0.8,
+  "read": 12.6,
+  "extract": 10825.4,
+  "verify": 9.4,
+  "match": 39.4,
+  "D0": 1.3,
+  "D1": 6.1,
+  "D2": 2.1,
+  "D3": 0.9,
+  "D4": 0.9,
+  "decide": 0.8,
+  "resolve": 5.4,
+  "total": 10950.9,
+  "complete": 10950.9
+ },
+ "cost_usd": 0.0003641,
+ "cached": false,
+ "readers": {
+  "text": {
+   "ok": true,
+   "model": "gemini:gemini-3.1-flash-lite",
+   "ms": 2309,
+   "cached": false,
+   "error": null,
+   "tried": [
+    {
+     "model": "groq:openai/gpt-oss-120b",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: groq:openai/gpt-oss-120b rate-limited until 23:22"
+    },
+    {
+     "model": "gemini:gemini-3.5-flash-lite",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: gemini:gemini-3.5-flash-lite rate-limited until 01:32"
+    },
+    {
+     "model": "gemini:gemini-3.1-flash-lite",
+     "ok": true,
+     "ms": 2309,
+     "cached": false,
+     "error": null
+    }
+   ],
+   "engine": null
+  }
+ },
+ "quality": {
+  "kind": "text"
+ },
+ "vendor_id": "W16",
+ "po_id": null,
+ "po_source": "none",
+ "internal_ref": null,
+ "payable": null,
+ "children": null,
+ "audit": [
+  {
+   "event": "intake",
+   "data": "{\"filename\": \"t2-067-d4-no-po-two-candidates.pdf\", \"sha256\": \"e8c018aa3dd58c125f93f7db4672d49fd2a6a0a58ecec6bab7c3061a2ecd6e5e\", \"sender\": \"accounts@indussafety.co.in\", \"bytes\": 2823}"
+  },
+  {
+   "event": "decision",
+   "data": "{\"decision\": \"HOLD\", \"reason\": \"Needs human review: D4.7 No PO printed and no unique match: candidates PO-70139 (0.93), PO-70140 (0.93), PO-70192 (0.77).\", \"failed\": [\"D2.6\", \"D4.7\"]}"
+  },
+  {
+   "event": "resolved",
+   "data": "{\"decision\": \"HOLD\", \"payments\": [], \"notifications\": [], \"tasks\": [\"T-00001\"]}"
+  }
+ ],
+ "notifications": [],
+ "tasks": [
+  {
+   "type": "scan_review",
+   "title": "Review ISP-1698: Needs human review: D4.7 No PO printed and no unique match: candidates PO-70139 (0.93), PO-70140 (0.93), PO-70192 (0.77).",
+   "assignee_role": "ap"
+  }
+ ],
+ "wall_s": 10.96
+}

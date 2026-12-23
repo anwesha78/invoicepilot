@@ -1,0 +1,330 @@
+{
+ "case_id": "t2-053-d3neg-within-tolerance",
+ "split": "test_v2",
+ "gt": {
+  "case_id": "t2-053-d3neg-within-tolerance",
+  "split": "t2",
+  "scenario": "d3neg-within-tolerance",
+  "template": "freelancer",
+  "template_seen": false,
+  "format": "born_digital",
+  "file": "t2-053-d3neg-within-tolerance.pdf",
+  "file_type": "pdf",
+  "currency": "INR",
+  "vendor_id": "WF2",
+  "sender_email": "accounts@kabirmenondesignstudio.in",
+  "defences": [
+   "D3"
+  ],
+  "defects": [],
+  "hard_negative": true,
+  "expected": {
+   "decision": "APPROVED",
+   "doc_type": "invoice",
+   "rule_ids": [],
+   "autofills": [],
+   "corrections": [],
+   "vendor_request": [],
+   "children": [],
+   "payable": null
+  },
+  "fields": {
+   "document_type": "invoice",
+   "vendor_name": "Kabir Menon Design Studio",
+   "vendor_tax_id": "32KDVCU8306W1ZO",
+   "invoice_number": "KMD/26-27/1422",
+   "invoice_date": "2026-12-20",
+   "due_date": null,
+   "payment_terms": "Net 30",
+   "po_number": "PO-70111",
+   "currency": "INR",
+   "billing_period": null,
+   "line_items": [
+    {
+     "item_code": "KMD-NETA",
+     "description": "Network audit (per site)",
+     "quantity": 3,
+     "unit_price": 25683.33,
+     "amount": 77049.99
+    },
+    {
+     "item_code": "KMD-LAPR",
+     "description": "Laptop refurbishment service",
+     "quantity": 5,
+     "unit_price": 3579,
+     "amount": 17895
+    },
+    {
+     "item_code": "KMD-AMCM",
+     "description": "IT support AMC - monthly fee (50 seats)",
+     "quantity": 5,
+     "unit_price": 56848,
+     "amount": 284240
+    }
+   ],
+   "extra_charges": [],
+   "subtotal": 379184.99,
+   "tax_rate": 0.0,
+   "tax_amount": 0.0,
+   "total": 379184.99,
+   "amount_in_words": null,
+   "prices_include_tax": false,
+   "bank": {
+    "account_holder": "Kabir Menon Design Studio",
+    "account_number": "65053272412063",
+    "ifsc": "UTIB0709061",
+    "swift": "AXISINBB",
+    "bank_name": "Axis Bank"
+   }
+  },
+  "truth": {
+   "subtotal": 379184.99,
+   "tax_amount": 0.0,
+   "total": 379184.99,
+   "vendor_id": "WF2",
+   "po_id": "PO-70111",
+   "invoice_number": "KMD/26-27/1422"
+  },
+  "preconditions": [],
+  "damage": {},
+  "note": "",
+  "extra": {},
+  "original": null
+ },
+ "ok": true,
+ "decision": "APPROVED",
+ "reason": "All checks passed: duplicates (D1), bank (D2), 3-way match (D3) and data quality (D4). Work completed automatically: D4.6. Signals noted (not blocking): D2.6 amount z-score 6.0 vs vendor history.",
+ "kind": "STRAIGHT_THROUGH",
+ "rules": [
+  {
+   "rule_id": "D2.6",
+   "defence": "D2",
+   "name": "Behaviour",
+   "passed": false,
+   "severity": "signal",
+   "message": "amount z-score 6.0 vs vendor history.",
+   "evidence": {
+    "z_score": 6.05,
+    "history": 11,
+    "signals": [
+     "amount z-score 6.0 vs vendor history"
+    ],
+    "verified_change": false
+   },
+   "weight": 0.15,
+   "na": false
+  }
+ ],
+ "ext": {
+  "document_type": "invoice",
+  "vendor_name": "Kabir Menon Design Studio",
+  "vendor_tax_id": "32KDVCU8306W1ZO",
+  "vendor_address": "197, Ambattur Industrial Estate, Thrissur 778612, Kerala",
+  "invoice_number": "KMD/26-27/1422",
+  "invoice_date": "2026-12-20",
+  "due_date": "2027-01-19",
+  "payment_terms": "Net 30",
+  "po_number": "PO-70111",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": null,
+    "description": "Network audit (per site)",
+    "quantity": 3.0,
+    "unit_price": 25683.33,
+    "amount": 77049.99,
+    "quantity_printed": true
+   },
+   {
+    "item_code": null,
+    "description": "Laptop refurbishment service",
+    "quantity": 5.0,
+    "unit_price": 3579.0,
+    "amount": 17895.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": null,
+    "description": "IT support AMC - monthly fee (50 seats)",
+    "quantity": 5.0,
+    "unit_price": 56848.0,
+    "amount": 284240.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 379184.99,
+  "tax_rate": 0.0,
+  "tax_amount": 0.0,
+  "tax_breakdown": [],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 379184.99,
+  "amount_in_words": null,
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Kabir Menon Design Studio",
+   "account_number": "65053272412063",
+   "ifsc": "UTIB0709061",
+   "swift": "AXISINBB",
+   "bank_name": "Axis Bank"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "ext_read": {
+  "document_type": "invoice",
+  "vendor_name": "Kabir Menon Design Studio",
+  "vendor_tax_id": "32KDVCU8306W1ZO",
+  "vendor_address": "197, Ambattur Industrial Estate, Thrissur 778612, Kerala",
+  "invoice_number": "KMD/26-27/1422",
+  "invoice_date": "2026-12-20",
+  "due_date": null,
+  "payment_terms": "Net 30",
+  "po_number": "PO-70111",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": null,
+    "description": "Network audit (per site)",
+    "quantity": 3.0,
+    "unit_price": 25683.33,
+    "amount": 77049.99,
+    "quantity_printed": true
+   },
+   {
+    "item_code": null,
+    "description": "Laptop refurbishment service",
+    "quantity": 5.0,
+    "unit_price": 3579.0,
+    "amount": 17895.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": null,
+    "description": "IT support AMC - monthly fee (50 seats)",
+    "quantity": 5.0,
+    "unit_price": 56848.0,
+    "amount": 284240.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 379184.99,
+  "tax_rate": 0.0,
+  "tax_amount": 0.0,
+  "tax_breakdown": [],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 379184.99,
+  "amount_in_words": null,
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Kabir Menon Design Studio",
+   "account_number": "65053272412063",
+   "ifsc": "UTIB0709061",
+   "swift": "AXISINBB",
+   "bank_name": "Axis Bank"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "fills": [
+  {
+   "field": "due_date",
+   "value": "2027-01-19",
+   "source": "terms",
+   "how": "invoice date + 'Net 30'"
+  }
+ ],
+ "corrections": [],
+ "missing": [],
+ "timings": {
+  "intake": 0.9,
+  "read": 19.8,
+  "extract": 14011.0,
+  "verify": 27.2,
+  "match": 8.7,
+  "D0": 1.1,
+  "D1": 6.9,
+  "D2": 2.8,
+  "D3": 1.1,
+  "D4": 1.1,
+  "decide": 0.9,
+  "resolve": 13.1,
+  "total": 14145.6,
+  "complete": 14145.6
+ },
+ "cost_usd": 0.0003848000000000001,
+ "cached": false,
+ "readers": {
+  "text": {
+   "ok": true,
+   "model": "gemini:gemini-3.5-flash-lite",
+   "ms": 9916,
+   "cached": false,
+   "error": null,
+   "tried": [
+    {
+     "model": "groq:openai/gpt-oss-120b",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: groq:openai/gpt-oss-120b rate-limited until 23:22"
+    },
+    {
+     "model": "gemini:gemini-3.5-flash-lite",
+     "ok": true,
+     "ms": 9916,
+     "cached": false,
+     "error": null
+    }
+   ],
+   "engine": null
+  }
+ },
+ "quality": {
+  "kind": "text"
+ },
+ "vendor_id": "WF2",
+ "po_id": "PO-70111",
+ "po_source": "invoice",
+ "internal_ref": null,
+ "payable": 379184.99,
+ "children": null,
+ "audit": [
+  {
+   "event": "intake",
+   "data": "{\"filename\": \"t2-053-d3neg-within-tolerance.pdf\", \"sha256\": \"54c0695c1565522a38ecd7102ae3bd98cf1918078cace92b1f0fa5384e443feb\", \"sender\": \"accounts@kabirmenondesignstudio.in\", \"bytes\": 3009}"
+  },
+  {
+   "event": "decision",
+   "data": "{\"decision\": \"APPROVED\", \"reason\": \"All checks passed: duplicates (D1), bank (D2), 3-way match (D3) and data quality (D4). Work completed automatically: D4.6. Signals noted (not blocking): D2.6 amount z-score 6.0 vs vendor history.\", \"failed\": [\"D2.6\"]}"
+  },
+  {
+   "event": "resolved",
+   "data": "{\"decision\": \"APPROVED\", \"payments\": [\"PAY-00001\"], \"notifications\": [], \"tasks\": []}"
+  }
+ ],
+ "notifications": [],
+ "tasks": [],
+ "wall_s": 14.15
+}

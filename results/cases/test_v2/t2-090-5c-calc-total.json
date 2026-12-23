@@ -1,0 +1,418 @@
+{
+ "case_id": "t2-090-5c-calc-total",
+ "split": "test_v2",
+ "gt": {
+  "case_id": "t2-090-5c-calc-total",
+  "split": "t2",
+  "scenario": "5c-calc-total",
+  "template": "letterhead",
+  "template_seen": false,
+  "format": "scan300",
+  "file": "t2-090-5c-calc-total.pdf",
+  "file_type": "pdf",
+  "currency": "INR",
+  "vendor_id": "W01",
+  "sender_email": "accounts@navkarsteeltraders.in",
+  "defences": [
+   "D3"
+  ],
+  "defects": [
+   "5c"
+  ],
+  "hard_negative": false,
+  "expected": {
+   "decision": "HOLD",
+   "doc_type": "invoice",
+   "rule_ids": [
+    "D3.7"
+   ],
+   "autofills": [],
+   "corrections": [],
+   "vendor_request": [
+    "corrected_invoice"
+   ],
+   "children": [],
+   "payable": null
+  },
+  "fields": {
+   "document_type": "invoice",
+   "vendor_name": "Navkar Steel Traders",
+   "vendor_tax_id": "29NLKCW3605D1ZB",
+   "invoice_number": "1784",
+   "invoice_date": "2026-12-19",
+   "due_date": null,
+   "payment_terms": "Net 30",
+   "po_number": "PO-70190",
+   "currency": "INR",
+   "billing_period": null,
+   "line_items": [
+    {
+     "item_code": "NST-MS08",
+     "description": "MS plate 8 mm (per tonne)",
+     "quantity": 6.0,
+     "unit_price": 57612,
+     "amount": 345672.0
+    },
+    {
+     "item_code": "NST-CHN75",
+     "description": "MS channel 75x40 (per tonne)",
+     "quantity": 2.0,
+     "unit_price": 56613,
+     "amount": 113226.0
+    }
+   ],
+   "extra_charges": [],
+   "subtotal": 458898.0,
+   "tax_rate": 5.0,
+   "tax_amount": 22944.9,
+   "total": 482742.9,
+   "amount_in_words": "Rupees Four Lakh Eighty-Two Thousand Seven Hundred Forty-Two and Ninety Paise Only",
+   "prices_include_tax": false,
+   "bank": {
+    "account_holder": "Navkar Steel Traders",
+    "account_number": "40876288801556",
+    "ifsc": "YESB0136703",
+    "swift": "YESBINBB",
+    "bank_name": "Yes Bank"
+   }
+  },
+  "truth": {
+   "subtotal": 458898.0,
+   "tax_amount": 22944.9,
+   "total": 481842.9,
+   "vendor_id": "W01",
+   "po_id": "PO-70190",
+   "invoice_number": "1784"
+  },
+  "preconditions": [],
+  "damage": {},
+  "note": "",
+  "extra": {
+   "arithmetic_error": "genuine"
+  },
+  "original": null
+ },
+ "ok": true,
+ "decision": "HOLD",
+ "reason": "Needs human review: D3.7 Vendor arithmetic error (confirmed on re-read): subtotal + tax = total: printed 482,742.90, should be 481,842.90. Corrected invoice requested.; D3.8 Computed amount to pay 481,842.90 differs from the invoice total 482,742.90 by -900.00; an approval must pay what the invoice states.",
+ "kind": "HUMAN_REVIEW",
+ "rules": [
+  {
+   "rule_id": "D3.7",
+   "defence": "D3",
+   "name": "Arithmetic + currency",
+   "passed": false,
+   "severity": "hold",
+   "message": "Vendor arithmetic error (confirmed on re-read): subtotal + tax = total: printed 482,742.90, should be 481,842.90. Corrected invoice requested.",
+   "evidence": {
+    "checks": [
+     {
+      "check": "subtotal + tax = total",
+      "ok": false,
+      "expected": 481842.9,
+      "got": 482742.9,
+      "fields": [
+       "total",
+       "subtotal",
+       "tax_amount"
+      ]
+     }
+    ]
+   },
+   "weight": 0.0,
+   "na": false
+  },
+  {
+   "rule_id": "D3.8",
+   "defence": "D3",
+   "name": "Pay = invoice total",
+   "passed": false,
+   "severity": "hold",
+   "message": "Computed amount to pay 481,842.90 differs from the invoice total 482,742.90 by -900.00; an approval must pay what the invoice states.",
+   "evidence": {
+    "payable": 481842.9,
+    "total": 482742.9,
+    "gap": -900.0
+   },
+   "weight": 0.0,
+   "na": false
+  }
+ ],
+ "ext": {
+  "document_type": "invoice",
+  "vendor_name": "Navkar Steel Traders",
+  "vendor_tax_id": "29NLKCW3605D1ZB",
+  "vendor_address": "131, GIDC Estate, Hubballi 727212, Karnataka",
+  "invoice_number": "1784",
+  "invoice_date": "2026-12-19",
+  "due_date": "2027-01-18",
+  "payment_terms": "Net 30",
+  "po_number": "PO-70190",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "NST-MS08",
+    "description": "rus MS plate 8 mm (per tonne)",
+    "quantity": 6.0,
+    "unit_price": 57612.0,
+    "amount": 345672.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "NST-CHN75",
+    "description": "2 MS channel 75x40 (per tonne)",
+    "quantity": 2.0,
+    "unit_price": 56613.0,
+    "amount": 113226.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 458898.0,
+  "tax_rate": 5.0,
+  "tax_amount": 22944.9,
+  "tax_breakdown": [
+   {
+    "rate": 2.5,
+    "taxable": 458898.0,
+    "tax": 11472.45
+   },
+   {
+    "rate": 2.5,
+    "taxable": 458898.0,
+    "tax": 11472.45
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 482742.9,
+  "amount_in_words": "Rupees Four Lakh Eighty-Two Thousand Seven Hundred Forty-Two and Ninety Paise Only",
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Navkar Steel Traders",
+   "account_number": "40876288801556",
+   "ifsc": "YESB0136703",
+   "swift": "YESBINBB",
+   "bank_name": "Yes Bank"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "ext_read": {
+  "document_type": "invoice",
+  "vendor_name": "Navkar Steel Traders",
+  "vendor_tax_id": "29NLKCW3605D1ZB",
+  "vendor_address": "131, GIDC Estate, Hubballi 727212, Karnataka",
+  "invoice_number": "1784",
+  "invoice_date": "2026-12-19",
+  "due_date": null,
+  "payment_terms": "Net 30",
+  "po_number": "PO-70190",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "NST-MS08",
+    "description": "rus MS plate 8 mm (per tonne)",
+    "quantity": 6.0,
+    "unit_price": 57612.0,
+    "amount": 345672.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "NST-CHN75",
+    "description": "2 MS channel 75x40 (per tonne)",
+    "quantity": 2.0,
+    "unit_price": 56613.0,
+    "amount": 113226.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 458898.0,
+  "tax_rate": 5.0,
+  "tax_amount": 22944.9,
+  "tax_breakdown": [
+   {
+    "rate": 2.5,
+    "taxable": 458898.0,
+    "tax": 11472.45
+   },
+   {
+    "rate": 2.5,
+    "taxable": 458898.0,
+    "tax": 11472.45
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 482742.9,
+  "amount_in_words": "Rupees Four Lakh Eighty-Two Thousand Seven Hundred Forty-Two and Ninety Paise Only",
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Navkar Steel Traders",
+   "account_number": "40876288801556",
+   "ifsc": "YESB0136703",
+   "swift": "YESBINBB",
+   "bank_name": "Yes Bank"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "fills": [
+  {
+   "field": "due_date",
+   "value": "2027-01-18",
+   "source": "terms",
+   "how": "invoice date + 'Net 30'"
+  }
+ ],
+ "corrections": [],
+ "missing": [],
+ "timings": {
+  "intake": 0.8,
+  "read": 7520.8,
+  "extract": 23701.1,
+  "verify": 6166.1,
+  "match": 11.1,
+  "D0": 1.1,
+  "D1": 7.2,
+  "D2": 2.8,
+  "D3": 1.0,
+  "D4": 1.0,
+  "decide": 0.7,
+  "resolve": 5.3,
+  "total": 37474.6,
+  "complete": 37474.6
+ },
+ "cost_usd": 0.0013825999999999999,
+ "cached": false,
+ "readers": {
+  "ocr": {
+   "ok": true,
+   "model": "groq:openai/gpt-oss-20b",
+   "ms": 2103,
+   "cached": false,
+   "error": null,
+   "tried": [
+    {
+     "model": "groq:openai/gpt-oss-120b",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: groq:openai/gpt-oss-120b rate-limited until 23:22"
+    },
+    {
+     "model": "gemini:gemini-3.5-flash-lite",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: gemini:gemini-3.5-flash-lite rate-limited until 01:32"
+    },
+    {
+     "model": "gemini:gemini-3.1-flash-lite",
+     "ok": false,
+     "ms": 18196,
+     "cached": false,
+     "error": "InstructorRetryException: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}"
+    },
+    {
+     "model": "groq:openai/gpt-oss-20b",
+     "ok": true,
+     "ms": 2103,
+     "cached": false,
+     "error": null
+    }
+   ],
+   "engine": "doctr"
+  },
+  "vision": {
+   "ok": true,
+   "model": "gemini:gemini-3.1-flash-lite",
+   "ms": 4270,
+   "cached": false,
+   "error": null,
+   "tried": [
+    {
+     "model": "gemini:gemini-3.5-flash",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: gemini:gemini-3.5-flash rate-limited until 23:23"
+    },
+    {
+     "model": "gemini:gemini-3.5-flash-lite",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: gemini:gemini-3.5-flash-lite rate-limited until 01:32"
+    },
+    {
+     "model": "gemini:gemini-3.1-flash-lite",
+     "ok": true,
+     "ms": 4270,
+     "cached": false,
+     "error": null
+    }
+   ],
+   "engine": null
+  }
+ },
+ "quality": {
+  "kind": "scan",
+  "rotation": 0,
+  "skew": 0.0,
+  "perspective": false,
+  "blur": 1032.6,
+  "usable": true,
+  "pages": 1,
+  "ocr_engine": "doctr",
+  "ocr_conf": 0.975
+ },
+ "vendor_id": "W01",
+ "po_id": "PO-70190",
+ "po_source": "invoice",
+ "internal_ref": null,
+ "payable": 481842.9,
+ "children": null,
+ "audit": [
+  {
+   "event": "intake",
+   "data": "{\"filename\": \"t2-090-5c-calc-total.pdf\", \"sha256\": \"aceb6cbf3efc0912cb7663909678f7e41a1a6ff45946cac154b5893bb9af0ce2\", \"sender\": \"accounts@navkarsteeltraders.in\", \"bytes\": 594685}"
+  },
+  {
+   "event": "decision",
+   "data": "{\"decision\": \"HOLD\", \"reason\": \"Needs human review: D3.7 Vendor arithmetic error (confirmed on re-read): subtotal + tax = total: printed 482,742.90, should be 481,842.90. Corrected invoice requested.; D3.8 Computed amount to pay 481,842.90 differs from the invoice total 482,742.90 by -900.00; an approval must pay what the invoice states.\", \"failed\": [\"D3.7\", \"D3.8\"]}"
+  },
+  {
+   "event": "resolved",
+   "data": "{\"decision\": \"HOLD\", \"payments\": [], \"notifications\": [], \"tasks\": [\"T-00001\"]}"
+  }
+ ],
+ "notifications": [],
+ "tasks": [
+  {
+   "type": "scan_review",
+   "title": "Review 1784: Needs human review: D3.7 Vendor arithmetic error (confirmed on re-read): subtotal + tax = total: printed 4,82,742.90, should be 4,81,842.90. Corrected invoice r",
+   "assignee_role": "ap"
+  }
+ ],
+ "wall_s": 37.48
+}

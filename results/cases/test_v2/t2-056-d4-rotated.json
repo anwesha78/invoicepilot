@@ -1,0 +1,364 @@
+{
+ "case_id": "t2-056-d4-rotated",
+ "split": "test_v2",
+ "gt": {
+  "case_id": "t2-056-d4-rotated",
+  "split": "t2",
+  "scenario": "d4-rotated",
+  "template": "corporate",
+  "template_seen": true,
+  "format": "rot90",
+  "file": "t2-056-d4-rotated.jpg",
+  "file_type": "jpg",
+  "currency": "EUR",
+  "vendor_id": "WX1",
+  "sender_email": "accounts@lindaumaschinenbaugmbh.de",
+  "defences": [
+   "D4"
+  ],
+  "defects": [],
+  "hard_negative": false,
+  "expected": {
+   "decision": "APPROVED",
+   "doc_type": "invoice",
+   "rule_ids": [
+    "D4.1"
+   ],
+   "autofills": [],
+   "corrections": [],
+   "vendor_request": [],
+   "children": [],
+   "payable": null
+  },
+  "fields": {
+   "document_type": "invoice",
+   "vendor_name": "Lindau Maschinenbau GmbH",
+   "vendor_tax_id": "DE909890920",
+   "invoice_number": "1115",
+   "invoice_date": "2026-12-20",
+   "due_date": null,
+   "payment_terms": "Net 30",
+   "po_number": "PO-70118",
+   "currency": "EUR",
+   "billing_period": null,
+   "line_items": [
+    {
+     "item_code": "LM-GR118",
+     "description": "Helical gear module 2.5, 118 T",
+     "quantity": 20.0,
+     "unit_price": 518.31,
+     "amount": 10366.2
+    },
+    {
+     "item_code": "LM-CPL3",
+     "description": "Flexible coupling size 3",
+     "quantity": 5.0,
+     "unit_price": 100.9,
+     "amount": 504.5
+    },
+    {
+     "item_code": "LM-SB2210",
+     "description": "Spindle bearing assembly SB-2210",
+     "quantity": 4.0,
+     "unit_price": 1635.75,
+     "amount": 6543.0
+    }
+   ],
+   "extra_charges": [],
+   "subtotal": 17413.7,
+   "tax_rate": 19.0,
+   "tax_amount": 3308.6,
+   "total": 20722.3,
+   "amount_in_words": null,
+   "prices_include_tax": false,
+   "bank": {
+    "account_holder": "Lindau Maschinenbau GmbH",
+    "account_number": "DE28761249594214672338",
+    "ifsc": null,
+    "swift": "DEUTDEFFXXX",
+    "bank_name": "Deutsche Bank AG"
+   }
+  },
+  "truth": {
+   "subtotal": 17413.7,
+   "tax_amount": 3308.6,
+   "total": 20722.3,
+   "vendor_id": "WX1",
+   "po_id": "PO-70118",
+   "invoice_number": "1115"
+  },
+  "preconditions": [],
+  "damage": {},
+  "note": "",
+  "extra": {},
+  "original": null
+ },
+ "ok": true,
+ "decision": "APPROVED",
+ "reason": "All checks passed: duplicates (D1), bank (D2), 3-way match (D3) and data quality (D4). Work completed automatically: D4.1, D4.6.",
+ "kind": "STRAIGHT_THROUGH",
+ "rules": [],
+ "ext": {
+  "document_type": "invoice",
+  "vendor_name": "Lindau Maschinenbau GmbH",
+  "vendor_tax_id": "DE909890920",
+  "vendor_address": "12 Industrieweg, Augsburg",
+  "invoice_number": "1115",
+  "invoice_date": "2026-12-20",
+  "due_date": "2027-01-19",
+  "payment_terms": "Net 30",
+  "po_number": "PO-70118",
+  "currency": "EUR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "LM-GR118",
+    "description": "Helical gear module 2.5, 118 T",
+    "quantity": 20.0,
+    "unit_price": 518.31,
+    "amount": 10366.2,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "LM-CPL3",
+    "description": "Flexible coupling size 3",
+    "quantity": 5.0,
+    "unit_price": 100.9,
+    "amount": 504.5,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "LM-SB2210",
+    "description": "Spindle bearing assembly SB-2210",
+    "quantity": 4.0,
+    "unit_price": 1635.75,
+    "amount": 6543.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 17413.7,
+  "tax_rate": 19.0,
+  "tax_amount": 3308.6,
+  "tax_breakdown": [
+   {
+    "rate": 19.0,
+    "taxable": 17413.7,
+    "tax": 3308.6
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 20722.3,
+  "amount_in_words": null,
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Lindau Maschinenbau GmbH",
+   "account_number": "DE28761249594214672338",
+   "ifsc": null,
+   "swift": "DEUTDEFFXXX",
+   "bank_name": "Deutsche Bank AG"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "ext_read": {
+  "document_type": "invoice",
+  "vendor_name": "Lindau Maschinenbau GmbH",
+  "vendor_tax_id": "DE909890920",
+  "vendor_address": "12 Industrieweg, Augsburg",
+  "invoice_number": "1115",
+  "invoice_date": "2026-12-20",
+  "due_date": null,
+  "payment_terms": "Net 30",
+  "po_number": "PO-70118",
+  "currency": "EUR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "LM-GR118",
+    "description": "Helical gear module 2.5, 118 T",
+    "quantity": 20.0,
+    "unit_price": 518.31,
+    "amount": 10366.2,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "LM-CPL3",
+    "description": "Flexible coupling size 3",
+    "quantity": 5.0,
+    "unit_price": 100.9,
+    "amount": 504.5,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "LM-SB2210",
+    "description": "Spindle bearing assembly SB-2210",
+    "quantity": 4.0,
+    "unit_price": 1635.75,
+    "amount": 6543.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 17413.7,
+  "tax_rate": 19.0,
+  "tax_amount": 3308.6,
+  "tax_breakdown": [
+   {
+    "rate": 19.0,
+    "taxable": 17413.7,
+    "tax": 3308.6
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 20722.3,
+  "amount_in_words": null,
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Lindau Maschinenbau GmbH",
+   "account_number": "DE28761249594214672338",
+   "ifsc": null,
+   "swift": "DEUTDEFFXXX",
+   "bank_name": "Deutsche Bank AG"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "fills": [
+  {
+   "field": "due_date",
+   "value": "2027-01-19",
+   "source": "terms",
+   "how": "invoice date + 'Net 30'"
+  }
+ ],
+ "corrections": [],
+ "missing": [],
+ "timings": {
+  "intake": 0.8,
+  "read": 6462.4,
+  "extract": 51249.2,
+  "verify": 66.9,
+  "match": 8.7,
+  "D0": 1.0,
+  "D1": 6.1,
+  "D2": 2.3,
+  "D3": 0.9,
+  "D4": 1.0,
+  "decide": 0.7,
+  "resolve": 13.0,
+  "total": 57865.5,
+  "complete": 57865.5
+ },
+ "cost_usd": 0.0008249000000000002,
+ "cached": false,
+ "readers": {
+  "ocr": {
+   "ok": true,
+   "model": "gemini:gemini-3.5-flash-lite",
+   "ms": 5312,
+   "cached": false,
+   "error": null,
+   "tried": [
+    {
+     "model": "groq:openai/gpt-oss-120b",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: groq:openai/gpt-oss-120b rate-limited until 23:22"
+    },
+    {
+     "model": "gemini:gemini-3.5-flash-lite",
+     "ok": true,
+     "ms": 5312,
+     "cached": false,
+     "error": null
+    }
+   ],
+   "engine": "doctr"
+  },
+  "vision": {
+   "ok": true,
+   "model": "gemini:gemini-3.1-flash-lite",
+   "ms": 8162,
+   "cached": false,
+   "error": null,
+   "tried": [
+    {
+     "model": "gemini:gemini-3.5-flash",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: gemini:gemini-3.5-flash rate-limited until 23:23"
+    },
+    {
+     "model": "gemini:gemini-3.5-flash-lite",
+     "ok": false,
+     "ms": 3487,
+     "cached": false,
+     "error": "InstructorRetryException: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}"
+    },
+    {
+     "model": "gemini:gemini-3.1-flash-lite",
+     "ok": true,
+     "ms": 8162,
+     "cached": false,
+     "error": null
+    }
+   ],
+   "engine": null
+  }
+ },
+ "quality": {
+  "kind": "scan",
+  "rotation": 270,
+  "skew": -1.0,
+  "perspective": false,
+  "blur": 591.1,
+  "usable": true,
+  "pages": 1,
+  "ocr_engine": "doctr",
+  "ocr_conf": 0.989
+ },
+ "vendor_id": "WX1",
+ "po_id": "PO-70118",
+ "po_source": "invoice",
+ "internal_ref": null,
+ "payable": 20722.3,
+ "children": null,
+ "audit": [
+  {
+   "event": "intake",
+   "data": "{\"filename\": \"t2-056-d4-rotated.jpg\", \"sha256\": \"39c72d6b989d8360407790e3578d3bcfa37cc59df7935777f8dcb43e92aed202\", \"sender\": \"accounts@lindaumaschinenbaugmbh.de\", \"bytes\": 279336}"
+  },
+  {
+   "event": "decision",
+   "data": "{\"decision\": \"APPROVED\", \"reason\": \"All checks passed: duplicates (D1), bank (D2), 3-way match (D3) and data quality (D4). Work completed automatically: D4.1, D4.6.\", \"failed\": []}"
+  },
+  {
+   "event": "resolved",
+   "data": "{\"decision\": \"APPROVED\", \"payments\": [\"PAY-00001\"], \"notifications\": [], \"tasks\": []}"
+  }
+ ],
+ "notifications": [],
+ "tasks": [],
+ "wall_s": 57.87
+}

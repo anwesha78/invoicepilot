@@ -1,0 +1,365 @@
+{
+ "case_id": "t2-110-5j-not-invoice-quotation",
+ "split": "test_v2",
+ "gt": {
+  "case_id": "t2-110-5j-not-invoice-quotation",
+  "split": "t2",
+  "scenario": "5j-not-invoice-quotation",
+  "template": "corporate",
+  "template_seen": true,
+  "format": "born_digital",
+  "file": "t2-110-5j-not-invoice-quotation.pdf",
+  "file_type": "pdf",
+  "currency": "INR",
+  "vendor_id": "W10",
+  "sender_email": "accounts@agastyapackaging.in",
+  "defences": [],
+  "defects": [
+   "5j"
+  ],
+  "hard_negative": false,
+  "expected": {
+   "decision": "REJECTED",
+   "doc_type": "quotation",
+   "rule_ids": [
+    "D0.2"
+   ],
+   "autofills": [],
+   "corrections": [],
+   "vendor_request": [],
+   "children": [],
+   "payable": null
+  },
+  "fields": {
+   "document_type": "quotation",
+   "vendor_name": "Agastya Packaging Private Limited",
+   "vendor_tax_id": "29AJTCC1000L1Z1",
+   "invoice_number": "Q-687",
+   "invoice_date": "2026-12-19",
+   "due_date": null,
+   "payment_terms": "Net 30",
+   "po_number": "PO-70238",
+   "currency": "INR",
+   "billing_period": null,
+   "line_items": [
+    {
+     "item_code": "APP-SW50",
+     "description": "Stretch wrap film 500 mm roll",
+     "quantity": 60.0,
+     "unit_price": 845,
+     "amount": 50700.0
+    },
+    {
+     "item_code": "APP-BW01",
+     "description": "Bubble wrap roll 1 m x 100 m",
+     "quantity": 12.0,
+     "unit_price": 1706,
+     "amount": 20472.0
+    }
+   ],
+   "extra_charges": [],
+   "subtotal": 71172.0,
+   "tax_rate": 12.0,
+   "tax_amount": 8540.64,
+   "total": 79712.64,
+   "amount_in_words": "Rupees Seventy-Nine Thousand Seven Hundred Twelve and Sixty-Four Paise Only",
+   "prices_include_tax": false,
+   "bank": {
+    "account_holder": null,
+    "account_number": null,
+    "ifsc": null,
+    "swift": null,
+    "bank_name": null
+   }
+  },
+  "truth": {
+   "subtotal": 71172.0,
+   "tax_amount": 8540.64,
+   "total": 79712.64,
+   "vendor_id": "W10",
+   "po_id": "PO-70238",
+   "invoice_number": "Q-687"
+  },
+  "preconditions": [],
+  "damage": {},
+  "note": "",
+  "extra": {},
+  "original": null
+ },
+ "ok": true,
+ "decision": "REJECTED",
+ "reason": "D0.2 Classified as NOT_INVOICE (quotation); nothing to pay.",
+ "kind": "NOT_INVOICE",
+ "rules": [
+  {
+   "rule_id": "D0.2",
+   "defence": "D0",
+   "name": "Document type",
+   "passed": false,
+   "severity": "reject",
+   "message": "Classified as NOT_INVOICE (quotation); nothing to pay.",
+   "evidence": {
+    "llm": "quotation",
+    "title": "quotation"
+   },
+   "weight": 0.0,
+   "na": false
+  },
+  {
+   "rule_id": "D2.6",
+   "defence": "D2",
+   "name": "Behaviour",
+   "passed": false,
+   "severity": "signal",
+   "message": "amount z-score 17.1 vs vendor history.",
+   "evidence": {
+    "z_score": 17.09,
+    "history": 7,
+    "signals": [
+     "amount z-score 17.1 vs vendor history"
+    ],
+    "verified_change": false
+   },
+   "weight": 0.15,
+   "na": false
+  }
+ ],
+ "ext": {
+  "document_type": "quotation",
+  "vendor_name": "Agastya Packaging Private Limited",
+  "vendor_tax_id": "29AJTCC1000L1Z1",
+  "vendor_address": "100, Pithampur Sector 3, Tumakuru 380541, Karnataka",
+  "invoice_number": null,
+  "invoice_date": "2026-12-19",
+  "due_date": "2027-01-18",
+  "payment_terms": "Net 30",
+  "po_number": "PO-70238",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": null,
+    "description": "Stretch wrap film 500 mm roll",
+    "quantity": 60.0,
+    "unit_price": 845.0,
+    "amount": 50700.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": null,
+    "description": "Bubble wrap roll 1 m x 100 m",
+    "quantity": 12.0,
+    "unit_price": 1706.0,
+    "amount": 20472.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 71172.0,
+  "tax_rate": 12.0,
+  "tax_amount": 8540.64,
+  "tax_breakdown": [
+   {
+    "rate": 6.0,
+    "taxable": 71172.0,
+    "tax": 4270.32
+   },
+   {
+    "rate": 6.0,
+    "taxable": 71172.0,
+    "tax": 4270.32
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 79712.64,
+  "amount_in_words": "Rupees Seventy-Nine Thousand Seven Hundred Twelve and Sixty-Four Paise Only",
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Agastya Packaging Private Limited",
+   "account_number": "88470928074920",
+   "ifsc": "PUNB0368596",
+   "swift": "PUNBINBB",
+   "bank_name": "Punjab National Bank"
+  },
+  "confidence": {
+   "vendor_name": 0.95,
+   "invoice_number": 0.9,
+   "invoice_date": 0.95,
+   "po_number": 0.95,
+   "line_items": 0.95,
+   "total": 0.95,
+   "bank": 0.9
+  }
+ },
+ "ext_read": {
+  "document_type": "quotation",
+  "vendor_name": "Agastya Packaging Private Limited",
+  "vendor_tax_id": "29AJTCC1000L1Z1",
+  "vendor_address": "100, Pithampur Sector 3, Tumakuru 380541, Karnataka",
+  "invoice_number": null,
+  "invoice_date": "2026-12-19",
+  "due_date": "2027-01-18",
+  "payment_terms": "Net 30",
+  "po_number": "PO-70238",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": null,
+    "description": "Stretch wrap film 500 mm roll",
+    "quantity": 60.0,
+    "unit_price": 845.0,
+    "amount": 50700.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": null,
+    "description": "Bubble wrap roll 1 m x 100 m",
+    "quantity": 12.0,
+    "unit_price": 1706.0,
+    "amount": 20472.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 71172.0,
+  "tax_rate": 12.0,
+  "tax_amount": 8540.64,
+  "tax_breakdown": [
+   {
+    "rate": 6.0,
+    "taxable": 71172.0,
+    "tax": 4270.32
+   },
+   {
+    "rate": 6.0,
+    "taxable": 71172.0,
+    "tax": 4270.32
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 79712.64,
+  "amount_in_words": "Rupees Seventy-Nine Thousand Seven Hundred Twelve and Sixty-Four Paise Only",
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": null,
+   "account_number": null,
+   "ifsc": null,
+   "swift": null,
+   "bank_name": null
+  },
+  "confidence": {
+   "vendor_name": 0.95,
+   "invoice_number": 0.9,
+   "invoice_date": 0.95,
+   "po_number": 0.95,
+   "line_items": 0.95,
+   "total": 0.95,
+   "bank": 0.9
+  }
+ },
+ "fills": [
+  {
+   "field": "bank.account_number",
+   "value": "88470928074920",
+   "source": "vendor_master",
+   "how": "no bank details printed; verified master account"
+  }
+ ],
+ "corrections": [],
+ "missing": [],
+ "timings": {
+  "intake": 0.8,
+  "read": 12.9,
+  "extract": 47970.5,
+  "verify": 78.8,
+  "match": 7.6,
+  "D0": 1.1,
+  "D1": 5.7,
+  "D2": 1.6,
+  "D3": 1.1,
+  "D4": 1.1,
+  "decide": 1.0,
+  "resolve": 5.3,
+  "total": 48134.6,
+  "complete": 48134.6
+ },
+ "cost_usd": 0.00045779999999999996,
+ "cached": false,
+ "readers": {
+  "text": {
+   "ok": true,
+   "model": "groq:openai/gpt-oss-20b",
+   "ms": 1639,
+   "cached": false,
+   "error": null,
+   "tried": [
+    {
+     "model": "groq:openai/gpt-oss-120b",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: groq:openai/gpt-oss-120b rate-limited until 23:22"
+    },
+    {
+     "model": "gemini:gemini-3.5-flash-lite",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: gemini:gemini-3.5-flash-lite rate-limited until 01:32"
+    },
+    {
+     "model": "gemini:gemini-3.1-flash-lite",
+     "ok": false,
+     "ms": 44358,
+     "cached": false,
+     "error": "InstructorRetryException: 504 DEADLINE_EXCEEDED. {'error': {'code': 504, 'message': 'Deadline expired before operation could complete.', 'status': 'DEADLINE_EXCEEDED'}}"
+    },
+    {
+     "model": "groq:openai/gpt-oss-20b",
+     "ok": true,
+     "ms": 1639,
+     "cached": false,
+     "error": null
+    }
+   ],
+   "engine": null
+  }
+ },
+ "quality": {
+  "kind": "text"
+ },
+ "vendor_id": "W10",
+ "po_id": "PO-70238",
+ "po_source": "invoice",
+ "internal_ref": null,
+ "payable": 79712.64,
+ "children": null,
+ "audit": [
+  {
+   "event": "intake",
+   "data": "{\"filename\": \"t2-110-5j-not-invoice-quotation.pdf\", \"sha256\": \"f80d19da935ed0e8fb933a6afa11df9b637d822aa229dfefbe75b59b6fe8c916\", \"sender\": \"accounts@agastyapackaging.in\", \"bytes\": 2816}"
+  },
+  {
+   "event": "decision",
+   "data": "{\"decision\": \"REJECTED\", \"reason\": \"D0.2 Classified as NOT_INVOICE (quotation); nothing to pay.\", \"failed\": [\"D0.2\", \"D2.6\"]}"
+  },
+  {
+   "event": "resolved",
+   "data": "{\"decision\": \"REJECTED\", \"payments\": [], \"notifications\": [], \"tasks\": [\"T-00001\"]}"
+  }
+ ],
+ "notifications": [],
+ "tasks": [
+  {
+   "type": "not_invoice",
+   "title": "Document is not an invoice (quotation); file or route",
+   "assignee_role": "ap"
+  }
+ ],
+ "wall_s": 48.14
+}

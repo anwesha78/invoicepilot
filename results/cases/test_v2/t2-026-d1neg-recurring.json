@@ -1,0 +1,316 @@
+{
+ "case_id": "t2-026-d1neg-recurring",
+ "split": "test_v2",
+ "gt": {
+  "case_id": "t2-026-d1neg-recurring",
+  "split": "t2",
+  "scenario": "d1neg-recurring",
+  "template": "utility",
+  "template_seen": true,
+  "format": "scan300",
+  "file": "t2-026-d1neg-recurring.pdf",
+  "file_type": "pdf",
+  "currency": "INR",
+  "vendor_id": "W18",
+  "sender_email": "accounts@tungabhadrafacility.com",
+  "defences": [
+   "D1"
+  ],
+  "defects": [],
+  "hard_negative": true,
+  "expected": {
+   "decision": "APPROVED",
+   "doc_type": "invoice",
+   "rule_ids": [],
+   "autofills": [],
+   "corrections": [],
+   "vendor_request": [],
+   "children": [],
+   "payable": null
+  },
+  "fields": {
+   "document_type": "invoice",
+   "vendor_name": "Tungabhadra Facility Pvt Ltd",
+   "vendor_tax_id": "06TGGCE5048F1ZX",
+   "invoice_number": "TFP-M0331",
+   "invoice_date": "2026-11-28",
+   "due_date": null,
+   "payment_terms": "Net 30",
+   "po_number": "PO-70053",
+   "currency": "INR",
+   "billing_period": "Nov 2026",
+   "line_items": [
+    {
+     "item_code": "TFP-GRDN",
+     "description": "Landscaping and garden upkeep - monthly",
+     "quantity": 1,
+     "unit_price": 22228,
+     "amount": 22228
+    }
+   ],
+   "extra_charges": [],
+   "subtotal": 22228.0,
+   "tax_rate": 18.0,
+   "tax_amount": 4001.04,
+   "total": 26229.04,
+   "amount_in_words": null,
+   "prices_include_tax": false,
+   "bank": {
+    "account_holder": "Tungabhadra Facility Pvt Ltd",
+    "account_number": "38431851739856",
+    "ifsc": "ICIC0758484",
+    "swift": "ICICINBB",
+    "bank_name": "ICICI Bank"
+   }
+  },
+  "truth": {
+   "subtotal": 22228.0,
+   "tax_amount": 4001.04,
+   "total": 26229.04,
+   "vendor_id": "W18",
+   "po_id": "PO-70053",
+   "invoice_number": "TFP-M0331"
+  },
+  "preconditions": [],
+  "damage": {},
+  "note": "",
+  "extra": {},
+  "original": null
+ },
+ "ok": true,
+ "decision": "APPROVED",
+ "reason": "All checks passed: duplicates (D1), bank (D2), 3-way match (D3) and data quality (D4). Work completed automatically: D4.1, D4.6.",
+ "kind": "STRAIGHT_THROUGH",
+ "rules": [],
+ "ext": {
+  "document_type": "invoice",
+  "vendor_name": "Tungabhadra Facility Pvt Ltd",
+  "vendor_tax_id": "06TGGCE5048F1ZX",
+  "vendor_address": "116, Sitapura Industrial Area, Gurugram 251648, Haryana",
+  "invoice_number": "TFP-M0331",
+  "invoice_date": "2026-11-28",
+  "due_date": "2026-12-28",
+  "payment_terms": "Net 30",
+  "po_number": "PO-70053",
+  "currency": "INR",
+  "billing_period": "Nov 2026",
+  "line_items": [
+   {
+    "item_code": "TFP-GRDN",
+    "description": "Landscaping and garden upkeep monthly",
+    "quantity": 1.0,
+    "unit_price": 22228.0,
+    "amount": 22228.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 22228.0,
+  "tax_rate": 18.0,
+  "tax_amount": 4001.04,
+  "tax_breakdown": [
+   {
+    "rate": 18.0,
+    "taxable": 22228.0,
+    "tax": 4001.04
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 26229.04,
+  "amount_in_words": null,
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Tungabhadra Facility Pvt Ltd",
+   "account_number": "38431851739856",
+   "ifsc": "ICIC0758484",
+   "swift": "ICICINBB",
+   "bank_name": "ICICI Bank"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "ext_read": {
+  "document_type": "invoice",
+  "vendor_name": "Tungabhadra Facility Pvt Ltd",
+  "vendor_tax_id": "06TGGCE5048F1ZX",
+  "vendor_address": "116, Sitapura Industrial Area, Gurugram 251648, Haryana",
+  "invoice_number": "TFP-M0331",
+  "invoice_date": "2026-11-28",
+  "due_date": null,
+  "payment_terms": "Net 30",
+  "po_number": "PO-70053",
+  "currency": "INR",
+  "billing_period": "Nov 2026",
+  "line_items": [
+   {
+    "item_code": "TFP-GRDN",
+    "description": "Landscaping and garden upkeep monthly",
+    "quantity": 1.0,
+    "unit_price": 22228.0,
+    "amount": 22228.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 22228.0,
+  "tax_rate": 18.0,
+  "tax_amount": 4001.04,
+  "tax_breakdown": [
+   {
+    "rate": 18.0,
+    "taxable": 22228.0,
+    "tax": 4001.04
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 26229.04,
+  "amount_in_words": null,
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Tungabhadra Facility Pvt Ltd",
+   "account_number": "38431851739856",
+   "ifsc": "ICIC0758484",
+   "swift": "ICICINBB",
+   "bank_name": "ICICI Bank"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "fills": [
+  {
+   "field": "due_date",
+   "value": "2026-12-28",
+   "source": "terms",
+   "how": "invoice date + 'Net 30'"
+  }
+ ],
+ "corrections": [],
+ "missing": [],
+ "timings": {
+  "intake": 0.8,
+  "read": 7290.3,
+  "extract": 38559.4,
+  "verify": 15.5,
+  "match": 9.6,
+  "D0": 1.0,
+  "D1": 8.0,
+  "D2": 2.5,
+  "D3": 1.1,
+  "D4": 1.1,
+  "decide": 0.9,
+  "resolve": 13.5,
+  "total": 45960.9,
+  "complete": 45960.9
+ },
+ "cost_usd": 0.000756,
+ "cached": false,
+ "readers": {
+  "ocr": {
+   "ok": true,
+   "model": "gemini:gemini-3.5-flash-lite",
+   "ms": 2055,
+   "cached": false,
+   "error": null,
+   "tried": [
+    {
+     "model": "groq:openai/gpt-oss-120b",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: groq:openai/gpt-oss-120b rate-limited until 23:22"
+    },
+    {
+     "model": "gemini:gemini-3.5-flash-lite",
+     "ok": true,
+     "ms": 2055,
+     "cached": false,
+     "error": null
+    }
+   ],
+   "engine": "doctr"
+  },
+  "vision": {
+   "ok": true,
+   "model": "gemini:gemini-3.1-flash-lite",
+   "ms": 3260,
+   "cached": false,
+   "error": null,
+   "tried": [
+    {
+     "model": "gemini:gemini-3.5-flash",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: gemini:gemini-3.5-flash rate-limited until 23:23"
+    },
+    {
+     "model": "gemini:gemini-3.5-flash-lite",
+     "ok": false,
+     "ms": 2354,
+     "cached": false,
+     "error": "InstructorRetryException: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}"
+    },
+    {
+     "model": "gemini:gemini-3.1-flash-lite",
+     "ok": true,
+     "ms": 3260,
+     "cached": false,
+     "error": null
+    }
+   ],
+   "engine": null
+  }
+ },
+ "quality": {
+  "kind": "scan",
+  "rotation": 0,
+  "skew": -0.3,
+  "perspective": false,
+  "blur": 883.2,
+  "usable": true,
+  "pages": 1,
+  "ocr_engine": "doctr",
+  "ocr_conf": 0.992
+ },
+ "vendor_id": "W18",
+ "po_id": "PO-70053",
+ "po_source": "invoice",
+ "internal_ref": null,
+ "payable": 26229.04,
+ "children": null,
+ "audit": [
+  {
+   "event": "intake",
+   "data": "{\"filename\": \"t2-026-d1neg-recurring.pdf\", \"sha256\": \"a28c59116580012a4cbd6ef4086162d934fb38860fa6e9347de07a338b462655\", \"sender\": \"accounts@tungabhadrafacility.com\", \"bytes\": 333990}"
+  },
+  {
+   "event": "decision",
+   "data": "{\"decision\": \"APPROVED\", \"reason\": \"All checks passed: duplicates (D1), bank (D2), 3-way match (D3) and data quality (D4). Work completed automatically: D4.1, D4.6.\", \"failed\": []}"
+  },
+  {
+   "event": "resolved",
+   "data": "{\"decision\": \"APPROVED\", \"payments\": [\"PAY-00001\"], \"notifications\": [], \"tasks\": []}"
+  }
+ ],
+ "notifications": [],
+ "tasks": [],
+ "wall_s": 45.96
+}

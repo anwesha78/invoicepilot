@@ -1,0 +1,436 @@
+{
+ "case_id": "t2-096-5d-typo-date_31_02",
+ "split": "test_v2",
+ "gt": {
+  "case_id": "t2-096-5d-typo-date_31_02",
+  "split": "t2",
+  "scenario": "5d-typo-date_31_02",
+  "template": "eu_vat",
+  "template_seen": true,
+  "format": "scan300",
+  "file": "t2-096-5d-typo-date_31_02.pdf",
+  "file_type": "pdf",
+  "currency": "EUR",
+  "vendor_id": "WX5",
+  "sender_email": "accounts@veldhovenelectronicsbv.nl",
+  "defences": [
+   "D4"
+  ],
+  "defects": [
+   "5d"
+  ],
+  "hard_negative": false,
+  "expected": {
+   "decision": "HOLD",
+   "doc_type": "invoice",
+   "rule_ids": [
+    "D4.6"
+   ],
+   "autofills": [],
+   "corrections": [],
+   "vendor_request": [],
+   "children": [],
+   "payable": null
+  },
+  "fields": {
+   "document_type": "invoice",
+   "vendor_name": "Veldhoven Electronics B.V.",
+   "vendor_tax_id": "NL800266069B01",
+   "invoice_number": "1581",
+   "invoice_date": "2026-02-31",
+   "due_date": null,
+   "payment_terms": "Net 30",
+   "po_number": "PO-70204",
+   "currency": "EUR",
+   "billing_period": null,
+   "line_items": [
+    {
+     "item_code": "VE-PCB7A",
+     "description": "Controller PCB assembly rev 7A",
+     "quantity": 4.0,
+     "unit_price": 244.15,
+     "amount": 976.6
+    },
+    {
+     "item_code": "VE-SNT3",
+     "description": "Temperature sensor T3 (PT100)",
+     "quantity": 4.0,
+     "unit_price": 58.23,
+     "amount": 232.92
+    },
+    {
+     "item_code": "VE-HAR12",
+     "description": "Wiring harness 12-pin 1.5 m",
+     "quantity": 5.0,
+     "unit_price": 34.55,
+     "amount": 172.75
+    },
+    {
+     "item_code": "VE-PSU24",
+     "description": "DIN-rail power supply 24 V 5 A",
+     "quantity": 12.0,
+     "unit_price": 76.46,
+     "amount": 917.52
+    }
+   ],
+   "extra_charges": [],
+   "subtotal": 2299.79,
+   "tax_rate": 0.0,
+   "tax_amount": 0.0,
+   "total": 2299.79,
+   "amount_in_words": null,
+   "prices_include_tax": false,
+   "bank": {
+    "account_holder": "Veldhoven Electronics B.V.",
+    "account_number": "NL3344864050514538",
+    "ifsc": null,
+    "swift": "RABONL2UXXX",
+    "bank_name": "Rabobank"
+   }
+  },
+  "truth": {
+   "subtotal": 2299.79,
+   "tax_amount": 0.0,
+   "total": 2299.79,
+   "vendor_id": "WX5",
+   "po_id": "PO-70204",
+   "invoice_number": "1581"
+  },
+  "preconditions": [],
+  "damage": {},
+  "note": "",
+  "extra": {},
+  "original": null
+ },
+ "ok": true,
+ "decision": "HOLD",
+ "reason": "Needs human review: D4.6 Cannot fill from trusted data: invoice_date (impossible date '2026-02-31'). Vendor request sent.",
+ "kind": "HUMAN_REVIEW",
+ "rules": [
+  {
+   "rule_id": "D4.6",
+   "defence": "D4",
+   "name": "Fill / correct",
+   "passed": false,
+   "severity": "hold",
+   "message": "Cannot fill from trusted data: invoice_date (impossible date '2026-02-31'). Vendor request sent.",
+   "evidence": {
+    "missing": [
+     {
+      "field": "invoice_date",
+      "why": "impossible date '2026-02-31'"
+     }
+    ],
+    "fills": [],
+    "corrections": []
+   },
+   "weight": 0.0,
+   "na": false
+  }
+ ],
+ "ext": {
+  "document_type": "invoice",
+  "vendor_name": "Veldhoven Electronics B.V.",
+  "vendor_tax_id": "NL800266069B01",
+  "vendor_address": "23 Mill Lane, Tilburg",
+  "invoice_number": "1581",
+  "invoice_date": "2026-02-31",
+  "due_date": null,
+  "payment_terms": "Net 30",
+  "po_number": "PO-70204",
+  "currency": "EUR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "VE-PCB7A",
+    "description": "Controller PCB assembly rev 7A",
+    "quantity": 4.0,
+    "unit_price": 244.15,
+    "amount": 976.6,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "VE-SNT3",
+    "description": "Temperature sensor T3 (PT100)",
+    "quantity": 4.0,
+    "unit_price": 58.23,
+    "amount": 232.92,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "VE-HAR12",
+    "description": "Wiring harness 12-pin 1.5 m",
+    "quantity": 5.0,
+    "unit_price": 34.55,
+    "amount": 172.75,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "VE-PSU24",
+    "description": "DIN-rail power supply 24 V 5. A",
+    "quantity": 12.0,
+    "unit_price": 76.46,
+    "amount": 917.52,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 2299.79,
+  "tax_rate": 0.0,
+  "tax_amount": 0.0,
+  "tax_breakdown": [
+   {
+    "rate": 0.0,
+    "taxable": 2299.79,
+    "tax": 0.0
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 2299.79,
+  "amount_in_words": null,
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Veldhoven Electronics B.V.",
+   "account_number": "NL3344864050514538",
+   "ifsc": null,
+   "swift": "RABONL2UXXX",
+   "bank_name": "Rabobank"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "ext_read": {
+  "document_type": "invoice",
+  "vendor_name": "Veldhoven Electronics B.V.",
+  "vendor_tax_id": "NL800266069B01",
+  "vendor_address": "23 Mill Lane, Tilburg",
+  "invoice_number": "1581",
+  "invoice_date": "2026-02-31",
+  "due_date": null,
+  "payment_terms": "Net 30",
+  "po_number": "PO-70204",
+  "currency": "EUR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "VE-PCB7A",
+    "description": "Controller PCB assembly rev 7A",
+    "quantity": 4.0,
+    "unit_price": 244.15,
+    "amount": 976.6,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "VE-SNT3",
+    "description": "Temperature sensor T3 (PT100)",
+    "quantity": 4.0,
+    "unit_price": 58.23,
+    "amount": 232.92,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "VE-HAR12",
+    "description": "Wiring harness 12-pin 1.5 m",
+    "quantity": 5.0,
+    "unit_price": 34.55,
+    "amount": 172.75,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "VE-PSU24",
+    "description": "DIN-rail power supply 24 V 5. A",
+    "quantity": 12.0,
+    "unit_price": 76.46,
+    "amount": 917.52,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 2299.79,
+  "tax_rate": 0.0,
+  "tax_amount": 0.0,
+  "tax_breakdown": [
+   {
+    "rate": 0.0,
+    "taxable": 2299.79,
+    "tax": 0.0
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 2299.79,
+  "amount_in_words": null,
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Veldhoven Electronics B.V.",
+   "account_number": "NL3344864050514538",
+   "ifsc": null,
+   "swift": "RABONL2UXXX",
+   "bank_name": "Rabobank"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "fills": [],
+ "corrections": [],
+ "missing": [
+  {
+   "field": "invoice_date",
+   "why": "impossible date '2026-02-31'"
+  }
+ ],
+ "timings": {
+  "intake": 0.8,
+  "read": 8742.8,
+  "extract": 53035.8,
+  "verify": 7.9,
+  "match": 13.6,
+  "D0": 1.6,
+  "D1": 9.0,
+  "D2": 2.8,
+  "D3": 1.1,
+  "D4": 1.1,
+  "decide": 1.0,
+  "resolve": 8.2,
+  "total": 61884.8,
+  "complete": 61884.8
+ },
+ "cost_usd": 0.000902375,
+ "cached": false,
+ "readers": {
+  "ocr": {
+   "ok": true,
+   "model": "groq:openai/gpt-oss-20b",
+   "ms": 1399,
+   "cached": false,
+   "error": null,
+   "tried": [
+    {
+     "model": "groq:openai/gpt-oss-120b",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: groq:openai/gpt-oss-120b rate-limited until 23:22"
+    },
+    {
+     "model": "gemini:gemini-3.5-flash-lite",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: gemini:gemini-3.5-flash-lite rate-limited until 01:32"
+    },
+    {
+     "model": "gemini:gemini-3.1-flash-lite",
+     "ok": false,
+     "ms": 44823,
+     "cached": false,
+     "error": "InstructorRetryException: 504 DEADLINE_EXCEEDED. {'error': {'code': 504, 'message': 'Deadline expired before operation could complete.', 'status': 'DEADLINE_EXCEEDED'}}"
+    },
+    {
+     "model": "groq:openai/gpt-oss-20b",
+     "ok": true,
+     "ms": 1399,
+     "cached": false,
+     "error": null
+    }
+   ],
+   "engine": "doctr"
+  },
+  "vision": {
+   "ok": true,
+   "model": "gemini:gemini-3.1-flash-lite",
+   "ms": 3531,
+   "cached": false,
+   "error": null,
+   "tried": [
+    {
+     "model": "gemini:gemini-3.5-flash",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: gemini:gemini-3.5-flash rate-limited until 23:23"
+    },
+    {
+     "model": "gemini:gemini-3.5-flash-lite",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: gemini:gemini-3.5-flash-lite rate-limited until 01:32"
+    },
+    {
+     "model": "gemini:gemini-3.1-flash-lite",
+     "ok": true,
+     "ms": 3531,
+     "cached": false,
+     "error": null
+    }
+   ],
+   "engine": null
+  }
+ },
+ "quality": {
+  "kind": "scan",
+  "rotation": 0,
+  "skew": -0.5,
+  "perspective": false,
+  "blur": 1165.6,
+  "usable": true,
+  "pages": 1,
+  "ocr_engine": "doctr",
+  "ocr_conf": 0.991
+ },
+ "vendor_id": "WX5",
+ "po_id": "PO-70204",
+ "po_source": "invoice",
+ "internal_ref": null,
+ "payable": 2299.79,
+ "children": null,
+ "audit": [
+  {
+   "event": "intake",
+   "data": "{\"filename\": \"t2-096-5d-typo-date_31_02.pdf\", \"sha256\": \"054feb3f9054c03e4b4391d9fef3e7a1066a1eacd58026ef5d34bfd0078bf5d7\", \"sender\": \"accounts@veldhovenelectronicsbv.nl\", \"bytes\": 623661}"
+  },
+  {
+   "event": "decision",
+   "data": "{\"decision\": \"HOLD\", \"reason\": \"Needs human review: D4.6 Cannot fill from trusted data: invoice_date (impossible date '2026-02-31'). Vendor request sent.\", \"failed\": [\"D4.6\"]}"
+  },
+  {
+   "event": "resolved",
+   "data": "{\"decision\": \"HOLD\", \"payments\": [], \"notifications\": [\"N-00001\"], \"tasks\": [\"T-00001\"]}"
+  }
+ ],
+ "notifications": [
+  {
+   "kind": "vendor_request",
+   "to_role": "vendor",
+   "to_email": "meowyadav2+vendor.wx5@gmail.com",
+   "subject": "Information needed for your invoice 1581",
+   "status": "logged"
+  }
+ ],
+ "tasks": [
+  {
+   "type": "scan_review",
+   "title": "Review 1581: Needs human review: D4.6 Cannot fill from trusted data: invoice date (impossible date 31 Feb 2026). Vendor request sent.",
+   "assignee_role": "ap"
+  }
+ ],
+ "wall_s": 61.89
+}

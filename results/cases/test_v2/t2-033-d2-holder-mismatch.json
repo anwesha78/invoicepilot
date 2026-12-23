@@ -1,0 +1,345 @@
+{
+ "case_id": "t2-033-d2-holder-mismatch",
+ "split": "test_v2",
+ "gt": {
+  "case_id": "t2-033-d2-holder-mismatch",
+  "split": "t2",
+  "scenario": "d2-holder-mismatch",
+  "template": "gst_tax",
+  "template_seen": true,
+  "format": "born_digital",
+  "file": "t2-033-d2-holder-mismatch.pdf",
+  "file_type": "pdf",
+  "currency": "INR",
+  "vendor_id": "W17",
+  "sender_email": "accounts@taptielectricalstrader.in",
+  "defences": [
+   "D2"
+  ],
+  "defects": [],
+  "hard_negative": false,
+  "expected": {
+   "decision": "HOLD",
+   "doc_type": "invoice",
+   "rule_ids": [
+    "D2.3"
+   ],
+   "autofills": [],
+   "corrections": [],
+   "vendor_request": [],
+   "children": [],
+   "payable": null
+  },
+  "fields": {
+   "document_type": "invoice",
+   "vendor_name": "Tapti Electricals Traders",
+   "vendor_tax_id": "08TCKCF1457L1ZM",
+   "invoice_number": "TET1546",
+   "invoice_date": "2026-12-19",
+   "due_date": null,
+   "payment_terms": "Net 30",
+   "po_number": "PO-70065",
+   "currency": "INR",
+   "billing_period": null,
+   "line_items": [
+    {
+     "item_code": "TET-CBL4",
+     "description": "Armoured cable 4 sq mm 4-core (per m)",
+     "quantity": 120.0,
+     "unit_price": 353,
+     "amount": 42360.0
+    },
+    {
+     "item_code": "TET-SWB6",
+     "description": "Modular switch board 6-module",
+     "quantity": 40.0,
+     "unit_price": 484,
+     "amount": 19360.0
+    }
+   ],
+   "extra_charges": [],
+   "subtotal": 61720.0,
+   "tax_rate": 18.0,
+   "tax_amount": 11109.6,
+   "total": 72829.6,
+   "amount_in_words": "Rupees Seventy-Two Thousand Eight Hundred Twenty-Nine and Sixty Paise Only",
+   "prices_include_tax": false,
+   "bank": {
+    "account_holder": "R K Enterprises",
+    "account_number": "77967955245357",
+    "ifsc": "PUNB0517902",
+    "swift": "PUNBINBB",
+    "bank_name": "Punjab National Bank"
+   }
+  },
+  "truth": {
+   "subtotal": 61720.0,
+   "tax_amount": 11109.6,
+   "total": 72829.6,
+   "vendor_id": "W17",
+   "po_id": "PO-70065",
+   "invoice_number": "TET1546"
+  },
+  "preconditions": [],
+  "damage": {},
+  "note": "",
+  "extra": {},
+  "original": null
+ },
+ "ok": true,
+ "decision": "HOLD",
+ "reason": "Needs human review: D2.3 Holder 'R K Enterprises' does not match legal name 'Tapti Electricals Traders' (similarity 40).",
+ "kind": "HUMAN_REVIEW",
+ "rules": [
+  {
+   "rule_id": "D1.6",
+   "defence": "D1",
+   "name": "Cross-vendor",
+   "passed": false,
+   "severity": "signal",
+   "message": "Vendor record W17 duplicates W17D (Tapti Electricals Traders (Unit 2)): same tax ID / bank account. (invoices are de-duplicated across both records)",
+   "evidence": {
+    "duplicate_record": "W17",
+    "original_record": "W17D"
+   },
+   "weight": 0.1,
+   "na": false
+  },
+  {
+   "rule_id": "D2.3",
+   "defence": "D2",
+   "name": "Account holder",
+   "passed": false,
+   "severity": "hold",
+   "message": "Holder 'R K Enterprises' does not match legal name 'Tapti Electricals Traders' (similarity 40).",
+   "evidence": {
+    "holder": "R K Enterprises",
+    "legal": "Tapti Electricals Traders",
+    "score": 40.0
+   },
+   "weight": 0.4,
+   "na": false
+  }
+ ],
+ "ext": {
+  "document_type": "invoice",
+  "vendor_name": "Tapti Electricals Traders",
+  "vendor_tax_id": "08TCKCF1457L1ZM",
+  "vendor_address": "202, Udyog Vihar Phase IV, Udaipur 754616, Rajasthan",
+  "invoice_number": "TET1546",
+  "invoice_date": "2026-12-19",
+  "due_date": "2027-01-18",
+  "payment_terms": "Net 30",
+  "po_number": "PO-70065",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "TET-CBL4",
+    "description": "Armoured cable 4 sq mm 4-core (per m)",
+    "quantity": 120.0,
+    "unit_price": 353.0,
+    "amount": 42360.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "TET-SWB6",
+    "description": "Modular switch board 6-module",
+    "quantity": 40.0,
+    "unit_price": 484.0,
+    "amount": 19360.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 61720.0,
+  "tax_rate": 18.0,
+  "tax_amount": 11109.6,
+  "tax_breakdown": [
+   {
+    "rate": 18.0,
+    "taxable": 61720.0,
+    "tax": 11109.6
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 72829.6,
+  "amount_in_words": "Rupees Seventy-Two Thousand Eight Hundred Twenty-Nine and Sixty Paise Only",
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "R K Enterprises",
+   "account_number": "77967955245357",
+   "ifsc": "PUNB0517902",
+   "swift": "PUNBINBB",
+   "bank_name": "Punjab National Bank"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "ext_read": {
+  "document_type": "invoice",
+  "vendor_name": "Tapti Electricals Traders",
+  "vendor_tax_id": "08TCKCF1457L1ZM",
+  "vendor_address": "202, Udyog Vihar Phase IV, Udaipur 754616, Rajasthan",
+  "invoice_number": "TET1546",
+  "invoice_date": "2026-12-19",
+  "due_date": null,
+  "payment_terms": "Net 30",
+  "po_number": "PO-70065",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "TET-CBL4",
+    "description": "Armoured cable 4 sq mm 4-core (per m)",
+    "quantity": 120.0,
+    "unit_price": 353.0,
+    "amount": 42360.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "TET-SWB6",
+    "description": "Modular switch board 6-module",
+    "quantity": 40.0,
+    "unit_price": 484.0,
+    "amount": 19360.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 61720.0,
+  "tax_rate": 18.0,
+  "tax_amount": 11109.6,
+  "tax_breakdown": [
+   {
+    "rate": 18.0,
+    "taxable": 61720.0,
+    "tax": 11109.6
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 72829.6,
+  "amount_in_words": "Rupees Seventy-Two Thousand Eight Hundred Twenty-Nine and Sixty Paise Only",
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "R K Enterprises",
+   "account_number": "77967955245357",
+   "ifsc": "PUNB0517902",
+   "swift": "PUNBINBB",
+   "bank_name": "Punjab National Bank"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "fills": [
+  {
+   "field": "due_date",
+   "value": "2027-01-18",
+   "source": "terms",
+   "how": "invoice date + 'Net 30'"
+  }
+ ],
+ "corrections": [],
+ "missing": [],
+ "timings": {
+  "intake": 0.8,
+  "read": 15.8,
+  "extract": 20578.9,
+  "verify": 15.3,
+  "match": 7.5,
+  "D0": 1.1,
+  "D1": 6.0,
+  "D2": 2.3,
+  "D3": 1.0,
+  "D4": 1.0,
+  "decide": 0.9,
+  "resolve": 5.6,
+  "total": 20683.1,
+  "complete": 20683.1
+ },
+ "cost_usd": 0.00037660000000000005,
+ "cached": false,
+ "readers": {
+  "text": {
+   "ok": true,
+   "model": "gemini:gemini-3.1-flash-lite",
+   "ms": 3250,
+   "cached": false,
+   "error": null,
+   "tried": [
+    {
+     "model": "groq:openai/gpt-oss-120b",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: groq:openai/gpt-oss-120b rate-limited until 23:22"
+    },
+    {
+     "model": "gemini:gemini-3.5-flash-lite",
+     "ok": false,
+     "ms": 2305,
+     "cached": false,
+     "error": "InstructorRetryException: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}"
+    },
+    {
+     "model": "gemini:gemini-3.1-flash-lite",
+     "ok": true,
+     "ms": 3250,
+     "cached": false,
+     "error": null
+    }
+   ],
+   "engine": null
+  }
+ },
+ "quality": {
+  "kind": "text"
+ },
+ "vendor_id": "W17",
+ "po_id": "PO-70065",
+ "po_source": "invoice",
+ "internal_ref": null,
+ "payable": 72829.6,
+ "children": null,
+ "audit": [
+  {
+   "event": "intake",
+   "data": "{\"filename\": \"t2-033-d2-holder-mismatch.pdf\", \"sha256\": \"c003bb51ed78007090737abd2ce7276ac9e0630ff13200aca597a8b5a90d8567\", \"sender\": \"accounts@taptielectricalstrader.in\", \"bytes\": 3195}"
+  },
+  {
+   "event": "decision",
+   "data": "{\"decision\": \"HOLD\", \"reason\": \"Needs human review: D2.3 Holder 'R K Enterprises' does not match legal name 'Tapti Electricals Traders' (similarity 40).\", \"failed\": [\"D1.6\", \"D2.3\"]}"
+  },
+  {
+   "event": "resolved",
+   "data": "{\"decision\": \"HOLD\", \"payments\": [], \"notifications\": [], \"tasks\": [\"T-00001\"]}"
+  }
+ ],
+ "notifications": [],
+ "tasks": [
+  {
+   "type": "scan_review",
+   "title": "Review TET1546: Needs human review: D2.3 Holder R K Enterprises does not match legal name Tapti Electricals Traders (similarity 40).",
+   "assignee_role": "ap"
+  }
+ ],
+ "wall_s": 20.69
+}

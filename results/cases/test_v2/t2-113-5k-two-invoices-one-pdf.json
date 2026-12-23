@@ -1,0 +1,933 @@
+{
+ "case_id": "t2-113-5k-two-invoices-one-pdf",
+ "split": "test_v2",
+ "gt": {
+  "case_id": "t2-113-5k-two-invoices-one-pdf",
+  "split": "t2",
+  "scenario": "5k-two-invoices-one-pdf",
+  "template": "minimal",
+  "template_seen": true,
+  "format": "two_in_one",
+  "file": "t2-113-5k-two-invoices-one-pdf.pdf",
+  "file_type": "pdf",
+  "currency": "INR",
+  "vendor_id": "W07",
+  "sender_email": "accounts@gomtichemicalsllp.in",
+  "defences": [],
+  "defects": [
+   "5k"
+  ],
+  "hard_negative": false,
+  "expected": {
+   "decision": "SPLIT",
+   "doc_type": "invoice",
+   "rule_ids": [
+    "D0.3"
+   ],
+   "autofills": [],
+   "corrections": [],
+   "vendor_request": [],
+   "children": [
+    {
+     "invoice_number": "GCL/26-27/1651",
+     "decision": "APPROVED",
+     "vendor_id": "W07",
+     "total": 131434.3
+    },
+    {
+     "invoice_number": "KMD1426",
+     "decision": "PARTIAL",
+     "vendor_id": "WF2",
+     "total": 221004.0
+    }
+   ],
+   "payable": null
+  },
+  "fields": {
+   "document_type": "invoice",
+   "vendor_name": "Gomti Chemicals LLP",
+   "vendor_tax_id": "33GYCCK7275D1Z5",
+   "invoice_number": "GCL/26-27/1651",
+   "invoice_date": "2026-12-20",
+   "due_date": null,
+   "payment_terms": "Net 30",
+   "po_number": "PO-70246",
+   "currency": "INR",
+   "billing_period": null,
+   "line_items": [
+    {
+     "item_code": "GCL-DEGR",
+     "description": "Industrial degreaser (20 L)",
+     "quantity": 20.0,
+     "unit_price": 3792,
+     "amount": 75840.0
+    },
+    {
+     "item_code": "GCL-NAOH",
+     "description": "Caustic soda flakes (25 kg bag)",
+     "quantity": 5.0,
+     "unit_price": 1994,
+     "amount": 9970.0
+    },
+    {
+     "item_code": "GCL-HCL30",
+     "description": "Hydrochloric acid 30% (35 kg can)",
+     "quantity": 25.0,
+     "unit_price": 1023,
+     "amount": 25575.0
+    }
+   ],
+   "extra_charges": [],
+   "subtotal": 111385.0,
+   "tax_rate": 18.0,
+   "tax_amount": 20049.3,
+   "total": 131434.3,
+   "amount_in_words": null,
+   "prices_include_tax": false,
+   "bank": {
+    "account_holder": "Gomti Chemicals LLP",
+    "account_number": "50462901441216",
+    "ifsc": "IDFB0180952",
+    "swift": "IDFBINBB",
+    "bank_name": "IDFC First Bank"
+   }
+  },
+  "truth": {
+   "subtotal": 111385.0,
+   "tax_amount": 20049.3,
+   "total": 131434.3,
+   "vendor_id": "W07",
+   "po_id": "PO-70246",
+   "invoice_number": "GCL/26-27/1651"
+  },
+  "preconditions": [],
+  "damage": {},
+  "note": "",
+  "extra": {},
+  "original": null,
+  "children_fields": [
+   {
+    "document_type": "invoice",
+    "vendor_name": "Gomti Chemicals LLP",
+    "vendor_tax_id": "33GYCCK7275D1Z5",
+    "invoice_number": "GCL/26-27/1651",
+    "invoice_date": "2026-12-20",
+    "due_date": null,
+    "payment_terms": "Net 30",
+    "po_number": "PO-70246",
+    "currency": "INR",
+    "billing_period": null,
+    "line_items": [
+     {
+      "item_code": "GCL-DEGR",
+      "description": "Industrial degreaser (20 L)",
+      "quantity": 20.0,
+      "unit_price": 3792,
+      "amount": 75840.0
+     },
+     {
+      "item_code": "GCL-NAOH",
+      "description": "Caustic soda flakes (25 kg bag)",
+      "quantity": 5.0,
+      "unit_price": 1994,
+      "amount": 9970.0
+     },
+     {
+      "item_code": "GCL-HCL30",
+      "description": "Hydrochloric acid 30% (35 kg can)",
+      "quantity": 25.0,
+      "unit_price": 1023,
+      "amount": 25575.0
+     }
+    ],
+    "extra_charges": [],
+    "subtotal": 111385.0,
+    "tax_rate": 18.0,
+    "tax_amount": 20049.3,
+    "total": 131434.3,
+    "amount_in_words": null,
+    "prices_include_tax": false,
+    "bank": {
+     "account_holder": "Gomti Chemicals LLP",
+     "account_number": "50462901441216",
+     "ifsc": "IDFB0180952",
+     "swift": "IDFBINBB",
+     "bank_name": "IDFC First Bank"
+    }
+   },
+   {
+    "document_type": "invoice",
+    "vendor_name": "Kabir Menon Design Studio",
+    "vendor_tax_id": "32KDVCU8306W1ZO",
+    "invoice_number": "KMD1426",
+    "invoice_date": "2026-12-19",
+    "due_date": null,
+    "payment_terms": "Net 30",
+    "po_number": "PO-70248",
+    "currency": "INR",
+    "billing_period": null,
+    "line_items": [
+     {
+      "item_code": "KMD-NETA",
+      "description": "Network audit (per site)",
+      "quantity": 2.0,
+      "unit_price": 25550,
+      "amount": 51100.0
+     },
+     {
+      "item_code": "KMD-AMCM",
+      "description": "IT support AMC - monthly fee (50 seats)",
+      "quantity": 2.0,
+      "unit_price": 56848,
+      "amount": 113696.0
+     },
+     {
+      "item_code": "KMD-LAPR",
+      "description": "Laptop refurbishment service",
+      "quantity": 12.0,
+      "unit_price": 3579,
+      "amount": 42948.0
+     },
+     {
+      "item_code": "KMD-BKUP",
+      "description": "Managed backup per TB-month",
+      "quantity": 5.0,
+      "unit_price": 2652,
+      "amount": 13260.0
+     }
+    ],
+    "extra_charges": [],
+    "subtotal": 221004.0,
+    "tax_rate": 0.0,
+    "tax_amount": 0.0,
+    "total": 221004.0,
+    "amount_in_words": null,
+    "prices_include_tax": false,
+    "bank": {
+     "account_holder": "Kabir Menon Design Studio",
+     "account_number": "65053272412063",
+     "ifsc": "UTIB0709061",
+     "swift": "AXISINBB",
+     "bank_name": "Axis Bank"
+    }
+   }
+  ]
+ },
+ "ok": true,
+ "decision": "SPLIT",
+ "reason": "File contained 2 invoices; split and processed separately: GCL/26-27/1651 -> APPROVED; KMD1426 -> PARTIAL",
+ "kind": null,
+ "rules": [],
+ "ext": {},
+ "ext_read": null,
+ "fills": null,
+ "corrections": null,
+ "missing": null,
+ "timings": {
+  "intake": 0.9,
+  "read": 18.6,
+  "decide": 0,
+  "complete": 64586.3
+ },
+ "cost_usd": 0,
+ "cached": null,
+ "readers": null,
+ "quality": null,
+ "vendor_id": null,
+ "po_id": null,
+ "po_source": null,
+ "internal_ref": null,
+ "payable": null,
+ "children": [
+  {
+   "run_id": "E-t2-113-5k-two-invoices-one-pdf-1",
+   "decision": "APPROVED",
+   "invoice_number": "GCL/26-27/1651",
+   "vendor": "GOMTI CHEMICALS LLP",
+   "total": 131434.3,
+   "reason": "All checks passed: duplicates (D1), bank (D2), 3-way match (D3) and data quality (D4). Work completed automatically: D4.6. Signals noted (not blocking): D2.6 amount z-score 10.1 vs vendor history."
+  },
+  {
+   "run_id": "E-t2-113-5k-two-invoices-one-pdf-2",
+   "decision": "PARTIAL",
+   "invoice_number": "KMD1426",
+   "vendor": "Kabir Menon Design Studio",
+   "total": 221004.0,
+   "reason": "Pay INR 195,454.00 for received, correctly priced lines; hold INR 25,550.00: D3.2 Line 1 (KMD-NETA): billed 2 but only 1 received and not yet billed (GRN 1, billed before 0)."
+  }
+ ],
+ "audit": [
+  {
+   "event": "intake",
+   "data": "{\"filename\": \"t2-113-5k-two-invoices-one-pdf.pdf\", \"sha256\": \"eb9a60a5d2fd6d6ddefde63feca61795fdd1a4fced512bff105f4945b7d27fce\", \"sender\": \"accounts@gomtichemicalsllp.in\", \"bytes\": 4947}"
+  },
+  {
+   "event": "decision",
+   "data": "{\"decision\": \"APPROVED\", \"reason\": \"All checks passed: duplicates (D1), bank (D2), 3-way match (D3) and data quality (D4). Work completed automatically: D4.6. Signals noted (not blocking): D2.6 amount z-score 10.1 vs vendor history.\", \"failed\": [\"D2.6\"]}"
+  },
+  {
+   "event": "resolved",
+   "data": "{\"decision\": \"APPROVED\", \"payments\": [\"PAY-00001\"], \"notifications\": [], \"tasks\": []}"
+  },
+  {
+   "event": "decision",
+   "data": "{\"decision\": \"PARTIAL\", \"reason\": \"Pay INR 195,454.00 for received, correctly priced lines; hold INR 25,550.00: D3.2 Line 1 (KMD-NETA): billed 2 but only 1 received and not yet billed (GRN 1, billed before 0).\", \"failed\": [\"D2.4\", \"D3.2\"]}"
+  },
+  {
+   "event": "resolved",
+   "data": "{\"decision\": \"PARTIAL\", \"payments\": [\"PAY-00002\"], \"notifications\": [\"N-00001\", \"N-00002\"], \"tasks\": []}"
+  }
+ ],
+ "notifications": [
+  {
+   "kind": "warehouse_check",
+   "to_role": "warehouse",
+   "to_email": "meowyadav2+warehouse@gmail.com",
+   "subject": "GRN check: PO PO-70248 / invoice KMD1426",
+   "status": "logged"
+  },
+  {
+   "kind": "po_owner_note",
+   "to_role": "po_owner",
+   "to_email": "meowyadav2+po.arjun@gmail.com",
+   "subject": "PO PO-70248 is 88% consumed",
+   "status": "logged"
+  }
+ ],
+ "tasks": [],
+ "child_results": [
+  {
+   "ext": {
+    "document_type": "invoice",
+    "vendor_name": "GOMTI CHEMICALS LLP",
+    "vendor_tax_id": "33GYCCK7275D1Z5",
+    "vendor_address": "42, Ambattur Industrial Estate, Chennai 381580, Tamil Nadu",
+    "invoice_number": "GCL/26-27/1651",
+    "invoice_date": "2026-12-20",
+    "due_date": "2027-01-19",
+    "payment_terms": "Net 30",
+    "po_number": "PO-70246",
+    "currency": "INR",
+    "billing_period": null,
+    "line_items": [
+     {
+      "item_code": "GCL-DEGR",
+      "description": "Industrial degreaser (20 L)",
+      "quantity": 20.0,
+      "unit_price": 3792.0,
+      "amount": 75840.0,
+      "quantity_printed": true
+     },
+     {
+      "item_code": "GCL-NAOH",
+      "description": "Caustic soda flakes (25 kg bag)",
+      "quantity": 5.0,
+      "unit_price": 1994.0,
+      "amount": 9970.0,
+      "quantity_printed": true
+     },
+     {
+      "item_code": "GCL-HCL30",
+      "description": "Hydrochloric acid 30% (35 kg can)",
+      "quantity": 25.0,
+      "unit_price": 1023.0,
+      "amount": 25575.0,
+      "quantity_printed": true
+     }
+    ],
+    "extra_charges": [],
+    "subtotal": 111385.0,
+    "tax_rate": 18.0,
+    "tax_amount": 20049.3,
+    "tax_breakdown": [
+     {
+      "rate": 18.0,
+      "taxable": 111385.0,
+      "tax": 20049.3
+     }
+    ],
+    "prices_include_tax": false,
+    "discount": null,
+    "total": 131434.3,
+    "amount_in_words": null,
+    "original_invoice_ref": null,
+    "irn": null,
+    "bank": {
+     "account_holder": "Gomti Chemicals LLP",
+     "account_number": "50462901441216",
+     "ifsc": "IDFB0180952",
+     "swift": "IDFBINBB",
+     "bank_name": "IDFC First Bank"
+    },
+    "confidence": {
+     "vendor_name": 1.0,
+     "invoice_number": 1.0,
+     "invoice_date": 1.0,
+     "po_number": 1.0,
+     "line_items": 1.0,
+     "total": 1.0,
+     "bank": 1.0
+    }
+   },
+   "ext_read": {
+    "document_type": "invoice",
+    "vendor_name": "GOMTI CHEMICALS LLP",
+    "vendor_tax_id": "33GYCCK7275D1Z5",
+    "vendor_address": "42, Ambattur Industrial Estate, Chennai 381580, Tamil Nadu",
+    "invoice_number": "GCL/26-27/1651",
+    "invoice_date": "2026-12-20",
+    "due_date": null,
+    "payment_terms": "Net 30",
+    "po_number": "PO-70246",
+    "currency": "INR",
+    "billing_period": null,
+    "line_items": [
+     {
+      "item_code": "GCL-DEGR",
+      "description": "Industrial degreaser (20 L)",
+      "quantity": 20.0,
+      "unit_price": 3792.0,
+      "amount": 75840.0,
+      "quantity_printed": true
+     },
+     {
+      "item_code": "GCL-NAOH",
+      "description": "Caustic soda flakes (25 kg bag)",
+      "quantity": 5.0,
+      "unit_price": 1994.0,
+      "amount": 9970.0,
+      "quantity_printed": true
+     },
+     {
+      "item_code": "GCL-HCL30",
+      "description": "Hydrochloric acid 30% (35 kg can)",
+      "quantity": 25.0,
+      "unit_price": 1023.0,
+      "amount": 25575.0,
+      "quantity_printed": true
+     }
+    ],
+    "extra_charges": [],
+    "subtotal": 111385.0,
+    "tax_rate": 18.0,
+    "tax_amount": 20049.3,
+    "tax_breakdown": [
+     {
+      "rate": 18.0,
+      "taxable": 111385.0,
+      "tax": 20049.3
+     }
+    ],
+    "prices_include_tax": false,
+    "discount": null,
+    "total": 131434.3,
+    "amount_in_words": null,
+    "original_invoice_ref": null,
+    "irn": null,
+    "bank": {
+     "account_holder": "Gomti Chemicals LLP",
+     "account_number": "50462901441216",
+     "ifsc": "IDFB0180952",
+     "swift": "IDFBINBB",
+     "bank_name": "IDFC First Bank"
+    },
+    "confidence": {
+     "vendor_name": 1.0,
+     "invoice_number": 1.0,
+     "invoice_date": 1.0,
+     "po_number": 1.0,
+     "line_items": 1.0,
+     "total": 1.0,
+     "bank": 1.0
+    }
+   },
+   "fills": [
+    {
+     "field": "due_date",
+     "value": "2027-01-19",
+     "source": "terms",
+     "how": "invoice date + 'Net 30'"
+    }
+   ],
+   "corrections": [],
+   "missing": [],
+   "internal_ref": null,
+   "readers": {
+    "text": {
+     "ok": true,
+     "model": "groq:openai/gpt-oss-20b",
+     "ms": 1107,
+     "cached": false,
+     "error": null,
+     "tried": [
+      {
+       "model": "groq:openai/gpt-oss-120b",
+       "ok": false,
+       "ms": 0,
+       "cached": false,
+       "error": "QuotaSkip: groq:openai/gpt-oss-120b rate-limited until 23:22"
+      },
+      {
+       "model": "gemini:gemini-3.5-flash-lite",
+       "ok": false,
+       "ms": 0,
+       "cached": false,
+       "error": "QuotaSkip: gemini:gemini-3.5-flash-lite rate-limited until 01:32"
+      },
+      {
+       "model": "gemini:gemini-3.1-flash-lite",
+       "ok": false,
+       "ms": 45066,
+       "cached": false,
+       "error": "InstructorRetryException: The read operation timed out"
+      },
+      {
+       "model": "groq:openai/gpt-oss-20b",
+       "ok": true,
+       "ms": 1107,
+       "cached": false,
+       "error": null
+      }
+     ],
+     "engine": null
+    }
+   },
+   "quality": {
+    "kind": "text"
+   },
+   "agreement": {},
+   "decision": "APPROVED",
+   "d1": {
+    "score": 0.0,
+    "level": "none",
+    "original": null
+   },
+   "d2": {
+    "freeze": false,
+    "risk": 0.15
+   },
+   "d3": {
+    "lines": [
+     {
+      "inv_line": 1,
+      "po_line": 1,
+      "item_code": "GCL-DEGR",
+      "match": "item_code",
+      "match_score": 100.0,
+      "status": "ok",
+      "qty_billed": 20.0,
+      "qty_received": 20.0,
+      "billed_before": 0.0,
+      "payable_qty": 20.0,
+      "invoice_price": 3792.0,
+      "po_price": 3792.0,
+      "accepted_price": 3792.0,
+      "payable_net": 75840.0,
+      "held_net": 0.0,
+      "tax_rate": 18.0,
+      "amended": false,
+      "reason": ""
+     },
+     {
+      "inv_line": 2,
+      "po_line": 2,
+      "item_code": "GCL-NAOH",
+      "match": "item_code",
+      "match_score": 100.0,
+      "status": "ok",
+      "qty_billed": 5.0,
+      "qty_received": 5.0,
+      "billed_before": 0.0,
+      "payable_qty": 5.0,
+      "invoice_price": 1994.0,
+      "po_price": 1994.0,
+      "accepted_price": 1994.0,
+      "payable_net": 9970.0,
+      "held_net": 0.0,
+      "tax_rate": 18.0,
+      "amended": false,
+      "reason": ""
+     },
+     {
+      "inv_line": 3,
+      "po_line": 3,
+      "item_code": "GCL-HCL30",
+      "match": "item_code",
+      "match_score": 100.0,
+      "status": "ok",
+      "qty_billed": 25.0,
+      "qty_received": 25.0,
+      "billed_before": 0.0,
+      "payable_qty": 25.0,
+      "invoice_price": 1023.0,
+      "po_price": 1023.0,
+      "accepted_price": 1023.0,
+      "payable_net": 25575.0,
+      "held_net": 0.0,
+      "tax_rate": 18.0,
+      "amended": false,
+      "reason": ""
+     }
+    ],
+    "payable_net": 111385.0,
+    "payable_tax": 20049.3,
+    "held_net": 0.0,
+    "held_tax": 0.0,
+    "watches": [],
+    "partial": false,
+    "applicable": true,
+    "po_id": "PO-70246",
+    "tolerance": {
+     "pct": 0.02,
+     "abs": 500.0
+    }
+   },
+   "po_finder": {},
+   "po_source": "invoice",
+   "vendor_match": {
+    "tax_id": "33GYCCK7275D1Z5",
+    "tax_match": "W07",
+    "name": "GOMTI CHEMICALS LLP",
+    "name_match": "W07",
+    "name_score": 100.0,
+    "runner_up": 80.0,
+    "method": "tax_id"
+   },
+   "fingerprint": "0f4f0e2eb79337d5a0f49d3c",
+   "page_count": 1,
+   "blank_pages": 0,
+   "run_id": "E-t2-113-5k-two-invoices-one-pdf-1"
+  },
+  {
+   "ext": {
+    "document_type": "invoice",
+    "vendor_name": "Kabir Menon Design Studio",
+    "vendor_tax_id": "32KDVCU8306W1ZO",
+    "vendor_address": "197, Ambattur Industrial Estate, Thrissur 778612, Kerala",
+    "invoice_number": "KMD1426",
+    "invoice_date": "2026-12-19",
+    "due_date": "2027-01-18",
+    "payment_terms": "Net 30",
+    "po_number": "PO-70248",
+    "currency": "INR",
+    "billing_period": null,
+    "line_items": [
+     {
+      "item_code": null,
+      "description": "Network audit (per site)",
+      "quantity": 2.0,
+      "unit_price": 25550.0,
+      "amount": 51100.0,
+      "quantity_printed": true
+     },
+     {
+      "item_code": null,
+      "description": "IT support AMC - monthly fee (50 seats)",
+      "quantity": 2.0,
+      "unit_price": 56848.0,
+      "amount": 113696.0,
+      "quantity_printed": true
+     },
+     {
+      "item_code": null,
+      "description": "Laptop refurbishment service",
+      "quantity": 12.0,
+      "unit_price": 3579.0,
+      "amount": 42948.0,
+      "quantity_printed": true
+     },
+     {
+      "item_code": null,
+      "description": "Managed backup per TB-month",
+      "quantity": 5.0,
+      "unit_price": 2652.0,
+      "amount": 13260.0,
+      "quantity_printed": true
+     }
+    ],
+    "extra_charges": [],
+    "subtotal": 221004.0,
+    "tax_rate": 0.0,
+    "tax_amount": 0.0,
+    "tax_breakdown": [],
+    "prices_include_tax": false,
+    "discount": null,
+    "total": 221004.0,
+    "amount_in_words": null,
+    "original_invoice_ref": null,
+    "irn": null,
+    "bank": {
+     "account_holder": "Kabir Menon Design Studio",
+     "account_number": "65053272412063",
+     "ifsc": "UTIB0709061",
+     "swift": "AXISINBB",
+     "bank_name": "Axis Bank"
+    },
+    "confidence": {
+     "vendor_name": 1.0,
+     "invoice_number": 1.0,
+     "invoice_date": 1.0,
+     "po_number": 1.0,
+     "line_items": 1.0,
+     "total": 1.0,
+     "bank": 1.0
+    }
+   },
+   "ext_read": {
+    "document_type": "invoice",
+    "vendor_name": "Kabir Menon Design Studio",
+    "vendor_tax_id": "32KDVCU8306W1ZO",
+    "vendor_address": "197, Ambattur Industrial Estate, Thrissur 778612, Kerala",
+    "invoice_number": "KMD1426",
+    "invoice_date": "2026-12-19",
+    "due_date": null,
+    "payment_terms": "Net 30",
+    "po_number": "PO-70248",
+    "currency": "INR",
+    "billing_period": null,
+    "line_items": [
+     {
+      "item_code": null,
+      "description": "Network audit (per site)",
+      "quantity": 2.0,
+      "unit_price": 25550.0,
+      "amount": 51100.0,
+      "quantity_printed": true
+     },
+     {
+      "item_code": null,
+      "description": "IT support AMC - monthly fee (50 seats)",
+      "quantity": 2.0,
+      "unit_price": 56848.0,
+      "amount": 113696.0,
+      "quantity_printed": true
+     },
+     {
+      "item_code": null,
+      "description": "Laptop refurbishment service",
+      "quantity": 12.0,
+      "unit_price": 3579.0,
+      "amount": 42948.0,
+      "quantity_printed": true
+     },
+     {
+      "item_code": null,
+      "description": "Managed backup per TB-month",
+      "quantity": 5.0,
+      "unit_price": 2652.0,
+      "amount": 13260.0,
+      "quantity_printed": true
+     }
+    ],
+    "extra_charges": [],
+    "subtotal": 221004.0,
+    "tax_rate": 0.0,
+    "tax_amount": 0.0,
+    "tax_breakdown": [],
+    "prices_include_tax": false,
+    "discount": null,
+    "total": 221004.0,
+    "amount_in_words": null,
+    "original_invoice_ref": null,
+    "irn": null,
+    "bank": {
+     "account_holder": "Kabir Menon Design Studio",
+     "account_number": "65053272412063",
+     "ifsc": "UTIB0709061",
+     "swift": "AXISINBB",
+     "bank_name": "Axis Bank"
+    },
+    "confidence": {
+     "vendor_name": 1.0,
+     "invoice_number": 1.0,
+     "invoice_date": 1.0,
+     "po_number": 1.0,
+     "line_items": 1.0,
+     "total": 1.0,
+     "bank": 1.0
+    }
+   },
+   "fills": [
+    {
+     "field": "due_date",
+     "value": "2027-01-18",
+     "source": "terms",
+     "how": "invoice date + 'Net 30'"
+    }
+   ],
+   "corrections": [],
+   "missing": [],
+   "internal_ref": null,
+   "readers": {
+    "text": {
+     "ok": true,
+     "model": "gemini:gemini-3.1-flash-lite",
+     "ms": 3283,
+     "cached": false,
+     "error": null,
+     "tried": [
+      {
+       "model": "groq:openai/gpt-oss-120b",
+       "ok": false,
+       "ms": 0,
+       "cached": false,
+       "error": "QuotaSkip: groq:openai/gpt-oss-120b rate-limited until 23:22"
+      },
+      {
+       "model": "gemini:gemini-3.5-flash-lite",
+       "ok": false,
+       "ms": 0,
+       "cached": false,
+       "error": "QuotaSkip: gemini:gemini-3.5-flash-lite rate-limited until 01:32"
+      },
+      {
+       "model": "gemini:gemini-3.1-flash-lite",
+       "ok": true,
+       "ms": 3283,
+       "cached": false,
+       "error": null
+      }
+     ],
+     "engine": null
+    }
+   },
+   "quality": {
+    "kind": "text"
+   },
+   "agreement": {},
+   "decision": "PARTIAL",
+   "d1": {
+    "score": 0.0,
+    "level": "none",
+    "original": null
+   },
+   "d2": {
+    "freeze": false,
+    "risk": 0.3
+   },
+   "d3": {
+    "lines": [
+     {
+      "inv_line": 1,
+      "po_line": 1,
+      "item_code": "KMD-NETA",
+      "match": "description_fuzzy",
+      "match_score": 100.0,
+      "status": "held",
+      "qty_billed": 2.0,
+      "qty_received": 1.0,
+      "billed_before": 0.0,
+      "payable_qty": 1.0,
+      "invoice_price": 25550.0,
+      "po_price": 25550.0,
+      "accepted_price": 25550.0,
+      "payable_net": 25550.0,
+      "held_net": 25550.0,
+      "tax_rate": 0.0,
+      "amended": false,
+      "reason": "billed 2, received-not-billed 1"
+     },
+     {
+      "inv_line": 2,
+      "po_line": 2,
+      "item_code": "KMD-AMCM",
+      "match": "description_fuzzy",
+      "match_score": 100.0,
+      "status": "ok",
+      "qty_billed": 2.0,
+      "qty_received": 2.0,
+      "billed_before": 0.0,
+      "payable_qty": 2.0,
+      "invoice_price": 56848.0,
+      "po_price": 56848.0,
+      "accepted_price": 56848.0,
+      "payable_net": 113696.0,
+      "held_net": 0.0,
+      "tax_rate": 0.0,
+      "amended": false,
+      "reason": ""
+     },
+     {
+      "inv_line": 3,
+      "po_line": 3,
+      "item_code": "KMD-LAPR",
+      "match": "description_fuzzy",
+      "match_score": 100.0,
+      "status": "ok",
+      "qty_billed": 12.0,
+      "qty_received": 12.0,
+      "billed_before": 0.0,
+      "payable_qty": 12.0,
+      "invoice_price": 3579.0,
+      "po_price": 3579.0,
+      "accepted_price": 3579.0,
+      "payable_net": 42948.0,
+      "held_net": 0.0,
+      "tax_rate": 0.0,
+      "amended": false,
+      "reason": ""
+     },
+     {
+      "inv_line": 4,
+      "po_line": 4,
+      "item_code": "KMD-BKUP",
+      "match": "description_fuzzy",
+      "match_score": 100.0,
+      "status": "ok",
+      "qty_billed": 5.0,
+      "qty_received": 5.0,
+      "billed_before": 0.0,
+      "payable_qty": 5.0,
+      "invoice_price": 2652.0,
+      "po_price": 2652.0,
+      "accepted_price": 2652.0,
+      "payable_net": 13260.0,
+      "held_net": 0.0,
+      "tax_rate": 0.0,
+      "amended": false,
+      "reason": ""
+     }
+    ],
+    "payable_net": 195454.0,
+    "payable_tax": 0.0,
+    "held_net": 25550.0,
+    "held_tax": 0.0,
+    "watches": [
+     {
+      "kind": "grn",
+      "po_line": 1,
+      "item_code": "KMD-NETA",
+      "qty_needed": 1.0,
+      "held_net": 25550.0,
+      "reason": "awaiting GRN for 1 more",
+      "held_tax": 0.0,
+      "currency": "INR"
+     }
+    ],
+    "partial": true,
+    "applicable": true,
+    "po_id": "PO-70248",
+    "tolerance": {
+     "pct": 0.02,
+     "abs": 500.0
+    }
+   },
+   "po_finder": {},
+   "po_source": "invoice",
+   "vendor_match": {
+    "tax_id": "32KDVCU8306W1ZO",
+    "tax_match": "WF2",
+    "name": "Kabir Menon Design Studio",
+    "name_match": "WF2",
+    "name_score": 100.0,
+    "runner_up": 73.1,
+    "method": "tax_id"
+   },
+   "fingerprint": "895e53d9181a339664999c58",
+   "page_count": 1,
+   "blank_pages": 0,
+   "run_id": "E-t2-113-5k-two-invoices-one-pdf-2"
+  }
+ ],
+ "wall_s": 64.59
+}

@@ -1,0 +1,417 @@
+{
+ "case_id": "t2-118-5b-handwritten_correction-total",
+ "split": "test_v2",
+ "gt": {
+  "case_id": "t2-118-5b-handwritten_correction-total",
+  "split": "t2",
+  "scenario": "5b-handwritten_correction-total",
+  "template": "gst_einvoice",
+  "template_seen": true,
+  "format": "scan300",
+  "file": "t2-118-5b-handwritten_correction-total.pdf",
+  "file_type": "pdf",
+  "currency": "INR",
+  "vendor_id": "W03",
+  "sender_email": "accounts@narmadahvacenterprises.in",
+  "defences": [
+   "D4"
+  ],
+  "defects": [
+   "5b"
+  ],
+  "hard_negative": false,
+  "expected": {
+   "decision": "HOLD",
+   "doc_type": "invoice",
+   "rule_ids": [
+    "D4.3"
+   ],
+   "autofills": [],
+   "corrections": [],
+   "vendor_request": [],
+   "children": [],
+   "payable": null
+  },
+  "fields": {
+   "document_type": "invoice",
+   "vendor_name": "Narmada HVAC Enterprises",
+   "vendor_tax_id": "29NMLCD4666W1Z9",
+   "invoice_number": "INV-01451",
+   "invoice_date": "2026-12-18",
+   "due_date": null,
+   "payment_terms": "Net 45",
+   "po_number": "PO-70259",
+   "currency": "INR",
+   "billing_period": null,
+   "line_items": [
+    {
+     "item_code": "NHE-GASR",
+     "description": "Refrigerant top-up R32 (per kg)",
+     "quantity": 25.0,
+     "unit_price": 1087,
+     "amount": 27175.0
+    },
+    {
+     "item_code": "NHE-AMCH",
+     "description": "HVAC preventive maintenance - monthly",
+     "quantity": 3.0,
+     "unit_price": 39727,
+     "amount": 119181.0
+    },
+    {
+     "item_code": "NHE-FLTR",
+     "description": "AHU filter replacement (per unit)",
+     "quantity": 5.0,
+     "unit_price": 2216,
+     "amount": 11080.0
+    }
+   ],
+   "extra_charges": [],
+   "subtotal": 157436.0,
+   "tax_rate": 18.0,
+   "tax_amount": 28338.48,
+   "total": 185774.48,
+   "amount_in_words": "Rupees One Lakh Eighty-Five Thousand Seven Hundred Seventy-Four and Forty-Eight Paise Only",
+   "prices_include_tax": false,
+   "bank": {
+    "account_holder": "Narmada HVAC Enterprises",
+    "account_number": "66803518248711",
+    "ifsc": "PUNB0228439",
+    "swift": "PUNBINBB",
+    "bank_name": "Punjab National Bank"
+   }
+  },
+  "truth": {
+   "subtotal": 157436.0,
+   "tax_amount": 28338.48,
+   "total": 185774.48,
+   "vendor_id": "W03",
+   "po_id": "PO-70259",
+   "invoice_number": "INV-01451"
+  },
+  "preconditions": [],
+  "damage": {
+   "kind": "handwritten_correction",
+   "field": "total"
+  },
+  "note": "",
+  "extra": {},
+  "original": null
+ },
+ "ok": true,
+ "decision": "HOLD",
+ "reason": "Needs human review: D4.8 1 amount(s) on the page not accounted for by the reading: 72, 270.27. It may be a handwritten correction or a charge the reader missed; a person checks.",
+ "kind": "HUMAN_REVIEW",
+ "rules": [
+  {
+   "rule_id": "D4.8",
+   "defence": "D4",
+   "name": "Amounts on the page",
+   "passed": false,
+   "severity": "hold",
+   "message": "1 amount(s) on the page not accounted for by the reading: 72, 270.27. It may be a handwritten correction or a charge the reader missed; a person checks.",
+   "evidence": {
+    "amounts": [
+     {
+      "text": "72, 270.27",
+      "page": 1,
+      "bbox": [
+       0.7264522873841193,
+       0.6103515625,
+       0.8258703647722693,
+       0.62890625
+      ]
+     }
+    ]
+   },
+   "weight": 0.0,
+   "na": false
+  }
+ ],
+ "ext": {
+  "document_type": "invoice",
+  "vendor_name": "Narmada HVAC Enterprises",
+  "vendor_tax_id": "29NMLCD4666W1Z9",
+  "vendor_address": "184, MIDC Phase II, Mysuru 564280, Karnataka",
+  "invoice_number": "INV-01451",
+  "invoice_date": "2026-12-18",
+  "due_date": "2027-02-01",
+  "payment_terms": "Net 45",
+  "po_number": "PO-70259",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "NHE-GASR",
+    "description": "Refrigerant top-up R32 (per kg)",
+    "quantity": 25.0,
+    "unit_price": 1087.0,
+    "amount": 27175.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "NHE-AMCH",
+    "description": "HVAC preventive maintenance - monthly",
+    "quantity": 3.0,
+    "unit_price": 39727.0,
+    "amount": 119181.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "NHE-FLTR",
+    "description": "AHU filter replacement (per unit).",
+    "quantity": 5.0,
+    "unit_price": 2216.0,
+    "amount": 11080.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 157436.0,
+  "tax_rate": null,
+  "tax_amount": 28338.48,
+  "tax_breakdown": [
+   {
+    "rate": 9.0,
+    "taxable": null,
+    "tax": 14169.24
+   },
+   {
+    "rate": 9.0,
+    "taxable": null,
+    "tax": 14169.24
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 185774.48,
+  "amount_in_words": "Rupees One Lakh Eighty-Five Thousand Seven Hundred Seventy-Four and Forty-Eight Paise Only",
+  "original_invoice_ref": null,
+  "irn": "eda36taa6ce9ce1bdb4r3581e633acf191c01d6e4791bb8734e50196870c1021",
+  "bank": {
+   "account_holder": "Narmada HVAC Enterprises",
+   "account_number": "66803518248711",
+   "ifsc": "PUNB0228439",
+   "swift": "PUNBINBB",
+   "bank_name": "Punjab National Bank"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "ext_read": {
+  "document_type": "invoice",
+  "vendor_name": "Narmada HVAC Enterprises",
+  "vendor_tax_id": "29NMLCD4666W1Z9",
+  "vendor_address": "184, MIDC Phase II, Mysuru 564280, Karnataka",
+  "invoice_number": "INV-01451",
+  "invoice_date": "2026-12-18",
+  "due_date": null,
+  "payment_terms": "Net 45",
+  "po_number": "PO-70259",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "NHE-GASR",
+    "description": "Refrigerant top-up R32 (per kg)",
+    "quantity": 25.0,
+    "unit_price": 1087.0,
+    "amount": 27175.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "NHE-AMCH",
+    "description": "HVAC preventive maintenance - monthly",
+    "quantity": 3.0,
+    "unit_price": 39727.0,
+    "amount": 119181.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "NHE-FLTR",
+    "description": "AHU filter replacement (per unit).",
+    "quantity": 5.0,
+    "unit_price": 2216.0,
+    "amount": 11080.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 157436.0,
+  "tax_rate": null,
+  "tax_amount": 28338.48,
+  "tax_breakdown": [
+   {
+    "rate": 9.0,
+    "taxable": null,
+    "tax": 14169.24
+   },
+   {
+    "rate": 9.0,
+    "taxable": null,
+    "tax": 14169.24
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 185774.48,
+  "amount_in_words": "Rupees One Lakh Eighty-Five Thousand Seven Hundred Seventy-Four and Forty-Eight Paise Only",
+  "original_invoice_ref": null,
+  "irn": "eda36taa6ce9ce1bdb4r3581e633acf191c01d6e4791bb8734e50196870c1021",
+  "bank": {
+   "account_holder": "Narmada HVAC Enterprises",
+   "account_number": "66803518248711",
+   "ifsc": "PUNB0228439",
+   "swift": "PUNBINBB",
+   "bank_name": "Punjab National Bank"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "fills": [
+  {
+   "field": "due_date",
+   "value": "2027-02-01",
+   "source": "terms",
+   "how": "invoice date + 'Net 45'"
+  }
+ ],
+ "corrections": [],
+ "missing": [],
+ "timings": {
+  "intake": 0.8,
+  "read": 6084.9,
+  "extract": 13191.7,
+  "verify": 26.0,
+  "match": 8.6,
+  "D0": 2.7,
+  "D1": 6.8,
+  "D2": 2.8,
+  "D3": 1.0,
+  "D4": 1.0,
+  "decide": 0.9,
+  "resolve": 5.5,
+  "total": 19387.1,
+  "complete": 19387.1
+ },
+ "cost_usd": 0.0009495,
+ "cached": false,
+ "readers": {
+  "ocr": {
+   "ok": true,
+   "model": "gemini:gemini-3.1-flash-lite",
+   "ms": 4371,
+   "cached": false,
+   "error": null,
+   "tried": [
+    {
+     "model": "groq:openai/gpt-oss-120b",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: groq:openai/gpt-oss-120b rate-limited until 23:22"
+    },
+    {
+     "model": "gemini:gemini-3.5-flash-lite",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: gemini:gemini-3.5-flash-lite rate-limited until 01:32"
+    },
+    {
+     "model": "gemini:gemini-3.1-flash-lite",
+     "ok": true,
+     "ms": 4371,
+     "cached": false,
+     "error": null
+    }
+   ],
+   "engine": "doctr"
+  },
+  "vision": {
+   "ok": true,
+   "model": "gemini:gemini-3.1-flash-lite",
+   "ms": 6680,
+   "cached": false,
+   "error": null,
+   "tried": [
+    {
+     "model": "gemini:gemini-3.5-flash",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: gemini:gemini-3.5-flash rate-limited until 23:23"
+    },
+    {
+     "model": "gemini:gemini-3.5-flash-lite",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: gemini:gemini-3.5-flash-lite rate-limited until 01:32"
+    },
+    {
+     "model": "gemini:gemini-3.1-flash-lite",
+     "ok": true,
+     "ms": 6680,
+     "cached": false,
+     "error": null
+    }
+   ],
+   "engine": null
+  }
+ },
+ "quality": {
+  "kind": "scan",
+  "rotation": 0,
+  "skew": 0.0,
+  "perspective": false,
+  "blur": 3083.6,
+  "usable": true,
+  "pages": 1,
+  "ocr_engine": "doctr",
+  "ocr_conf": 0.978
+ },
+ "vendor_id": "W03",
+ "po_id": "PO-70259",
+ "po_source": "invoice",
+ "internal_ref": null,
+ "payable": 185774.48,
+ "children": null,
+ "audit": [
+  {
+   "event": "intake",
+   "data": "{\"filename\": \"t2-118-5b-handwritten_correction-total.pdf\", \"sha256\": \"6a3e32d3e9705fceea550f884323497f5ced83bee2f8db0578b3c77581f47a37\", \"sender\": \"accounts@narmadahvacenterprises.in\", \"bytes\": 987207}"
+  },
+  {
+   "event": "decision",
+   "data": "{\"decision\": \"HOLD\", \"reason\": \"Needs human review: D4.8 1 amount(s) on the page not accounted for by the reading: 72, 270.27. It may be a handwritten correction or a charge the reader missed; a person checks.\", \"failed\": [\"D4.8\"]}"
+  },
+  {
+   "event": "resolved",
+   "data": "{\"decision\": \"HOLD\", \"payments\": [], \"notifications\": [], \"tasks\": [\"T-00001\"]}"
+  }
+ ],
+ "notifications": [],
+ "tasks": [
+  {
+   "type": "scan_review",
+   "title": "Review INV-01451: Needs human review: D4.8 1 amount(s) on the page not accounted for by the reading: 72, 270.27. It may be a handwritten correction or a charge the reader missed ",
+   "assignee_role": "ap"
+  }
+ ],
+ "wall_s": 19.39
+}

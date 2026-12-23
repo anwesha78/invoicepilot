@@ -1,0 +1,373 @@
+{
+ "case_id": "t2-102-5f-words-vs-digits",
+ "split": "test_v2",
+ "gt": {
+  "case_id": "t2-102-5f-words-vs-digits",
+  "split": "t2",
+  "scenario": "5f-words-vs-digits",
+  "template": "gst_tax",
+  "template_seen": true,
+  "format": "scan300",
+  "file": "t2-102-5f-words-vs-digits.pdf",
+  "file_type": "pdf",
+  "currency": "INR",
+  "vendor_id": "W05",
+  "sender_email": "accounts@bhimaofficesuppliestra.in",
+  "defences": [
+   "D4"
+  ],
+  "defects": [
+   "5f"
+  ],
+  "hard_negative": false,
+  "expected": {
+   "decision": "HOLD",
+   "doc_type": "invoice",
+   "rule_ids": [
+    "D0.6"
+   ],
+   "autofills": [],
+   "corrections": [],
+   "vendor_request": [
+    "corrected_invoice"
+   ],
+   "children": [],
+   "payable": null
+  },
+  "fields": {
+   "document_type": "invoice",
+   "vendor_name": "Bhima Office Supplies Traders",
+   "vendor_tax_id": "09BFYCE1083L1ZL",
+   "invoice_number": "BOS-1662",
+   "invoice_date": "2026-12-16",
+   "due_date": null,
+   "payment_terms": "Net 30",
+   "po_number": "PO-70220",
+   "currency": "INR",
+   "billing_period": null,
+   "line_items": [
+    {
+     "item_code": "BOS-T26A",
+     "description": "Toner cartridge 26A compatible",
+     "quantity": 10.0,
+     "unit_price": 3538,
+     "amount": 35380.0
+    },
+    {
+     "item_code": "BOS-PNBL",
+     "description": "Ball pen blue (box of 50)",
+     "quantity": 100.0,
+     "unit_price": 403,
+     "amount": 40300.0
+    }
+   ],
+   "extra_charges": [],
+   "subtotal": 75680.0,
+   "tax_rate": 18.0,
+   "tax_amount": 13622.4,
+   "total": 89302.4,
+   "amount_in_words": "Rupees Eight Lakh Ninety-Three Thousand Twenty-Four Only",
+   "prices_include_tax": false,
+   "bank": {
+    "account_holder": "Bhima Office Supplies Traders",
+    "account_number": "23538192120861",
+    "ifsc": "UTIB0297084",
+    "swift": "AXISINBB",
+    "bank_name": "Axis Bank"
+   }
+  },
+  "truth": {
+   "subtotal": 75680.0,
+   "tax_amount": 13622.4,
+   "total": 89302.4,
+   "vendor_id": "W05",
+   "po_id": "PO-70220",
+   "invoice_number": "BOS-1662"
+  },
+  "preconditions": [],
+  "damage": {},
+  "note": "",
+  "extra": {},
+  "original": null
+ },
+ "ok": true,
+ "decision": "HOLD",
+ "reason": "Needs human review: D0.6 Amount in words = 893,024.00 but total in digits = 89,302.40.",
+ "kind": "HUMAN_REVIEW",
+ "rules": [
+  {
+   "rule_id": "D0.6",
+   "defence": "D0",
+   "name": "Amount in words",
+   "passed": false,
+   "severity": "hold",
+   "message": "Amount in words = 893,024.00 but total in digits = 89,302.40.",
+   "evidence": {
+    "words": 893024.0,
+    "digits": 89302.4
+   },
+   "weight": 0.0,
+   "na": false
+  }
+ ],
+ "ext": {
+  "document_type": "invoice",
+  "vendor_name": "Bhima Office Supplies Traders",
+  "vendor_tax_id": "09BFYCE1083L1ZL",
+  "vendor_address": "80, MIDC Phase II, Kanpur 671713, Uttar Pradesh",
+  "invoice_number": "BOS-1662",
+  "invoice_date": "2026-12-16",
+  "due_date": "2027-01-15",
+  "payment_terms": "Net 30",
+  "po_number": "PO-70220",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "BOS-T26A",
+    "description": "Toner cartridge 26A compatible",
+    "quantity": 10.0,
+    "unit_price": 3538.0,
+    "amount": 35380.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "BOS-PNBL",
+    "description": "Ball pen blue (box of 50)",
+    "quantity": 100.0,
+    "unit_price": 403.0,
+    "amount": 40300.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 75680.0,
+  "tax_rate": 18.0,
+  "tax_amount": 13622.4,
+  "tax_breakdown": [
+   {
+    "rate": 18.0,
+    "taxable": 75680.0,
+    "tax": 13622.4
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 89302.4,
+  "amount_in_words": "Rupees Eight Lakh Ninety-Three Thousand Twenty-Four Only",
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Bhima Office Supplies Traders",
+   "account_number": "23538192120861",
+   "ifsc": "UTIB0297084",
+   "swift": "AXISINBB",
+   "bank_name": "Axis Bank"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "ext_read": {
+  "document_type": "invoice",
+  "vendor_name": "Bhima Office Supplies Traders",
+  "vendor_tax_id": "09BFYCE1083L1ZL",
+  "vendor_address": "80, MIDC Phase II, Kanpur 671713, Uttar Pradesh",
+  "invoice_number": "BOS-1662",
+  "invoice_date": "2026-12-16",
+  "due_date": null,
+  "payment_terms": "Net 30",
+  "po_number": "PO-70220",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "BOS-T26A",
+    "description": "Toner cartridge 26A compatible",
+    "quantity": 10.0,
+    "unit_price": 3538.0,
+    "amount": 35380.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "BOS-PNBL",
+    "description": "Ball pen blue (box of 50)",
+    "quantity": 100.0,
+    "unit_price": 403.0,
+    "amount": 40300.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 75680.0,
+  "tax_rate": 18.0,
+  "tax_amount": 13622.4,
+  "tax_breakdown": [
+   {
+    "rate": 18.0,
+    "taxable": 75680.0,
+    "tax": 13622.4
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 89302.4,
+  "amount_in_words": "Rupees Eight Lakh Ninety-Three Thousand Twenty-Four Only",
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Bhima Office Supplies Traders",
+   "account_number": "23538192120861",
+   "ifsc": "UTIB0297084",
+   "swift": "AXISINBB",
+   "bank_name": "Axis Bank"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "fills": [
+  {
+   "field": "due_date",
+   "value": "2027-01-15",
+   "source": "terms",
+   "how": "invoice date + 'Net 30'"
+  }
+ ],
+ "corrections": [],
+ "missing": [],
+ "timings": {
+  "intake": 0.8,
+  "read": 7795.5,
+  "extract": 10301.9,
+  "verify": 27.7,
+  "match": 9.3,
+  "D0": 1.1,
+  "D1": 7.4,
+  "D2": 2.6,
+  "D3": 1.0,
+  "D4": 1.0,
+  "decide": 0.9,
+  "resolve": 5.2,
+  "total": 18209.9,
+  "complete": 18209.9
+ },
+ "cost_usd": 0.0007932,
+ "cached": false,
+ "readers": {
+  "ocr": {
+   "ok": true,
+   "model": "gemini:gemini-3.1-flash-lite",
+   "ms": 2000,
+   "cached": false,
+   "error": null,
+   "tried": [
+    {
+     "model": "groq:openai/gpt-oss-120b",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: groq:openai/gpt-oss-120b rate-limited until 23:22"
+    },
+    {
+     "model": "gemini:gemini-3.5-flash-lite",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: gemini:gemini-3.5-flash-lite rate-limited until 01:32"
+    },
+    {
+     "model": "gemini:gemini-3.1-flash-lite",
+     "ok": true,
+     "ms": 2000,
+     "cached": false,
+     "error": null
+    }
+   ],
+   "engine": "doctr"
+  },
+  "vision": {
+   "ok": true,
+   "model": "gemini:gemini-3.1-flash-lite",
+   "ms": 3792,
+   "cached": false,
+   "error": null,
+   "tried": [
+    {
+     "model": "gemini:gemini-3.5-flash",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: gemini:gemini-3.5-flash rate-limited until 23:23"
+    },
+    {
+     "model": "gemini:gemini-3.5-flash-lite",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: gemini:gemini-3.5-flash-lite rate-limited until 01:32"
+    },
+    {
+     "model": "gemini:gemini-3.1-flash-lite",
+     "ok": true,
+     "ms": 3792,
+     "cached": false,
+     "error": null
+    }
+   ],
+   "engine": null
+  }
+ },
+ "quality": {
+  "kind": "scan",
+  "rotation": 0,
+  "skew": -0.4,
+  "perspective": false,
+  "blur": 1109.0,
+  "usable": true,
+  "pages": 1,
+  "ocr_engine": "doctr",
+  "ocr_conf": 0.988
+ },
+ "vendor_id": "W05",
+ "po_id": "PO-70220",
+ "po_source": "invoice",
+ "internal_ref": null,
+ "payable": 89302.4,
+ "children": null,
+ "audit": [
+  {
+   "event": "intake",
+   "data": "{\"filename\": \"t2-102-5f-words-vs-digits.pdf\", \"sha256\": \"969ccc02ae5767df45c98588e07db76633446997f427fd91b362e7d2ed3ec913\", \"sender\": \"accounts@bhimaofficesuppliestra.in\", \"bytes\": 371554}"
+  },
+  {
+   "event": "decision",
+   "data": "{\"decision\": \"HOLD\", \"reason\": \"Needs human review: D0.6 Amount in words = 893,024.00 but total in digits = 89,302.40.\", \"failed\": [\"D0.6\"]}"
+  },
+  {
+   "event": "resolved",
+   "data": "{\"decision\": \"HOLD\", \"payments\": [], \"notifications\": [], \"tasks\": [\"T-00001\"]}"
+  }
+ ],
+ "notifications": [],
+ "tasks": [
+  {
+   "type": "scan_review",
+   "title": "Review BOS-1662: Needs human review: D0.6 Amount in words = 8,93,024.00 but total in digits = 89,302.40.",
+   "assignee_role": "ap"
+  }
+ ],
+ "wall_s": 18.21
+}

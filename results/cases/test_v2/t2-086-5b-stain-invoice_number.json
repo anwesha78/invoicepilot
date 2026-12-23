@@ -1,0 +1,417 @@
+{
+ "case_id": "t2-086-5b-stain-invoice_number",
+ "split": "test_v2",
+ "gt": {
+  "case_id": "t2-086-5b-stain-invoice_number",
+  "split": "t2",
+  "scenario": "5b-stain-invoice_number",
+  "template": "utility",
+  "template_seen": true,
+  "format": "scan300",
+  "file": "t2-086-5b-stain-invoice_number.pdf",
+  "file_type": "pdf",
+  "currency": "INR",
+  "vendor_id": "W15",
+  "sender_email": "accounts@narmadaitservicesllp.in",
+  "defences": [
+   "D4"
+  ],
+  "defects": [
+   "5b"
+  ],
+  "hard_negative": false,
+  "expected": {
+   "decision": "HOLD",
+   "doc_type": "invoice",
+   "rule_ids": [
+    "D4.6"
+   ],
+   "autofills": [],
+   "corrections": [],
+   "vendor_request": [
+    "invoice_number"
+   ],
+   "children": [],
+   "payable": null
+  },
+  "fields": {
+   "document_type": "invoice",
+   "vendor_name": "Narmada IT Services LLP",
+   "vendor_tax_id": "33NZTCT5240A1ZR",
+   "invoice_number": "1298",
+   "invoice_date": "2026-12-19",
+   "due_date": null,
+   "payment_terms": "Net 30",
+   "po_number": "PO-70181",
+   "currency": "INR",
+   "billing_period": "Nov 2026",
+   "line_items": [
+    {
+     "item_code": "NIS-LAPR",
+     "description": "Laptop refurbishment service",
+     "quantity": 25.0,
+     "unit_price": 4277,
+     "amount": 106925.0
+    },
+    {
+     "item_code": "NIS-BKUP",
+     "description": "Managed backup per TB-month",
+     "quantity": 25.0,
+     "unit_price": 2523,
+     "amount": 63075.0
+    },
+    {
+     "item_code": "NIS-NETA",
+     "description": "Network audit (per site)",
+     "quantity": 3.0,
+     "unit_price": 31856,
+     "amount": 95568.0
+    }
+   ],
+   "extra_charges": [],
+   "subtotal": 265568.0,
+   "tax_rate": 18.0,
+   "tax_amount": 47802.24,
+   "total": 313370.24,
+   "amount_in_words": null,
+   "prices_include_tax": false,
+   "bank": {
+    "account_holder": "Narmada IT Services LLP",
+    "account_number": "60194240632181",
+    "ifsc": "KKBK0743094",
+    "swift": "KKBKINBB",
+    "bank_name": "Kotak Mahindra Bank"
+   }
+  },
+  "truth": {
+   "subtotal": 265568.0,
+   "tax_amount": 47802.24,
+   "total": 313370.24,
+   "vendor_id": "W15",
+   "po_id": "PO-70181",
+   "invoice_number": "1298"
+  },
+  "preconditions": [],
+  "damage": {
+   "kind": "stain",
+   "field": "invoice_number",
+   "box_px": [
+    545,
+    511,
+    624,
+    560
+   ]
+  },
+  "note": "",
+  "extra": {},
+  "original": null
+ },
+ "ok": true,
+ "decision": "HOLD",
+ "reason": "Needs human review: D4.9 A stain or ink mark covers the invoice number; nothing independent can confirm it, so the vendor is asked to confirm.",
+ "kind": "HUMAN_REVIEW",
+ "rules": [
+  {
+   "rule_id": "D4.9",
+   "defence": "D4",
+   "name": "Marks over fields",
+   "passed": false,
+   "severity": "hold",
+   "message": "A stain or ink mark covers the invoice number; nothing independent can confirm it, so the vendor is asked to confirm.",
+   "evidence": {
+    "fields": {
+     "invoice_number": {
+      "inner": 0.875,
+      "ring": 0.028,
+      "page": 1,
+      "bbox": [
+       0.21765474578820698,
+       0.1474609375,
+       0.25759626955475334,
+       0.1611328125
+      ],
+      "marked": true
+     }
+    }
+   },
+   "weight": 0.0,
+   "na": false
+  }
+ ],
+ "ext": {
+  "document_type": "invoice",
+  "vendor_name": "Narmada IT Services LLP",
+  "vendor_tax_id": "33NZTCT5240A1ZR",
+  "vendor_address": "30, Bommasandra Industrial Area, Hosur 460659, Tamil Nadu",
+  "invoice_number": "1298",
+  "invoice_date": "2026-12-19",
+  "due_date": "2027-01-18",
+  "payment_terms": "Net 30",
+  "po_number": "PO-70181",
+  "currency": "INR",
+  "billing_period": "Nov 2026",
+  "line_items": [
+   {
+    "item_code": "NIS-LAPR",
+    "description": "Laptop refurbishment service",
+    "quantity": 25.0,
+    "unit_price": 4277.0,
+    "amount": 106925.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "NIS-BKUP",
+    "description": "Managed backup per TB-month",
+    "quantity": 25.0,
+    "unit_price": 2523.0,
+    "amount": 63075.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "NIS-NETA",
+    "description": "Network audit (per site)",
+    "quantity": 3.0,
+    "unit_price": 31856.0,
+    "amount": 95568.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 265568.0,
+  "tax_rate": 18.0,
+  "tax_amount": 47802.24,
+  "tax_breakdown": [
+   {
+    "rate": 18.0,
+    "taxable": 265568.0,
+    "tax": 47802.24
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 313370.24,
+  "amount_in_words": null,
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Narmada IT Services LLP",
+   "account_number": "60194240632181",
+   "ifsc": "KKBK0743094",
+   "swift": "KKBKINBB",
+   "bank_name": "Kotak Mahindra Bank"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "ext_read": {
+  "document_type": "invoice",
+  "vendor_name": "Narmada IT Services LLP",
+  "vendor_tax_id": "33NZTCT5240A1ZR",
+  "vendor_address": "30, Bommasandra Industrial Area, Hosur 460659, Tamil Nadu",
+  "invoice_number": "1298",
+  "invoice_date": "2026-12-19",
+  "due_date": null,
+  "payment_terms": "Net 30",
+  "po_number": "PO-70181",
+  "currency": "INR",
+  "billing_period": "Nov 2026",
+  "line_items": [
+   {
+    "item_code": "NIS-LAPR",
+    "description": "Laptop refurbishment service",
+    "quantity": 25.0,
+    "unit_price": 4277.0,
+    "amount": 106925.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "NIS-BKUP",
+    "description": "Managed backup per TB-month",
+    "quantity": 25.0,
+    "unit_price": 2523.0,
+    "amount": 63075.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "NIS-NETA",
+    "description": "Network audit (per site)",
+    "quantity": 3.0,
+    "unit_price": 31856.0,
+    "amount": 95568.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 265568.0,
+  "tax_rate": 18.0,
+  "tax_amount": 47802.24,
+  "tax_breakdown": [
+   {
+    "rate": 18.0,
+    "taxable": 265568.0,
+    "tax": 47802.24
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 313370.24,
+  "amount_in_words": null,
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Narmada IT Services LLP",
+   "account_number": "60194240632181",
+   "ifsc": "KKBK0743094",
+   "swift": "KKBKINBB",
+   "bank_name": "Kotak Mahindra Bank"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "fills": [
+  {
+   "field": "due_date",
+   "value": "2027-01-18",
+   "source": "terms",
+   "how": "invoice date + 'Net 30'"
+  }
+ ],
+ "corrections": [],
+ "missing": [],
+ "timings": {
+  "intake": 0.8,
+  "read": 7757.0,
+  "extract": 9831.8,
+  "verify": 25.2,
+  "match": 15.2,
+  "D0": 2.8,
+  "D1": 11.9,
+  "D2": 4.7,
+  "D3": 1.7,
+  "D4": 1.7,
+  "decide": 1.8,
+  "resolve": 9.3,
+  "total": 17753.3,
+  "complete": 17753.3
+ },
+ "cost_usd": 0.0008582,
+ "cached": false,
+ "readers": {
+  "ocr": {
+   "ok": true,
+   "model": "gemini:gemini-3.1-flash-lite",
+   "ms": 2314,
+   "cached": false,
+   "error": null,
+   "tried": [
+    {
+     "model": "groq:openai/gpt-oss-120b",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: groq:openai/gpt-oss-120b rate-limited until 23:22"
+    },
+    {
+     "model": "gemini:gemini-3.5-flash-lite",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: gemini:gemini-3.5-flash-lite rate-limited until 01:32"
+    },
+    {
+     "model": "gemini:gemini-3.1-flash-lite",
+     "ok": true,
+     "ms": 2314,
+     "cached": false,
+     "error": null
+    }
+   ],
+   "engine": "doctr"
+  },
+  "vision": {
+   "ok": true,
+   "model": "gemini:gemini-3.1-flash-lite",
+   "ms": 3319,
+   "cached": false,
+   "error": null,
+   "tried": [
+    {
+     "model": "gemini:gemini-3.5-flash",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: gemini:gemini-3.5-flash rate-limited until 23:23"
+    },
+    {
+     "model": "gemini:gemini-3.5-flash-lite",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: gemini:gemini-3.5-flash-lite rate-limited until 01:32"
+    },
+    {
+     "model": "gemini:gemini-3.1-flash-lite",
+     "ok": true,
+     "ms": 3319,
+     "cached": false,
+     "error": null
+    }
+   ],
+   "engine": null
+  }
+ },
+ "quality": {
+  "kind": "scan",
+  "rotation": 0,
+  "skew": 0.2,
+  "perspective": false,
+  "blur": 1059.2,
+  "usable": true,
+  "pages": 1,
+  "ocr_engine": "doctr",
+  "ocr_conf": 0.995
+ },
+ "vendor_id": "W15",
+ "po_id": "PO-70181",
+ "po_source": "invoice",
+ "internal_ref": null,
+ "payable": 313370.24,
+ "children": null,
+ "audit": [
+  {
+   "event": "intake",
+   "data": "{\"filename\": \"t2-086-5b-stain-invoice_number.pdf\", \"sha256\": \"33e6678e80eec39f9348bd6cd088197650ffa6e551477b1510eda13e786b3e30\", \"sender\": \"accounts@narmadaitservicesllp.in\", \"bytes\": 451021}"
+  },
+  {
+   "event": "decision",
+   "data": "{\"decision\": \"HOLD\", \"reason\": \"Needs human review: D4.9 A stain or ink mark covers the invoice number; nothing independent can confirm it, so the vendor is asked to confirm.\", \"failed\": [\"D4.9\"]}"
+  },
+  {
+   "event": "resolved",
+   "data": "{\"decision\": \"HOLD\", \"payments\": [], \"notifications\": [], \"tasks\": [\"T-00001\"]}"
+  }
+ ],
+ "notifications": [],
+ "tasks": [
+  {
+   "type": "scan_review",
+   "title": "Review 1298: Needs human review: D4.9 A stain or ink mark covers the invoice number and nothing independent can confirm it, so the vendor is asked to confirm.",
+   "assignee_role": "ap"
+  }
+ ],
+ "wall_s": 17.76
+}

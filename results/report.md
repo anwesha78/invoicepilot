@@ -14,7 +14,7 @@ Successful reads by model: gemini:gemini-3.1-flash-lite 299, gemini:gemini-3.5-f
 | False approvals | 4 | upper bound - (rule of three) | 108 should-not-pay | 0 |
 | Auto-correction precision | 94.4% | [74.2%, 99.0%] (Wilson) | 18 corrections | 100% |
 | Missing-field recovery | 82.3% | [59.0%, 93.8%] (Wilson) | 17 fields | - |
-| Straight-through | 44.5% | - | 254 | - |
+| Straight-through | 44.5% (113 approved; should-pay approved 93.2%) | - | 254 | - |
 | Latency text p50 / p95 (live) | 8.7 s / 51.87 s | - | 110 | - |
 | Latency scan p50 / p95 (live) | 36.61 s / 409.64 s | - | 132 | - |
 | Cost | free tier $0; list-price equivalent $0.2112 total, $0.00083 / invoice | - | - | - |
@@ -30,6 +30,20 @@ Cache: 252 cases ran with at least one live LLM call; 2 were fully served from t
 | D2 | 30 | 25.6% | 100.0% | 40.8% | 100.0% | 10 | 80.0% |
 | D3 | 39 | 55.0% | 84.6% | 66.7% | 94.9% | 10 | 100.0% |
 | D4 | 72 | 73.1% | 26.4% | 38.8% | 90.3% | 11 | 90.9% |
+
+Table 2 uses the OLD definition: any fired rule of the defence (non-blocking signals included) on any case that is not a positive counts as a false positive.
+
+## Table 2b - Per defence (new definition)
+
+A flag is a blocking rule (hold, reject, freeze, partial). FP = blocking flags on should-pay invoices only. Signals are counted separately. Positives split into those that must not be paid in full (held correctly) and those the system must fix and approve.
+
+| Defence | Must-stop positives | Precision | Recall | FP (should-pay blocked) | Held correctly | Fixed and approved correctly | Cases with a signal |
+|---|---|---|---|---|---|---|---|
+| D0 | 0 | 0.0% | - | 1 | 0/0 | 0/0 | 0 |
+| D1 | 29 | 93.3% | 96.5% | 2 | 28/29 | 0/0 | 27 |
+| D2 | 30 | 93.1% | 90.0% | 2 | 30/30 | 0/0 | 114 |
+| D3 | 34 | 97.1% | 97.1% | 1 | 32/34 | 5/5 | 0 |
+| D4 | 30 | 72.7% | 53.3% | 6 | 26/30 | 39/42 | 1 |
 
 ## Table 3 - Per defect type
 
@@ -103,20 +117,51 @@ Cache: 252 cases ran with at least one live LLM call; 2 were fully served from t
 | us_sales_tax | 17 | 100.0% | 98.5% | 0 |
 | utility | 15 | 86.7% | 98.6% | 1 |
 
+## Table 7a - By reading provider (text / OCR reader)
+
+| Group | n | Decision acc | Field acc | False approvals |
+|---|---|---|---|---|
+| Gemini fallback | 211 | 93.8% | 97.3% | 4 |
+| Groq fallback | 9 | 100.0% | 96.7% | 0 |
+| Groq primary (gpt-oss-120b) | 24 | 91.7% | 98.1% | 0 |
+| no text/OCR reading | 10 | 100.0% | 99.6% | 0 |
+
+## Table 7b - By text / OCR reading model
+
+| Group | n | Decision acc | Field acc | False approvals |
+|---|---|---|---|---|
+| gemini:gemini-3.1-flash-lite (fallback) | 195 | 93.3% | 97.3% | 4 |
+| gemini:gemini-3.5-flash-lite (fallback) | 16 | 100.0% | 97.3% | 0 |
+| groq:openai/gpt-oss-120b (primary) | 24 | 91.7% | 98.1% | 0 |
+| groq:openai/gpt-oss-20b (fallback) | 8 | 100.0% | 96.3% | 0 |
+| groq:qwen/qwen3.8-27b (fallback) | 1 | 100.0% | 100.0% | 0 |
+| no text/OCR reading | 10 | 100.0% | 99.6% | 0 |
+
+## Table 7c - By vision reading model (scans)
+
+| Group | n | Decision acc | Field acc | False approvals |
+|---|---|---|---|---|
+| gemini:gemini-3.1-flash-lite | 104 | 91.3% | 96.4% | 2 |
+| gemini:gemini-3.5-flash | 4 | 100.0% | 100.0% | 0 |
+| gemini:gemini-3.5-flash-lite | 15 | 100.0% | 99.2% | 0 |
+| groq:qwen/qwen3.8-27b | 8 | 100.0% | 98.4% | 0 |
+| no vision reader (text PDF) | 122 | 95.1% | 98.0% | 2 |
+| vision failed | 1 | 100.0% | 100.0% | 0 |
+
 ## Table 6 - Reader benchmark (dev)
 
 | Reader | Cases | Field accuracy | CER (IDs, names, dates, account) | Latency p50 (live) | OCR p50 | Failures |
 |---|---|---|---|---|---|---|
-| Vision gemini-3.5-flash | 1 | 100.0% | 0.0% | None s | - s | 0 |
 | Vision gemini-3.1-flash-lite | 24 | 99.4% | 1.9% | None s | - s | 0 |
-| OCR paddleocr + openai/gpt-oss-120b | 3 | 98.5% | 0.0% | None s | 40.31 s | 0 |
-| Vision qwen/qwen3.8-27b | 10 | 97.4% | 3.9% | None s | - s | 0 |
-| OCR rapidocr + openai/gpt-oss-120b | 6 | 39.9% | 16.0% | 10.73 s | 1.09 s | 1 |
-| OCR doctr + openai/gpt-oss-120b | 6 | 39.9% | 15.3% | 68.96 s | 2.26 s | 1 |
+| Vision qwen/qwen3.8-27b | 22 | 97.7% | 2.8% | None s | - s | 0 |
+| OCR paddleocr + openai/gpt-oss-120b | 11 | 96.9% | 4.4% | None s | 25.64 s | 0 |
+| Vision gemini-3.5-flash | 8 | 91.4% | 11.1% | 30.98 s | - s | 1 |
+| OCR rapidocr + openai/gpt-oss-120b | 13 | 59.5% | 8.6% | 10.72 s | 1.34 s | 1 |
+| OCR doctr + openai/gpt-oss-120b | 13 | 57.0% | 9.8% | 64.94 s | 2.48 s | 1 |
 
 Dev scans only (n = 24: 300/150 dpi, photo, rotated, JPG/PNG, blur/fade/stain). Each OCR engine feeds the same text LLM (groq:openai/gpt-oss-120b); vision models read the page image alone. The production pipeline runs the best OCR reader AND a vision reader and reconciles them (Table 1). Latency counts live calls only.
 
-**PARTIAL: 94 reader calls deferred for free-tier quota; re-run `make bench` to complete.**
+**PARTIAL: 53 reader calls deferred for free-tier quota; re-run `make bench` to complete.**
 
 
 ## Confusion matrix (rows = expected, columns = got)
@@ -151,4 +196,4 @@ Dev scans only (n = 24: 300/150 dpi, photo, rotated, JPG/PNG, blur/fade/stain). 
 | test-198-5d-typo-po_transposed | APPROVED | HOLD | D4.6 | D1.6,D3.1,D3.6,D3.7,D4.7 | Needs human review: D3.1 2 of 2 line(s) not on PO PO-50348: 'Flexible coupling size 3', 'Spindle bearing assembly SB-22'; D3.6 Tax rate [19.0]% differs from the rate expected on th |
 | test-204-5d-typo-po_two_candidates | HOLD | APPROVED | D4.6 |  | All checks passed: duplicates (D1), bank (D2), 3-way match (D3) and data quality (D4). Work completed automatically: D4.6, D4.7. |
 
-Most frequent field errors: tax_rate (72), vendor_tax_id (11), bank.account_number (11), bank.ifsc (7), bank.swift (7), invoice_date (7), po_number (5), invoice_number (5), line.unit_price (5), line.amount (5), subtotal (4), payment_terms (4)
+Most frequent field errors: tax_rate (72), vendor_tax_id (11), bank.account_number (11), bank.ifsc (7), bank.swift (7), invoice_date (7), invoice_number (5), po_number (5), line.unit_price (5), line.amount (5), subtotal (4), payment_terms (4)

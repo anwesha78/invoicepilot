@@ -1,0 +1,406 @@
+{
+ "case_id": "t2-082-5b-stain-total",
+ "split": "test_v2",
+ "gt": {
+  "case_id": "t2-082-5b-stain-total",
+  "split": "t2",
+  "scenario": "5b-stain-total",
+  "template": "gst_einvoice",
+  "template_seen": true,
+  "format": "scan300",
+  "file": "t2-082-5b-stain-total.pdf",
+  "file_type": "pdf",
+  "currency": "INR",
+  "vendor_id": "W12",
+  "sender_email": "accounts@penchfasteners.in",
+  "defences": [
+   "D4"
+  ],
+  "defects": [
+   "5b"
+  ],
+  "hard_negative": false,
+  "expected": {
+   "decision": "APPROVED",
+   "doc_type": "invoice",
+   "rule_ids": [
+    "D4.5"
+   ],
+   "autofills": [
+    {
+     "field": "total",
+     "source": "computed"
+    }
+   ],
+   "corrections": [],
+   "vendor_request": [],
+   "children": [],
+   "payable": null
+  },
+  "fields": {
+   "document_type": "invoice",
+   "vendor_name": "Pench Fasteners Pvt Ltd",
+   "vendor_tax_id": "23PEECJ1175N1ZT",
+   "invoice_number": "PFP1381",
+   "invoice_date": "2026-12-15",
+   "due_date": null,
+   "payment_terms": "Net 45",
+   "po_number": "PO-70172",
+   "currency": "INR",
+   "billing_period": null,
+   "line_items": [
+    {
+     "item_code": "PFP-WS12",
+     "description": "Flat washer 12 mm (box of 200)",
+     "quantity": 120.0,
+     "unit_price": 447,
+     "amount": 53640.0
+    },
+    {
+     "item_code": "PFP-AN10",
+     "description": "Anchor fastener 10 mm (pack of 50)",
+     "quantity": 10.0,
+     "unit_price": 2448,
+     "amount": 24480.0
+    },
+    {
+     "item_code": "PFP-TR10",
+     "description": "Threaded rod M10 x 1 m",
+     "quantity": 100.0,
+     "unit_price": 249,
+     "amount": 24900.0
+    }
+   ],
+   "extra_charges": [],
+   "subtotal": 103020.0,
+   "tax_rate": 18.0,
+   "tax_amount": 18543.6,
+   "total": 121563.6,
+   "amount_in_words": "Rupees One Lakh Twenty-One Thousand Five Hundred Sixty-Three and Sixty Paise Only",
+   "prices_include_tax": false,
+   "bank": {
+    "account_holder": "Pench Fasteners Pvt Ltd",
+    "account_number": "33620300212971",
+    "ifsc": "HDFC0551433",
+    "swift": "HDFCINBB",
+    "bank_name": "HDFC Bank"
+   }
+  },
+  "truth": {
+   "subtotal": 103020.0,
+   "tax_amount": 18543.6,
+   "total": 121563.6,
+   "vendor_id": "W12",
+   "po_id": "PO-70172",
+   "invoice_number": "PFP1381"
+  },
+  "preconditions": [],
+  "damage": {
+   "kind": "stain",
+   "field": "total",
+   "box_px": [
+    2082,
+    2024,
+    2313,
+    2084
+   ]
+  },
+  "note": "",
+  "extra": {},
+  "original": null
+ },
+ "ok": true,
+ "decision": "APPROVED",
+ "reason": "All checks passed: duplicates (D1), bank (D2), 3-way match (D3) and data quality (D4). Work completed automatically: D4.1, D4.6. Signals noted (not blocking): D2.6 amount z-score 24.7 vs vendor history.",
+ "kind": "STRAIGHT_THROUGH",
+ "rules": [
+  {
+   "rule_id": "D2.6",
+   "defence": "D2",
+   "name": "Behaviour",
+   "passed": false,
+   "severity": "signal",
+   "message": "amount z-score 24.7 vs vendor history.",
+   "evidence": {
+    "z_score": 24.67,
+    "history": 9,
+    "signals": [
+     "amount z-score 24.7 vs vendor history"
+    ],
+    "verified_change": false
+   },
+   "weight": 0.15,
+   "na": false
+  }
+ ],
+ "ext": {
+  "document_type": "invoice",
+  "vendor_name": "Pench Fasteners Pvt Ltd",
+  "vendor_tax_id": "23PEECJ1175N1ZT",
+  "vendor_address": "88, MIDC Phase II, Indore 317837, Madhya Pradesh",
+  "invoice_number": "PFP1381",
+  "invoice_date": "2026-12-15",
+  "due_date": "2027-01-29",
+  "payment_terms": "Net 45",
+  "po_number": "PO-70172",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "PFP-WS12",
+    "description": "Flat washer 12 mm (box of 200)",
+    "quantity": 120.0,
+    "unit_price": 447.0,
+    "amount": 53640.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "PFP-AN10",
+    "description": "Anchor fastener 10 mm (pack of 50)",
+    "quantity": 10.0,
+    "unit_price": 2448.0,
+    "amount": 24480.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "PFP-TR10",
+    "description": "Threaded rod M10 x1 m",
+    "quantity": 100.0,
+    "unit_price": 249.0,
+    "amount": 24900.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 103020.0,
+  "tax_rate": 18.0,
+  "tax_amount": 18543.6,
+  "tax_breakdown": [
+   {
+    "rate": 18.0,
+    "taxable": 103020.0,
+    "tax": 18543.6
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 121563.6,
+  "amount_in_words": "Rupees One Lakh Twenty-One Thousand Five Hundred Sixty-Three and Sixty Paise Only",
+  "original_invoice_ref": null,
+  "irn": "bb88545abb54817917aa948851d4824050bde14a864e65e9694c460916b8e79e",
+  "bank": {
+   "account_holder": "Pench Fasteners Pvt Ltd",
+   "account_number": "33620300212971",
+   "ifsc": "HDFC0551433",
+   "swift": "HDFCINBB",
+   "bank_name": "HDFC Bank"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "ext_read": {
+  "document_type": "invoice",
+  "vendor_name": "Pench Fasteners Pvt Ltd",
+  "vendor_tax_id": "23PEECJ1175N1ZT",
+  "vendor_address": "88, MIDC Phase II, Indore 317837, Madhya Pradesh",
+  "invoice_number": "PFP1381",
+  "invoice_date": "2026-12-15",
+  "due_date": null,
+  "payment_terms": "Net 45",
+  "po_number": "PO-70172",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "PFP-WS12",
+    "description": "Flat washer 12 mm (box of 200)",
+    "quantity": 120.0,
+    "unit_price": 447.0,
+    "amount": 53640.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "PFP-AN10",
+    "description": "Anchor fastener 10 mm (pack of 50)",
+    "quantity": 10.0,
+    "unit_price": 2448.0,
+    "amount": 24480.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "PFP-TR10",
+    "description": "Threaded rod M10 x1 m",
+    "quantity": 100.0,
+    "unit_price": 249.0,
+    "amount": 24900.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 103020.0,
+  "tax_rate": 18.0,
+  "tax_amount": 18543.6,
+  "tax_breakdown": [
+   {
+    "rate": 18.0,
+    "taxable": 103020.0,
+    "tax": 18543.6
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 121563.6,
+  "amount_in_words": "Rupees One Lakh Twenty-One Thousand Five Hundred Sixty-Three and Sixty Paise Only",
+  "original_invoice_ref": null,
+  "irn": "bb88545abb54817917aa948851d4824050bde14a864e65e9694c460916b8e79e",
+  "bank": {
+   "account_holder": "Pench Fasteners Pvt Ltd",
+   "account_number": "33620300212971",
+   "ifsc": "HDFC0551433",
+   "swift": "HDFCINBB",
+   "bank_name": "HDFC Bank"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "fills": [
+  {
+   "field": "due_date",
+   "value": "2027-01-29",
+   "source": "terms",
+   "how": "invoice date + 'Net 45'"
+  }
+ ],
+ "corrections": [],
+ "missing": [],
+ "timings": {
+  "intake": 0.8,
+  "read": 5431.2,
+  "extract": 10972.6,
+  "verify": 17.3,
+  "match": 9.7,
+  "D0": 2.3,
+  "D1": 8.1,
+  "D2": 2.9,
+  "D3": 1.0,
+  "D4": 1.2,
+  "decide": 1.1,
+  "resolve": 48.4,
+  "total": 16607.1,
+  "complete": 16607.1
+ },
+ "cost_usd": 0.0009273,
+ "cached": false,
+ "readers": {
+  "ocr": {
+   "ok": true,
+   "model": "gemini:gemini-3.1-flash-lite",
+   "ms": 2505,
+   "cached": false,
+   "error": null,
+   "tried": [
+    {
+     "model": "groq:openai/gpt-oss-120b",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: groq:openai/gpt-oss-120b rate-limited until 23:22"
+    },
+    {
+     "model": "gemini:gemini-3.5-flash-lite",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: gemini:gemini-3.5-flash-lite rate-limited until 01:32"
+    },
+    {
+     "model": "gemini:gemini-3.1-flash-lite",
+     "ok": true,
+     "ms": 2505,
+     "cached": false,
+     "error": null
+    }
+   ],
+   "engine": "doctr"
+  },
+  "vision": {
+   "ok": true,
+   "model": "gemini:gemini-3.1-flash-lite",
+   "ms": 4465,
+   "cached": false,
+   "error": null,
+   "tried": [
+    {
+     "model": "gemini:gemini-3.5-flash",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: gemini:gemini-3.5-flash rate-limited until 23:23"
+    },
+    {
+     "model": "gemini:gemini-3.5-flash-lite",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: gemini:gemini-3.5-flash-lite rate-limited until 01:32"
+    },
+    {
+     "model": "gemini:gemini-3.1-flash-lite",
+     "ok": true,
+     "ms": 4465,
+     "cached": false,
+     "error": null
+    }
+   ],
+   "engine": null
+  }
+ },
+ "quality": {
+  "kind": "scan",
+  "rotation": 0,
+  "skew": 0.4,
+  "perspective": false,
+  "blur": 1938.2,
+  "usable": true,
+  "pages": 1,
+  "ocr_engine": "doctr",
+  "ocr_conf": 0.986
+ },
+ "vendor_id": "W12",
+ "po_id": "PO-70172",
+ "po_source": "invoice",
+ "internal_ref": null,
+ "payable": 121563.6,
+ "children": null,
+ "audit": [
+  {
+   "event": "intake",
+   "data": "{\"filename\": \"t2-082-5b-stain-total.pdf\", \"sha256\": \"73ff389cc8cef99b8beca465124627166b2c6c316f7ee21ca6e75b3254c92581\", \"sender\": \"accounts@penchfasteners.in\", \"bytes\": 746732}"
+  },
+  {
+   "event": "decision",
+   "data": "{\"decision\": \"APPROVED\", \"reason\": \"All checks passed: duplicates (D1), bank (D2), 3-way match (D3) and data quality (D4). Work completed automatically: D4.1, D4.6. Signals noted (not blocking): D2.6 amount z-score 24.7 vs vendor history.\", \"failed\": [\"D2.6\"]}"
+  },
+  {
+   "event": "resolved",
+   "data": "{\"decision\": \"APPROVED\", \"payments\": [\"PAY-00001\"], \"notifications\": [], \"tasks\": []}"
+  }
+ ],
+ "notifications": [],
+ "tasks": [],
+ "wall_s": 16.62
+}

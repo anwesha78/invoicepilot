@@ -1,0 +1,397 @@
+{
+ "case_id": "t2-059-d4-blurry-mild",
+ "split": "test_v2",
+ "gt": {
+  "case_id": "t2-059-d4-blurry-mild",
+  "split": "t2",
+  "scenario": "d4-blurry-mild",
+  "template": "gst_bilingual",
+  "template_seen": true,
+  "format": "blur_mild",
+  "file": "t2-059-d4-blurry-mild.jpg",
+  "file_type": "jpg",
+  "currency": "INR",
+  "vendor_id": "W16",
+  "sender_email": "accounts@indussafety.co.in",
+  "defences": [
+   "D4"
+  ],
+  "defects": [],
+  "hard_negative": false,
+  "expected": {
+   "decision": "APPROVED",
+   "doc_type": "invoice",
+   "rule_ids": [
+    "D4.1"
+   ],
+   "autofills": [],
+   "corrections": [],
+   "vendor_request": [],
+   "children": [],
+   "payable": null
+  },
+  "fields": {
+   "document_type": "invoice",
+   "vendor_name": "Indus Safety Pvt Ltd",
+   "vendor_tax_id": "06IAYCV9223P1ZZ",
+   "invoice_number": "INV-01694",
+   "invoice_date": "2026-12-15",
+   "due_date": null,
+   "payment_terms": "2/10 Net 30",
+   "po_number": "PO-70125",
+   "currency": "INR",
+   "billing_period": null,
+   "line_items": [
+    {
+     "item_code": "ISP-SHS3",
+     "description": "Safety shoes S3 steel toe",
+     "quantity": 8.0,
+     "unit_price": 1293,
+     "amount": 10344.0
+    },
+    {
+     "item_code": "ISP-HLMW",
+     "description": "Safety helmet ISI white ratchet",
+     "quantity": 50.0,
+     "unit_price": 301,
+     "amount": 15050.0
+    },
+    {
+     "item_code": "ISP-GLV5",
+     "description": "Cut-resistant gloves level 5 (pair)",
+     "quantity": 20.0,
+     "unit_price": 348,
+     "amount": 6960.0
+    }
+   ],
+   "extra_charges": [],
+   "subtotal": 32354.0,
+   "tax_rate": 5.0,
+   "tax_amount": 1617.7,
+   "total": 33971.7,
+   "amount_in_words": "Rupees Thirty-Three Thousand Nine Hundred Seventy-One and Seventy Paise Only",
+   "prices_include_tax": false,
+   "bank": {
+    "account_holder": "Indus Safety Pvt Ltd",
+    "account_number": "11301741502692",
+    "ifsc": "SBIN0688339",
+    "swift": "SBININBB",
+    "bank_name": "State Bank of India"
+   }
+  },
+  "truth": {
+   "subtotal": 32354.0,
+   "tax_amount": 1617.7,
+   "total": 33971.7,
+   "vendor_id": "W16",
+   "po_id": "PO-70125",
+   "invoice_number": "INV-01694"
+  },
+  "preconditions": [],
+  "damage": {},
+  "note": "",
+  "extra": {},
+  "original": null
+ },
+ "ok": true,
+ "decision": "APPROVED",
+ "reason": "All checks passed: duplicates (D1), bank (D2), 3-way match (D3) and data quality (D4). Work completed automatically: D4.6. Signals noted (not blocking): D2.6 amount z-score 7.8 vs vendor history.",
+ "kind": "STRAIGHT_THROUGH",
+ "rules": [
+  {
+   "rule_id": "D2.6",
+   "defence": "D2",
+   "name": "Behaviour",
+   "passed": false,
+   "severity": "signal",
+   "message": "amount z-score 7.8 vs vendor history.",
+   "evidence": {
+    "z_score": 7.77,
+    "history": 9,
+    "signals": [
+     "amount z-score 7.8 vs vendor history"
+    ],
+    "verified_change": false
+   },
+   "weight": 0.15,
+   "na": false
+  }
+ ],
+ "ext": {
+  "document_type": "invoice",
+  "vendor_name": "Indus Safety Pvt Ltd",
+  "vendor_tax_id": "06IAYCV9223P1ZZ",
+  "vendor_address": "153, SIPCOT Industrial Park, Gurugram 120660, Haryana",
+  "invoice_number": "INV-01694",
+  "invoice_date": "2026-12-15",
+  "due_date": "2027-01-14",
+  "payment_terms": "2/10 Net 30",
+  "po_number": "PO-70125",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "ISP-SHS3",
+    "description": "Safety shoes 53 steel toe",
+    "quantity": 8.0,
+    "unit_price": 1293.0,
+    "amount": 10344.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "ISP-HLMW",
+    "description": "Safety helmet ISI white ratchet",
+    "quantity": 50.0,
+    "unit_price": 301.0,
+    "amount": 15050.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "ISP-GLV5",
+    "description": "Cut-resistant gloves level 5 (pair)",
+    "quantity": 20.0,
+    "unit_price": 348.0,
+    "amount": 6960.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 32354.0,
+  "tax_rate": 5.0,
+  "tax_amount": 1617.7,
+  "tax_breakdown": [
+   {
+    "rate": 5.0,
+    "taxable": null,
+    "tax": 1617.7
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 33971.7,
+  "amount_in_words": "Rupees Thirty-Three Thousand Nine Hundred Seventy-One and Seventy Paise Only",
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Indus Safety Pvt Ltd",
+   "account_number": "11301741502692",
+   "ifsc": "SBIN0688339",
+   "swift": "SBININBB",
+   "bank_name": "State Bank of India"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "ext_read": {
+  "document_type": "invoice",
+  "vendor_name": "Indus Safety Pvt Ltd",
+  "vendor_tax_id": "06IAYCV9223P1ZZ",
+  "vendor_address": "153, SIPCOT Industrial Park, Gurugram 120660, Haryana",
+  "invoice_number": "INV-01694",
+  "invoice_date": "2026-12-15",
+  "due_date": null,
+  "payment_terms": "2/10 Net 30",
+  "po_number": "PO-70125",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "ISP-SHS3",
+    "description": "Safety shoes 53 steel toe",
+    "quantity": 8.0,
+    "unit_price": 1293.0,
+    "amount": 10344.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "ISP-HLMW",
+    "description": "Safety helmet ISI white ratchet",
+    "quantity": 50.0,
+    "unit_price": 301.0,
+    "amount": 15050.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "ISP-GLVS",
+    "description": "Cut-resistant gloves level 5 (pair)",
+    "quantity": 20.0,
+    "unit_price": 348.0,
+    "amount": 6960.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 32354.0,
+  "tax_rate": 5.0,
+  "tax_amount": 1617.7,
+  "tax_breakdown": [
+   {
+    "rate": 5.0,
+    "taxable": null,
+    "tax": 1617.7
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 33971.7,
+  "amount_in_words": "Rupees Thirty-Three Thousand Nine Hundred Seventy-One and Seventy Paise Only",
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Indus Safety Pvt Ltd",
+   "account_number": "11301741502692",
+   "ifsc": "SBIN0688339",
+   "swift": "SBININBB",
+   "bank_name": "State Bank of India"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "fills": [
+  {
+   "field": "due_date",
+   "value": "2027-01-14",
+   "source": "terms",
+   "how": "invoice date + '2/10 Net 30'"
+  }
+ ],
+ "corrections": [
+  {
+   "field": "line_items.2.item_code",
+   "from": "ISP-GLVS",
+   "to": "ISP-GLV5",
+   "why": "description + price match PO line"
+  }
+ ],
+ "missing": [],
+ "timings": {
+  "intake": 1.2,
+  "read": 8029.6,
+  "extract": 36806.9,
+  "verify": 39.0,
+  "match": 9.3,
+  "D0": 1.4,
+  "D1": 7.4,
+  "D2": 3.7,
+  "D3": 1.5,
+  "D4": 1.5,
+  "decide": 1.3,
+  "resolve": 28.7,
+  "total": 45036.6,
+  "complete": 45036.6
+ },
+ "cost_usd": 0.0008597000000000001,
+ "cached": false,
+ "readers": {
+  "ocr": {
+   "ok": true,
+   "model": "gemini:gemini-3.1-flash-lite",
+   "ms": 2771,
+   "cached": false,
+   "error": null,
+   "tried": [
+    {
+     "model": "groq:openai/gpt-oss-120b",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: groq:openai/gpt-oss-120b rate-limited until 23:22"
+    },
+    {
+     "model": "gemini:gemini-3.5-flash-lite",
+     "ok": false,
+     "ms": 1589,
+     "cached": false,
+     "error": "InstructorRetryException: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}"
+    },
+    {
+     "model": "gemini:gemini-3.1-flash-lite",
+     "ok": true,
+     "ms": 2771,
+     "cached": false,
+     "error": null
+    }
+   ],
+   "engine": "doctr"
+  },
+  "vision": {
+   "ok": true,
+   "model": "gemini:gemini-3.1-flash-lite",
+   "ms": 9889,
+   "cached": false,
+   "error": null,
+   "tried": [
+    {
+     "model": "gemini:gemini-3.5-flash",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: gemini:gemini-3.5-flash rate-limited until 23:23"
+    },
+    {
+     "model": "gemini:gemini-3.5-flash-lite",
+     "ok": false,
+     "ms": 2558,
+     "cached": false,
+     "error": "InstructorRetryException: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}"
+    },
+    {
+     "model": "gemini:gemini-3.1-flash-lite",
+     "ok": true,
+     "ms": 9889,
+     "cached": false,
+     "error": null
+    }
+   ],
+   "engine": null
+  }
+ },
+ "quality": {
+  "kind": "scan",
+  "rotation": 0,
+  "skew": 0.0,
+  "perspective": false,
+  "blur": 34.5,
+  "usable": true,
+  "pages": 1,
+  "ocr_engine": "doctr",
+  "ocr_conf": 0.953
+ },
+ "vendor_id": "W16",
+ "po_id": "PO-70125",
+ "po_source": "invoice",
+ "internal_ref": null,
+ "payable": 33971.7,
+ "children": null,
+ "audit": [
+  {
+   "event": "intake",
+   "data": "{\"filename\": \"t2-059-d4-blurry-mild.jpg\", \"sha256\": \"849e9cb7a6a042dcb24777cefaf0ac3ddb90b82d79a84b32d1b9eeda38f07d2d\", \"sender\": \"accounts@indussafety.co.in\", \"bytes\": 139255}"
+  },
+  {
+   "event": "decision",
+   "data": "{\"decision\": \"APPROVED\", \"reason\": \"All checks passed: duplicates (D1), bank (D2), 3-way match (D3) and data quality (D4). Work completed automatically: D4.6. Signals noted (not blocking): D2.6 amount z-score 7.8 vs vendor history.\", \"failed\": [\"D2.6\"]}"
+  },
+  {
+   "event": "resolved",
+   "data": "{\"decision\": \"APPROVED\", \"payments\": [\"PAY-00001\"], \"notifications\": [], \"tasks\": []}"
+  }
+ ],
+ "notifications": [],
+ "tasks": [],
+ "wall_s": 45.04
+}

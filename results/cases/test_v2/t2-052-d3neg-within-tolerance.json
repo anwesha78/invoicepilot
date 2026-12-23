@@ -1,0 +1,374 @@
+{
+ "case_id": "t2-052-d3neg-within-tolerance",
+ "split": "test_v2",
+ "gt": {
+  "case_id": "t2-052-d3neg-within-tolerance",
+  "split": "t2",
+  "scenario": "d3neg-within-tolerance",
+  "template": "minimal",
+  "template_seen": true,
+  "format": "png",
+  "file": "t2-052-d3neg-within-tolerance.png",
+  "file_type": "png",
+  "currency": "INR",
+  "vendor_id": "W07",
+  "sender_email": "accounts@gomtichemicalsllp.in",
+  "defences": [
+   "D3"
+  ],
+  "defects": [],
+  "hard_negative": true,
+  "expected": {
+   "decision": "APPROVED",
+   "doc_type": "invoice",
+   "rule_ids": [],
+   "autofills": [],
+   "corrections": [],
+   "vendor_request": [],
+   "children": [],
+   "payable": null
+  },
+  "fields": {
+   "document_type": "invoice",
+   "vendor_name": "Gomti Chemicals LLP",
+   "vendor_tax_id": "33GYCCK7275D1Z5",
+   "invoice_number": "1647",
+   "invoice_date": "2026-12-17",
+   "due_date": null,
+   "payment_terms": "Net 30",
+   "po_number": "PO-70109",
+   "currency": "INR",
+   "billing_period": null,
+   "line_items": [
+    {
+     "item_code": "GCL-NAOH",
+     "description": "Caustic soda flakes (25 kg bag)",
+     "quantity": 10,
+     "unit_price": 2023.91,
+     "amount": 20239.1
+    },
+    {
+     "item_code": "GCL-DEGR",
+     "description": "Industrial degreaser (20 L)",
+     "quantity": 12,
+     "unit_price": 3792,
+     "amount": 45504
+    },
+    {
+     "item_code": "GCL-HCL30",
+     "description": "Hydrochloric acid 30% (35 kg can)",
+     "quantity": 20,
+     "unit_price": 1023,
+     "amount": 20460
+    }
+   ],
+   "extra_charges": [],
+   "subtotal": 86203.1,
+   "tax_rate": 18.0,
+   "tax_amount": 15516.56,
+   "total": 101719.66,
+   "amount_in_words": null,
+   "prices_include_tax": false,
+   "bank": {
+    "account_holder": "Gomti Chemicals LLP",
+    "account_number": "50462901441216",
+    "ifsc": "IDFB0180952",
+    "swift": "IDFBINBB",
+    "bank_name": "IDFC First Bank"
+   }
+  },
+  "truth": {
+   "subtotal": 86203.1,
+   "tax_amount": 15516.56,
+   "total": 101719.66,
+   "vendor_id": "W07",
+   "po_id": "PO-70109",
+   "invoice_number": "1647"
+  },
+  "preconditions": [],
+  "damage": {},
+  "note": "",
+  "extra": {},
+  "original": null
+ },
+ "ok": true,
+ "decision": "APPROVED",
+ "reason": "All checks passed: duplicates (D1), bank (D2), 3-way match (D3) and data quality (D4). Work completed automatically: D4.6. Signals noted (not blocking): D2.6 amount z-score 6.3 vs vendor history.",
+ "kind": "STRAIGHT_THROUGH",
+ "rules": [
+  {
+   "rule_id": "D2.6",
+   "defence": "D2",
+   "name": "Behaviour",
+   "passed": false,
+   "severity": "signal",
+   "message": "amount z-score 6.3 vs vendor history.",
+   "evidence": {
+    "z_score": 6.34,
+    "history": 9,
+    "signals": [
+     "amount z-score 6.3 vs vendor history"
+    ],
+    "verified_change": false
+   },
+   "weight": 0.15,
+   "na": false
+  }
+ ],
+ "ext": {
+  "document_type": "invoice",
+  "vendor_name": "GOMTI CHEMICALS LLP",
+  "vendor_tax_id": "33GYCCK7275D1Z5",
+  "vendor_address": "42, Ambattur Industrial Estate, Chennai 381580, Tamil Nadu",
+  "invoice_number": "1647",
+  "invoice_date": "2026-12-17",
+  "due_date": "2027-01-16",
+  "payment_terms": "Net 30",
+  "po_number": "PO-70109",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "GCL-NAOH",
+    "description": "Caustic soda flakes (25 kg bag)",
+    "quantity": 10.0,
+    "unit_price": 2023.91,
+    "amount": 20239.1,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "GCL-DEGR",
+    "description": "Industrial degreaser (20 L)",
+    "quantity": 12.0,
+    "unit_price": 3792.0,
+    "amount": 45504.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "GCL-HCL30",
+    "description": "Hydrochloric acid 30% (35 kg can)",
+    "quantity": 20.0,
+    "unit_price": 1023.0,
+    "amount": 20460.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 86203.1,
+  "tax_rate": null,
+  "tax_amount": 15516.56,
+  "tax_breakdown": [
+   {
+    "rate": 18.0,
+    "taxable": 86203.1,
+    "tax": 15516.56
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 101719.66,
+  "amount_in_words": null,
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Gomti Chemicals LLP",
+   "account_number": "50462901441216",
+   "ifsc": "IDFB0180952",
+   "swift": "IDFBINBB",
+   "bank_name": "IDFC First Bank"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "ext_read": {
+  "document_type": "invoice",
+  "vendor_name": "GOMTI CHEMICALS LLP",
+  "vendor_tax_id": "33GYCCK7275D1Z5",
+  "vendor_address": "42, Ambattur Industrial Estate, Chennai 381580, Tamil Nadu",
+  "invoice_number": "1647",
+  "invoice_date": "2026-12-17",
+  "due_date": null,
+  "payment_terms": "Net 30",
+  "po_number": "PO-70109",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "GCL-NAOH",
+    "description": "Caustic soda flakes (25 kg bag)",
+    "quantity": 10.0,
+    "unit_price": 2023.91,
+    "amount": 20239.1,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "GCL-DEGR",
+    "description": "Industrial degreaser (20 L)",
+    "quantity": 12.0,
+    "unit_price": 3792.0,
+    "amount": 45504.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "GCL-HCL30",
+    "description": "Hydrochloric acid 30% (35 kg can)",
+    "quantity": 20.0,
+    "unit_price": 1023.0,
+    "amount": 20460.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 86203.1,
+  "tax_rate": null,
+  "tax_amount": 15516.56,
+  "tax_breakdown": [
+   {
+    "rate": 18.0,
+    "taxable": 86203.1,
+    "tax": 15516.56
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 101719.66,
+  "amount_in_words": null,
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Gomti Chemicals LLP",
+   "account_number": "50462901441216",
+   "ifsc": "IDFB0180952",
+   "swift": "IDFBINBB",
+   "bank_name": "IDFC First Bank"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "fills": [
+  {
+   "field": "due_date",
+   "value": "2027-01-16",
+   "source": "terms",
+   "how": "invoice date + 'Net 30'"
+  }
+ ],
+ "corrections": [],
+ "missing": [],
+ "timings": {
+  "intake": 0.8,
+  "read": 10551.0,
+  "extract": 20579.6,
+  "verify": 2315.0,
+  "match": 7.7,
+  "D0": 1.0,
+  "D1": 7.0,
+  "D2": 2.7,
+  "D3": 1.0,
+  "D4": 1.0,
+  "decide": 1.0,
+  "resolve": 17.2,
+  "total": 33545.9,
+  "complete": 33545.9
+ },
+ "cost_usd": 0.0013253000000000002,
+ "cached": false,
+ "readers": {
+  "ocr": {
+   "ok": true,
+   "model": "gemini:gemini-3.5-flash-lite",
+   "ms": 3599,
+   "cached": false,
+   "error": null,
+   "tried": [
+    {
+     "model": "groq:openai/gpt-oss-120b",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: groq:openai/gpt-oss-120b rate-limited until 23:22"
+    },
+    {
+     "model": "gemini:gemini-3.5-flash-lite",
+     "ok": true,
+     "ms": 3599,
+     "cached": false,
+     "error": null
+    }
+   ],
+   "engine": "doctr"
+  },
+  "vision": {
+   "ok": true,
+   "model": "gemini:gemini-3.5-flash-lite",
+   "ms": 7568,
+   "cached": false,
+   "error": null,
+   "tried": [
+    {
+     "model": "gemini:gemini-3.5-flash",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: gemini:gemini-3.5-flash rate-limited until 23:23"
+    },
+    {
+     "model": "gemini:gemini-3.5-flash-lite",
+     "ok": true,
+     "ms": 7568,
+     "cached": false,
+     "error": null
+    }
+   ],
+   "engine": null
+  }
+ },
+ "quality": {
+  "kind": "scan",
+  "rotation": 0,
+  "skew": 0.2,
+  "perspective": false,
+  "blur": 410.1,
+  "usable": true,
+  "pages": 1,
+  "ocr_engine": "doctr",
+  "ocr_conf": 0.987
+ },
+ "vendor_id": "W07",
+ "po_id": "PO-70109",
+ "po_source": "invoice",
+ "internal_ref": null,
+ "payable": 101719.66,
+ "children": null,
+ "audit": [
+  {
+   "event": "intake",
+   "data": "{\"filename\": \"t2-052-d3neg-within-tolerance.png\", \"sha256\": \"e450b403d5d4171e0f1e99cc7b93a82036d882730e887c541a4ed8fb233a91e2\", \"sender\": \"accounts@gomtichemicalsllp.in\", \"bytes\": 4792773}"
+  },
+  {
+   "event": "decision",
+   "data": "{\"decision\": \"APPROVED\", \"reason\": \"All checks passed: duplicates (D1), bank (D2), 3-way match (D3) and data quality (D4). Work completed automatically: D4.6. Signals noted (not blocking): D2.6 amount z-score 6.3 vs vendor history.\", \"failed\": [\"D2.6\"]}"
+  },
+  {
+   "event": "resolved",
+   "data": "{\"decision\": \"APPROVED\", \"payments\": [\"PAY-00001\"], \"notifications\": [], \"tasks\": []}"
+  }
+ ],
+ "notifications": [],
+ "tasks": [],
+ "wall_s": 33.55
+}

@@ -1,0 +1,461 @@
+{
+ "case_id": "t2-064-d4-no-po-unique",
+ "split": "test_v2",
+ "gt": {
+  "case_id": "t2-064-d4-no-po-unique",
+  "split": "t2",
+  "scenario": "d4-no-po-unique",
+  "template": "minimal",
+  "template_seen": true,
+  "format": "photo",
+  "file": "t2-064-d4-no-po-unique.jpg",
+  "file_type": "jpg",
+  "currency": "EUR",
+  "vendor_id": "WX2",
+  "sender_email": "accounts@garonneelectronicssas.fr",
+  "defences": [
+   "D4"
+  ],
+  "defects": [],
+  "hard_negative": false,
+  "expected": {
+   "decision": "APPROVED",
+   "doc_type": "invoice",
+   "rule_ids": [
+    "D4.7"
+   ],
+   "autofills": [
+    {
+     "field": "po_number",
+     "source": "po_finder",
+     "value": "PO-70134"
+    }
+   ],
+   "corrections": [],
+   "vendor_request": [],
+   "children": [],
+   "payable": null
+  },
+  "fields": {
+   "document_type": "invoice",
+   "vendor_name": "Garonne Electronics SAS",
+   "vendor_tax_id": "FR75319423911",
+   "invoice_number": "GE/26-27/1138",
+   "invoice_date": "2026-12-19",
+   "due_date": null,
+   "payment_terms": "Net 30",
+   "po_number": null,
+   "currency": "EUR",
+   "billing_period": null,
+   "line_items": [
+    {
+     "item_code": "GE-PCB7A",
+     "description": "Controller PCB assembly rev 7A",
+     "quantity": 12.0,
+     "unit_price": 230.21,
+     "amount": 2762.52
+    },
+    {
+     "item_code": "GE-PSU24",
+     "description": "DIN-rail power supply 24 V 5 A",
+     "quantity": 2.0,
+     "unit_price": 79.04,
+     "amount": 158.08
+    },
+    {
+     "item_code": "GE-HAR12",
+     "description": "Wiring harness 12-pin 1.5 m",
+     "quantity": 12.0,
+     "unit_price": 33.87,
+     "amount": 406.44
+    }
+   ],
+   "extra_charges": [],
+   "subtotal": 3327.04,
+   "tax_rate": 0.0,
+   "tax_amount": 0.0,
+   "total": 3327.04,
+   "amount_in_words": null,
+   "prices_include_tax": false,
+   "bank": {
+    "account_holder": "Garonne Electronics SAS",
+    "account_number": "FR7986057945360651354004485",
+    "ifsc": null,
+    "swift": "SOGEFRPPXXX",
+    "bank_name": "Societe Generale"
+   }
+  },
+  "truth": {
+   "subtotal": 3327.04,
+   "tax_amount": 0.0,
+   "total": 3327.04,
+   "vendor_id": "WX2",
+   "po_id": "PO-70134",
+   "invoice_number": "GE/26-27/1138"
+  },
+  "preconditions": [],
+  "damage": {},
+  "note": "",
+  "extra": {},
+  "original": null
+ },
+ "ok": true,
+ "decision": "HOLD",
+ "reason": "Needs human review: D4.3 3 value(s) not found on the page: line_items.0.amount, line_items.1.amount, line_items.2.amount.; D4.7 No PO printed and no unique match: candidates PO-70134 (0.75), PO-70070 (0.53), PO-70265 (0.48).",
+ "kind": "HUMAN_REVIEW",
+ "rules": [
+  {
+   "rule_id": "D4.3",
+   "defence": "D4",
+   "name": "Grounding",
+   "passed": false,
+   "severity": "hold",
+   "message": "3 value(s) not found on the page: line_items.0.amount, line_items.1.amount, line_items.2.amount.",
+   "evidence": {
+    "ungrounded": [
+     "line_items.0.amount",
+     "line_items.1.amount",
+     "line_items.2.amount"
+    ]
+   },
+   "weight": 0.0,
+   "na": false
+  },
+  {
+   "rule_id": "D4.7",
+   "defence": "D4",
+   "name": "PO",
+   "passed": false,
+   "severity": "hold",
+   "message": "No PO printed and no unique match: candidates PO-70134 (0.75), PO-70070 (0.53), PO-70265 (0.48).",
+   "evidence": {
+    "candidates": [
+     {
+      "po_id": "PO-70134",
+      "score": 0.749,
+      "items": 0.6,
+      "amount": 1.0,
+      "date": 0.3,
+      "balance_ok": true,
+      "remaining": 3327.04,
+      "exact": false,
+      "fit": null
+     },
+     {
+      "po_id": "PO-70070",
+      "score": 0.526,
+      "items": 0.6,
+      "amount": 0.75,
+      "date": 0.3,
+      "balance_ok": false,
+      "remaining": 4135.98,
+      "exact": false,
+      "fit": null
+     },
+     {
+      "po_id": "PO-70265",
+      "score": 0.478,
+      "items": 0.4,
+      "amount": 0.89,
+      "date": 0.3,
+      "balance_ok": false,
+      "remaining": 3674.3,
+      "exact": false,
+      "fit": null
+     },
+     {
+      "po_id": "PO-70163",
+      "score": 0.445,
+      "items": 0.4,
+      "amount": 0.78,
+      "date": 0.3,
+      "balance_ok": false,
+      "remaining": 2601.44,
+      "exact": false,
+      "fit": null
+     },
+     {
+      "po_id": "PO-70166",
+      "score": 0.415,
+      "items": 0.6,
+      "amount": 0.38,
+      "date": 0.3,
+      "balance_ok": false,
+      "remaining": 5356.64,
+      "exact": false,
+      "fit": null
+     }
+    ],
+    "chosen": null,
+    "unique": false,
+    "gap": 0.223
+   },
+   "weight": 0.0,
+   "na": false
+  }
+ ],
+ "ext": {
+  "document_type": "invoice",
+  "vendor_name": "GARONNE ELECTRONICS SAS",
+  "vendor_tax_id": "FR75319423911",
+  "vendor_address": "124 Hafenstrasse, Nantes",
+  "invoice_number": "GE/26-27/1138",
+  "invoice_date": "2026-12-19",
+  "due_date": "2027-01-18",
+  "payment_terms": "Net 30",
+  "po_number": null,
+  "currency": "EUR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "GE-PCB7A",
+    "description": "Controller PCB assembly rev 7A",
+    "quantity": 12.0,
+    "unit_price": 230.2,
+    "amount": 2762.4,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "GE-PSU24",
+    "description": "DIN-rail power supply 24 V 5 A",
+    "quantity": 2.0,
+    "unit_price": 79.0,
+    "amount": 158.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "GE-HAR12",
+    "description": "Wiring harness 12-pin 1.5 m",
+    "quantity": 12.0,
+    "unit_price": 33.0,
+    "amount": 396.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 3316.4,
+  "tax_rate": 0.0,
+  "tax_amount": 0.0,
+  "tax_breakdown": [],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 3316.4,
+  "amount_in_words": null,
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Garonne Electronics SAS",
+   "account_number": "FR7986057945360651354004485",
+   "ifsc": null,
+   "swift": "SOGEFRPPXXX",
+   "bank_name": "Societe Generale"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 0.95,
+   "total": 0.9,
+   "bank": 1.0
+  }
+ },
+ "ext_read": {
+  "document_type": "invoice",
+  "vendor_name": "GARONNE ELECTRONICS SAS",
+  "vendor_tax_id": "FR75319423911",
+  "vendor_address": "124 Hafenstrasse, Nantes",
+  "invoice_number": "GE/26-27/1138",
+  "invoice_date": "2026-12-19",
+  "due_date": null,
+  "payment_terms": "Net 30",
+  "po_number": null,
+  "currency": "EUR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "GE-PCB7A",
+    "description": "Controller PCB assembly rev 7A",
+    "quantity": 12.0,
+    "unit_price": 230.2,
+    "amount": 2762.4,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "GE-PSU24",
+    "description": "DIN-rail power supply 24 V 5 A",
+    "quantity": 2.0,
+    "unit_price": 79.0,
+    "amount": 158.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "GE-HAR12",
+    "description": "Wiring harness 12-pin 1.5 m",
+    "quantity": 12.0,
+    "unit_price": 33.0,
+    "amount": 396.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 3316.4,
+  "tax_rate": 0.0,
+  "tax_amount": 0.0,
+  "tax_breakdown": [],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 3316.4,
+  "amount_in_words": null,
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Garonne Electronics SAS",
+   "account_number": "FR7986057945360651354004485",
+   "ifsc": null,
+   "swift": "SOGEFRPPXXX",
+   "bank_name": "Societe Generale"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 0.95,
+   "total": 0.9,
+   "bank": 1.0
+  }
+ },
+ "fills": [
+  {
+   "field": "due_date",
+   "value": "2027-01-18",
+   "source": "terms",
+   "how": "invoice date + 'Net 30'"
+  }
+ ],
+ "corrections": [],
+ "missing": [],
+ "timings": {
+  "intake": 0.8,
+  "read": 5761.2,
+  "extract": 13838.2,
+  "verify": 26.4,
+  "match": 46.7,
+  "D0": 0.9,
+  "D1": 6.3,
+  "D2": 2.3,
+  "D3": 0.9,
+  "D4": 1.0,
+  "decide": 0.8,
+  "resolve": 5.3,
+  "total": 19743.0,
+  "complete": 19743.0
+ },
+ "cost_usd": 0.0007618,
+ "cached": false,
+ "readers": {
+  "ocr": {
+   "ok": true,
+   "model": "gemini:gemini-3.1-flash-lite",
+   "ms": 2249,
+   "cached": false,
+   "error": null,
+   "tried": [
+    {
+     "model": "groq:openai/gpt-oss-120b",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: groq:openai/gpt-oss-120b rate-limited until 23:22"
+    },
+    {
+     "model": "gemini:gemini-3.5-flash-lite",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: gemini:gemini-3.5-flash-lite rate-limited until 01:32"
+    },
+    {
+     "model": "gemini:gemini-3.1-flash-lite",
+     "ok": true,
+     "ms": 2249,
+     "cached": false,
+     "error": null
+    }
+   ],
+   "engine": "doctr"
+  },
+  "vision": {
+   "ok": true,
+   "model": "gemini:gemini-3.1-flash-lite",
+   "ms": 2799,
+   "cached": false,
+   "error": null,
+   "tried": [
+    {
+     "model": "gemini:gemini-3.5-flash",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: gemini:gemini-3.5-flash rate-limited until 23:23"
+    },
+    {
+     "model": "gemini:gemini-3.5-flash-lite",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: gemini:gemini-3.5-flash-lite rate-limited until 01:32"
+    },
+    {
+     "model": "gemini:gemini-3.1-flash-lite",
+     "ok": true,
+     "ms": 2799,
+     "cached": false,
+     "error": null
+    }
+   ],
+   "engine": null
+  }
+ },
+ "quality": {
+  "kind": "scan",
+  "rotation": 0,
+  "skew": -0.2,
+  "perspective": true,
+  "blur": 66.0,
+  "usable": true,
+  "pages": 1,
+  "ocr_engine": "doctr",
+  "ocr_conf": 0.987
+ },
+ "vendor_id": "WX2",
+ "po_id": null,
+ "po_source": "none",
+ "internal_ref": null,
+ "payable": null,
+ "children": null,
+ "audit": [
+  {
+   "event": "intake",
+   "data": "{\"filename\": \"t2-064-d4-no-po-unique.jpg\", \"sha256\": \"ab0816dc4e5240fa4db07332405bf2367d33577a32781c86eb5a992790315a1d\", \"sender\": \"accounts@garonneelectronicssas.fr\", \"bytes\": 181160}"
+  },
+  {
+   "event": "decision",
+   "data": "{\"decision\": \"HOLD\", \"reason\": \"Needs human review: D4.3 3 value(s) not found on the page: line_items.0.amount, line_items.1.amount, line_items.2.amount.; D4.7 No PO printed and no unique match: candidates PO-70134 (0.75), PO-70070 (0.53), PO-70265 (0.48).\", \"failed\": [\"D4.3\", \"D4.7\"]}"
+  },
+  {
+   "event": "resolved",
+   "data": "{\"decision\": \"HOLD\", \"payments\": [], \"notifications\": [], \"tasks\": [\"T-00001\"]}"
+  }
+ ],
+ "notifications": [],
+ "tasks": [
+  {
+   "type": "scan_review",
+   "title": "Review GE/26-27/1138: Needs human review: D4.3 3 value(s) not found on the page: line 1 amount, line 2 amount, line 3 amount and D4.7 No PO printed and no unique match: candidates PO",
+   "assignee_role": "ap"
+  }
+ ],
+ "wall_s": 19.75
+}

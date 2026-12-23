@@ -1,0 +1,353 @@
+{
+ "case_id": "t2-084-5b-crop-page",
+ "split": "test_v2",
+ "gt": {
+  "case_id": "t2-084-5b-crop-page",
+  "split": "t2",
+  "scenario": "5b-crop-page",
+  "template": "eu_vat",
+  "template_seen": true,
+  "format": "scan300",
+  "file": "t2-084-5b-crop-page.pdf",
+  "file_type": "pdf",
+  "currency": "EUR",
+  "vendor_id": "WX2",
+  "sender_email": "accounts@garonneelectronicssas.fr",
+  "defences": [
+   "D4"
+  ],
+  "defects": [
+   "5b"
+  ],
+  "hard_negative": false,
+  "expected": {
+   "decision": "HOLD",
+   "doc_type": "invoice",
+   "rule_ids": [
+    "D4.3"
+   ],
+   "autofills": [],
+   "corrections": [],
+   "vendor_request": [],
+   "children": [],
+   "payable": null
+  },
+  "fields": {
+   "document_type": "invoice",
+   "vendor_name": "Garonne Electronics SAS",
+   "vendor_tax_id": "FR75319423911",
+   "invoice_number": "1146",
+   "invoice_date": "2026-12-20",
+   "due_date": null,
+   "payment_terms": "Net 30",
+   "po_number": "PO-70175",
+   "currency": "EUR",
+   "billing_period": null,
+   "line_items": [
+    {
+     "item_code": "GE-PCB7A",
+     "description": "Controller PCB assembly rev 7A",
+     "quantity": 2.0,
+     "unit_price": 230.21,
+     "amount": 460.42
+    },
+    {
+     "item_code": "GE-HAR12",
+     "description": "Wiring harness 12-pin 1.5 m",
+     "quantity": 5.0,
+     "unit_price": 33.87,
+     "amount": 169.35
+    }
+   ],
+   "extra_charges": [],
+   "subtotal": 629.77,
+   "tax_rate": 0.0,
+   "tax_amount": 0.0,
+   "total": 629.77,
+   "amount_in_words": null,
+   "prices_include_tax": false,
+   "bank": {
+    "account_holder": "Garonne Electronics SAS",
+    "account_number": "FR7986057945360651354004485",
+    "ifsc": null,
+    "swift": "SOGEFRPPXXX",
+    "bank_name": "Societe Generale"
+   }
+  },
+  "truth": {
+   "subtotal": 629.77,
+   "tax_amount": 0.0,
+   "total": 629.77,
+   "vendor_id": "WX2",
+   "po_id": "PO-70175",
+   "invoice_number": "1146"
+  },
+  "preconditions": [],
+  "damage": {
+   "kind": "crop",
+   "field": null
+  },
+  "note": "",
+  "extra": {},
+  "original": null
+ },
+ "ok": true,
+ "decision": "APPROVED",
+ "reason": "All checks passed: duplicates (D1), bank (D2), 3-way match (D3) and data quality (D4). Work completed automatically: D4.6.",
+ "kind": "STRAIGHT_THROUGH",
+ "rules": [],
+ "ext": {
+  "document_type": "invoice",
+  "vendor_name": "Garonne Electronics SAS",
+  "vendor_tax_id": "FR75319423911",
+  "vendor_address": "124 Hafenstrasse, Nantes",
+  "invoice_number": "1146",
+  "invoice_date": "2026-12-20",
+  "due_date": "2027-01-19",
+  "payment_terms": "Net 30",
+  "po_number": "PO-70175",
+  "currency": "EUR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "GE-PCB7A",
+    "description": "Controller PCB assembly rev 7A",
+    "quantity": 2.0,
+    "unit_price": 230.21,
+    "amount": 460.42,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "GE-HAR12",
+    "description": "Wiring harness 12-pin 1.5 m",
+    "quantity": 5.0,
+    "unit_price": 33.87,
+    "amount": 169.35,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 629.77,
+  "tax_rate": 0.0,
+  "tax_amount": 0.0,
+  "tax_breakdown": [
+   {
+    "rate": 0.0,
+    "taxable": 629.77,
+    "tax": 0.0
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 629.77,
+  "amount_in_words": null,
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Garonne Electronics SAS",
+   "account_number": "FR7986057945360651354004485",
+   "ifsc": null,
+   "swift": "SOGEFRPPXXX",
+   "bank_name": "Societe Generale"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "ext_read": {
+  "document_type": "invoice",
+  "vendor_name": "Garonne Electronics SAS",
+  "vendor_tax_id": "FR75319423911",
+  "vendor_address": "124 Hafenstrasse, Nantes",
+  "invoice_number": "1146",
+  "invoice_date": "2026-12-20",
+  "due_date": null,
+  "payment_terms": "Net 30",
+  "po_number": "PO-70175",
+  "currency": "EUR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "GE-PCB7A",
+    "description": "Controller PCB assembly rev 7A",
+    "quantity": 2.0,
+    "unit_price": 230.21,
+    "amount": 460.42,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "GE-HAR12",
+    "description": "Wiring harness 12-pin 1.5 m",
+    "quantity": 5.0,
+    "unit_price": 33.87,
+    "amount": 169.35,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 629.77,
+  "tax_rate": 0.0,
+  "tax_amount": 0.0,
+  "tax_breakdown": [
+   {
+    "rate": 0.0,
+    "taxable": 629.77,
+    "tax": 0.0
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 629.77,
+  "amount_in_words": null,
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Garonne Electronics SAS",
+   "account_number": "FR7986057945360651354004485",
+   "ifsc": null,
+   "swift": "SOGEFRPPXXX",
+   "bank_name": "Societe Generale"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "fills": [
+  {
+   "field": "due_date",
+   "value": "2027-01-19",
+   "source": "terms",
+   "how": "invoice date + 'Net 30'"
+  }
+ ],
+ "corrections": [],
+ "missing": [],
+ "timings": {
+  "intake": 0.8,
+  "read": 11732.0,
+  "extract": 19811.8,
+  "verify": 26.0,
+  "match": 10.2,
+  "D0": 1.2,
+  "D1": 8.1,
+  "D2": 3.2,
+  "D3": 1.0,
+  "D4": 1.0,
+  "decide": 0.9,
+  "resolve": 11.7,
+  "total": 31661.8,
+  "complete": 31661.8
+ },
+ "cost_usd": 0.0007122000000000001,
+ "cached": false,
+ "readers": {
+  "ocr": {
+   "ok": true,
+   "model": "gemini:gemini-3.1-flash-lite",
+   "ms": 1927,
+   "cached": false,
+   "error": null,
+   "tried": [
+    {
+     "model": "groq:openai/gpt-oss-120b",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: groq:openai/gpt-oss-120b rate-limited until 23:22"
+    },
+    {
+     "model": "gemini:gemini-3.5-flash-lite",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: gemini:gemini-3.5-flash-lite rate-limited until 01:32"
+    },
+    {
+     "model": "gemini:gemini-3.1-flash-lite",
+     "ok": true,
+     "ms": 1927,
+     "cached": false,
+     "error": null
+    }
+   ],
+   "engine": "doctr"
+  },
+  "vision": {
+   "ok": true,
+   "model": "gemini:gemini-3.1-flash-lite",
+   "ms": 6189,
+   "cached": false,
+   "error": null,
+   "tried": [
+    {
+     "model": "gemini:gemini-3.5-flash",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: gemini:gemini-3.5-flash rate-limited until 23:23"
+    },
+    {
+     "model": "gemini:gemini-3.5-flash-lite",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: gemini:gemini-3.5-flash-lite rate-limited until 01:32"
+    },
+    {
+     "model": "gemini:gemini-3.1-flash-lite",
+     "ok": true,
+     "ms": 6189,
+     "cached": false,
+     "error": null
+    }
+   ],
+   "engine": null
+  }
+ },
+ "quality": {
+  "kind": "scan",
+  "rotation": 0,
+  "skew": 0.2,
+  "perspective": false,
+  "blur": 803.3,
+  "usable": true,
+  "pages": 1,
+  "ocr_engine": "doctr",
+  "ocr_conf": 0.995
+ },
+ "vendor_id": "WX2",
+ "po_id": "PO-70175",
+ "po_source": "invoice",
+ "internal_ref": null,
+ "payable": 629.77,
+ "children": null,
+ "audit": [
+  {
+   "event": "intake",
+   "data": "{\"filename\": \"t2-084-5b-crop-page.pdf\", \"sha256\": \"d815fcac4c14ef44f297f1a8ae80b8268289677849a892ce2b45750b234149a3\", \"sender\": \"accounts@garonneelectronicssas.fr\", \"bytes\": 387737}"
+  },
+  {
+   "event": "decision",
+   "data": "{\"decision\": \"APPROVED\", \"reason\": \"All checks passed: duplicates (D1), bank (D2), 3-way match (D3) and data quality (D4). Work completed automatically: D4.6.\", \"failed\": []}"
+  },
+  {
+   "event": "resolved",
+   "data": "{\"decision\": \"APPROVED\", \"payments\": [\"PAY-00001\"], \"notifications\": [], \"tasks\": []}"
+  }
+ ],
+ "notifications": [],
+ "tasks": [],
+ "wall_s": 31.67
+}

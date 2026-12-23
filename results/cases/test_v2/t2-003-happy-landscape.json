@@ -1,0 +1,331 @@
+{
+ "case_id": "t2-003-happy-landscape",
+ "split": "test_v2",
+ "gt": {
+  "case_id": "t2-003-happy-landscape",
+  "split": "t2",
+  "scenario": "happy-landscape",
+  "template": "gst_einvoice",
+  "template_seen": true,
+  "format": "landscape",
+  "file": "t2-003-happy-landscape.pdf",
+  "file_type": "pdf",
+  "currency": "INR",
+  "vendor_id": "W03",
+  "sender_email": "accounts@narmadahvacenterprises.in",
+  "defences": [],
+  "defects": [],
+  "hard_negative": false,
+  "expected": {
+   "decision": "APPROVED",
+   "doc_type": "invoice",
+   "rule_ids": [],
+   "autofills": [],
+   "corrections": [],
+   "vendor_request": [],
+   "children": [],
+   "payable": null
+  },
+  "fields": {
+   "document_type": "invoice",
+   "vendor_name": "Narmada HVAC Enterprises",
+   "vendor_tax_id": "29NMLCD4666W1Z9",
+   "invoice_number": "INV-01435",
+   "invoice_date": "2026-12-15",
+   "due_date": null,
+   "payment_terms": "Net 45",
+   "po_number": "PO-70008",
+   "currency": "INR",
+   "billing_period": null,
+   "line_items": [
+    {
+     "item_code": "NHE-GASR",
+     "description": "Refrigerant top-up R32 (per kg)",
+     "quantity": 5.0,
+     "unit_price": 1087,
+     "amount": 5435.0
+    },
+    {
+     "item_code": "NHE-FLTR",
+     "description": "AHU filter replacement (per unit)",
+     "quantity": 12.0,
+     "unit_price": 2216,
+     "amount": 26592.0
+    },
+    {
+     "item_code": "NHE-AMCH",
+     "description": "HVAC preventive maintenance - monthly",
+     "quantity": 3.0,
+     "unit_price": 39727,
+     "amount": 119181.0
+    }
+   ],
+   "extra_charges": [],
+   "subtotal": 151208.0,
+   "tax_rate": 18.0,
+   "tax_amount": 27217.44,
+   "total": 178425.44,
+   "amount_in_words": "Rupees One Lakh Seventy-Eight Thousand Four Hundred Twenty-Five and Forty-Four Paise Only",
+   "prices_include_tax": false,
+   "bank": {
+    "account_holder": "Narmada HVAC Enterprises",
+    "account_number": "66803518248711",
+    "ifsc": "PUNB0228439",
+    "swift": "PUNBINBB",
+    "bank_name": "Punjab National Bank"
+   }
+  },
+  "truth": {
+   "subtotal": 151208.0,
+   "tax_amount": 27217.44,
+   "total": 178425.44,
+   "vendor_id": "W03",
+   "po_id": "PO-70008",
+   "invoice_number": "INV-01435"
+  },
+  "preconditions": [],
+  "damage": {},
+  "note": "landscape",
+  "extra": {},
+  "original": null
+ },
+ "ok": true,
+ "decision": "APPROVED",
+ "reason": "All checks passed: duplicates (D1), bank (D2), 3-way match (D3) and data quality (D4). Work completed automatically: D4.6.",
+ "kind": "STRAIGHT_THROUGH",
+ "rules": [],
+ "ext": {
+  "document_type": "invoice",
+  "vendor_name": "Narmada HVAC Enterprises",
+  "vendor_tax_id": "29NMLCD4666W1Z9",
+  "vendor_address": "184, MIDC Phase II, Mysuru 564280, Karnataka",
+  "invoice_number": "INV-01435",
+  "invoice_date": "2026-12-15",
+  "due_date": "2027-01-29",
+  "payment_terms": "Net 45",
+  "po_number": "PO-70008",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "NHE-GASR",
+    "description": "Refrigerant top-up R32 (per kg)",
+    "quantity": 5.0,
+    "unit_price": 1087.0,
+    "amount": 5435.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "NHE-FLTR",
+    "description": "AHU filter replacement (per unit)",
+    "quantity": 12.0,
+    "unit_price": 2216.0,
+    "amount": 26592.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "NHE-AMCH",
+    "description": "HVAC preventive maintenance - monthly",
+    "quantity": 3.0,
+    "unit_price": 39727.0,
+    "amount": 119181.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 151208.0,
+  "tax_rate": 18.0,
+  "tax_amount": 27217.44,
+  "tax_breakdown": [
+   {
+    "rate": 9.0,
+    "taxable": null,
+    "tax": 13608.72
+   },
+   {
+    "rate": 9.0,
+    "taxable": null,
+    "tax": 13608.72
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 178425.44,
+  "amount_in_words": "Rupees One Lakh Seventy-Eight Thousand Four Hundred Twenty-Five and Forty-Four Paise Only",
+  "original_invoice_ref": null,
+  "irn": "d14911f9dd10cbc7bd2b56d9dc4d6f9fc481b6de09e09c9482aae5938957fdad",
+  "bank": {
+   "account_holder": "Narmada HVAC Enterprises",
+   "account_number": "66803518248711",
+   "ifsc": "PUNB0228439",
+   "swift": "PUNBINBB",
+   "bank_name": null
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "ext_read": {
+  "document_type": "invoice",
+  "vendor_name": "Narmada HVAC Enterprises",
+  "vendor_tax_id": "29NMLCD4666W1Z9",
+  "vendor_address": "184, MIDC Phase II, Mysuru 564280, Karnataka",
+  "invoice_number": "INV-01435",
+  "invoice_date": "2026-12-15",
+  "due_date": null,
+  "payment_terms": "Net 45",
+  "po_number": "PO-70008",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "NHE-GASR",
+    "description": "Refrigerant top-up R32 (per kg)",
+    "quantity": 5.0,
+    "unit_price": 1087.0,
+    "amount": 5435.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "NHE-FLTR",
+    "description": "AHU filter replacement (per unit)",
+    "quantity": 12.0,
+    "unit_price": 2216.0,
+    "amount": 26592.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "NHE-AMCH",
+    "description": "HVAC preventive maintenance - monthly",
+    "quantity": 3.0,
+    "unit_price": 39727.0,
+    "amount": 119181.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 151208.0,
+  "tax_rate": 18.0,
+  "tax_amount": 27217.44,
+  "tax_breakdown": [
+   {
+    "rate": 9.0,
+    "taxable": null,
+    "tax": 13608.72
+   },
+   {
+    "rate": 9.0,
+    "taxable": null,
+    "tax": 13608.72
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 178425.44,
+  "amount_in_words": "Rupees One Lakh Seventy-Eight Thousand Four Hundred Twenty-Five and Forty-Four Paise Only",
+  "original_invoice_ref": null,
+  "irn": "d14911f9dd10cbc7bd2b56d9dc4d6f9fc481b6de09e09c9482aae5938957fdad",
+  "bank": {
+   "account_holder": "Narmada HVAC Enterprises",
+   "account_number": "66803518248711",
+   "ifsc": "PUNB0228439",
+   "swift": "PUNBINBB",
+   "bank_name": null
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "fills": [
+  {
+   "field": "due_date",
+   "value": "2027-01-29",
+   "source": "terms",
+   "how": "invoice date + 'Net 45'"
+  }
+ ],
+ "corrections": [],
+ "missing": [],
+ "timings": {
+  "intake": 1.4,
+  "read": 150.6,
+  "extract": 10556.1,
+  "verify": 15.2,
+  "match": 9.0,
+  "D0": 87.2,
+  "D1": 9.2,
+  "D2": 3.7,
+  "D3": 1.7,
+  "D4": 1.9,
+  "decide": 2.4,
+  "resolve": 17.0,
+  "total": 10926.2,
+  "complete": 10926.2
+ },
+ "cost_usd": 0.0004756,
+ "cached": false,
+ "readers": {
+  "text": {
+   "ok": true,
+   "model": "gemini:gemini-3.5-flash-lite",
+   "ms": 7090,
+   "cached": false,
+   "error": null,
+   "tried": [
+    {
+     "model": "groq:openai/gpt-oss-120b",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: groq:openai/gpt-oss-120b rate-limited until 23:22"
+    },
+    {
+     "model": "gemini:gemini-3.5-flash-lite",
+     "ok": true,
+     "ms": 7090,
+     "cached": false,
+     "error": null
+    }
+   ],
+   "engine": null
+  }
+ },
+ "quality": {
+  "kind": "text"
+ },
+ "vendor_id": "W03",
+ "po_id": "PO-70008",
+ "po_source": "invoice",
+ "internal_ref": null,
+ "payable": 178425.44,
+ "children": null,
+ "audit": [
+  {
+   "event": "intake",
+   "data": "{\"filename\": \"t2-003-happy-landscape.pdf\", \"sha256\": \"e7f821294e0dc5a25d7c44e3da472330eeabe55d3d152e929caebae2021d4ee6\", \"sender\": \"accounts@narmadahvacenterprises.in\", \"bytes\": 34670}"
+  },
+  {
+   "event": "decision",
+   "data": "{\"decision\": \"APPROVED\", \"reason\": \"All checks passed: duplicates (D1), bank (D2), 3-way match (D3) and data quality (D4). Work completed automatically: D4.6.\", \"failed\": []}"
+  },
+  {
+   "event": "resolved",
+   "data": "{\"decision\": \"APPROVED\", \"payments\": [\"PAY-00001\"], \"notifications\": [], \"tasks\": []}"
+  }
+ ],
+ "notifications": [],
+ "tasks": [],
+ "wall_s": 10.93
+}

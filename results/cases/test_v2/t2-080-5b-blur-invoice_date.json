@@ -1,0 +1,435 @@
+{
+ "case_id": "t2-080-5b-blur-invoice_date",
+ "split": "test_v2",
+ "gt": {
+  "case_id": "t2-080-5b-blur-invoice_date",
+  "split": "t2",
+  "scenario": "5b-blur-invoice_date",
+  "template": "corporate",
+  "template_seen": true,
+  "format": "scan300",
+  "file": "t2-080-5b-blur-invoice_date.pdf",
+  "file_type": "pdf",
+  "currency": "EUR",
+  "vendor_id": "WX2",
+  "sender_email": "accounts@garonneelectronicssas.fr",
+  "defences": [
+   "D4"
+  ],
+  "defects": [
+   "5b"
+  ],
+  "hard_negative": false,
+  "expected": {
+   "decision": "HOLD",
+   "doc_type": "invoice",
+   "rule_ids": [
+    "D4.3"
+   ],
+   "autofills": [],
+   "corrections": [],
+   "vendor_request": [
+    "invoice_date"
+   ],
+   "children": [],
+   "payable": null
+  },
+  "fields": {
+   "document_type": "invoice",
+   "vendor_name": "Garonne Electronics SAS",
+   "vendor_tax_id": "FR75319423911",
+   "invoice_number": "GE1144",
+   "invoice_date": "2026-12-16",
+   "due_date": null,
+   "payment_terms": "Net 30",
+   "po_number": "PO-70166",
+   "currency": "EUR",
+   "billing_period": null,
+   "line_items": [
+    {
+     "item_code": "GE-HAR12",
+     "description": "Wiring harness 12-pin 1.5 m",
+     "quantity": 2.0,
+     "unit_price": 33.87,
+     "amount": 67.74
+    },
+    {
+     "item_code": "GE-PSU24",
+     "description": "DIN-rail power supply 24 V 5 A",
+     "quantity": 5.0,
+     "unit_price": 79.04,
+     "amount": 395.2
+    },
+    {
+     "item_code": "GE-SNT3",
+     "description": "Temperature sensor T3 (PT100)",
+     "quantity": 5.0,
+     "unit_price": 57.9,
+     "amount": 289.5
+    },
+    {
+     "item_code": "GE-PCB7A",
+     "description": "Controller PCB assembly rev 7A",
+     "quantity": 20.0,
+     "unit_price": 230.21,
+     "amount": 4604.2
+    }
+   ],
+   "extra_charges": [],
+   "subtotal": 5356.64,
+   "tax_rate": 0.0,
+   "tax_amount": 0.0,
+   "total": 5356.64,
+   "amount_in_words": null,
+   "prices_include_tax": false,
+   "bank": {
+    "account_holder": "Garonne Electronics SAS",
+    "account_number": "FR7986057945360651354004485",
+    "ifsc": null,
+    "swift": "SOGEFRPPXXX",
+    "bank_name": "Societe Generale"
+   }
+  },
+  "truth": {
+   "subtotal": 5356.64,
+   "tax_amount": 0.0,
+   "total": 5356.64,
+   "vendor_id": "WX2",
+   "po_id": "PO-70166",
+   "invoice_number": "GE1144"
+  },
+  "preconditions": [],
+  "damage": {
+   "kind": "blur",
+   "field": "invoice_date",
+   "box_px": [
+    1871,
+    503,
+    2049,
+    552
+   ]
+  },
+  "note": "",
+  "extra": {},
+  "original": null
+ },
+ "ok": true,
+ "decision": "HOLD",
+ "reason": "Needs human review: D4.6 Cannot fill from trusted data: invoice_date (missing). Vendor request sent.",
+ "kind": "HUMAN_REVIEW",
+ "rules": [
+  {
+   "rule_id": "D4.6",
+   "defence": "D4",
+   "name": "Fill / correct",
+   "passed": false,
+   "severity": "hold",
+   "message": "Cannot fill from trusted data: invoice_date (missing). Vendor request sent.",
+   "evidence": {
+    "missing": [
+     {
+      "field": "invoice_date",
+      "why": "missing"
+     }
+    ],
+    "fills": [],
+    "corrections": []
+   },
+   "weight": 0.0,
+   "na": false
+  }
+ ],
+ "ext": {
+  "document_type": "invoice",
+  "vendor_name": "Garonne Electronics SAS",
+  "vendor_tax_id": "FR75319423911",
+  "vendor_address": "124 Hafenstrasse, Nantes",
+  "invoice_number": "GE1144",
+  "invoice_date": null,
+  "due_date": null,
+  "payment_terms": "Net 30",
+  "po_number": "PO-70166",
+  "currency": "EUR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "GE-HAR12",
+    "description": "GE-HAR12 Wiring harness 12-pin 1.5 m",
+    "quantity": 2.0,
+    "unit_price": 33.87,
+    "amount": 67.74,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "GE-PSU24",
+    "description": "GE-PSU24 DIN-rail power supply 24 V5 A",
+    "quantity": 5.0,
+    "unit_price": 79.04,
+    "amount": 395.2,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "GE-SNT3",
+    "description": "GE-SNT3 Temperature sensor T3 (PT100)",
+    "quantity": 5.0,
+    "unit_price": 57.9,
+    "amount": 289.5,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "GE-PCB7A",
+    "description": "GE-PCB7A Controller PCB assembly rev 7A",
+    "quantity": 20.0,
+    "unit_price": 230.21,
+    "amount": 4604.2,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 5356.64,
+  "tax_rate": 0.0,
+  "tax_amount": 0.0,
+  "tax_breakdown": [],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 5356.64,
+  "amount_in_words": null,
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Garonne Electronics SAS",
+   "account_number": "FR7986057945360651354004485",
+   "ifsc": null,
+   "swift": "SOGEFRPPXXX",
+   "bank_name": "Societe Generale"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 0.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "ext_read": {
+  "document_type": "invoice",
+  "vendor_name": "Garonne Electronics SAS",
+  "vendor_tax_id": "FR75319423911",
+  "vendor_address": "124 Hafenstrasse, Nantes",
+  "invoice_number": "GE1144",
+  "invoice_date": null,
+  "due_date": null,
+  "payment_terms": "Net 30",
+  "po_number": "PO-70166",
+  "currency": "EUR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "GE-HAR12",
+    "description": "GE-HAR12 Wiring harness 12-pin 1.5 m",
+    "quantity": 2.0,
+    "unit_price": 33.87,
+    "amount": 67.74,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "GE-PSU24",
+    "description": "GE-PSU24 DIN-rail power supply 24 V5 A",
+    "quantity": 5.0,
+    "unit_price": 79.04,
+    "amount": 395.2,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "GE-SNT3",
+    "description": "GE-SNT3 Temperature sensor T3 (PT100)",
+    "quantity": 5.0,
+    "unit_price": 57.9,
+    "amount": 289.5,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "GE-PCB7A",
+    "description": "GE-PCB7A Controller PCB assembly rev 7A",
+    "quantity": 20.0,
+    "unit_price": 230.21,
+    "amount": 4604.2,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 5356.64,
+  "tax_rate": 0.0,
+  "tax_amount": 0.0,
+  "tax_breakdown": [],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 5356.64,
+  "amount_in_words": null,
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Garonne Electronics SAS",
+   "account_number": "FR7986057945360651354004485",
+   "ifsc": null,
+   "swift": "SOGEFRPPXXX",
+   "bank_name": "Societe Generale"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 0.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "fills": [],
+ "corrections": [],
+ "missing": [
+  {
+   "field": "invoice_date",
+   "why": "missing"
+  }
+ ],
+ "timings": {
+  "intake": 0.7,
+  "read": 8311.4,
+  "extract": 51238.6,
+  "verify": 8.0,
+  "match": 14.0,
+  "D0": 1.6,
+  "D1": 8.9,
+  "D2": 4.6,
+  "D3": 1.0,
+  "D4": 1.2,
+  "decide": 1.1,
+  "resolve": 8.9,
+  "total": 59661.6,
+  "complete": 59661.6
+ },
+ "cost_usd": 0.000889925,
+ "cached": false,
+ "readers": {
+  "ocr": {
+   "ok": true,
+   "model": "groq:openai/gpt-oss-20b",
+   "ms": 1459,
+   "cached": false,
+   "error": null,
+   "tried": [
+    {
+     "model": "groq:openai/gpt-oss-120b",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: groq:openai/gpt-oss-120b rate-limited until 23:22"
+    },
+    {
+     "model": "gemini:gemini-3.5-flash-lite",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: gemini:gemini-3.5-flash-lite rate-limited until 01:32"
+    },
+    {
+     "model": "gemini:gemini-3.1-flash-lite",
+     "ok": false,
+     "ms": 45020,
+     "cached": false,
+     "error": "InstructorRetryException: The read operation timed out"
+    },
+    {
+     "model": "groq:openai/gpt-oss-20b",
+     "ok": true,
+     "ms": 1459,
+     "cached": false,
+     "error": null
+    }
+   ],
+   "engine": "doctr"
+  },
+  "vision": {
+   "ok": true,
+   "model": "gemini:gemini-3.1-flash-lite",
+   "ms": 12504,
+   "cached": false,
+   "error": null,
+   "tried": [
+    {
+     "model": "gemini:gemini-3.5-flash",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: gemini:gemini-3.5-flash rate-limited until 23:23"
+    },
+    {
+     "model": "gemini:gemini-3.5-flash-lite",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: gemini:gemini-3.5-flash-lite rate-limited until 01:32"
+    },
+    {
+     "model": "gemini:gemini-3.1-flash-lite",
+     "ok": true,
+     "ms": 12504,
+     "cached": false,
+     "error": null
+    }
+   ],
+   "engine": null
+  }
+ },
+ "quality": {
+  "kind": "scan",
+  "rotation": 0,
+  "skew": 0.6,
+  "perspective": false,
+  "blur": 1077.1,
+  "usable": true,
+  "pages": 1,
+  "ocr_engine": "doctr",
+  "ocr_conf": 0.985
+ },
+ "vendor_id": "WX2",
+ "po_id": "PO-70166",
+ "po_source": "invoice",
+ "internal_ref": null,
+ "payable": 5356.64,
+ "children": null,
+ "audit": [
+  {
+   "event": "intake",
+   "data": "{\"filename\": \"t2-080-5b-blur-invoice_date.pdf\", \"sha256\": \"ae312461af8eca7f7ba2531df0cb2affc398a5560f3b42b27087c860b2fbcbe7\", \"sender\": \"accounts@garonneelectronicssas.fr\", \"bytes\": 668247}"
+  },
+  {
+   "event": "decision",
+   "data": "{\"decision\": \"HOLD\", \"reason\": \"Needs human review: D4.6 Cannot fill from trusted data: invoice_date (missing). Vendor request sent.\", \"failed\": [\"D4.6\"]}"
+  },
+  {
+   "event": "resolved",
+   "data": "{\"decision\": \"HOLD\", \"payments\": [], \"notifications\": [\"N-00001\"], \"tasks\": [\"T-00001\"]}"
+  }
+ ],
+ "notifications": [
+  {
+   "kind": "vendor_request",
+   "to_role": "vendor",
+   "to_email": "meowyadav2+vendor.wx2@gmail.com",
+   "subject": "Information needed for your invoice GE1144",
+   "status": "logged"
+  }
+ ],
+ "tasks": [
+  {
+   "type": "scan_review",
+   "title": "Review GE1144: Needs human review: D4.6 Cannot fill from trusted data: invoice date (missing). Vendor request sent.",
+   "assignee_role": "ap"
+  }
+ ],
+ "wall_s": 59.67
+}

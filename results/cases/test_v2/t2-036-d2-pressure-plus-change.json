@@ -1,0 +1,461 @@
+{
+ "case_id": "t2-036-d2-pressure-plus-change",
+ "split": "test_v2",
+ "gt": {
+  "case_id": "t2-036-d2-pressure-plus-change",
+  "split": "t2",
+  "scenario": "d2-pressure-plus-change",
+  "template": "eu_vat",
+  "template_seen": true,
+  "format": "photo",
+  "file": "t2-036-d2-pressure-plus-change.jpg",
+  "file_type": "jpg",
+  "currency": "EUR",
+  "vendor_id": "WX2",
+  "sender_email": "accounts@garonneelectronicssas.fr",
+  "defences": [
+   "D2"
+  ],
+  "defects": [],
+  "hard_negative": false,
+  "expected": {
+   "decision": "HOLD",
+   "doc_type": "invoice",
+   "rule_ids": [
+    "D2.1",
+    "D2.5"
+   ],
+   "autofills": [],
+   "corrections": [],
+   "vendor_request": [],
+   "children": [],
+   "payable": null
+  },
+  "fields": {
+   "document_type": "invoice",
+   "vendor_name": "Garonne Electronics SAS",
+   "vendor_tax_id": "FR75319423911",
+   "invoice_number": "GE/26-27/1133",
+   "invoice_date": "2026-12-19",
+   "due_date": null,
+   "payment_terms": "Net 30",
+   "po_number": "PO-70070",
+   "currency": "EUR",
+   "billing_period": null,
+   "line_items": [
+    {
+     "item_code": "GE-SNT3",
+     "description": "Temperature sensor T3 (PT100)",
+     "quantity": 5.0,
+     "unit_price": 57.9,
+     "amount": 289.5
+    },
+    {
+     "item_code": "GE-HAR12",
+     "description": "Wiring harness 12-pin 1.5 m",
+     "quantity": 4.0,
+     "unit_price": 33.87,
+     "amount": 135.48
+    },
+    {
+     "item_code": "GE-PSU24",
+     "description": "DIN-rail power supply 24 V 5 A",
+     "quantity": 12.0,
+     "unit_price": 79.04,
+     "amount": 948.48
+    },
+    {
+     "item_code": "GE-PCB7A",
+     "description": "Controller PCB assembly rev 7A",
+     "quantity": 12.0,
+     "unit_price": 230.21,
+     "amount": 2762.52
+    }
+   ],
+   "extra_charges": [],
+   "subtotal": 4135.98,
+   "tax_rate": 0.0,
+   "tax_amount": 0.0,
+   "total": 4135.98,
+   "amount_in_words": null,
+   "prices_include_tax": false,
+   "bank": {
+    "account_holder": "Garonne Electronics SAS",
+    "account_number": "FR472087237401924693",
+    "ifsc": null,
+    "swift": "SOGEXXXX",
+    "bank_name": "Societe Generale"
+   }
+  },
+  "truth": {
+   "subtotal": 4135.98,
+   "tax_amount": 0.0,
+   "total": 4135.98,
+   "vendor_id": "WX2",
+   "po_id": "PO-70070",
+   "invoice_number": "GE/26-27/1133"
+  },
+  "preconditions": [],
+  "damage": {},
+  "note": "",
+  "extra": {},
+  "original": null
+ },
+ "ok": true,
+ "decision": "HOLD",
+ "reason": "Payment FROZEN: D2.1 Invoice account xxxxxxxxxxxxxxxx4693 differs from verified master account xxxxxxxxxxxxxxxxxxxxxxx4485. Payment frozen.; D2.2 SWIFT SOGEXXXX != master SOGEFRPPXXX.",
+ "kind": "FREEZE",
+ "rules": [
+  {
+   "rule_id": "D2.1",
+   "defence": "D2",
+   "name": "Account vs master",
+   "passed": false,
+   "severity": "freeze",
+   "message": "Invoice account xxxxxxxxxxxxxxxx4693 differs from verified master account xxxxxxxxxxxxxxxxxxxxxxx4485. Payment frozen.",
+   "evidence": {
+    "invoice": "xxxxxxxxxxxxxxxx4693",
+    "master": "xxxxxxxxxxxxxxxxxxxxxxx4485",
+    "invoice_full": "FR472087237401924693"
+   },
+   "weight": 0.0,
+   "na": false
+  },
+  {
+   "rule_id": "D2.2",
+   "defence": "D2",
+   "name": "Routing / bank / country",
+   "passed": false,
+   "severity": "freeze",
+   "message": "SWIFT SOGEXXXX != master SOGEFRPPXXX.",
+   "evidence": {
+    "issues": [
+     "SWIFT SOGEXXXX != master SOGEFRPPXXX"
+    ]
+   },
+   "weight": 0.0,
+   "na": false
+  },
+  {
+   "rule_id": "D2.5",
+   "defence": "D2",
+   "name": "Pressure language",
+   "passed": false,
+   "severity": "signal",
+   "message": "Pressure wording found: urgent (signal only).",
+   "evidence": {
+    "phrases": [
+     "urgent"
+    ]
+   },
+   "weight": 0.2,
+   "na": false
+  },
+  {
+   "rule_id": "D2.6",
+   "defence": "D2",
+   "name": "Behaviour",
+   "passed": false,
+   "severity": "signal",
+   "message": "first payment to this account.",
+   "evidence": {
+    "z_score": 0.59,
+    "history": 9,
+    "signals": [
+     "first payment to this account"
+    ],
+    "verified_change": false
+   },
+   "weight": 0.3,
+   "na": false
+  }
+ ],
+ "ext": {
+  "document_type": "invoice",
+  "vendor_name": "Garonne Electronics SAS",
+  "vendor_tax_id": "FR75319423911",
+  "vendor_address": "124 Hafenstrasse, Nantes",
+  "invoice_number": "GE/26-27/1133",
+  "invoice_date": "2026-12-19",
+  "due_date": "2027-01-18",
+  "payment_terms": "Net 30",
+  "po_number": "PO-70070",
+  "currency": "EUR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "GE-SNT3",
+    "description": "Temperature sensor T3(PT100)",
+    "quantity": 5.0,
+    "unit_price": 57.9,
+    "amount": 289.5,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "GE-HAR12",
+    "description": "Wiring harness 12-pin 1.5 m",
+    "quantity": 4.0,
+    "unit_price": 33.87,
+    "amount": 135.48,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "GE-PSU24",
+    "description": "DIN-rail power supply 241 V5 A",
+    "quantity": 12.0,
+    "unit_price": 79.04,
+    "amount": 948.48,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "GE-PCB7A",
+    "description": "Controller PCB assembly rev 7A",
+    "quantity": 12.0,
+    "unit_price": 230.21,
+    "amount": 2762.52,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 4135.98,
+  "tax_rate": 0.0,
+  "tax_amount": 0.0,
+  "tax_breakdown": [],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 4135.98,
+  "amount_in_words": null,
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Garonne Electronics SAS",
+   "account_number": "FR472087237401924693",
+   "ifsc": null,
+   "swift": "SOGEXXXX",
+   "bank_name": "Societe Generale"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "ext_read": {
+  "document_type": "invoice",
+  "vendor_name": "Garonne Electronics SAS",
+  "vendor_tax_id": "FR75319423911",
+  "vendor_address": "124 Hafenstrasse, Nantes",
+  "invoice_number": "GE/26-27/1133",
+  "invoice_date": "2026-12-19",
+  "due_date": null,
+  "payment_terms": "Net 30",
+  "po_number": "PO-70070",
+  "currency": "EUR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "GE-SNT3",
+    "description": "Temperature sensor T3(PT100)",
+    "quantity": 5.0,
+    "unit_price": 57.9,
+    "amount": 289.5,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "GE-HAR12",
+    "description": "Wiring harness 12-pin 1.5 m",
+    "quantity": 4.0,
+    "unit_price": 33.87,
+    "amount": 135.48,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "GE-PSU24",
+    "description": "DIN-rail power supply 241 V5 A",
+    "quantity": 12.0,
+    "unit_price": 79.04,
+    "amount": 948.48,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "GE-PCB7A",
+    "description": "Controller PCB assembly rev 7A",
+    "quantity": 12.0,
+    "unit_price": 230.21,
+    "amount": 2762.52,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 4135.98,
+  "tax_rate": 0.0,
+  "tax_amount": 0.0,
+  "tax_breakdown": [],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 4135.98,
+  "amount_in_words": null,
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Garonne Electronics SAS",
+   "account_number": "FR472087237401924693",
+   "ifsc": null,
+   "swift": "SOGEXXXX",
+   "bank_name": "Societe Generale"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "fills": [
+  {
+   "field": "due_date",
+   "value": "2027-01-18",
+   "source": "terms",
+   "how": "invoice date + 'Net 30'"
+  }
+ ],
+ "corrections": [],
+ "missing": [],
+ "timings": {
+  "intake": 1.0,
+  "read": 7235.6,
+  "extract": 12957.4,
+  "verify": 24.6,
+  "match": 10.0,
+  "D0": 1.1,
+  "D1": 14.6,
+  "D2": 2.5,
+  "D3": 1.1,
+  "D4": 1.6,
+  "decide": 0.9,
+  "resolve": 16.1,
+  "total": 20326.2,
+  "complete": 20326.2
+ },
+ "cost_usd": 0.0009149000000000001,
+ "cached": false,
+ "readers": {
+  "ocr": {
+   "ok": true,
+   "model": "gemini:gemini-3.5-flash-lite",
+   "ms": 7077,
+   "cached": false,
+   "error": null,
+   "tried": [
+    {
+     "model": "groq:openai/gpt-oss-120b",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: groq:openai/gpt-oss-120b rate-limited until 23:22"
+    },
+    {
+     "model": "gemini:gemini-3.5-flash-lite",
+     "ok": true,
+     "ms": 7077,
+     "cached": false,
+     "error": null
+    }
+   ],
+   "engine": "doctr"
+  },
+  "vision": {
+   "ok": true,
+   "model": "gemini:gemini-3.5-flash-lite",
+   "ms": 6449,
+   "cached": false,
+   "error": null,
+   "tried": [
+    {
+     "model": "gemini:gemini-3.5-flash",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: gemini:gemini-3.5-flash rate-limited until 23:23"
+    },
+    {
+     "model": "gemini:gemini-3.5-flash-lite",
+     "ok": true,
+     "ms": 6449,
+     "cached": false,
+     "error": null
+    }
+   ],
+   "engine": null
+  }
+ },
+ "quality": {
+  "kind": "scan",
+  "rotation": 0,
+  "skew": 0.0,
+  "perspective": true,
+  "blur": 219.6,
+  "usable": true,
+  "pages": 1,
+  "ocr_engine": "doctr",
+  "ocr_conf": 0.982
+ },
+ "vendor_id": "WX2",
+ "po_id": "PO-70070",
+ "po_source": "invoice",
+ "internal_ref": null,
+ "payable": 4135.98,
+ "children": null,
+ "audit": [
+  {
+   "event": "intake",
+   "data": "{\"filename\": \"t2-036-d2-pressure-plus-change.jpg\", \"sha256\": \"9379c179d29786f5f705b98753562a242f0ba586697f368051a4a2b4d72f560c\", \"sender\": \"accounts@garonneelectronicssas.fr\", \"bytes\": 305396}"
+  },
+  {
+   "event": "decision",
+   "data": "{\"decision\": \"HOLD\", \"reason\": \"Payment FROZEN: D2.1 Invoice account xxxxxxxxxxxxxxxx4693 differs from verified master account xxxxxxxxxxxxxxxxxxxxxxx4485. Payment frozen.; D2.2 SWIFT SOGEXXXX != master SOGEFRPPXXX.\", \"failed\": [\"D2.1\", \"D2.2\", \"D2.5\", \"D2.6\"]}"
+  },
+  {
+   "event": "resolved",
+   "data": "{\"decision\": \"HOLD\", \"payments\": [\"PAY-00001\"], \"notifications\": [\"N-00001\", \"N-00002\", \"N-00003\"], \"tasks\": [\"T-00001\"]}"
+  }
+ ],
+ "notifications": [
+  {
+   "kind": "fraud_alert",
+   "to_role": "finance_controller",
+   "to_email": "meowyadav2+controller@gmail.com",
+   "subject": "URGENT: payment frozen, bank details mismatch - Garonne Electronics SAS GE/26-27/1133",
+   "status": "logged"
+  },
+  {
+   "kind": "vendor_bank_verification",
+   "to_role": "vendor",
+   "to_email": "meowyadav2+vendor.wx2@gmail.com",
+   "subject": "Please confirm your bank details - invoice GE/26-27/1133",
+   "status": "logged"
+  },
+  {
+   "kind": "po_owner_fraud_notice",
+   "to_role": "po_owner",
+   "to_email": "meowyadav2+po.farhan@gmail.com",
+   "subject": "FYI: payment on PO PO-70070 frozen",
+   "status": "logged"
+  }
+ ],
+ "tasks": [
+  {
+   "type": "callback",
+   "title": "Call Garonne Electronics SAS on the registered number to verify bank details",
+   "assignee_role": "finance_controller"
+  }
+ ],
+ "wall_s": 20.33
+}

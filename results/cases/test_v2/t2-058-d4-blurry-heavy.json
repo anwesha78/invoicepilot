@@ -1,0 +1,566 @@
+{
+ "case_id": "t2-058-d4-blurry-heavy",
+ "split": "test_v2",
+ "gt": {
+  "case_id": "t2-058-d4-blurry-heavy",
+  "split": "t2",
+  "scenario": "d4-blurry-heavy",
+  "template": "gst_einvoice",
+  "template_seen": true,
+  "format": "blur_heavy",
+  "file": "t2-058-d4-blurry-heavy.jpg",
+  "file_type": "jpg",
+  "currency": "INR",
+  "vendor_id": "W06",
+  "sender_email": "accounts@agastyafastenerstrader.co.in",
+  "defences": [
+   "D4"
+  ],
+  "defects": [],
+  "hard_negative": false,
+  "expected": {
+   "decision": "HOLD",
+   "doc_type": "invoice",
+   "rule_ids": [
+    "D4.1",
+    "D4.3"
+   ],
+   "autofills": [],
+   "corrections": [],
+   "vendor_request": [],
+   "children": [],
+   "payable": null
+  },
+  "fields": {
+   "document_type": "invoice",
+   "vendor_name": "Agastya Fasteners Traders",
+   "vendor_tax_id": "33AQRCS5635K1ZX",
+   "invoice_number": "1706",
+   "invoice_date": "2026-12-19",
+   "due_date": null,
+   "payment_terms": "Net 15",
+   "po_number": "PO-70122",
+   "currency": "INR",
+   "billing_period": null,
+   "line_items": [
+    {
+     "item_code": "AFT-AN10",
+     "description": "Anchor fastener 10 mm (pack of 50)",
+     "quantity": 25.0,
+     "unit_price": 2101,
+     "amount": 52525.0
+    },
+    {
+     "item_code": "AFT-TR10",
+     "description": "Threaded rod M10 x 1 m",
+     "quantity": 120.0,
+     "unit_price": 210,
+     "amount": 25200.0
+    }
+   ],
+   "extra_charges": [],
+   "subtotal": 77725.0,
+   "tax_rate": 12.0,
+   "tax_amount": 9327.0,
+   "total": 87052.0,
+   "amount_in_words": "Rupees Eighty-Seven Thousand Fifty-Two Only",
+   "prices_include_tax": false,
+   "bank": {
+    "account_holder": "Agastya Fasteners Traders",
+    "account_number": "15890265196429",
+    "ifsc": "SBIN0941000",
+    "swift": "SBININBB",
+    "bank_name": "State Bank of India"
+   }
+  },
+  "truth": {
+   "subtotal": 77725.0,
+   "tax_amount": 9327.0,
+   "total": 87052.0,
+   "vendor_id": "W06",
+   "po_id": "PO-70122",
+   "invoice_number": "1706"
+  },
+  "preconditions": [],
+  "damage": {},
+  "note": "",
+  "extra": {},
+  "original": null
+ },
+ "ok": true,
+ "decision": "HOLD",
+ "reason": "Needs human review: D0.2 Classified as not an invoice, but the page could not be read reliably (D4.1, D4.4); a person checks whether it is an invoice.; D4.1 Image too degraded to read reliably (sharpness 3).; D4.3 6 value(s) not found on the page: line_items.0.quantity, line_items.0.unit_price, line_items.0.amount, line_items.1.quantity, line_items.1.unit_price, line_items.1.amount.; D4.4 Readers disagree on vendor_name, invoice_number, invoice_date, po_number, bank.account_number; cannot pick a value safely.",
+ "kind": "HUMAN_REVIEW",
+ "rules": [
+  {
+   "rule_id": "D0.2",
+   "defence": "D0",
+   "name": "Document type",
+   "passed": false,
+   "severity": "hold",
+   "message": "Classified as not an invoice, but the page could not be read reliably (D4.1, D4.4); a person checks whether it is an invoice.",
+   "evidence": {
+    "llm": "other",
+    "title": null,
+    "unreliable_read": [
+     "D4.1",
+     "D4.4"
+    ]
+   },
+   "weight": 0.0,
+   "na": false
+  },
+  {
+   "rule_id": "D2.6",
+   "defence": "D2",
+   "name": "Behaviour",
+   "passed": false,
+   "severity": "signal",
+   "message": "amount z-score 14.4 vs vendor history.",
+   "evidence": {
+    "z_score": 14.36,
+    "history": 8,
+    "signals": [
+     "amount z-score 14.4 vs vendor history"
+    ],
+    "verified_change": false
+   },
+   "weight": 0.15,
+   "na": false
+  },
+  {
+   "rule_id": "D4.1",
+   "defence": "D4",
+   "name": "Image quality",
+   "passed": false,
+   "severity": "hold",
+   "message": "Image too degraded to read reliably (sharpness 3).",
+   "evidence": {
+    "kind": "scan",
+    "rotation": 0,
+    "skew": 0.0,
+    "perspective": false,
+    "blur": 2.8,
+    "usable": false,
+    "pages": 1,
+    "ocr_engine": "doctr",
+    "ocr_conf": 0.79
+   },
+   "weight": 0.0,
+   "na": false
+  },
+  {
+   "rule_id": "D4.3",
+   "defence": "D4",
+   "name": "Grounding",
+   "passed": false,
+   "severity": "hold",
+   "message": "6 value(s) not found on the page: line_items.0.quantity, line_items.0.unit_price, line_items.0.amount, line_items.1.quantity, line_items.1.unit_price, line_items.1.amount.",
+   "evidence": {
+    "ungrounded": [
+     "line_items.0.quantity",
+     "line_items.0.unit_price",
+     "line_items.0.amount",
+     "line_items.1.quantity",
+     "line_items.1.unit_price",
+     "line_items.1.amount"
+    ]
+   },
+   "weight": 0.0,
+   "na": false
+  },
+  {
+   "rule_id": "D4.4",
+   "defence": "D4",
+   "name": "Reader agreement",
+   "passed": false,
+   "severity": "hold",
+   "message": "Readers disagree on vendor_name, invoice_number, invoice_date, po_number, bank.account_number; cannot pick a value safely.",
+   "evidence": {
+    "disagree": [
+     "vendor_name",
+     "invoice_number",
+     "invoice_date",
+     "po_number",
+     "bank.account_number"
+    ],
+    "alternatives": {
+     "vendor_name": "Agastya Fasteners Traders",
+     "invoice_number": "101100008",
+     "invoice_date": "2023-11-10",
+     "po_number": "PO-10-23",
+     "bank.account_number": "1000000118433"
+    }
+   },
+   "weight": 0.0,
+   "na": false
+  },
+  {
+   "rule_id": "D4.6",
+   "defence": "D4",
+   "name": "Fill / correct",
+   "passed": false,
+   "severity": "hold",
+   "message": "Cannot fill from trusted data: invoice_date (missing). Vendor request sent.",
+   "evidence": {
+    "missing": [
+     {
+      "field": "invoice_date",
+      "why": "missing"
+     }
+    ],
+    "fills": [
+     {
+      "field": "vendor_tax_id",
+      "value": "33AQRCS5635K1ZX",
+      "source": "vendor_master",
+      "how": "vendor master record"
+     },
+     {
+      "field": "vendor_name",
+      "value": "Agastya Fasteners Traders",
+      "source": "vendor_master",
+      "how": "identified by sender_domain"
+     },
+     {
+      "field": "bank.account_number",
+      "value": "15890265196429",
+      "source": "vendor_master",
+      "how": "no bank details printed; verified master account"
+     },
+     {
+      "field": "currency",
+      "value": "INR",
+      "source": "vendor_master",
+      "how": "PO / vendor currency"
+     }
+    ],
+    "corrections": []
+   },
+   "weight": 0.0,
+   "na": false
+  },
+  {
+   "rule_id": "D4.7",
+   "defence": "D4",
+   "name": "PO",
+   "passed": false,
+   "severity": "hold",
+   "message": "No PO printed and no unique match: candidates PO-70122 (0.72), PO-70092 (0.40), PO-70223 (0.19).",
+   "evidence": {
+    "candidates": [
+     {
+      "po_id": "PO-70122",
+      "score": 0.719,
+      "items": 0.6,
+      "amount": 0.9,
+      "date": 0.3,
+      "balance_ok": true,
+      "remaining": 77725.0,
+      "exact": false,
+      "fit": null
+     },
+     {
+      "po_id": "PO-70092",
+      "score": 0.4,
+      "items": 0.3,
+      "amount": 0.78,
+      "date": 0.3,
+      "balance_ok": false,
+      "remaining": 85705.0,
+      "exact": false,
+      "fit": null
+     },
+     {
+      "po_id": "PO-70223",
+      "score": 0.193,
+      "items": 0.0,
+      "amount": 0.54,
+      "date": 0.3,
+      "balance_ok": false,
+      "remaining": 102800.0,
+      "exact": false,
+      "fit": null
+     }
+    ],
+    "chosen": null,
+    "unique": false,
+    "gap": 0.319
+   },
+   "weight": 0.0,
+   "na": false
+  }
+ ],
+ "ext": {
+  "document_type": "other",
+  "vendor_name": "Agastya Fasteners Traders",
+  "vendor_tax_id": "33AQRCS5635K1ZX",
+  "vendor_address": null,
+  "invoice_number": null,
+  "invoice_date": null,
+  "due_date": null,
+  "payment_terms": null,
+  "po_number": null,
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "AFT-0013",
+    "description": "Anchor fastener 10 mm pack of 50",
+    "quantity": 20.0,
+    "unit_price": 2150.0,
+    "amount": 43000.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "AFT-1112",
+    "description": "Threaded rod M10 x 1 m",
+    "quantity": 100.0,
+    "unit_price": 275.0,
+    "amount": 27500.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 70500.0,
+  "tax_rate": null,
+  "tax_amount": 12690.0,
+  "tax_breakdown": [],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 83190.0,
+  "amount_in_words": null,
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Agastya Fasteners Traders",
+   "account_number": "15890265196429",
+   "ifsc": "SBIN0941000",
+   "swift": "SBININBB",
+   "bank_name": "State Bank of India"
+  },
+  "confidence": {
+   "vendor_name": 0.0,
+   "invoice_number": 0.0,
+   "invoice_date": 0.0,
+   "po_number": 0.0,
+   "line_items": 1.0,
+   "total": 0.0,
+   "bank": 0.0
+  }
+ },
+ "ext_read": {
+  "document_type": "other",
+  "vendor_name": null,
+  "vendor_tax_id": null,
+  "vendor_address": null,
+  "invoice_number": null,
+  "invoice_date": null,
+  "due_date": null,
+  "payment_terms": null,
+  "po_number": null,
+  "currency": null,
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "AFT-0013",
+    "description": "Anchor fastener 10 mm pack of 50",
+    "quantity": 20.0,
+    "unit_price": 2150.0,
+    "amount": 43000.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "AFT-1112",
+    "description": "Threaded rod M10 x 1 m",
+    "quantity": 100.0,
+    "unit_price": 275.0,
+    "amount": 27500.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 70500.0,
+  "tax_rate": null,
+  "tax_amount": 12690.0,
+  "tax_breakdown": [],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 83190.0,
+  "amount_in_words": null,
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": null,
+   "account_number": null,
+   "ifsc": null,
+   "swift": null,
+   "bank_name": null
+  },
+  "confidence": {
+   "vendor_name": 0.0,
+   "invoice_number": 0.0,
+   "invoice_date": 0.0,
+   "po_number": 0.0,
+   "line_items": 1.0,
+   "total": 0.0,
+   "bank": 0.0
+  }
+ },
+ "fills": [
+  {
+   "field": "vendor_tax_id",
+   "value": "33AQRCS5635K1ZX",
+   "source": "vendor_master",
+   "how": "vendor master record"
+  },
+  {
+   "field": "vendor_name",
+   "value": "Agastya Fasteners Traders",
+   "source": "vendor_master",
+   "how": "identified by sender_domain"
+  },
+  {
+   "field": "bank.account_number",
+   "value": "15890265196429",
+   "source": "vendor_master",
+   "how": "no bank details printed; verified master account"
+  },
+  {
+   "field": "currency",
+   "value": "INR",
+   "source": "vendor_master",
+   "how": "PO / vendor currency"
+  }
+ ],
+ "corrections": [],
+ "missing": [
+  {
+   "field": "invoice_date",
+   "why": "missing"
+  }
+ ],
+ "timings": {
+  "intake": 0.9,
+  "read": 6364.5,
+  "extract": 42405.9,
+  "verify": 71.4,
+  "match": 14.5,
+  "D0": 1.9,
+  "D1": 7.4,
+  "D2": 2.1,
+  "D3": 1.1,
+  "D4": 1.3,
+  "decide": 1.2,
+  "resolve": 27.8,
+  "total": 48973.1,
+  "complete": 48973.1
+ },
+ "cost_usd": 0.000651,
+ "cached": false,
+ "readers": {
+  "ocr": {
+   "ok": true,
+   "model": "gemini:gemini-3.5-flash-lite",
+   "ms": 4848,
+   "cached": false,
+   "error": null,
+   "tried": [
+    {
+     "model": "groq:openai/gpt-oss-120b",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: groq:openai/gpt-oss-120b rate-limited until 23:22"
+    },
+    {
+     "model": "gemini:gemini-3.5-flash-lite",
+     "ok": true,
+     "ms": 4848,
+     "cached": false,
+     "error": null
+    }
+   ],
+   "engine": "doctr"
+  },
+  "vision": {
+   "ok": true,
+   "model": "gemini:gemini-3.1-flash-lite",
+   "ms": 3388,
+   "cached": false,
+   "error": null,
+   "tried": [
+    {
+     "model": "gemini:gemini-3.5-flash",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: gemini:gemini-3.5-flash rate-limited until 23:23"
+    },
+    {
+     "model": "gemini:gemini-3.5-flash-lite",
+     "ok": false,
+     "ms": 2770,
+     "cached": false,
+     "error": "InstructorRetryException: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}"
+    },
+    {
+     "model": "gemini:gemini-3.1-flash-lite",
+     "ok": true,
+     "ms": 3388,
+     "cached": false,
+     "error": null
+    }
+   ],
+   "engine": null
+  }
+ },
+ "quality": {
+  "kind": "scan",
+  "rotation": 0,
+  "skew": 0.0,
+  "perspective": false,
+  "blur": 2.8,
+  "usable": false,
+  "pages": 1,
+  "ocr_engine": "doctr",
+  "ocr_conf": 0.79
+ },
+ "vendor_id": "W06",
+ "po_id": null,
+ "po_source": "none",
+ "internal_ref": null,
+ "payable": null,
+ "children": null,
+ "audit": [
+  {
+   "event": "intake",
+   "data": "{\"filename\": \"t2-058-d4-blurry-heavy.jpg\", \"sha256\": \"2bd9b64411cedf30db4c66e0dd6bbf4482f0565a5bf96d12af6ac9cca411a4df\", \"sender\": \"accounts@agastyafastenerstrader.co.in\", \"bytes\": 128933}"
+  },
+  {
+   "event": "decision",
+   "data": "{\"decision\": \"HOLD\", \"reason\": \"Needs human review: D0.2 Classified as not an invoice, but the page could not be read reliably (D4.1, D4.4); a person checks whether it is an invoice.; D4.1 Image too degraded to read reliably (sharpness 3).; D4.3 6 value(s) not found on the page: line_items.0.quantity, line_items.0.unit_price, line_items.0.amount, line_items.1.quantity, line_items.1.unit_price, line_items.1.amount.; D4.4 Readers disagree on vendor_name, invoice_number, invoice_date, po_number, bank.account_number; cannot pick a value safely.\", \"failed\": [\"D0.2\", \"D2.6\", \"D4.1\", \"D4.3\", \"D4.4\", \"D4.6\", \"D4.7\"]}"
+  },
+  {
+   "event": "resolved",
+   "data": "{\"decision\": \"HOLD\", \"payments\": [], \"notifications\": [\"N-00001\"], \"tasks\": [\"T-00001\"]}"
+  }
+ ],
+ "notifications": [
+  {
+   "kind": "vendor_request",
+   "to_role": "vendor",
+   "to_email": "meowyadav2+vendor.w06@gmail.com",
+   "subject": "Information needed for your invoice E-t2-058-d4-blurry-heavy",
+   "status": "logged"
+  }
+ ],
+ "tasks": [
+  {
+   "type": "scan_review",
+   "title": "Review E-t2-058-d4-blurry-heavy: Needs human review: D0.2 Classified as not an invoice, but the page could not be read reliably (D4.1, D4.4), a person checks whether it is an invoice, D4.1 Imag",
+   "assignee_role": "ap"
+  }
+ ],
+ "wall_s": 48.98
+}

@@ -1,0 +1,334 @@
+{
+ "case_id": "t2-065-d4-no-po-unique",
+ "split": "test_v2",
+ "gt": {
+  "case_id": "t2-065-d4-no-po-unique",
+  "split": "t2",
+  "scenario": "d4-no-po-unique",
+  "template": "freelancer",
+  "template_seen": false,
+  "format": "born_digital",
+  "file": "t2-065-d4-no-po-unique.pdf",
+  "file_type": "pdf",
+  "currency": "INR",
+  "vendor_id": "WF1",
+  "sender_email": "accounts@tanvideshpandedesignst.co.in",
+  "defences": [
+   "D4"
+  ],
+  "defects": [],
+  "hard_negative": false,
+  "expected": {
+   "decision": "APPROVED",
+   "doc_type": "invoice",
+   "rule_ids": [
+    "D4.7"
+   ],
+   "autofills": [
+    {
+     "field": "po_number",
+     "source": "po_finder",
+     "value": "PO-70135"
+    }
+   ],
+   "corrections": [],
+   "vendor_request": [],
+   "children": [],
+   "payable": null
+  },
+  "fields": {
+   "document_type": "invoice",
+   "vendor_name": "Tanvi Deshpande Design Studio",
+   "vendor_tax_id": "21TKJCU3903Y1ZI",
+   "invoice_number": "INV-01306",
+   "invoice_date": "2026-12-16",
+   "due_date": null,
+   "payment_terms": "Net 30",
+   "po_number": null,
+   "currency": "INR",
+   "billing_period": null,
+   "line_items": [
+    {
+     "item_code": "TDD-BKUP",
+     "description": "Managed backup per TB-month",
+     "quantity": 20.0,
+     "unit_price": 2481,
+     "amount": 49620.0
+    },
+    {
+     "item_code": "TDD-AMCM",
+     "description": "IT support AMC - monthly fee (50 seats)",
+     "quantity": 2.0,
+     "unit_price": 68471,
+     "amount": 136942.0
+    }
+   ],
+   "extra_charges": [],
+   "subtotal": 186562.0,
+   "tax_rate": 18.0,
+   "tax_amount": 33581.16,
+   "total": 220143.16,
+   "amount_in_words": null,
+   "prices_include_tax": false,
+   "bank": {
+    "account_holder": "Tanvi Deshpande Design Studio",
+    "account_number": "45246961892534",
+    "ifsc": "KKBK0145169",
+    "swift": "KKBKINBB",
+    "bank_name": "Kotak Mahindra Bank"
+   }
+  },
+  "truth": {
+   "subtotal": 186562.0,
+   "tax_amount": 33581.16,
+   "total": 220143.16,
+   "vendor_id": "WF1",
+   "po_id": "PO-70135",
+   "invoice_number": "INV-01306"
+  },
+  "preconditions": [],
+  "damage": {},
+  "note": "",
+  "extra": {},
+  "original": null
+ },
+ "ok": true,
+ "decision": "APPROVED",
+ "reason": "All checks passed: duplicates (D1), bank (D2), 3-way match (D3) and data quality (D4). Work completed automatically: D4.6, D4.7. Signals noted (not blocking): D2.6 amount z-score 3.4 vs vendor history.",
+ "kind": "STRAIGHT_THROUGH",
+ "rules": [
+  {
+   "rule_id": "D2.6",
+   "defence": "D2",
+   "name": "Behaviour",
+   "passed": false,
+   "severity": "signal",
+   "message": "amount z-score 3.4 vs vendor history.",
+   "evidence": {
+    "z_score": 3.42,
+    "history": 8,
+    "signals": [
+     "amount z-score 3.4 vs vendor history"
+    ],
+    "verified_change": false
+   },
+   "weight": 0.15,
+   "na": false
+  }
+ ],
+ "ext": {
+  "document_type": "invoice",
+  "vendor_name": "Tanvi Deshpande Design Studio",
+  "vendor_tax_id": "21TKJCU3903Y1ZI",
+  "vendor_address": "39, Bommasandra Industrial Area, Bhubaneswar 478716, Odisha",
+  "invoice_number": "INV-01306",
+  "invoice_date": "2026-12-16",
+  "due_date": "2027-01-15",
+  "payment_terms": "Net 30",
+  "po_number": null,
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": null,
+    "description": "Managed backup per TB-month",
+    "quantity": 20.0,
+    "unit_price": 2481.0,
+    "amount": 49620.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": null,
+    "description": "IT support AMC - monthly fee (50 seats)",
+    "quantity": 2.0,
+    "unit_price": 68471.0,
+    "amount": 136942.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 186562.0,
+  "tax_rate": 18.0,
+  "tax_amount": 33581.16,
+  "tax_breakdown": [
+   {
+    "rate": 18.0,
+    "taxable": 186562.0,
+    "tax": 33581.16
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 220143.16,
+  "amount_in_words": null,
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Tanvi Deshpande Design Studio",
+   "account_number": "45246961892534",
+   "ifsc": "KKBK0145169",
+   "swift": "KKBKINBB",
+   "bank_name": "Kotak Mahindra Bank"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "ext_read": {
+  "document_type": "invoice",
+  "vendor_name": "Tanvi Deshpande Design Studio",
+  "vendor_tax_id": "21TKJCU3903Y1ZI",
+  "vendor_address": "39, Bommasandra Industrial Area, Bhubaneswar 478716, Odisha",
+  "invoice_number": "INV-01306",
+  "invoice_date": "2026-12-16",
+  "due_date": null,
+  "payment_terms": "Net 30",
+  "po_number": null,
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": null,
+    "description": "Managed backup per TB-month",
+    "quantity": 20.0,
+    "unit_price": 2481.0,
+    "amount": 49620.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": null,
+    "description": "IT support AMC - monthly fee (50 seats)",
+    "quantity": 2.0,
+    "unit_price": 68471.0,
+    "amount": 136942.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 186562.0,
+  "tax_rate": 18.0,
+  "tax_amount": 33581.16,
+  "tax_breakdown": [
+   {
+    "rate": 18.0,
+    "taxable": 186562.0,
+    "tax": 33581.16
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 220143.16,
+  "amount_in_words": null,
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Tanvi Deshpande Design Studio",
+   "account_number": "45246961892534",
+   "ifsc": "KKBK0145169",
+   "swift": "KKBKINBB",
+   "bank_name": "Kotak Mahindra Bank"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "fills": [
+  {
+   "field": "due_date",
+   "value": "2027-01-15",
+   "source": "terms",
+   "how": "invoice date + 'Net 30'"
+  }
+ ],
+ "corrections": [],
+ "missing": [],
+ "timings": {
+  "intake": 1.0,
+  "read": 14.8,
+  "extract": 20202.5,
+  "verify": 28.0,
+  "match": 29.0,
+  "D0": 1.0,
+  "D1": 7.5,
+  "D2": 2.1,
+  "D3": 1.0,
+  "D4": 1.1,
+  "decide": 0.8,
+  "resolve": 12.3,
+  "total": 20349.3,
+  "complete": 20349.3
+ },
+ "cost_usd": 0.0003746,
+ "cached": false,
+ "readers": {
+  "text": {
+   "ok": true,
+   "model": "gemini:gemini-3.1-flash-lite",
+   "ms": 4340,
+   "cached": false,
+   "error": null,
+   "tried": [
+    {
+     "model": "groq:openai/gpt-oss-120b",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: groq:openai/gpt-oss-120b rate-limited until 23:22"
+    },
+    {
+     "model": "gemini:gemini-3.5-flash-lite",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: gemini:gemini-3.5-flash-lite rate-limited until 01:32"
+    },
+    {
+     "model": "gemini:gemini-3.1-flash-lite",
+     "ok": true,
+     "ms": 4340,
+     "cached": false,
+     "error": null
+    }
+   ],
+   "engine": null
+  }
+ },
+ "quality": {
+  "kind": "text"
+ },
+ "vendor_id": "WF1",
+ "po_id": "PO-70135",
+ "po_source": "inferred",
+ "internal_ref": null,
+ "payable": 220143.16,
+ "children": null,
+ "audit": [
+  {
+   "event": "intake",
+   "data": "{\"filename\": \"t2-065-d4-no-po-unique.pdf\", \"sha256\": \"3b4f386d664fdcd8ae4a4ab0fc84d1dee8e0f7a7504a7efdd034095e962ddb65\", \"sender\": \"accounts@tanvideshpandedesignst.co.in\", \"bytes\": 2872}"
+  },
+  {
+   "event": "decision",
+   "data": "{\"decision\": \"APPROVED\", \"reason\": \"All checks passed: duplicates (D1), bank (D2), 3-way match (D3) and data quality (D4). Work completed automatically: D4.6, D4.7. Signals noted (not blocking): D2.6 amount z-score 3.4 vs vendor history.\", \"failed\": [\"D2.6\"]}"
+  },
+  {
+   "event": "resolved",
+   "data": "{\"decision\": \"APPROVED\", \"payments\": [\"PAY-00001\"], \"notifications\": [], \"tasks\": []}"
+  }
+ ],
+ "notifications": [],
+ "tasks": [],
+ "wall_s": 20.35
+}

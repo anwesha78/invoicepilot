@@ -1,0 +1,382 @@
+{
+ "case_id": "t2-100-5e-invalid-gstin",
+ "split": "test_v2",
+ "gt": {
+  "case_id": "t2-100-5e-invalid-gstin",
+  "split": "t2",
+  "scenario": "5e-invalid-gstin",
+  "template": "corporate",
+  "template_seen": true,
+  "format": "png",
+  "file": "t2-100-5e-invalid-gstin.png",
+  "file_type": "png",
+  "currency": "INR",
+  "vendor_id": "W08",
+  "sender_email": "accounts@taptilabinstrumentstra.com",
+  "defences": [
+   "D2"
+  ],
+  "defects": [
+   "5e"
+  ],
+  "hard_negative": false,
+  "expected": {
+   "decision": "HOLD",
+   "doc_type": "invoice",
+   "rule_ids": [
+    "D0.5"
+   ],
+   "autofills": [],
+   "corrections": [],
+   "vendor_request": [
+    "vendor_tax_id"
+   ],
+   "children": [],
+   "payable": null
+  },
+  "fields": {
+   "document_type": "invoice",
+   "vendor_name": "Tapti Lab Instruments Traders",
+   "vendor_tax_id": "32THWCW8111U1Z0",
+   "invoice_number": "TLI1226",
+   "invoice_date": "2026-12-20",
+   "due_date": null,
+   "payment_terms": "Net 30",
+   "po_number": "PO-70216",
+   "currency": "INR",
+   "billing_period": null,
+   "line_items": [
+    {
+     "item_code": "TLI-PHM1",
+     "description": "Benchtop pH meter with probe",
+     "quantity": 25.0,
+     "unit_price": 17533,
+     "amount": 438325.0
+    },
+    {
+     "item_code": "TLI-BAL220",
+     "description": "Analytical balance 220 g / 0.1 mg",
+     "quantity": 3.0,
+     "unit_price": 111378,
+     "amount": 334134.0
+    },
+    {
+     "item_code": "TLI-BKR5",
+     "description": "Borosilicate beaker set (5 pcs)",
+     "quantity": 5.0,
+     "unit_price": 1529,
+     "amount": 7645.0
+    }
+   ],
+   "extra_charges": [],
+   "subtotal": 780104.0,
+   "tax_rate": 5.0,
+   "tax_amount": 39005.2,
+   "total": 819109.2,
+   "amount_in_words": "Rupees Eight Lakh Nineteen Thousand One Hundred Nine and Twenty Paise Only",
+   "prices_include_tax": false,
+   "bank": {
+    "account_holder": "Tapti Lab Instruments Traders",
+    "account_number": "94801971340158",
+    "ifsc": "ICIC0324677",
+    "swift": "ICICINBB",
+    "bank_name": "ICICI Bank"
+   }
+  },
+  "truth": {
+   "subtotal": 780104.0,
+   "tax_amount": 39005.2,
+   "total": 819109.2,
+   "vendor_id": "W08",
+   "po_id": "PO-70216",
+   "invoice_number": "TLI1226"
+  },
+  "preconditions": [],
+  "damage": {},
+  "note": "",
+  "extra": {},
+  "original": null
+ },
+ "ok": true,
+ "decision": "APPROVED",
+ "reason": "All checks passed: duplicates (D1), bank (D2), 3-way match (D3) and data quality (D4). Work completed automatically: D4.6.",
+ "kind": "STRAIGHT_THROUGH",
+ "rules": [],
+ "ext": {
+  "document_type": "invoice",
+  "vendor_name": "Tapti Lab Instruments Traders",
+  "vendor_tax_id": "32THWCW8111U1ZD",
+  "vendor_address": "178, MIDC Phase Il, Kochi 517652, Kerala",
+  "invoice_number": "TLI1226",
+  "invoice_date": "2026-12-20",
+  "due_date": "2027-01-19",
+  "payment_terms": "Net 30",
+  "po_number": "PO-70216",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "TLI-PHM1",
+    "description": "Benchtop pH meter with probe",
+    "quantity": 25.0,
+    "unit_price": 17533.0,
+    "amount": 438325.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "TLI-BAL220",
+    "description": "Analytical balance 220 g/ 0.1 mg",
+    "quantity": 3.0,
+    "unit_price": 111378.0,
+    "amount": 334134.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "TLI-BKR5",
+    "description": "Borosilicate beaker set (5 pcs)",
+    "quantity": 5.0,
+    "unit_price": 1529.0,
+    "amount": 7645.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 780104.0,
+  "tax_rate": 5.0,
+  "tax_amount": 39005.2,
+  "tax_breakdown": [
+   {
+    "rate": 5.0,
+    "taxable": 780104.0,
+    "tax": 39005.2
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 819109.2,
+  "amount_in_words": "Rupees Eight Lakh Nineteen Thousand One Hundred Nine and Twenty Paise Only",
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Tapti Lab Instruments Traders",
+   "account_number": "94801971340158",
+   "ifsc": "ICIC0324677",
+   "swift": "ICICINBB",
+   "bank_name": "ICICI Bank"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "ext_read": {
+  "document_type": "invoice",
+  "vendor_name": "Tapti Lab Instruments Traders",
+  "vendor_tax_id": "32THWCW8111U1ZO",
+  "vendor_address": "178, MIDC Phase Il, Kochi 517652, Kerala",
+  "invoice_number": "TLI1226",
+  "invoice_date": "2026-12-20",
+  "due_date": null,
+  "payment_terms": "Net 30",
+  "po_number": "PO-70216",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "TLI-PHM1",
+    "description": "Benchtop pH meter with probe",
+    "quantity": 25.0,
+    "unit_price": 17533.0,
+    "amount": 438325.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "TLI-BAL220",
+    "description": "Analytical balance 220 g/ 0.1 mg",
+    "quantity": 3.0,
+    "unit_price": 111378.0,
+    "amount": 334134.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "TLI-BKR5",
+    "description": "Borosilicate beaker set (5 pcs)",
+    "quantity": 5.0,
+    "unit_price": 1529.0,
+    "amount": 7645.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 780104.0,
+  "tax_rate": 5.0,
+  "tax_amount": 39005.2,
+  "tax_breakdown": [
+   {
+    "rate": 5.0,
+    "taxable": 780104.0,
+    "tax": 39005.2
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 819109.2,
+  "amount_in_words": "Rupees Eight Lakh Nineteen Thousand One Hundred Nine and Twenty Paise Only",
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Tapti Lab Instruments Traders",
+   "account_number": "94801971340158",
+   "ifsc": "ICIC0324677",
+   "swift": "ICICINBB",
+   "bank_name": "ICICI Bank"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "fills": [
+  {
+   "field": "due_date",
+   "value": "2027-01-19",
+   "source": "terms",
+   "how": "invoice date + 'Net 30'"
+  }
+ ],
+ "corrections": [
+  {
+   "field": "vendor_tax_id",
+   "from": "32THWCW8111U1ZO",
+   "to": "32THWCW8111U1ZD",
+   "why": "look-alike; unique candidate with valid check character, matches vendor master"
+  }
+ ],
+ "missing": [],
+ "timings": {
+  "intake": 0.9,
+  "read": 7392.4,
+  "extract": 16225.7,
+  "verify": 27.2,
+  "match": 8.4,
+  "D0": 1.0,
+  "D1": 5.8,
+  "D2": 2.3,
+  "D3": 1.0,
+  "D4": 1.0,
+  "decide": 0.9,
+  "resolve": 13.5,
+  "total": 23761.0,
+  "complete": 23761.0
+ },
+ "cost_usd": 0.0008672,
+ "cached": false,
+ "readers": {
+  "ocr": {
+   "ok": true,
+   "model": "gemini:gemini-3.1-flash-lite",
+   "ms": 8180,
+   "cached": false,
+   "error": null,
+   "tried": [
+    {
+     "model": "groq:openai/gpt-oss-120b",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: groq:openai/gpt-oss-120b rate-limited until 23:22"
+    },
+    {
+     "model": "gemini:gemini-3.5-flash-lite",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: gemini:gemini-3.5-flash-lite rate-limited until 01:32"
+    },
+    {
+     "model": "gemini:gemini-3.1-flash-lite",
+     "ok": true,
+     "ms": 8180,
+     "cached": false,
+     "error": null
+    }
+   ],
+   "engine": "doctr"
+  },
+  "vision": {
+   "ok": true,
+   "model": "gemini:gemini-3.1-flash-lite",
+   "ms": 3201,
+   "cached": false,
+   "error": null,
+   "tried": [
+    {
+     "model": "gemini:gemini-3.5-flash",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: gemini:gemini-3.5-flash rate-limited until 23:23"
+    },
+    {
+     "model": "gemini:gemini-3.5-flash-lite",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: gemini:gemini-3.5-flash-lite rate-limited until 01:32"
+    },
+    {
+     "model": "gemini:gemini-3.1-flash-lite",
+     "ok": true,
+     "ms": 3201,
+     "cached": false,
+     "error": null
+    }
+   ],
+   "engine": null
+  }
+ },
+ "quality": {
+  "kind": "scan",
+  "rotation": 0,
+  "skew": 0.2,
+  "perspective": false,
+  "blur": 596.2,
+  "usable": true,
+  "pages": 1,
+  "ocr_engine": "doctr",
+  "ocr_conf": 0.993
+ },
+ "vendor_id": "W08",
+ "po_id": "PO-70216",
+ "po_source": "invoice",
+ "internal_ref": null,
+ "payable": 819109.2,
+ "children": null,
+ "audit": [
+  {
+   "event": "intake",
+   "data": "{\"filename\": \"t2-100-5e-invalid-gstin.png\", \"sha256\": \"6da6b39defc626f26f3869626447306d4448bd95ac7bdc3e7686d31eae6db01a\", \"sender\": \"accounts@taptilabinstrumentstra.com\", \"bytes\": 5499513}"
+  },
+  {
+   "event": "decision",
+   "data": "{\"decision\": \"APPROVED\", \"reason\": \"All checks passed: duplicates (D1), bank (D2), 3-way match (D3) and data quality (D4). Work completed automatically: D4.6.\", \"failed\": []}"
+  },
+  {
+   "event": "resolved",
+   "data": "{\"decision\": \"APPROVED\", \"payments\": [\"PAY-00001\"], \"notifications\": [], \"tasks\": []}"
+  }
+ ],
+ "notifications": [],
+ "tasks": [],
+ "wall_s": 23.76
+}

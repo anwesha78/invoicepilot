@@ -1,0 +1,374 @@
+{
+ "case_id": "t2-120-5b-handwritten_note-page",
+ "split": "test_v2",
+ "gt": {
+  "case_id": "t2-120-5b-handwritten_note-page",
+  "split": "t2",
+  "scenario": "5b-handwritten_note-page",
+  "template": "eu_vat",
+  "template_seen": true,
+  "format": "scan300",
+  "file": "t2-120-5b-handwritten_note-page.pdf",
+  "file_type": "pdf",
+  "currency": "EUR",
+  "vendor_id": "WX2",
+  "sender_email": "accounts@garonneelectronicssas.fr",
+  "defences": [
+   "D4"
+  ],
+  "defects": [
+   "5b"
+  ],
+  "hard_negative": false,
+  "expected": {
+   "decision": "APPROVED",
+   "doc_type": "invoice",
+   "rule_ids": [],
+   "autofills": [],
+   "corrections": [],
+   "vendor_request": [],
+   "children": [],
+   "payable": null
+  },
+  "fields": {
+   "document_type": "invoice",
+   "vendor_name": "Garonne Electronics SAS",
+   "vendor_tax_id": "FR75319423911",
+   "invoice_number": "INV-01147",
+   "invoice_date": "2026-12-16",
+   "due_date": null,
+   "payment_terms": "Net 30",
+   "po_number": "PO-70265",
+   "currency": "EUR",
+   "billing_period": null,
+   "line_items": [
+    {
+     "item_code": "GE-PCB7A",
+     "description": "Controller PCB assembly rev 7A",
+     "quantity": 10.0,
+     "unit_price": 230.21,
+     "amount": 2302.1
+    },
+    {
+     "item_code": "GE-SNT3",
+     "description": "Temperature sensor T3 (PT100)",
+     "quantity": 12.0,
+     "unit_price": 57.9,
+     "amount": 694.8
+    },
+    {
+     "item_code": "GE-HAR12",
+     "description": "Wiring harness 12-pin 1.5 m",
+     "quantity": 20.0,
+     "unit_price": 33.87,
+     "amount": 677.4
+    }
+   ],
+   "extra_charges": [],
+   "subtotal": 3674.3,
+   "tax_rate": 0.0,
+   "tax_amount": 0.0,
+   "total": 3674.3,
+   "amount_in_words": null,
+   "prices_include_tax": false,
+   "bank": {
+    "account_holder": "Garonne Electronics SAS",
+    "account_number": "FR7986057945360651354004485",
+    "ifsc": null,
+    "swift": "SOGEFRPPXXX",
+    "bank_name": "Societe Generale"
+   }
+  },
+  "truth": {
+   "subtotal": 3674.3,
+   "tax_amount": 0.0,
+   "total": 3674.3,
+   "vendor_id": "WX2",
+   "po_id": "PO-70265",
+   "invoice_number": "INV-01147"
+  },
+  "preconditions": [],
+  "damage": {
+   "kind": "handwritten_note",
+   "field": null
+  },
+  "note": "",
+  "extra": {},
+  "original": null
+ },
+ "ok": true,
+ "decision": "APPROVED",
+ "reason": "All checks passed: duplicates (D1), bank (D2), 3-way match (D3) and data quality (D4). Work completed automatically: D4.1, D4.6.",
+ "kind": "STRAIGHT_THROUGH",
+ "rules": [],
+ "ext": {
+  "document_type": "invoice",
+  "vendor_name": "Garonne Electronics SAS",
+  "vendor_tax_id": "FR75319423911",
+  "vendor_address": "124 Hafenstrasse, Nantes",
+  "invoice_number": "INV-01147",
+  "invoice_date": "2026-12-16",
+  "due_date": "2027-01-15",
+  "payment_terms": "Net 30",
+  "po_number": "PO-70265",
+  "currency": "EUR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "GE-PCB7A",
+    "description": "Controller PCB assembly rev 7A",
+    "quantity": 10.0,
+    "unit_price": 230.21,
+    "amount": 2302.1,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "GE-SNT3",
+    "description": "Temperature: sensor T3 (PT100)",
+    "quantity": 12.0,
+    "unit_price": 57.9,
+    "amount": 694.8,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "GE-HAR12",
+    "description": "Wiring harness 12-pin 1.5 m",
+    "quantity": 20.0,
+    "unit_price": 33.87,
+    "amount": 677.4,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 3674.3,
+  "tax_rate": 0.0,
+  "tax_amount": 0.0,
+  "tax_breakdown": [
+   {
+    "rate": 0.0,
+    "taxable": 3674.3,
+    "tax": 0.0
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 3674.3,
+  "amount_in_words": null,
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Garonne Electronics SAS",
+   "account_number": "FR7986057945360651354004485",
+   "ifsc": null,
+   "swift": "SOGEFRPPXXX",
+   "bank_name": "Societe Generale"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "ext_read": {
+  "document_type": "invoice",
+  "vendor_name": "Garonne Electronics SAS",
+  "vendor_tax_id": "FR75319423911",
+  "vendor_address": "124 Hafenstrasse, Nantes",
+  "invoice_number": "INV-01147",
+  "invoice_date": "2026-12-16",
+  "due_date": null,
+  "payment_terms": "Net 30",
+  "po_number": "PO-70265",
+  "currency": "EUR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "GE-PCB7A",
+    "description": "Controller PCB assembly rev 7A",
+    "quantity": 10.0,
+    "unit_price": 230.21,
+    "amount": 2302.1,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "GE-SNT3",
+    "description": "Temperature: sensor T3 (PT100)",
+    "quantity": 12.0,
+    "unit_price": 57.9,
+    "amount": 694.8,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "GE-HAR12",
+    "description": "Wiring harness 12-pin 1.5 m",
+    "quantity": 20.0,
+    "unit_price": 33.87,
+    "amount": 677.4,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 3674.3,
+  "tax_rate": 0.0,
+  "tax_amount": 0.0,
+  "tax_breakdown": [
+   {
+    "rate": 0.0,
+    "taxable": 3674.3,
+    "tax": 0.0
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 3674.3,
+  "amount_in_words": null,
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Garonne Electronics SAS",
+   "account_number": "FR7986057945360651354004485",
+   "ifsc": null,
+   "swift": "SOGEFRPPXXX",
+   "bank_name": "Societe Generale"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "fills": [
+  {
+   "field": "due_date",
+   "value": "2027-01-15",
+   "source": "terms",
+   "how": "invoice date + 'Net 30'"
+  }
+ ],
+ "corrections": [],
+ "missing": [],
+ "timings": {
+  "intake": 1.9,
+  "read": 11937.5,
+  "extract": 25021.3,
+  "verify": 13.9,
+  "match": 8.0,
+  "D0": 1.2,
+  "D1": 7.8,
+  "D2": 3.8,
+  "D3": 0.9,
+  "D4": 1.0,
+  "decide": 0.8,
+  "resolve": 13.2,
+  "total": 37065.1,
+  "complete": 37065.1
+ },
+ "cost_usd": 0.0007938,
+ "cached": false,
+ "readers": {
+  "ocr": {
+   "ok": true,
+   "model": "gemini:gemini-3.1-flash-lite",
+   "ms": 2247,
+   "cached": false,
+   "error": null,
+   "tried": [
+    {
+     "model": "groq:openai/gpt-oss-120b",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: groq:openai/gpt-oss-120b rate-limited until 23:22"
+    },
+    {
+     "model": "gemini:gemini-3.5-flash-lite",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: gemini:gemini-3.5-flash-lite rate-limited until 01:32"
+    },
+    {
+     "model": "gemini:gemini-3.1-flash-lite",
+     "ok": true,
+     "ms": 2247,
+     "cached": false,
+     "error": null
+    }
+   ],
+   "engine": "doctr"
+  },
+  "vision": {
+   "ok": true,
+   "model": "gemini:gemini-3.1-flash-lite",
+   "ms": 5029,
+   "cached": false,
+   "error": null,
+   "tried": [
+    {
+     "model": "gemini:gemini-3.5-flash",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: gemini:gemini-3.5-flash rate-limited until 23:23"
+    },
+    {
+     "model": "gemini:gemini-3.5-flash-lite",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: gemini:gemini-3.5-flash-lite rate-limited until 01:32"
+    },
+    {
+     "model": "gemini:gemini-3.1-flash-lite",
+     "ok": true,
+     "ms": 5029,
+     "cached": false,
+     "error": null
+    }
+   ],
+   "engine": null
+  }
+ },
+ "quality": {
+  "kind": "scan",
+  "rotation": 0,
+  "skew": 0.6,
+  "perspective": false,
+  "blur": 1110.0,
+  "usable": true,
+  "pages": 1,
+  "ocr_engine": "doctr",
+  "ocr_conf": 0.984
+ },
+ "vendor_id": "WX2",
+ "po_id": "PO-70265",
+ "po_source": "invoice",
+ "internal_ref": null,
+ "payable": 3674.3,
+ "children": null,
+ "audit": [
+  {
+   "event": "intake",
+   "data": "{\"filename\": \"t2-120-5b-handwritten_note-page.pdf\", \"sha256\": \"e2c1c7b8297a5d1e7a2616a819933bfd7210ca6ebbc2b2f0d76645bddd4bc9fc\", \"sender\": \"accounts@garonneelectronicssas.fr\", \"bytes\": 475487}"
+  },
+  {
+   "event": "decision",
+   "data": "{\"decision\": \"APPROVED\", \"reason\": \"All checks passed: duplicates (D1), bank (D2), 3-way match (D3) and data quality (D4). Work completed automatically: D4.1, D4.6.\", \"failed\": []}"
+  },
+  {
+   "event": "resolved",
+   "data": "{\"decision\": \"APPROVED\", \"payments\": [\"PAY-00001\"], \"notifications\": [], \"tasks\": []}"
+  }
+ ],
+ "notifications": [],
+ "tasks": [],
+ "wall_s": 37.07
+}

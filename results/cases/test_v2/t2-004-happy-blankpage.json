@@ -1,0 +1,323 @@
+{
+ "case_id": "t2-004-happy-blankpage",
+ "split": "test_v2",
+ "gt": {
+  "case_id": "t2-004-happy-blankpage",
+  "split": "t2",
+  "scenario": "happy-blankpage",
+  "template": "gst_bilingual",
+  "template_seen": true,
+  "format": "blankpage",
+  "file": "t2-004-happy-blankpage.pdf",
+  "file_type": "pdf",
+  "currency": "INR",
+  "vendor_id": "W04",
+  "sender_email": "accounts@sharavatimachinepartsl.com",
+  "defences": [],
+  "defects": [],
+  "hard_negative": false,
+  "expected": {
+   "decision": "APPROVED",
+   "doc_type": "invoice",
+   "rule_ids": [],
+   "autofills": [],
+   "corrections": [],
+   "vendor_request": [],
+   "children": [],
+   "payable": null
+  },
+  "fields": {
+   "document_type": "invoice",
+   "vendor_name": "Sharavati Machine Parts LLP",
+   "vendor_tax_id": "21SVLCU8989C1Z8",
+   "invoice_number": "INV-01623",
+   "invoice_date": "2026-12-18",
+   "due_date": "2027-02-01",
+   "payment_terms": "Net 45",
+   "po_number": "PO-70010",
+   "currency": "INR",
+   "billing_period": null,
+   "line_items": [
+    {
+     "item_code": "SMP-SB2210",
+     "description": "Spindle bearing assembly SB-2210",
+     "quantity": 6.0,
+     "unit_price": 163098,
+     "amount": 978588.0
+    },
+    {
+     "item_code": "SMP-GR118",
+     "description": "Helical gear module 2.5, 118 T",
+     "quantity": 2.0,
+     "unit_price": 55361,
+     "amount": 110722.0
+    }
+   ],
+   "extra_charges": [],
+   "subtotal": 1089310.0,
+   "tax_rate": 12.0,
+   "tax_amount": 130717.2,
+   "total": 1220027.2,
+   "amount_in_words": "Rupees Twelve Lakh Twenty Thousand Twenty-Seven and Twenty Paise Only",
+   "prices_include_tax": false,
+   "bank": {
+    "account_holder": "Sharavati Machine Parts LLP",
+    "account_number": "63403277541405",
+    "ifsc": "ICIC0176308",
+    "swift": "ICICINBB",
+    "bank_name": "ICICI Bank"
+   }
+  },
+  "truth": {
+   "subtotal": 1089310.0,
+   "tax_amount": 130717.2,
+   "total": 1220027.2,
+   "vendor_id": "W04",
+   "po_id": "PO-70010",
+   "invoice_number": "INV-01623"
+  },
+  "preconditions": [],
+  "damage": {},
+  "note": "blankpage",
+  "extra": {},
+  "original": null
+ },
+ "ok": true,
+ "decision": "APPROVED",
+ "reason": "All checks passed: duplicates (D1), bank (D2), 3-way match (D3) and data quality (D4).",
+ "kind": "STRAIGHT_THROUGH",
+ "rules": [],
+ "ext": {
+  "document_type": "invoice",
+  "vendor_name": "Sharavati Machine Parts LLP",
+  "vendor_tax_id": "21SVLCU8989C1Z8",
+  "vendor_address": "73, Ambattur Industrial Estate,Cuttack 424447, Odisha",
+  "invoice_number": "INV-01623",
+  "invoice_date": "2026-12-18",
+  "due_date": "2027-02-01",
+  "payment_terms": "Net 45",
+  "po_number": "PO-70010",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "SMP-SB2210",
+    "description": "Spindle bearing assembly SB-2210",
+    "quantity": 6.0,
+    "unit_price": 163098.0,
+    "amount": 978588.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "SMP-GR118",
+    "description": "Helical gear module 2.5, 118 T",
+    "quantity": 2.0,
+    "unit_price": 55361.0,
+    "amount": 110722.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 1089310.0,
+  "tax_rate": 12.0,
+  "tax_amount": 130717.2,
+  "tax_breakdown": [
+   {
+    "rate": 12.0,
+    "taxable": 1089310.0,
+    "tax": 130717.2
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 1220027.2,
+  "amount_in_words": "Rupees Twelve Lakh Twenty Thousand Twenty-Seven and Twenty Paise.Only",
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Sharavati Machine Parts LLP",
+   "account_number": "63403277541405",
+   "ifsc": "ICIC0176308",
+   "swift": "ICICINBB",
+   "bank_name": "ICICI Bank"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "ext_read": {
+  "document_type": "invoice",
+  "vendor_name": "Sharavati Machine Parts LLP",
+  "vendor_tax_id": "21SVLCU8989C1Z8",
+  "vendor_address": "73, Ambattur Industrial Estate,Cuttack 424447, Odisha",
+  "invoice_number": "INV-01623",
+  "invoice_date": "2026-12-18",
+  "due_date": "2027-02-01",
+  "payment_terms": "Net 45",
+  "po_number": "PO-70010",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "SMP-SB2210",
+    "description": "Spindle bearing assembly SB-2210",
+    "quantity": 6.0,
+    "unit_price": 163098.0,
+    "amount": 978588.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "SMP-GR118",
+    "description": "Helical gear module 2.5, 118 T",
+    "quantity": 2.0,
+    "unit_price": 55361.0,
+    "amount": 110722.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 1089310.0,
+  "tax_rate": 12.0,
+  "tax_amount": 130717.2,
+  "tax_breakdown": [
+   {
+    "rate": 12.0,
+    "taxable": 1089310.0,
+    "tax": 130717.2
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 1220027.2,
+  "amount_in_words": "Rupees Twelve Lakh Twenty Thousand Twenty-Seven and Twenty Paise.Only",
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Sharavati Machine Parts LLP",
+   "account_number": "63403277541405",
+   "ifsc": "ICIC0176308",
+   "swift": "ICICINBB",
+   "bank_name": "ICICI Bank"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "fills": [],
+ "corrections": [],
+ "missing": [],
+ "timings": {
+  "intake": 1.2,
+  "read": 16238.6,
+  "extract": 10642.0,
+  "verify": 53.9,
+  "match": 11.5,
+  "D0": 1.0,
+  "D1": 6.1,
+  "D2": 2.5,
+  "D3": 1.0,
+  "D4": 0.9,
+  "decide": 0.8,
+  "resolve": 17.0,
+  "total": 27034.7,
+  "complete": 27034.7
+ },
+ "cost_usd": 0.0008745000000000001,
+ "cached": false,
+ "readers": {
+  "ocr": {
+   "ok": true,
+   "model": "gemini:gemini-3.5-flash-lite",
+   "ms": 2633,
+   "cached": false,
+   "error": null,
+   "tried": [
+    {
+     "model": "groq:openai/gpt-oss-120b",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: groq:openai/gpt-oss-120b rate-limited until 23:22"
+    },
+    {
+     "model": "gemini:gemini-3.5-flash-lite",
+     "ok": true,
+     "ms": 2633,
+     "cached": false,
+     "error": null
+    }
+   ],
+   "engine": "doctr"
+  },
+  "vision": {
+   "ok": true,
+   "model": "gemini:gemini-3.5-flash-lite",
+   "ms": 4128,
+   "cached": false,
+   "error": null,
+   "tried": [
+    {
+     "model": "gemini:gemini-3.5-flash",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: gemini:gemini-3.5-flash rate-limited until 23:23"
+    },
+    {
+     "model": "gemini:gemini-3.5-flash-lite",
+     "ok": true,
+     "ms": 4128,
+     "cached": false,
+     "error": null
+    }
+   ],
+   "engine": null
+  }
+ },
+ "quality": {
+  "kind": "scan",
+  "rotation": 0,
+  "skew": 0.0,
+  "perspective": false,
+  "blur": 1611.5,
+  "usable": true,
+  "pages": 1,
+  "ocr_engine": "doctr",
+  "ocr_conf": 0.919
+ },
+ "vendor_id": "W04",
+ "po_id": "PO-70010",
+ "po_source": "invoice",
+ "internal_ref": null,
+ "payable": 1220027.2,
+ "children": null,
+ "audit": [
+  {
+   "event": "intake",
+   "data": "{\"filename\": \"t2-004-happy-blankpage.pdf\", \"sha256\": \"f6048138a802513ca42e6b7b0f874fa336b5c94815fc1b165b9355de4623660d\", \"sender\": \"accounts@sharavatimachinepartsl.com\", \"bytes\": 432190}"
+  },
+  {
+   "event": "decision",
+   "data": "{\"decision\": \"APPROVED\", \"reason\": \"All checks passed: duplicates (D1), bank (D2), 3-way match (D3) and data quality (D4).\", \"failed\": []}"
+  },
+  {
+   "event": "resolved",
+   "data": "{\"decision\": \"APPROVED\", \"payments\": [\"PAY-00001\"], \"notifications\": [], \"tasks\": []}"
+  }
+ ],
+ "notifications": [],
+ "tasks": [],
+ "wall_s": 27.08
+}

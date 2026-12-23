@@ -1,0 +1,371 @@
+{
+ "case_id": "t2-088-5c-calc-subtotal",
+ "split": "test_v2",
+ "gt": {
+  "case_id": "t2-088-5c-calc-subtotal",
+  "split": "t2",
+  "scenario": "5c-calc-subtotal",
+  "template": "minimal",
+  "template_seen": true,
+  "format": "born_digital",
+  "file": "t2-088-5c-calc-subtotal.pdf",
+  "file_type": "pdf",
+  "currency": "INR",
+  "vendor_id": "W11",
+  "sender_email": "accounts@aravallitoolingltd.co.in",
+  "defences": [
+   "D3"
+  ],
+  "defects": [
+   "5c"
+  ],
+  "hard_negative": false,
+  "expected": {
+   "decision": "HOLD",
+   "doc_type": "invoice",
+   "rule_ids": [
+    "D3.7"
+   ],
+   "autofills": [],
+   "corrections": [],
+   "vendor_request": [
+    "corrected_invoice"
+   ],
+   "children": [],
+   "payable": null
+  },
+  "fields": {
+   "document_type": "invoice",
+   "vendor_name": "Aravalli Tooling Ltd",
+   "vendor_tax_id": "36AQSCY4976G1ZJ",
+   "invoice_number": "1781",
+   "invoice_date": "2026-12-16",
+   "due_date": null,
+   "payment_terms": "2/10 Net 30",
+   "po_number": "PO-70186",
+   "currency": "INR",
+   "billing_period": null,
+   "line_items": [
+    {
+     "item_code": "ATL-INS4",
+     "description": "Turning insert CNMG (box of 10)",
+     "quantity": 10.0,
+     "unit_price": 5240,
+     "amount": 52400.0
+    },
+    {
+     "item_code": "ATL-DRL10",
+     "description": "Carbide drill 10 mm",
+     "quantity": 20.0,
+     "unit_price": 2327,
+     "amount": 46540.0
+    }
+   ],
+   "extra_charges": [],
+   "subtotal": 99940.0,
+   "tax_rate": 5.0,
+   "tax_amount": 4947.0,
+   "total": 104887.0,
+   "amount_in_words": null,
+   "prices_include_tax": false,
+   "bank": {
+    "account_holder": "Aravalli Tooling Ltd",
+    "account_number": "44171314622278",
+    "ifsc": "IDFB0862031",
+    "swift": "IDFBINBB",
+    "bank_name": "IDFC First Bank"
+   }
+  },
+  "truth": {
+   "subtotal": 98940.0,
+   "tax_amount": 4947.0,
+   "total": 103887.0,
+   "vendor_id": "W11",
+   "po_id": "PO-70186",
+   "invoice_number": "1781"
+  },
+  "preconditions": [],
+  "damage": {},
+  "note": "",
+  "extra": {
+   "arithmetic_error": "genuine"
+  },
+  "original": null
+ },
+ "ok": true,
+ "decision": "HOLD",
+ "reason": "Needs human review: D3.7 Vendor arithmetic error (confirmed on re-read): sum(lines) + charges - discount = subtotal: printed 99,940.00, should be 98,940.00; tax row 1: base x 5% = tax: printed 4,947.00, should be 4,997.00. Corrected invoice requested.; D3.8 Computed amount to pay 103,887.00 differs from the invoice total 104,887.00 by -1,000.00; an approval must pay what the invoice states.",
+ "kind": "HUMAN_REVIEW",
+ "rules": [
+  {
+   "rule_id": "D3.7",
+   "defence": "D3",
+   "name": "Arithmetic + currency",
+   "passed": false,
+   "severity": "hold",
+   "message": "Vendor arithmetic error (confirmed on re-read): sum(lines) + charges - discount = subtotal: printed 99,940.00, should be 98,940.00; tax row 1: base x 5% = tax: printed 4,947.00, should be 4,997.00. Corrected invoice requested.",
+   "evidence": {
+    "checks": [
+     {
+      "check": "sum(lines) + charges - discount = subtotal",
+      "ok": false,
+      "expected": 98940.0,
+      "got": 99940.0,
+      "fields": [
+       "subtotal",
+       "line_items"
+      ]
+     },
+     {
+      "check": "tax row 1: base x 5% = tax",
+      "ok": false,
+      "expected": 4997.0,
+      "got": 4947.0,
+      "fields": [
+       "tax_breakdown",
+       "tax_amount"
+      ]
+     }
+    ]
+   },
+   "weight": 0.0,
+   "na": false
+  },
+  {
+   "rule_id": "D3.8",
+   "defence": "D3",
+   "name": "Pay = invoice total",
+   "passed": false,
+   "severity": "hold",
+   "message": "Computed amount to pay 103,887.00 differs from the invoice total 104,887.00 by -1,000.00; an approval must pay what the invoice states.",
+   "evidence": {
+    "payable": 103887.0,
+    "total": 104887.0,
+    "gap": -1000.0
+   },
+   "weight": 0.0,
+   "na": false
+  }
+ ],
+ "ext": {
+  "document_type": "invoice",
+  "vendor_name": "ARAVALLI TOOLING LTD",
+  "vendor_tax_id": "36AQSCY4976G1ZJ",
+  "vendor_address": "82, Udyog Vihar Phase IV, Hyderabad 497381, Telangana",
+  "invoice_number": "1781",
+  "invoice_date": "2026-12-16",
+  "due_date": "2027-01-15",
+  "payment_terms": "2/10 Net 30",
+  "po_number": "PO-70186",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "ATL-INS4",
+    "description": "Turning insert CNMG (box of 10)",
+    "quantity": 10.0,
+    "unit_price": 5240.0,
+    "amount": 52400.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "ATL-DRL10",
+    "description": "Carbide drill 10 mm",
+    "quantity": 20.0,
+    "unit_price": 2327.0,
+    "amount": 46540.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 99940.0,
+  "tax_rate": null,
+  "tax_amount": 4947.0,
+  "tax_breakdown": [
+   {
+    "rate": 5.0,
+    "taxable": null,
+    "tax": 4947.0
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 104887.0,
+  "amount_in_words": null,
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Aravalli Tooling Ltd",
+   "account_number": "44171314622278",
+   "ifsc": "IDFB0862031",
+   "swift": "IDFBINBB",
+   "bank_name": "IDFC First Bank"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "ext_read": {
+  "document_type": "invoice",
+  "vendor_name": "ARAVALLI TOOLING LTD",
+  "vendor_tax_id": "36AQSCY4976G1ZJ",
+  "vendor_address": "82, Udyog Vihar Phase IV, Hyderabad 497381, Telangana",
+  "invoice_number": "1781",
+  "invoice_date": "2026-12-16",
+  "due_date": null,
+  "payment_terms": "2/10 Net 30",
+  "po_number": "PO-70186",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "ATL-INS4",
+    "description": "Turning insert CNMG (box of 10)",
+    "quantity": 10.0,
+    "unit_price": 5240.0,
+    "amount": 52400.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "ATL-DRL10",
+    "description": "Carbide drill 10 mm",
+    "quantity": 20.0,
+    "unit_price": 2327.0,
+    "amount": 46540.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 99940.0,
+  "tax_rate": null,
+  "tax_amount": 4947.0,
+  "tax_breakdown": [
+   {
+    "rate": 5.0,
+    "taxable": null,
+    "tax": 4947.0
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 104887.0,
+  "amount_in_words": null,
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Aravalli Tooling Ltd",
+   "account_number": "44171314622278",
+   "ifsc": "IDFB0862031",
+   "swift": "IDFBINBB",
+   "bank_name": "IDFC First Bank"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "fills": [
+  {
+   "field": "due_date",
+   "value": "2027-01-15",
+   "source": "terms",
+   "how": "invoice date + '2/10 Net 30'"
+  }
+ ],
+ "corrections": [],
+ "missing": [],
+ "timings": {
+  "intake": 1.3,
+  "read": 20.3,
+  "extract": 5733.5,
+  "verify": 6318.9,
+  "match": 9.5,
+  "D0": 1.5,
+  "D1": 7.5,
+  "D2": 2.5,
+  "D3": 1.1,
+  "D4": 1.1,
+  "decide": 1.0,
+  "resolve": 5.5,
+  "total": 12156.0,
+  "complete": 12156.0
+ },
+ "cost_usd": 0.0007459000000000001,
+ "cached": false,
+ "readers": {
+  "text": {
+   "ok": true,
+   "model": "gemini:gemini-3.1-flash-lite",
+   "ms": 2746,
+   "cached": false,
+   "error": null,
+   "tried": [
+    {
+     "model": "groq:openai/gpt-oss-120b",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: groq:openai/gpt-oss-120b rate-limited until 23:22"
+    },
+    {
+     "model": "gemini:gemini-3.5-flash-lite",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: gemini:gemini-3.5-flash-lite rate-limited until 01:32"
+    },
+    {
+     "model": "gemini:gemini-3.1-flash-lite",
+     "ok": true,
+     "ms": 2746,
+     "cached": false,
+     "error": null
+    }
+   ],
+   "engine": null
+  }
+ },
+ "quality": {
+  "kind": "text"
+ },
+ "vendor_id": "W11",
+ "po_id": "PO-70186",
+ "po_source": "invoice",
+ "internal_ref": null,
+ "payable": 103887.0,
+ "children": null,
+ "audit": [
+  {
+   "event": "intake",
+   "data": "{\"filename\": \"t2-088-5c-calc-subtotal.pdf\", \"sha256\": \"5c63846e563dec41f4dbed140a8973c63a80c830fafded66461bdd6bbecb3946\", \"sender\": \"accounts@aravallitoolingltd.co.in\", \"bytes\": 2792}"
+  },
+  {
+   "event": "decision",
+   "data": "{\"decision\": \"HOLD\", \"reason\": \"Needs human review: D3.7 Vendor arithmetic error (confirmed on re-read): sum(lines) + charges - discount = subtotal: printed 99,940.00, should be 98,940.00; tax row 1: base x 5% = tax: printed 4,947.00, should be 4,997.00. Corrected invoice requested.; D3.8 Computed amount to pay 103,887.00 differs from the invoice total 104,887.00 by -1,000.00; an approval must pay what the invoice states.\", \"failed\": [\"D3.7\", \"D3.8\"]}"
+  },
+  {
+   "event": "resolved",
+   "data": "{\"decision\": \"HOLD\", \"payments\": [], \"notifications\": [], \"tasks\": [\"T-00001\"]}"
+  }
+ ],
+ "notifications": [],
+ "tasks": [
+  {
+   "type": "scan_review",
+   "title": "Review 1781: Needs human review: D3.7 Vendor arithmetic error (confirmed on re-read): sum(lines) + charges - discount = subtotal: printed 99,940.00, should be 98,940.00, tax",
+   "assignee_role": "ap"
+  }
+ ],
+ "wall_s": 12.16
+}

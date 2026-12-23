@@ -1,0 +1,380 @@
+{
+ "case_id": "t2-105-5g-lookalike-po_number",
+ "split": "test_v2",
+ "gt": {
+  "case_id": "t2-105-5g-lookalike-po_number",
+  "split": "t2",
+  "scenario": "5g-lookalike-po_number",
+  "template": "gst_tax",
+  "template_seen": true,
+  "format": "born_digital",
+  "file": "t2-105-5g-lookalike-po_number.pdf",
+  "file_type": "pdf",
+  "currency": "INR",
+  "vendor_id": "W17",
+  "sender_email": "accounts@taptielectricalstrader.in",
+  "defences": [
+   "D4"
+  ],
+  "defects": [
+   "5g"
+  ],
+  "hard_negative": false,
+  "expected": {
+   "decision": "APPROVED",
+   "doc_type": "invoice",
+   "rule_ids": [
+    "D4.6"
+   ],
+   "autofills": [],
+   "corrections": [
+    {
+     "field": "po_number",
+     "from": "PO-7O22B",
+     "to": "PO-70228"
+    }
+   ],
+   "vendor_request": [],
+   "children": [],
+   "payable": null
+  },
+  "fields": {
+   "document_type": "invoice",
+   "vendor_name": "Tapti Electricals Traders",
+   "vendor_tax_id": "08TCKCF1457L1ZM",
+   "invoice_number": "INV-93088",
+   "invoice_date": "2026-12-16",
+   "due_date": null,
+   "payment_terms": "Net 30",
+   "po_number": "PO-7O22B",
+   "currency": "INR",
+   "billing_period": null,
+   "line_items": [
+    {
+     "item_code": "TET-DB8W",
+     "description": "Distribution board 8-way TPN",
+     "quantity": 10.0,
+     "unit_price": 5462,
+     "amount": 54620.0
+    },
+    {
+     "item_code": "TET-SWB6",
+     "description": "Modular switch board 6-module",
+     "quantity": 120.0,
+     "unit_price": 484,
+     "amount": 58080.0
+    },
+    {
+     "item_code": "TET-CBL4",
+     "description": "Armoured cable 4 sq mm 4-core (per m)",
+     "quantity": 120.0,
+     "unit_price": 353,
+     "amount": 42360.0
+    }
+   ],
+   "extra_charges": [],
+   "subtotal": 155060.0,
+   "tax_rate": 18.0,
+   "tax_amount": 27910.8,
+   "total": 182970.8,
+   "amount_in_words": "Rupees One Lakh Eighty-Two Thousand Nine Hundred Seventy and Eighty Paise Only",
+   "prices_include_tax": false,
+   "bank": {
+    "account_holder": "Tapti Electricals Traders",
+    "account_number": "77967955245357",
+    "ifsc": "PUNB0517902",
+    "swift": "PUNBINBB",
+    "bank_name": "Punjab National Bank"
+   }
+  },
+  "truth": {
+   "subtotal": 155060.0,
+   "tax_amount": 27910.8,
+   "total": 182970.8,
+   "vendor_id": "W17",
+   "po_id": "PO-7O22B",
+   "invoice_number": "INV-93088"
+  },
+  "preconditions": [],
+  "damage": {},
+  "note": "",
+  "extra": {},
+  "original": null
+ },
+ "ok": true,
+ "decision": "APPROVED",
+ "reason": "All checks passed: duplicates (D1), bank (D2), 3-way match (D3) and data quality (D4). Work completed automatically: D4.6, D4.7. Signals noted (not blocking): D1.6 Vendor record W17 duplicates W17D (Tapti Electricals Traders (Unit 2)): same tax ID / bank account. (invoices are de-duplicated across both records); D2.6 amount z-score 4.5 vs vendor history.",
+ "kind": "STRAIGHT_THROUGH",
+ "rules": [
+  {
+   "rule_id": "D1.6",
+   "defence": "D1",
+   "name": "Cross-vendor",
+   "passed": false,
+   "severity": "signal",
+   "message": "Vendor record W17 duplicates W17D (Tapti Electricals Traders (Unit 2)): same tax ID / bank account. (invoices are de-duplicated across both records)",
+   "evidence": {
+    "duplicate_record": "W17",
+    "original_record": "W17D"
+   },
+   "weight": 0.1,
+   "na": false
+  },
+  {
+   "rule_id": "D2.6",
+   "defence": "D2",
+   "name": "Behaviour",
+   "passed": false,
+   "severity": "signal",
+   "message": "amount z-score 4.5 vs vendor history.",
+   "evidence": {
+    "z_score": 4.47,
+    "history": 8,
+    "signals": [
+     "amount z-score 4.5 vs vendor history"
+    ],
+    "verified_change": false
+   },
+   "weight": 0.15,
+   "na": false
+  }
+ ],
+ "ext": {
+  "document_type": "invoice",
+  "vendor_name": "Tapti Electricals Traders",
+  "vendor_tax_id": "08TCKCF1457L1ZM",
+  "vendor_address": "202, Udyog Vihar Phase IV, Udaipur 754616, Rajasthan",
+  "invoice_number": "INV-93088",
+  "invoice_date": "2026-12-16",
+  "due_date": "2027-01-15",
+  "payment_terms": "Net 30",
+  "po_number": "PO-7O22B",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "TET-DB8W",
+    "description": "Distribution board 8-way TPN",
+    "quantity": 10.0,
+    "unit_price": 5462.0,
+    "amount": 54620.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "TET-SWB6",
+    "description": "Modular switch board 6-module",
+    "quantity": 120.0,
+    "unit_price": 484.0,
+    "amount": 58080.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "TET-CBL4",
+    "description": "Armoured cable 4 sq mm 4-core (per m)",
+    "quantity": 120.0,
+    "unit_price": 353.0,
+    "amount": 42360.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 155060.0,
+  "tax_rate": 18.0,
+  "tax_amount": 27910.8,
+  "tax_breakdown": [
+   {
+    "rate": 18.0,
+    "taxable": 155060.0,
+    "tax": 27910.8
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 182970.8,
+  "amount_in_words": "Rupees One Lakh Eighty-Two Thousand Nine Hundred Seventy and Eighty Paise Only",
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Tapti Electricals Traders",
+   "account_number": "77967955245357",
+   "ifsc": "PUNB0517902",
+   "swift": "PUNBINBB",
+   "bank_name": "Punjab National Bank"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "ext_read": {
+  "document_type": "invoice",
+  "vendor_name": "Tapti Electricals Traders",
+  "vendor_tax_id": "08TCKCF1457L1ZM",
+  "vendor_address": "202, Udyog Vihar Phase IV, Udaipur 754616, Rajasthan",
+  "invoice_number": "INV-93088",
+  "invoice_date": "2026-12-16",
+  "due_date": null,
+  "payment_terms": "Net 30",
+  "po_number": "PO-7O22B",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "TET-DB8W",
+    "description": "Distribution board 8-way TPN",
+    "quantity": 10.0,
+    "unit_price": 5462.0,
+    "amount": 54620.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "TET-SWB6",
+    "description": "Modular switch board 6-module",
+    "quantity": 120.0,
+    "unit_price": 484.0,
+    "amount": 58080.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "TET-CBL4",
+    "description": "Armoured cable 4 sq mm 4-core (per m)",
+    "quantity": 120.0,
+    "unit_price": 353.0,
+    "amount": 42360.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 155060.0,
+  "tax_rate": 18.0,
+  "tax_amount": 27910.8,
+  "tax_breakdown": [
+   {
+    "rate": 18.0,
+    "taxable": 155060.0,
+    "tax": 27910.8
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 182970.8,
+  "amount_in_words": "Rupees One Lakh Eighty-Two Thousand Nine Hundred Seventy and Eighty Paise Only",
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Tapti Electricals Traders",
+   "account_number": "77967955245357",
+   "ifsc": "PUNB0517902",
+   "swift": "PUNBINBB",
+   "bank_name": "Punjab National Bank"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "fills": [
+  {
+   "field": "due_date",
+   "value": "2027-01-15",
+   "source": "terms",
+   "how": "invoice date + 'Net 30'"
+  }
+ ],
+ "corrections": [
+  {
+   "field": "po_number",
+   "from": "PO-7O22B",
+   "to": "PO-70228",
+   "why": "lookalike; unique candidate, lines match"
+  }
+ ],
+ "missing": [],
+ "timings": {
+  "intake": 0.8,
+  "read": 19.3,
+  "extract": 3305.6,
+  "verify": 25.8,
+  "match": 9.4,
+  "D0": 1.0,
+  "D1": 7.5,
+  "D2": 2.4,
+  "D3": 1.7,
+  "D4": 0.9,
+  "decide": 1.0,
+  "resolve": 14.9,
+  "total": 3439.9,
+  "complete": 3439.9
+ },
+ "cost_usd": 0.00041640000000000004,
+ "cached": false,
+ "readers": {
+  "text": {
+   "ok": true,
+   "model": "gemini:gemini-3.1-flash-lite",
+   "ms": 3304,
+   "cached": false,
+   "error": null,
+   "tried": [
+    {
+     "model": "groq:openai/gpt-oss-120b",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: groq:openai/gpt-oss-120b rate-limited until 23:22"
+    },
+    {
+     "model": "gemini:gemini-3.5-flash-lite",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: gemini:gemini-3.5-flash-lite rate-limited until 01:32"
+    },
+    {
+     "model": "gemini:gemini-3.1-flash-lite",
+     "ok": true,
+     "ms": 3304,
+     "cached": false,
+     "error": null
+    }
+   ],
+   "engine": null
+  }
+ },
+ "quality": {
+  "kind": "text"
+ },
+ "vendor_id": "W17",
+ "po_id": "PO-70228",
+ "po_source": "corrected",
+ "internal_ref": null,
+ "payable": 182970.8,
+ "children": null,
+ "audit": [
+  {
+   "event": "intake",
+   "data": "{\"filename\": \"t2-105-5g-lookalike-po_number.pdf\", \"sha256\": \"0320d07fed7e8b8754e3ceab3546d75fde1755b0ab47c70be5e75c0eaf4e5b46\", \"sender\": \"accounts@taptielectricalstrader.in\", \"bytes\": 3309}"
+  },
+  {
+   "event": "decision",
+   "data": "{\"decision\": \"APPROVED\", \"reason\": \"All checks passed: duplicates (D1), bank (D2), 3-way match (D3) and data quality (D4). Work completed automatically: D4.6, D4.7. Signals noted (not blocking): D1.6 Vendor record W17 duplicates W17D (Tapti Electricals Traders (Unit 2)): same tax ID / bank account. (invoices are de-duplicated across both records); D2.6 amount z-score 4.5 vs vendor history.\", \"failed\": [\"D1.6\", \"D2.6\"]}"
+  },
+  {
+   "event": "resolved",
+   "data": "{\"decision\": \"APPROVED\", \"payments\": [\"PAY-00001\"], \"notifications\": [], \"tasks\": []}"
+  }
+ ],
+ "notifications": [],
+ "tasks": [],
+ "wall_s": 3.44
+}

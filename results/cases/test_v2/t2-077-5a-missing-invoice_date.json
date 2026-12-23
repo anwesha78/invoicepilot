@@ -1,0 +1,375 @@
+{
+ "case_id": "t2-077-5a-missing-invoice_date",
+ "split": "test_v2",
+ "gt": {
+  "case_id": "t2-077-5a-missing-invoice_date",
+  "split": "t2",
+  "scenario": "5a-missing-invoice_date",
+  "template": "freelancer",
+  "template_seen": false,
+  "format": "born_digital",
+  "file": "t2-077-5a-missing-invoice_date.pdf",
+  "file_type": "pdf",
+  "currency": "INR",
+  "vendor_id": "WF2",
+  "sender_email": "accounts@kabirmenondesignstudio.in",
+  "defences": [
+   "D4"
+  ],
+  "defects": [
+   "5a"
+  ],
+  "hard_negative": false,
+  "expected": {
+   "decision": "HOLD",
+   "doc_type": "invoice",
+   "rule_ids": [
+    "D4.6"
+   ],
+   "autofills": [],
+   "corrections": [],
+   "vendor_request": [
+    "invoice_date"
+   ],
+   "children": [],
+   "payable": null
+  },
+  "fields": {
+   "document_type": "invoice",
+   "vendor_name": "Kabir Menon Design Studio",
+   "vendor_tax_id": "32KDVCU8306W1ZO",
+   "invoice_number": "1425",
+   "invoice_date": null,
+   "due_date": null,
+   "payment_terms": "Net 30",
+   "po_number": "PO-70159",
+   "currency": "INR",
+   "billing_period": null,
+   "line_items": [
+    {
+     "item_code": "KMD-LAPR",
+     "description": "Laptop refurbishment service",
+     "quantity": 25.0,
+     "unit_price": 3579,
+     "amount": 89475.0
+    },
+    {
+     "item_code": "KMD-AMCM",
+     "description": "IT support AMC - monthly fee (50 seats)",
+     "quantity": 6.0,
+     "unit_price": 56848,
+     "amount": 341088.0
+    },
+    {
+     "item_code": "KMD-BKUP",
+     "description": "Managed backup per TB-month",
+     "quantity": 12.0,
+     "unit_price": 2652,
+     "amount": 31824.0
+    }
+   ],
+   "extra_charges": [],
+   "subtotal": 462387.0,
+   "tax_rate": 0.0,
+   "tax_amount": 0.0,
+   "total": 462387.0,
+   "amount_in_words": null,
+   "prices_include_tax": false,
+   "bank": {
+    "account_holder": "Kabir Menon Design Studio",
+    "account_number": "65053272412063",
+    "ifsc": "UTIB0709061",
+    "swift": "AXISINBB",
+    "bank_name": "Axis Bank"
+   }
+  },
+  "truth": {
+   "subtotal": 462387.0,
+   "tax_amount": 0.0,
+   "total": 462387.0,
+   "vendor_id": "WF2",
+   "po_id": "PO-70159",
+   "invoice_number": "1425"
+  },
+  "preconditions": [],
+  "damage": {},
+  "note": "",
+  "extra": {},
+  "original": null
+ },
+ "ok": true,
+ "decision": "HOLD",
+ "reason": "Needs human review: D4.6 Cannot fill from trusted data: invoice_date (missing). Vendor request sent.",
+ "kind": "HUMAN_REVIEW",
+ "rules": [
+  {
+   "rule_id": "D2.6",
+   "defence": "D2",
+   "name": "Behaviour",
+   "passed": false,
+   "severity": "signal",
+   "message": "amount z-score 8.2 vs vendor history.",
+   "evidence": {
+    "z_score": 8.19,
+    "history": 11,
+    "signals": [
+     "amount z-score 8.2 vs vendor history"
+    ],
+    "verified_change": false
+   },
+   "weight": 0.15,
+   "na": false
+  },
+  {
+   "rule_id": "D4.6",
+   "defence": "D4",
+   "name": "Fill / correct",
+   "passed": false,
+   "severity": "hold",
+   "message": "Cannot fill from trusted data: invoice_date (missing). Vendor request sent.",
+   "evidence": {
+    "missing": [
+     {
+      "field": "invoice_date",
+      "why": "missing"
+     }
+    ],
+    "fills": [],
+    "corrections": []
+   },
+   "weight": 0.0,
+   "na": false
+  }
+ ],
+ "ext": {
+  "document_type": "invoice",
+  "vendor_name": "Kabir Menon Design Studio",
+  "vendor_tax_id": "32KDVCU8306W1ZO",
+  "vendor_address": "197, Ambattur Industrial Estate, Thrissur 778612, Kerala",
+  "invoice_number": "1425",
+  "invoice_date": null,
+  "due_date": null,
+  "payment_terms": "Net 30",
+  "po_number": "PO-70159",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": null,
+    "description": "Laptop refurbishment service",
+    "quantity": 25.0,
+    "unit_price": 3579.0,
+    "amount": 89475.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": null,
+    "description": "IT support AMC - monthly fee (50 seats)",
+    "quantity": 6.0,
+    "unit_price": 56848.0,
+    "amount": 341088.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": null,
+    "description": "Managed backup per TB-month",
+    "quantity": 12.0,
+    "unit_price": 2652.0,
+    "amount": 31824.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 462387.0,
+  "tax_rate": 0.0,
+  "tax_amount": 0.0,
+  "tax_breakdown": [],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 462387.0,
+  "amount_in_words": null,
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Kabir Menon Design Studio",
+   "account_number": "65053272412063",
+   "ifsc": "UTIB0709061",
+   "swift": "AXISINBB",
+   "bank_name": "Axis Bank"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 0.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "ext_read": {
+  "document_type": "invoice",
+  "vendor_name": "Kabir Menon Design Studio",
+  "vendor_tax_id": "32KDVCU8306W1ZO",
+  "vendor_address": "197, Ambattur Industrial Estate, Thrissur 778612, Kerala",
+  "invoice_number": "1425",
+  "invoice_date": null,
+  "due_date": null,
+  "payment_terms": "Net 30",
+  "po_number": "PO-70159",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": null,
+    "description": "Laptop refurbishment service",
+    "quantity": 25.0,
+    "unit_price": 3579.0,
+    "amount": 89475.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": null,
+    "description": "IT support AMC - monthly fee (50 seats)",
+    "quantity": 6.0,
+    "unit_price": 56848.0,
+    "amount": 341088.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": null,
+    "description": "Managed backup per TB-month",
+    "quantity": 12.0,
+    "unit_price": 2652.0,
+    "amount": 31824.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 462387.0,
+  "tax_rate": 0.0,
+  "tax_amount": 0.0,
+  "tax_breakdown": [],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 462387.0,
+  "amount_in_words": null,
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Kabir Menon Design Studio",
+   "account_number": "65053272412063",
+   "ifsc": "UTIB0709061",
+   "swift": "AXISINBB",
+   "bank_name": "Axis Bank"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 0.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "fills": [],
+ "corrections": [],
+ "missing": [
+  {
+   "field": "invoice_date",
+   "why": "missing"
+  }
+ ],
+ "timings": {
+  "intake": 0.8,
+  "read": 23.4,
+  "extract": 19163.5,
+  "verify": 3.1,
+  "match": 11.0,
+  "D0": 5.5,
+  "D1": 7.8,
+  "D2": 2.8,
+  "D3": 1.2,
+  "D4": 1.4,
+  "decide": 1.1,
+  "resolve": 10.4,
+  "total": 19291.6,
+  "complete": 19291.6
+ },
+ "cost_usd": 0.0003483,
+ "cached": false,
+ "readers": {
+  "text": {
+   "ok": true,
+   "model": "gemini:gemini-3.1-flash-lite",
+   "ms": 1997,
+   "cached": false,
+   "error": null,
+   "tried": [
+    {
+     "model": "groq:openai/gpt-oss-120b",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: groq:openai/gpt-oss-120b rate-limited until 23:22"
+    },
+    {
+     "model": "gemini:gemini-3.5-flash-lite",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: gemini:gemini-3.5-flash-lite rate-limited until 01:32"
+    },
+    {
+     "model": "gemini:gemini-3.1-flash-lite",
+     "ok": true,
+     "ms": 1997,
+     "cached": false,
+     "error": null
+    }
+   ],
+   "engine": null
+  }
+ },
+ "quality": {
+  "kind": "text"
+ },
+ "vendor_id": "WF2",
+ "po_id": "PO-70159",
+ "po_source": "invoice",
+ "internal_ref": null,
+ "payable": 462387.0,
+ "children": null,
+ "audit": [
+  {
+   "event": "intake",
+   "data": "{\"filename\": \"t2-077-5a-missing-invoice_date.pdf\", \"sha256\": \"43b74babbe9b80e11d5736476f2cba7ad07bbdbd9688e96e5426020f1e0b4925\", \"sender\": \"accounts@kabirmenondesignstudio.in\", \"bytes\": 2957}"
+  },
+  {
+   "event": "decision",
+   "data": "{\"decision\": \"HOLD\", \"reason\": \"Needs human review: D4.6 Cannot fill from trusted data: invoice_date (missing). Vendor request sent.\", \"failed\": [\"D2.6\", \"D4.6\"]}"
+  },
+  {
+   "event": "resolved",
+   "data": "{\"decision\": \"HOLD\", \"payments\": [], \"notifications\": [\"N-00001\"], \"tasks\": [\"T-00001\"]}"
+  }
+ ],
+ "notifications": [
+  {
+   "kind": "vendor_request",
+   "to_role": "vendor",
+   "to_email": "meowyadav2+vendor.wf2@gmail.com",
+   "subject": "Information needed for your invoice 1425",
+   "status": "logged"
+  }
+ ],
+ "tasks": [
+  {
+   "type": "scan_review",
+   "title": "Review 1425: Needs human review: D4.6 Cannot fill from trusted data: invoice date (missing). Vendor request sent.",
+   "assignee_role": "ap"
+  }
+ ],
+ "wall_s": 19.3
+}

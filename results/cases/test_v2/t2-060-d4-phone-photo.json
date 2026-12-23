@@ -1,0 +1,460 @@
+{
+ "case_id": "t2-060-d4-phone-photo",
+ "split": "test_v2",
+ "gt": {
+  "case_id": "t2-060-d4-phone-photo",
+  "split": "t2",
+  "scenario": "d4-phone-photo",
+  "template": "eu_vat",
+  "template_seen": true,
+  "format": "photo",
+  "file": "t2-060-d4-phone-photo.jpg",
+  "file_type": "jpg",
+  "currency": "EUR",
+  "vendor_id": "WX1",
+  "sender_email": "accounts@lindaumaschinenbaugmbh.de",
+  "defences": [
+   "D4"
+  ],
+  "defects": [],
+  "hard_negative": false,
+  "expected": {
+   "decision": "APPROVED",
+   "doc_type": "invoice",
+   "rule_ids": [
+    "D4.1"
+   ],
+   "autofills": [],
+   "corrections": [],
+   "vendor_request": [],
+   "children": [],
+   "payable": null
+  },
+  "fields": {
+   "document_type": "invoice",
+   "vendor_name": "Lindau Maschinenbau GmbH",
+   "vendor_tax_id": "DE909890920",
+   "invoice_number": "1119",
+   "invoice_date": "2026-12-18",
+   "due_date": null,
+   "payment_terms": "Net 30",
+   "po_number": "PO-70127",
+   "currency": "EUR",
+   "billing_period": null,
+   "line_items": [
+    {
+     "item_code": "LM-SB2210",
+     "description": "Spindle bearing assembly SB-2210",
+     "quantity": 5.0,
+     "unit_price": 1635.75,
+     "amount": 8178.75
+    },
+    {
+     "item_code": "LM-CPL3",
+     "description": "Flexible coupling size 3",
+     "quantity": 10.0,
+     "unit_price": 100.9,
+     "amount": 1009.0
+    }
+   ],
+   "extra_charges": [],
+   "subtotal": 9187.75,
+   "tax_rate": 19.0,
+   "tax_amount": 1745.67,
+   "total": 10933.42,
+   "amount_in_words": null,
+   "prices_include_tax": false,
+   "bank": {
+    "account_holder": "Lindau Maschinenbau GmbH",
+    "account_number": "DE28761249594214672338",
+    "ifsc": null,
+    "swift": "DEUTDEFFXXX",
+    "bank_name": "Deutsche Bank AG"
+   }
+  },
+  "truth": {
+   "subtotal": 9187.75,
+   "tax_amount": 1745.67,
+   "total": 10933.42,
+   "vendor_id": "WX1",
+   "po_id": "PO-70127",
+   "invoice_number": "1119"
+  },
+  "preconditions": [],
+  "damage": {},
+  "note": "",
+  "extra": {},
+  "original": null
+ },
+ "ok": true,
+ "decision": "HOLD",
+ "reason": "Needs human review: D4.3 3 value(s) not found on the page: line_items.0.amount, line_items.1.unit_price, line_items.1.amount.; D4.6 Cannot fill from trusted data: invoice_date (missing), invoice_number (not printed). Vendor request sent; internal ref IP-INT-00001.; D4.7 No PO printed and no unique match: candidates PO-70048 (0.45), PO-70127 (0.45), PO-70118 (0.30).",
+ "kind": "HUMAN_REVIEW",
+ "rules": [
+  {
+   "rule_id": "D4.3",
+   "defence": "D4",
+   "name": "Grounding",
+   "passed": false,
+   "severity": "hold",
+   "message": "3 value(s) not found on the page: line_items.0.amount, line_items.1.unit_price, line_items.1.amount.",
+   "evidence": {
+    "ungrounded": [
+     "line_items.0.amount",
+     "line_items.1.unit_price",
+     "line_items.1.amount"
+    ]
+   },
+   "weight": 0.0,
+   "na": false
+  },
+  {
+   "rule_id": "D4.6",
+   "defence": "D4",
+   "name": "Fill / correct",
+   "passed": false,
+   "severity": "hold",
+   "message": "Cannot fill from trusted data: invoice_date (missing), invoice_number (not printed). Vendor request sent; internal ref IP-INT-00001.",
+   "evidence": {
+    "missing": [
+     {
+      "field": "invoice_date",
+      "why": "missing"
+     },
+     {
+      "field": "invoice_number",
+      "why": "not printed"
+     }
+    ],
+    "fills": [],
+    "corrections": []
+   },
+   "weight": 0.0,
+   "na": false
+  },
+  {
+   "rule_id": "D4.7",
+   "defence": "D4",
+   "name": "PO",
+   "passed": false,
+   "severity": "hold",
+   "message": "No PO printed and no unique match: candidates PO-70048 (0.45), PO-70127 (0.45), PO-70118 (0.30).",
+   "evidence": {
+    "candidates": [
+     {
+      "po_id": "PO-70048",
+      "score": 0.45,
+      "items": 0.6,
+      "amount": 0.0,
+      "date": 0.3,
+      "balance_ok": true,
+      "remaining": 17568.3,
+      "exact": false,
+      "fit": null
+     },
+     {
+      "po_id": "PO-70127",
+      "score": 0.45,
+      "items": 0.6,
+      "amount": 0.0,
+      "date": 0.3,
+      "balance_ok": true,
+      "remaining": 9187.75,
+      "exact": false,
+      "fit": null
+     },
+     {
+      "po_id": "PO-70118",
+      "score": 0.3,
+      "items": 0.6,
+      "amount": 0.0,
+      "date": 0.3,
+      "balance_ok": false,
+      "remaining": 17413.7,
+      "exact": false,
+      "fit": null
+     },
+     {
+      "po_id": "PO-70013",
+      "score": 0.165,
+      "items": 0.3,
+      "amount": 0.0,
+      "date": 0.3,
+      "balance_ok": false,
+      "remaining": 5384.9,
+      "exact": false,
+      "fit": null
+     }
+    ],
+    "chosen": null,
+    "unique": false,
+    "gap": 0.0
+   },
+   "weight": 0.0,
+   "na": false
+  }
+ ],
+ "ext": {
+  "document_type": "invoice",
+  "vendor_name": "Lindau Maschinenbau GmbH",
+  "vendor_tax_id": "DE909890920",
+  "vendor_address": "12 Industrieweg, Augsburg",
+  "invoice_number": null,
+  "invoice_date": null,
+  "due_date": null,
+  "payment_terms": null,
+  "po_number": null,
+  "currency": "EUR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "LM-SB2210",
+    "description": "Spindle bearing assembly SB-2210",
+    "quantity": 5.0,
+    "unit_price": 1.6,
+    "amount": 8.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "LM-CPL3",
+    "description": "Flexible coupling size 3",
+    "quantity": 10.0,
+    "unit_price": 0.0,
+    "amount": 0.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 8.0,
+  "tax_rate": 19.0,
+  "tax_amount": 1.52,
+  "tax_breakdown": [],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 9.52,
+  "amount_in_words": null,
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Lindau Maschinenbau GmbH",
+   "account_number": "DE28761249594214672338",
+   "ifsc": null,
+   "swift": "DEUTDEFFXXX",
+   "bank_name": "Deutsche Bank AG"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 0.9,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "ext_read": {
+  "document_type": "invoice",
+  "vendor_name": "Lindau Maschinenbau GmbH",
+  "vendor_tax_id": "DE909890920",
+  "vendor_address": "12 Industrieweg, Augsburg",
+  "invoice_number": null,
+  "invoice_date": null,
+  "due_date": null,
+  "payment_terms": null,
+  "po_number": null,
+  "currency": "EUR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "LM-SB2210",
+    "description": "Spindle bearing assembly SB-2210",
+    "quantity": 5.0,
+    "unit_price": 1.6,
+    "amount": 8.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "LM-CPL3",
+    "description": "Flexible coupling size 3",
+    "quantity": 10.0,
+    "unit_price": 0.0,
+    "amount": 0.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 8.0,
+  "tax_rate": 19.0,
+  "tax_amount": 1.52,
+  "tax_breakdown": [],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 9.52,
+  "amount_in_words": null,
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Lindau Maschinenbau GmbH",
+   "account_number": "DE28761249594214672338",
+   "ifsc": null,
+   "swift": "DEUTDEFFXXX",
+   "bank_name": "Deutsche Bank AG"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 0.9,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "fills": [
+  {
+   "field": "subtotal",
+   "value": 8.0,
+   "source": "computed",
+   "how": "sum of line amounts + charges"
+  },
+  {
+   "field": "tax_amount",
+   "value": 1.52,
+   "source": "computed",
+   "how": "subtotal x tax rate"
+  },
+  {
+   "field": "total",
+   "value": 9.52,
+   "source": "computed",
+   "how": "subtotal + tax (arithmetic rebuild)"
+  }
+ ],
+ "corrections": [],
+ "missing": [
+  {
+   "field": "invoice_date",
+   "why": "missing"
+  },
+  {
+   "field": "invoice_number",
+   "why": "not printed"
+  }
+ ],
+ "timings": {
+  "intake": 1.4,
+  "read": 12245.3,
+  "extract": 16371.1,
+  "verify": 2.7,
+  "match": 26.6,
+  "D0": 1.0,
+  "D1": 5.8,
+  "D2": 2.1,
+  "D3": 0.8,
+  "D4": 1.0,
+  "decide": 1.2,
+  "resolve": 10.0,
+  "total": 28724.1,
+  "complete": 28724.1
+ },
+ "cost_usd": 0.0007105000000000001,
+ "cached": false,
+ "readers": {
+  "ocr": {
+   "ok": true,
+   "model": "gemini:gemini-3.5-flash-lite",
+   "ms": 3696,
+   "cached": false,
+   "error": null,
+   "tried": [
+    {
+     "model": "groq:openai/gpt-oss-120b",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: groq:openai/gpt-oss-120b rate-limited until 23:22"
+    },
+    {
+     "model": "gemini:gemini-3.5-flash-lite",
+     "ok": true,
+     "ms": 3696,
+     "cached": false,
+     "error": null
+    }
+   ],
+   "engine": "doctr"
+  },
+  "vision": {
+   "ok": true,
+   "model": "gemini:gemini-3.5-flash-lite",
+   "ms": 3688,
+   "cached": false,
+   "error": null,
+   "tried": [
+    {
+     "model": "gemini:gemini-3.5-flash",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: gemini:gemini-3.5-flash rate-limited until 23:23"
+    },
+    {
+     "model": "gemini:gemini-3.5-flash-lite",
+     "ok": true,
+     "ms": 3688,
+     "cached": false,
+     "error": null
+    }
+   ],
+   "engine": null
+  }
+ },
+ "quality": {
+  "kind": "scan",
+  "rotation": 0,
+  "skew": -0.2,
+  "perspective": true,
+  "blur": 76.7,
+  "usable": true,
+  "pages": 1,
+  "ocr_engine": "doctr",
+  "ocr_conf": 0.997
+ },
+ "vendor_id": "WX1",
+ "po_id": null,
+ "po_source": "none",
+ "internal_ref": "IP-INT-00001",
+ "payable": null,
+ "children": null,
+ "audit": [
+  {
+   "event": "intake",
+   "data": "{\"filename\": \"t2-060-d4-phone-photo.jpg\", \"sha256\": \"464f8d2136dce4042c21fc8ea731034fd2f985b952061e38cb9eaa18dc5ecd1e\", \"sender\": \"accounts@lindaumaschinenbaugmbh.de\", \"bytes\": 201650}"
+  },
+  {
+   "event": "decision",
+   "data": "{\"decision\": \"HOLD\", \"reason\": \"Needs human review: D4.3 3 value(s) not found on the page: line_items.0.amount, line_items.1.unit_price, line_items.1.amount.; D4.6 Cannot fill from trusted data: invoice_date (missing), invoice_number (not printed). Vendor request sent; internal ref IP-INT-00001.; D4.7 No PO printed and no unique match: candidates PO-70048 (0.45), PO-70127 (0.45), PO-70118 (0.30).\", \"failed\": [\"D4.3\", \"D4.6\", \"D4.7\"]}"
+  },
+  {
+   "event": "resolved",
+   "data": "{\"decision\": \"HOLD\", \"payments\": [], \"notifications\": [\"N-00001\"], \"tasks\": [\"T-00001\"]}"
+  }
+ ],
+ "notifications": [
+  {
+   "kind": "vendor_request",
+   "to_role": "vendor",
+   "to_email": "meowyadav2+vendor.wx1@gmail.com",
+   "subject": "Information needed for your invoice IP-INT-00001",
+   "status": "logged"
+  }
+ ],
+ "tasks": [
+  {
+   "type": "scan_review",
+   "title": "Review IP-INT-00001: Needs human review: D4.3 3 value(s) not found on the page: line 1 amount, line 2 unit price, line 2 amount, D4.6 Cannot fill from trusted data: invoice date (mi",
+   "assignee_role": "ap"
+  }
+ ],
+ "wall_s": 28.73
+}

@@ -1,0 +1,416 @@
+{
+ "case_id": "t2-045-d3-unit-price-raised",
+ "split": "test_v2",
+ "gt": {
+  "case_id": "t2-045-d3-unit-price-raised",
+  "split": "t2",
+  "scenario": "d3-unit-price-raised",
+  "template": "gst_tax",
+  "template_seen": true,
+  "format": "png",
+  "file": "t2-045-d3-unit-price-raised.png",
+  "file_type": "png",
+  "currency": "INR",
+  "vendor_id": "W02",
+  "sender_email": "accounts@indusprintingltd.co.in",
+  "defences": [
+   "D3"
+  ],
+  "defects": [],
+  "hard_negative": false,
+  "expected": {
+   "decision": "PARTIAL",
+   "doc_type": "invoice",
+   "rule_ids": [
+    "D3.3"
+   ],
+   "autofills": [],
+   "corrections": [],
+   "vendor_request": [],
+   "children": [],
+   "payable": 91709.6
+  },
+  "fields": {
+   "document_type": "invoice",
+   "vendor_name": "Indus Printing Ltd",
+   "vendor_tax_id": "29IWQCV9856E1ZY",
+   "invoice_number": "IPL1328",
+   "invoice_date": "2026-12-19",
+   "due_date": null,
+   "payment_terms": "2/10 Net 30",
+   "po_number": "PO-70094",
+   "currency": "INR",
+   "billing_period": null,
+   "line_items": [
+    {
+     "item_code": "IPL-LBL4",
+     "description": "Thermal labels 100x150 (roll of 500)",
+     "quantity": 20,
+     "unit_price": 548,
+     "amount": 10960
+    },
+    {
+     "item_code": "IPL-BRO8",
+     "description": "Product brochure A4 8-page (per 100)",
+     "quantity": 20,
+     "unit_price": 3155.62,
+     "amount": 63112.4
+    },
+    {
+     "item_code": "IPL-VCRD",
+     "description": "Visiting cards 350 gsm (box of 100)",
+     "quantity": 20,
+     "unit_price": 361,
+     "amount": 7220
+    }
+   ],
+   "extra_charges": [],
+   "subtotal": 81292.4,
+   "tax_rate": 18.0,
+   "tax_amount": 14632.63,
+   "total": 95925.03,
+   "amount_in_words": "Rupees Ninety-Five Thousand Nine Hundred Twenty-Five and Three Paise Only",
+   "prices_include_tax": false,
+   "bank": {
+    "account_holder": "Indus Printing Ltd",
+    "account_number": "48783432911644",
+    "ifsc": "YESB0746187",
+    "swift": "YESBINBB",
+    "bank_name": "Yes Bank"
+   }
+  },
+  "truth": {
+   "subtotal": 81292.4,
+   "tax_amount": 14632.63,
+   "total": 95925.03,
+   "vendor_id": "W02",
+   "po_id": "PO-70094",
+   "invoice_number": "IPL1328"
+  },
+  "preconditions": [],
+  "damage": {},
+  "note": "",
+  "extra": {},
+  "original": null
+ },
+ "ok": true,
+ "decision": "PARTIAL",
+ "reason": "Pay INR 91,709.60 for received, correctly priced lines; hold INR 4,215.43: D3.3 Line 2 (IPL-BRO8): unit price 3,155.62 vs PO 2,977.00 (+3,572.40 > tolerance 500.00). Paying PO price.",
+ "kind": "PARTIAL",
+ "rules": [
+  {
+   "rule_id": "D3.3",
+   "defence": "D3",
+   "name": "Unit price vs PO",
+   "passed": false,
+   "severity": "partial",
+   "message": "Line 2 (IPL-BRO8): unit price 3,155.62 vs PO 2,977.00 (+3,572.40 > tolerance 500.00). Paying PO price.",
+   "evidence": {
+    "issues": [
+     {
+      "line": 2,
+      "item": "IPL-BRO8",
+      "invoice_price": 3155.62,
+      "po_price": 2977.0,
+      "delta": 3572.4,
+      "allowed": 500.0
+     }
+    ],
+    "tolerance": {
+     "pct": 0.02,
+     "abs": 500.0
+    }
+   },
+   "weight": 0.0,
+   "na": false
+  }
+ ],
+ "ext": {
+  "document_type": "invoice",
+  "vendor_name": "Indus Printing Ltd",
+  "vendor_tax_id": "29IWQCV9856E1ZY",
+  "vendor_address": "60, Ambattur Industrial Estate, Hubballi 587703, Karnataka",
+  "invoice_number": "IPL1328",
+  "invoice_date": "2026-12-19",
+  "due_date": "2027-01-18",
+  "payment_terms": "2/101 Net30",
+  "po_number": "PO-70094",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "IPL-LBL4",
+    "description": "Thermal labels 100x150 (roll of 500)",
+    "quantity": 20.0,
+    "unit_price": 548.0,
+    "amount": 10960.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "IPL-BRO8",
+    "description": "Product brochure A4 8-page (per 100)",
+    "quantity": 20.0,
+    "unit_price": 3155.62,
+    "amount": 63112.4,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "IPL-VCRD",
+    "description": "Visiting cards 350 gsm (box of 100)",
+    "quantity": 20.0,
+    "unit_price": 361.0,
+    "amount": 7220.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 81292.4,
+  "tax_rate": null,
+  "tax_amount": 14632.63,
+  "tax_breakdown": [
+   {
+    "rate": 9.0,
+    "taxable": null,
+    "tax": 7316.31
+   },
+   {
+    "rate": 9.0,
+    "taxable": null,
+    "tax": 7316.32
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 95925.03,
+  "amount_in_words": "Rupees Ninety-Five Thousand Nine Hundred Twenty-Five and Three Paise Only",
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Indus Printing Ltd",
+   "account_number": "48783432911644",
+   "ifsc": "YESB0746187",
+   "swift": "YESBINBB",
+   "bank_name": "Yes Bank"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "ext_read": {
+  "document_type": "invoice",
+  "vendor_name": "Indus Printing Ltd",
+  "vendor_tax_id": "29IWQCV9856E1ZY",
+  "vendor_address": "60, Ambattur Industrial Estate, Hubballi 587703, Karnataka",
+  "invoice_number": "IPL1328",
+  "invoice_date": "2026-12-19",
+  "due_date": null,
+  "payment_terms": "2/101 Net30",
+  "po_number": "PO-70094",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "IPL-LBL4",
+    "description": "Thermal labels 100x150 (roll of 500)",
+    "quantity": 20.0,
+    "unit_price": 548.0,
+    "amount": 10960.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "IPL-BRO8",
+    "description": "Product brochure A4 8-page (per 100)",
+    "quantity": 20.0,
+    "unit_price": 3155.62,
+    "amount": 63112.4,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "IPL-VCRD",
+    "description": "Visiting cards 350 gsm (box of 100)",
+    "quantity": 20.0,
+    "unit_price": 361.0,
+    "amount": 7220.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 81292.4,
+  "tax_rate": null,
+  "tax_amount": 14632.63,
+  "tax_breakdown": [
+   {
+    "rate": 9.0,
+    "taxable": null,
+    "tax": 7316.31
+   },
+   {
+    "rate": 9.0,
+    "taxable": null,
+    "tax": 7316.32
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 95925.03,
+  "amount_in_words": "Rupees Ninety-Five Thousand Nine Hundred Twenty-Five and Three Paise Only",
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Indus Printing Ltd",
+   "account_number": "48783432911644",
+   "ifsc": "YESB0746187",
+   "swift": "YESBINBB",
+   "bank_name": "Yes Bank"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "fills": [
+  {
+   "field": "due_date",
+   "value": "2027-01-18",
+   "source": "terms",
+   "how": "invoice date + '2/101 Net30'"
+  }
+ ],
+ "corrections": [],
+ "missing": [],
+ "timings": {
+  "intake": 0.8,
+  "read": 7559.4,
+  "extract": 31312.0,
+  "verify": 26.3,
+  "match": 10.2,
+  "D0": 1.0,
+  "D1": 9.7,
+  "D2": 2.5,
+  "D3": 1.0,
+  "D4": 1.1,
+  "decide": 0.8,
+  "resolve": 23.7,
+  "total": 39014.5,
+  "complete": 39014.5
+ },
+ "cost_usd": 0.0009260000000000001,
+ "cached": false,
+ "readers": {
+  "ocr": {
+   "ok": true,
+   "model": "gemini:gemini-3.1-flash-lite",
+   "ms": 2446,
+   "cached": false,
+   "error": null,
+   "tried": [
+    {
+     "model": "groq:openai/gpt-oss-120b",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: groq:openai/gpt-oss-120b rate-limited until 23:22"
+    },
+    {
+     "model": "gemini:gemini-3.5-flash-lite",
+     "ok": false,
+     "ms": 1318,
+     "cached": false,
+     "error": "InstructorRetryException: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}"
+    },
+    {
+     "model": "gemini:gemini-3.1-flash-lite",
+     "ok": true,
+     "ms": 2446,
+     "cached": false,
+     "error": null
+    }
+   ],
+   "engine": "doctr"
+  },
+  "vision": {
+   "ok": true,
+   "model": "gemini:gemini-3.5-flash-lite",
+   "ms": 25278,
+   "cached": false,
+   "error": null,
+   "tried": [
+    {
+     "model": "gemini:gemini-3.5-flash",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: gemini:gemini-3.5-flash rate-limited until 23:23"
+    },
+    {
+     "model": "gemini:gemini-3.5-flash-lite",
+     "ok": true,
+     "ms": 25278,
+     "cached": false,
+     "error": null
+    }
+   ],
+   "engine": null
+  }
+ },
+ "quality": {
+  "kind": "scan",
+  "rotation": 0,
+  "skew": 0.2,
+  "perspective": false,
+  "blur": 536.9,
+  "usable": true,
+  "pages": 1,
+  "ocr_engine": "doctr",
+  "ocr_conf": 0.985
+ },
+ "vendor_id": "W02",
+ "po_id": "PO-70094",
+ "po_source": "invoice",
+ "internal_ref": null,
+ "payable": 91709.6,
+ "children": null,
+ "audit": [
+  {
+   "event": "intake",
+   "data": "{\"filename\": \"t2-045-d3-unit-price-raised.png\", \"sha256\": \"2516ce3a72cb67944ea106faffdf847976e7a97ac92c0c3cfd22fab9083a3423\", \"sender\": \"accounts@indusprintingltd.co.in\", \"bytes\": 5460086}"
+  },
+  {
+   "event": "decision",
+   "data": "{\"decision\": \"PARTIAL\", \"reason\": \"Pay INR 91,709.60 for received, correctly priced lines; hold INR 4,215.43: D3.3 Line 2 (IPL-BRO8): unit price 3,155.62 vs PO 2,977.00 (+3,572.40 > tolerance 500.00). Paying PO price.\", \"failed\": [\"D3.3\"]}"
+  },
+  {
+   "event": "resolved",
+   "data": "{\"decision\": \"PARTIAL\", \"payments\": [\"PAY-00001\"], \"notifications\": [\"N-00001\", \"N-00002\"], \"tasks\": []}"
+  }
+ ],
+ "notifications": [
+  {
+   "kind": "credit_note_request",
+   "to_role": "vendor",
+   "to_email": "meowyadav2+vendor.w02@gmail.com",
+   "subject": "Credit note request: invoice IPL1328",
+   "status": "logged"
+  },
+  {
+   "kind": "po_owner_note",
+   "to_role": "po_owner",
+   "to_email": "meowyadav2+po.farhan@gmail.com",
+   "subject": "PO PO-70094 is 100% consumed",
+   "status": "logged"
+  }
+ ],
+ "tasks": [],
+ "wall_s": 39.02
+}

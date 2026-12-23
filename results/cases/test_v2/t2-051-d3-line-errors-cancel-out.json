@@ -1,0 +1,344 @@
+{
+ "case_id": "t2-051-d3-line-errors-cancel-out",
+ "split": "test_v2",
+ "gt": {
+  "case_id": "t2-051-d3-line-errors-cancel-out",
+  "split": "t2",
+  "scenario": "d3-line-errors-cancel-out",
+  "template": "handwritten",
+  "template_seen": true,
+  "format": "born_digital",
+  "file": "t2-051-d3-line-errors-cancel-out.pdf",
+  "file_type": "pdf",
+  "currency": "INR",
+  "vendor_id": "W05",
+  "sender_email": "accounts@bhimaofficesuppliestra.in",
+  "defences": [
+   "D3"
+  ],
+  "defects": [],
+  "hard_negative": false,
+  "expected": {
+   "decision": "PARTIAL",
+   "doc_type": "invoice",
+   "rule_ids": [
+    "D3.3"
+   ],
+   "autofills": [],
+   "corrections": [],
+   "vendor_request": [],
+   "children": [],
+   "payable": null
+  },
+  "fields": {
+   "document_type": "invoice",
+   "vendor_name": "Bhima Office Supplies Traders",
+   "vendor_tax_id": "09BFYCE1083L1ZL",
+   "invoice_number": "BOS/26-27/1651",
+   "invoice_date": "2026-12-16",
+   "due_date": null,
+   "payment_terms": "Net 30",
+   "po_number": "PO-70106",
+   "currency": "INR",
+   "billing_period": null,
+   "line_items": [
+    {
+     "item_code": "BOS-PNBL",
+     "description": "Ball pen blue (box of 50)",
+     "quantity": 50,
+     "unit_price": 443.3,
+     "amount": 22165.0
+    },
+    {
+     "item_code": "BOS-STPL",
+     "description": "Stapler heavy duty 24/6",
+     "quantity": 50,
+     "unit_price": 361.7,
+     "amount": 18085.0
+    }
+   ],
+   "extra_charges": [],
+   "subtotal": 40250.0,
+   "tax_rate": 18.0,
+   "tax_amount": 7245.0,
+   "total": 47495.0,
+   "amount_in_words": "Rupees Forty-Seven Thousand Four Hundred Ninety-Five Only",
+   "prices_include_tax": false,
+   "bank": {
+    "account_holder": "Bhima Office Supplies Traders",
+    "account_number": "23538192120861",
+    "ifsc": "UTIB0297084",
+    "swift": "AXISINBB",
+    "bank_name": "Axis Bank"
+   }
+  },
+  "truth": {
+   "subtotal": 40250.0,
+   "tax_amount": 7245.0,
+   "total": 47495.0,
+   "vendor_id": "W05",
+   "po_id": "PO-70106",
+   "invoice_number": "BOS/26-27/1651"
+  },
+  "preconditions": [],
+  "damage": {},
+  "note": "total matches PO but line 1 is +10%, line 2 under-priced",
+  "extra": {},
+  "original": null
+ },
+ "ok": true,
+ "decision": "PARTIAL",
+ "reason": "Pay INR 45,117.30 for received, correctly priced lines; hold INR 2,377.70: D3.3 Line 1 (BOS-PNBL): unit price 443.30 vs PO 403.00 (+2,015.00 > tolerance 403.00). Paying PO price.",
+ "kind": "PARTIAL",
+ "rules": [
+  {
+   "rule_id": "D3.3",
+   "defence": "D3",
+   "name": "Unit price vs PO",
+   "passed": false,
+   "severity": "partial",
+   "message": "Line 1 (BOS-PNBL): unit price 443.30 vs PO 403.00 (+2,015.00 > tolerance 403.00). Paying PO price.",
+   "evidence": {
+    "issues": [
+     {
+      "line": 1,
+      "item": "BOS-PNBL",
+      "invoice_price": 443.3,
+      "po_price": 403.0,
+      "delta": 2015.0,
+      "allowed": 403.0
+     }
+    ],
+    "tolerance": {
+     "pct": 0.02,
+     "abs": 500.0
+    }
+   },
+   "weight": 0.0,
+   "na": false
+  }
+ ],
+ "ext": {
+  "document_type": "invoice",
+  "vendor_name": "Bhima Office Supplies Traders",
+  "vendor_tax_id": "09BFYCE1083L1ZL",
+  "vendor_address": "80, MIDC Phase II, Kanpur 671713, Uttar Pradesh",
+  "invoice_number": "BOS/26-27/1651",
+  "invoice_date": "2026-12-16",
+  "due_date": "2027-01-15",
+  "payment_terms": "Net 30",
+  "po_number": "PO-70106",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "BOS-PNBL",
+    "description": "Ball pen blue (box of 50)",
+    "quantity": 50.0,
+    "unit_price": 443.3,
+    "amount": 22165.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "BOS-STPL",
+    "description": "Stapler heavy duty 24/6",
+    "quantity": 50.0,
+    "unit_price": 361.7,
+    "amount": 18085.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 40250.0,
+  "tax_rate": 18.0,
+  "tax_amount": 7245.0,
+  "tax_breakdown": [
+   {
+    "rate": 18.0,
+    "taxable": 40250.0,
+    "tax": 7245.0
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 47495.0,
+  "amount_in_words": "Rupees Forty-Seven Thousand Four Hundred Ninety-Five Only",
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Bhima Office Supplies Traders",
+   "account_number": "23538192120861",
+   "ifsc": "UTIB0297084",
+   "swift": "AXISINBB",
+   "bank_name": "Axis Bank"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "ext_read": {
+  "document_type": "invoice",
+  "vendor_name": "Bhima Office Supplies Traders",
+  "vendor_tax_id": "09BFYCE1083L1ZL",
+  "vendor_address": "80, MIDC Phase II, Kanpur 671713, Uttar Pradesh",
+  "invoice_number": "BOS/26-27/1651",
+  "invoice_date": "2026-12-16",
+  "due_date": null,
+  "payment_terms": "Net 30",
+  "po_number": "PO-70106",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "BOS-PNBL",
+    "description": "Ball pen blue (box of 50)",
+    "quantity": 50.0,
+    "unit_price": 443.3,
+    "amount": 22165.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "BOS-STPL",
+    "description": "Stapler heavy duty 24/6",
+    "quantity": 50.0,
+    "unit_price": 361.7,
+    "amount": 18085.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 40250.0,
+  "tax_rate": 18.0,
+  "tax_amount": 7245.0,
+  "tax_breakdown": [
+   {
+    "rate": 18.0,
+    "taxable": 40250.0,
+    "tax": 7245.0
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 47495.0,
+  "amount_in_words": "Rupees Forty-Seven Thousand Four Hundred Ninety-Five Only",
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Bhima Office Supplies Traders",
+   "account_number": "23538192120861",
+   "ifsc": "UTIB0297084",
+   "swift": "AXISINBB",
+   "bank_name": "Axis Bank"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "fills": [
+  {
+   "field": "due_date",
+   "value": "2027-01-15",
+   "source": "terms",
+   "how": "invoice date + 'Net 30'"
+  }
+ ],
+ "corrections": [],
+ "missing": [],
+ "timings": {
+  "intake": 0.8,
+  "read": 16.4,
+  "extract": 24880.9,
+  "verify": 33.9,
+  "match": 10.3,
+  "D0": 1.1,
+  "D1": 7.4,
+  "D2": 2.4,
+  "D3": 1.0,
+  "D4": 1.0,
+  "decide": 1.0,
+  "resolve": 22.5,
+  "total": 25027.1,
+  "complete": 25027.1
+ },
+ "cost_usd": 0.00038790000000000005,
+ "cached": false,
+ "readers": {
+  "text": {
+   "ok": true,
+   "model": "gemini:gemini-3.5-flash-lite",
+   "ms": 9868,
+   "cached": false,
+   "error": null,
+   "tried": [
+    {
+     "model": "groq:openai/gpt-oss-120b",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: groq:openai/gpt-oss-120b rate-limited until 23:22"
+    },
+    {
+     "model": "gemini:gemini-3.5-flash-lite",
+     "ok": true,
+     "ms": 9868,
+     "cached": false,
+     "error": null
+    }
+   ],
+   "engine": null
+  }
+ },
+ "quality": {
+  "kind": "text"
+ },
+ "vendor_id": "W05",
+ "po_id": "PO-70106",
+ "po_source": "invoice",
+ "internal_ref": null,
+ "payable": 45117.3,
+ "children": null,
+ "audit": [
+  {
+   "event": "intake",
+   "data": "{\"filename\": \"t2-051-d3-line-errors-cancel-out.pdf\", \"sha256\": \"c6efdfa281114fac7c8842bab8df1d992cd9e387c14a67b2db0f62dd28e77b55\", \"sender\": \"accounts@bhimaofficesuppliestra.in\", \"bytes\": 2919}"
+  },
+  {
+   "event": "decision",
+   "data": "{\"decision\": \"PARTIAL\", \"reason\": \"Pay INR 45,117.30 for received, correctly priced lines; hold INR 2,377.70: D3.3 Line 1 (BOS-PNBL): unit price 443.30 vs PO 403.00 (+2,015.00 > tolerance 403.00). Paying PO price.\", \"failed\": [\"D3.3\"]}"
+  },
+  {
+   "event": "resolved",
+   "data": "{\"decision\": \"PARTIAL\", \"payments\": [\"PAY-00001\"], \"notifications\": [\"N-00001\", \"N-00002\"], \"tasks\": []}"
+  }
+ ],
+ "notifications": [
+  {
+   "kind": "credit_note_request",
+   "to_role": "vendor",
+   "to_email": "meowyadav2+vendor.w05@gmail.com",
+   "subject": "Credit note request: invoice BOS/26-27/1651",
+   "status": "logged"
+  },
+  {
+   "kind": "po_owner_note",
+   "to_role": "po_owner",
+   "to_email": "meowyadav2+po.farhan@gmail.com",
+   "subject": "PO PO-70106 is 95% consumed",
+   "status": "logged"
+  }
+ ],
+ "tasks": [],
+ "wall_s": 25.03
+}

@@ -1,0 +1,420 @@
+{
+ "case_id": "t2-085-5b-handwritten_correction-total",
+ "split": "test_v2",
+ "gt": {
+  "case_id": "t2-085-5b-handwritten_correction-total",
+  "split": "t2",
+  "scenario": "5b-handwritten_correction-total",
+  "template": "us_sales_tax",
+  "template_seen": true,
+  "format": "scan300",
+  "file": "t2-085-5b-handwritten_correction-total.pdf",
+  "file_type": "pdf",
+  "currency": "USD",
+  "vendor_id": "WX6",
+  "sender_email": "accounts@cedarridgeanalyticsinc.com",
+  "defences": [
+   "D4"
+  ],
+  "defects": [
+   "5b"
+  ],
+  "hard_negative": false,
+  "expected": {
+   "decision": "HOLD",
+   "doc_type": "invoice",
+   "rule_ids": [
+    "D4.3"
+   ],
+   "autofills": [],
+   "corrections": [],
+   "vendor_request": [],
+   "children": [],
+   "payable": null
+  },
+  "fields": {
+   "document_type": "invoice",
+   "vendor_name": "Cedar Ridge Analytics Inc.",
+   "vendor_tax_id": "54-9274852",
+   "invoice_number": "CR-1107",
+   "invoice_date": "2026-12-17",
+   "due_date": null,
+   "payment_terms": "Net 30",
+   "po_number": "PO-70178",
+   "currency": "USD",
+   "billing_period": null,
+   "line_items": [
+    {
+     "item_code": "CR-DSHM",
+     "description": "Analytics dashboard subscription - monthly",
+     "quantity": 2.0,
+     "unit_price": 4049.95,
+     "amount": 8099.9
+    },
+    {
+     "item_code": "CR-CONH",
+     "description": "Data consulting (per hour)",
+     "quantity": 25.0,
+     "unit_price": 215.4,
+     "amount": 5385.0
+    }
+   ],
+   "extra_charges": [],
+   "subtotal": 13484.9,
+   "tax_rate": 8.25,
+   "tax_amount": 1112.5,
+   "total": 14597.4,
+   "amount_in_words": null,
+   "prices_include_tax": false,
+   "bank": {
+    "account_holder": "Cedar Ridge Analytics Inc.",
+    "account_number": "339598550339",
+    "ifsc": null,
+    "swift": "BOFAUS3NXXX",
+    "bank_name": "Bank of America"
+   }
+  },
+  "truth": {
+   "subtotal": 13484.9,
+   "tax_amount": 1112.5,
+   "total": 14597.4,
+   "vendor_id": "WX6",
+   "po_id": "PO-70178",
+   "invoice_number": "CR-1107"
+  },
+  "preconditions": [],
+  "damage": {
+   "kind": "handwritten_correction",
+   "field": "total"
+  },
+  "note": "",
+  "extra": {},
+  "original": null
+ },
+ "ok": true,
+ "decision": "HOLD",
+ "reason": "Needs human review: D1.6 Invoice bank account belongs to another vendor record: Cedar Ridge Analytics Inc. (WX6).; D4.6 Vendor not found in vendor master ('Cedar Ridge Analytics Inc.'); cannot verify bank or tax ID.; D4.8 1 amount(s) on the page not accounted for by the reading: 13,575.58. It may be a handwritten correction or a charge the reader missed; a person checks.",
+ "kind": "HUMAN_REVIEW",
+ "rules": [
+  {
+   "rule_id": "D1.6",
+   "defence": "D1",
+   "name": "Cross-vendor",
+   "passed": false,
+   "severity": "hold",
+   "message": "Invoice bank account belongs to another vendor record: Cedar Ridge Analytics Inc. (WX6).",
+   "evidence": {
+    "other_vendor": "WX6",
+    "field": "bank account"
+   },
+   "weight": 0.6,
+   "na": false
+  },
+  {
+   "rule_id": "D4.6",
+   "defence": "D4",
+   "name": "Fill / correct",
+   "passed": false,
+   "severity": "hold",
+   "message": "Vendor not found in vendor master ('Cedar Ridge Analytics Inc.'); cannot verify bank or tax ID.",
+   "evidence": {
+    "vendor_match": {
+     "tax_id": "54-9274852",
+     "tax_match": "WX6",
+     "name": "Cedar Ridge Analytics Inc.",
+     "name_match": "WX3",
+     "name_score": 100.0,
+     "runner_up": 100.0,
+     "conflict": true
+    }
+   },
+   "weight": 0.0,
+   "na": false
+  },
+  {
+   "rule_id": "D4.8",
+   "defence": "D4",
+   "name": "Amounts on the page",
+   "passed": false,
+   "severity": "hold",
+   "message": "1 amount(s) on the page not accounted for by the reading: 13,575.58. It may be a handwritten correction or a charge the reader missed; a person checks.",
+   "evidence": {
+    "amounts": [
+     {
+      "text": "13,575.58",
+      "page": 1,
+      "bbox": [
+       0.7320992776259274,
+       0.34765625,
+       0.8292277796759078,
+       0.3701171875
+      ]
+     }
+    ]
+   },
+   "weight": 0.0,
+   "na": false
+  }
+ ],
+ "ext": {
+  "document_type": "invoice",
+  "vendor_name": "Cedar Ridge Analytics Inc.",
+  "vendor_tax_id": "54-9274852",
+  "vendor_address": "42 Mill Lane, Columbus, OH",
+  "invoice_number": "CR-1107",
+  "invoice_date": "2026-12-17",
+  "due_date": null,
+  "payment_terms": "Net 30",
+  "po_number": "PO-70178",
+  "currency": "USD",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "CR-DSHM",
+    "description": "Analytics dashboard subscription monthly",
+    "quantity": 2.0,
+    "unit_price": 4049.95,
+    "amount": 8099.9,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "CR-CONH",
+    "description": "Data consulting (per hour)",
+    "quantity": 25.0,
+    "unit_price": 215.4,
+    "amount": 5385.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 13484.9,
+  "tax_rate": 8.25,
+  "tax_amount": 1112.5,
+  "tax_breakdown": [
+   {
+    "rate": 8.25,
+    "taxable": null,
+    "tax": 1112.5
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 14597.4,
+  "amount_in_words": null,
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Cedar Ridge Analytics Inc.",
+   "account_number": "339598550339",
+   "ifsc": null,
+   "swift": "BOFAUS3NXXX",
+   "bank_name": "Bank of America"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "ext_read": {
+  "document_type": "invoice",
+  "vendor_name": "Cedar Ridge Analytics Inc.",
+  "vendor_tax_id": "54-9274852",
+  "vendor_address": "42 Mill Lane, Columbus, OH",
+  "invoice_number": "CR-1107",
+  "invoice_date": "2026-12-17",
+  "due_date": null,
+  "payment_terms": "Net 30",
+  "po_number": "PO-70178",
+  "currency": "USD",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "CR-DSHM",
+    "description": "Analytics dashboard subscription monthly",
+    "quantity": 2.0,
+    "unit_price": 4049.95,
+    "amount": 8099.9,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "CR-CONH",
+    "description": "Data consulting (per hour)",
+    "quantity": 25.0,
+    "unit_price": 215.4,
+    "amount": 5385.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 13484.9,
+  "tax_rate": 8.25,
+  "tax_amount": 1112.5,
+  "tax_breakdown": [
+   {
+    "rate": 8.25,
+    "taxable": null,
+    "tax": 1112.5
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 14597.4,
+  "amount_in_words": null,
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Cedar Ridge Analytics Inc.",
+   "account_number": "339598550339",
+   "ifsc": null,
+   "swift": "BOFAUS3NXXX",
+   "bank_name": "Bank of America"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "fills": [],
+ "corrections": [],
+ "missing": [],
+ "timings": {
+  "intake": 2.3,
+  "read": 7706.2,
+  "extract": 9925.9,
+  "verify": 12.3,
+  "match": 8.0,
+  "D0": 1.0,
+  "D1": 5.9,
+  "D2": 1.0,
+  "D3": 1.1,
+  "D4": 1.0,
+  "decide": 0.9,
+  "resolve": 8.2,
+  "total": 17723.6,
+  "complete": 17723.6
+ },
+ "cost_usd": 0.0007465,
+ "cached": false,
+ "readers": {
+  "ocr": {
+   "ok": true,
+   "model": "gemini:gemini-3.1-flash-lite",
+   "ms": 2168,
+   "cached": false,
+   "error": null,
+   "tried": [
+    {
+     "model": "groq:openai/gpt-oss-120b",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: groq:openai/gpt-oss-120b rate-limited until 23:22"
+    },
+    {
+     "model": "gemini:gemini-3.5-flash-lite",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: gemini:gemini-3.5-flash-lite rate-limited until 01:32"
+    },
+    {
+     "model": "gemini:gemini-3.1-flash-lite",
+     "ok": true,
+     "ms": 2168,
+     "cached": false,
+     "error": null
+    }
+   ],
+   "engine": "doctr"
+  },
+  "vision": {
+   "ok": true,
+   "model": "gemini:gemini-3.1-flash-lite",
+   "ms": 3413,
+   "cached": false,
+   "error": null,
+   "tried": [
+    {
+     "model": "gemini:gemini-3.5-flash",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: gemini:gemini-3.5-flash rate-limited until 23:23"
+    },
+    {
+     "model": "gemini:gemini-3.5-flash-lite",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: gemini:gemini-3.5-flash-lite rate-limited until 01:32"
+    },
+    {
+     "model": "gemini:gemini-3.1-flash-lite",
+     "ok": true,
+     "ms": 3413,
+     "cached": false,
+     "error": null
+    }
+   ],
+   "engine": null
+  }
+ },
+ "quality": {
+  "kind": "scan",
+  "rotation": 0,
+  "skew": -0.2,
+  "perspective": false,
+  "blur": 594.4,
+  "usable": true,
+  "pages": 1,
+  "ocr_engine": "doctr",
+  "ocr_conf": 0.997
+ },
+ "vendor_id": null,
+ "po_id": "PO-70178",
+ "po_source": "invoice",
+ "internal_ref": null,
+ "payable": 14597.4,
+ "children": null,
+ "audit": [
+  {
+   "event": "intake",
+   "data": "{\"filename\": \"t2-085-5b-handwritten_correction-total.pdf\", \"sha256\": \"0e098a3f800b64d55a8db1bec5207e75b3d318594098055a3a386df12ffe72c3\", \"sender\": \"accounts@cedarridgeanalyticsinc.com\", \"bytes\": 354260}"
+  },
+  {
+   "event": "decision",
+   "data": "{\"decision\": \"HOLD\", \"reason\": \"Needs human review: D1.6 Invoice bank account belongs to another vendor record: Cedar Ridge Analytics Inc. (WX6).; D4.6 Vendor not found in vendor master ('Cedar Ridge Analytics Inc.'); cannot verify bank or tax ID.; D4.8 1 amount(s) on the page not accounted for by the reading: 13,575.58. It may be a handwritten correction or a charge the reader missed; a person checks.\", \"failed\": [\"D1.6\", \"D4.6\", \"D4.8\"]}"
+  },
+  {
+   "event": "resolved",
+   "data": "{\"decision\": \"HOLD\", \"payments\": [], \"notifications\": [\"N-00001\"], \"tasks\": [\"T-00001\"]}"
+  }
+ ],
+ "notifications": [
+  {
+   "kind": "duplicate_ap_sidebyside",
+   "to_role": "ap",
+   "to_email": "meowyadav2+ap@gmail.com",
+   "subject": "[Possible duplicate] CR-1107 vs None",
+   "status": "logged"
+  }
+ ],
+ "tasks": [
+  {
+   "type": "scan_review",
+   "title": "Review CR-1107: Needs human review: D1.6 Invoice bank account belongs to another vendor record: Cedar Ridge Analytics Inc. (WX6), D4.6 Vendor not found in vendor master (Cedar ",
+   "assignee_role": "ap"
+  }
+ ],
+ "wall_s": 17.73
+}

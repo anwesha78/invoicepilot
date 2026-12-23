@@ -1,0 +1,405 @@
+{
+ "case_id": "t2-016-d1-exact-file",
+ "split": "test_v2",
+ "gt": {
+  "case_id": "t2-016-d1-exact-file",
+  "split": "t2",
+  "scenario": "d1-exact-file",
+  "template": "us_sales_tax",
+  "template_seen": true,
+  "format": "born_digital",
+  "file": "t2-016-d1-exact-file.pdf",
+  "file_type": "pdf",
+  "currency": "USD",
+  "vendor_id": "WX6",
+  "sender_email": "accounts@cedarridgeanalyticsinc.com",
+  "defences": [
+   "D1"
+  ],
+  "defects": [],
+  "hard_negative": false,
+  "expected": {
+   "decision": "REJECTED",
+   "doc_type": "invoice",
+   "rule_ids": [
+    "D1.1"
+   ],
+   "autofills": [],
+   "corrections": [],
+   "vendor_request": [],
+   "children": [],
+   "payable": null
+  },
+  "fields": {
+   "document_type": "invoice",
+   "vendor_name": "Cedar Ridge Analytics Inc.",
+   "vendor_tax_id": "54-9274852",
+   "invoice_number": "CR/26-27/1104",
+   "invoice_date": "2026-11-21",
+   "due_date": null,
+   "payment_terms": "Net 30",
+   "po_number": "PO-70033",
+   "currency": "USD",
+   "billing_period": null,
+   "line_items": [
+    {
+     "item_code": "CR-CONH",
+     "description": "Data consulting (per hour)",
+     "quantity": 12.0,
+     "unit_price": 215.4,
+     "amount": 2584.8
+    },
+    {
+     "item_code": "CR-DSHM",
+     "description": "Analytics dashboard subscription - monthly",
+     "quantity": 20.0,
+     "unit_price": 4049.95,
+     "amount": 80999.0
+    }
+   ],
+   "extra_charges": [],
+   "subtotal": 83583.8,
+   "tax_rate": 8.25,
+   "tax_amount": 6895.66,
+   "total": 90479.46,
+   "amount_in_words": null,
+   "prices_include_tax": false,
+   "bank": {
+    "account_holder": "Cedar Ridge Analytics Inc.",
+    "account_number": "339598550339",
+    "ifsc": null,
+    "swift": "BOFAUS3NXXX",
+    "bank_name": "Bank of America"
+   }
+  },
+  "truth": {
+   "subtotal": 83583.8,
+   "tax_amount": 6895.66,
+   "total": 90479.46,
+   "vendor_id": "WX6",
+   "po_id": "PO-70033",
+   "invoice_number": "CR/26-27/1104"
+  },
+  "preconditions": [],
+  "damage": {},
+  "note": "",
+  "extra": {},
+  "original": {
+   "invoice_no": "CR/26-27/1104",
+   "payment_ref": "SWIFT202655509389",
+   "paid_date": "2026-12-12",
+   "amount": 90479.46,
+   "vendor_id": "WX6"
+  }
+ },
+ "ok": true,
+ "decision": "REJECTED",
+ "reason": "Duplicate of CR/26-27/1104 paid on 2026-12-12 (ref SWIFT202655509389); duplicate score 1.00. D1.1 Identical file already received (CR/26-27/1104).",
+ "kind": "DUPLICATE",
+ "rules": [
+  {
+   "rule_id": "D1.1",
+   "defence": "D1",
+   "name": "File SHA-256",
+   "passed": false,
+   "severity": "reject",
+   "message": "Identical file already received (CR/26-27/1104).",
+   "evidence": {
+    "sha256": "3447856a24d08b15",
+    "original": "CR/26-27/1104"
+   },
+   "weight": 1.0,
+   "na": false
+  },
+  {
+   "rule_id": "D1.6",
+   "defence": "D1",
+   "name": "Cross-vendor",
+   "passed": false,
+   "severity": "hold",
+   "message": "Invoice bank account belongs to another vendor record: Cedar Ridge Analytics Inc. (WX6).",
+   "evidence": {
+    "other_vendor": "WX6",
+    "field": "bank account"
+   },
+   "weight": 0.6,
+   "na": false
+  },
+  {
+   "rule_id": "D3.2",
+   "defence": "D3",
+   "name": "Qty billed <= received",
+   "passed": false,
+   "severity": "hold",
+   "message": "Line 1 (CR-CONH): billed 12 but only 0 received and not yet billed (GRN 12, billed before 12).",
+   "evidence": {
+    "issues": [
+     {
+      "line": 1,
+      "item": "CR-CONH",
+      "billed": 12.0,
+      "received_unbilled": 0.0,
+      "received": 12.0,
+      "billed_before": 12.0
+     },
+     {
+      "line": 2,
+      "item": "CR-DSHM",
+      "billed": 20.0,
+      "received_unbilled": 0.0,
+      "received": 20.0,
+      "billed_before": 20.0
+     }
+    ]
+   },
+   "weight": 0.0,
+   "na": false
+  },
+  {
+   "rule_id": "D3.4",
+   "defence": "D3",
+   "name": "Cumulative <= PO",
+   "passed": false,
+   "severity": "hold",
+   "message": "Line 1 (CR-CONH): 12 already billed of PO qty 12; billing 12 more exceeds the PO.",
+   "evidence": {
+    "issues": [
+     {
+      "line": 1,
+      "item": "CR-CONH",
+      "billed": 12.0,
+      "po_qty": 12.0,
+      "billed_before": 12.0
+     },
+     {
+      "line": 2,
+      "item": "CR-DSHM",
+      "billed": 20.0,
+      "po_qty": 20.0,
+      "billed_before": 20.0
+     }
+    ]
+   },
+   "weight": 0.0,
+   "na": false
+  },
+  {
+   "rule_id": "D4.6",
+   "defence": "D4",
+   "name": "Fill / correct",
+   "passed": false,
+   "severity": "hold",
+   "message": "Vendor not found in vendor master ('Cedar Ridge Analytics Inc.'); cannot verify bank or tax ID.",
+   "evidence": {
+    "vendor_match": {
+     "tax_id": "54-9274852",
+     "tax_match": "WX6",
+     "name": "Cedar Ridge Analytics Inc.",
+     "name_match": "WX3",
+     "name_score": 100.0,
+     "runner_up": 100.0,
+     "conflict": true
+    }
+   },
+   "weight": 0.0,
+   "na": false
+  }
+ ],
+ "ext": {
+  "document_type": "invoice",
+  "vendor_name": "Cedar Ridge Analytics Inc.",
+  "vendor_tax_id": "54-9274852",
+  "vendor_address": "42 Mill Lane, Columbus, OH",
+  "invoice_number": "CR/26-27/1104",
+  "invoice_date": "2026-11-21",
+  "due_date": null,
+  "payment_terms": "Net 30",
+  "po_number": "PO-70033",
+  "currency": "USD",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "CR-CONH",
+    "description": "Data consulting (per hour)",
+    "quantity": 12.0,
+    "unit_price": 215.4,
+    "amount": 2584.8,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "CR-DSHM",
+    "description": "Analytics dashboard subscription - monthly",
+    "quantity": 20.0,
+    "unit_price": 4049.95,
+    "amount": 80999.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 83583.8,
+  "tax_rate": 8.25,
+  "tax_amount": 6895.66,
+  "tax_breakdown": [],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 90479.46,
+  "amount_in_words": null,
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Cedar Ridge Analytics Inc.",
+   "account_number": "339598550339",
+   "ifsc": null,
+   "swift": "BOFAUS3NXXX",
+   "bank_name": "Bank of America"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "ext_read": {
+  "document_type": "invoice",
+  "vendor_name": "Cedar Ridge Analytics Inc.",
+  "vendor_tax_id": "54-9274852",
+  "vendor_address": "42 Mill Lane, Columbus, OH",
+  "invoice_number": "CR/26-27/1104",
+  "invoice_date": "2026-11-21",
+  "due_date": null,
+  "payment_terms": "Net 30",
+  "po_number": "PO-70033",
+  "currency": "USD",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "CR-CONH",
+    "description": "Data consulting (per hour)",
+    "quantity": 12.0,
+    "unit_price": 215.4,
+    "amount": 2584.8,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "CR-DSHM",
+    "description": "Analytics dashboard subscription - monthly",
+    "quantity": 20.0,
+    "unit_price": 4049.95,
+    "amount": 80999.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 83583.8,
+  "tax_rate": 8.25,
+  "tax_amount": 6895.66,
+  "tax_breakdown": [],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 90479.46,
+  "amount_in_words": null,
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Cedar Ridge Analytics Inc.",
+   "account_number": "339598550339",
+   "ifsc": null,
+   "swift": "BOFAUS3NXXX",
+   "bank_name": "Bank of America"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "fills": [],
+ "corrections": [],
+ "missing": [],
+ "timings": {
+  "intake": 0.9,
+  "read": 16.4,
+  "extract": 12399.3,
+  "verify": 14.8,
+  "match": 10.3,
+  "D0": 1.4,
+  "D1": 9.6,
+  "D2": 1.8,
+  "D3": 1.1,
+  "D4": 1.8,
+  "decide": 7.1,
+  "resolve": 10.0,
+  "total": 12582.9,
+  "complete": 12582.9
+ },
+ "cost_usd": 0.0003463,
+ "cached": false,
+ "readers": {
+  "text": {
+   "ok": true,
+   "model": "gemini:gemini-3.5-flash-lite",
+   "ms": 2103,
+   "cached": false,
+   "error": null,
+   "tried": [
+    {
+     "model": "groq:openai/gpt-oss-120b",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: groq:openai/gpt-oss-120b rate-limited until 23:22"
+    },
+    {
+     "model": "gemini:gemini-3.5-flash-lite",
+     "ok": true,
+     "ms": 2103,
+     "cached": false,
+     "error": null
+    }
+   ],
+   "engine": null
+  }
+ },
+ "quality": {
+  "kind": "text"
+ },
+ "vendor_id": null,
+ "po_id": "PO-70033",
+ "po_source": "invoice",
+ "internal_ref": null,
+ "payable": 0.0,
+ "children": null,
+ "audit": [
+  {
+   "event": "intake",
+   "data": "{\"filename\": \"t2-016-d1-exact-file.pdf\", \"sha256\": \"3447856a24d08b157a70e4988244038d2897138cd3d2ff4eb042eb0f10ebbe60\", \"sender\": \"accounts@cedarridgeanalyticsinc.com\", \"bytes\": 2883}"
+  },
+  {
+   "event": "decision",
+   "data": "{\"decision\": \"REJECTED\", \"reason\": \"Duplicate of CR/26-27/1104 paid on 2026-12-12 (ref SWIFT202655509389); duplicate score 1.00. D1.1 Identical file already received (CR/26-27/1104).\", \"failed\": [\"D1.1\", \"D1.6\", \"D3.2\", \"D3.4\", \"D4.6\"]}"
+  },
+  {
+   "event": "resolved",
+   "data": "{\"decision\": \"REJECTED\", \"payments\": [], \"notifications\": [\"N-00001\"], \"tasks\": []}"
+  }
+ ],
+ "notifications": [
+  {
+   "kind": "duplicate_ap_sidebyside",
+   "to_role": "ap",
+   "to_email": "meowyadav2+ap@gmail.com",
+   "subject": "[Duplicate blocked] CR/26-27/1104 vs CR/26-27/1104",
+   "status": "logged"
+  }
+ ],
+ "tasks": [],
+ "wall_s": 12.59
+}

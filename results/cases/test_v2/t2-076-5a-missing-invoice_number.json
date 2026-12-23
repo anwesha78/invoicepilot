@@ -1,0 +1,413 @@
+{
+ "case_id": "t2-076-5a-missing-invoice_number",
+ "split": "test_v2",
+ "gt": {
+  "case_id": "t2-076-5a-missing-invoice_number",
+  "split": "t2",
+  "scenario": "5a-missing-invoice_number",
+  "template": "minimal",
+  "template_seen": true,
+  "format": "png",
+  "file": "t2-076-5a-missing-invoice_number.png",
+  "file_type": "png",
+  "currency": "INR",
+  "vendor_id": "W17",
+  "sender_email": "accounts@taptielectricalstrader.in",
+  "defences": [
+   "D4"
+  ],
+  "defects": [
+   "5a"
+  ],
+  "hard_negative": false,
+  "expected": {
+   "decision": "HOLD",
+   "doc_type": "invoice",
+   "rule_ids": [
+    "D4.6"
+   ],
+   "autofills": [],
+   "corrections": [],
+   "vendor_request": [
+    "invoice_number"
+   ],
+   "children": [],
+   "payable": null
+  },
+  "fields": {
+   "document_type": "invoice",
+   "vendor_name": "Tapti Electricals Traders",
+   "vendor_tax_id": "08TCKCF1457L1ZM",
+   "invoice_number": null,
+   "invoice_date": "2026-12-19",
+   "due_date": null,
+   "payment_terms": "Net 30",
+   "po_number": "PO-70156",
+   "currency": "INR",
+   "billing_period": null,
+   "line_items": [
+    {
+     "item_code": "TET-SWB6",
+     "description": "Modular switch board 6-module",
+     "quantity": 100.0,
+     "unit_price": 484,
+     "amount": 48400.0
+    },
+    {
+     "item_code": "TET-DB8W",
+     "description": "Distribution board 8-way TPN",
+     "quantity": 8.0,
+     "unit_price": 5462,
+     "amount": 43696.0
+    }
+   ],
+   "extra_charges": [],
+   "subtotal": 92096.0,
+   "tax_rate": 18.0,
+   "tax_amount": 16577.28,
+   "total": 108673.28,
+   "amount_in_words": null,
+   "prices_include_tax": false,
+   "bank": {
+    "account_holder": "Tapti Electricals Traders",
+    "account_number": "77967955245357",
+    "ifsc": "PUNB0517902",
+    "swift": "PUNBINBB",
+    "bank_name": "Punjab National Bank"
+   }
+  },
+  "truth": {
+   "subtotal": 92096.0,
+   "tax_amount": 16577.28,
+   "total": 108673.28,
+   "vendor_id": "W17",
+   "po_id": "PO-70156",
+   "invoice_number": "TET1548"
+  },
+  "preconditions": [],
+  "damage": {},
+  "note": "",
+  "extra": {},
+  "original": null
+ },
+ "ok": true,
+ "decision": "HOLD",
+ "reason": "Needs human review: D4.6 Cannot fill from trusted data: invoice_number (not printed). Vendor request sent; internal ref IP-INT-00001.",
+ "kind": "HUMAN_REVIEW",
+ "rules": [
+  {
+   "rule_id": "D1.6",
+   "defence": "D1",
+   "name": "Cross-vendor",
+   "passed": false,
+   "severity": "signal",
+   "message": "Vendor record W17 duplicates W17D (Tapti Electricals Traders (Unit 2)): same tax ID / bank account. (invoices are de-duplicated across both records)",
+   "evidence": {
+    "duplicate_record": "W17",
+    "original_record": "W17D"
+   },
+   "weight": 0.1,
+   "na": false
+  },
+  {
+   "rule_id": "D4.6",
+   "defence": "D4",
+   "name": "Fill / correct",
+   "passed": false,
+   "severity": "hold",
+   "message": "Cannot fill from trusted data: invoice_number (not printed). Vendor request sent; internal ref IP-INT-00001.",
+   "evidence": {
+    "missing": [
+     {
+      "field": "invoice_number",
+      "why": "not printed"
+     }
+    ],
+    "fills": [
+     {
+      "field": "due_date",
+      "value": "2027-01-18",
+      "source": "terms",
+      "how": "invoice date + 'Net 30'"
+     }
+    ],
+    "corrections": []
+   },
+   "weight": 0.0,
+   "na": false
+  }
+ ],
+ "ext": {
+  "document_type": "invoice",
+  "vendor_name": "TAPTI ELECTRICALS TRADERS",
+  "vendor_tax_id": "08TCKCF1457L1ZM",
+  "vendor_address": "202, Udyog Vihar Phase IV, Udaipur 754616, Rajasthan",
+  "invoice_number": null,
+  "invoice_date": "2026-12-19",
+  "due_date": "2027-01-18",
+  "payment_terms": "Net 30",
+  "po_number": "PO-70156",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "TET-SWB6",
+    "description": "Modular switch board 6-module",
+    "quantity": 100.0,
+    "unit_price": 484.0,
+    "amount": 48400.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "TET-DB8W",
+    "description": "Distribution board 8-way TPN",
+    "quantity": 8.0,
+    "unit_price": 5462.0,
+    "amount": 43696.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 92096.0,
+  "tax_rate": 18.0,
+  "tax_amount": 16577.28,
+  "tax_breakdown": [
+   {
+    "rate": 18.0,
+    "taxable": 92096.0,
+    "tax": 16577.28
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 108673.28,
+  "amount_in_words": null,
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Tapti Electricals Traders",
+   "account_number": "77967955245357",
+   "ifsc": "PUNB0517902",
+   "swift": "PUNBINBB",
+   "bank_name": "Punjab National Bank"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 0.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "ext_read": {
+  "document_type": "invoice",
+  "vendor_name": "TAPTI ELECTRICALS TRADERS",
+  "vendor_tax_id": "08TCKCF1457L1ZM",
+  "vendor_address": "202, Udyog Vihar Phase IV, Udaipur 754616, Rajasthan",
+  "invoice_number": null,
+  "invoice_date": "2026-12-19",
+  "due_date": null,
+  "payment_terms": "Net 30",
+  "po_number": "PO-70156",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "TET-SWB6",
+    "description": "Modular switch board 6-module",
+    "quantity": 100.0,
+    "unit_price": 484.0,
+    "amount": 48400.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "TET-DB8W",
+    "description": "Distribution board 8-way TPN",
+    "quantity": 8.0,
+    "unit_price": 5462.0,
+    "amount": 43696.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 92096.0,
+  "tax_rate": 18.0,
+  "tax_amount": 16577.28,
+  "tax_breakdown": [
+   {
+    "rate": 18.0,
+    "taxable": 92096.0,
+    "tax": 16577.28
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 108673.28,
+  "amount_in_words": null,
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Tapti Electricals Traders",
+   "account_number": "77967955245357",
+   "ifsc": "PUNB0517902",
+   "swift": "PUNBINBB",
+   "bank_name": "Punjab National Bank"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 0.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "fills": [
+  {
+   "field": "due_date",
+   "value": "2027-01-18",
+   "source": "terms",
+   "how": "invoice date + 'Net 30'"
+  }
+ ],
+ "corrections": [],
+ "missing": [
+  {
+   "field": "invoice_number",
+   "why": "not printed"
+  }
+ ],
+ "timings": {
+  "intake": 1.0,
+  "read": 7149.3,
+  "extract": 15176.9,
+  "verify": 13.9,
+  "match": 9.0,
+  "D0": 1.0,
+  "D1": 6.6,
+  "D2": 3.4,
+  "D3": 0.9,
+  "D4": 0.9,
+  "decide": 0.9,
+  "resolve": 7.8,
+  "total": 22425.0,
+  "complete": 22425.0
+ },
+ "cost_usd": 0.0007777000000000001,
+ "cached": false,
+ "readers": {
+  "ocr": {
+   "ok": true,
+   "model": "gemini:gemini-3.1-flash-lite",
+   "ms": 2235,
+   "cached": false,
+   "error": null,
+   "tried": [
+    {
+     "model": "groq:openai/gpt-oss-120b",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: groq:openai/gpt-oss-120b rate-limited until 23:22"
+    },
+    {
+     "model": "gemini:gemini-3.5-flash-lite",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: gemini:gemini-3.5-flash-lite rate-limited until 01:32"
+    },
+    {
+     "model": "gemini:gemini-3.1-flash-lite",
+     "ok": true,
+     "ms": 2235,
+     "cached": false,
+     "error": null
+    }
+   ],
+   "engine": "doctr"
+  },
+  "vision": {
+   "ok": true,
+   "model": "gemini:gemini-3.1-flash-lite",
+   "ms": 5024,
+   "cached": false,
+   "error": null,
+   "tried": [
+    {
+     "model": "gemini:gemini-3.5-flash",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: gemini:gemini-3.5-flash rate-limited until 23:23"
+    },
+    {
+     "model": "gemini:gemini-3.5-flash-lite",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: gemini:gemini-3.5-flash-lite rate-limited until 01:32"
+    },
+    {
+     "model": "gemini:gemini-3.1-flash-lite",
+     "ok": true,
+     "ms": 5024,
+     "cached": false,
+     "error": null
+    }
+   ],
+   "engine": null
+  }
+ },
+ "quality": {
+  "kind": "scan",
+  "rotation": 0,
+  "skew": -0.3,
+  "perspective": false,
+  "blur": 400.7,
+  "usable": true,
+  "pages": 1,
+  "ocr_engine": "doctr",
+  "ocr_conf": 0.971
+ },
+ "vendor_id": "W17",
+ "po_id": "PO-70156",
+ "po_source": "invoice",
+ "internal_ref": "IP-INT-00001",
+ "payable": 108673.28,
+ "children": null,
+ "audit": [
+  {
+   "event": "intake",
+   "data": "{\"filename\": \"t2-076-5a-missing-invoice_number.png\", \"sha256\": \"4e0c5e7180f9fd554586cb1d8e2bc74008ebd5debc408532b6056a54729a9201\", \"sender\": \"accounts@taptielectricalstrader.in\", \"bytes\": 5239830}"
+  },
+  {
+   "event": "decision",
+   "data": "{\"decision\": \"HOLD\", \"reason\": \"Needs human review: D4.6 Cannot fill from trusted data: invoice_number (not printed). Vendor request sent; internal ref IP-INT-00001.\", \"failed\": [\"D1.6\", \"D4.6\"]}"
+  },
+  {
+   "event": "resolved",
+   "data": "{\"decision\": \"HOLD\", \"payments\": [], \"notifications\": [\"N-00001\"], \"tasks\": [\"T-00001\"]}"
+  }
+ ],
+ "notifications": [
+  {
+   "kind": "vendor_request",
+   "to_role": "vendor",
+   "to_email": "meowyadav2+vendor.w17@gmail.com",
+   "subject": "Information needed for your invoice IP-INT-00001",
+   "status": "logged"
+  }
+ ],
+ "tasks": [
+  {
+   "type": "scan_review",
+   "title": "Review IP-INT-00001: Needs human review: D4.6 Cannot fill from trusted data: invoice number (not printed). Vendor request sent and internal ref IP-INT-00001.",
+   "assignee_role": "ap"
+  }
+ ],
+ "wall_s": 22.43
+}

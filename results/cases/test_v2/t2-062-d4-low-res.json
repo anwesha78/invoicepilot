@@ -1,0 +1,544 @@
+{
+ "case_id": "t2-062-d4-low-res",
+ "split": "test_v2",
+ "gt": {
+  "case_id": "t2-062-d4-low-res",
+  "split": "t2",
+  "scenario": "d4-low-res",
+  "template": "utility",
+  "template_seen": true,
+  "format": "scan150",
+  "file": "t2-062-d4-low-res.jpg",
+  "file_type": "jpg",
+  "currency": "INR",
+  "vendor_id": "W03",
+  "sender_email": "accounts@narmadahvacenterprises.in",
+  "defences": [
+   "D4"
+  ],
+  "defects": [],
+  "hard_negative": false,
+  "expected": {
+   "decision": "APPROVED",
+   "doc_type": "invoice",
+   "rule_ids": [],
+   "autofills": [],
+   "corrections": [],
+   "vendor_request": [],
+   "children": [],
+   "payable": null
+  },
+  "fields": {
+   "document_type": "invoice",
+   "vendor_name": "Narmada HVAC Enterprises",
+   "vendor_tax_id": "29NMLCD4666W1Z9",
+   "invoice_number": "NHE/26-27/1442",
+   "invoice_date": "2026-12-18",
+   "due_date": null,
+   "payment_terms": "Net 45",
+   "po_number": "PO-70132",
+   "currency": "INR",
+   "billing_period": "Nov 2026",
+   "line_items": [
+    {
+     "item_code": "NHE-AMCH",
+     "description": "HVAC preventive maintenance - monthly",
+     "quantity": 2.0,
+     "unit_price": 39727,
+     "amount": 79454.0
+    },
+    {
+     "item_code": "NHE-FLTR",
+     "description": "AHU filter replacement (per unit)",
+     "quantity": 10.0,
+     "unit_price": 2216,
+     "amount": 22160.0
+    },
+    {
+     "item_code": "NHE-GASR",
+     "description": "Refrigerant top-up R32 (per kg)",
+     "quantity": 10.0,
+     "unit_price": 1087,
+     "amount": 10870.0
+    }
+   ],
+   "extra_charges": [],
+   "subtotal": 112484.0,
+   "tax_rate": 18.0,
+   "tax_amount": 20247.12,
+   "total": 132731.12,
+   "amount_in_words": null,
+   "prices_include_tax": false,
+   "bank": {
+    "account_holder": "Narmada HVAC Enterprises",
+    "account_number": "66803518248711",
+    "ifsc": "PUNB0228439",
+    "swift": "PUNBINBB",
+    "bank_name": "Punjab National Bank"
+   }
+  },
+  "truth": {
+   "subtotal": 112484.0,
+   "tax_amount": 20247.12,
+   "total": 132731.12,
+   "vendor_id": "W03",
+   "po_id": "PO-70132",
+   "invoice_number": "NHE/26-27/1442"
+  },
+  "preconditions": [],
+  "damage": {},
+  "note": "",
+  "extra": {},
+  "original": null
+ },
+ "ok": true,
+ "decision": "HOLD",
+ "reason": "Needs human review: D3.6 Tax rate [0.0, 0.0]% differs from the rate expected on the PO (18%).; D3.7 Vendor arithmetic error (confirmed on re-read): line 1: qty x price = amount: printed 454.00, should be 0.00; line 2: qty x price = amount: printed 60.00, should be 20,160.00; line 3: qty x price = amount: printed 84.00, should be 0.00. Corrected invoice requested.; D3.8 Computed amount to pay 23,788.80 differs from the invoice total 132,731.12 by -108,942.32; an approval must pay what the invoice states.; D4.3 2 value(s) not found on the page: invoice_date, line_items.2.unit_price.",
+ "kind": "HUMAN_REVIEW",
+ "rules": [
+  {
+   "rule_id": "D3.6",
+   "defence": "D3",
+   "name": "Tax rate",
+   "passed": false,
+   "severity": "hold",
+   "message": "Tax rate [0.0, 0.0]% differs from the rate expected on the PO (18%).",
+   "evidence": {
+    "invoice": [
+     0.0,
+     0.0
+    ],
+    "expected": [
+     18.0
+    ]
+   },
+   "weight": 0.0,
+   "na": false
+  },
+  {
+   "rule_id": "D3.7",
+   "defence": "D3",
+   "name": "Arithmetic + currency",
+   "passed": false,
+   "severity": "hold",
+   "message": "Vendor arithmetic error (confirmed on re-read): line 1: qty x price = amount: printed 454.00, should be 0.00; line 2: qty x price = amount: printed 60.00, should be 20,160.00; line 3: qty x price = amount: printed 84.00, should be 0.00. Corrected invoice requested.",
+   "evidence": {
+    "checks": [
+     {
+      "check": "line 1: qty x price = amount",
+      "ok": false,
+      "expected": 0.0,
+      "got": 454.0,
+      "fields": [
+       "line_items.0.quantity",
+       "line_items.0.unit_price",
+       "line_items.0.amount"
+      ]
+     },
+     {
+      "check": "line 2: qty x price = amount",
+      "ok": false,
+      "expected": 20160.0,
+      "got": 60.0,
+      "fields": [
+       "line_items.1.quantity",
+       "line_items.1.unit_price",
+       "line_items.1.amount"
+      ]
+     },
+     {
+      "check": "line 3: qty x price = amount",
+      "ok": false,
+      "expected": 0.0,
+      "got": 84.0,
+      "fields": [
+       "line_items.2.quantity",
+       "line_items.2.unit_price",
+       "line_items.2.amount"
+      ]
+     },
+     {
+      "check": "sum(lines) + charges - discount = subtotal",
+      "ok": false,
+      "expected": 598.0,
+      "got": 84.0,
+      "fields": [
+       "subtotal",
+       "line_items"
+      ]
+     },
+     {
+      "check": "tax row 1: base x 0% = tax",
+      "ok": false,
+      "expected": 0.0,
+      "got": 23.56,
+      "fields": [
+       "tax_breakdown",
+       "tax_amount"
+      ]
+     },
+     {
+      "check": "tax row 2: base x 0% = tax",
+      "ok": false,
+      "expected": 0.0,
+      "got": 23.56,
+      "fields": [
+       "tax_breakdown",
+       "tax_amount"
+      ]
+     },
+     {
+      "check": "subtotal + tax = total",
+      "ok": false,
+      "expected": 131.12,
+      "got": 132731.12,
+      "fields": [
+       "total",
+       "subtotal",
+       "tax_amount"
+      ]
+     }
+    ]
+   },
+   "weight": 0.0,
+   "na": false
+  },
+  {
+   "rule_id": "D3.8",
+   "defence": "D3",
+   "name": "Pay = invoice total",
+   "passed": false,
+   "severity": "hold",
+   "message": "Computed amount to pay 23,788.80 differs from the invoice total 132,731.12 by -108,942.32; an approval must pay what the invoice states.",
+   "evidence": {
+    "payable": 23788.8,
+    "total": 132731.12,
+    "gap": -108942.32
+   },
+   "weight": 0.0,
+   "na": false
+  },
+  {
+   "rule_id": "D4.3",
+   "defence": "D4",
+   "name": "Grounding",
+   "passed": false,
+   "severity": "hold",
+   "message": "2 value(s) not found on the page: invoice_date, line_items.2.unit_price.",
+   "evidence": {
+    "ungrounded": [
+     "invoice_date",
+     "line_items.2.unit_price"
+    ]
+   },
+   "weight": 0.0,
+   "na": false
+  },
+  {
+   "rule_id": "D4.4",
+   "defence": "D4",
+   "name": "Reader agreement",
+   "passed": false,
+   "severity": "hold",
+   "message": "Readers disagree on invoice_date, line_items; cannot pick a value safely.",
+   "evidence": {
+    "disagree": [
+     "invoice_date",
+     "line_items"
+    ],
+    "alternatives": {
+     "invoice_date": "2026-12-03",
+     "line_items": null
+    }
+   },
+   "weight": 0.0,
+   "na": false
+  }
+ ],
+ "ext": {
+  "document_type": "invoice",
+  "vendor_name": "Narmads HVAC Enterprises",
+  "vendor_tax_id": "29NMLCD4666W1Z9",
+  "vendor_address": "184, MIDCI Phase L Mystu 564280, Karnata",
+  "invoice_number": "NHE/26-27/1442",
+  "invoice_date": "2026-12-01",
+  "due_date": "2026-12-31",
+  "payment_terms": "Ket 45",
+  "po_number": "PO-70132",
+  "currency": "INR",
+  "billing_period": "Nov 2026",
+  "line_items": [
+   {
+    "item_code": "NHE-AMCH",
+    "description": "HVAC preventiv@maintenance monthly",
+    "quantity": 0.0,
+    "unit_price": 39727.0,
+    "amount": 454.0,
+    "quantity_printed": false
+   },
+   {
+    "item_code": "MHE-FLTW",
+    "description": "HU Rerepladement (per unit)",
+    "quantity": 10.0,
+    "unit_price": 2016.0,
+    "amount": 60.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "NHE-GASR",
+    "description": "Refrigerant top-up R32 (per kg)",
+    "quantity": 0.0,
+    "unit_price": 1087.0,
+    "amount": 84.0,
+    "quantity_printed": false
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 84.0,
+  "tax_rate": null,
+  "tax_amount": 47.12,
+  "tax_breakdown": [
+   {
+    "rate": 0.0,
+    "taxable": null,
+    "tax": 23.56
+   },
+   {
+    "rate": 0.0,
+    "taxable": null,
+    "tax": 23.56
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 132731.12,
+  "amount_in_words": null,
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Narmada HVAC Enterprises",
+   "account_number": "66803518248711",
+   "ifsc": "PUNB0228439",
+   "swift": "PUNBINBB",
+   "bank_name": "Punjab NationalBank"
+  },
+  "confidence": {
+   "vendor_name": 0.95,
+   "invoice_number": 0.95,
+   "invoice_date": 0.9,
+   "po_number": 0.95,
+   "line_items": 0.85,
+   "total": 0.95,
+   "bank": 0.95
+  }
+ },
+ "ext_read": {
+  "document_type": "invoice",
+  "vendor_name": "Narmads HVAC Enterprises",
+  "vendor_tax_id": "29NMLCD4666W1Z9",
+  "vendor_address": "184, MIDCI Phase L Mystu 564280, Karnata",
+  "invoice_number": "NHE/26-27/1442",
+  "invoice_date": "2026-12-01",
+  "due_date": null,
+  "payment_terms": "Ket 45",
+  "po_number": "PO-70132",
+  "currency": "INR",
+  "billing_period": "Nov 2026",
+  "line_items": [
+   {
+    "item_code": "NHE-AMCH",
+    "description": "HVAC preventiv@maintenance monthly",
+    "quantity": 0.0,
+    "unit_price": 39727.0,
+    "amount": 454.0,
+    "quantity_printed": false
+   },
+   {
+    "item_code": "MHE-FLTW",
+    "description": "HU Rerepladement (per unit)",
+    "quantity": 10.0,
+    "unit_price": 2016.0,
+    "amount": 60.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "NHE-GASR",
+    "description": "Refrigerant top-up R32 (per kg)",
+    "quantity": 0.0,
+    "unit_price": 1087.0,
+    "amount": 84.0,
+    "quantity_printed": false
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 84.0,
+  "tax_rate": null,
+  "tax_amount": 47.12,
+  "tax_breakdown": [
+   {
+    "rate": 0.0,
+    "taxable": null,
+    "tax": 23.56
+   },
+   {
+    "rate": 0.0,
+    "taxable": null,
+    "tax": 23.56
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 132731.12,
+  "amount_in_words": null,
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Narmada HVAC Enterprises",
+   "account_number": "66803518248711",
+   "ifsc": "PUNB0228439",
+   "swift": "PUNBINBB",
+   "bank_name": "Punjab NationalBank"
+  },
+  "confidence": {
+   "vendor_name": 0.95,
+   "invoice_number": 0.95,
+   "invoice_date": 0.9,
+   "po_number": 0.95,
+   "line_items": 0.85,
+   "total": 0.95,
+   "bank": 0.95
+  }
+ },
+ "fills": [
+  {
+   "field": "due_date",
+   "value": "2026-12-31",
+   "source": "terms",
+   "how": "invoice date + 'Ket 45'"
+  }
+ ],
+ "corrections": [
+  {
+   "field": "vendor_name",
+   "from": "Narmads HVAC Enterprises",
+   "to": "Narmada HVAC Enterprises",
+   "why": "matched by tax_id"
+  }
+ ],
+ "missing": [],
+ "timings": {
+  "intake": 0.8,
+  "read": 5665.4,
+  "extract": 26109.9,
+  "verify": 12552.6,
+  "match": 8.3,
+  "D0": 2.0,
+  "D1": 6.6,
+  "D2": 2.5,
+  "D3": 1.1,
+  "D4": 1.0,
+  "decide": 0.8,
+  "resolve": 5.7,
+  "total": 44415.8,
+  "complete": 44415.8
+ },
+ "cost_usd": 0.0013440000000000001,
+ "cached": false,
+ "readers": {
+  "ocr": {
+   "ok": true,
+   "model": "gemini:gemini-3.1-flash-lite",
+   "ms": 3067,
+   "cached": false,
+   "error": null,
+   "tried": [
+    {
+     "model": "groq:openai/gpt-oss-120b",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: groq:openai/gpt-oss-120b rate-limited until 23:22"
+    },
+    {
+     "model": "gemini:gemini-3.5-flash-lite",
+     "ok": false,
+     "ms": 265,
+     "cached": false,
+     "error": "Quota: InstructorRetryException: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate"
+    },
+    {
+     "model": "gemini:gemini-3.1-flash-lite",
+     "ok": true,
+     "ms": 3067,
+     "cached": false,
+     "error": null
+    }
+   ],
+   "engine": "doctr"
+  },
+  "vision": {
+   "ok": true,
+   "model": "gemini:gemini-3.5-flash-lite",
+   "ms": 5461,
+   "cached": false,
+   "error": null,
+   "tried": [
+    {
+     "model": "gemini:gemini-3.5-flash",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: gemini:gemini-3.5-flash rate-limited until 23:23"
+    },
+    {
+     "model": "gemini:gemini-3.5-flash-lite",
+     "ok": true,
+     "ms": 5461,
+     "cached": false,
+     "error": null
+    }
+   ],
+   "engine": null
+  }
+ },
+ "quality": {
+  "kind": "scan",
+  "rotation": 0,
+  "skew": -0.2,
+  "perspective": false,
+  "blur": 464.2,
+  "usable": true,
+  "pages": 1,
+  "ocr_engine": "doctr",
+  "ocr_conf": 0.879
+ },
+ "vendor_id": "W03",
+ "po_id": "PO-70132",
+ "po_source": "invoice",
+ "internal_ref": null,
+ "payable": 23788.8,
+ "children": null,
+ "audit": [
+  {
+   "event": "intake",
+   "data": "{\"filename\": \"t2-062-d4-low-res.jpg\", \"sha256\": \"627bafc38a39d725a8401250b003950ed953f8c4c458f108a8ba30378959f4ff\", \"sender\": \"accounts@narmadahvacenterprises.in\", \"bytes\": 261770}"
+  },
+  {
+   "event": "decision",
+   "data": "{\"decision\": \"HOLD\", \"reason\": \"Needs human review: D3.6 Tax rate [0.0, 0.0]% differs from the rate expected on the PO (18%).; D3.7 Vendor arithmetic error (confirmed on re-read): line 1: qty x price = amount: printed 454.00, should be 0.00; line 2: qty x price = amount: printed 60.00, should be 20,160.00; line 3: qty x price = amount: printed 84.00, should be 0.00. Corrected invoice requested.; D3.8 Computed amount to pay 23,788.80 differs from the invoice total 132,731.12 by -108,942.32; an approval must pay what the invoice states.; D4.3 2 value(s) not found on the page: invoice_date, line_items.2.unit_price.\", \"failed\": [\"D3.6\", \"D3.7\", \"D3.8\", \"D4.3\", \"D4.4\"]}"
+  },
+  {
+   "event": "resolved",
+   "data": "{\"decision\": \"HOLD\", \"payments\": [], \"notifications\": [], \"tasks\": [\"T-00001\"]}"
+  }
+ ],
+ "notifications": [],
+ "tasks": [
+  {
+   "type": "scan_review",
+   "title": "Review NHE/26-27/1442: Needs human review: D3.6 Tax rate [0.0, 0.0]% differs from the rate expected on the PO (18%), D3.7 Vendor arithmetic error (confirmed on re-read): line 1: qty x",
+   "assignee_role": "ap"
+  }
+ ],
+ "wall_s": 44.42
+}

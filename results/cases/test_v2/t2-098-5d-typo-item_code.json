@@ -1,0 +1,373 @@
+{
+ "case_id": "t2-098-5d-typo-item_code",
+ "split": "test_v2",
+ "gt": {
+  "case_id": "t2-098-5d-typo-item_code",
+  "split": "t2",
+  "scenario": "5d-typo-item_code",
+  "template": "utility",
+  "template_seen": true,
+  "format": "scan300",
+  "file": "t2-098-5d-typo-item_code.pdf",
+  "file_type": "pdf",
+  "currency": "INR",
+  "vendor_id": "W03",
+  "sender_email": "accounts@narmadahvacenterprises.in",
+  "defences": [
+   "D4"
+  ],
+  "defects": [
+   "5d"
+  ],
+  "hard_negative": false,
+  "expected": {
+   "decision": "APPROVED",
+   "doc_type": "invoice",
+   "rule_ids": [
+    "D4.6"
+   ],
+   "autofills": [],
+   "corrections": [
+    {
+     "field": "line_items.0.item_code",
+     "from": "NHE-GARS",
+     "to": "NHE-GASR"
+    }
+   ],
+   "vendor_request": [],
+   "children": [],
+   "payable": null
+  },
+  "fields": {
+   "document_type": "invoice",
+   "vendor_name": "Narmada HVAC Enterprises",
+   "vendor_tax_id": "29NMLCD4666W1Z9",
+   "invoice_number": "1445",
+   "invoice_date": "2026-12-19",
+   "due_date": null,
+   "payment_terms": "Net 45",
+   "po_number": "PO-70208",
+   "currency": "INR",
+   "billing_period": "Nov 2026",
+   "line_items": [
+    {
+     "item_code": "NHE-GARS",
+     "description": "Refrigerant top-up R32 (per kg)",
+     "quantity": 20.0,
+     "unit_price": 1087,
+     "amount": 21740.0
+    },
+    {
+     "item_code": "NHE-FLTR",
+     "description": "AHU filter replacement (per unit)",
+     "quantity": 25.0,
+     "unit_price": 2216,
+     "amount": 55400.0
+    }
+   ],
+   "extra_charges": [],
+   "subtotal": 77140.0,
+   "tax_rate": 18.0,
+   "tax_amount": 13885.2,
+   "total": 91025.2,
+   "amount_in_words": null,
+   "prices_include_tax": false,
+   "bank": {
+    "account_holder": "Narmada HVAC Enterprises",
+    "account_number": "66803518248711",
+    "ifsc": "PUNB0228439",
+    "swift": "PUNBINBB",
+    "bank_name": "Punjab National Bank"
+   }
+  },
+  "truth": {
+   "subtotal": 77140.0,
+   "tax_amount": 13885.2,
+   "total": 91025.2,
+   "vendor_id": "W03",
+   "po_id": "PO-70208",
+   "invoice_number": "1445"
+  },
+  "preconditions": [],
+  "damage": {},
+  "note": "",
+  "extra": {},
+  "original": null
+ },
+ "ok": true,
+ "decision": "APPROVED",
+ "reason": "All checks passed: duplicates (D1), bank (D2), 3-way match (D3) and data quality (D4). Work completed automatically: D4.1, D4.6.",
+ "kind": "STRAIGHT_THROUGH",
+ "rules": [],
+ "ext": {
+  "document_type": "invoice",
+  "vendor_name": "Narmada HVAC Enterprises",
+  "vendor_tax_id": "29NMLCD4666W1Z9",
+  "vendor_address": "184, MIDC Phase Il, Mysuru 564280, Karnataka",
+  "invoice_number": "1445",
+  "invoice_date": "2026-12-19",
+  "due_date": "2027-02-02",
+  "payment_terms": "Net 45",
+  "po_number": "PO-70208",
+  "currency": "INR",
+  "billing_period": "Nov 2026",
+  "line_items": [
+   {
+    "item_code": "NHE-GASR",
+    "description": "Refrigerant top-up R32 (per kg)",
+    "quantity": 20.0,
+    "unit_price": 1087.0,
+    "amount": 21740.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "NHE-FLTR",
+    "description": "AHU filter replacement (per unit)",
+    "quantity": 25.0,
+    "unit_price": 2216.0,
+    "amount": 55400.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 77140.0,
+  "tax_rate": 18.0,
+  "tax_amount": 13885.2,
+  "tax_breakdown": [
+   {
+    "rate": 9.0,
+    "taxable": null,
+    "tax": 6942.6
+   },
+   {
+    "rate": 9.0,
+    "taxable": null,
+    "tax": 6942.6
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 91025.2,
+  "amount_in_words": null,
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Narmada HVAC Enterprises",
+   "account_number": "66803518248711",
+   "ifsc": "PUNB0228439",
+   "swift": "PUNBINBB",
+   "bank_name": "Punjab National Bank"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "ext_read": {
+  "document_type": "invoice",
+  "vendor_name": "Narmada HVAC Enterprises",
+  "vendor_tax_id": "29NMLCD4666W1Z9",
+  "vendor_address": "184, MIDC Phase Il, Mysuru 564280, Karnataka",
+  "invoice_number": "1445",
+  "invoice_date": "2026-12-19",
+  "due_date": null,
+  "payment_terms": "Net 45",
+  "po_number": "PO-70208",
+  "currency": "INR",
+  "billing_period": "Nov 2026",
+  "line_items": [
+   {
+    "item_code": "NHE-GARS",
+    "description": "Refrigerant top-up R32 (per kg)",
+    "quantity": 20.0,
+    "unit_price": 1087.0,
+    "amount": 21740.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "NHE-FLTR",
+    "description": "AHU filter replacement (per unit)",
+    "quantity": 25.0,
+    "unit_price": 2216.0,
+    "amount": 55400.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 77140.0,
+  "tax_rate": 18.0,
+  "tax_amount": 13885.2,
+  "tax_breakdown": [
+   {
+    "rate": 9.0,
+    "taxable": null,
+    "tax": 6942.6
+   },
+   {
+    "rate": 9.0,
+    "taxable": null,
+    "tax": 6942.6
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 91025.2,
+  "amount_in_words": null,
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Narmada HVAC Enterprises",
+   "account_number": "66803518248711",
+   "ifsc": "PUNB0228439",
+   "swift": "PUNBINBB",
+   "bank_name": "Punjab National Bank"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "fills": [
+  {
+   "field": "due_date",
+   "value": "2027-02-02",
+   "source": "terms",
+   "how": "invoice date + 'Net 45'"
+  }
+ ],
+ "corrections": [
+  {
+   "field": "line_items.0.item_code",
+   "from": "NHE-GARS",
+   "to": "NHE-GASR",
+   "why": "description + price match PO line"
+  }
+ ],
+ "missing": [],
+ "timings": {
+  "intake": 0.8,
+  "read": 8981.8,
+  "extract": 10456.8,
+  "verify": 26.9,
+  "match": 9.9,
+  "D0": 1.1,
+  "D1": 8.6,
+  "D2": 2.5,
+  "D3": 1.1,
+  "D4": 1.1,
+  "decide": 1.0,
+  "resolve": 13.2,
+  "total": 19558.2,
+  "complete": 19558.2
+ },
+ "cost_usd": 0.0008273,
+ "cached": false,
+ "readers": {
+  "ocr": {
+   "ok": true,
+   "model": "gemini:gemini-3.1-flash-lite",
+   "ms": 2885,
+   "cached": false,
+   "error": null,
+   "tried": [
+    {
+     "model": "groq:openai/gpt-oss-120b",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: groq:openai/gpt-oss-120b rate-limited until 23:22"
+    },
+    {
+     "model": "gemini:gemini-3.5-flash-lite",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: gemini:gemini-3.5-flash-lite rate-limited until 01:32"
+    },
+    {
+     "model": "gemini:gemini-3.1-flash-lite",
+     "ok": true,
+     "ms": 2885,
+     "cached": false,
+     "error": null
+    }
+   ],
+   "engine": "doctr"
+  },
+  "vision": {
+   "ok": true,
+   "model": "gemini:gemini-3.1-flash-lite",
+   "ms": 3953,
+   "cached": false,
+   "error": null,
+   "tried": [
+    {
+     "model": "gemini:gemini-3.5-flash",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: gemini:gemini-3.5-flash rate-limited until 23:23"
+    },
+    {
+     "model": "gemini:gemini-3.5-flash-lite",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: gemini:gemini-3.5-flash-lite rate-limited until 01:32"
+    },
+    {
+     "model": "gemini:gemini-3.1-flash-lite",
+     "ok": true,
+     "ms": 3953,
+     "cached": false,
+     "error": null
+    }
+   ],
+   "engine": null
+  }
+ },
+ "quality": {
+  "kind": "scan",
+  "rotation": 0,
+  "skew": 0.5,
+  "perspective": false,
+  "blur": 1035.6,
+  "usable": true,
+  "pages": 1,
+  "ocr_engine": "doctr",
+  "ocr_conf": 0.987
+ },
+ "vendor_id": "W03",
+ "po_id": "PO-70208",
+ "po_source": "invoice",
+ "internal_ref": null,
+ "payable": 91025.2,
+ "children": null,
+ "audit": [
+  {
+   "event": "intake",
+   "data": "{\"filename\": \"t2-098-5d-typo-item_code.pdf\", \"sha256\": \"fcd831bb0e6a4560f450efafe7180d26c02ec07ddbd2da0e5330531d021a95c0\", \"sender\": \"accounts@narmadahvacenterprises.in\", \"bytes\": 448936}"
+  },
+  {
+   "event": "decision",
+   "data": "{\"decision\": \"APPROVED\", \"reason\": \"All checks passed: duplicates (D1), bank (D2), 3-way match (D3) and data quality (D4). Work completed automatically: D4.1, D4.6.\", \"failed\": []}"
+  },
+  {
+   "event": "resolved",
+   "data": "{\"decision\": \"APPROVED\", \"payments\": [\"PAY-00001\"], \"notifications\": [], \"tasks\": []}"
+  }
+ ],
+ "notifications": [],
+ "tasks": [],
+ "wall_s": 19.56
+}

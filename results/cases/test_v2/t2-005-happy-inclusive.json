@@ -1,0 +1,331 @@
+{
+ "case_id": "t2-005-happy-inclusive",
+ "split": "test_v2",
+ "gt": {
+  "case_id": "t2-005-happy-inclusive",
+  "split": "t2",
+  "scenario": "happy-inclusive",
+  "template": "corporate",
+  "template_seen": true,
+  "format": "jpg",
+  "file": "t2-005-happy-inclusive.jpg",
+  "file_type": "jpg",
+  "currency": "EUR",
+  "vendor_id": "WX1",
+  "sender_email": "accounts@lindaumaschinenbaugmbh.de",
+  "defences": [],
+  "defects": [],
+  "hard_negative": false,
+  "expected": {
+   "decision": "APPROVED",
+   "doc_type": "invoice",
+   "rule_ids": [],
+   "autofills": [],
+   "corrections": [],
+   "vendor_request": [],
+   "children": [],
+   "payable": null
+  },
+  "fields": {
+   "document_type": "invoice",
+   "vendor_name": "Lindau Maschinenbau GmbH",
+   "vendor_tax_id": "DE909890920",
+   "invoice_number": "LM1109",
+   "invoice_date": "2026-12-19",
+   "due_date": null,
+   "payment_terms": "Net 30",
+   "po_number": "PO-70013",
+   "currency": "EUR",
+   "billing_period": null,
+   "line_items": [
+    {
+     "item_code": "LM-CPL3",
+     "description": "Flexible coupling size 3",
+     "quantity": 2.0,
+     "unit_price": 120.07,
+     "amount": 240.14
+    },
+    {
+     "item_code": "LM-GR118",
+     "description": "Helical gear module 2.5, 118 T",
+     "quantity": 10.0,
+     "unit_price": 616.79,
+     "amount": 6167.9
+    }
+   ],
+   "extra_charges": [],
+   "subtotal": null,
+   "tax_rate": 19.0,
+   "tax_amount": 1023.13,
+   "total": 6408.04,
+   "amount_in_words": null,
+   "prices_include_tax": true,
+   "bank": {
+    "account_holder": "Lindau Maschinenbau GmbH",
+    "account_number": "DE28761249594214672338",
+    "ifsc": null,
+    "swift": "DEUTDEFFXXX",
+    "bank_name": "Deutsche Bank AG"
+   }
+  },
+  "truth": {
+   "subtotal": 5384.91,
+   "tax_amount": 1023.13,
+   "total": 6408.04,
+   "vendor_id": "WX1",
+   "po_id": "PO-70013",
+   "invoice_number": "LM1109"
+  },
+  "preconditions": [],
+  "damage": {},
+  "note": "inclusive",
+  "extra": {},
+  "original": null
+ },
+ "ok": true,
+ "decision": "APPROVED",
+ "reason": "All checks passed: duplicates (D1), bank (D2), 3-way match (D3) and data quality (D4). Work completed automatically: D4.5, D4.6.",
+ "kind": "STRAIGHT_THROUGH",
+ "rules": [],
+ "ext": {
+  "document_type": "invoice",
+  "vendor_name": "Lindau Maschinenbau GmbH",
+  "vendor_tax_id": "DE909890920",
+  "vendor_address": "12 Industrieweg, Augsburg",
+  "invoice_number": "LM1109",
+  "invoice_date": "2026-12-19",
+  "due_date": "2027-01-18",
+  "payment_terms": "Net 30",
+  "po_number": "PO-70013",
+  "currency": "EUR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "LM-CPL3",
+    "description": "Flexible coupling size 3",
+    "quantity": 2.0,
+    "unit_price": 120.07,
+    "amount": 240.14,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "LM-GR118",
+    "description": "Helical gear module 2.5, 118 T",
+    "quantity": 10.0,
+    "unit_price": 616.79,
+    "amount": 6167.9,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 6408.04,
+  "tax_rate": 19.0,
+  "tax_amount": 1023.13,
+  "tax_breakdown": [],
+  "prices_include_tax": true,
+  "discount": null,
+  "total": 6408.04,
+  "amount_in_words": null,
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Lindau Maschinenbau GmbH",
+   "account_number": "DE28761249594214672338",
+   "ifsc": null,
+   "swift": "DEUTDEFFXXX",
+   "bank_name": "Deutsche Bank AG"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "ext_read": {
+  "document_type": "invoice",
+  "vendor_name": "Lindau Maschinenbau GmbH",
+  "vendor_tax_id": "DE909890920",
+  "vendor_address": "12 Industrieweg, Augsburg",
+  "invoice_number": "LM1109",
+  "invoice_date": "2026-12-19",
+  "due_date": null,
+  "payment_terms": "Net 30",
+  "po_number": "PO-70013",
+  "currency": "EUR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "LM-CPL3",
+    "description": "Flexible coupling size 3",
+    "quantity": 2.0,
+    "unit_price": 120.07,
+    "amount": 240.14,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "LM-GR118",
+    "description": "Helical gear module 2.5, 118 T",
+    "quantity": 10.0,
+    "unit_price": 616.79,
+    "amount": 6167.9,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 6408.04,
+  "tax_rate": 19.0,
+  "tax_amount": 1023.13,
+  "tax_breakdown": [],
+  "prices_include_tax": true,
+  "discount": null,
+  "total": 6408.04,
+  "amount_in_words": null,
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Lindau Maschinenbau GmbH",
+   "account_number": "DE28761249594214672338",
+   "ifsc": null,
+   "swift": "DEUTDEFFXXX",
+   "bank_name": "Deutsche Bank AG"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "fills": [
+  {
+   "field": "subtotal",
+   "value": 6408.04,
+   "source": "computed",
+   "how": "sum of line amounts + charges"
+  },
+  {
+   "field": "due_date",
+   "value": "2027-01-18",
+   "source": "terms",
+   "how": "invoice date + 'Net 30'"
+  }
+ ],
+ "corrections": [],
+ "missing": [],
+ "timings": {
+  "intake": 0.9,
+  "read": 6723.2,
+  "extract": 42625.4,
+  "verify": 26.1,
+  "match": 11.1,
+  "D0": 1.4,
+  "D1": 7.6,
+  "D2": 2.5,
+  "D3": 1.2,
+  "D4": 1.2,
+  "decide": 0.9,
+  "resolve": 13.6,
+  "total": 49467.5,
+  "complete": 49467.5
+ },
+ "cost_usd": 0.0007243,
+ "cached": false,
+ "readers": {
+  "ocr": {
+   "ok": true,
+   "model": "gemini:gemini-3.5-flash-lite",
+   "ms": 14639,
+   "cached": false,
+   "error": null,
+   "tried": [
+    {
+     "model": "groq:openai/gpt-oss-120b",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: groq:openai/gpt-oss-120b rate-limited until 23:22"
+    },
+    {
+     "model": "gemini:gemini-3.5-flash-lite",
+     "ok": true,
+     "ms": 14639,
+     "cached": false,
+     "error": null
+    }
+   ],
+   "engine": "doctr"
+  },
+  "vision": {
+   "ok": true,
+   "model": "gemini:gemini-3.1-flash-lite",
+   "ms": 2762,
+   "cached": false,
+   "error": null,
+   "tried": [
+    {
+     "model": "gemini:gemini-3.5-flash",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: gemini:gemini-3.5-flash rate-limited until 23:23"
+    },
+    {
+     "model": "gemini:gemini-3.5-flash-lite",
+     "ok": false,
+     "ms": 2419,
+     "cached": false,
+     "error": "InstructorRetryException: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}"
+    },
+    {
+     "model": "gemini:gemini-3.1-flash-lite",
+     "ok": true,
+     "ms": 2762,
+     "cached": false,
+     "error": null
+    }
+   ],
+   "engine": null
+  }
+ },
+ "quality": {
+  "kind": "scan",
+  "rotation": 0,
+  "skew": 0.2,
+  "perspective": false,
+  "blur": 528.4,
+  "usable": true,
+  "pages": 1,
+  "ocr_engine": "doctr",
+  "ocr_conf": 0.998
+ },
+ "vendor_id": "WX1",
+ "po_id": "PO-70013",
+ "po_source": "invoice",
+ "internal_ref": null,
+ "payable": 6408.04,
+ "children": null,
+ "audit": [
+  {
+   "event": "intake",
+   "data": "{\"filename\": \"t2-005-happy-inclusive.jpg\", \"sha256\": \"ba09ae9586e356b3b698a4d07bae232918f2fe2a9171512329dbf234fad8b110\", \"sender\": \"accounts@lindaumaschinenbaugmbh.de\", \"bytes\": 179960}"
+  },
+  {
+   "event": "decision",
+   "data": "{\"decision\": \"APPROVED\", \"reason\": \"All checks passed: duplicates (D1), bank (D2), 3-way match (D3) and data quality (D4). Work completed automatically: D4.5, D4.6.\", \"failed\": []}"
+  },
+  {
+   "event": "resolved",
+   "data": "{\"decision\": \"APPROVED\", \"payments\": [\"PAY-00001\"], \"notifications\": [], \"tasks\": []}"
+  }
+ ],
+ "notifications": [],
+ "tasks": [],
+ "wall_s": 49.47
+}

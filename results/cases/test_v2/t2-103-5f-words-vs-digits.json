@@ -1,0 +1,352 @@
+{
+ "case_id": "t2-103-5f-words-vs-digits",
+ "split": "test_v2",
+ "gt": {
+  "case_id": "t2-103-5f-words-vs-digits",
+  "split": "t2",
+  "scenario": "5f-words-vs-digits",
+  "template": "gst_bilingual",
+  "template_seen": true,
+  "format": "born_digital",
+  "file": "t2-103-5f-words-vs-digits.pdf",
+  "file_type": "pdf",
+  "currency": "INR",
+  "vendor_id": "W06",
+  "sender_email": "accounts@agastyafastenerstrader.co.in",
+  "defences": [
+   "D4"
+  ],
+  "defects": [
+   "5f"
+  ],
+  "hard_negative": false,
+  "expected": {
+   "decision": "HOLD",
+   "doc_type": "invoice",
+   "rule_ids": [
+    "D0.6"
+   ],
+   "autofills": [],
+   "corrections": [],
+   "vendor_request": [
+    "corrected_invoice"
+   ],
+   "children": [],
+   "payable": null
+  },
+  "fields": {
+   "document_type": "invoice",
+   "vendor_name": "Agastya Fasteners Traders",
+   "vendor_tax_id": "33AQRCS5635K1ZX",
+   "invoice_number": "AFT-1709",
+   "invoice_date": "2026-12-17",
+   "due_date": null,
+   "payment_terms": "Net 15",
+   "po_number": "PO-70223",
+   "currency": "INR",
+   "billing_period": null,
+   "line_items": [
+    {
+     "item_code": "AFT-WS12",
+     "description": "Flat washer 12 mm (box of 200)",
+     "quantity": 100.0,
+     "unit_price": 426,
+     "amount": 42600.0
+    },
+    {
+     "item_code": "AFT-NT12",
+     "description": "Hex nut M12 grade 8 (box of 100)",
+     "quantity": 100.0,
+     "unit_price": 602,
+     "amount": 60200.0
+    }
+   ],
+   "extra_charges": [],
+   "subtotal": 102800.0,
+   "tax_rate": 12.0,
+   "tax_amount": 12336.0,
+   "total": 115136.0,
+   "amount_in_words": "Rupees Eleven Thousand Five Hundred Thirteen and Sixty Paise Only",
+   "prices_include_tax": false,
+   "bank": {
+    "account_holder": "Agastya Fasteners Traders",
+    "account_number": "15890265196429",
+    "ifsc": "SBIN0941000",
+    "swift": "SBININBB",
+    "bank_name": "State Bank of India"
+   }
+  },
+  "truth": {
+   "subtotal": 102800.0,
+   "tax_amount": 12336.0,
+   "total": 115136.0,
+   "vendor_id": "W06",
+   "po_id": "PO-70223",
+   "invoice_number": "AFT-1709"
+  },
+  "preconditions": [],
+  "damage": {},
+  "note": "",
+  "extra": {},
+  "original": null
+ },
+ "ok": true,
+ "decision": "HOLD",
+ "reason": "Needs human review: D0.6 Amount in words = 11,513.60 but total in digits = 115,136.00.",
+ "kind": "HUMAN_REVIEW",
+ "rules": [
+  {
+   "rule_id": "D0.6",
+   "defence": "D0",
+   "name": "Amount in words",
+   "passed": false,
+   "severity": "hold",
+   "message": "Amount in words = 11,513.60 but total in digits = 115,136.00.",
+   "evidence": {
+    "words": 11513.6,
+    "digits": 115136.0
+   },
+   "weight": 0.0,
+   "na": false
+  },
+  {
+   "rule_id": "D2.6",
+   "defence": "D2",
+   "name": "Behaviour",
+   "passed": false,
+   "severity": "signal",
+   "message": "amount z-score 22.1 vs vendor history.",
+   "evidence": {
+    "z_score": 22.14,
+    "history": 8,
+    "signals": [
+     "amount z-score 22.1 vs vendor history"
+    ],
+    "verified_change": false
+   },
+   "weight": 0.15,
+   "na": false
+  }
+ ],
+ "ext": {
+  "document_type": "invoice",
+  "vendor_name": "Agastya Fasteners Traders",
+  "vendor_tax_id": "33AQRCS5635K1ZX",
+  "vendor_address": "177, Sitapura Industrial Area, Coimbatore 576600, Tamil Nadu",
+  "invoice_number": "AFT-1709",
+  "invoice_date": "2026-12-17",
+  "due_date": "2027-01-01",
+  "payment_terms": "Net 15",
+  "po_number": "PO-70223",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "AFT-WS12",
+    "description": "Flat washer 12 mm (box of 200)",
+    "quantity": 100.0,
+    "unit_price": 426.0,
+    "amount": 42600.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "AFT-NT12",
+    "description": "Hex nut M12 grade 8 (box of 100)",
+    "quantity": 100.0,
+    "unit_price": 602.0,
+    "amount": 60200.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 102800.0,
+  "tax_rate": 12.0,
+  "tax_amount": 12336.0,
+  "tax_breakdown": [
+   {
+    "rate": 12.0,
+    "taxable": 102800.0,
+    "tax": 12336.0
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 115136.0,
+  "amount_in_words": "Rupees Eleven Thousand Five Hundred Thirteen and Sixty Paise Only",
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Agastya Fasteners Traders",
+   "account_number": "15890265196429",
+   "ifsc": "SBIN0941000",
+   "swift": "SBININBB",
+   "bank_name": "State Bank of India"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "ext_read": {
+  "document_type": "invoice",
+  "vendor_name": "Agastya Fasteners Traders",
+  "vendor_tax_id": "33AQRCS5635K1ZX",
+  "vendor_address": "177, Sitapura Industrial Area, Coimbatore 576600, Tamil Nadu",
+  "invoice_number": "AFT-1709",
+  "invoice_date": "2026-12-17",
+  "due_date": null,
+  "payment_terms": "Net 15",
+  "po_number": "PO-70223",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "AFT-WS12",
+    "description": "Flat washer 12 mm (box of 200)",
+    "quantity": 100.0,
+    "unit_price": 426.0,
+    "amount": 42600.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "AFT-NT12",
+    "description": "Hex nut M12 grade 8 (box of 100)",
+    "quantity": 100.0,
+    "unit_price": 602.0,
+    "amount": 60200.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 102800.0,
+  "tax_rate": 12.0,
+  "tax_amount": 12336.0,
+  "tax_breakdown": [
+   {
+    "rate": 12.0,
+    "taxable": 102800.0,
+    "tax": 12336.0
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 115136.0,
+  "amount_in_words": "Rupees Eleven Thousand Five Hundred Thirteen and Sixty Paise Only",
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Agastya Fasteners Traders",
+   "account_number": "15890265196429",
+   "ifsc": "SBIN0941000",
+   "swift": "SBININBB",
+   "bank_name": "State Bank of India"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "fills": [
+  {
+   "field": "due_date",
+   "value": "2027-01-01",
+   "source": "terms",
+   "how": "invoice date + 'Net 15'"
+  }
+ ],
+ "corrections": [],
+ "missing": [],
+ "timings": {
+  "intake": 0.7,
+  "read": 12.9,
+  "extract": 6172.5,
+  "verify": 33.7,
+  "match": 8.6,
+  "D0": 1.2,
+  "D1": 7.3,
+  "D2": 2.5,
+  "D3": 1.0,
+  "D4": 1.1,
+  "decide": 0.9,
+  "resolve": 5.7,
+  "total": 6300.8,
+  "complete": 6300.8
+ },
+ "cost_usd": 0.0003819,
+ "cached": false,
+ "readers": {
+  "text": {
+   "ok": true,
+   "model": "gemini:gemini-3.1-flash-lite",
+   "ms": 3588,
+   "cached": false,
+   "error": null,
+   "tried": [
+    {
+     "model": "groq:openai/gpt-oss-120b",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: groq:openai/gpt-oss-120b rate-limited until 23:22"
+    },
+    {
+     "model": "gemini:gemini-3.5-flash-lite",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: gemini:gemini-3.5-flash-lite rate-limited until 01:32"
+    },
+    {
+     "model": "gemini:gemini-3.1-flash-lite",
+     "ok": true,
+     "ms": 3588,
+     "cached": false,
+     "error": null
+    }
+   ],
+   "engine": null
+  }
+ },
+ "quality": {
+  "kind": "text"
+ },
+ "vendor_id": "W06",
+ "po_id": "PO-70223",
+ "po_source": "invoice",
+ "internal_ref": null,
+ "payable": 115136.0,
+ "children": null,
+ "audit": [
+  {
+   "event": "intake",
+   "data": "{\"filename\": \"t2-103-5f-words-vs-digits.pdf\", \"sha256\": \"2ce78cb936129447d3624520f6650a70c9a78d41f745ad39dcc333c6b2c684af\", \"sender\": \"accounts@agastyafastenerstrader.co.in\", \"bytes\": 23641}"
+  },
+  {
+   "event": "decision",
+   "data": "{\"decision\": \"HOLD\", \"reason\": \"Needs human review: D0.6 Amount in words = 11,513.60 but total in digits = 115,136.00.\", \"failed\": [\"D0.6\", \"D2.6\"]}"
+  },
+  {
+   "event": "resolved",
+   "data": "{\"decision\": \"HOLD\", \"payments\": [], \"notifications\": [], \"tasks\": [\"T-00001\"]}"
+  }
+ ],
+ "notifications": [],
+ "tasks": [
+  {
+   "type": "scan_review",
+   "title": "Review AFT-1709: Needs human review: D0.6 Amount in words = 11,513.60 but total in digits = 1,15,136.00.",
+   "assignee_role": "ap"
+  }
+ ],
+ "wall_s": 6.3
+}

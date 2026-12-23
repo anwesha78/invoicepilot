@@ -1,0 +1,771 @@
+{
+ "case_id": "t2-112-5k-two-invoices-one-pdf",
+ "split": "test_v2",
+ "gt": {
+  "case_id": "t2-112-5k-two-invoices-one-pdf",
+  "split": "t2",
+  "scenario": "5k-two-invoices-one-pdf",
+  "template": "utility",
+  "template_seen": true,
+  "format": "two_in_one",
+  "file": "t2-112-5k-two-invoices-one-pdf.pdf",
+  "file_type": "pdf",
+  "currency": "INR",
+  "vendor_id": "W15",
+  "sender_email": "accounts@narmadaitservicesllp.in",
+  "defences": [],
+  "defects": [
+   "5k"
+  ],
+  "hard_negative": false,
+  "expected": {
+   "decision": "SPLIT",
+   "doc_type": "invoice",
+   "rule_ids": [
+    "D0.3"
+   ],
+   "autofills": [],
+   "corrections": [],
+   "vendor_request": [],
+   "children": [
+    {
+     "invoice_number": "1299",
+     "decision": "APPROVED",
+     "vendor_id": "W15",
+     "total": 74285.72
+    },
+    {
+     "invoice_number": "CR/26-27/1111",
+     "decision": "APPROVED",
+     "vendor_id": "WX6",
+     "total": 112399.82
+    }
+   ],
+   "payable": null
+  },
+  "fields": {
+   "document_type": "invoice",
+   "vendor_name": "Narmada IT Services LLP",
+   "vendor_tax_id": "33NZTCT5240A1ZR",
+   "invoice_number": "1299",
+   "invoice_date": "2026-12-20",
+   "due_date": null,
+   "payment_terms": "Net 30",
+   "po_number": "PO-70242",
+   "currency": "INR",
+   "billing_period": "Nov 2026",
+   "line_items": [
+    {
+     "item_code": "NIS-BKUP",
+     "description": "Managed backup per TB-month",
+     "quantity": 8.0,
+     "unit_price": 2523,
+     "amount": 20184.0
+    },
+    {
+     "item_code": "NIS-LAPR",
+     "description": "Laptop refurbishment service",
+     "quantity": 10.0,
+     "unit_price": 4277,
+     "amount": 42770.0
+    }
+   ],
+   "extra_charges": [],
+   "subtotal": 62954.0,
+   "tax_rate": 18.0,
+   "tax_amount": 11331.72,
+   "total": 74285.72,
+   "amount_in_words": null,
+   "prices_include_tax": false,
+   "bank": {
+    "account_holder": "Narmada IT Services LLP",
+    "account_number": "60194240632181",
+    "ifsc": "KKBK0743094",
+    "swift": "KKBKINBB",
+    "bank_name": "Kotak Mahindra Bank"
+   }
+  },
+  "truth": {
+   "subtotal": 62954.0,
+   "tax_amount": 11331.72,
+   "total": 74285.72,
+   "vendor_id": "W15",
+   "po_id": "PO-70242",
+   "invoice_number": "1299"
+  },
+  "preconditions": [],
+  "damage": {},
+  "note": "",
+  "extra": {},
+  "original": null,
+  "children_fields": [
+   {
+    "document_type": "invoice",
+    "vendor_name": "Narmada IT Services LLP",
+    "vendor_tax_id": "33NZTCT5240A1ZR",
+    "invoice_number": "1299",
+    "invoice_date": "2026-12-20",
+    "due_date": null,
+    "payment_terms": "Net 30",
+    "po_number": "PO-70242",
+    "currency": "INR",
+    "billing_period": "Nov 2026",
+    "line_items": [
+     {
+      "item_code": "NIS-BKUP",
+      "description": "Managed backup per TB-month",
+      "quantity": 8.0,
+      "unit_price": 2523,
+      "amount": 20184.0
+     },
+     {
+      "item_code": "NIS-LAPR",
+      "description": "Laptop refurbishment service",
+      "quantity": 10.0,
+      "unit_price": 4277,
+      "amount": 42770.0
+     }
+    ],
+    "extra_charges": [],
+    "subtotal": 62954.0,
+    "tax_rate": 18.0,
+    "tax_amount": 11331.72,
+    "total": 74285.72,
+    "amount_in_words": null,
+    "prices_include_tax": false,
+    "bank": {
+     "account_holder": "Narmada IT Services LLP",
+     "account_number": "60194240632181",
+     "ifsc": "KKBK0743094",
+     "swift": "KKBKINBB",
+     "bank_name": "Kotak Mahindra Bank"
+    }
+   },
+   {
+    "document_type": "invoice",
+    "vendor_name": "Cedar Ridge Analytics Inc.",
+    "vendor_tax_id": "54-9274852",
+    "invoice_number": "CR/26-27/1111",
+    "invoice_date": "2026-12-15",
+    "due_date": null,
+    "payment_terms": "Net 30",
+    "po_number": "PO-70243",
+    "currency": "USD",
+    "billing_period": null,
+    "line_items": [
+     {
+      "item_code": "CR-CONH",
+      "description": "Data consulting (per hour)",
+      "quantity": 12.0,
+      "unit_price": 215.4,
+      "amount": 2584.8
+     },
+     {
+      "item_code": "CR-DSHM",
+      "description": "Analytics dashboard subscription - monthly",
+      "quantity": 25.0,
+      "unit_price": 4049.95,
+      "amount": 101248.75
+     }
+    ],
+    "extra_charges": [],
+    "subtotal": 103833.55,
+    "tax_rate": 8.25,
+    "tax_amount": 8566.27,
+    "total": 112399.82,
+    "amount_in_words": null,
+    "prices_include_tax": false,
+    "bank": {
+     "account_holder": "Cedar Ridge Analytics Inc.",
+     "account_number": "339598550339",
+     "ifsc": null,
+     "swift": "BOFAUS3NXXX",
+     "bank_name": "Bank of America"
+    }
+   }
+  ]
+ },
+ "ok": true,
+ "decision": "SPLIT",
+ "reason": "File contained 2 invoices; split and processed separately: 1299 -> APPROVED; CR/26-27/1111 -> HOLD",
+ "kind": null,
+ "rules": [],
+ "ext": {},
+ "ext_read": null,
+ "fills": null,
+ "corrections": null,
+ "missing": null,
+ "timings": {
+  "intake": 1.0,
+  "read": 15.8,
+  "decide": 0,
+  "complete": 11848.1
+ },
+ "cost_usd": 0,
+ "cached": null,
+ "readers": null,
+ "quality": null,
+ "vendor_id": null,
+ "po_id": null,
+ "po_source": null,
+ "internal_ref": null,
+ "payable": null,
+ "children": [
+  {
+   "run_id": "E-t2-112-5k-two-invoices-one-pdf-1",
+   "decision": "APPROVED",
+   "invoice_number": "1299",
+   "vendor": "Narmada IT Services LLP",
+   "total": 74285.72,
+   "reason": "All checks passed: duplicates (D1), bank (D2), 3-way match (D3) and data quality (D4). Work completed automatically: D4.6."
+  },
+  {
+   "run_id": "E-t2-112-5k-two-invoices-one-pdf-2",
+   "decision": "HOLD",
+   "invoice_number": "CR/26-27/1111",
+   "vendor": "Cedar Ridge Analytics Inc.",
+   "total": 112399.82,
+   "reason": "Needs human review: D1.6 Invoice bank account belongs to another vendor record: Cedar Ridge Analytics Inc. (WX6).; D4.6 Vendor not found in vendor master ('Cedar Ridge Analytics Inc.'); cannot verify bank or tax ID."
+  }
+ ],
+ "audit": [
+  {
+   "event": "intake",
+   "data": "{\"filename\": \"t2-112-5k-two-invoices-one-pdf.pdf\", \"sha256\": \"1206640e4e3350c403689bcdd9aae406aed3aa50936374f7d676793960db9975\", \"sender\": \"accounts@narmadaitservicesllp.in\", \"bytes\": 4843}"
+  },
+  {
+   "event": "decision",
+   "data": "{\"decision\": \"APPROVED\", \"reason\": \"All checks passed: duplicates (D1), bank (D2), 3-way match (D3) and data quality (D4). Work completed automatically: D4.6.\", \"failed\": []}"
+  },
+  {
+   "event": "resolved",
+   "data": "{\"decision\": \"APPROVED\", \"payments\": [\"PAY-00001\"], \"notifications\": [], \"tasks\": []}"
+  },
+  {
+   "event": "decision",
+   "data": "{\"decision\": \"HOLD\", \"reason\": \"Needs human review: D1.6 Invoice bank account belongs to another vendor record: Cedar Ridge Analytics Inc. (WX6).; D4.6 Vendor not found in vendor master ('Cedar Ridge Analytics Inc.'); cannot verify bank or tax ID.\", \"failed\": [\"D1.6\", \"D4.6\"]}"
+  },
+  {
+   "event": "resolved",
+   "data": "{\"decision\": \"HOLD\", \"payments\": [], \"notifications\": [\"N-00001\"], \"tasks\": [\"T-00001\"]}"
+  }
+ ],
+ "notifications": [
+  {
+   "kind": "duplicate_ap_sidebyside",
+   "to_role": "ap",
+   "to_email": "meowyadav2+ap@gmail.com",
+   "subject": "[Possible duplicate] CR/26-27/1111 vs None",
+   "status": "logged"
+  }
+ ],
+ "tasks": [
+  {
+   "type": "scan_review",
+   "title": "Review CR/26-27/1111: Needs human review: D1.6 Invoice bank account belongs to another vendor record: Cedar Ridge Analytics Inc. (WX6), D4.6 Vendor not found in vendor master (Cedar ",
+   "assignee_role": "ap"
+  }
+ ],
+ "child_results": [
+  {
+   "ext": {
+    "document_type": "invoice",
+    "vendor_name": "Narmada IT Services LLP",
+    "vendor_tax_id": "33NZTCT5240A1ZR",
+    "vendor_address": "30, Bommasandra Industrial Area, Hosur 460659, Tamil Nadu",
+    "invoice_number": "1299",
+    "invoice_date": "2026-12-20",
+    "due_date": "2027-01-19",
+    "payment_terms": "Net 30",
+    "po_number": "PO-70242",
+    "currency": "INR",
+    "billing_period": "Nov 2026",
+    "line_items": [
+     {
+      "item_code": "NIS-BKUP",
+      "description": "Managed backup per TB-month",
+      "quantity": 8.0,
+      "unit_price": 2523.0,
+      "amount": 20184.0,
+      "quantity_printed": true
+     },
+     {
+      "item_code": "NIS-LAPR",
+      "description": "Laptop refurbishment service",
+      "quantity": 10.0,
+      "unit_price": 4277.0,
+      "amount": 42770.0,
+      "quantity_printed": true
+     }
+    ],
+    "extra_charges": [],
+    "subtotal": 62954.0,
+    "tax_rate": 18.0,
+    "tax_amount": 11331.72,
+    "tax_breakdown": [
+     {
+      "rate": 18.0,
+      "taxable": 62954.0,
+      "tax": 11331.72
+     }
+    ],
+    "prices_include_tax": false,
+    "discount": null,
+    "total": 74285.72,
+    "amount_in_words": null,
+    "original_invoice_ref": null,
+    "irn": null,
+    "bank": {
+     "account_holder": "Narmada IT Services LLP",
+     "account_number": "60194240632181",
+     "ifsc": "KKBK0743094",
+     "swift": "KKBKINBB",
+     "bank_name": "Kotak Mahindra Bank"
+    },
+    "confidence": {
+     "vendor_name": 1.0,
+     "invoice_number": 1.0,
+     "invoice_date": 1.0,
+     "po_number": 1.0,
+     "line_items": 1.0,
+     "total": 1.0,
+     "bank": 1.0
+    }
+   },
+   "ext_read": {
+    "document_type": "invoice",
+    "vendor_name": "Narmada IT Services LLP",
+    "vendor_tax_id": "33NZTCT5240A1ZR",
+    "vendor_address": "30, Bommasandra Industrial Area, Hosur 460659, Tamil Nadu",
+    "invoice_number": "1299",
+    "invoice_date": "2026-12-20",
+    "due_date": null,
+    "payment_terms": "Net 30",
+    "po_number": "PO-70242",
+    "currency": "INR",
+    "billing_period": "Nov 2026",
+    "line_items": [
+     {
+      "item_code": "NIS-BKUP",
+      "description": "Managed backup per TB-month",
+      "quantity": 8.0,
+      "unit_price": 2523.0,
+      "amount": 20184.0,
+      "quantity_printed": true
+     },
+     {
+      "item_code": "NIS-LAPR",
+      "description": "Laptop refurbishment service",
+      "quantity": 10.0,
+      "unit_price": 4277.0,
+      "amount": 42770.0,
+      "quantity_printed": true
+     }
+    ],
+    "extra_charges": [],
+    "subtotal": 62954.0,
+    "tax_rate": 18.0,
+    "tax_amount": 11331.72,
+    "tax_breakdown": [
+     {
+      "rate": 18.0,
+      "taxable": 62954.0,
+      "tax": 11331.72
+     }
+    ],
+    "prices_include_tax": false,
+    "discount": null,
+    "total": 74285.72,
+    "amount_in_words": null,
+    "original_invoice_ref": null,
+    "irn": null,
+    "bank": {
+     "account_holder": "Narmada IT Services LLP",
+     "account_number": "60194240632181",
+     "ifsc": "KKBK0743094",
+     "swift": "KKBKINBB",
+     "bank_name": "Kotak Mahindra Bank"
+    },
+    "confidence": {
+     "vendor_name": 1.0,
+     "invoice_number": 1.0,
+     "invoice_date": 1.0,
+     "po_number": 1.0,
+     "line_items": 1.0,
+     "total": 1.0,
+     "bank": 1.0
+    }
+   },
+   "fills": [
+    {
+     "field": "due_date",
+     "value": "2027-01-19",
+     "source": "terms",
+     "how": "invoice date + 'Net 30'"
+    }
+   ],
+   "corrections": [],
+   "missing": [],
+   "internal_ref": null,
+   "readers": {
+    "text": {
+     "ok": true,
+     "model": "gemini:gemini-3.1-flash-lite",
+     "ms": 1999,
+     "cached": false,
+     "error": null,
+     "tried": [
+      {
+       "model": "groq:openai/gpt-oss-120b",
+       "ok": false,
+       "ms": 0,
+       "cached": false,
+       "error": "QuotaSkip: groq:openai/gpt-oss-120b rate-limited until 23:22"
+      },
+      {
+       "model": "gemini:gemini-3.5-flash-lite",
+       "ok": false,
+       "ms": 0,
+       "cached": false,
+       "error": "QuotaSkip: gemini:gemini-3.5-flash-lite rate-limited until 01:32"
+      },
+      {
+       "model": "gemini:gemini-3.1-flash-lite",
+       "ok": true,
+       "ms": 1999,
+       "cached": false,
+       "error": null
+      }
+     ],
+     "engine": null
+    }
+   },
+   "quality": {
+    "kind": "text"
+   },
+   "agreement": {},
+   "decision": "APPROVED",
+   "d1": {
+    "score": 0.0,
+    "level": "none",
+    "original": null
+   },
+   "d2": {
+    "freeze": false,
+    "risk": 0
+   },
+   "d3": {
+    "lines": [
+     {
+      "inv_line": 1,
+      "po_line": 1,
+      "item_code": "NIS-BKUP",
+      "match": "item_code",
+      "match_score": 100.0,
+      "status": "ok",
+      "qty_billed": 8.0,
+      "qty_received": 8.0,
+      "billed_before": 0.0,
+      "payable_qty": 8.0,
+      "invoice_price": 2523.0,
+      "po_price": 2523.0,
+      "accepted_price": 2523.0,
+      "payable_net": 20184.0,
+      "held_net": 0.0,
+      "tax_rate": 18.0,
+      "amended": false,
+      "reason": ""
+     },
+     {
+      "inv_line": 2,
+      "po_line": 2,
+      "item_code": "NIS-LAPR",
+      "match": "item_code",
+      "match_score": 100.0,
+      "status": "ok",
+      "qty_billed": 10.0,
+      "qty_received": 10.0,
+      "billed_before": 0.0,
+      "payable_qty": 10.0,
+      "invoice_price": 4277.0,
+      "po_price": 4277.0,
+      "accepted_price": 4277.0,
+      "payable_net": 42770.0,
+      "held_net": 0.0,
+      "tax_rate": 18.0,
+      "amended": false,
+      "reason": ""
+     }
+    ],
+    "payable_net": 62954.0,
+    "payable_tax": 11331.72,
+    "held_net": 0.0,
+    "held_tax": 0.0,
+    "watches": [],
+    "partial": false,
+    "applicable": true,
+    "po_id": "PO-70242",
+    "tolerance": {
+     "pct": 0.02,
+     "abs": 500.0
+    }
+   },
+   "po_finder": {},
+   "po_source": "invoice",
+   "vendor_match": {
+    "tax_id": "33NZTCT5240A1ZR",
+    "tax_match": "W15",
+    "name": "Narmada IT Services LLP",
+    "name_match": "W15",
+    "name_score": 100.0,
+    "runner_up": 78.6,
+    "method": "tax_id"
+   },
+   "fingerprint": "0996ec8fce0693d432c583e6",
+   "page_count": 1,
+   "blank_pages": 0,
+   "run_id": "E-t2-112-5k-two-invoices-one-pdf-1"
+  },
+  {
+   "ext": {
+    "document_type": "invoice",
+    "vendor_name": "Cedar Ridge Analytics Inc.",
+    "vendor_tax_id": "54-9274852",
+    "vendor_address": "42 Mill Lane, Columbus, OH",
+    "invoice_number": "CR/26-27/1111",
+    "invoice_date": "2026-12-15",
+    "due_date": null,
+    "payment_terms": "Net 30",
+    "po_number": "PO-70243",
+    "currency": "USD",
+    "billing_period": null,
+    "line_items": [
+     {
+      "item_code": "CR-CONH",
+      "description": "Data consulting (per hour)",
+      "quantity": 12.0,
+      "unit_price": 215.4,
+      "amount": 2584.8,
+      "quantity_printed": true
+     },
+     {
+      "item_code": "CR-DSHM",
+      "description": "Analytics dashboard subscription - monthly",
+      "quantity": 25.0,
+      "unit_price": 4049.95,
+      "amount": 101248.75,
+      "quantity_printed": true
+     }
+    ],
+    "extra_charges": [],
+    "subtotal": 103833.55,
+    "tax_rate": 8.25,
+    "tax_amount": 8566.27,
+    "tax_breakdown": [],
+    "prices_include_tax": false,
+    "discount": null,
+    "total": 112399.82,
+    "amount_in_words": null,
+    "original_invoice_ref": null,
+    "irn": null,
+    "bank": {
+     "account_holder": "Cedar Ridge Analytics Inc.",
+     "account_number": "339598550339",
+     "ifsc": null,
+     "swift": "BOFAUS3NXXX",
+     "bank_name": "Bank of America"
+    },
+    "confidence": {
+     "vendor_name": 1.0,
+     "invoice_number": 1.0,
+     "invoice_date": 1.0,
+     "po_number": 1.0,
+     "line_items": 1.0,
+     "total": 1.0,
+     "bank": 1.0
+    }
+   },
+   "ext_read": {
+    "document_type": "invoice",
+    "vendor_name": "Cedar Ridge Analytics Inc.",
+    "vendor_tax_id": "54-9274852",
+    "vendor_address": "42 Mill Lane, Columbus, OH",
+    "invoice_number": "CR/26-27/1111",
+    "invoice_date": "2026-12-15",
+    "due_date": null,
+    "payment_terms": "Net 30",
+    "po_number": "PO-70243",
+    "currency": "USD",
+    "billing_period": null,
+    "line_items": [
+     {
+      "item_code": "CR-CONH",
+      "description": "Data consulting (per hour)",
+      "quantity": 12.0,
+      "unit_price": 215.4,
+      "amount": 2584.8,
+      "quantity_printed": true
+     },
+     {
+      "item_code": "CR-DSHM",
+      "description": "Analytics dashboard subscription - monthly",
+      "quantity": 25.0,
+      "unit_price": 4049.95,
+      "amount": 101248.75,
+      "quantity_printed": true
+     }
+    ],
+    "extra_charges": [],
+    "subtotal": 103833.55,
+    "tax_rate": 8.25,
+    "tax_amount": 8566.27,
+    "tax_breakdown": [],
+    "prices_include_tax": false,
+    "discount": null,
+    "total": 112399.82,
+    "amount_in_words": null,
+    "original_invoice_ref": null,
+    "irn": null,
+    "bank": {
+     "account_holder": "Cedar Ridge Analytics Inc.",
+     "account_number": "339598550339",
+     "ifsc": null,
+     "swift": "BOFAUS3NXXX",
+     "bank_name": "Bank of America"
+    },
+    "confidence": {
+     "vendor_name": 1.0,
+     "invoice_number": 1.0,
+     "invoice_date": 1.0,
+     "po_number": 1.0,
+     "line_items": 1.0,
+     "total": 1.0,
+     "bank": 1.0
+    }
+   },
+   "fills": [],
+   "corrections": [],
+   "missing": [],
+   "internal_ref": null,
+   "readers": {
+    "text": {
+     "ok": true,
+     "model": "gemini:gemini-3.1-flash-lite",
+     "ms": 2173,
+     "cached": false,
+     "error": null,
+     "tried": [
+      {
+       "model": "groq:openai/gpt-oss-120b",
+       "ok": false,
+       "ms": 0,
+       "cached": false,
+       "error": "QuotaSkip: groq:openai/gpt-oss-120b rate-limited until 23:22"
+      },
+      {
+       "model": "gemini:gemini-3.5-flash-lite",
+       "ok": false,
+       "ms": 0,
+       "cached": false,
+       "error": "QuotaSkip: gemini:gemini-3.5-flash-lite rate-limited until 01:32"
+      },
+      {
+       "model": "gemini:gemini-3.1-flash-lite",
+       "ok": true,
+       "ms": 2173,
+       "cached": false,
+       "error": null
+      }
+     ],
+     "engine": null
+    }
+   },
+   "quality": {
+    "kind": "text"
+   },
+   "agreement": {},
+   "decision": "HOLD",
+   "d1": {
+    "score": 0.6,
+    "level": "medium",
+    "original": null
+   },
+   "d2": {
+    "freeze": false,
+    "risk": 0.0
+   },
+   "d3": {
+    "lines": [
+     {
+      "inv_line": 1,
+      "po_line": 1,
+      "item_code": "CR-CONH",
+      "match": "item_code",
+      "match_score": 100.0,
+      "status": "ok",
+      "qty_billed": 12.0,
+      "qty_received": 12.0,
+      "billed_before": 0.0,
+      "payable_qty": 12.0,
+      "invoice_price": 215.4,
+      "po_price": 215.4,
+      "accepted_price": 215.4,
+      "payable_net": 2584.8,
+      "held_net": 0.0,
+      "tax_rate": 8.25,
+      "amended": false,
+      "reason": ""
+     },
+     {
+      "inv_line": 2,
+      "po_line": 2,
+      "item_code": "CR-DSHM",
+      "match": "item_code",
+      "match_score": 100.0,
+      "status": "ok",
+      "qty_billed": 25.0,
+      "qty_received": 25.0,
+      "billed_before": 0.0,
+      "payable_qty": 25.0,
+      "invoice_price": 4049.95,
+      "po_price": 4049.95,
+      "accepted_price": 4049.95,
+      "payable_net": 101248.75,
+      "held_net": 0.0,
+      "tax_rate": 8.25,
+      "amended": false,
+      "reason": ""
+     }
+    ],
+    "payable_net": 103833.55,
+    "payable_tax": 8566.27,
+    "held_net": 0.0,
+    "held_tax": 0.0,
+    "watches": [],
+    "partial": false,
+    "applicable": true,
+    "po_id": "PO-70243",
+    "tolerance": {
+     "pct": 0.02,
+     "abs": 10.0
+    }
+   },
+   "po_finder": {},
+   "po_source": "invoice",
+   "vendor_match": {
+    "tax_id": "54-9274852",
+    "tax_match": "WX6",
+    "name": "Cedar Ridge Analytics Inc.",
+    "name_match": "WX3",
+    "name_score": 100.0,
+    "runner_up": 100.0,
+    "conflict": true
+   },
+   "fingerprint": "3c146079fc328e943c31d028",
+   "page_count": 1,
+   "blank_pages": 0,
+   "run_id": "E-t2-112-5k-two-invoices-one-pdf-2"
+  }
+ ],
+ "wall_s": 11.85
+}

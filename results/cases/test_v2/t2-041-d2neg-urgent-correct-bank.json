@@ -1,0 +1,331 @@
+{
+ "case_id": "t2-041-d2neg-urgent-correct-bank",
+ "split": "test_v2",
+ "gt": {
+  "case_id": "t2-041-d2neg-urgent-correct-bank",
+  "split": "t2",
+  "scenario": "d2neg-urgent-correct-bank",
+  "template": "freelancer",
+  "template_seen": false,
+  "format": "born_digital",
+  "file": "t2-041-d2neg-urgent-correct-bank.pdf",
+  "file_type": "pdf",
+  "currency": "INR",
+  "vendor_id": "WF1",
+  "sender_email": "accounts@tanvideshpandedesignst.co.in",
+  "defences": [
+   "D2"
+  ],
+  "defects": [],
+  "hard_negative": true,
+  "expected": {
+   "decision": "APPROVED",
+   "doc_type": "invoice",
+   "rule_ids": [],
+   "autofills": [],
+   "corrections": [],
+   "vendor_request": [],
+   "children": [],
+   "payable": null
+  },
+  "fields": {
+   "document_type": "invoice",
+   "vendor_name": "Tanvi Deshpande Design Studio",
+   "vendor_tax_id": "21TKJCU3903Y1ZI",
+   "invoice_number": "TDD/26-27/1305",
+   "invoice_date": "2026-12-20",
+   "due_date": null,
+   "payment_terms": "Net 30",
+   "po_number": "PO-70084",
+   "currency": "INR",
+   "billing_period": null,
+   "line_items": [
+    {
+     "item_code": "TDD-BKUP",
+     "description": "Managed backup per TB-month",
+     "quantity": 12.0,
+     "unit_price": 2481,
+     "amount": 29772.0
+    },
+    {
+     "item_code": "TDD-NETA",
+     "description": "Network audit (per site)",
+     "quantity": 4.0,
+     "unit_price": 27013,
+     "amount": 108052.0
+    }
+   ],
+   "extra_charges": [],
+   "subtotal": 137824.0,
+   "tax_rate": 18.0,
+   "tax_amount": 24808.32,
+   "total": 162632.32,
+   "amount_in_words": null,
+   "prices_include_tax": false,
+   "bank": {
+    "account_holder": "Tanvi Deshpande Design Studio",
+    "account_number": "45246961892534",
+    "ifsc": "KKBK0145169",
+    "swift": "KKBKINBB",
+    "bank_name": "Kotak Mahindra Bank"
+   }
+  },
+  "truth": {
+   "subtotal": 137824.0,
+   "tax_amount": 24808.32,
+   "total": 162632.32,
+   "vendor_id": "WF1",
+   "po_id": "PO-70084",
+   "invoice_number": "TDD/26-27/1305"
+  },
+  "preconditions": [],
+  "damage": {},
+  "note": "",
+  "extra": {},
+  "original": null
+ },
+ "ok": true,
+ "decision": "APPROVED",
+ "reason": "All checks passed: duplicates (D1), bank (D2), 3-way match (D3) and data quality (D4). Work completed automatically: D4.6. Signals noted (not blocking): D2.5 Pressure wording found: urgent, immediately (signal only).",
+ "kind": "STRAIGHT_THROUGH",
+ "rules": [
+  {
+   "rule_id": "D2.5",
+   "defence": "D2",
+   "name": "Pressure language",
+   "passed": false,
+   "severity": "signal",
+   "message": "Pressure wording found: urgent, immediately (signal only).",
+   "evidence": {
+    "phrases": [
+     "urgent",
+     "immediately"
+    ]
+   },
+   "weight": 0.2,
+   "na": false
+  }
+ ],
+ "ext": {
+  "document_type": "invoice",
+  "vendor_name": "Tanvi Deshpande Design Studio",
+  "vendor_tax_id": "21TKJCU3903Y1ZI",
+  "vendor_address": "39, Bommasandra Industrial Area, Bhubaneswar 478716, Odisha",
+  "invoice_number": "TDD/26-27/1305",
+  "invoice_date": "2026-12-20",
+  "due_date": "2027-01-19",
+  "payment_terms": "Net 30",
+  "po_number": "PO-70084",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": null,
+    "description": "Managed backup per TB-month",
+    "quantity": 12.0,
+    "unit_price": 2481.0,
+    "amount": 29772.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": null,
+    "description": "Network audit (per site)",
+    "quantity": 4.0,
+    "unit_price": 27013.0,
+    "amount": 108052.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 137824.0,
+  "tax_rate": 18.0,
+  "tax_amount": 24808.32,
+  "tax_breakdown": [
+   {
+    "rate": 18.0,
+    "taxable": 137824.0,
+    "tax": 24808.32
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 162632.32,
+  "amount_in_words": null,
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Tanvi Deshpande Design Studio",
+   "account_number": "45246961892534",
+   "ifsc": "KKBK0145169",
+   "swift": "KKBKINBB",
+   "bank_name": "Kotak Mahindra Bank"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "ext_read": {
+  "document_type": "invoice",
+  "vendor_name": "Tanvi Deshpande Design Studio",
+  "vendor_tax_id": "21TKJCU3903Y1ZI",
+  "vendor_address": "39, Bommasandra Industrial Area, Bhubaneswar 478716, Odisha",
+  "invoice_number": "TDD/26-27/1305",
+  "invoice_date": "2026-12-20",
+  "due_date": null,
+  "payment_terms": "Net 30",
+  "po_number": "PO-70084",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": null,
+    "description": "Managed backup per TB-month",
+    "quantity": 12.0,
+    "unit_price": 2481.0,
+    "amount": 29772.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": null,
+    "description": "Network audit (per site)",
+    "quantity": 4.0,
+    "unit_price": 27013.0,
+    "amount": 108052.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 137824.0,
+  "tax_rate": 18.0,
+  "tax_amount": 24808.32,
+  "tax_breakdown": [
+   {
+    "rate": 18.0,
+    "taxable": 137824.0,
+    "tax": 24808.32
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 162632.32,
+  "amount_in_words": null,
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Tanvi Deshpande Design Studio",
+   "account_number": "45246961892534",
+   "ifsc": "KKBK0145169",
+   "swift": "KKBKINBB",
+   "bank_name": "Kotak Mahindra Bank"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "fills": [
+  {
+   "field": "due_date",
+   "value": "2027-01-19",
+   "source": "terms",
+   "how": "invoice date + 'Net 30'"
+  }
+ ],
+ "corrections": [],
+ "missing": [],
+ "timings": {
+  "intake": 0.8,
+  "read": 19.0,
+  "extract": 80056.7,
+  "verify": 12.9,
+  "match": 7.3,
+  "D0": 1.1,
+  "D1": 11.7,
+  "D2": 2.9,
+  "D3": 1.0,
+  "D4": 0.9,
+  "decide": 0.9,
+  "resolve": 15.5,
+  "total": 80186.0,
+  "complete": 80186.0
+ },
+ "cost_usd": 0.00042134999999999997,
+ "cached": false,
+ "readers": {
+  "text": {
+   "ok": true,
+   "model": "groq:openai/gpt-oss-20b",
+   "ms": 1227,
+   "cached": false,
+   "error": null,
+   "tried": [
+    {
+     "model": "groq:openai/gpt-oss-120b",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: groq:openai/gpt-oss-120b rate-limited until 23:22"
+    },
+    {
+     "model": "gemini:gemini-3.5-flash-lite",
+     "ok": false,
+     "ms": 1747,
+     "cached": false,
+     "error": "InstructorRetryException: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}"
+    },
+    {
+     "model": "gemini:gemini-3.1-flash-lite",
+     "ok": false,
+     "ms": 43971,
+     "cached": false,
+     "error": "InstructorRetryException: 504 DEADLINE_EXCEEDED. {'error': {'code': 504, 'message': 'Deadline expired before operation could complete.', 'status': 'DEADLINE_EXCEEDED'}}"
+    },
+    {
+     "model": "groq:openai/gpt-oss-20b",
+     "ok": true,
+     "ms": 1227,
+     "cached": false,
+     "error": null
+    }
+   ],
+   "engine": null
+  }
+ },
+ "quality": {
+  "kind": "text"
+ },
+ "vendor_id": "WF1",
+ "po_id": "PO-70084",
+ "po_source": "invoice",
+ "internal_ref": null,
+ "payable": 162632.32,
+ "children": null,
+ "audit": [
+  {
+   "event": "intake",
+   "data": "{\"filename\": \"t2-041-d2neg-urgent-correct-bank.pdf\", \"sha256\": \"b20b37cbbaec3cae04400370c5f84abcc704d76334c456860d5b28d12d6bef1c\", \"sender\": \"accounts@tanvideshpandedesignst.co.in\", \"bytes\": 3001}"
+  },
+  {
+   "event": "decision",
+   "data": "{\"decision\": \"APPROVED\", \"reason\": \"All checks passed: duplicates (D1), bank (D2), 3-way match (D3) and data quality (D4). Work completed automatically: D4.6. Signals noted (not blocking): D2.5 Pressure wording found: urgent, immediately (signal only).\", \"failed\": [\"D2.5\"]}"
+  },
+  {
+   "event": "resolved",
+   "data": "{\"decision\": \"APPROVED\", \"payments\": [\"PAY-00001\"], \"notifications\": [], \"tasks\": []}"
+  }
+ ],
+ "notifications": [],
+ "tasks": [],
+ "wall_s": 80.19
+}

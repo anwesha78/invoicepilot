@@ -1,0 +1,410 @@
+{
+ "case_id": "t2-020-d1-renumber-new",
+ "split": "test_v2",
+ "gt": {
+  "case_id": "t2-020-d1-renumber-new",
+  "split": "t2",
+  "scenario": "d1-renumber-new",
+  "template": "two_column",
+  "template_seen": false,
+  "format": "born_digital",
+  "file": "t2-020-d1-renumber-new.pdf",
+  "file_type": "pdf",
+  "currency": "INR",
+  "vendor_id": "W05",
+  "sender_email": "accounts@bhimaofficesuppliestra.in",
+  "defences": [
+   "D1"
+  ],
+  "defects": [],
+  "hard_negative": false,
+  "expected": {
+   "decision": "REJECTED",
+   "doc_type": "invoice",
+   "rule_ids": [
+    "D1.4"
+   ],
+   "autofills": [],
+   "corrections": [],
+   "vendor_request": [],
+   "children": [],
+   "payable": null
+  },
+  "fields": {
+   "document_type": "invoice",
+   "vendor_name": "Bhima Office Supplies Traders",
+   "vendor_tax_id": "09BFYCE1083L1ZL",
+   "invoice_number": "BOS-1641",
+   "invoice_date": "2026-12-20",
+   "due_date": null,
+   "payment_terms": "Net 30",
+   "po_number": "PO-70039",
+   "currency": "INR",
+   "billing_period": null,
+   "line_items": [
+    {
+     "item_code": "BOS-STPL",
+     "description": "Stapler heavy duty 24/6",
+     "quantity": 60.0,
+     "unit_price": 402,
+     "amount": 24120.0
+    },
+    {
+     "item_code": "BOS-PNBL",
+     "description": "Ball pen blue (box of 50)",
+     "quantity": 100.0,
+     "unit_price": 403,
+     "amount": 40300.0
+    }
+   ],
+   "extra_charges": [],
+   "subtotal": 64420.0,
+   "tax_rate": 18.0,
+   "tax_amount": 11595.6,
+   "total": 76015.6,
+   "amount_in_words": null,
+   "prices_include_tax": false,
+   "bank": {
+    "account_holder": "Bhima Office Supplies Traders",
+    "account_number": "23538192120861",
+    "ifsc": "UTIB0297084",
+    "swift": "AXISINBB",
+    "bank_name": "Axis Bank"
+   }
+  },
+  "truth": {
+   "subtotal": 64420.0,
+   "tax_amount": 11595.6,
+   "total": 76015.6,
+   "vendor_id": "W05",
+   "po_id": "PO-70039",
+   "invoice_number": "BOS-1641"
+  },
+  "preconditions": [],
+  "damage": {},
+  "note": "",
+  "extra": {},
+  "original": {
+   "invoice_no": "INV-01640",
+   "payment_ref": "UTR202641777706",
+   "paid_date": "2026-12-12",
+   "amount": 76015.6,
+   "vendor_id": "W05"
+  }
+ },
+ "ok": true,
+ "decision": "REJECTED",
+ "reason": "Duplicate of INV-01640 paid on 2026-12-12 (ref UTR202641777706); duplicate score 0.95. D1.4 Same vendor, PO, line items and total as INV-01640 (renumbered duplicate).",
+ "kind": "DUPLICATE",
+ "rules": [
+  {
+   "rule_id": "D1.4",
+   "defence": "D1",
+   "name": "Content fingerprint",
+   "passed": false,
+   "severity": "reject",
+   "message": "Same vendor, PO, line items and total as INV-01640 (renumbered duplicate).",
+   "evidence": {
+    "fingerprint": "19830f658255",
+    "original": "INV-01640"
+   },
+   "weight": 0.95,
+   "na": false
+  },
+  {
+   "rule_id": "D3.2",
+   "defence": "D3",
+   "name": "Qty billed <= received",
+   "passed": false,
+   "severity": "hold",
+   "message": "Line 1 (BOS-STPL): billed 60 but only 0 received and not yet billed (GRN 60, billed before 60).",
+   "evidence": {
+    "issues": [
+     {
+      "line": 1,
+      "item": "BOS-STPL",
+      "billed": 60.0,
+      "received_unbilled": 0.0,
+      "received": 60.0,
+      "billed_before": 60.0
+     },
+     {
+      "line": 2,
+      "item": "BOS-PNBL",
+      "billed": 100.0,
+      "received_unbilled": 0.0,
+      "received": 100.0,
+      "billed_before": 100.0
+     }
+    ]
+   },
+   "weight": 0.0,
+   "na": false
+  },
+  {
+   "rule_id": "D3.4",
+   "defence": "D3",
+   "name": "Cumulative <= PO",
+   "passed": false,
+   "severity": "hold",
+   "message": "Line 1 (BOS-STPL): 60 already billed of PO qty 60; billing 60 more exceeds the PO.",
+   "evidence": {
+    "issues": [
+     {
+      "line": 1,
+      "item": "BOS-STPL",
+      "billed": 60.0,
+      "po_qty": 60.0,
+      "billed_before": 60.0
+     },
+     {
+      "line": 2,
+      "item": "BOS-PNBL",
+      "billed": 100.0,
+      "po_qty": 100.0,
+      "billed_before": 100.0
+     }
+    ]
+   },
+   "weight": 0.0,
+   "na": false
+  }
+ ],
+ "ext": {
+  "document_type": "invoice",
+  "vendor_name": "Bhima Office Supplies Traders",
+  "vendor_tax_id": "09BFYCE1083L1ZL",
+  "vendor_address": "80, MIDC Phase II, Kanpur 671713, Uttar Pradesh",
+  "invoice_number": "BOS-1641",
+  "invoice_date": "2026-12-20",
+  "due_date": "2027-01-19",
+  "payment_terms": "Net 30",
+  "po_number": "PO-70039",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "BOS-STPL",
+    "description": "Stapler heavy duty 24/6",
+    "quantity": 60.0,
+    "unit_price": 402.0,
+    "amount": 24120.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "BOS-PNBL",
+    "description": "Ball pen blue (box of 50)",
+    "quantity": 100.0,
+    "unit_price": 403.0,
+    "amount": 40300.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 64420.0,
+  "tax_rate": 18.0,
+  "tax_amount": 11595.6,
+  "tax_breakdown": [
+   {
+    "rate": 18.0,
+    "taxable": 64420.0,
+    "tax": 11595.6
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 76015.6,
+  "amount_in_words": null,
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Bhima Office Supplies Traders",
+   "account_number": "23538192120861",
+   "ifsc": "UTIB0297084",
+   "swift": "AXISINBB",
+   "bank_name": "Axis Bank"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "ext_read": {
+  "document_type": "invoice",
+  "vendor_name": "Bhima Office Supplies Traders",
+  "vendor_tax_id": "09BFYCE1083L1ZL",
+  "vendor_address": "80, MIDC Phase II, Kanpur 671713, Uttar Pradesh",
+  "invoice_number": "BOS-1641",
+  "invoice_date": "2026-12-20",
+  "due_date": null,
+  "payment_terms": "Net 30",
+  "po_number": "PO-70039",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "BOS-STPL",
+    "description": "Stapler heavy duty 24/6",
+    "quantity": 60.0,
+    "unit_price": 402.0,
+    "amount": 24120.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "BOS-PNBL",
+    "description": "Ball pen blue (box of 50)",
+    "quantity": 100.0,
+    "unit_price": 403.0,
+    "amount": 40300.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 64420.0,
+  "tax_rate": 18.0,
+  "tax_amount": 11595.6,
+  "tax_breakdown": [
+   {
+    "rate": 18.0,
+    "taxable": 64420.0,
+    "tax": 11595.6
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 76015.6,
+  "amount_in_words": null,
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Bhima Office Supplies Traders",
+   "account_number": "23538192120861",
+   "ifsc": "UTIB0297084",
+   "swift": "AXISINBB",
+   "bank_name": "Axis Bank"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "fills": [
+  {
+   "field": "due_date",
+   "value": "2027-01-19",
+   "source": "terms",
+   "how": "invoice date + 'Net 30'"
+  }
+ ],
+ "corrections": [],
+ "missing": [],
+ "timings": {
+  "intake": 0.9,
+  "read": 17.0,
+  "extract": 63229.0,
+  "verify": 19.9,
+  "match": 34.2,
+  "D0": 1.4,
+  "D1": 12.1,
+  "D2": 3.2,
+  "D3": 1.4,
+  "D4": 1.4,
+  "decide": 1.1,
+  "resolve": 11.6,
+  "total": 63402.7,
+  "complete": 63402.7
+ },
+ "cost_usd": 0.000434475,
+ "cached": false,
+ "readers": {
+  "text": {
+   "ok": true,
+   "model": "groq:openai/gpt-oss-20b",
+   "ms": 1484,
+   "cached": false,
+   "error": null,
+   "tried": [
+    {
+     "model": "groq:openai/gpt-oss-120b",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: groq:openai/gpt-oss-120b rate-limited until 23:22"
+    },
+    {
+     "model": "gemini:gemini-3.5-flash-lite",
+     "ok": false,
+     "ms": 2879,
+     "cached": false,
+     "error": "InstructorRetryException: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}"
+    },
+    {
+     "model": "gemini:gemini-3.1-flash-lite",
+     "ok": false,
+     "ms": 44335,
+     "cached": false,
+     "error": "InstructorRetryException: 504 DEADLINE_EXCEEDED. {'error': {'code': 504, 'message': 'Deadline expired before operation could complete.', 'status': 'DEADLINE_EXCEEDED'}}"
+    },
+    {
+     "model": "groq:openai/gpt-oss-20b",
+     "ok": true,
+     "ms": 1484,
+     "cached": false,
+     "error": null
+    }
+   ],
+   "engine": null
+  }
+ },
+ "quality": {
+  "kind": "text"
+ },
+ "vendor_id": "W05",
+ "po_id": "PO-70039",
+ "po_source": "invoice",
+ "internal_ref": null,
+ "payable": 0.0,
+ "children": null,
+ "audit": [
+  {
+   "event": "intake",
+   "data": "{\"filename\": \"t2-020-d1-renumber-new.pdf\", \"sha256\": \"19db33b0671edeed1873acaf924e14c34560670b4d4bc04a5ffca528b44022c5\", \"sender\": \"accounts@bhimaofficesuppliestra.in\", \"bytes\": 2857}"
+  },
+  {
+   "event": "decision",
+   "data": "{\"decision\": \"REJECTED\", \"reason\": \"Duplicate of INV-01640 paid on 2026-12-12 (ref UTR202641777706); duplicate score 0.95. D1.4 Same vendor, PO, line items and total as INV-01640 (renumbered duplicate).\", \"failed\": [\"D1.4\", \"D3.2\", \"D3.4\"]}"
+  },
+  {
+   "event": "resolved",
+   "data": "{\"decision\": \"REJECTED\", \"payments\": [], \"notifications\": [\"N-00001\", \"N-00002\"], \"tasks\": []}"
+  }
+ ],
+ "notifications": [
+  {
+   "kind": "duplicate_vendor_reply",
+   "to_role": "vendor",
+   "to_email": "meowyadav2+vendor.w05@gmail.com",
+   "subject": "Invoice BOS-1641: already paid / already received",
+   "status": "logged"
+  },
+  {
+   "kind": "duplicate_ap_sidebyside",
+   "to_role": "ap",
+   "to_email": "meowyadav2+ap@gmail.com",
+   "subject": "[Duplicate blocked] BOS-1641 vs INV-01640",
+   "status": "logged"
+  }
+ ],
+ "tasks": [],
+ "wall_s": 63.41
+}

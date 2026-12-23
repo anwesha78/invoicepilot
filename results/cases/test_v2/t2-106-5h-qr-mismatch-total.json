@@ -1,0 +1,356 @@
+{
+ "case_id": "t2-106-5h-qr-mismatch-total",
+ "split": "test_v2",
+ "gt": {
+  "case_id": "t2-106-5h-qr-mismatch-total",
+  "split": "t2",
+  "scenario": "5h-qr-mismatch-total",
+  "template": "gst_einvoice",
+  "template_seen": true,
+  "format": "born_digital",
+  "file": "t2-106-5h-qr-mismatch-total.pdf",
+  "file_type": "pdf",
+  "currency": "INR",
+  "vendor_id": "W02",
+  "sender_email": "accounts@indusprintingltd.co.in",
+  "defences": [
+   "D4"
+  ],
+  "defects": [
+   "5h"
+  ],
+  "hard_negative": false,
+  "expected": {
+   "decision": "HOLD",
+   "doc_type": "invoice",
+   "rule_ids": [
+    "D0.7"
+   ],
+   "autofills": [],
+   "corrections": [],
+   "vendor_request": [],
+   "children": [],
+   "payable": null
+  },
+  "fields": {
+   "document_type": "invoice",
+   "vendor_name": "Indus Printing Ltd",
+   "vendor_tax_id": "29IWQCV9856E1ZY",
+   "invoice_number": "IPL1336",
+   "invoice_date": "2026-12-17",
+   "due_date": null,
+   "payment_terms": "2/10 Net 30",
+   "po_number": "PO-70230",
+   "currency": "INR",
+   "billing_period": null,
+   "line_items": [
+    {
+     "item_code": "IPL-LBL4",
+     "description": "Thermal labels 100x150 (roll of 500)",
+     "quantity": 60.0,
+     "unit_price": 548,
+     "amount": 32880.0
+    },
+    {
+     "item_code": "IPL-BRO8",
+     "description": "Product brochure A4 8-page (per 100)",
+     "quantity": 8.0,
+     "unit_price": 2977,
+     "amount": 23816.0
+    }
+   ],
+   "extra_charges": [],
+   "subtotal": 56696.0,
+   "tax_rate": 18.0,
+   "tax_amount": 10205.28,
+   "total": 66901.28,
+   "amount_in_words": "Rupees Sixty-Six Thousand Nine Hundred One and Twenty-Eight Paise Only",
+   "prices_include_tax": false,
+   "bank": {
+    "account_holder": "Indus Printing Ltd",
+    "account_number": "48783432911644",
+    "ifsc": "YESB0746187",
+    "swift": "YESBINBB",
+    "bank_name": "Yes Bank"
+   }
+  },
+  "truth": {
+   "subtotal": 56696.0,
+   "tax_amount": 10205.28,
+   "total": 66901.28,
+   "vendor_id": "W02",
+   "po_id": "PO-70230",
+   "invoice_number": "IPL1336"
+  },
+  "preconditions": [],
+  "damage": {},
+  "note": "",
+  "extra": {},
+  "original": null
+ },
+ "ok": true,
+ "decision": "HOLD",
+ "reason": "Needs human review: D0.7 QR total 56866.09 != printed 66901.28. Possible alteration.",
+ "kind": "HUMAN_REVIEW",
+ "rules": [
+  {
+   "rule_id": "D0.7",
+   "defence": "D0",
+   "name": "E-invoice QR",
+   "passed": false,
+   "severity": "hold",
+   "message": "QR total 56866.09 != printed 66901.28. Possible alteration.",
+   "evidence": {
+    "signature": "signature valid",
+    "diffs": [
+     "QR total 56866.09 != printed 66901.28"
+    ],
+    "qr": {
+     "SellerGstin": "29IWQCV9856E1ZY",
+     "BuyerGstin": "29AAPCA4821K1Z9",
+     "DocNo": "IPL1336",
+     "DocTyp": "INV",
+     "DocDt": "17/12/2026",
+     "TotInvVal": 56866.09,
+     "ItemCnt": 2,
+     "MainHsnCode": "4821",
+     "Irn": "541c59c08a73814c987bd3cd1691d3a3049f4bee6042b363f48011184ea03e64",
+     "IrnDt": "2026-12-17 10:12:00"
+    }
+   },
+   "weight": 0.0,
+   "na": false
+  }
+ ],
+ "ext": {
+  "document_type": "invoice",
+  "vendor_name": "Indus Printing Ltd",
+  "vendor_tax_id": "29IWQCV9856E1ZY",
+  "vendor_address": "60, Ambattur Industrial Estate, Hubballi 587703, Karnataka",
+  "invoice_number": "IPL1336",
+  "invoice_date": "2026-12-17",
+  "due_date": "2027-01-16",
+  "payment_terms": "2/10 Net 30",
+  "po_number": "PO-70230",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "IPL-LBL4",
+    "description": "Thermal labels 100x150 (roll of 500)",
+    "quantity": 60.0,
+    "unit_price": 548.0,
+    "amount": 32880.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "IPL-BRO8",
+    "description": "Product brochure A4 8-page (per 100)",
+    "quantity": 8.0,
+    "unit_price": 2977.0,
+    "amount": 23816.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 56696.0,
+  "tax_rate": null,
+  "tax_amount": 10205.28,
+  "tax_breakdown": [
+   {
+    "rate": 9.0,
+    "taxable": null,
+    "tax": 5102.64
+   },
+   {
+    "rate": 9.0,
+    "taxable": null,
+    "tax": 5102.64
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 66901.28,
+  "amount_in_words": "Rupees Sixty-Six Thousand Nine Hundred One and Twenty-Eight Paise Only",
+  "original_invoice_ref": null,
+  "irn": "541c59c08a73814c987bd3cd1691d3a3049f4bee6042b363f48011184ea03e64",
+  "bank": {
+   "account_holder": "Indus Printing Ltd",
+   "account_number": "48783432911644",
+   "ifsc": "YESB0746187",
+   "swift": "YESBINBB",
+   "bank_name": "Yes Bank"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "ext_read": {
+  "document_type": "invoice",
+  "vendor_name": "Indus Printing Ltd",
+  "vendor_tax_id": "29IWQCV9856E1ZY",
+  "vendor_address": "60, Ambattur Industrial Estate, Hubballi 587703, Karnataka",
+  "invoice_number": "IPL1336",
+  "invoice_date": "2026-12-17",
+  "due_date": null,
+  "payment_terms": "2/10 Net 30",
+  "po_number": "PO-70230",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "IPL-LBL4",
+    "description": "Thermal labels 100x150 (roll of 500)",
+    "quantity": 60.0,
+    "unit_price": 548.0,
+    "amount": 32880.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "IPL-BRO8",
+    "description": "Product brochure A4 8-page (per 100)",
+    "quantity": 8.0,
+    "unit_price": 2977.0,
+    "amount": 23816.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 56696.0,
+  "tax_rate": null,
+  "tax_amount": 10205.28,
+  "tax_breakdown": [
+   {
+    "rate": 9.0,
+    "taxable": null,
+    "tax": 5102.64
+   },
+   {
+    "rate": 9.0,
+    "taxable": null,
+    "tax": 5102.64
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 66901.28,
+  "amount_in_words": "Rupees Sixty-Six Thousand Nine Hundred One and Twenty-Eight Paise Only",
+  "original_invoice_ref": null,
+  "irn": "541c59c08a73814c987bd3cd1691d3a3049f4bee6042b363f48011184ea03e64",
+  "bank": {
+   "account_holder": "Indus Printing Ltd",
+   "account_number": "48783432911644",
+   "ifsc": "YESB0746187",
+   "swift": "YESBINBB",
+   "bank_name": "Yes Bank"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "fills": [
+  {
+   "field": "due_date",
+   "value": "2027-01-16",
+   "source": "terms",
+   "how": "invoice date + '2/10 Net 30'"
+  }
+ ],
+ "corrections": [],
+ "missing": [],
+ "timings": {
+  "intake": 0.9,
+  "read": 68.5,
+  "extract": 6321.6,
+  "verify": 29.2,
+  "match": 8.6,
+  "D0": 2.1,
+  "D1": 7.0,
+  "D2": 2.5,
+  "D3": 1.0,
+  "D4": 1.1,
+  "decide": 0.9,
+  "resolve": 5.4,
+  "total": 6499.7,
+  "complete": 6499.7
+ },
+ "cost_usd": 0.000418,
+ "cached": false,
+ "readers": {
+  "text": {
+   "ok": true,
+   "model": "gemini:gemini-3.1-flash-lite",
+   "ms": 3303,
+   "cached": false,
+   "error": null,
+   "tried": [
+    {
+     "model": "groq:openai/gpt-oss-120b",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: groq:openai/gpt-oss-120b rate-limited until 23:22"
+    },
+    {
+     "model": "gemini:gemini-3.5-flash-lite",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: gemini:gemini-3.5-flash-lite rate-limited until 01:32"
+    },
+    {
+     "model": "gemini:gemini-3.1-flash-lite",
+     "ok": true,
+     "ms": 3303,
+     "cached": false,
+     "error": null
+    }
+   ],
+   "engine": null
+  }
+ },
+ "quality": {
+  "kind": "text"
+ },
+ "vendor_id": "W02",
+ "po_id": "PO-70230",
+ "po_source": "invoice",
+ "internal_ref": null,
+ "payable": 66901.28,
+ "children": null,
+ "audit": [
+  {
+   "event": "intake",
+   "data": "{\"filename\": \"t2-106-5h-qr-mismatch-total.pdf\", \"sha256\": \"a715db076387cd5949d000a5b451c8137fa65f53f4b13e56741cf495228c92f4\", \"sender\": \"accounts@indusprintingltd.co.in\", \"bytes\": 34825}"
+  },
+  {
+   "event": "decision",
+   "data": "{\"decision\": \"HOLD\", \"reason\": \"Needs human review: D0.7 QR total 56866.09 != printed 66901.28. Possible alteration.\", \"failed\": [\"D0.7\"]}"
+  },
+  {
+   "event": "resolved",
+   "data": "{\"decision\": \"HOLD\", \"payments\": [], \"notifications\": [], \"tasks\": [\"T-00001\"]}"
+  }
+ ],
+ "notifications": [],
+ "tasks": [
+  {
+   "type": "scan_review",
+   "title": "Review IPL1336: Needs human review: D0.7 QR total 56,866.09 != printed 66,901.28. Possible alteration.",
+   "assignee_role": "ap"
+  }
+ ],
+ "wall_s": 6.5
+}

@@ -1,0 +1,308 @@
+{
+ "case_id": "t2-006-happy-multirate",
+ "split": "test_v2",
+ "gt": {
+  "case_id": "t2-006-happy-multirate",
+  "split": "t2",
+  "scenario": "happy-multirate",
+  "template": "corporate",
+  "template_seen": true,
+  "format": "landscape",
+  "file": "t2-006-happy-multirate.pdf",
+  "file_type": "pdf",
+  "currency": "INR",
+  "vendor_id": "W08",
+  "sender_email": "accounts@taptilabinstrumentstra.com",
+  "defences": [],
+  "defects": [],
+  "hard_negative": false,
+  "expected": {
+   "decision": "APPROVED",
+   "doc_type": "invoice",
+   "rule_ids": [],
+   "autofills": [],
+   "corrections": [],
+   "vendor_request": [],
+   "children": [],
+   "payable": null
+  },
+  "fields": {
+   "document_type": "invoice",
+   "vendor_name": "Tapti Lab Instruments Traders",
+   "vendor_tax_id": "32THWCW8111U1ZD",
+   "invoice_number": "TLI-1223",
+   "invoice_date": "2026-12-17",
+   "due_date": null,
+   "payment_terms": "Net 30",
+   "po_number": "PO-70015",
+   "currency": "INR",
+   "billing_period": null,
+   "line_items": [
+    {
+     "item_code": "TLI-BAL220",
+     "description": "Analytical balance 220 g / 0.1 mg",
+     "quantity": 6.0,
+     "unit_price": 111378,
+     "amount": 668268.0
+    },
+    {
+     "item_code": "TLI-PHM1",
+     "description": "Benchtop pH meter with probe",
+     "quantity": 12.0,
+     "unit_price": 17533,
+     "amount": 210396.0
+    }
+   ],
+   "extra_charges": [],
+   "subtotal": 878664.0,
+   "tax_rate": null,
+   "tax_amount": 71284.68,
+   "total": 949948.68,
+   "amount_in_words": "Rupees Nine Lakh Forty-Nine Thousand Nine Hundred Forty-Eight and Sixty-Eight Paise Only",
+   "prices_include_tax": false,
+   "bank": {
+    "account_holder": "Tapti Lab Instruments Traders",
+    "account_number": "94801971340158",
+    "ifsc": "ICIC0324677",
+    "swift": "ICICINBB",
+    "bank_name": "ICICI Bank"
+   }
+  },
+  "truth": {
+   "subtotal": 878664.0,
+   "tax_amount": 71284.68,
+   "total": 949948.68,
+   "vendor_id": "W08",
+   "po_id": "PO-70015",
+   "invoice_number": "TLI-1223"
+  },
+  "preconditions": [],
+  "damage": {},
+  "note": "multirate",
+  "extra": {},
+  "original": null
+ },
+ "ok": true,
+ "decision": "APPROVED",
+ "reason": "All checks passed: duplicates (D1), bank (D2), 3-way match (D3) and data quality (D4). Work completed automatically: D4.6.",
+ "kind": "STRAIGHT_THROUGH",
+ "rules": [],
+ "ext": {
+  "document_type": "invoice",
+  "vendor_name": "Tapti Lab Instruments Traders",
+  "vendor_tax_id": "32THWCW8111U1ZD",
+  "vendor_address": "178, MIDC Phase II, Kochi 517652, Kerala",
+  "invoice_number": "TLI-1223",
+  "invoice_date": "2026-12-17",
+  "due_date": "2027-01-16",
+  "payment_terms": "Net 30",
+  "po_number": "PO-70015",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "TLI-BAL220",
+    "description": "Analytical balance 220 g / 0.1 mg",
+    "quantity": 6.0,
+    "unit_price": 111378.0,
+    "amount": 668268.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "TLI-PHM1",
+    "description": "Benchtop pH meter with probe",
+    "quantity": 12.0,
+    "unit_price": 17533.0,
+    "amount": 210396.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 878664.0,
+  "tax_rate": null,
+  "tax_amount": 71284.68,
+  "tax_breakdown": [
+   {
+    "rate": 5.0,
+    "taxable": 668268.0,
+    "tax": 33413.4
+   },
+   {
+    "rate": 18.0,
+    "taxable": 210396.0,
+    "tax": 37871.28
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 949948.68,
+  "amount_in_words": "Rupees Nine Lakh Forty-Nine Thousand Nine Hundred Forty-Eight and Sixty-Eight Paise Only",
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Tapti Lab Instruments Traders",
+   "account_number": "94801971340158",
+   "ifsc": "ICIC0324677",
+   "swift": "ICICINBB",
+   "bank_name": "ICICI Bank"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "ext_read": {
+  "document_type": "invoice",
+  "vendor_name": "Tapti Lab Instruments Traders",
+  "vendor_tax_id": "32THWCW8111U1ZD",
+  "vendor_address": "178, MIDC Phase II, Kochi 517652, Kerala",
+  "invoice_number": "TLI-1223",
+  "invoice_date": "2026-12-17",
+  "due_date": null,
+  "payment_terms": "Net 30",
+  "po_number": "PO-70015",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "TLI-BAL220",
+    "description": "Analytical balance 220 g / 0.1 mg",
+    "quantity": 6.0,
+    "unit_price": 111378.0,
+    "amount": 668268.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "TLI-PHM1",
+    "description": "Benchtop pH meter with probe",
+    "quantity": 12.0,
+    "unit_price": 17533.0,
+    "amount": 210396.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 878664.0,
+  "tax_rate": null,
+  "tax_amount": 71284.68,
+  "tax_breakdown": [
+   {
+    "rate": 5.0,
+    "taxable": 668268.0,
+    "tax": 33413.4
+   },
+   {
+    "rate": 18.0,
+    "taxable": 210396.0,
+    "tax": 37871.28
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 949948.68,
+  "amount_in_words": "Rupees Nine Lakh Forty-Nine Thousand Nine Hundred Forty-Eight and Sixty-Eight Paise Only",
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Tapti Lab Instruments Traders",
+   "account_number": "94801971340158",
+   "ifsc": "ICIC0324677",
+   "swift": "ICICINBB",
+   "bank_name": "ICICI Bank"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "fills": [
+  {
+   "field": "due_date",
+   "value": "2027-01-16",
+   "source": "terms",
+   "how": "invoice date + 'Net 30'"
+  }
+ ],
+ "corrections": [],
+ "missing": [],
+ "timings": {
+  "intake": 0.8,
+  "read": 12.7,
+  "extract": 3632.1,
+  "verify": 28.0,
+  "match": 8.5,
+  "D0": 1.2,
+  "D1": 9.6,
+  "D2": 2.7,
+  "D3": 1.2,
+  "D4": 1.0,
+  "decide": 0.9,
+  "resolve": 14.2,
+  "total": 3762.7,
+  "complete": 3762.7
+ },
+ "cost_usd": 0.00042000000000000007,
+ "cached": false,
+ "readers": {
+  "text": {
+   "ok": true,
+   "model": "gemini:gemini-3.5-flash-lite",
+   "ms": 2489,
+   "cached": false,
+   "error": null,
+   "tried": [
+    {
+     "model": "groq:openai/gpt-oss-120b",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: groq:openai/gpt-oss-120b rate-limited until 23:22"
+    },
+    {
+     "model": "gemini:gemini-3.5-flash-lite",
+     "ok": true,
+     "ms": 2489,
+     "cached": false,
+     "error": null
+    }
+   ],
+   "engine": null
+  }
+ },
+ "quality": {
+  "kind": "text"
+ },
+ "vendor_id": "W08",
+ "po_id": "PO-70015",
+ "po_source": "invoice",
+ "internal_ref": null,
+ "payable": 949948.6799999999,
+ "children": null,
+ "audit": [
+  {
+   "event": "intake",
+   "data": "{\"filename\": \"t2-006-happy-multirate.pdf\", \"sha256\": \"486f45969c489ff445d2fa86ab967e5b1b76a88de87f7dfb9ac93073ae61c9a5\", \"sender\": \"accounts@taptilabinstrumentstra.com\", \"bytes\": 3161}"
+  },
+  {
+   "event": "decision",
+   "data": "{\"decision\": \"APPROVED\", \"reason\": \"All checks passed: duplicates (D1), bank (D2), 3-way match (D3) and data quality (D4). Work completed automatically: D4.6.\", \"failed\": []}"
+  },
+  {
+   "event": "resolved",
+   "data": "{\"decision\": \"APPROVED\", \"payments\": [\"PAY-00001\"], \"notifications\": [], \"tasks\": []}"
+  }
+ ],
+ "notifications": [],
+ "tasks": [],
+ "wall_s": 3.77
+}

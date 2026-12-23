@@ -1,0 +1,436 @@
+{
+ "case_id": "t2-035-d2-pressure-plus-change",
+ "split": "test_v2",
+ "gt": {
+  "case_id": "t2-035-d2-pressure-plus-change",
+  "split": "t2",
+  "scenario": "d2-pressure-plus-change",
+  "template": "gst_bilingual",
+  "template_seen": true,
+  "format": "born_digital",
+  "file": "t2-035-d2-pressure-plus-change.pdf",
+  "file_type": "pdf",
+  "currency": "INR",
+  "vendor_id": "W01",
+  "sender_email": "accounts@navkarsteeltraders.in",
+  "defences": [
+   "D2"
+  ],
+  "defects": [],
+  "hard_negative": false,
+  "expected": {
+   "decision": "HOLD",
+   "doc_type": "invoice",
+   "rule_ids": [
+    "D2.1",
+    "D2.5"
+   ],
+   "autofills": [],
+   "corrections": [],
+   "vendor_request": [],
+   "children": [],
+   "payable": null
+  },
+  "fields": {
+   "document_type": "invoice",
+   "vendor_name": "Navkar Steel Traders",
+   "vendor_tax_id": "29NLKCW3605D1ZB",
+   "invoice_number": "NST1777",
+   "invoice_date": "2026-12-16",
+   "due_date": null,
+   "payment_terms": "Net 30",
+   "po_number": "PO-70067",
+   "currency": "INR",
+   "billing_period": null,
+   "line_items": [
+    {
+     "item_code": "NST-CHN75",
+     "description": "MS channel 75x40 (per tonne)",
+     "quantity": 3.0,
+     "unit_price": 56613,
+     "amount": 169839.0
+    },
+    {
+     "item_code": "NST-ANG50",
+     "description": "MS angle 50x50x6 (per tonne)",
+     "quantity": 6.0,
+     "unit_price": 63954,
+     "amount": 383724.0
+    },
+    {
+     "item_code": "NST-TMT12",
+     "description": "TMT bar Fe500D 12 mm (per tonne)",
+     "quantity": 3.0,
+     "unit_price": 48911,
+     "amount": 146733.0
+    }
+   ],
+   "extra_charges": [],
+   "subtotal": 700296.0,
+   "tax_rate": 5.0,
+   "tax_amount": 35014.8,
+   "total": 735310.8,
+   "amount_in_words": "Rupees Seven Lakh Thirty-Five Thousand Three Hundred Ten and Eighty Paise Only",
+   "prices_include_tax": false,
+   "bank": {
+    "account_holder": "Navkar Steel Traders",
+    "account_number": "8347078268409",
+    "ifsc": "IDFB0218194",
+    "swift": "YESBINBB",
+    "bank_name": "IDFC First Bank"
+   }
+  },
+  "truth": {
+   "subtotal": 700296.0,
+   "tax_amount": 35014.8,
+   "total": 735310.8,
+   "vendor_id": "W01",
+   "po_id": "PO-70067",
+   "invoice_number": "NST1777"
+  },
+  "preconditions": [],
+  "damage": {},
+  "note": "",
+  "extra": {},
+  "original": null
+ },
+ "ok": true,
+ "decision": "HOLD",
+ "reason": "Payment FROZEN: D2.1 Invoice account xxxxxxxxx8409 differs from verified master account xxxxxxxxxx1556. Payment frozen.; D2.2 IFSC IDFB0218194 != master YESB0136703; bank 'IDFC First Bank' != master 'Yes Bank'.",
+ "kind": "FREEZE",
+ "rules": [
+  {
+   "rule_id": "D2.1",
+   "defence": "D2",
+   "name": "Account vs master",
+   "passed": false,
+   "severity": "freeze",
+   "message": "Invoice account xxxxxxxxx8409 differs from verified master account xxxxxxxxxx1556. Payment frozen.",
+   "evidence": {
+    "invoice": "xxxxxxxxx8409",
+    "master": "xxxxxxxxxx1556",
+    "invoice_full": "8347078268409"
+   },
+   "weight": 0.0,
+   "na": false
+  },
+  {
+   "rule_id": "D2.2",
+   "defence": "D2",
+   "name": "Routing / bank / country",
+   "passed": false,
+   "severity": "freeze",
+   "message": "IFSC IDFB0218194 != master YESB0136703; bank 'IDFC First Bank' != master 'Yes Bank'.",
+   "evidence": {
+    "issues": [
+     "IFSC IDFB0218194 != master YESB0136703",
+     "bank 'IDFC First Bank' != master 'Yes Bank'"
+    ]
+   },
+   "weight": 0.0,
+   "na": false
+  },
+  {
+   "rule_id": "D2.5",
+   "defence": "D2",
+   "name": "Pressure language",
+   "passed": false,
+   "severity": "signal",
+   "message": "Pressure wording found: urgent (signal only).",
+   "evidence": {
+    "phrases": [
+     "urgent"
+    ]
+   },
+   "weight": 0.2,
+   "na": false
+  },
+  {
+   "rule_id": "D2.6",
+   "defence": "D2",
+   "name": "Behaviour",
+   "passed": false,
+   "severity": "signal",
+   "message": "first payment to this account.",
+   "evidence": {
+    "z_score": -1.05,
+    "history": 11,
+    "signals": [
+     "first payment to this account"
+    ],
+    "verified_change": false
+   },
+   "weight": 0.3,
+   "na": false
+  }
+ ],
+ "ext": {
+  "document_type": "invoice",
+  "vendor_name": "Navkar Steel Traders",
+  "vendor_tax_id": "29NLKCW3605D1ZB",
+  "vendor_address": "131, GIDC Estate, Hubballi 727212, Karnataka",
+  "invoice_number": "NST1777",
+  "invoice_date": "2026-12-16",
+  "due_date": "2027-01-15",
+  "payment_terms": "Net 30",
+  "po_number": "PO-70067",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "NST-CHN75",
+    "description": "MS channel 75x40 (per tonne)",
+    "quantity": 3.0,
+    "unit_price": 56613.0,
+    "amount": 169839.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "NST-ANG50",
+    "description": "MS angle 50x50x6 (per tonne)",
+    "quantity": 6.0,
+    "unit_price": 63954.0,
+    "amount": 383724.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "NST-TMT12",
+    "description": "TMT bar Fe500D 12 mm (per tonne)",
+    "quantity": 3.0,
+    "unit_price": 48911.0,
+    "amount": 146733.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 700296.0,
+  "tax_rate": null,
+  "tax_amount": 35014.8,
+  "tax_breakdown": [
+   {
+    "rate": 2.5,
+    "taxable": null,
+    "tax": 17507.4
+   },
+   {
+    "rate": 2.5,
+    "taxable": null,
+    "tax": 17507.4
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 735310.8,
+  "amount_in_words": "Rupees Seven Lakh Thirty-Five Thousand Three Hundred Ten and Eighty Paise Only",
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Navkar Steel Traders",
+   "account_number": "8347078268409",
+   "ifsc": "IDFB0218194",
+   "swift": "YESBINBB",
+   "bank_name": "IDFC First Bank"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "ext_read": {
+  "document_type": "invoice",
+  "vendor_name": "Navkar Steel Traders",
+  "vendor_tax_id": "29NLKCW3605D1ZB",
+  "vendor_address": "131, GIDC Estate, Hubballi 727212, Karnataka",
+  "invoice_number": "NST1777",
+  "invoice_date": "2026-12-16",
+  "due_date": null,
+  "payment_terms": "Net 30",
+  "po_number": "PO-70067",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "NST-CHN75",
+    "description": "MS channel 75x40 (per tonne)",
+    "quantity": 3.0,
+    "unit_price": 56613.0,
+    "amount": 169839.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "NST-ANG50",
+    "description": "MS angle 50x50x6 (per tonne)",
+    "quantity": 6.0,
+    "unit_price": 63954.0,
+    "amount": 383724.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "NST-TMT12",
+    "description": "TMT bar Fe500D 12 mm (per tonne)",
+    "quantity": 3.0,
+    "unit_price": 48911.0,
+    "amount": 146733.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 700296.0,
+  "tax_rate": null,
+  "tax_amount": 35014.8,
+  "tax_breakdown": [
+   {
+    "rate": 2.5,
+    "taxable": null,
+    "tax": 17507.4
+   },
+   {
+    "rate": 2.5,
+    "taxable": null,
+    "tax": 17507.4
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 735310.8,
+  "amount_in_words": "Rupees Seven Lakh Thirty-Five Thousand Three Hundred Ten and Eighty Paise Only",
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Navkar Steel Traders",
+   "account_number": "8347078268409",
+   "ifsc": "IDFB0218194",
+   "swift": "YESBINBB",
+   "bank_name": "IDFC First Bank"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "fills": [
+  {
+   "field": "due_date",
+   "value": "2027-01-15",
+   "source": "terms",
+   "how": "invoice date + 'Net 30'"
+  }
+ ],
+ "corrections": [],
+ "missing": [],
+ "timings": {
+  "intake": 0.8,
+  "read": 18.0,
+  "extract": 22819.8,
+  "verify": 34.6,
+  "match": 8.4,
+  "D0": 1.3,
+  "D1": 7.0,
+  "D2": 2.5,
+  "D3": 1.1,
+  "D4": 1.1,
+  "decide": 1.0,
+  "resolve": 17.8,
+  "total": 22965.6,
+  "complete": 22965.6
+ },
+ "cost_usd": 0.0004314,
+ "cached": false,
+ "readers": {
+  "text": {
+   "ok": true,
+   "model": "gemini:gemini-3.1-flash-lite",
+   "ms": 9245,
+   "cached": false,
+   "error": null,
+   "tried": [
+    {
+     "model": "groq:openai/gpt-oss-120b",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: groq:openai/gpt-oss-120b rate-limited until 23:22"
+    },
+    {
+     "model": "gemini:gemini-3.5-flash-lite",
+     "ok": false,
+     "ms": 1515,
+     "cached": false,
+     "error": "InstructorRetryException: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}"
+    },
+    {
+     "model": "gemini:gemini-3.1-flash-lite",
+     "ok": true,
+     "ms": 9245,
+     "cached": false,
+     "error": null
+    }
+   ],
+   "engine": null
+  }
+ },
+ "quality": {
+  "kind": "text"
+ },
+ "vendor_id": "W01",
+ "po_id": "PO-70067",
+ "po_source": "invoice",
+ "internal_ref": null,
+ "payable": 735310.8,
+ "children": null,
+ "audit": [
+  {
+   "event": "intake",
+   "data": "{\"filename\": \"t2-035-d2-pressure-plus-change.pdf\", \"sha256\": \"1c2ede8df6fffbf757d8980829a321822df9234f6459456a7e56c8231001556b\", \"sender\": \"accounts@navkarsteeltraders.in\", \"bytes\": 23898}"
+  },
+  {
+   "event": "decision",
+   "data": "{\"decision\": \"HOLD\", \"reason\": \"Payment FROZEN: D2.1 Invoice account xxxxxxxxx8409 differs from verified master account xxxxxxxxxx1556. Payment frozen.; D2.2 IFSC IDFB0218194 != master YESB0136703; bank 'IDFC First Bank' != master 'Yes Bank'.\", \"failed\": [\"D2.1\", \"D2.2\", \"D2.5\", \"D2.6\"]}"
+  },
+  {
+   "event": "resolved",
+   "data": "{\"decision\": \"HOLD\", \"payments\": [\"PAY-00001\"], \"notifications\": [\"N-00001\", \"N-00002\", \"N-00003\"], \"tasks\": [\"T-00001\"]}"
+  }
+ ],
+ "notifications": [
+  {
+   "kind": "fraud_alert",
+   "to_role": "finance_controller",
+   "to_email": "meowyadav2+controller@gmail.com",
+   "subject": "URGENT: payment frozen, bank details mismatch - Navkar Steel Traders NST1777",
+   "status": "logged"
+  },
+  {
+   "kind": "vendor_bank_verification",
+   "to_role": "vendor",
+   "to_email": "meowyadav2+vendor.w01@gmail.com",
+   "subject": "Please confirm your bank details - invoice NST1777",
+   "status": "logged"
+  },
+  {
+   "kind": "po_owner_fraud_notice",
+   "to_role": "po_owner",
+   "to_email": "meowyadav2+po.farhan@gmail.com",
+   "subject": "FYI: payment on PO PO-70067 frozen",
+   "status": "logged"
+  }
+ ],
+ "tasks": [
+  {
+   "type": "callback",
+   "title": "Call Navkar Steel Traders on the registered number to verify bank details",
+   "assignee_role": "finance_controller"
+  }
+ ],
+ "wall_s": 22.97
+}

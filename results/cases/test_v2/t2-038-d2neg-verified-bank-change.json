@@ -1,0 +1,418 @@
+{
+ "case_id": "t2-038-d2neg-verified-bank-change",
+ "split": "test_v2",
+ "gt": {
+  "case_id": "t2-038-d2neg-verified-bank-change",
+  "split": "t2",
+  "scenario": "d2neg-verified-bank-change",
+  "template": "letterhead",
+  "template_seen": false,
+  "format": "png",
+  "file": "t2-038-d2neg-verified-bank-change.png",
+  "file_type": "png",
+  "currency": "INR",
+  "vendor_id": "W13",
+  "sender_email": "accounts@netravatilogisticsente.in",
+  "defences": [
+   "D2"
+  ],
+  "defects": [],
+  "hard_negative": true,
+  "expected": {
+   "decision": "APPROVED",
+   "doc_type": "invoice",
+   "rule_ids": [],
+   "autofills": [],
+   "corrections": [],
+   "vendor_request": [],
+   "children": [],
+   "payable": null
+  },
+  "fields": {
+   "document_type": "invoice",
+   "vendor_name": "Netravati Logistics Enterprises",
+   "vendor_tax_id": "06NWPCX3016W1ZR",
+   "invoice_number": "NLE1287",
+   "invoice_date": "2026-12-17",
+   "due_date": null,
+   "payment_terms": "2/10 Net 30",
+   "po_number": "PO-70076",
+   "currency": "INR",
+   "billing_period": null,
+   "line_items": [
+    {
+     "item_code": "NLE-WHS1",
+     "description": "Warehousing per pallet-month",
+     "quantity": 40.0,
+     "unit_price": 719,
+     "amount": 28760.0
+    },
+    {
+     "item_code": "NLE-RETM",
+     "description": "Monthly logistics retainer - hub operations",
+     "quantity": 2.0,
+     "unit_price": 81506,
+     "amount": 163012.0
+    },
+    {
+     "item_code": "NLE-FTL32",
+     "description": "FTL trip 32 ft container",
+     "quantity": 2.0,
+     "unit_price": 39075,
+     "amount": 78150.0
+    },
+    {
+     "item_code": "NLE-LCL1",
+     "description": "LCL consolidation per CBM",
+     "quantity": 12.0,
+     "unit_price": 3344,
+     "amount": 40128.0
+    }
+   ],
+   "extra_charges": [],
+   "subtotal": 310050.0,
+   "tax_rate": 18.0,
+   "tax_amount": 55809.0,
+   "total": 365859.0,
+   "amount_in_words": "Rupees Three Lakh Sixty-Five Thousand Eight Hundred Fifty-Nine Only",
+   "prices_include_tax": false,
+   "bank": {
+    "account_holder": "Netravati Logistics Enterprises",
+    "account_number": "1319499529517",
+    "ifsc": "YESB0171207",
+    "swift": "KKBKINBB",
+    "bank_name": "Yes Bank"
+   }
+  },
+  "truth": {
+   "subtotal": 310050.0,
+   "tax_amount": 55809.0,
+   "total": 365859.0,
+   "vendor_id": "W13",
+   "po_id": "PO-70076",
+   "invoice_number": "NLE1287"
+  },
+  "preconditions": [],
+  "damage": {},
+  "note": "",
+  "extra": {},
+  "original": null
+ },
+ "ok": true,
+ "decision": "APPROVED",
+ "reason": "All checks passed: duplicates (D1), bank (D2), 3-way match (D3) and data quality (D4). Work completed automatically: D4.1, D4.6. Signals noted (not blocking): D2.6 amount z-score 11.0 vs vendor history; master bank changed 12 days ago (verified by C-FC).",
+ "kind": "STRAIGHT_THROUGH",
+ "rules": [
+  {
+   "rule_id": "D2.6",
+   "defence": "D2",
+   "name": "Behaviour",
+   "passed": false,
+   "severity": "signal",
+   "message": "amount z-score 11.0 vs vendor history; master bank changed 12 days ago (verified by C-FC).",
+   "evidence": {
+    "z_score": 10.97,
+    "history": 7,
+    "signals": [
+     "amount z-score 11.0 vs vendor history",
+     "master bank changed 12 days ago (verified by C-FC)"
+    ],
+    "verified_change": true
+   },
+   "weight": 0.15,
+   "na": false
+  }
+ ],
+ "ext": {
+  "document_type": "invoice",
+  "vendor_name": "Netravati Logistics Enterprises",
+  "vendor_tax_id": "06NWPCX3016W1ZR",
+  "vendor_address": "178, Pithampur Sector 3, Gurugram 470836, Haryana",
+  "invoice_number": "NLE1287",
+  "invoice_date": "2026-12-17",
+  "due_date": "2027-01-16",
+  "payment_terms": "2/10 Net 30",
+  "po_number": "PO-70076",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "NLE-WHS1",
+    "description": "Warehousing per pallet-month",
+    "quantity": 40.0,
+    "unit_price": 719.0,
+    "amount": 28760.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "NLE-RETM",
+    "description": "Monthly logistics retainer - hub operations",
+    "quantity": 2.0,
+    "unit_price": 81506.0,
+    "amount": 163012.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "NLE-FTL32",
+    "description": "FTL trip 32 ft container",
+    "quantity": 2.0,
+    "unit_price": 39075.0,
+    "amount": 78150.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "NLE-LCL1",
+    "description": "LCL consolidation per CBM",
+    "quantity": 12.0,
+    "unit_price": 3344.0,
+    "amount": 40128.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 310050.0,
+  "tax_rate": 18.0,
+  "tax_amount": 55809.0,
+  "tax_breakdown": [
+   {
+    "rate": 18.0,
+    "taxable": 310050.0,
+    "tax": 55809.0
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 365859.0,
+  "amount_in_words": "Rupees Three Lakh Sixty-Five Thousand Eight Hundred Fifty-Nine Only",
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Netravati Logistics Enterprises",
+   "account_number": "1319499529517",
+   "ifsc": "YESB0171207",
+   "swift": "KKBKINBB",
+   "bank_name": "Yes Bank"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "ext_read": {
+  "document_type": "invoice",
+  "vendor_name": "Netravati Logistics Enterprises",
+  "vendor_tax_id": "06NWPCX3016W1ZR",
+  "vendor_address": "178, Pithampur Sector 3, Gurugram 470836, Haryana",
+  "invoice_number": "NLE1287",
+  "invoice_date": "2026-12-17",
+  "due_date": null,
+  "payment_terms": "2/10 Net 30",
+  "po_number": "PO-70076",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "NLE-WHSI",
+    "description": "Warehousing per pallet-month",
+    "quantity": 40.0,
+    "unit_price": 719.0,
+    "amount": 28760.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "NLE-RETM",
+    "description": "Monthly logistics retainer - hub operations",
+    "quantity": 2.0,
+    "unit_price": 81506.0,
+    "amount": 163012.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "NLE-FTL32",
+    "description": "FTL trip 32 ft container",
+    "quantity": 2.0,
+    "unit_price": 39075.0,
+    "amount": 78150.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "NLE-LCLI",
+    "description": "LCL consolidation per CBM",
+    "quantity": 12.0,
+    "unit_price": 3344.0,
+    "amount": 40128.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 310050.0,
+  "tax_rate": 18.0,
+  "tax_amount": 55809.0,
+  "tax_breakdown": [
+   {
+    "rate": 18.0,
+    "taxable": 310050.0,
+    "tax": 55809.0
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 365859.0,
+  "amount_in_words": "Rupees Three Lakh Sixty-Five Thousand Eight Hundred Fifty-Nine Only",
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Netravati Logistics Enterprises",
+   "account_number": "1319499529517",
+   "ifsc": "YESB0171207",
+   "swift": "KKBKINBB",
+   "bank_name": "Yes Bank"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "fills": [
+  {
+   "field": "due_date",
+   "value": "2027-01-16",
+   "source": "terms",
+   "how": "invoice date + '2/10 Net 30'"
+  }
+ ],
+ "corrections": [
+  {
+   "field": "line_items.0.item_code",
+   "from": "NLE-WHSI",
+   "to": "NLE-WHS1",
+   "why": "description + price match PO line"
+  },
+  {
+   "field": "line_items.3.item_code",
+   "from": "NLE-LCLI",
+   "to": "NLE-LCL1",
+   "why": "description + price match PO line"
+  }
+ ],
+ "missing": [],
+ "timings": {
+  "intake": 0.9,
+  "read": 8737.0,
+  "extract": 27716.7,
+  "verify": 33.3,
+  "match": 11.5,
+  "D0": 1.3,
+  "D1": 9.8,
+  "D2": 2.7,
+  "D3": 1.1,
+  "D4": 1.1,
+  "decide": 1.0,
+  "resolve": 18.1,
+  "total": 36591.5,
+  "complete": 36591.5
+ },
+ "cost_usd": 0.0009570000000000001,
+ "cached": false,
+ "readers": {
+  "ocr": {
+   "ok": true,
+   "model": "gemini:gemini-3.5-flash-lite",
+   "ms": 4231,
+   "cached": false,
+   "error": null,
+   "tried": [
+    {
+     "model": "groq:openai/gpt-oss-120b",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: groq:openai/gpt-oss-120b rate-limited until 23:22"
+    },
+    {
+     "model": "gemini:gemini-3.5-flash-lite",
+     "ok": true,
+     "ms": 4231,
+     "cached": false,
+     "error": null
+    }
+   ],
+   "engine": "doctr"
+  },
+  "vision": {
+   "ok": true,
+   "model": "gemini:gemini-3.1-flash-lite",
+   "ms": 4028,
+   "cached": false,
+   "error": null,
+   "tried": [
+    {
+     "model": "gemini:gemini-3.5-flash",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: gemini:gemini-3.5-flash rate-limited until 23:23"
+    },
+    {
+     "model": "gemini:gemini-3.5-flash-lite",
+     "ok": false,
+     "ms": 3030,
+     "cached": false,
+     "error": "InstructorRetryException: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}"
+    },
+    {
+     "model": "gemini:gemini-3.1-flash-lite",
+     "ok": true,
+     "ms": 4028,
+     "cached": false,
+     "error": null
+    }
+   ],
+   "engine": null
+  }
+ },
+ "quality": {
+  "kind": "scan",
+  "rotation": 0,
+  "skew": 0.6,
+  "perspective": false,
+  "blur": 468.7,
+  "usable": true,
+  "pages": 1,
+  "ocr_engine": "doctr",
+  "ocr_conf": 0.985
+ },
+ "vendor_id": "W13",
+ "po_id": "PO-70076",
+ "po_source": "invoice",
+ "internal_ref": null,
+ "payable": 365859.0,
+ "children": null,
+ "audit": [
+  {
+   "event": "intake",
+   "data": "{\"filename\": \"t2-038-d2neg-verified-bank-change.png\", \"sha256\": \"3e56e8a42f0a4872ab770216da7c641065ef31effe27d3ec39d146d6b51b71aa\", \"sender\": \"accounts@netravatilogisticsente.in\", \"bytes\": 4856873}"
+  },
+  {
+   "event": "decision",
+   "data": "{\"decision\": \"APPROVED\", \"reason\": \"All checks passed: duplicates (D1), bank (D2), 3-way match (D3) and data quality (D4). Work completed automatically: D4.1, D4.6. Signals noted (not blocking): D2.6 amount z-score 11.0 vs vendor history; master bank changed 12 days ago (verified by C-FC).\", \"failed\": [\"D2.6\"]}"
+  },
+  {
+   "event": "resolved",
+   "data": "{\"decision\": \"APPROVED\", \"payments\": [\"PAY-00001\"], \"notifications\": [], \"tasks\": []}"
+  }
+ ],
+ "notifications": [],
+ "tasks": [],
+ "wall_s": 36.59
+}

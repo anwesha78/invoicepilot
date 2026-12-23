@@ -1,0 +1,482 @@
+{
+ "case_id": "t2-108-5i-watermark-copy_of_paid",
+ "split": "test_v2",
+ "gt": {
+  "case_id": "t2-108-5i-watermark-copy_of_paid",
+  "split": "t2",
+  "scenario": "5i-watermark-copy_of_paid",
+  "template": "gst_einvoice",
+  "template_seen": true,
+  "format": "scan300",
+  "file": "t2-108-5i-watermark-copy_of_paid.pdf",
+  "file_type": "pdf",
+  "currency": "INR",
+  "vendor_id": "W02",
+  "sender_email": "accounts@indusprintingltd.co.in",
+  "defences": [
+   "D1"
+  ],
+  "defects": [
+   "5i"
+  ],
+  "hard_negative": false,
+  "expected": {
+   "decision": "REJECTED",
+   "doc_type": "invoice",
+   "rule_ids": [
+    "D1.3"
+   ],
+   "autofills": [],
+   "corrections": [],
+   "vendor_request": [],
+   "children": [],
+   "payable": null
+  },
+  "fields": {
+   "document_type": "invoice",
+   "vendor_name": "Indus Printing Ltd",
+   "vendor_tax_id": "29IWQCV9856E1ZY",
+   "invoice_number": "IPL/26-27/1337",
+   "invoice_date": "2026-11-21",
+   "due_date": null,
+   "payment_terms": "2/10 Net 30",
+   "po_number": "PO-70234",
+   "currency": "INR",
+   "billing_period": null,
+   "line_items": [
+    {
+     "item_code": "IPL-LBL4",
+     "description": "Thermal labels 100x150 (roll of 500)",
+     "quantity": 50.0,
+     "unit_price": 548,
+     "amount": 27400.0
+    },
+    {
+     "item_code": "IPL-BRO8",
+     "description": "Product brochure A4 8-page (per 100)",
+     "quantity": 25.0,
+     "unit_price": 2977,
+     "amount": 74425.0
+    }
+   ],
+   "extra_charges": [],
+   "subtotal": 101825.0,
+   "tax_rate": 18.0,
+   "tax_amount": 18328.5,
+   "total": 120153.5,
+   "amount_in_words": "Rupees One Lakh Twenty Thousand One Hundred Fifty-Three and Fifty Paise Only",
+   "prices_include_tax": false,
+   "bank": {
+    "account_holder": "Indus Printing Ltd",
+    "account_number": "48783432911644",
+    "ifsc": "YESB0746187",
+    "swift": "YESBINBB",
+    "bank_name": "Yes Bank"
+   }
+  },
+  "truth": {
+   "subtotal": 101825.0,
+   "tax_amount": 18328.5,
+   "total": 120153.5,
+   "vendor_id": "W02",
+   "po_id": "PO-70234",
+   "invoice_number": "IPL/26-27/1337"
+  },
+  "preconditions": [],
+  "damage": {},
+  "note": "",
+  "extra": {},
+  "original": {
+   "invoice_no": "IPL/26-27/1337",
+   "payment_ref": "UTR202612262012",
+   "paid_date": "2026-12-12",
+   "amount": 120153.5,
+   "vendor_id": "W02"
+  }
+ },
+ "ok": true,
+ "decision": "REJECTED",
+ "reason": "Duplicate of IPL/26-27/1337 paid on 2026-12-12 (ref UTR202612262012); duplicate score 1.00. D1.2 Page looks like a re-scan of IPL/26-27/1337 (pHash distance 2/64, same amount).; D1.3 Invoice no. 'IPL/26-27/1337' normalises to 'IPL26271337', same as IPL/26-27/1337 from this vendor.; D1.4 Same vendor, PO, line items and total as IPL/26-27/1337 (renumbered duplicate).",
+ "kind": "DUPLICATE",
+ "rules": [
+  {
+   "rule_id": "D1.2",
+   "defence": "D1",
+   "name": "Perceptual page hash",
+   "passed": false,
+   "severity": "reject",
+   "message": "Page looks like a re-scan of IPL/26-27/1337 (pHash distance 2/64, same amount).",
+   "evidence": {
+    "distance": 2,
+    "original": "IPL/26-27/1337"
+   },
+   "weight": 0.95,
+   "na": false
+  },
+  {
+   "rule_id": "D1.3",
+   "defence": "D1",
+   "name": "Normalised invoice no.",
+   "passed": false,
+   "severity": "reject",
+   "message": "Invoice no. 'IPL/26-27/1337' normalises to 'IPL26271337', same as IPL/26-27/1337 from this vendor.",
+   "evidence": {
+    "normalised": "IPL26271337",
+    "original": "IPL/26-27/1337"
+   },
+   "weight": 1.0,
+   "na": false
+  },
+  {
+   "rule_id": "D1.4",
+   "defence": "D1",
+   "name": "Content fingerprint",
+   "passed": false,
+   "severity": "reject",
+   "message": "Same vendor, PO, line items and total as IPL/26-27/1337 (renumbered duplicate).",
+   "evidence": {
+    "fingerprint": "399b2d955103",
+    "original": "IPL/26-27/1337"
+   },
+   "weight": 0.95,
+   "na": false
+  },
+  {
+   "rule_id": "D3.2",
+   "defence": "D3",
+   "name": "Qty billed <= received",
+   "passed": false,
+   "severity": "hold",
+   "message": "Line 1 (IPL-LBL4): billed 50 but only 0 received and not yet billed (GRN 50, billed before 50).",
+   "evidence": {
+    "issues": [
+     {
+      "line": 1,
+      "item": "IPL-LBL4",
+      "billed": 50.0,
+      "received_unbilled": 0.0,
+      "received": 50.0,
+      "billed_before": 50.0
+     },
+     {
+      "line": 2,
+      "item": "IPL-BRO8",
+      "billed": 25.0,
+      "received_unbilled": 0.0,
+      "received": 25.0,
+      "billed_before": 25.0
+     }
+    ]
+   },
+   "weight": 0.0,
+   "na": false
+  },
+  {
+   "rule_id": "D3.4",
+   "defence": "D3",
+   "name": "Cumulative <= PO",
+   "passed": false,
+   "severity": "hold",
+   "message": "Line 1 (IPL-LBL4): 50 already billed of PO qty 50; billing 50 more exceeds the PO.",
+   "evidence": {
+    "issues": [
+     {
+      "line": 1,
+      "item": "IPL-LBL4",
+      "billed": 50.0,
+      "po_qty": 50.0,
+      "billed_before": 50.0
+     },
+     {
+      "line": 2,
+      "item": "IPL-BRO8",
+      "billed": 25.0,
+      "po_qty": 25.0,
+      "billed_before": 25.0
+     }
+    ]
+   },
+   "weight": 0.0,
+   "na": false
+  }
+ ],
+ "ext": {
+  "document_type": "invoice",
+  "vendor_name": "Indus Printing Ltd",
+  "vendor_tax_id": "29IWQCV9856E1ZY",
+  "vendor_address": "60, Ambattur Industrial Estate, Hubballi 587703, Karnataka",
+  "invoice_number": "IPL/26-27/1337",
+  "invoice_date": "2026-11-21",
+  "due_date": "2026-12-21",
+  "payment_terms": "2/10 Net 30",
+  "po_number": "PO-70234",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "IPL-LBL4",
+    "description": "Thermal labels 100x150 (roll of 500)",
+    "quantity": 50.0,
+    "unit_price": 548.0,
+    "amount": 27400.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "IPL-BRO8",
+    "description": "Product brochure. A4 8-page (per 100)",
+    "quantity": 25.0,
+    "unit_price": 2977.0,
+    "amount": 74425.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 101825.0,
+  "tax_rate": null,
+  "tax_amount": 18328.5,
+  "tax_breakdown": [
+   {
+    "rate": 9.0,
+    "taxable": null,
+    "tax": 9164.25
+   },
+   {
+    "rate": 9.0,
+    "taxable": null,
+    "tax": 9164.25
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 120153.5,
+  "amount_in_words": "Rupees Onel Lakh Twenty Thousand One Hundred Fifty-Three and Fifty Paise Only",
+  "original_invoice_ref": null,
+  "irn": "b50e710f55ee35672ddd0a09cd01d41b8fe6041ff61899a42fda59baf689ac8e",
+  "bank": {
+   "account_holder": "Indus Printing Ltd",
+   "account_number": "48783432911644",
+   "ifsc": "YESB0746187",
+   "swift": "YESBINBB",
+   "bank_name": "Yes Bank"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "ext_read": {
+  "document_type": "invoice",
+  "vendor_name": "Indus Printing Ltd",
+  "vendor_tax_id": "29IWQCV9856E1ZY",
+  "vendor_address": "60, Ambattur Industrial Estate, Hubballi 587703, Karnataka",
+  "invoice_number": "IPL/26-27/1337",
+  "invoice_date": "2026-11-21",
+  "due_date": null,
+  "payment_terms": "2/10 Net 30",
+  "po_number": "PO-70234",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "IPL-LBL4",
+    "description": "Thermal labels 100x150 (roll of 500)",
+    "quantity": 50.0,
+    "unit_price": 548.0,
+    "amount": 27400.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "IPL-BRO8",
+    "description": "Product brochure. A4 8-page (per 100)",
+    "quantity": 25.0,
+    "unit_price": 2977.0,
+    "amount": 74425.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 101825.0,
+  "tax_rate": null,
+  "tax_amount": 18328.5,
+  "tax_breakdown": [
+   {
+    "rate": 9.0,
+    "taxable": null,
+    "tax": 9164.25
+   },
+   {
+    "rate": 9.0,
+    "taxable": null,
+    "tax": 9164.25
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 120153.5,
+  "amount_in_words": "Rupees Onel Lakh Twenty Thousand One Hundred Fifty-Three and Fifty Paise Only",
+  "original_invoice_ref": null,
+  "irn": "b50e710f55ee35672ddd0a09cd01d41b8fe6041ff61899a42fda59baf689ac8e",
+  "bank": {
+   "account_holder": "Indus Printing Ltd",
+   "account_number": "48783432911644",
+   "ifsc": "YESB0746187",
+   "swift": "YESBINBB",
+   "bank_name": "Yes Bank"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "fills": [
+  {
+   "field": "due_date",
+   "value": "2026-12-21",
+   "source": "terms",
+   "how": "invoice date + '2/10 Net 30'"
+  }
+ ],
+ "corrections": [],
+ "missing": [],
+ "timings": {
+  "intake": 0.9,
+  "read": 5614.8,
+  "extract": 19128.7,
+  "verify": 30.9,
+  "match": 9.8,
+  "D0": 1.6,
+  "D1": 9.1,
+  "D2": 2.3,
+  "D3": 0.9,
+  "D4": 1.0,
+  "decide": 0.8,
+  "resolve": 7.3,
+  "total": 24857.9,
+  "complete": 24857.9
+ },
+ "cost_usd": 0.0008865000000000001,
+ "cached": false,
+ "readers": {
+  "ocr": {
+   "ok": true,
+   "model": "gemini:gemini-3.1-flash-lite",
+   "ms": 4112,
+   "cached": false,
+   "error": null,
+   "tried": [
+    {
+     "model": "groq:openai/gpt-oss-120b",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: groq:openai/gpt-oss-120b rate-limited until 23:22"
+    },
+    {
+     "model": "gemini:gemini-3.5-flash-lite",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: gemini:gemini-3.5-flash-lite rate-limited until 01:32"
+    },
+    {
+     "model": "gemini:gemini-3.1-flash-lite",
+     "ok": true,
+     "ms": 4112,
+     "cached": false,
+     "error": null
+    }
+   ],
+   "engine": "doctr"
+  },
+  "vision": {
+   "ok": true,
+   "model": "gemini:gemini-3.1-flash-lite",
+   "ms": 12624,
+   "cached": false,
+   "error": null,
+   "tried": [
+    {
+     "model": "gemini:gemini-3.5-flash",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: gemini:gemini-3.5-flash rate-limited until 23:23"
+    },
+    {
+     "model": "gemini:gemini-3.5-flash-lite",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: gemini:gemini-3.5-flash-lite rate-limited until 01:32"
+    },
+    {
+     "model": "gemini:gemini-3.1-flash-lite",
+     "ok": true,
+     "ms": 12624,
+     "cached": false,
+     "error": null
+    }
+   ],
+   "engine": null
+  }
+ },
+ "quality": {
+  "kind": "scan",
+  "rotation": 0,
+  "skew": 0.0,
+  "perspective": false,
+  "blur": 3099.3,
+  "usable": true,
+  "pages": 1,
+  "ocr_engine": "doctr",
+  "ocr_conf": 0.981
+ },
+ "vendor_id": "W02",
+ "po_id": "PO-70234",
+ "po_source": "invoice",
+ "internal_ref": null,
+ "payable": 0.0,
+ "children": null,
+ "audit": [
+  {
+   "event": "intake",
+   "data": "{\"filename\": \"t2-108-5i-watermark-copy_of_paid.pdf\", \"sha256\": \"15cbbc512ab1229c85dfeac758b3445ab87c7a0f0415a88abeec51ba9be348eb\", \"sender\": \"accounts@indusprintingltd.co.in\", \"bytes\": 730669}"
+  },
+  {
+   "event": "decision",
+   "data": "{\"decision\": \"REJECTED\", \"reason\": \"Duplicate of IPL/26-27/1337 paid on 2026-12-12 (ref UTR202612262012); duplicate score 1.00. D1.2 Page looks like a re-scan of IPL/26-27/1337 (pHash distance 2/64, same amount).; D1.3 Invoice no. 'IPL/26-27/1337' normalises to 'IPL26271337', same as IPL/26-27/1337 from this vendor.; D1.4 Same vendor, PO, line items and total as IPL/26-27/1337 (renumbered duplicate).\", \"failed\": [\"D1.2\", \"D1.3\", \"D1.4\", \"D3.2\", \"D3.4\"]}"
+  },
+  {
+   "event": "resolved",
+   "data": "{\"decision\": \"REJECTED\", \"payments\": [], \"notifications\": [\"N-00001\", \"N-00002\"], \"tasks\": []}"
+  }
+ ],
+ "notifications": [
+  {
+   "kind": "duplicate_vendor_reply",
+   "to_role": "vendor",
+   "to_email": "meowyadav2+vendor.w02@gmail.com",
+   "subject": "Invoice IPL/26-27/1337: already paid / already received",
+   "status": "logged"
+  },
+  {
+   "kind": "duplicate_ap_sidebyside",
+   "to_role": "ap",
+   "to_email": "meowyadav2+ap@gmail.com",
+   "subject": "[Duplicate blocked] IPL/26-27/1337 vs IPL/26-27/1337",
+   "status": "logged"
+  }
+ ],
+ "tasks": [],
+ "wall_s": 24.86
+}

@@ -1,0 +1,374 @@
+{
+ "case_id": "t2-049-d3-wrong-tax-rate",
+ "split": "test_v2",
+ "gt": {
+  "case_id": "t2-049-d3-wrong-tax-rate",
+  "split": "t2",
+  "scenario": "d3-wrong-tax-rate",
+  "template": "letterhead",
+  "template_seen": false,
+  "format": "jpg",
+  "file": "t2-049-d3-wrong-tax-rate.jpg",
+  "file_type": "jpg",
+  "currency": "INR",
+  "vendor_id": "W04",
+  "sender_email": "accounts@sharavatimachinepartsl.com",
+  "defences": [
+   "D3"
+  ],
+  "defects": [],
+  "hard_negative": false,
+  "expected": {
+   "decision": "HOLD",
+   "doc_type": "invoice",
+   "rule_ids": [
+    "D3.6"
+   ],
+   "autofills": [],
+   "corrections": [],
+   "vendor_request": [],
+   "children": [],
+   "payable": null
+  },
+  "fields": {
+   "document_type": "invoice",
+   "vendor_name": "Sharavati Machine Parts LLP",
+   "vendor_tax_id": "21SVLCU8989C1Z8",
+   "invoice_number": "SMP/26-27/1639",
+   "invoice_date": "2026-12-15",
+   "due_date": null,
+   "payment_terms": "Net 45",
+   "po_number": "PO-70103",
+   "currency": "INR",
+   "billing_period": null,
+   "line_items": [
+    {
+     "item_code": "SMP-CPL3",
+     "description": "Flexible coupling size 3",
+     "quantity": 20.0,
+     "unit_price": 9851,
+     "amount": 197020.0
+    },
+    {
+     "item_code": "SMP-SB2210",
+     "description": "Spindle bearing assembly SB-2210",
+     "quantity": 5.0,
+     "unit_price": 163098,
+     "amount": 815490.0
+    }
+   ],
+   "extra_charges": [],
+   "subtotal": 1012510.0,
+   "tax_rate": 18.0,
+   "tax_amount": 182251.8,
+   "total": 1194761.8,
+   "amount_in_words": "Rupees Eleven Lakh Ninety-Four Thousand Seven Hundred Sixty-One and Eighty Paise Only",
+   "prices_include_tax": false,
+   "bank": {
+    "account_holder": "Sharavati Machine Parts LLP",
+    "account_number": "63403277541405",
+    "ifsc": "ICIC0176308",
+    "swift": "ICICINBB",
+    "bank_name": "ICICI Bank"
+   }
+  },
+  "truth": {
+   "subtotal": 1012510.0,
+   "tax_amount": 182251.8,
+   "total": 1194761.8,
+   "vendor_id": "W04",
+   "po_id": "PO-70103",
+   "invoice_number": "SMP/26-27/1639"
+  },
+  "preconditions": [],
+  "damage": {},
+  "note": "",
+  "extra": {},
+  "original": null
+ },
+ "ok": true,
+ "decision": "HOLD",
+ "reason": "Needs human review: D3.6 Tax rate [18.0]% differs from the rate expected on the PO (12%).; D3.8 Computed amount to pay 1,134,011.20 differs from the invoice total 1,194,761.80 by -60,750.60; an approval must pay what the invoice states.",
+ "kind": "HUMAN_REVIEW",
+ "rules": [
+  {
+   "rule_id": "D3.6",
+   "defence": "D3",
+   "name": "Tax rate",
+   "passed": false,
+   "severity": "hold",
+   "message": "Tax rate [18.0]% differs from the rate expected on the PO (12%).",
+   "evidence": {
+    "invoice": [
+     18.0
+    ],
+    "expected": [
+     12.0
+    ]
+   },
+   "weight": 0.0,
+   "na": false
+  },
+  {
+   "rule_id": "D3.8",
+   "defence": "D3",
+   "name": "Pay = invoice total",
+   "passed": false,
+   "severity": "hold",
+   "message": "Computed amount to pay 1,134,011.20 differs from the invoice total 1,194,761.80 by -60,750.60; an approval must pay what the invoice states.",
+   "evidence": {
+    "payable": 1134011.2,
+    "total": 1194761.8,
+    "gap": -60750.6
+   },
+   "weight": 0.0,
+   "na": false
+  }
+ ],
+ "ext": {
+  "document_type": "invoice",
+  "vendor_name": "Sharavati Machine Parts LLP",
+  "vendor_tax_id": "21SVLCU8989C1Z8",
+  "vendor_address": "73, Ambattur Industrial Estate, Cuttack 424447, Odisha",
+  "invoice_number": "SMP/26-27/1639",
+  "invoice_date": "2026-12-15",
+  "due_date": "2027-01-29",
+  "payment_terms": "Net 45",
+  "po_number": "PO-70103",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "SMP-CPL3",
+    "description": "Flexible coupling size 3",
+    "quantity": 20.0,
+    "unit_price": 9851.0,
+    "amount": 197020.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "SMP-SB2210",
+    "description": "Spindle bearing assembly SB-2210",
+    "quantity": 5.0,
+    "unit_price": 163098.0,
+    "amount": 815490.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 1012510.0,
+  "tax_rate": 18.0,
+  "tax_amount": 182251.8,
+  "tax_breakdown": [
+   {
+    "rate": 18.0,
+    "taxable": 1012510.0,
+    "tax": 182251.8
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 1194761.8,
+  "amount_in_words": "Rupees Eleven Lakh Ninety-Four Thousand Seven Hundred: Sixty-One and Eighty Paise Only",
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Sharavati Machinel Parts LLP",
+   "account_number": "63403277541405",
+   "ifsc": "ICIC0176308",
+   "swift": "ICICINBB",
+   "bank_name": "ICICI Bank"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "ext_read": {
+  "document_type": "invoice",
+  "vendor_name": "Sharavati Machine Parts LLP",
+  "vendor_tax_id": "21SVLCU8989C1Z8",
+  "vendor_address": "73, Ambattur Industrial Estate, Cuttack 424447, Odisha",
+  "invoice_number": "SMP/26-27/1639",
+  "invoice_date": "2026-12-15",
+  "due_date": null,
+  "payment_terms": "Net 45",
+  "po_number": "PO-70103",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "SMP-CPL3",
+    "description": "Flexible coupling size 3",
+    "quantity": 20.0,
+    "unit_price": 9851.0,
+    "amount": 197020.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "SMP-SB2210",
+    "description": "Spindle bearing assembly SB-2210",
+    "quantity": 5.0,
+    "unit_price": 163098.0,
+    "amount": 815490.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 1012510.0,
+  "tax_rate": 18.0,
+  "tax_amount": 182251.8,
+  "tax_breakdown": [
+   {
+    "rate": 18.0,
+    "taxable": 1012510.0,
+    "tax": 182251.8
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 1194761.8,
+  "amount_in_words": "Rupees Eleven Lakh Ninety-Four Thousand Seven Hundred: Sixty-One and Eighty Paise Only",
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Sharavati Machinel Parts LLP",
+   "account_number": "63403277541405",
+   "ifsc": "ICIC0176308",
+   "swift": "ICICINBB",
+   "bank_name": "ICICI Bank"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "fills": [
+  {
+   "field": "due_date",
+   "value": "2027-01-29",
+   "source": "terms",
+   "how": "invoice date + 'Net 45'"
+  }
+ ],
+ "corrections": [],
+ "missing": [],
+ "timings": {
+  "intake": 1.0,
+  "read": 6293.4,
+  "extract": 13102.6,
+  "verify": 30.8,
+  "match": 11.1,
+  "D0": 1.5,
+  "D1": 7.0,
+  "D2": 2.5,
+  "D3": 1.1,
+  "D4": 1.0,
+  "decide": 0.9,
+  "resolve": 5.9,
+  "total": 19514.9,
+  "complete": 19514.9
+ },
+ "cost_usd": 0.0008575000000000001,
+ "cached": false,
+ "readers": {
+  "ocr": {
+   "ok": true,
+   "model": "gemini:gemini-3.5-flash-lite",
+   "ms": 3438,
+   "cached": false,
+   "error": null,
+   "tried": [
+    {
+     "model": "groq:openai/gpt-oss-120b",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: groq:openai/gpt-oss-120b rate-limited until 23:22"
+    },
+    {
+     "model": "gemini:gemini-3.5-flash-lite",
+     "ok": true,
+     "ms": 3438,
+     "cached": false,
+     "error": null
+    }
+   ],
+   "engine": "doctr"
+  },
+  "vision": {
+   "ok": true,
+   "model": "gemini:gemini-3.5-flash-lite",
+   "ms": 5234,
+   "cached": false,
+   "error": null,
+   "tried": [
+    {
+     "model": "gemini:gemini-3.5-flash",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: gemini:gemini-3.5-flash rate-limited until 23:23"
+    },
+    {
+     "model": "gemini:gemini-3.5-flash-lite",
+     "ok": true,
+     "ms": 5234,
+     "cached": false,
+     "error": null
+    }
+   ],
+   "engine": null
+  }
+ },
+ "quality": {
+  "kind": "scan",
+  "rotation": 0,
+  "skew": 0.4,
+  "perspective": false,
+  "blur": 419.4,
+  "usable": true,
+  "pages": 1,
+  "ocr_engine": "doctr",
+  "ocr_conf": 0.98
+ },
+ "vendor_id": "W04",
+ "po_id": "PO-70103",
+ "po_source": "invoice",
+ "internal_ref": null,
+ "payable": 1134011.2,
+ "children": null,
+ "audit": [
+  {
+   "event": "intake",
+   "data": "{\"filename\": \"t2-049-d3-wrong-tax-rate.jpg\", \"sha256\": \"59b4afcaf44f6429275021809d946a473f830cf29195e5324c41b536b6e37ffe\", \"sender\": \"accounts@sharavatimachinepartsl.com\", \"bytes\": 233444}"
+  },
+  {
+   "event": "decision",
+   "data": "{\"decision\": \"HOLD\", \"reason\": \"Needs human review: D3.6 Tax rate [18.0]% differs from the rate expected on the PO (12%).; D3.8 Computed amount to pay 1,134,011.20 differs from the invoice total 1,194,761.80 by -60,750.60; an approval must pay what the invoice states.\", \"failed\": [\"D3.6\", \"D3.8\"]}"
+  },
+  {
+   "event": "resolved",
+   "data": "{\"decision\": \"HOLD\", \"payments\": [], \"notifications\": [], \"tasks\": [\"T-00001\"]}"
+  }
+ ],
+ "notifications": [],
+ "tasks": [
+  {
+   "type": "scan_review",
+   "title": "Review SMP/26-27/1639: Needs human review: D3.6 Tax rate [18.0]% differs from the rate expected on the PO (12%), D3.8 Computed amount to pay 11,34,011.20 differs from the invoice tota",
+   "assignee_role": "ap"
+  }
+ ],
+ "wall_s": 19.52
+}

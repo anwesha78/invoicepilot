@@ -1,0 +1,374 @@
+{
+ "case_id": "t2-054-d3neg-partial-delivery-billed-correctly",
+ "split": "test_v2",
+ "gt": {
+  "case_id": "t2-054-d3neg-partial-delivery-billed-correctly",
+  "split": "t2",
+  "scenario": "d3neg-partial-delivery-billed-correctly",
+  "template": "letterhead",
+  "template_seen": false,
+  "format": "scan300",
+  "file": "t2-054-d3neg-partial-delivery-billed-correctly.pdf",
+  "file_type": "pdf",
+  "currency": "INR",
+  "vendor_id": "W18",
+  "sender_email": "accounts@tungabhadrafacility.com",
+  "defences": [
+   "D3"
+  ],
+  "defects": [],
+  "hard_negative": true,
+  "expected": {
+   "decision": "APPROVED",
+   "doc_type": "invoice",
+   "rule_ids": [],
+   "autofills": [],
+   "corrections": [],
+   "vendor_request": [],
+   "children": [],
+   "payable": null
+  },
+  "fields": {
+   "document_type": "invoice",
+   "vendor_name": "Tungabhadra Facility Pvt Ltd",
+   "vendor_tax_id": "06TGGCE5048F1ZX",
+   "invoice_number": "INV-01717",
+   "invoice_date": "2026-12-20",
+   "due_date": null,
+   "payment_terms": "Net 30",
+   "po_number": "PO-70114",
+   "currency": "INR",
+   "billing_period": null,
+   "line_items": [
+    {
+     "item_code": "TFP-PST",
+     "description": "Pest control quarterly visit",
+     "quantity": 10,
+     "unit_price": 14028,
+     "amount": 140280
+    },
+    {
+     "item_code": "TFP-GRDN",
+     "description": "Landscaping and garden upkeep - monthly",
+     "quantity": 4,
+     "unit_price": 22228,
+     "amount": 88912
+    },
+    {
+     "item_code": "TFP-HKM",
+     "description": "Housekeeping services - monthly (12 staff)",
+     "quantity": 6,
+     "unit_price": 213367,
+     "amount": 1280202
+    }
+   ],
+   "extra_charges": [],
+   "subtotal": 1509394.0,
+   "tax_rate": 18.0,
+   "tax_amount": 271690.92,
+   "total": 1781084.92,
+   "amount_in_words": "Rupees Seventeen Lakh Eighty-One Thousand Eighty-Four and Ninety-Two Paise Only",
+   "prices_include_tax": false,
+   "bank": {
+    "account_holder": "Tungabhadra Facility Pvt Ltd",
+    "account_number": "38431851739856",
+    "ifsc": "ICIC0758484",
+    "swift": "ICICINBB",
+    "bank_name": "ICICI Bank"
+   }
+  },
+  "truth": {
+   "subtotal": 1509394.0,
+   "tax_amount": 271690.92,
+   "total": 1781084.92,
+   "vendor_id": "W18",
+   "po_id": "PO-70114",
+   "invoice_number": "INV-01717"
+  },
+  "preconditions": [],
+  "damage": {},
+  "note": "",
+  "extra": {},
+  "original": null
+ },
+ "ok": true,
+ "decision": "APPROVED",
+ "reason": "All checks passed: duplicates (D1), bank (D2), 3-way match (D3) and data quality (D4). Work completed automatically: D4.1, D4.6. Signals noted (not blocking): D2.6 amount z-score 9.3 vs vendor history.",
+ "kind": "STRAIGHT_THROUGH",
+ "rules": [
+  {
+   "rule_id": "D2.6",
+   "defence": "D2",
+   "name": "Behaviour",
+   "passed": false,
+   "severity": "signal",
+   "message": "amount z-score 9.3 vs vendor history.",
+   "evidence": {
+    "z_score": 9.33,
+    "history": 17,
+    "signals": [
+     "amount z-score 9.3 vs vendor history"
+    ],
+    "verified_change": false
+   },
+   "weight": 0.15,
+   "na": false
+  }
+ ],
+ "ext": {
+  "document_type": "invoice",
+  "vendor_name": "Tungabhadra Facility Pvt Ltd",
+  "vendor_tax_id": "06TGGCE5048F1ZX",
+  "vendor_address": "116, Sitapura Industrial Area, Gurugram 251648, Haryana",
+  "invoice_number": "INV-01717",
+  "invoice_date": "2026-12-20",
+  "due_date": "2027-01-19",
+  "payment_terms": "Net 30",
+  "po_number": "PO-70114",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "TFP-PST",
+    "description": "Pest control quarterly visit",
+    "quantity": 10.0,
+    "unit_price": 14028.0,
+    "amount": 140280.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "TFP-GRDN",
+    "description": "Landscaping and garden upkeep - monthly",
+    "quantity": 4.0,
+    "unit_price": 22228.0,
+    "amount": 88912.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "TFP-HKM",
+    "description": "Housekeeping services monthly (12 staff)",
+    "quantity": 6.0,
+    "unit_price": 213367.0,
+    "amount": 1280202.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 1509394.0,
+  "tax_rate": 18.0,
+  "tax_amount": 271690.92,
+  "tax_breakdown": [
+   {
+    "rate": 18.0,
+    "taxable": 1509394.0,
+    "tax": 271690.92
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 1781084.92,
+  "amount_in_words": "Rupees Seventeen Lakh Eighty-One Thousand Eighty-Four and Ninety-Two Paise Only",
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Tungabhadra' Facility Pvt Ltd",
+   "account_number": "38431851739856",
+   "ifsc": "ICIC0758484",
+   "swift": "ICICINBB",
+   "bank_name": "ICICI Bank"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "ext_read": {
+  "document_type": "invoice",
+  "vendor_name": "Tungabhadra Facility Pvt Ltd",
+  "vendor_tax_id": "06TGGCE5048F1ZX",
+  "vendor_address": "116, Sitapura Industrial Area, Gurugram 251648, Haryana",
+  "invoice_number": "INV-01717",
+  "invoice_date": "2026-12-20",
+  "due_date": null,
+  "payment_terms": "Net 30",
+  "po_number": "PO-70114",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "TFP-PST",
+    "description": "Pest control quarterly visit",
+    "quantity": 10.0,
+    "unit_price": 14028.0,
+    "amount": 140280.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "TFP-GRDN",
+    "description": "Landscaping and garden upkeep - monthly",
+    "quantity": 4.0,
+    "unit_price": 22228.0,
+    "amount": 88912.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "TFP-HKM",
+    "description": "Housekeeping services monthly (12 staff)",
+    "quantity": 6.0,
+    "unit_price": 213367.0,
+    "amount": 1280202.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 1509394.0,
+  "tax_rate": 18.0,
+  "tax_amount": 271690.92,
+  "tax_breakdown": [
+   {
+    "rate": 18.0,
+    "taxable": 1509394.0,
+    "tax": 271690.92
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 1781084.92,
+  "amount_in_words": "Rupees Seventeen Lakh Eighty-One Thousand Eighty-Four and Ninety-Two Paise Only",
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Tungabhadra' Facility Pvt Ltd",
+   "account_number": "38431851739856",
+   "ifsc": "ICIC0758484",
+   "swift": "ICICINBB",
+   "bank_name": "ICICI Bank"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "fills": [
+  {
+   "field": "due_date",
+   "value": "2027-01-19",
+   "source": "terms",
+   "how": "invoice date + 'Net 30'"
+  }
+ ],
+ "corrections": [],
+ "missing": [],
+ "timings": {
+  "intake": 0.8,
+  "read": 8493.6,
+  "extract": 22505.2,
+  "verify": 28.7,
+  "match": 9.6,
+  "D0": 1.1,
+  "D1": 7.4,
+  "D2": 2.5,
+  "D3": 1.2,
+  "D4": 1.1,
+  "decide": 0.9,
+  "resolve": 14.5,
+  "total": 31119.0,
+  "complete": 31119.0
+ },
+ "cost_usd": 0.0009246000000000001,
+ "cached": false,
+ "readers": {
+  "ocr": {
+   "ok": true,
+   "model": "gemini:gemini-3.5-flash-lite",
+   "ms": 7449,
+   "cached": false,
+   "error": null,
+   "tried": [
+    {
+     "model": "groq:openai/gpt-oss-120b",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: groq:openai/gpt-oss-120b rate-limited until 23:22"
+    },
+    {
+     "model": "gemini:gemini-3.5-flash-lite",
+     "ok": true,
+     "ms": 7449,
+     "cached": false,
+     "error": null
+    }
+   ],
+   "engine": "doctr"
+  },
+  "vision": {
+   "ok": true,
+   "model": "gemini:gemini-3.5-flash-lite",
+   "ms": 7720,
+   "cached": false,
+   "error": null,
+   "tried": [
+    {
+     "model": "gemini:gemini-3.5-flash",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: gemini:gemini-3.5-flash rate-limited until 23:23"
+    },
+    {
+     "model": "gemini:gemini-3.5-flash-lite",
+     "ok": true,
+     "ms": 7720,
+     "cached": false,
+     "error": null
+    }
+   ],
+   "engine": null
+  }
+ },
+ "quality": {
+  "kind": "scan",
+  "rotation": 0,
+  "skew": -0.3,
+  "perspective": false,
+  "blur": 952.8,
+  "usable": true,
+  "pages": 1,
+  "ocr_engine": "doctr",
+  "ocr_conf": 0.981
+ },
+ "vendor_id": "W18",
+ "po_id": "PO-70114",
+ "po_source": "invoice",
+ "internal_ref": null,
+ "payable": 1781084.92,
+ "children": null,
+ "audit": [
+  {
+   "event": "intake",
+   "data": "{\"filename\": \"t2-054-d3neg-partial-delivery-billed-correctly.pdf\", \"sha256\": \"b3c0729cfcb6f79587df42ea5c7205859087c55e38cd940c782decdb7ff19190\", \"sender\": \"accounts@tungabhadrafacility.com\", \"bytes\": 619997}"
+  },
+  {
+   "event": "decision",
+   "data": "{\"decision\": \"APPROVED\", \"reason\": \"All checks passed: duplicates (D1), bank (D2), 3-way match (D3) and data quality (D4). Work completed automatically: D4.1, D4.6. Signals noted (not blocking): D2.6 amount z-score 9.3 vs vendor history.\", \"failed\": [\"D2.6\"]}"
+  },
+  {
+   "event": "resolved",
+   "data": "{\"decision\": \"APPROVED\", \"payments\": [\"PAY-00001\"], \"notifications\": [], \"tasks\": []}"
+  }
+ ],
+ "notifications": [],
+ "tasks": [],
+ "wall_s": 31.12
+}

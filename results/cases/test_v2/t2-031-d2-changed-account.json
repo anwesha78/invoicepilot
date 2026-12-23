@@ -1,0 +1,443 @@
+{
+ "case_id": "t2-031-d2-changed-account",
+ "split": "test_v2",
+ "gt": {
+  "case_id": "t2-031-d2-changed-account",
+  "split": "t2",
+  "scenario": "d2-changed-account",
+  "template": "two_column",
+  "template_seen": false,
+  "format": "jpg",
+  "file": "t2-031-d2-changed-account.jpg",
+  "file_type": "jpg",
+  "currency": "INR",
+  "vendor_id": "W18",
+  "sender_email": "accounts@tungabhadrafacility.com",
+  "defences": [
+   "D2"
+  ],
+  "defects": [],
+  "hard_negative": false,
+  "expected": {
+   "decision": "HOLD",
+   "doc_type": "invoice",
+   "rule_ids": [
+    "D2.1"
+   ],
+   "autofills": [],
+   "corrections": [],
+   "vendor_request": [],
+   "children": [],
+   "payable": null
+  },
+  "fields": {
+   "document_type": "invoice",
+   "vendor_name": "Tungabhadra Facility Pvt Ltd",
+   "vendor_tax_id": "06TGGCE5048F1ZX",
+   "invoice_number": "INV-01713",
+   "invoice_date": "2026-12-20",
+   "due_date": null,
+   "payment_terms": "Net 30",
+   "po_number": "PO-70060",
+   "currency": "INR",
+   "billing_period": null,
+   "line_items": [
+    {
+     "item_code": "TFP-PST",
+     "description": "Pest control quarterly visit",
+     "quantity": 25.0,
+     "unit_price": 14028,
+     "amount": 350700.0
+    },
+    {
+     "item_code": "TFP-HKM",
+     "description": "Housekeeping services - monthly (12 staff)",
+     "quantity": 2.0,
+     "unit_price": 213367,
+     "amount": 426734.0
+    }
+   ],
+   "extra_charges": [],
+   "subtotal": 777434.0,
+   "tax_rate": 18.0,
+   "tax_amount": 139938.12,
+   "total": 917372.12,
+   "amount_in_words": null,
+   "prices_include_tax": false,
+   "bank": {
+    "account_holder": "Tungabhadra Facility Pvt Ltd",
+    "account_number": "6163548769530",
+    "ifsc": "IDFB0587910",
+    "swift": "ICICINBB",
+    "bank_name": "IDFC First Bank"
+   }
+  },
+  "truth": {
+   "subtotal": 777434.0,
+   "tax_amount": 139938.12,
+   "total": 917372.12,
+   "vendor_id": "W18",
+   "po_id": "PO-70060",
+   "invoice_number": "INV-01713"
+  },
+  "preconditions": [],
+  "damage": {},
+  "note": "",
+  "extra": {},
+  "original": null
+ },
+ "ok": true,
+ "decision": "HOLD",
+ "reason": "Payment FROZEN: D2.1 Invoice account xxxxxxxxx9530 differs from verified master account xxxxxxxxxx9856. Payment frozen.; D2.2 IFSC IDFB0587910 != master ICIC0758484; bank 'IDFC First Bank' != master 'ICICI Bank'.",
+ "kind": "FREEZE",
+ "rules": [
+  {
+   "rule_id": "D2.1",
+   "defence": "D2",
+   "name": "Account vs master",
+   "passed": false,
+   "severity": "freeze",
+   "message": "Invoice account xxxxxxxxx9530 differs from verified master account xxxxxxxxxx9856. Payment frozen.",
+   "evidence": {
+    "invoice": "xxxxxxxxx9530",
+    "master": "xxxxxxxxxx9856",
+    "invoice_full": "6163548769530"
+   },
+   "weight": 0.0,
+   "na": false
+  },
+  {
+   "rule_id": "D2.2",
+   "defence": "D2",
+   "name": "Routing / bank / country",
+   "passed": false,
+   "severity": "freeze",
+   "message": "IFSC IDFB0587910 != master ICIC0758484; bank 'IDFC First Bank' != master 'ICICI Bank'.",
+   "evidence": {
+    "issues": [
+     "IFSC IDFB0587910 != master ICIC0758484",
+     "bank 'IDFC First Bank' != master 'ICICI Bank'"
+    ]
+   },
+   "weight": 0.0,
+   "na": false
+  },
+  {
+   "rule_id": "D2.5",
+   "defence": "D2",
+   "name": "Pressure language",
+   "passed": false,
+   "severity": "signal",
+   "message": "Pressure wording found: bank details have changed, kindly update (signal only).",
+   "evidence": {
+    "phrases": [
+     "bank details have changed",
+     "kindly update"
+    ]
+   },
+   "weight": 0.2,
+   "na": false
+  },
+  {
+   "rule_id": "D2.6",
+   "defence": "D2",
+   "name": "Behaviour",
+   "passed": false,
+   "severity": "signal",
+   "message": "first payment to this account; amount z-score 4.3 vs vendor history.",
+   "evidence": {
+    "z_score": 4.34,
+    "history": 17,
+    "signals": [
+     "first payment to this account",
+     "amount z-score 4.3 vs vendor history"
+    ],
+    "verified_change": false
+   },
+   "weight": 0.44999999999999996,
+   "na": false
+  }
+ ],
+ "ext": {
+  "document_type": "invoice",
+  "vendor_name": "Tungabhadra Facility Pvt Ltd",
+  "vendor_tax_id": "06TGGCE5048F1ZX",
+  "vendor_address": "116, Sitapura Industrial Area, Gurugram 251648, Haryana",
+  "invoice_number": "INV-01713",
+  "invoice_date": "2026-12-20",
+  "due_date": "2027-01-19",
+  "payment_terms": "Net 30",
+  "po_number": "PO-70060",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "TFP-PST",
+    "description": "Pest control quarterly visit",
+    "quantity": 25.0,
+    "unit_price": 14028.0,
+    "amount": 350700.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "TFP-HKM",
+    "description": "Housekeeping services - monthly (12 staff)",
+    "quantity": 2.0,
+    "unit_price": 213367.0,
+    "amount": 426734.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 777434.0,
+  "tax_rate": 18.0,
+  "tax_amount": 139938.12,
+  "tax_breakdown": [
+   {
+    "rate": 18.0,
+    "taxable": 777434.0,
+    "tax": 139938.12
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 917372.12,
+  "amount_in_words": null,
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Tungabhadra Facility Pvt Ltd",
+   "account_number": "6163548769530",
+   "ifsc": "IDFB0587910",
+   "swift": "ICICINBB",
+   "bank_name": "IDFC First Bank"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "ext_read": {
+  "document_type": "invoice",
+  "vendor_name": "Tungabhadra Facility Pvt Ltd",
+  "vendor_tax_id": "06TGGCE5048F1ZX",
+  "vendor_address": "116, Sitapura Industrial Area, Gurugram 251648, Haryana",
+  "invoice_number": "INV-01713",
+  "invoice_date": "2026-12-20",
+  "due_date": null,
+  "payment_terms": "Net 30",
+  "po_number": "PO-70060",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "TFP-PST",
+    "description": "Pest control quarterly visit",
+    "quantity": 25.0,
+    "unit_price": 14028.0,
+    "amount": 350700.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "TFP-HKM",
+    "description": "Housekeeping services - monthly (12 staff)",
+    "quantity": 2.0,
+    "unit_price": 213367.0,
+    "amount": 426734.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 777434.0,
+  "tax_rate": 18.0,
+  "tax_amount": 139938.12,
+  "tax_breakdown": [
+   {
+    "rate": 18.0,
+    "taxable": 777434.0,
+    "tax": 139938.12
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 917372.12,
+  "amount_in_words": null,
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Tungabhadra Facility Pvt Ltd",
+   "account_number": "6163548769530",
+   "ifsc": "IDFB0587910",
+   "swift": "ICICINBB",
+   "bank_name": "IDFC First Bank"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "fills": [
+  {
+   "field": "due_date",
+   "value": "2027-01-19",
+   "source": "terms",
+   "how": "invoice date + 'Net 30'"
+  }
+ ],
+ "corrections": [],
+ "missing": [],
+ "timings": {
+  "intake": 0.7,
+  "read": 6350.8,
+  "extract": 34669.2,
+  "verify": 19.3,
+  "match": 10.7,
+  "D0": 1.3,
+  "D1": 7.7,
+  "D2": 2.9,
+  "D3": 1.1,
+  "D4": 1.4,
+  "decide": 1.0,
+  "resolve": 16.8,
+  "total": 41137.4,
+  "complete": 41137.4
+ },
+ "cost_usd": 0.0007876999999999999,
+ "cached": false,
+ "readers": {
+  "ocr": {
+   "ok": true,
+   "model": "gemini:gemini-3.1-flash-lite",
+   "ms": 2051,
+   "cached": false,
+   "error": null,
+   "tried": [
+    {
+     "model": "groq:openai/gpt-oss-120b",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: groq:openai/gpt-oss-120b rate-limited until 23:22"
+    },
+    {
+     "model": "gemini:gemini-3.5-flash-lite",
+     "ok": false,
+     "ms": 1750,
+     "cached": false,
+     "error": "InstructorRetryException: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}"
+    },
+    {
+     "model": "gemini:gemini-3.1-flash-lite",
+     "ok": true,
+     "ms": 2051,
+     "cached": false,
+     "error": null
+    }
+   ],
+   "engine": "doctr"
+  },
+  "vision": {
+   "ok": true,
+   "model": "gemini:gemini-3.1-flash-lite",
+   "ms": 2582,
+   "cached": false,
+   "error": null,
+   "tried": [
+    {
+     "model": "gemini:gemini-3.5-flash",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: gemini:gemini-3.5-flash rate-limited until 23:23"
+    },
+    {
+     "model": "gemini:gemini-3.5-flash-lite",
+     "ok": false,
+     "ms": 2645,
+     "cached": false,
+     "error": "InstructorRetryException: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}"
+    },
+    {
+     "model": "gemini:gemini-3.1-flash-lite",
+     "ok": true,
+     "ms": 2582,
+     "cached": false,
+     "error": null
+    }
+   ],
+   "engine": null
+  }
+ },
+ "quality": {
+  "kind": "scan",
+  "rotation": 0,
+  "skew": 0.0,
+  "perspective": false,
+  "blur": 796.5,
+  "usable": true,
+  "pages": 1,
+  "ocr_engine": "doctr",
+  "ocr_conf": 0.998
+ },
+ "vendor_id": "W18",
+ "po_id": "PO-70060",
+ "po_source": "invoice",
+ "internal_ref": null,
+ "payable": 917372.12,
+ "children": null,
+ "audit": [
+  {
+   "event": "intake",
+   "data": "{\"filename\": \"t2-031-d2-changed-account.jpg\", \"sha256\": \"fe7c3f03242553d6ce5a218c87bce7319fd89ee219245f78a804154eca30e1b5\", \"sender\": \"accounts@tungabhadrafacility.com\", \"bytes\": 220245}"
+  },
+  {
+   "event": "decision",
+   "data": "{\"decision\": \"HOLD\", \"reason\": \"Payment FROZEN: D2.1 Invoice account xxxxxxxxx9530 differs from verified master account xxxxxxxxxx9856. Payment frozen.; D2.2 IFSC IDFB0587910 != master ICIC0758484; bank 'IDFC First Bank' != master 'ICICI Bank'.\", \"failed\": [\"D2.1\", \"D2.2\", \"D2.5\", \"D2.6\"]}"
+  },
+  {
+   "event": "resolved",
+   "data": "{\"decision\": \"HOLD\", \"payments\": [\"PAY-00001\"], \"notifications\": [\"N-00001\", \"N-00002\", \"N-00003\"], \"tasks\": [\"T-00001\"]}"
+  }
+ ],
+ "notifications": [
+  {
+   "kind": "fraud_alert",
+   "to_role": "finance_controller",
+   "to_email": "meowyadav2+controller@gmail.com",
+   "subject": "URGENT: payment frozen, bank details mismatch - Tungabhadra Facility Pvt Ltd INV-01713",
+   "status": "logged"
+  },
+  {
+   "kind": "vendor_bank_verification",
+   "to_role": "vendor",
+   "to_email": "meowyadav2+vendor.w18@gmail.com",
+   "subject": "Please confirm your bank details - invoice INV-01713",
+   "status": "logged"
+  },
+  {
+   "kind": "po_owner_fraud_notice",
+   "to_role": "po_owner",
+   "to_email": "meowyadav2+po.neha@gmail.com",
+   "subject": "FYI: payment on PO PO-70060 frozen",
+   "status": "logged"
+  }
+ ],
+ "tasks": [
+  {
+   "type": "callback",
+   "title": "Call Tungabhadra Facility Pvt Ltd on the registered number to verify bank details",
+   "assignee_role": "finance_controller"
+  }
+ ],
+ "wall_s": 41.14
+}

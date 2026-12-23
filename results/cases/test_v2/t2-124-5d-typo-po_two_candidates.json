@@ -1,0 +1,369 @@
+{
+ "case_id": "t2-124-5d-typo-po_two_candidates",
+ "split": "test_v2",
+ "gt": {
+  "case_id": "t2-124-5d-typo-po_two_candidates",
+  "split": "t2",
+  "scenario": "5d-typo-po_two_candidates",
+  "template": "minimal",
+  "template_seen": true,
+  "format": "born_digital",
+  "file": "t2-124-5d-typo-po_two_candidates.pdf",
+  "file_type": "pdf",
+  "currency": "INR",
+  "vendor_id": "W03",
+  "sender_email": "accounts@narmadahvacenterprises.in",
+  "defences": [
+   "D4"
+  ],
+  "defects": [
+   "5d"
+  ],
+  "hard_negative": true,
+  "expected": {
+   "decision": "HOLD",
+   "doc_type": "invoice",
+   "rule_ids": [
+    "D4.6"
+   ],
+   "autofills": [],
+   "corrections": [],
+   "vendor_request": [],
+   "children": [],
+   "payable": null
+  },
+  "fields": {
+   "document_type": "invoice",
+   "vendor_name": "Narmada HVAC Enterprises",
+   "vendor_tax_id": "29NMLCD4666W1Z9",
+   "invoice_number": "NHE/26-27/1452",
+   "invoice_date": "2026-12-18",
+   "due_date": null,
+   "payment_terms": "Net 45",
+   "po_number": "PO-7027X",
+   "currency": "INR",
+   "billing_period": null,
+   "line_items": [
+    {
+     "item_code": "NHE-FLTR",
+     "description": "AHU filter replacement (per unit)",
+     "quantity": 10.0,
+     "unit_price": 2216,
+     "amount": 22160.0
+    },
+    {
+     "item_code": "NHE-AMCH",
+     "description": "HVAC preventive maintenance - monthly",
+     "quantity": 4.0,
+     "unit_price": 39727,
+     "amount": 158908.0
+    }
+   ],
+   "extra_charges": [],
+   "subtotal": 181068.0,
+   "tax_rate": 18.0,
+   "tax_amount": 32592.24,
+   "total": 213660.24,
+   "amount_in_words": null,
+   "prices_include_tax": false,
+   "bank": {
+    "account_holder": "Narmada HVAC Enterprises",
+    "account_number": "66803518248711",
+    "ifsc": "PUNB0228439",
+    "swift": "PUNBINBB",
+    "bank_name": "Punjab National Bank"
+   }
+  },
+  "truth": {
+   "subtotal": 181068.0,
+   "tax_amount": 32592.24,
+   "total": 213660.24,
+   "vendor_id": "W03",
+   "po_id": "PO-70272",
+   "invoice_number": "NHE/26-27/1452"
+  },
+  "preconditions": [],
+  "damage": {},
+  "note": "",
+  "extra": {},
+  "original": null
+ },
+ "ok": true,
+ "decision": "HOLD",
+ "reason": "Needs human review: D4.7 PO 'PO-7027X' not found and no unique correction (candidates PO-70027, PO-70208, PO-70237).",
+ "kind": "HUMAN_REVIEW",
+ "rules": [
+  {
+   "rule_id": "D4.7",
+   "defence": "D4",
+   "name": "PO",
+   "passed": false,
+   "severity": "hold",
+   "message": "PO 'PO-7027X' not found and no unique correction (candidates PO-70027, PO-70208, PO-70237).",
+   "evidence": {
+    "candidates": [
+     {
+      "po_id": "PO-70027",
+      "score": 0.0
+     },
+     {
+      "po_id": "PO-70208",
+      "score": 0.0
+     },
+     {
+      "po_id": "PO-70237",
+      "score": 0.0
+     },
+     {
+      "po_id": "PO-70259",
+      "score": 0.0
+     },
+     {
+      "po_id": "PO-70272",
+      "score": 0.0
+     },
+     {
+      "po_id": "PO-70275",
+      "score": 0.0
+     }
+    ],
+    "chosen": null,
+    "unique": false,
+    "ambiguous_content": false
+   },
+   "weight": 0.0,
+   "na": false
+  }
+ ],
+ "ext": {
+  "document_type": "invoice",
+  "vendor_name": "NARMADA HVAC ENTERPRISES",
+  "vendor_tax_id": "29NMLCD4666W1Z9",
+  "vendor_address": "184, MIDC Phase II, Mysuru 564280, Karnataka",
+  "invoice_number": "NHE/26-27/1452",
+  "invoice_date": "2026-12-18",
+  "due_date": "2027-02-01",
+  "payment_terms": "Net 45",
+  "po_number": "PO-7027X",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "NHE-FLTR",
+    "description": "AHU filter replacement (per unit)",
+    "quantity": 10.0,
+    "unit_price": 2216.0,
+    "amount": 22160.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "NHE-AMCH",
+    "description": "HVAC preventive maintenance - monthly",
+    "quantity": 4.0,
+    "unit_price": 39727.0,
+    "amount": 158908.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 181068.0,
+  "tax_rate": 18.0,
+  "tax_amount": 32592.24,
+  "tax_breakdown": [
+   {
+    "rate": 9.0,
+    "taxable": null,
+    "tax": 16296.12
+   },
+   {
+    "rate": 9.0,
+    "taxable": null,
+    "tax": 16296.12
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 213660.24,
+  "amount_in_words": null,
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Narmada HVAC Enterprises",
+   "account_number": "66803518248711",
+   "ifsc": "PUNB0228439",
+   "swift": "PUNBINBB",
+   "bank_name": "Punjab National Bank"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "ext_read": {
+  "document_type": "invoice",
+  "vendor_name": "NARMADA HVAC ENTERPRISES",
+  "vendor_tax_id": "29NMLCD4666W1Z9",
+  "vendor_address": "184, MIDC Phase II, Mysuru 564280, Karnataka",
+  "invoice_number": "NHE/26-27/1452",
+  "invoice_date": "2026-12-18",
+  "due_date": null,
+  "payment_terms": "Net 45",
+  "po_number": "PO-7027X",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "NHE-FLTR",
+    "description": "AHU filter replacement (per unit)",
+    "quantity": 10.0,
+    "unit_price": 2216.0,
+    "amount": 22160.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "NHE-AMCH",
+    "description": "HVAC preventive maintenance - monthly",
+    "quantity": 4.0,
+    "unit_price": 39727.0,
+    "amount": 158908.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 181068.0,
+  "tax_rate": 18.0,
+  "tax_amount": 32592.24,
+  "tax_breakdown": [
+   {
+    "rate": 9.0,
+    "taxable": null,
+    "tax": 16296.12
+   },
+   {
+    "rate": 9.0,
+    "taxable": null,
+    "tax": 16296.12
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 213660.24,
+  "amount_in_words": null,
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Narmada HVAC Enterprises",
+   "account_number": "66803518248711",
+   "ifsc": "PUNB0228439",
+   "swift": "PUNBINBB",
+   "bank_name": "Punjab National Bank"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "fills": [
+  {
+   "field": "due_date",
+   "value": "2027-02-01",
+   "source": "terms",
+   "how": "invoice date + 'Net 45'"
+  }
+ ],
+ "corrections": [],
+ "missing": [],
+ "timings": {
+  "intake": 0.8,
+  "read": 17.3,
+  "extract": 15372.6,
+  "verify": 12.1,
+  "match": 29.1,
+  "D0": 0.9,
+  "D1": 5.8,
+  "D2": 2.4,
+  "D3": 0.8,
+  "D4": 0.9,
+  "decide": 0.8,
+  "resolve": 5.7,
+  "total": 15493.7,
+  "complete": 15493.7
+ },
+ "cost_usd": 0.0004007,
+ "cached": false,
+ "readers": {
+  "text": {
+   "ok": true,
+   "model": "gemini:gemini-3.1-flash-lite",
+   "ms": 5987,
+   "cached": false,
+   "error": null,
+   "tried": [
+    {
+     "model": "groq:openai/gpt-oss-120b",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: groq:openai/gpt-oss-120b rate-limited until 23:22"
+    },
+    {
+     "model": "gemini:gemini-3.5-flash-lite",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: gemini:gemini-3.5-flash-lite rate-limited until 01:32"
+    },
+    {
+     "model": "gemini:gemini-3.1-flash-lite",
+     "ok": true,
+     "ms": 5987,
+     "cached": false,
+     "error": null
+    }
+   ],
+   "engine": null
+  }
+ },
+ "quality": {
+  "kind": "text"
+ },
+ "vendor_id": "W03",
+ "po_id": null,
+ "po_source": "none",
+ "internal_ref": null,
+ "payable": null,
+ "children": null,
+ "audit": [
+  {
+   "event": "intake",
+   "data": "{\"filename\": \"t2-124-5d-typo-po_two_candidates.pdf\", \"sha256\": \"0db92eeb1132bf2e348bdb0c32d8a3bfb4b53e382251d3476b312e4c5575fdce\", \"sender\": \"accounts@narmadahvacenterprises.in\", \"bytes\": 2863}"
+  },
+  {
+   "event": "decision",
+   "data": "{\"decision\": \"HOLD\", \"reason\": \"Needs human review: D4.7 PO 'PO-7027X' not found and no unique correction (candidates PO-70027, PO-70208, PO-70237).\", \"failed\": [\"D4.7\"]}"
+  },
+  {
+   "event": "resolved",
+   "data": "{\"decision\": \"HOLD\", \"payments\": [], \"notifications\": [], \"tasks\": [\"T-00001\"]}"
+  }
+ ],
+ "notifications": [],
+ "tasks": [
+  {
+   "type": "scan_review",
+   "title": "Review NHE/26-27/1452: Needs human review: D4.7 PO PO-7027X not found and no unique correction (candidates PO-70027, PO-70208, PO-70237).",
+   "assignee_role": "ap"
+  }
+ ],
+ "wall_s": 15.5
+}

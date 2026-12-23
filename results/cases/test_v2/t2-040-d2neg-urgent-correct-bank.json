@@ -1,0 +1,439 @@
+{
+ "case_id": "t2-040-d2neg-urgent-correct-bank",
+ "split": "test_v2",
+ "gt": {
+  "case_id": "t2-040-d2neg-urgent-correct-bank",
+  "split": "t2",
+  "scenario": "d2neg-urgent-correct-bank",
+  "template": "minimal",
+  "template_seen": true,
+  "format": "scan150",
+  "file": "t2-040-d2neg-urgent-correct-bank.jpg",
+  "file_type": "jpg",
+  "currency": "INR",
+  "vendor_id": "W02",
+  "sender_email": "accounts@indusprintingltd.co.in",
+  "defences": [
+   "D2"
+  ],
+  "defects": [],
+  "hard_negative": true,
+  "expected": {
+   "decision": "APPROVED",
+   "doc_type": "invoice",
+   "rule_ids": [],
+   "autofills": [],
+   "corrections": [],
+   "vendor_request": [],
+   "children": [],
+   "payable": null
+  },
+  "fields": {
+   "document_type": "invoice",
+   "vendor_name": "Indus Printing Ltd",
+   "vendor_tax_id": "29IWQCV9856E1ZY",
+   "invoice_number": "INV-01324",
+   "invoice_date": "2026-12-17",
+   "due_date": null,
+   "payment_terms": "2/10 Net 30",
+   "po_number": "PO-70082",
+   "currency": "INR",
+   "billing_period": null,
+   "line_items": [
+    {
+     "item_code": "IPL-LBL4",
+     "description": "Thermal labels 100x150 (roll of 500)",
+     "quantity": 40.0,
+     "unit_price": 548,
+     "amount": 21920.0
+    },
+    {
+     "item_code": "IPL-VCRD",
+     "description": "Visiting cards 350 gsm (box of 100)",
+     "quantity": 120.0,
+     "unit_price": 361,
+     "amount": 43320.0
+    },
+    {
+     "item_code": "IPL-BRO8",
+     "description": "Product brochure A4 8-page (per 100)",
+     "quantity": 8.0,
+     "unit_price": 2977,
+     "amount": 23816.0
+    }
+   ],
+   "extra_charges": [],
+   "subtotal": 89056.0,
+   "tax_rate": 18.0,
+   "tax_amount": 16030.08,
+   "total": 105086.08,
+   "amount_in_words": null,
+   "prices_include_tax": false,
+   "bank": {
+    "account_holder": "Indus Printing Ltd",
+    "account_number": "48783432911644",
+    "ifsc": "YESB0746187",
+    "swift": "YESBINBB",
+    "bank_name": "Yes Bank"
+   }
+  },
+  "truth": {
+   "subtotal": 89056.0,
+   "tax_amount": 16030.08,
+   "total": 105086.08,
+   "vendor_id": "W02",
+   "po_id": "PO-70082",
+   "invoice_number": "INV-01324"
+  },
+  "preconditions": [],
+  "damage": {},
+  "note": "",
+  "extra": {},
+  "original": null
+ },
+ "ok": true,
+ "decision": "HOLD",
+ "reason": "Payment FROZEN: D2.2 IFSC YESB0745487 != master YESB0746187; IFSC bank code YESB inconsistent with bank name 'Yes, Bank'. | Also: D4.4 Readers disagree on invoice_date; cannot pick a value safely.; D4.6 Cannot fill from trusted data: invoice_date (missing), invoice_number (not printed). Vendor request sent; internal ref IP-INT-00001.",
+ "kind": "FREEZE",
+ "rules": [
+  {
+   "rule_id": "D2.2",
+   "defence": "D2",
+   "name": "Routing / bank / country",
+   "passed": false,
+   "severity": "freeze",
+   "message": "IFSC YESB0745487 != master YESB0746187; IFSC bank code YESB inconsistent with bank name 'Yes, Bank'.",
+   "evidence": {
+    "issues": [
+     "IFSC YESB0745487 != master YESB0746187",
+     "IFSC bank code YESB inconsistent with bank name 'Yes, Bank'"
+    ]
+   },
+   "weight": 0.0,
+   "na": false
+  },
+  {
+   "rule_id": "D4.4",
+   "defence": "D4",
+   "name": "Reader agreement",
+   "passed": false,
+   "severity": "hold",
+   "message": "Readers disagree on invoice_date; cannot pick a value safely.",
+   "evidence": {
+    "disagree": [
+     "invoice_date"
+    ],
+    "alternatives": {
+     "invoice_date": "2026-12-17"
+    }
+   },
+   "weight": 0.0,
+   "na": false
+  },
+  {
+   "rule_id": "D4.6",
+   "defence": "D4",
+   "name": "Fill / correct",
+   "passed": false,
+   "severity": "hold",
+   "message": "Cannot fill from trusted data: invoice_date (missing), invoice_number (not printed). Vendor request sent; internal ref IP-INT-00001.",
+   "evidence": {
+    "missing": [
+     {
+      "field": "invoice_date",
+      "why": "missing"
+     },
+     {
+      "field": "invoice_number",
+      "why": "not printed"
+     }
+    ],
+    "fills": [],
+    "corrections": []
+   },
+   "weight": 0.0,
+   "na": false
+  }
+ ],
+ "ext": {
+  "document_type": "invoice",
+  "vendor_name": "INDUSPRINTING LTD",
+  "vendor_tax_id": "29IWQCV9856E1ZY",
+  "vendor_address": "60, Ambattur Industrial Estate, Hubballi 587703, Karnataka",
+  "invoice_number": null,
+  "invoice_date": null,
+  "due_date": null,
+  "payment_terms": "2/10 Net 30",
+  "po_number": "PO-70082",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "IPL-LBL4",
+    "description": "Thermal labels 100x150 (roll of 500)",
+    "quantity": 40.0,
+    "unit_price": 548.0,
+    "amount": 21920.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "IPL-VCRD",
+    "description": "Visiting cards 350 gsm (box of 100)",
+    "quantity": 120.0,
+    "unit_price": 361.0,
+    "amount": 43320.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "IPL-BRO8",
+    "description": "Product brochure A4 8-page (per 100)",
+    "quantity": 8.0,
+    "unit_price": 2977.0,
+    "amount": 23816.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 89056.0,
+  "tax_rate": null,
+  "tax_amount": 16030.08,
+  "tax_breakdown": [],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 105086.08,
+  "amount_in_words": null,
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Indus Printing Ltd",
+   "account_number": "48783432911644",
+   "ifsc": "YESB0745487",
+   "swift": "YESBINBB",
+   "bank_name": "Yes, Bank"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 0.0,
+   "invoice_date": 0.0,
+   "po_number": 1.0,
+   "line_items": 0.85,
+   "total": 0.0,
+   "bank": 0.8
+  }
+ },
+ "ext_read": {
+  "document_type": "invoice",
+  "vendor_name": "INDUSPRINTING LTD",
+  "vendor_tax_id": "29IWQCV9856E1ZY",
+  "vendor_address": "60, Ambattur Industrial Estate, Hubballi 587703, Karnataka",
+  "invoice_number": null,
+  "invoice_date": null,
+  "due_date": null,
+  "payment_terms": "2/10 Net 30",
+  "po_number": "PO-70082",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "IPL-LBL4",
+    "description": "Thermal labels 100x150 (roll of 500)",
+    "quantity": 40.0,
+    "unit_price": 548.0,
+    "amount": 21920.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "IPL-VCRD",
+    "description": "Visiting cards 350 gsm (box of 100)",
+    "quantity": 120.0,
+    "unit_price": 361.0,
+    "amount": 43320.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "IPL-BRO8",
+    "description": "Product brochure A4 8-page (per 100)",
+    "quantity": 8.0,
+    "unit_price": 2977.0,
+    "amount": 23816.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 89056.0,
+  "tax_rate": null,
+  "tax_amount": 16030.08,
+  "tax_breakdown": [],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 105086.08,
+  "amount_in_words": null,
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Indus Printing Ltd",
+   "account_number": "48783432911644",
+   "ifsc": "YESB0745487",
+   "swift": "YESBINBB",
+   "bank_name": "Yes, Bank"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 0.0,
+   "invoice_date": 0.0,
+   "po_number": 1.0,
+   "line_items": 0.85,
+   "total": 0.0,
+   "bank": 0.8
+  }
+ },
+ "fills": [],
+ "corrections": [],
+ "missing": [
+  {
+   "field": "invoice_date",
+   "why": "missing"
+  },
+  {
+   "field": "invoice_number",
+   "why": "not printed"
+  }
+ ],
+ "timings": {
+  "intake": 0.8,
+  "read": 6183.7,
+  "extract": 28629.6,
+  "verify": 60.0,
+  "match": 8.8,
+  "D0": 1.1,
+  "D1": 5.9,
+  "D2": 2.3,
+  "D3": 1.1,
+  "D4": 1.1,
+  "decide": 0.8,
+  "resolve": 19.6,
+  "total": 34964.2,
+  "complete": 34964.2
+ },
+ "cost_usd": 0.0008819,
+ "cached": false,
+ "readers": {
+  "ocr": {
+   "ok": true,
+   "model": "gemini:gemini-3.5-flash-lite",
+   "ms": 4840,
+   "cached": false,
+   "error": null,
+   "tried": [
+    {
+     "model": "groq:openai/gpt-oss-120b",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: groq:openai/gpt-oss-120b rate-limited until 23:22"
+    },
+    {
+     "model": "gemini:gemini-3.5-flash-lite",
+     "ok": true,
+     "ms": 4840,
+     "cached": false,
+     "error": null
+    }
+   ],
+   "engine": "doctr"
+  },
+  "vision": {
+   "ok": true,
+   "model": "gemini:gemini-3.5-flash-lite",
+   "ms": 9127,
+   "cached": false,
+   "error": null,
+   "tried": [
+    {
+     "model": "gemini:gemini-3.5-flash",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: gemini:gemini-3.5-flash rate-limited until 23:23"
+    },
+    {
+     "model": "gemini:gemini-3.5-flash-lite",
+     "ok": true,
+     "ms": 9127,
+     "cached": false,
+     "error": null
+    }
+   ],
+   "engine": null
+  }
+ },
+ "quality": {
+  "kind": "scan",
+  "rotation": 0,
+  "skew": 0.9,
+  "perspective": false,
+  "blur": 353.6,
+  "usable": true,
+  "pages": 1,
+  "ocr_engine": "doctr",
+  "ocr_conf": 0.948
+ },
+ "vendor_id": "W02",
+ "po_id": "PO-70082",
+ "po_source": "invoice",
+ "internal_ref": "IP-INT-00001",
+ "payable": 105086.08,
+ "children": null,
+ "audit": [
+  {
+   "event": "intake",
+   "data": "{\"filename\": \"t2-040-d2neg-urgent-correct-bank.jpg\", \"sha256\": \"6f409ee7937da710762c051ea8ba797e547bb48bf5d6e03d2559264c0fd40dfc\", \"sender\": \"accounts@indusprintingltd.co.in\", \"bytes\": 251846}"
+  },
+  {
+   "event": "decision",
+   "data": "{\"decision\": \"HOLD\", \"reason\": \"Payment FROZEN: D2.2 IFSC YESB0745487 != master YESB0746187; IFSC bank code YESB inconsistent with bank name 'Yes, Bank'. | Also: D4.4 Readers disagree on invoice_date; cannot pick a value safely.; D4.6 Cannot fill from trusted data: invoice_date (missing), invoice_number (not printed). Vendor request sent; internal ref IP-INT-00001.\", \"failed\": [\"D2.2\", \"D4.4\", \"D4.6\"]}"
+  },
+  {
+   "event": "resolved",
+   "data": "{\"decision\": \"HOLD\", \"payments\": [\"PAY-00001\"], \"notifications\": [\"N-00001\", \"N-00002\", \"N-00003\", \"N-00004\"], \"tasks\": [\"T-00001\"]}"
+  }
+ ],
+ "notifications": [
+  {
+   "kind": "fraud_alert",
+   "to_role": "finance_controller",
+   "to_email": "meowyadav2+controller@gmail.com",
+   "subject": "URGENT: payment frozen, bank details mismatch - Indus Printing Ltd IP-INT-00001",
+   "status": "logged"
+  },
+  {
+   "kind": "vendor_bank_verification",
+   "to_role": "vendor",
+   "to_email": "meowyadav2+vendor.w02@gmail.com",
+   "subject": "Please confirm your bank details - invoice IP-INT-00001",
+   "status": "logged"
+  },
+  {
+   "kind": "po_owner_fraud_notice",
+   "to_role": "po_owner",
+   "to_email": "meowyadav2+po.farhan@gmail.com",
+   "subject": "FYI: payment on PO PO-70082 frozen",
+   "status": "logged"
+  },
+  {
+   "kind": "vendor_request",
+   "to_role": "vendor",
+   "to_email": "meowyadav2+vendor.w02@gmail.com",
+   "subject": "Information needed for your invoice IP-INT-00001",
+   "status": "logged"
+  }
+ ],
+ "tasks": [
+  {
+   "type": "callback",
+   "title": "Call Indus Printing Ltd on the registered number to verify bank details",
+   "assignee_role": "finance_controller"
+  }
+ ],
+ "wall_s": 34.97
+}

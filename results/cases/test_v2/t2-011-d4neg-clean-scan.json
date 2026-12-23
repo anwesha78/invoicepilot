@@ -1,0 +1,375 @@
+{
+ "case_id": "t2-011-d4neg-clean-scan",
+ "split": "test_v2",
+ "gt": {
+  "case_id": "t2-011-d4neg-clean-scan",
+  "split": "t2",
+  "scenario": "d4neg-clean-scan",
+  "template": "corporate",
+  "template_seen": true,
+  "format": "png",
+  "file": "t2-011-d4neg-clean-scan.png",
+  "file_type": "png",
+  "currency": "INR",
+  "vendor_id": "W10",
+  "sender_email": "accounts@agastyapackaging.in",
+  "defences": [
+   "D4"
+  ],
+  "defects": [],
+  "hard_negative": true,
+  "expected": {
+   "decision": "APPROVED",
+   "doc_type": "invoice",
+   "rule_ids": [],
+   "autofills": [],
+   "corrections": [],
+   "vendor_request": [],
+   "children": [],
+   "payable": null
+  },
+  "fields": {
+   "document_type": "invoice",
+   "vendor_name": "Agastya Packaging Private Limited",
+   "vendor_tax_id": "29AJTCC1000L1Z1",
+   "invoice_number": "APP-1187",
+   "invoice_date": "2026-12-17",
+   "due_date": null,
+   "payment_terms": "Net 30",
+   "po_number": "PO-70025",
+   "currency": "INR",
+   "billing_period": null,
+   "line_items": [
+    {
+     "item_code": "APP-SW50",
+     "description": "Stretch wrap film 500 mm roll",
+     "quantity": 50.0,
+     "unit_price": 845,
+     "amount": 42250.0
+    },
+    {
+     "item_code": "APP-TP48",
+     "description": "BOPP tape 48 mm x 65 m",
+     "quantity": 200.0,
+     "unit_price": 82.83,
+     "amount": 16566.0
+    }
+   ],
+   "extra_charges": [],
+   "subtotal": 58816.0,
+   "tax_rate": 12.0,
+   "tax_amount": 7057.92,
+   "total": 65873.92,
+   "amount_in_words": "Rupees Sixty-Five Thousand Eight Hundred Seventy-Three and Ninety-Two Paise Only",
+   "prices_include_tax": false,
+   "bank": {
+    "account_holder": "Agastya Packaging Private Limited",
+    "account_number": "88470928074920",
+    "ifsc": "PUNB0368596",
+    "swift": "PUNBINBB",
+    "bank_name": "Punjab National Bank"
+   }
+  },
+  "truth": {
+   "subtotal": 58816.0,
+   "tax_amount": 7057.92,
+   "total": 65873.92,
+   "vendor_id": "W10",
+   "po_id": "PO-70025",
+   "invoice_number": "APP-1187"
+  },
+  "preconditions": [],
+  "damage": {},
+  "note": "",
+  "extra": {},
+  "original": null
+ },
+ "ok": true,
+ "decision": "APPROVED",
+ "reason": "All checks passed: duplicates (D1), bank (D2), 3-way match (D3) and data quality (D4). Work completed automatically: D4.1, D4.6. Signals noted (not blocking): D2.6 amount z-score 13.0 vs vendor history.",
+ "kind": "STRAIGHT_THROUGH",
+ "rules": [
+  {
+   "rule_id": "D2.6",
+   "defence": "D2",
+   "name": "Behaviour",
+   "passed": false,
+   "severity": "signal",
+   "message": "amount z-score 13.0 vs vendor history.",
+   "evidence": {
+    "z_score": 13.03,
+    "history": 7,
+    "signals": [
+     "amount z-score 13.0 vs vendor history"
+    ],
+    "verified_change": false
+   },
+   "weight": 0.15,
+   "na": false
+  }
+ ],
+ "ext": {
+  "document_type": "invoice",
+  "vendor_name": "AP Agastya Packaging Private Limited",
+  "vendor_tax_id": "29AJTCC1000L1Z1",
+  "vendor_address": "100, Pithampur Sector 3, Tumakuru 380541, Karnataka",
+  "invoice_number": "APP-1187",
+  "invoice_date": "2026-12-17",
+  "due_date": "2027-01-16",
+  "payment_terms": "Net 30",
+  "po_number": "PO-70025",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "APP-SW50",
+    "description": "Stretch wrap film 500 mm roll",
+    "quantity": 50.0,
+    "unit_price": 845.0,
+    "amount": 42250.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "APP-TP48",
+    "description": "BOPP tape 48 mm X 65 m",
+    "quantity": 200.0,
+    "unit_price": 82.83,
+    "amount": 16566.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 58816.0,
+  "tax_rate": 12.0,
+  "tax_amount": 7057.92,
+  "tax_breakdown": [
+   {
+    "rate": 6.0,
+    "taxable": null,
+    "tax": 3528.96
+   },
+   {
+    "rate": 6.0,
+    "taxable": null,
+    "tax": 3528.96
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 65873.92,
+  "amount_in_words": "Rupees Sixty-Five Thousand Eight Hundred Seventy-Three and Ninety-Two Paise Only",
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Agastya Packaging Private Limited",
+   "account_number": "88470928074920",
+   "ifsc": "PUNB0368596",
+   "swift": "PUNBINBB",
+   "bank_name": "Punjab National Bank"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "ext_read": {
+  "document_type": "invoice",
+  "vendor_name": "AP Agastya Packaging Private Limited",
+  "vendor_tax_id": "29AJTCC1000L1Z1",
+  "vendor_address": "100, Pithampur Sector 3, Tumakuru 380541, Karnataka",
+  "invoice_number": "APP-1187",
+  "invoice_date": "2026-12-17",
+  "due_date": null,
+  "payment_terms": "Net 30",
+  "po_number": "PO-70025",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "APP-SW50",
+    "description": "Stretch wrap film 500 mm roll",
+    "quantity": 50.0,
+    "unit_price": 845.0,
+    "amount": 42250.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "APP-TP48",
+    "description": "BOPP tape 48 mm X 65 m",
+    "quantity": 200.0,
+    "unit_price": 82.83,
+    "amount": 16566.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 58816.0,
+  "tax_rate": 12.0,
+  "tax_amount": 7057.92,
+  "tax_breakdown": [
+   {
+    "rate": 6.0,
+    "taxable": null,
+    "tax": 3528.96
+   },
+   {
+    "rate": 6.0,
+    "taxable": null,
+    "tax": 3528.96
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 65873.92,
+  "amount_in_words": "Rupees Sixty-Five Thousand Eight Hundred Seventy-Three and Ninety-Two Paise Only",
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Agastya Packaging Private Limited",
+   "account_number": "88470928074920",
+   "ifsc": "PUNB0368596",
+   "swift": "PUNBINBB",
+   "bank_name": "Punjab National Bank"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "fills": [
+  {
+   "field": "due_date",
+   "value": "2027-01-16",
+   "source": "terms",
+   "how": "invoice date + 'Net 30'"
+  }
+ ],
+ "corrections": [],
+ "missing": [],
+ "timings": {
+  "intake": 0.9,
+  "read": 11100.6,
+  "extract": 47476.6,
+  "verify": 29.2,
+  "match": 10.1,
+  "D0": 1.3,
+  "D1": 7.2,
+  "D2": 2.6,
+  "D3": 1.0,
+  "D4": 1.2,
+  "decide": 1.0,
+  "resolve": 13.7,
+  "total": 58701.9,
+  "complete": 58701.9
+ },
+ "cost_usd": 0.0008502000000000001,
+ "cached": false,
+ "readers": {
+  "ocr": {
+   "ok": true,
+   "model": "gemini:gemini-3.1-flash-lite",
+   "ms": 2650,
+   "cached": false,
+   "error": null,
+   "tried": [
+    {
+     "model": "groq:openai/gpt-oss-120b",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: groq:openai/gpt-oss-120b rate-limited until 23:22"
+    },
+    {
+     "model": "gemini:gemini-3.5-flash-lite",
+     "ok": false,
+     "ms": 4802,
+     "cached": false,
+     "error": "InstructorRetryException: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}"
+    },
+    {
+     "model": "gemini:gemini-3.1-flash-lite",
+     "ok": true,
+     "ms": 2650,
+     "cached": false,
+     "error": null
+    }
+   ],
+   "engine": "doctr"
+  },
+  "vision": {
+   "ok": true,
+   "model": "gemini:gemini-3.1-flash-lite",
+   "ms": 3105,
+   "cached": false,
+   "error": null,
+   "tried": [
+    {
+     "model": "gemini:gemini-3.5-flash",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: gemini:gemini-3.5-flash rate-limited until 23:23"
+    },
+    {
+     "model": "gemini:gemini-3.5-flash-lite",
+     "ok": false,
+     "ms": 2733,
+     "cached": false,
+     "error": "InstructorRetryException: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}"
+    },
+    {
+     "model": "gemini:gemini-3.1-flash-lite",
+     "ok": true,
+     "ms": 3105,
+     "cached": false,
+     "error": null
+    }
+   ],
+   "engine": null
+  }
+ },
+ "quality": {
+  "kind": "scan",
+  "rotation": 0,
+  "skew": 0.5,
+  "perspective": false,
+  "blur": 703.8,
+  "usable": true,
+  "pages": 1,
+  "ocr_engine": "doctr",
+  "ocr_conf": 0.992
+ },
+ "vendor_id": "W10",
+ "po_id": "PO-70025",
+ "po_source": "invoice",
+ "internal_ref": null,
+ "payable": 65873.92,
+ "children": null,
+ "audit": [
+  {
+   "event": "intake",
+   "data": "{\"filename\": \"t2-011-d4neg-clean-scan.png\", \"sha256\": \"f165b5a2205726ac6c8fc5d8d38b2bb6d6231dd792909ad5b2c81f85a05e22a2\", \"sender\": \"accounts@agastyapackaging.in\", \"bytes\": 4918414}"
+  },
+  {
+   "event": "decision",
+   "data": "{\"decision\": \"APPROVED\", \"reason\": \"All checks passed: duplicates (D1), bank (D2), 3-way match (D3) and data quality (D4). Work completed automatically: D4.1, D4.6. Signals noted (not blocking): D2.6 amount z-score 13.0 vs vendor history.\", \"failed\": [\"D2.6\"]}"
+  },
+  {
+   "event": "resolved",
+   "data": "{\"decision\": \"APPROVED\", \"payments\": [\"PAY-00001\"], \"notifications\": [], \"tasks\": []}"
+  }
+ ],
+ "notifications": [],
+ "tasks": [],
+ "wall_s": 58.71
+}

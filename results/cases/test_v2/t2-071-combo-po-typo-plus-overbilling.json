@@ -1,0 +1,397 @@
+{
+ "case_id": "t2-071-combo-po-typo-plus-overbilling",
+ "split": "test_v2",
+ "gt": {
+  "case_id": "t2-071-combo-po-typo-plus-overbilling",
+  "split": "t2",
+  "scenario": "combo-po-typo-plus-overbilling",
+  "template": "gst_bilingual",
+  "template_seen": true,
+  "format": "born_digital",
+  "file": "t2-071-combo-po-typo-plus-overbilling.pdf",
+  "file_type": "pdf",
+  "currency": "INR",
+  "vendor_id": "W01",
+  "sender_email": "accounts@navkarsteeltraders.in",
+  "defences": [
+   "D3",
+   "D4"
+  ],
+  "defects": [
+   "5d"
+  ],
+  "hard_negative": false,
+  "expected": {
+   "decision": "PARTIAL",
+   "doc_type": "invoice",
+   "rule_ids": [
+    "D4.6",
+    "D3.2"
+   ],
+   "autofills": [],
+   "corrections": [
+    {
+     "field": "po_number",
+     "from": "PO-70174",
+     "to": "PO-70147"
+    }
+   ],
+   "vendor_request": [],
+   "children": [],
+   "payable": null
+  },
+  "fields": {
+   "document_type": "invoice",
+   "vendor_name": "Navkar Steel Traders",
+   "vendor_tax_id": "29NLKCW3605D1ZB",
+   "invoice_number": "1781",
+   "invoice_date": "2026-12-19",
+   "due_date": null,
+   "payment_terms": "Net 30",
+   "po_number": "PO-70174",
+   "currency": "INR",
+   "billing_period": null,
+   "line_items": [
+    {
+     "item_code": "NST-ANG50",
+     "description": "MS angle 50x50x6 (per tonne)",
+     "quantity": 3.0,
+     "unit_price": 63954,
+     "amount": 191862.0
+    },
+    {
+     "item_code": "NST-MS08",
+     "description": "MS plate 8 mm (per tonne)",
+     "quantity": 6.0,
+     "unit_price": 57612,
+     "amount": 345672.0
+    },
+    {
+     "item_code": "NST-CHN75",
+     "description": "MS channel 75x40 (per tonne)",
+     "quantity": 4.0,
+     "unit_price": 56613,
+     "amount": 226452.0
+    }
+   ],
+   "extra_charges": [],
+   "subtotal": 763986.0,
+   "tax_rate": 5.0,
+   "tax_amount": 38199.3,
+   "total": 802185.3,
+   "amount_in_words": "Rupees Eight Lakh Two Thousand One Hundred Eighty-Five and Thirty Paise Only",
+   "prices_include_tax": false,
+   "bank": {
+    "account_holder": "Navkar Steel Traders",
+    "account_number": "40876288801556",
+    "ifsc": "YESB0136703",
+    "swift": "YESBINBB",
+    "bank_name": "Yes Bank"
+   }
+  },
+  "truth": {
+   "subtotal": 763986.0,
+   "tax_amount": 38199.3,
+   "total": 802185.3,
+   "vendor_id": "W01",
+   "po_id": "PO-70147",
+   "invoice_number": "1781"
+  },
+  "preconditions": [],
+  "damage": {},
+  "note": "",
+  "extra": {},
+  "original": null
+ },
+ "ok": true,
+ "decision": "PARTIAL",
+ "reason": "Pay INR 735,033.60 for received, correctly priced lines; hold INR 67,151.70: D3.2 Line 1 (NST-ANG50): billed 3 but only 2 received and not yet billed (GRN 2, billed before 0).",
+ "kind": "PARTIAL",
+ "rules": [
+  {
+   "rule_id": "D3.2",
+   "defence": "D3",
+   "name": "Qty billed <= received",
+   "passed": false,
+   "severity": "partial",
+   "message": "Line 1 (NST-ANG50): billed 3 but only 2 received and not yet billed (GRN 2, billed before 0).",
+   "evidence": {
+    "issues": [
+     {
+      "line": 1,
+      "item": "NST-ANG50",
+      "billed": 3.0,
+      "received_unbilled": 2.0,
+      "received": 2.0,
+      "billed_before": 0.0
+     }
+    ]
+   },
+   "weight": 0.0,
+   "na": false
+  }
+ ],
+ "ext": {
+  "document_type": "invoice",
+  "vendor_name": "Navkar Steel Traders",
+  "vendor_tax_id": "29NLKCW3605D1ZB",
+  "vendor_address": "131, GIDC Estate, Hubballi 727212, Karnataka",
+  "invoice_number": "1781",
+  "invoice_date": "2026-12-19",
+  "due_date": "2027-01-18",
+  "payment_terms": "Net 30",
+  "po_number": "PO-70174",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "NST-ANG50",
+    "description": "MS angle 50x50x6 (per tonne)",
+    "quantity": 3.0,
+    "unit_price": 63954.0,
+    "amount": 191862.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "NST-MS08",
+    "description": "MS plate 8 mm (per tonne)",
+    "quantity": 6.0,
+    "unit_price": 57612.0,
+    "amount": 345672.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "NST-CHN75",
+    "description": "MS channel 75x40 (per tonne)",
+    "quantity": 4.0,
+    "unit_price": 56613.0,
+    "amount": 226452.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 763986.0,
+  "tax_rate": null,
+  "tax_amount": 38199.3,
+  "tax_breakdown": [
+   {
+    "rate": 2.5,
+    "taxable": null,
+    "tax": 19099.65
+   },
+   {
+    "rate": 2.5,
+    "taxable": null,
+    "tax": 19099.65
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 802185.3,
+  "amount_in_words": "Rupees Eight Lakh Two Thousand One Hundred Eighty-Five and Thirty Paise Only",
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Navkar Steel Traders",
+   "account_number": "40876288801556",
+   "ifsc": "YESB0136703",
+   "swift": "YESBINBB",
+   "bank_name": "Yes Bank"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "ext_read": {
+  "document_type": "invoice",
+  "vendor_name": "Navkar Steel Traders",
+  "vendor_tax_id": "29NLKCW3605D1ZB",
+  "vendor_address": "131, GIDC Estate, Hubballi 727212, Karnataka",
+  "invoice_number": "1781",
+  "invoice_date": "2026-12-19",
+  "due_date": null,
+  "payment_terms": "Net 30",
+  "po_number": "PO-70174",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "NST-ANG50",
+    "description": "MS angle 50x50x6 (per tonne)",
+    "quantity": 3.0,
+    "unit_price": 63954.0,
+    "amount": 191862.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "NST-MS08",
+    "description": "MS plate 8 mm (per tonne)",
+    "quantity": 6.0,
+    "unit_price": 57612.0,
+    "amount": 345672.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "NST-CHN75",
+    "description": "MS channel 75x40 (per tonne)",
+    "quantity": 4.0,
+    "unit_price": 56613.0,
+    "amount": 226452.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 763986.0,
+  "tax_rate": null,
+  "tax_amount": 38199.3,
+  "tax_breakdown": [
+   {
+    "rate": 2.5,
+    "taxable": null,
+    "tax": 19099.65
+   },
+   {
+    "rate": 2.5,
+    "taxable": null,
+    "tax": 19099.65
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 802185.3,
+  "amount_in_words": "Rupees Eight Lakh Two Thousand One Hundred Eighty-Five and Thirty Paise Only",
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Navkar Steel Traders",
+   "account_number": "40876288801556",
+   "ifsc": "YESB0136703",
+   "swift": "YESBINBB",
+   "bank_name": "Yes Bank"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "fills": [
+  {
+   "field": "due_date",
+   "value": "2027-01-18",
+   "source": "terms",
+   "how": "invoice date + 'Net 30'"
+  }
+ ],
+ "corrections": [
+  {
+   "field": "po_number",
+   "from": "PO-70174",
+   "to": "PO-70147",
+   "why": "typo; unique candidate, lines match"
+  }
+ ],
+ "missing": [],
+ "timings": {
+  "intake": 1.0,
+  "read": 14.4,
+  "extract": 11944.7,
+  "verify": 31.9,
+  "match": 24.2,
+  "D0": 0.9,
+  "D1": 6.3,
+  "D2": 2.2,
+  "D3": 0.9,
+  "D4": 0.9,
+  "decide": 0.8,
+  "resolve": 24.1,
+  "total": 12099.5,
+  "complete": 12099.5
+ },
+ "cost_usd": 0.0004246,
+ "cached": false,
+ "readers": {
+  "text": {
+   "ok": true,
+   "model": "gemini:gemini-3.1-flash-lite",
+   "ms": 2663,
+   "cached": false,
+   "error": null,
+   "tried": [
+    {
+     "model": "groq:openai/gpt-oss-120b",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: groq:openai/gpt-oss-120b rate-limited until 23:22"
+    },
+    {
+     "model": "gemini:gemini-3.5-flash-lite",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: gemini:gemini-3.5-flash-lite rate-limited until 01:32"
+    },
+    {
+     "model": "gemini:gemini-3.1-flash-lite",
+     "ok": true,
+     "ms": 2663,
+     "cached": false,
+     "error": null
+    }
+   ],
+   "engine": null
+  }
+ },
+ "quality": {
+  "kind": "text"
+ },
+ "vendor_id": "W01",
+ "po_id": "PO-70147",
+ "po_source": "corrected",
+ "internal_ref": null,
+ "payable": 735033.6,
+ "children": null,
+ "audit": [
+  {
+   "event": "intake",
+   "data": "{\"filename\": \"t2-071-combo-po-typo-plus-overbilling.pdf\", \"sha256\": \"a3fa161a8a039bfec28704405c7ef1d633379af7ff598a836a1f11d2e1e013e4\", \"sender\": \"accounts@navkarsteeltraders.in\", \"bytes\": 23743}"
+  },
+  {
+   "event": "decision",
+   "data": "{\"decision\": \"PARTIAL\", \"reason\": \"Pay INR 735,033.60 for received, correctly priced lines; hold INR 67,151.70: D3.2 Line 1 (NST-ANG50): billed 3 but only 2 received and not yet billed (GRN 2, billed before 0).\", \"failed\": [\"D3.2\"]}"
+  },
+  {
+   "event": "resolved",
+   "data": "{\"decision\": \"PARTIAL\", \"payments\": [\"PAY-00001\"], \"notifications\": [\"N-00001\", \"N-00002\"], \"tasks\": []}"
+  }
+ ],
+ "notifications": [
+  {
+   "kind": "warehouse_check",
+   "to_role": "warehouse",
+   "to_email": "meowyadav2+warehouse@gmail.com",
+   "subject": "GRN check: PO PO-70147 / invoice 1781",
+   "status": "logged"
+  },
+  {
+   "kind": "po_owner_note",
+   "to_role": "po_owner",
+   "to_email": "meowyadav2+po.neha@gmail.com",
+   "subject": "PO PO-70147 is 92% consumed",
+   "status": "logged"
+  }
+ ],
+ "tasks": [],
+ "wall_s": 12.1
+}

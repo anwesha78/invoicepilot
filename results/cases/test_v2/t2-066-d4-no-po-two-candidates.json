@@ -1,0 +1,434 @@
+{
+ "case_id": "t2-066-d4-no-po-two-candidates",
+ "split": "test_v2",
+ "gt": {
+  "case_id": "t2-066-d4-no-po-two-candidates",
+  "split": "t2",
+  "scenario": "d4-no-po-two-candidates",
+  "template": "letterhead",
+  "template_seen": false,
+  "format": "scan150",
+  "file": "t2-066-d4-no-po-two-candidates.jpg",
+  "file_type": "jpg",
+  "currency": "INR",
+  "vendor_id": "W05",
+  "sender_email": "accounts@bhimaofficesuppliestra.in",
+  "defences": [
+   "D4"
+  ],
+  "defects": [],
+  "hard_negative": false,
+  "expected": {
+   "decision": "HOLD",
+   "doc_type": "invoice",
+   "rule_ids": [
+    "D4.7"
+   ],
+   "autofills": [],
+   "corrections": [],
+   "vendor_request": [],
+   "children": [],
+   "payable": null
+  },
+  "fields": {
+   "document_type": "invoice",
+   "vendor_name": "Bhima Office Supplies Traders",
+   "vendor_tax_id": "09BFYCE1083L1ZL",
+   "invoice_number": "BOS1657",
+   "invoice_date": "2026-12-18",
+   "due_date": null,
+   "payment_terms": "Net 30",
+   "po_number": null,
+   "currency": "INR",
+   "billing_period": null,
+   "line_items": [
+    {
+     "item_code": "BOS-STPL",
+     "description": "Stapler heavy duty 24/6",
+     "quantity": 20.0,
+     "unit_price": 402,
+     "amount": 8040.0
+    },
+    {
+     "item_code": "BOS-T26A",
+     "description": "Toner cartridge 26A compatible",
+     "quantity": 20.0,
+     "unit_price": 3538,
+     "amount": 70760.0
+    }
+   ],
+   "extra_charges": [],
+   "subtotal": 78800.0,
+   "tax_rate": 18.0,
+   "tax_amount": 14184.0,
+   "total": 92984.0,
+   "amount_in_words": "Rupees Ninety-Two Thousand Nine Hundred Eighty-Four Only",
+   "prices_include_tax": false,
+   "bank": {
+    "account_holder": "Bhima Office Supplies Traders",
+    "account_number": "23538192120861",
+    "ifsc": "UTIB0297084",
+    "swift": "AXISINBB",
+    "bank_name": "Axis Bank"
+   }
+  },
+  "truth": {
+   "subtotal": 78800.0,
+   "tax_amount": 14184.0,
+   "total": 92984.0,
+   "vendor_id": "W05",
+   "po_id": "PO-70136",
+   "invoice_number": "BOS1657"
+  },
+  "preconditions": [],
+  "damage": {},
+  "note": "",
+  "extra": {},
+  "original": null
+ },
+ "ok": true,
+ "decision": "HOLD",
+ "reason": "Needs human review: D4.7 No PO printed and no unique match: candidates PO-70136 (0.93), PO-70137 (0.93), PO-70197 (0.63).",
+ "kind": "HUMAN_REVIEW",
+ "rules": [
+  {
+   "rule_id": "D4.7",
+   "defence": "D4",
+   "name": "PO",
+   "passed": false,
+   "severity": "hold",
+   "message": "No PO printed and no unique match: candidates PO-70136 (0.93), PO-70137 (0.93), PO-70197 (0.63).",
+   "evidence": {
+    "candidates": [
+     {
+      "po_id": "PO-70136",
+      "score": 0.93,
+      "items": 1.0,
+      "amount": 1.0,
+      "date": 0.3,
+      "balance_ok": true,
+      "remaining": 78800.0,
+      "exact": true,
+      "fit": "full"
+     },
+     {
+      "po_id": "PO-70137",
+      "score": 0.93,
+      "items": 1.0,
+      "amount": 1.0,
+      "date": 0.3,
+      "balance_ok": true,
+      "remaining": 78800.0,
+      "exact": true,
+      "fit": "full"
+     },
+     {
+      "po_id": "PO-70197",
+      "score": 0.633,
+      "items": 1.0,
+      "amount": 0.01,
+      "date": 0.3,
+      "balance_ok": true,
+      "remaining": 156910.0,
+      "exact": true,
+      "fit": "lines"
+     },
+     {
+      "po_id": "PO-70030",
+      "score": 0.771,
+      "items": 1.0,
+      "amount": 0.97,
+      "date": 0.3,
+      "balance_ok": false,
+      "remaining": 76564.0,
+      "exact": false,
+      "fit": null
+     },
+     {
+      "po_id": "PO-70120",
+      "score": 0.749,
+      "items": 1.0,
+      "amount": 0.9,
+      "date": 0.3,
+      "balance_ok": false,
+      "remaining": 70616.0,
+      "exact": false,
+      "fit": null
+     }
+    ],
+    "chosen": null,
+    "unique": false,
+    "gap": 0.0
+   },
+   "weight": 0.0,
+   "na": false
+  }
+ ],
+ "ext": {
+  "document_type": "invoice",
+  "vendor_name": "Bhima Office Supplies Traders",
+  "vendor_tax_id": "09BFYCE1083L1ZL",
+  "vendor_address": "80. MIDC Phase II, Kanpur 671713. Uttar Pradesh",
+  "invoice_number": "8051657",
+  "invoice_date": "2026-12-18",
+  "due_date": "2027-01-17",
+  "payment_terms": "Net.30",
+  "po_number": null,
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "BOS-STPL",
+    "description": "Stapler heavy duty 24/6",
+    "quantity": 20.0,
+    "unit_price": 402.0,
+    "amount": 8040.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "BOS-T26A",
+    "description": "Toner cartridge 26A compatible",
+    "quantity": 20.0,
+    "unit_price": 3538.0,
+    "amount": 70760.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 78800.0,
+  "tax_rate": 18.0,
+  "tax_amount": 14184.0,
+  "tax_breakdown": [
+   {
+    "rate": 18.0,
+    "taxable": 78800.0,
+    "tax": 14184.0
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 92984.0,
+  "amount_in_words": "Rupees Ninety-Two Thousand Nine Hundred Eighty-Four Only",
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Bhima Office Suppligs Traders,",
+   "account_number": "23538192120861",
+   "ifsc": "UTIB0297084",
+   "swift": "AXISINBB",
+   "bank_name": "AXIS"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 0.95
+  }
+ },
+ "ext_read": {
+  "document_type": "invoice",
+  "vendor_name": "Bhima Office Supplies Traders",
+  "vendor_tax_id": "09BFYCE1083L1ZL",
+  "vendor_address": "80. MIDC Phase II, Kanpur 671713. Uttar Pradesh",
+  "invoice_number": "BOS1657",
+  "invoice_date": "2026-12-18",
+  "due_date": null,
+  "payment_terms": "Net.30",
+  "po_number": null,
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "BOS-STPL",
+    "description": "Stapler heavy duty 24/6",
+    "quantity": 20.0,
+    "unit_price": 402.0,
+    "amount": 8040.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "BOS-T26A",
+    "description": "Toner cartridge 26A compatible",
+    "quantity": 20.0,
+    "unit_price": 3538.0,
+    "amount": 70760.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 78800.0,
+  "tax_rate": 18.0,
+  "tax_amount": 14184.0,
+  "tax_breakdown": [
+   {
+    "rate": 18.0,
+    "taxable": 78800.0,
+    "tax": 14184.0
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 92984.0,
+  "amount_in_words": "Rupees Ninety-Two Thousand Nine Hundred Eighty-Four Only",
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Bhima Office Suppligs Traders,",
+   "account_number": "23538192120861",
+   "ifsc": "UTIB0297084",
+   "swift": "AXISINBB",
+   "bank_name": "AXIS"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 0.95
+  }
+ },
+ "fills": [
+  {
+   "field": "due_date",
+   "value": "2027-01-17",
+   "source": "terms",
+   "how": "invoice date + 'Net.30'"
+  }
+ ],
+ "corrections": [
+  {
+   "field": "invoice_number",
+   "from": "BOS1657",
+   "to": "8051657",
+   "why": "OCR look-alike characters"
+  }
+ ],
+ "missing": [],
+ "timings": {
+  "intake": 0.9,
+  "read": 5587.9,
+  "extract": 20060.7,
+  "verify": 15.1,
+  "match": 64.1,
+  "D0": 1.5,
+  "D1": 11.4,
+  "D2": 3.5,
+  "D3": 1.1,
+  "D4": 1.0,
+  "decide": 0.9,
+  "resolve": 5.2,
+  "total": 25843.2,
+  "complete": 25843.2
+ },
+ "cost_usd": 0.0007744,
+ "cached": false,
+ "readers": {
+  "ocr": {
+   "ok": true,
+   "model": "gemini:gemini-3.1-flash-lite",
+   "ms": 2579,
+   "cached": false,
+   "error": null,
+   "tried": [
+    {
+     "model": "groq:openai/gpt-oss-120b",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: groq:openai/gpt-oss-120b rate-limited until 23:22"
+    },
+    {
+     "model": "gemini:gemini-3.5-flash-lite",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: gemini:gemini-3.5-flash-lite rate-limited until 01:32"
+    },
+    {
+     "model": "gemini:gemini-3.1-flash-lite",
+     "ok": true,
+     "ms": 2579,
+     "cached": false,
+     "error": null
+    }
+   ],
+   "engine": "doctr"
+  },
+  "vision": {
+   "ok": true,
+   "model": "gemini:gemini-3.1-flash-lite",
+   "ms": 3104,
+   "cached": false,
+   "error": null,
+   "tried": [
+    {
+     "model": "gemini:gemini-3.5-flash",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: gemini:gemini-3.5-flash rate-limited until 23:23"
+    },
+    {
+     "model": "gemini:gemini-3.5-flash-lite",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: gemini:gemini-3.5-flash-lite rate-limited until 01:32"
+    },
+    {
+     "model": "gemini:gemini-3.1-flash-lite",
+     "ok": true,
+     "ms": 3104,
+     "cached": false,
+     "error": null
+    }
+   ],
+   "engine": null
+  }
+ },
+ "quality": {
+  "kind": "scan",
+  "rotation": 0,
+  "skew": 1.0,
+  "perspective": false,
+  "blur": 322.8,
+  "usable": true,
+  "pages": 1,
+  "ocr_engine": "doctr",
+  "ocr_conf": 0.921
+ },
+ "vendor_id": "W05",
+ "po_id": null,
+ "po_source": "none",
+ "internal_ref": null,
+ "payable": null,
+ "children": null,
+ "audit": [
+  {
+   "event": "intake",
+   "data": "{\"filename\": \"t2-066-d4-no-po-two-candidates.jpg\", \"sha256\": \"dec2f0f6ac83bf15769e8b9a09872d60f4445177fa964103c246c21a8c2ec937\", \"sender\": \"accounts@bhimaofficesuppliestra.in\", \"bytes\": 180768}"
+  },
+  {
+   "event": "decision",
+   "data": "{\"decision\": \"HOLD\", \"reason\": \"Needs human review: D4.7 No PO printed and no unique match: candidates PO-70136 (0.93), PO-70137 (0.93), PO-70197 (0.63).\", \"failed\": [\"D4.7\"]}"
+  },
+  {
+   "event": "resolved",
+   "data": "{\"decision\": \"HOLD\", \"payments\": [], \"notifications\": [], \"tasks\": [\"T-00001\"]}"
+  }
+ ],
+ "notifications": [],
+ "tasks": [
+  {
+   "type": "scan_review",
+   "title": "Review 8051657: Needs human review: D4.7 No PO printed and no unique match: candidates PO-70136 (0.93), PO-70137 (0.93), PO-70197 (0.63).",
+   "assignee_role": "ap"
+  }
+ ],
+ "wall_s": 25.85
+}

@@ -1,0 +1,372 @@
+{
+ "case_id": "t2-093-5d-typo-po_transposed",
+ "split": "test_v2",
+ "gt": {
+  "case_id": "t2-093-5d-typo-po_transposed",
+  "split": "t2",
+  "scenario": "5d-typo-po_transposed",
+  "template": "gst_tax",
+  "template_seen": true,
+  "format": "born_digital",
+  "file": "t2-093-5d-typo-po_transposed.pdf",
+  "file_type": "pdf",
+  "currency": "INR",
+  "vendor_id": "W05",
+  "sender_email": "accounts@bhimaofficesuppliestra.in",
+  "defences": [
+   "D4"
+  ],
+  "defects": [
+   "5d"
+  ],
+  "hard_negative": false,
+  "expected": {
+   "decision": "APPROVED",
+   "doc_type": "invoice",
+   "rule_ids": [
+    "D4.6"
+   ],
+   "autofills": [],
+   "corrections": [
+    {
+     "field": "po_number",
+     "from": "PO-70179",
+     "to": "PO-70197"
+    }
+   ],
+   "vendor_request": [],
+   "children": [],
+   "payable": null
+  },
+  "fields": {
+   "document_type": "invoice",
+   "vendor_name": "Bhima Office Supplies Traders",
+   "vendor_tax_id": "09BFYCE1083L1ZL",
+   "invoice_number": "BOS1660",
+   "invoice_date": "2026-12-16",
+   "due_date": null,
+   "payment_terms": "Net 30",
+   "po_number": "PO-70179",
+   "currency": "INR",
+   "billing_period": null,
+   "line_items": [
+    {
+     "item_code": "BOS-STPL",
+     "description": "Stapler heavy duty 24/6",
+     "quantity": 50.0,
+     "unit_price": 402,
+     "amount": 20100.0
+    },
+    {
+     "item_code": "BOS-T26A",
+     "description": "Toner cartridge 26A compatible",
+     "quantity": 25.0,
+     "unit_price": 3538,
+     "amount": 88450.0
+    },
+    {
+     "item_code": "BOS-PNBL",
+     "description": "Ball pen blue (box of 50)",
+     "quantity": 120.0,
+     "unit_price": 403,
+     "amount": 48360.0
+    }
+   ],
+   "extra_charges": [],
+   "subtotal": 156910.0,
+   "tax_rate": 18.0,
+   "tax_amount": 28243.8,
+   "total": 185153.8,
+   "amount_in_words": "Rupees One Lakh Eighty-Five Thousand One Hundred Fifty-Three and Eighty Paise Only",
+   "prices_include_tax": false,
+   "bank": {
+    "account_holder": "Bhima Office Supplies Traders",
+    "account_number": "23538192120861",
+    "ifsc": "UTIB0297084",
+    "swift": "AXISINBB",
+    "bank_name": "Axis Bank"
+   }
+  },
+  "truth": {
+   "subtotal": 156910.0,
+   "tax_amount": 28243.8,
+   "total": 185153.8,
+   "vendor_id": "W05",
+   "po_id": "PO-70197",
+   "invoice_number": "BOS1660"
+  },
+  "preconditions": [],
+  "damage": {},
+  "note": "",
+  "extra": {},
+  "original": null
+ },
+ "ok": true,
+ "decision": "APPROVED",
+ "reason": "All checks passed: duplicates (D1), bank (D2), 3-way match (D3) and data quality (D4). Work completed automatically: D4.6, D4.7. Signals noted (not blocking): D2.6 amount z-score 5.3 vs vendor history.",
+ "kind": "STRAIGHT_THROUGH",
+ "rules": [
+  {
+   "rule_id": "D2.6",
+   "defence": "D2",
+   "name": "Behaviour",
+   "passed": false,
+   "severity": "signal",
+   "message": "amount z-score 5.3 vs vendor history.",
+   "evidence": {
+    "z_score": 5.3,
+    "history": 8,
+    "signals": [
+     "amount z-score 5.3 vs vendor history"
+    ],
+    "verified_change": false
+   },
+   "weight": 0.15,
+   "na": false
+  }
+ ],
+ "ext": {
+  "document_type": "invoice",
+  "vendor_name": "Bhima Office Supplies Traders",
+  "vendor_tax_id": "09BFYCE1083L1ZL",
+  "vendor_address": "80, MIDC Phase II, Kanpur 671713, Uttar Pradesh",
+  "invoice_number": "8051660",
+  "invoice_date": "2026-12-16",
+  "due_date": "2027-01-15",
+  "payment_terms": "Net 30",
+  "po_number": "PO-70179",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "BOS-STPL",
+    "description": "Stapler heavy duty 24/6",
+    "quantity": 50.0,
+    "unit_price": 402.0,
+    "amount": 20100.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "BOS-T26A",
+    "description": "Toner cartridge 26A compatible",
+    "quantity": 25.0,
+    "unit_price": 3538.0,
+    "amount": 88450.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "BOS-PNBL",
+    "description": "Ball pen blue (box of 50)",
+    "quantity": 120.0,
+    "unit_price": 403.0,
+    "amount": 48360.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 156910.0,
+  "tax_rate": 18.0,
+  "tax_amount": 28243.8,
+  "tax_breakdown": [
+   {
+    "rate": 18.0,
+    "taxable": 156910.0,
+    "tax": 28243.8
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 185153.8,
+  "amount_in_words": "Rupees One Lakh Eighty-Five Thousand One Hundred Fifty-Three and Eighty Paise Only",
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Bhima Office Supplies Traders",
+   "account_number": "23538192120861",
+   "ifsc": "UTIB0297084",
+   "swift": "AXISINBB",
+   "bank_name": "Axis Bank"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "ext_read": {
+  "document_type": "invoice",
+  "vendor_name": "Bhima Office Supplies Traders",
+  "vendor_tax_id": "09BFYCE1083L1ZL",
+  "vendor_address": "80, MIDC Phase II, Kanpur 671713, Uttar Pradesh",
+  "invoice_number": "BOS1660",
+  "invoice_date": "2026-12-16",
+  "due_date": null,
+  "payment_terms": "Net 30",
+  "po_number": "PO-70179",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "BOS-STPL",
+    "description": "Stapler heavy duty 24/6",
+    "quantity": 50.0,
+    "unit_price": 402.0,
+    "amount": 20100.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "BOS-T26A",
+    "description": "Toner cartridge 26A compatible",
+    "quantity": 25.0,
+    "unit_price": 3538.0,
+    "amount": 88450.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "BOS-PNBL",
+    "description": "Ball pen blue (box of 50)",
+    "quantity": 120.0,
+    "unit_price": 403.0,
+    "amount": 48360.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 156910.0,
+  "tax_rate": 18.0,
+  "tax_amount": 28243.8,
+  "tax_breakdown": [
+   {
+    "rate": 18.0,
+    "taxable": 156910.0,
+    "tax": 28243.8
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 185153.8,
+  "amount_in_words": "Rupees One Lakh Eighty-Five Thousand One Hundred Fifty-Three and Eighty Paise Only",
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Bhima Office Supplies Traders",
+   "account_number": "23538192120861",
+   "ifsc": "UTIB0297084",
+   "swift": "AXISINBB",
+   "bank_name": "Axis Bank"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "fills": [
+  {
+   "field": "due_date",
+   "value": "2027-01-15",
+   "source": "terms",
+   "how": "invoice date + 'Net 30'"
+  }
+ ],
+ "corrections": [
+  {
+   "field": "invoice_number",
+   "from": "BOS1660",
+   "to": "8051660",
+   "why": "OCR look-alike characters"
+  },
+  {
+   "field": "po_number",
+   "from": "PO-70179",
+   "to": "PO-70197",
+   "why": "typo; unique candidate, lines match"
+  }
+ ],
+ "missing": [],
+ "timings": {
+  "intake": 0.9,
+  "read": 17.3,
+  "extract": 8849.8,
+  "verify": 23.9,
+  "match": 33.1,
+  "D0": 1.0,
+  "D1": 6.2,
+  "D2": 2.3,
+  "D3": 0.9,
+  "D4": 0.9,
+  "decide": 0.7,
+  "resolve": 13.9,
+  "total": 8997.9,
+  "complete": 8997.9
+ },
+ "cost_usd": 0.0004059,
+ "cached": false,
+ "readers": {
+  "text": {
+   "ok": true,
+   "model": "gemini:gemini-3.1-flash-lite",
+   "ms": 2144,
+   "cached": false,
+   "error": null,
+   "tried": [
+    {
+     "model": "groq:openai/gpt-oss-120b",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: groq:openai/gpt-oss-120b rate-limited until 23:22"
+    },
+    {
+     "model": "gemini:gemini-3.5-flash-lite",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: gemini:gemini-3.5-flash-lite rate-limited until 01:32"
+    },
+    {
+     "model": "gemini:gemini-3.1-flash-lite",
+     "ok": true,
+     "ms": 2144,
+     "cached": false,
+     "error": null
+    }
+   ],
+   "engine": null
+  }
+ },
+ "quality": {
+  "kind": "text"
+ },
+ "vendor_id": "W05",
+ "po_id": "PO-70197",
+ "po_source": "corrected",
+ "internal_ref": null,
+ "payable": 185153.8,
+ "children": null,
+ "audit": [
+  {
+   "event": "intake",
+   "data": "{\"filename\": \"t2-093-5d-typo-po_transposed.pdf\", \"sha256\": \"b5b1fd68c147f1643dad5a97336f1f780ace83ba43af065377844a751abf54e5\", \"sender\": \"accounts@bhimaofficesuppliestra.in\", \"bytes\": 3292}"
+  },
+  {
+   "event": "decision",
+   "data": "{\"decision\": \"APPROVED\", \"reason\": \"All checks passed: duplicates (D1), bank (D2), 3-way match (D3) and data quality (D4). Work completed automatically: D4.6, D4.7. Signals noted (not blocking): D2.6 amount z-score 5.3 vs vendor history.\", \"failed\": [\"D2.6\"]}"
+  },
+  {
+   "event": "resolved",
+   "data": "{\"decision\": \"APPROVED\", \"payments\": [\"PAY-00001\"], \"notifications\": [], \"tasks\": []}"
+  }
+ ],
+ "notifications": [],
+ "tasks": [],
+ "wall_s": 9.0
+}

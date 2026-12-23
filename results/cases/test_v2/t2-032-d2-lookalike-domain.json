@@ -1,0 +1,381 @@
+{
+ "case_id": "t2-032-d2-lookalike-domain",
+ "split": "test_v2",
+ "gt": {
+  "case_id": "t2-032-d2-lookalike-domain",
+  "split": "t2",
+  "scenario": "d2-lookalike-domain",
+  "template": "corporate",
+  "template_seen": true,
+  "format": "png",
+  "file": "t2-032-d2-lookalike-domain.png",
+  "file_type": "png",
+  "currency": "INR",
+  "vendor_id": "W01",
+  "sender_email": "accounts@navkarstee1traders.in",
+  "defences": [
+   "D2"
+  ],
+  "defects": [],
+  "hard_negative": false,
+  "expected": {
+   "decision": "HOLD",
+   "doc_type": "invoice",
+   "rule_ids": [
+    "D2.4"
+   ],
+   "autofills": [],
+   "corrections": [],
+   "vendor_request": [],
+   "children": [],
+   "payable": null
+  },
+  "fields": {
+   "document_type": "invoice",
+   "vendor_name": "Navkar Steel Traders",
+   "vendor_tax_id": "29NLKCW3605D1ZB",
+   "invoice_number": "NST1774",
+   "invoice_date": "2026-12-17",
+   "due_date": null,
+   "payment_terms": "Net 30",
+   "po_number": "PO-70063",
+   "currency": "INR",
+   "billing_period": null,
+   "line_items": [
+    {
+     "item_code": "NST-CHN75",
+     "description": "MS channel 75x40 (per tonne)",
+     "quantity": 3.0,
+     "unit_price": 56613,
+     "amount": 169839.0
+    },
+    {
+     "item_code": "NST-TMT12",
+     "description": "TMT bar Fe500D 12 mm (per tonne)",
+     "quantity": 5.0,
+     "unit_price": 48911,
+     "amount": 244555.0
+    }
+   ],
+   "extra_charges": [],
+   "subtotal": 414394.0,
+   "tax_rate": 5.0,
+   "tax_amount": 20719.7,
+   "total": 435113.7,
+   "amount_in_words": "Rupees Four Lakh Thirty-Five Thousand One Hundred Thirteen and Seventy Paise Only",
+   "prices_include_tax": false,
+   "bank": {
+    "account_holder": "Navkar Steel Traders",
+    "account_number": "40876288801556",
+    "ifsc": "YESB0136703",
+    "swift": "YESBINBB",
+    "bank_name": "Yes Bank"
+   }
+  },
+  "truth": {
+   "subtotal": 414394.0,
+   "tax_amount": 20719.7,
+   "total": 435113.7,
+   "vendor_id": "W01",
+   "po_id": "PO-70063",
+   "invoice_number": "NST1774"
+  },
+  "preconditions": [],
+  "damage": {},
+  "note": "",
+  "extra": {},
+  "original": null
+ },
+ "ok": true,
+ "decision": "HOLD",
+ "reason": "Needs human review: D2.4 Look-alike sender domain navkarstee1traders.in vs registered navkarsteeltraders.in (edit distance 1).",
+ "kind": "HUMAN_REVIEW",
+ "rules": [
+  {
+   "rule_id": "D2.4",
+   "defence": "D2",
+   "name": "Sender domain",
+   "passed": false,
+   "severity": "hold",
+   "message": "Look-alike sender domain navkarstee1traders.in vs registered navkarsteeltraders.in (edit distance 1).",
+   "evidence": {
+    "sender": "navkarstee1traders.in",
+    "registered": "navkarsteeltraders.in",
+    "distance": 1,
+    "homoglyph": true
+   },
+   "weight": 0.6,
+   "na": false
+  }
+ ],
+ "ext": {
+  "document_type": "invoice",
+  "vendor_name": "Navkar Steel Traders",
+  "vendor_tax_id": "29NLKCW3605D1ZB",
+  "vendor_address": "131, GIDC Estate, Hubballi 727212, Karnataka",
+  "invoice_number": "NST1774",
+  "invoice_date": "2026-12-17",
+  "due_date": "2027-01-16",
+  "payment_terms": "Net 30",
+  "po_number": "PO-70063",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "NST-CHN75",
+    "description": "MS channel 75x40 (per tonne)",
+    "quantity": 3.0,
+    "unit_price": 56613.0,
+    "amount": 169839.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "NST-TMT12",
+    "description": "TMT barl Fe500D 12 mm (per tonne)",
+    "quantity": 5.0,
+    "unit_price": 48911.0,
+    "amount": 244555.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 414394.0,
+  "tax_rate": 5.0,
+  "tax_amount": 20719.7,
+  "tax_breakdown": [
+   {
+    "rate": 2.5,
+    "taxable": null,
+    "tax": 10359.85
+   },
+   {
+    "rate": 2.5,
+    "taxable": null,
+    "tax": 10359.85
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 435113.7,
+  "amount_in_words": "Rupees Four Lakh Thirty-Five Thousand One Hundred Thirteen and Seventy Paise Only",
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Navkar Steel Traders",
+   "account_number": "40876288801556",
+   "ifsc": "YESB0136703",
+   "swift": "YESBINBB",
+   "bank_name": "Yes Bank"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "ext_read": {
+  "document_type": "invoice",
+  "vendor_name": "Navkar Steel Traders",
+  "vendor_tax_id": "29NLKCW3605D1ZB",
+  "vendor_address": "131, GIDC Estate, Hubballi 727212, Karnataka",
+  "invoice_number": "NST1774",
+  "invoice_date": "2026-12-17",
+  "due_date": null,
+  "payment_terms": "Net 30",
+  "po_number": "PO-70063",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "NST-CHN75",
+    "description": "MS channel 75x40 (per tonne)",
+    "quantity": 3.0,
+    "unit_price": 56613.0,
+    "amount": 169839.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "NST-TMT12",
+    "description": "TMT barl Fe500D 12 mm (per tonne)",
+    "quantity": 5.0,
+    "unit_price": 48911.0,
+    "amount": 244555.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 414394.0,
+  "tax_rate": 5.0,
+  "tax_amount": 20719.7,
+  "tax_breakdown": [
+   {
+    "rate": 2.5,
+    "taxable": null,
+    "tax": 10359.85
+   },
+   {
+    "rate": 2.5,
+    "taxable": null,
+    "tax": 10359.85
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 435113.7,
+  "amount_in_words": "Rupees Four Lakh Thirty-Five Thousand One Hundred Thirteen and Seventy Paise Only",
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Navkar Steel Traders",
+   "account_number": "40876288801556",
+   "ifsc": "YESB0136703",
+   "swift": "YESBINBB",
+   "bank_name": "Yes Bank"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "fills": [
+  {
+   "field": "due_date",
+   "value": "2027-01-16",
+   "source": "terms",
+   "how": "invoice date + 'Net 30'"
+  }
+ ],
+ "corrections": [],
+ "missing": [],
+ "timings": {
+  "intake": 0.8,
+  "read": 6545.1,
+  "extract": 90809.1,
+  "verify": 14.4,
+  "match": 13.3,
+  "D0": 1.0,
+  "D1": 6.4,
+  "D2": 2.2,
+  "D3": 1.0,
+  "D4": 0.9,
+  "decide": 0.8,
+  "resolve": 7.1,
+  "total": 97459.7,
+  "complete": 97459.7
+ },
+ "cost_usd": 0.0025146699999999997,
+ "cached": false,
+ "readers": {
+  "ocr": {
+   "ok": true,
+   "model": "gemini:gemini-3.5-flash-lite",
+   "ms": 6459,
+   "cached": false,
+   "error": null,
+   "tried": [
+    {
+     "model": "groq:openai/gpt-oss-120b",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: groq:openai/gpt-oss-120b rate-limited until 23:22"
+    },
+    {
+     "model": "gemini:gemini-3.5-flash-lite",
+     "ok": true,
+     "ms": 6459,
+     "cached": false,
+     "error": null
+    }
+   ],
+   "engine": "doctr"
+  },
+  "vision": {
+   "ok": true,
+   "model": "groq:qwen/qwen3.8-27b",
+   "ms": 4317,
+   "cached": false,
+   "error": null,
+   "tried": [
+    {
+     "model": "gemini:gemini-3.5-flash",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: gemini:gemini-3.5-flash rate-limited until 23:23"
+    },
+    {
+     "model": "gemini:gemini-3.5-flash-lite",
+     "ok": false,
+     "ms": 3524,
+     "cached": false,
+     "error": "InstructorRetryException: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}"
+    },
+    {
+     "model": "gemini:gemini-3.1-flash-lite",
+     "ok": false,
+     "ms": 25369,
+     "cached": false,
+     "error": "InstructorRetryException: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}"
+    },
+    {
+     "model": "groq:qwen/qwen3.8-27b",
+     "ok": true,
+     "ms": 4317,
+     "cached": false,
+     "error": null
+    }
+   ],
+   "engine": null
+  }
+ },
+ "quality": {
+  "kind": "scan",
+  "rotation": 0,
+  "skew": 0.4,
+  "perspective": false,
+  "blur": 636.7,
+  "usable": true,
+  "pages": 1,
+  "ocr_engine": "doctr",
+  "ocr_conf": 0.992
+ },
+ "vendor_id": "W01",
+ "po_id": "PO-70063",
+ "po_source": "invoice",
+ "internal_ref": null,
+ "payable": 435113.7,
+ "children": null,
+ "audit": [
+  {
+   "event": "intake",
+   "data": "{\"filename\": \"t2-032-d2-lookalike-domain.png\", \"sha256\": \"71a61d761f6d9a3191fe1d66c68b9bcc99b94fae5665b6e2f7e25ded26d0a434\", \"sender\": \"accounts@navkarstee1traders.in\", \"bytes\": 5449023}"
+  },
+  {
+   "event": "decision",
+   "data": "{\"decision\": \"HOLD\", \"reason\": \"Needs human review: D2.4 Look-alike sender domain navkarstee1traders.in vs registered navkarsteeltraders.in (edit distance 1).\", \"failed\": [\"D2.4\"]}"
+  },
+  {
+   "event": "resolved",
+   "data": "{\"decision\": \"HOLD\", \"payments\": [], \"notifications\": [], \"tasks\": [\"T-00001\"]}"
+  }
+ ],
+ "notifications": [],
+ "tasks": [
+  {
+   "type": "scan_review",
+   "title": "Review NST1774: Needs human review: D2.4 Look-alike sender domain navkarstee1traders.in vs registered navkarsteeltraders.in (edit distance 1).",
+   "assignee_role": "ap"
+  }
+ ],
+ "wall_s": 97.46
+}

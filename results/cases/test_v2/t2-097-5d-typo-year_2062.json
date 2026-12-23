@@ -1,0 +1,324 @@
+{
+ "case_id": "t2-097-5d-typo-year_2062",
+ "split": "test_v2",
+ "gt": {
+  "case_id": "t2-097-5d-typo-year_2062",
+  "split": "t2",
+  "scenario": "5d-typo-year_2062",
+  "template": "us_sales_tax",
+  "template_seen": true,
+  "format": "born_digital",
+  "file": "t2-097-5d-typo-year_2062.pdf",
+  "file_type": "pdf",
+  "currency": "USD",
+  "vendor_id": "WX3",
+  "sender_email": "accounts@cedarridgeanalyticsinc.com",
+  "defences": [
+   "D4"
+  ],
+  "defects": [
+   "5d"
+  ],
+  "hard_negative": false,
+  "expected": {
+   "decision": "APPROVED",
+   "doc_type": "invoice",
+   "rule_ids": [
+    "D4.6"
+   ],
+   "autofills": [],
+   "corrections": [
+    {
+     "field": "invoice_date",
+     "from": "2062-12-18",
+     "to": "2026-12-18"
+    }
+   ],
+   "vendor_request": [],
+   "children": [],
+   "payable": null
+  },
+  "fields": {
+   "document_type": "invoice",
+   "vendor_name": "Cedar Ridge Analytics Inc.",
+   "vendor_tax_id": "30-3837783",
+   "invoice_number": "CR/26-27/1322",
+   "invoice_date": "2062-12-18",
+   "due_date": null,
+   "payment_terms": "Net 30",
+   "po_number": "PO-70207",
+   "currency": "USD",
+   "billing_period": null,
+   "line_items": [
+    {
+     "item_code": "CR-CONH",
+     "description": "Data consulting (per hour)",
+     "quantity": 2.0,
+     "unit_price": 216.69,
+     "amount": 433.38
+    },
+    {
+     "item_code": "CR-DSHM",
+     "description": "Analytics dashboard subscription - monthly",
+     "quantity": 2.0,
+     "unit_price": 4506.49,
+     "amount": 9012.98
+    }
+   ],
+   "extra_charges": [],
+   "subtotal": 9446.36,
+   "tax_rate": 8.25,
+   "tax_amount": 779.32,
+   "total": 10225.68,
+   "amount_in_words": null,
+   "prices_include_tax": false,
+   "bank": {
+    "account_holder": "Cedar Ridge Analytics Inc.",
+    "account_number": "196407672554",
+    "ifsc": null,
+    "swift": "WFBIUS6SXXX",
+    "bank_name": "Wells Fargo Bank"
+   }
+  },
+  "truth": {
+   "subtotal": 9446.36,
+   "tax_amount": 779.32,
+   "total": 10225.68,
+   "vendor_id": "WX3",
+   "po_id": "PO-70207",
+   "invoice_number": "CR/26-27/1322"
+  },
+  "preconditions": [],
+  "damage": {},
+  "note": "",
+  "extra": {},
+  "original": null
+ },
+ "ok": true,
+ "decision": "APPROVED",
+ "reason": "All checks passed: duplicates (D1), bank (D2), 3-way match (D3) and data quality (D4). Work completed automatically: D4.6.",
+ "kind": "STRAIGHT_THROUGH",
+ "rules": [],
+ "ext": {
+  "document_type": "invoice",
+  "vendor_name": "Cedar Ridge Analytics Inc.",
+  "vendor_tax_id": "30-3837783",
+  "vendor_address": "124 Rue de la Gare, San Antonio, TX",
+  "invoice_number": "CR/26-27/1322",
+  "invoice_date": "2026-12-18",
+  "due_date": "2027-01-17",
+  "payment_terms": "Net 30",
+  "po_number": "PO-70207",
+  "currency": "USD",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "CR-CONH",
+    "description": "Data consulting (per hour)",
+    "quantity": 2.0,
+    "unit_price": 216.69,
+    "amount": 433.38,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "CR-DSHM",
+    "description": "Analytics dashboard subscription - monthly",
+    "quantity": 2.0,
+    "unit_price": 4506.49,
+    "amount": 9012.98,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 9446.36,
+  "tax_rate": 8.25,
+  "tax_amount": 779.32,
+  "tax_breakdown": [
+   {
+    "rate": 8.25,
+    "taxable": null,
+    "tax": 779.32
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 10225.68,
+  "amount_in_words": null,
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Cedar Ridge Analytics Inc.",
+   "account_number": "196407672554",
+   "ifsc": null,
+   "swift": "WFBIUS6SXXX",
+   "bank_name": "Wells Fargo Bank"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "ext_read": {
+  "document_type": "invoice",
+  "vendor_name": "Cedar Ridge Analytics Inc.",
+  "vendor_tax_id": "30-3837783",
+  "vendor_address": "124 Rue de la Gare, San Antonio, TX",
+  "invoice_number": "CR/26-27/1322",
+  "invoice_date": "2062-12-18",
+  "due_date": null,
+  "payment_terms": "Net 30",
+  "po_number": "PO-70207",
+  "currency": "USD",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "CR-CONH",
+    "description": "Data consulting (per hour)",
+    "quantity": 2.0,
+    "unit_price": 216.69,
+    "amount": 433.38,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "CR-DSHM",
+    "description": "Analytics dashboard subscription - monthly",
+    "quantity": 2.0,
+    "unit_price": 4506.49,
+    "amount": 9012.98,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 9446.36,
+  "tax_rate": 8.25,
+  "tax_amount": 779.32,
+  "tax_breakdown": [
+   {
+    "rate": 8.25,
+    "taxable": null,
+    "tax": 779.32
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 10225.68,
+  "amount_in_words": null,
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Cedar Ridge Analytics Inc.",
+   "account_number": "196407672554",
+   "ifsc": null,
+   "swift": "WFBIUS6SXXX",
+   "bank_name": "Wells Fargo Bank"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "fills": [
+  {
+   "field": "due_date",
+   "value": "2027-01-17",
+   "source": "terms",
+   "how": "invoice date + 'Net 30'"
+  }
+ ],
+ "corrections": [
+  {
+   "field": "invoice_date",
+   "from": "2062-12-18",
+   "to": "2026-12-18",
+   "why": "year typo; unique date in PO window"
+  }
+ ],
+ "missing": [],
+ "timings": {
+  "intake": 0.8,
+  "read": 29.6,
+  "extract": 19049.9,
+  "verify": 25.5,
+  "match": 8.5,
+  "D0": 1.2,
+  "D1": 6.9,
+  "D2": 2.6,
+  "D3": 1.2,
+  "D4": 1.2,
+  "decide": 0.9,
+  "resolve": 12.1,
+  "total": 19195.8,
+  "complete": 19195.8
+ },
+ "cost_usd": 0.00034510000000000004,
+ "cached": false,
+ "readers": {
+  "text": {
+   "ok": true,
+   "model": "gemini:gemini-3.1-flash-lite",
+   "ms": 2478,
+   "cached": false,
+   "error": null,
+   "tried": [
+    {
+     "model": "groq:openai/gpt-oss-120b",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: groq:openai/gpt-oss-120b rate-limited until 23:22"
+    },
+    {
+     "model": "gemini:gemini-3.5-flash-lite",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: gemini:gemini-3.5-flash-lite rate-limited until 01:32"
+    },
+    {
+     "model": "gemini:gemini-3.1-flash-lite",
+     "ok": true,
+     "ms": 2478,
+     "cached": false,
+     "error": null
+    }
+   ],
+   "engine": null
+  }
+ },
+ "quality": {
+  "kind": "text"
+ },
+ "vendor_id": "WX3",
+ "po_id": "PO-70207",
+ "po_source": "invoice",
+ "internal_ref": null,
+ "payable": 10225.68,
+ "children": null,
+ "audit": [
+  {
+   "event": "intake",
+   "data": "{\"filename\": \"t2-097-5d-typo-year_2062.pdf\", \"sha256\": \"03e1449d7dbc84819a86783c2e35c9663ecff703ea804e331d1c58caa5c517e9\", \"sender\": \"accounts@cedarridgeanalyticsinc.com\", \"bytes\": 2902}"
+  },
+  {
+   "event": "decision",
+   "data": "{\"decision\": \"APPROVED\", \"reason\": \"All checks passed: duplicates (D1), bank (D2), 3-way match (D3) and data quality (D4). Work completed automatically: D4.6.\", \"failed\": []}"
+  },
+  {
+   "event": "resolved",
+   "data": "{\"decision\": \"APPROVED\", \"payments\": [\"PAY-00001\"], \"notifications\": [], \"tasks\": []}"
+  }
+ ],
+ "notifications": [],
+ "tasks": [],
+ "wall_s": 19.2
+}
