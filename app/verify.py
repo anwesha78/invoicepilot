@@ -320,5 +320,19 @@ def prove_amounts(ext: dict, prov: dict, checks: list[dict]) -> list[str]:
                 mark("tax_amount", "not found on the page; equals the tax the arithmetic checks expect from the subtotal")
             if tot is not None and not seen("total") and sub_ok and (tax is None or seen("tax_amount")) and (loc("subtotal") or lines_loc):
                 mark("total", "not legible on the page; equals subtotal + tax, with the subtotal (or every line amount) printed")
+    # subtotal-sum proof (dev-051: OCR missed some line amounts and the unit prices on a mildly blurred page). Line amounts not found on
+    # the page count as proven only if (a) each equals its reader's quantity x unit price exactly, (b) together with the located line
+    # amounts (and charges) they sum exactly to a subtotal that IS printed and located, and (c) the total is printed and located, or
+    # equals the located subtotal + tax. The billed amounts stay anchored to printed figures, so a crop that removes the subtotal holds.
+    missing = [i for i, ln in enumerate(lines) if ln.get("amount") is not None and not seen(f"line_items.{i}.amount")]
+    if missing and sub is not None and loc("subtotal") and tot is not None and seen("total"):
+        each = all(lines[i].get("quantity") is not None and lines[i].get("unit_price") is not None
+                   and abs(money(lines[i]["quantity"] * lines[i]["unit_price"]) - lines[i]["amount"]) <= 0.011 for i in missing)
+        charges = sum(c.get("amount") or 0 for c in ext.get("extra_charges") or [])
+        total_sum = money(sum(ln["amount"] for ln in lines if ln.get("amount") is not None) + charges)
+        if each and abs(total_sum - sub) <= 0.011:
+            for i in missing:
+                mark(f"line_items.{i}.amount", "not found on the page; equals quantity x unit price, and with the other lines sums exactly "
+                                               "to the printed subtotal")
     paths = amt_paths + [k for k, v in (("subtotal", sub), ("tax_amount", tax), ("total", tot)) if v is not None]
     return [p for p in paths if not seen(p)]

@@ -81,3 +81,28 @@ def test_blurred_total_with_printed_subtotal_and_tax_is_proven():
 def test_unproven_amount_holds_under_d4_3(db):
     rs, dec, _ = run(db, ext_ok(), unproven_amounts=["total"])
     assert rs["D4.3"].severity == "hold" and not rs["D4.3"].passed and dec["decision"] == "HOLD"
+
+
+# ---------------------------------------------------------------- dev-051: subtotal-sum proof for line amounts OCR missed
+def _dev051_like():
+    e = ext_ok()
+    located = {"subtotal", "total", "tax_amount", "line_items.0.amount", "line_items.0.quantity", "line_items.1.quantity"}
+    return e, _prov(located, e)                     # line 2 amount and both unit prices not found on a blurred page
+
+
+def test_missing_line_amounts_summing_to_printed_subtotal_are_proven():
+    e, prov = _dev051_like()
+    assert prove_amounts(e, prov, arithmetic(e)) == [] and "printed subtotal" in prov["line_items.1.amount"]["proof"]
+
+
+def test_crop_that_removes_the_subtotal_still_holds():
+    e, prov = _dev051_like()
+    for k in ("subtotal", "total", "tax_amount", "line_items.0.amount"):
+        prov[k]["grounded"] = False                 # amounts column cropped: nothing anchors the lines
+    assert "line_items.1.amount" in prove_amounts(e, prov, arithmetic(e))
+
+
+def test_line_amounts_not_summing_to_printed_subtotal_still_hold():
+    e, prov = _dev051_like()
+    e["line_items"][1].update(quantity=11, amount=11000.0)          # qty x price holds per line, but the sum misses the printed subtotal
+    assert "line_items.1.amount" in prove_amounts(e, prov, arithmetic(e))
