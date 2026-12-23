@@ -11,8 +11,21 @@ from __future__ import annotations
 from .rules.base import SEVERITY_RANK, RuleResult
 
 
+# Reading failures that make a NOT_INVOICE verdict untrustworthy: image quality failed, no reader succeeded, readers disagree.
+UNRELIABLE_READ = ("D4.1", "D4.2", "D4.4")
+
+
 def decide(results: list[RuleResult], d1: dict, d2: dict, d3: dict, ext: dict) -> dict:
     failed = [r for r in results if not r.passed]
+    # NOT_INVOICE rejects only a page that was read reliably. If the image failed the quality check or the readers could not agree, the
+    # "not an invoice" verdict may itself be a misreading (dev-050: a heavily blurred invoice classified as "other"): a person checks.
+    bad_read = [r.rule_id for r in failed if r.rule_id in UNRELIABLE_READ and r.severity == "hold"]
+    for r in failed:
+        if r.rule_id == "D0.2" and r.severity == "reject" and bad_read:
+            r.severity = "hold"
+            r.message = (f"Classified as not an invoice, but the page could not be read reliably ({', '.join(bad_read)}); "
+                         f"a person checks whether it is an invoice.")
+            r.evidence = dict(r.evidence or {}, unreliable_read=bad_read)
 
     def ids(sev):
         return [r for r in failed if r.severity == sev]

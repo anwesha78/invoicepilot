@@ -171,3 +171,16 @@ def test_masked_accounts_reveal_the_differing_digits():
     assert a != b and a.endswith("9214") and b.endswith("9214") and (a, b) == ("xx8x7xxxxx9214", "xx6x1xxxxx9214")
     txt = rule_text(dict(rule_id="D2.1", evidence=dict(invoice=a, master=b), message=""), "INR")
     assert a in txt and b in txt and "same last four" in txt
+
+
+# ---------------------------------------------------------------- dev-050: NOT_INVOICE on an unreadable page -> HOLD, not REJECT
+def test_not_invoice_on_unreadable_page_holds_instead_of_rejecting(db):
+    q = dict(kind="scan", usable=False, blur=2.0, rotation=0, skew=0.0, perspective=False)
+    rs, dec, _ = run(db, ext_ok(document_type="other"), quality=q, readers=dict(ocr=dict(ok=True), vision=dict(ok=True)))
+    assert rs["D0.2"].severity == "hold" and dec["decision"] == "HOLD"
+    assert "could not be read reliably" in rs["D0.2"].message
+
+
+def test_not_invoice_on_readable_page_still_rejects(db):
+    rs, dec, _ = run(db, ext_ok(document_type="quotation"))
+    assert rs["D0.2"].severity == "reject" and dec["decision"] == "REJECTED"

@@ -84,6 +84,8 @@ def rule_text(r: dict, cur: str, dup_of: str | None = None) -> str:
     rid, ev, msg = r.get("rule_id", ""), r.get("evidence") or {}, r.get("message") or ""
     M = lambda v: money(v, cur)  # noqa: E731
     try:
+        if rid == "D0.2" and r.get("severity") == "hold":
+            return "The page couldn't be read reliably, so whether it is an invoice at all needs a person to check."
         if rid == "D0.2":
             m = re.search(r"\(([^)]+)\)", msg)
             return _sentence(f"The document is a {m.group(1)}, not an invoice, so there is nothing to pay") if m else _clean(msg, cur)
