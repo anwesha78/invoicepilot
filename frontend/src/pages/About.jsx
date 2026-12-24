@@ -24,7 +24,8 @@ const SOURCES = [
 
 const LIMITS = [
   'The evaluation data is synthetic. Real supplier invoices are messier; FATURA is the external check for reading, but decisions are measured only on synthetic cases with known ground truth.',
-  'The frozen test shows 4 false approvals out of 108 should-not-pay cases. Each is listed in the error analysis on the Metrics page; none was tuned away.',
+  'Zero false approvals on the final test (v3) is a measurement on 58 should-not-pay synthetic invoices, not a guarantee: the 95% Wilson upper bound is 6.2%. Test v1 (4 of 108) and test v2 (2 of 54) each had a 3.7% false-approval rate; every one is in the error analysis on the Metrics page.',
+  'Text PDFs take about 10 s at the median on free-tier models (p50 on test v3), against a 5 s target. Phone photos and 150 dpi scans are held for review more often than clean files.',
   'Free-tier models mean rate limits and fallbacks: a case may be read by a different model than the primary. The report shows the model mix.',
   'The e-invoice QR check uses a synthetic signing key; production would use the GSTN public key.',
   'Demo runs on this site replay recorded model answers so they work without API keys; their timings are labelled as replays, and live latency comes from the evaluation.',

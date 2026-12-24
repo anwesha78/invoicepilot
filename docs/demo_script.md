@@ -13,7 +13,7 @@ the allow-list guard. All emails also appear on the **Tasks / Outbox** page.
 
 | # | Button / file | Input | Expected decision | What to point at |
 |---|---|---|---|---|
-| 1 | Happy path: `demo-001-happy-plain` | born-digital PDF, INR | **APPROVED** (straight-through) | All 28 rules green. Payment-ready record: master account, pay date from terms, early-payment discount if any. GL entry, PO balance, export CSV/JSON. The AP digest picks it up. |
+| 1 | Happy path: `demo-001-happy-plain` | born-digital PDF, INR | **APPROVED** (straight-through) | No rule blocks it (38 rules: 7 intake checks + 31 across D1–D4). Payment-ready record: master account, pay date from terms, early-payment discount if any. GL entry, PO balance, export CSV/JSON. The AP digest picks it up. |
 | 2 | Happy path, scan: `demo-002-happy-multipage50` | 300 dpi scan, 3 pages, 50+ lines | **APPROVED** | Two readers (OCR + vision) agree. Click any field to jump to its box on the page. |
 | 3 | Duplicate re-scan: `demo-003-d1-rescan` | scan of an already-paid e-invoice | **REJECTED** (D1.2, D1.3) | Duplicate score with the original's paid date and UTR. Vendor gets an "already paid" reply; AP gets a side-by-side. |
 | 4 | Duplicate renumbered: `demo-004-d1-renumber-new` | same goods/PO/total, new number | **REJECTED** (D1.4) | The content fingerprint catches it even though the invoice number differs. |

@@ -1,13 +1,13 @@
-# Interview notes: 20 questions I expect, with my answers
+# Interview notes: 22 questions I expect, with my answers
 
 **1. In one sentence, what does InvoicePilot do?**
-It turns an invoice file (PDF, scan or phone photo) into one of four decisions: APPROVED, PARTIAL, HOLD (human review or fraud freeze) or REJECTED. Every decision gives a reason that cites rule IDs. For approved and partial invoices it also does the follow-on work: the payment-ready record, GL entry, PO update, watches, emails and tasks.
+It turns an invoice file (PDF, scan or phone photo) into one of four decisions: APPROVED, PARTIAL, HOLD (human review or fraud freeze) or REJECTED. Every decision gives a reason that cites rule IDs: 38 rules in all, 7 intake checks (D0) and then 7, 7, 8 and 9 across the four defences D1–D4. For approved and partial invoices it also does the follow-on work: the payment-ready record, GL entry, PO update, watches, emails and tasks.
 
 **2. Where is the AI, and why doesn't it decide?**
 The LLMs only *read*: they turn text or pixels into a strict Pydantic object with per-field confidence. Arithmetic, grounding (is the value actually printed on the page?), agreement between two readers, and master-data checks then *verify* the reading. Deterministic rules *decide*. That keeps the decision auditable and reproducible, and stops a prompt injection printed on the invoice from changing the outcome (rule D0.4 flags the injection; the decision is unchanged).
 
 **3. Why "asymmetric risk"?**
-Paying a fraudster or paying twice costs the whole amount. Sending an invoice to review costs a few minutes. So uncertainty can only move an invoice *away* from APPROVED. If readers disagree, a value is ungrounded, the PO is ambiguous or the bank details differ, the invoice goes to HOLD. The headline target is zero false approvals, and I report a rule-of-three upper bound, because zero observed doesn't prove zero.
+Paying a fraudster or paying twice costs the whole amount. Sending an invoice to review costs a few minutes. So uncertainty can only move an invoice *away* from APPROVED. If readers disagree, a value is ungrounded, the PO is ambiguous or the bank details differ, the invoice goes to HOLD. The headline target is zero false approvals. On the final, pre-registered test v3 I measured 0 of 58, and I always quote the 95% Wilson upper bound with it (6.2%), because zero observed doesn't prove zero. The earlier test sets v1 and v2 each had 3.7%.
 
 **4. How do you catch duplicates that aren't byte-identical?**
 Seven layers, combined as score = 1 - Π(1 - wᵢ):
@@ -58,7 +58,7 @@ Anything still uncertain goes to HOLD.
 **10. "Complete the work wherever safe" sounds risky. Where's the line?**
 Fills come only from trusted internal data: vendor master, PO, payment terms, arithmetic. Each fill is labelled with its source. Auto-corrections need exactly one candidate that matches exactly. Some examples:
 - A PO typo is corrected only if one PO of *this vendor* fits every line.
-- A GSTIN look-alike is repaired only if exactly one variant has a valid check character *and* is in the vendor master. A deliberately invalid GSTIN therefore stays invalid and is held.
+- A GSTIN look-alike is repaired only if exactly one variant has a valid check character *and* is in the vendor master. Since test v2 there is one more condition: if the GSTIN fails its checksum *as read*, the repair may not touch the check character unless both readers read the corrected value. Otherwise an OCR misread of the check character could "repair" a genuinely invalid GSTIN into the master value, which is exactly what happened in v2 (t2-100). An invalid GSTIN is never paid.
 
 Auto-correction precision is a headline metric with a target of 100%.
 
@@ -73,12 +73,12 @@ Real AP data with fraud, duplicates and GRNs isn't public. The decisions also de
 
 To keep it honest:
 - Three templates are held out for test only, and test vendors and amounts never appear in dev.
-- The test set was frozen with a SHA-256 manifest before tuning, and a pytest fails if it changes.
+- Each test set (v1, v2, v3) was frozen with its own SHA-256 manifest before the code it measures existed, and a pytest fails if one changes.
 - Seen and unseen templates are reported separately.
 - FATURA (real-looking layouts, CC BY 4.0) is used for field accuracy only.
 
 **13. What did tuning on dev actually change?**
-Dev went from 74% to 96.5% decision accuracy, with zero false approvals throughout. The fixes were general:
+I don't quote dev numbers as results, because dev is what I tuned on. The fixes were general:
 - an OCR engine that keeps word spaces (docTR rather than RapidOCR)
 - a blank-page detector that no longer erased faint text
 - arithmetic for discounts and tax-inclusive prices
@@ -94,7 +94,7 @@ On dev, an APPROVED case was held because a hard-negative scenario had changed t
 
 **15. What are the metrics and how are they computed?**
 Only `make eval` computes them, from per-case result files. They cover:
-- field accuracy, decision accuracy, false approvals (rule-of-three bound), auto-correction precision, missing-field recovery, straight-through rate
+- field accuracy, decision accuracy, false approvals (95% Wilson interval), auto-correction precision, missing-field recovery, straight-through rate
 - p50/p95 latency for text vs scan, and cost
 - per-defence P/R/F1 with the hard-negative pass rate
 - results per defect type, per format and currency, and seen vs unseen templates
@@ -109,7 +109,8 @@ Born-digital PDFs skip OCR and go through one text-LLM call. Scans run OCR and a
 **17. What breaks it today?**
 - Free-tier rate limits. Groq gpt-oss-120b allows about 200K tokens/day, so eval has to be spread across providers and days.
 - Heavily blurred QR codes can't be decoded, so the IRN is recomputed and compared instead.
-- Handwritten corrections over totals.
+- Phone photos and 150 dpi scans: leading digits get lost under stains or at low resolution, so these are held more often (all 6 test-v3 errors are of this kind or a reader disagreement).
+- Text-PDF latency: about 10 s at the median on free tiers, against a 5 s target.
 - Vendor-master quality: duplicate vendor records are flagged as a signal, not cleaned up.
 - No real bank-account validation API (penny drop) and no real ERP connection.
 
@@ -128,3 +129,31 @@ SSE streams each stage as it finishes, so a reviewer sees *where* time goes and 
 
 **20. What would you measure first with real customers?**
 The false-approval rate on audited samples, the straight-through rate per vendor, reviewer minutes per held invoice, and how often reviewers overturn a HOLD. A high overturn rate means a rule is too strict and costs time. A rising straight-through rate with zero false approvals is the success curve.
+
+**21. Walk me through v1 → v2 → v3. Isn't fixing things after a test run just tuning on test?**
+It would be, if I re-scored the same set. I never did. Each set was frozen before the code it measures existed, run once, and kept as it came out.
+
+- **Test v1** (254 cases): 94.1% decisions, **4 false approvals of 108 (3.7%; Wilson 1.5–9.1%)**. The four were defect types dev never contained: a handwritten correction of the total, a stain over the invoice number, a tax rate stated as 2.5% + 2.5% but charged at 6%, and a PO typo with a second matching PO. I added those types to dev (with pass-cases) and fixed them there: D4.8 unexplained amount on the page, D4.9 mark over a field nothing independent confirms, per-row tax arithmetic plus D3.8 payable = printed total, and PO correction unique by content. v1 cannot measure its own fixes honestly, so I generated a fresh set.
+- **Test v2** (126 cases, new seed and vendors): 93.7% decisions, **2 false approvals of 54 (3.7%; Wilson 1.0–12.5%)**. All 8 v2 cases of the v1 failure types were right. The two new ones:
+  - an invalid GSTIN whose bad check character OCR read as `O`, which the look-alike repair turned into the valid master value;
+  - a crop that cut off the amounts, where both readers agreed on values that were not on the page.
+
+  Fixes, again on dev: a tax ID that fails its checksum as read may not be "repaired" at the check character unless both readers read the corrected value; and reader agreement alone is no longer grounding, so a critical amount must be on the page or proven by arithmetic from values that are.
+- **Test v3** (134 cases): I **pre-registered it as final before generating it**: no fixes after it, results reported as-is. Result: 95.5% decisions (128/134), **0 false approvals of 58 (Wilson upper bound 6.2%)**, 93.8% of should-pay invoices approved. All 3 invalid GSTINs and all 3 amount-cutting crops were held; their pass-cases were approved.
+
+Honest caveats:
+- 28 v3 cases were deferred for free-tier quota and finished later in the same single run with `--skip-done`, which re-runs only deferred cases; no decided case was re-scored. Those 28 were mostly read by Groq gpt-oss-120b, whose quota had reset by then.
+- 0 of 58 is not proof of zero.
+
+**22. What did v3 get wrong?**
+Six cases, all held when they should not have been. None was a payment that should not have happened, and none was fixed, as pre-registered.
+
+1. **t3-047** (150 dpi scan, billed beyond the PO's cumulative limit): should have been part-paid. The reader dropped leading digits (12,732.00 read as 732.00), so the arithmetic check called it a vendor error and held everything.
+2. **t3-061** (phone photo): one unit price could not be located on the page, so it was unproven (D4.3).
+3. **t3-062** (150 dpi scan): the account number was misread (66… for 88…), so D2.1 froze it. That is the safe failure.
+4. **t3-078** (missing PO number): the PO was found, but the two readers disagreed on the invoice date (D4.4).
+5. **t3-082** (stain over the total): the tax was read as 7,595.80 instead of 27,595.80 under the stain, so arithmetic flagged it (D3.7).
+6. **t3-111** (a purchase order sent as an invoice): it should have been rejected. It was classified as not an invoice, but the page read was unreliable, so a person checks it rather than an automatic rejection.
+
+The pattern is reading quality on hard images, not the rules. The next step would be a better reader for low-resolution and stained scans, measured on a fresh set.
+

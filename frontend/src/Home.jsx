@@ -23,7 +23,15 @@ export default function Home() {
 }
 
 // ------------------------------------------------------------------ hero
+// the measured false-approval result on the final, pre-registered test set (served from results/metrics.json, never typed)
+function faTile(m) {
+  const fa = m?.splits?.[m?.final]?.table1?.false_approvals
+  if (!fa || fa.value !== 0 || !fa.wilson95) return ['Target', '0 false approvals', null]
+  return ['Measured on the final test (v3)', '0 false approvals', `0 of ${fa.n_negatives} should-not-pay invoices · 95% upper bound ${pct(fa.wilson95[1])} (Wilson)`]
+}
+
 function Hero() {
+  const m = useApi('/api/metrics')
   const [sheet, setSheet] = useState(null)
   const [want3d, setWant3d] = useState(false)
   const [ready3d, setReady3d] = useState(false)
@@ -58,9 +66,10 @@ function Hero() {
           <a href="#/metrics" className="btn btn-ghost"><BarChart3 size={16} strokeWidth={1.5} aria-hidden /> See the metrics</a>
         </div>
         <dl className="mt-12 grid max-w-[34rem] grid-cols-1 border-t border-ink sm:grid-cols-3 sm:pt-4">
-          {[['Target', '0 false approvals'], ['Every value', 'traced to the page'], ['Every decision', 'a named rule']].map(([k, v]) => (
-            <div key={k} className="border-b border-ink/10 py-3 sm:border-0 sm:py-0 sm:pr-3">
+          {[faTile(m.data), ['Every value', 'traced to the page'], ['Every decision', 'a named rule']].map(([k, v, sub]) => (
+            <div key={v} className="border-b border-ink/10 py-3 sm:border-0 sm:py-0 sm:pr-3">
               <dt className="text-xs text-ink-60">{k}</dt><dd className="mt-1 font-serif text-[1.05rem] leading-snug">{v}</dd>
+              {sub && <dd className="mt-1 text-[11.5px] leading-snug text-ink-60">{sub}</dd>}
             </div>
           ))}
         </dl>
@@ -182,7 +191,7 @@ function Cases() {
   const m = useApi('/api/metrics')
   const act = useAction()
   const [busy, setBusy] = useState(null)
-  const t2 = m.data?.splits?.test?.table2
+  const t2 = m.data?.splits?.[m.data?.final]?.table2
   async function run(c) {
     setBusy(c.demo)
     const r = await act.run(() => post(`/api/demo/run/${c.demo}`))
@@ -193,7 +202,7 @@ function Cases() {
     <section aria-labelledby="cases-h" className="mx-auto max-w-[1240px] px-4 py-16 sm:px-6">
       <p className="eyebrow">Four defences</p>
       <h2 id="cases-h" className="mt-3 max-w-3xl text-[2rem] leading-tight sm:text-[2.4rem]">Four ways money leaves when it shouldn’t, and the check for each.</h2>
-      <p className="mt-3 max-w-2xl text-[15px] text-ink-70">Measured numbers come from the frozen test set; the Metrics page has the full tables, the misses and the false approvals.</p>
+      <p className="mt-3 max-w-2xl text-[15px] text-ink-70">Measured numbers come from test v3, the final pre-registered test set; the Metrics page has v1, v2 and v3 in full, with every miss and false approval.</p>
       {act.error && <p role="alert" className="mt-4 text-sm text-oxblood">Could not start the demo: {act.error.message}</p>}
       <div className="mt-10 grid gap-6 md:grid-cols-2">
         {CASES.map((c) => {
@@ -210,7 +219,7 @@ function Cases() {
               {c.fact && <p className="mt-4 border-l-2 border-terracotta pl-3 text-sm text-ink-70"><span className="num font-semibold text-ink">{c.fact[0]}</span> {c.fact[1]}{' '}
                 <a className="link text-xs" href={c.fact[2]} target="_blank" rel="noreferrer">Source</a></p>}
               <dl className="mt-5 grid grid-cols-2 gap-4 border-t border-ink pt-3 text-sm">
-                <div><dt className="text-xs text-ink-60">Caught on the frozen test</dt><dd className="num mt-1 text-[1.25rem]">{r ? `${r.tp} of ${r.positives}` : m.loading ? '…' : '–'}</dd><dd className="text-xs text-ink-60">{r ? `recall ${pct(r.recall)}` : 'not measured yet'}</dd></div>
+                <div><dt className="text-xs text-ink-60">Stopped on the final test (v3)</dt><dd className="num mt-1 text-[1.25rem]">{r?.new ? `${r.new.held_correctly.k} of ${r.new.held_correctly.n}` : m.loading ? '…' : '–'}</dd><dd className="text-xs text-ink-60">{r?.new ? 'cases that must not be paid in full' : 'not measured yet'}</dd></div>
                 <div><dt className="text-xs text-ink-60">Genuine look-alikes paid</dt><dd className="num mt-1 text-[1.25rem]">{r && r.hard_negatives ? pct(r.hard_negative_pass, 0) : m.loading ? '…' : '–'}</dd><dd className="text-xs text-ink-60">{r?.hard_negatives ? `of ${r.hard_negatives} that should pay` : ''}</dd></div>
               </dl>
               <p className="mt-4 text-[13px] leading-relaxed text-ink-60"><span className="font-medium text-ink-70">Checks:</span> {c.checks}</p>

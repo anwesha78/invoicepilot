@@ -13,6 +13,14 @@ const FORMAT = {
   two_in_one: 'Two invoices, one PDF', password: 'Password-protected PDF', corrupt: 'Damaged file',
 }
 const DEFENCE = { D0: 'Intake', D1: 'Duplicates', D2: 'Bank-detail fraud', D3: '3-way match', D4: 'Messy & missing data' }
+// test v3 is the final, pre-registered evaluation; v1 and v2 are kept unchanged. Dev (used for tuning) is never shown as a result.
+const SPLIT_ORDER = ['test_v3', 'test_v2', 'test']
+const SPLIT_LABEL = { test_v3: 'Test v3 · final', test_v2: 'Test v2', test: 'Test v1' }
+const SPLIT_NOTE = {
+  test_v3: 'Test v3 is the final evaluation. It was pre-registered before it was generated; no fixes were made after it, and its results are reported as they came out.',
+  test_v2: 'Test v2 was generated and frozen after fixes for the test-v1 errors were developed on dev. Its two false approvals led to the fixes measured on test v3.',
+  test: 'Test v1, the first frozen test set, kept exactly as it was scored. Its four false approvals led to the fixes measured on test v2.',
+}
 const DECISIONS = ['APPROVED', 'PARTIAL', 'HOLD', 'REJECTED', 'SPLIT', 'ERROR']
 const ci = (c) => (c && c[0] != null ? `${pct(c[0])} – ${pct(c[1])}` : '–')
 const n0 = (v) => (v == null ? '–' : v)
@@ -26,10 +34,10 @@ export default function Metrics() {
   return (
     <Async q={q} label="Loading metrics…">{(m) => {
       const splits = m.splits || {}
-      const keys = Object.keys(splits).sort((a, b) => (a === 'test' ? -1 : b === 'test' ? 1 : a.localeCompare(b)))
+      const keys = SPLIT_ORDER.filter((x) => splits[x])
       if (!keys.length) return <><Head /><Empty title="No evaluation results yet" hint="Metrics are computed only by the evaluation (make eval writes results/metrics.json). Run it, then reload this page." /></>
       const k = split && splits[split] ? split : keys[0]
-      return <><Head>{keys.length > 1 && <Segmented label="Data split" value={k} onChange={setSplit} options={keys.map((x) => [x, x === 'test' ? 'Frozen test' : x === 'dev' ? 'Dev' : x])} />}</Head>
+      return <><Head>{keys.length > 1 && <Segmented label="Data split" value={k} onChange={setSplit} options={keys.map((x) => [x, SPLIT_LABEL[x] || x])} />}</Head>
         <Split s={splits[k]} k={k} readers={m.readers} fatura={m.fatura} /></>
     }}</Async>
   )
@@ -38,7 +46,7 @@ export default function Metrics() {
 function Head({ children }) {
   return (
     <PageHead eyebrow="Metrics" title="Measured, not claimed."
-      lede="Every number here is computed by the evaluation harness from the frozen test set (generated and hashed before any evaluation) and served unedited. Nothing was tuned on it.">
+      lede="Every number here is computed by the evaluation harness from frozen test sets (each generated and hashed before it was run) and served unedited. Test v3 is the final, pre-registered result.">
       {children}
       <a className="btn btn-ghost !py-1.5 text-[13px]" href="/api/metrics/report" target="_blank" rel="noreferrer">Full report <ExternalLink size={13} strokeWidth={1.5} aria-hidden /></a>
     </PageHead>
@@ -59,7 +67,7 @@ function Split({ s, k, readers, fatura }) {
       <dl className="grid grid-cols-1 border-l border-t border-ink/15 sm:grid-cols-2 lg:grid-cols-4">
         {[['Decision accuracy', pct(t1.decision_accuracy?.value), `95% CI ${ci(t1.decision_accuracy?.ci95)} · n=${n0(t1.decision_accuracy?.n)}`],
           ['Field accuracy', pct(t1.field_accuracy?.value), `95% CI ${ci(t1.field_accuracy?.ci95)} · ${n0(t1.field_accuracy?.n)} fields`],
-          ['False approvals', fa ? `${fa.value} of ${fa.n_negatives}` : '–', fa ? (fa.value ? `Wilson 95% ${ci(fa.wilson95)} · target 0` : `95% upper bound ${pct(fa.upper95_rule_of_three)}`) : ''],
+          ['False approvals', fa ? `${fa.value} of ${fa.n_negatives}` : '–', fa ? `should-not-pay cases · 95% Wilson ${fa.value ? ci(fa.wilson95) : `upper bound ${pct(fa.wilson95?.[1])}`}` : ''],
           ['Straight-through', pct(t1.straight_through?.value), `${n0(t1.straight_through?.k)} of ${n0(t1.straight_through?.n)} invoices paid with no human`],
         ].map(([a, b, c]) => (
           <div key={a} className="border-b border-r border-ink/15 px-4 py-4">
@@ -68,12 +76,14 @@ function Split({ s, k, readers, fatura }) {
         ))}
       </dl>
 
-      <T n="1" title="Headline" note={`${n0(t1.n_cases)} cases in the ${k === 'test' ? 'frozen test' : k} split. Latency counts live (uncached) runs only.`}
+      {SPLIT_NOTE[k] && <p className="max-w-3xl text-sm text-ink-70">{SPLIT_NOTE[k]}</p>}
+
+      <T n="1" title="Headline" note={`${n0(t1.n_cases)} cases in ${SPLIT_LABEL[k] || k}. Latency counts live (uncached) runs only.`}
         head={['Metric', 'Value', '95% interval', 'Basis', 'Target']}
         rows={[
           ['Decision accuracy', pct(t1.decision_accuracy?.value), ci(t1.decision_accuracy?.ci95), `${n0(t1.decision_accuracy?.k)} / ${n0(t1.decision_accuracy?.n)}`, tgt(t1.decision_accuracy?.target)],
           ['Field accuracy', pct(t1.field_accuracy?.value), ci(t1.field_accuracy?.ci95), `${n0(t1.field_accuracy?.k)} / ${n0(t1.field_accuracy?.n)}`, tgt(t1.field_accuracy?.target)],
-          ['False approvals', n0(fa?.value), fa?.value ? ci(fa?.wilson95) : fa?.upper95_rule_of_three != null ? `≤ ${pct(fa.upper95_rule_of_three)}` : '–', `${n0(fa?.n_negatives)} should-not-pay`, tgt(fa?.target)],
+          ['False approvals', n0(fa?.value), fa?.wilson95 ? `${ci(fa.wilson95)} (Wilson)` : '–', `${n0(fa?.n_negatives)} should-not-pay`, tgt(fa?.target)],
           ['Auto-correction precision', pct(t1.autocorrection_precision?.value), ci(t1.autocorrection_precision?.wilson95), `${n0(t1.autocorrection_precision?.correct)} / ${n0(t1.autocorrection_precision?.made)}`, tgt(t1.autocorrection_precision?.target)],
           ['Missing-field recovery', pct(t1.missing_field_recovery?.value), ci(t1.missing_field_recovery?.wilson95), `${n0(t1.missing_field_recovery?.recovered)} / ${n0(t1.missing_field_recovery?.expected)}`, '–'],
           ['Straight-through', pct(t1.straight_through?.value), '–', `${n0(t1.straight_through?.k)} / ${n0(t1.straight_through?.n)}`, '–'],
@@ -81,9 +91,15 @@ function Split({ s, k, readers, fatura }) {
           ['Latency, scan (p50 / p95)', `${s1(lat.scan_p50)} / ${s1(lat.scan_p95)}`, '–', `${n0(lat.n_scan_live)} live runs`, '–'],
         ]} numeric={[1, 2, 3]} />
 
-      <T n="2" title="Per defence" note="A positive is a case built to trip that defence. Hard negatives look like a positive but should pass (a monthly repeat bill, an urgent note with the correct bank)."
+      <T n="2" title="Per defence: any rule fired" note="A positive is a case built to trip that defence. Hard negatives look like a positive but should pass (a monthly repeat bill, an urgent note with the correct bank). Here any rule of the defence that fired, non-blocking signals included, counts; Table 2b counts blocking flags only."
         head={['Defence', 'Positives', 'Precision', 'Recall', 'F1', 'Hard negatives', 'Passed']}
         rows={Object.entries(s.table2 || {}).map(([d, r]) => [`${d} ${DEFENCE[d] || ''}`, r.positives, pct(r.precision), pct(r.recall), pct(r.f1), r.hard_negatives, pct(r.hard_negative_pass)])} numeric={[1, 2, 3, 4, 5, 6]} />
+
+      {Object.values(s.table2 || {}).some((r) => r.new) && <T n="2b" title="Per defence: blocking flags"
+        note="A flag is a blocking rule (hold, reject, freeze or part payment). A false positive is a blocking flag on an invoice that should be paid. Must-stop positives must not be paid in full; fix-and-approve positives (a filled PO, a corrected tax ID) must be repaired and paid."
+        head={['Defence', 'Must-stop', 'Held correctly', 'Should-pay blocked (FP)', 'Fixed and approved', 'Precision', 'Recall']}
+        rows={Object.entries(s.table2).filter(([, r]) => r.new && (r.new.stop_positives || r.new.fp || r.new.fixed_and_approved_correctly?.n)).map(([d, r]) => [`${d} ${DEFENCE[d] || ''}`, r.new.stop_positives,
+          `${r.new.held_correctly.k} / ${r.new.held_correctly.n}`, r.new.fp, `${r.new.fixed_and_approved_correctly.k} / ${r.new.fixed_and_approved_correctly.n}`, pct(r.new.precision), pct(r.new.recall)])} numeric={[1, 2, 3, 4, 5, 6]} />}
 
       <T n="3" title="Per defect type" head={['Defect', 'Cases', 'Decision acc.', 'Field acc.', 'False approvals']}
         rows={Object.entries(s.table3 || {}).map(([d, r]) => [<><span className="num mr-2 text-ink-60">{d}</span>{DEFECT[d] || d}</>, r.n, pct(r.decision_acc), pct(r.field_acc), r.false_approvals])} numeric={[1, 2, 3, 4]} />
@@ -99,13 +115,13 @@ function Split({ s, k, readers, fatura }) {
         <T n="5" title="Seen vs unseen templates" note="Unseen templates never appear in the dev split, so these numbers show how layouts the system was never developed on fare."
           head={['Templates', 'Cases', 'Decision acc.', 'Field acc.', 'False appr.']}
           rows={Object.entries(s.table5?.templates || {}).map(([f, r]) => [f === 'seen' ? 'Seen in dev' : f === 'unseen' ? 'Unseen' : f, r.n, pct(r.decision_acc), pct(r.field_acc), r.false_approvals])} numeric={[1, 2, 3, 4]} />
-        {fatura ? <T n="5c" title="FATURA (external, field accuracy only)" note={fatura._meta?.complete === false ? 'Partial: some invoices were deferred for free-tier quota.' : 'Public FATURA invoices (CC BY 4.0), clean and degraded.'}
+        {fatura ? <T n="5c" title="FATURA (external, field accuracy only)" note={fatura._meta?.complete === false ? `Partial: ${Object.entries(fatura).filter(([x]) => x !== '_meta').reduce((a, [, r]) => a + (r.invoices || 0), 0)} of ${fatura._meta?.planned_readings ?? '?'} readings scored by the 25 Dec 2026 23:59 IST deadline (${fatura._meta?.deferred ?? 0} deferred for free-tier quota, ${fatura._meta?.not_run ?? 0} not run).` : 'Public FATURA invoices (CC BY 4.0), one per template, each read clean and degraded.'}
           head={['Variant', 'Invoices', 'Fields', 'Field acc.']}
           rows={Object.entries(fatura).filter(([x]) => x !== '_meta').map(([f, r]) => [f, r.invoices, r.fields, pct(r.field_accuracy)])} numeric={[1, 2, 3]} />
-          : <Pending n="5c" title="FATURA (external)" hint="Runs after the reader benchmark: 200 public FATURA invoices, clean and degraded, field accuracy only." />}
+          : <Pending n="5c" title="FATURA (external)" hint="50 public FATURA invoices, one from each of its 50 templates, each read clean and degraded (100 readings); field accuracy only. Runs until 25 Dec 2026 23:59 IST; whatever is unfinished then is reported as partial." />}
       </div>
 
-      {readers ? <T n="6" title="Reader benchmark (dev scans)" note={readers._meta?.complete === false ? `Partial: ${readers._meta?.deferred ?? 'some'} reader calls deferred for free-tier quota; rows with few cases are not comparable yet.` : 'Each reader on the same dev scans. CER = character error rate.'}
+      {readers ? <T n="6" title="Reader benchmark (dev scans)" note={readers._meta?.complete === false ? `Partial: ${readers._meta?.deferred_calls ?? 'some'} reader calls deferred for free-tier quota${readers._meta?.not_run ? `, ${readers._meta.not_run} scans not run` : ''}. Each row's Cases column is the exact n it was scored on; rows with different n are not directly comparable.` : 'Each reader on the same dev scans. CER = character error rate.'}
         head={['Reader', 'Cases', 'Field acc.', 'CER', 'Latency p50', 'Failures']}
         rows={Object.entries(readers).filter(([x]) => x !== '_meta').map(([f, r]) => [f, r.cases, pct(r.field_accuracy), pct(r.cer), r.latency_p50_s != null ? `${r.latency_p50_s} s` : 'cached', r.failures])} numeric={[1, 2, 3, 4, 5]} />
         : <Pending n="6" title="Reader benchmark" hint="Compares OCR engines and vision models on the dev scans." />}

@@ -85,11 +85,36 @@ def subset():
     print(f"subset: {len(pick)} invoices from {len(by_t)} templates (+ {len(pick)} degraded) -> {SUB}")
 
 
-def run(limit: int | None = None):
+DEGRADE = ["scan", "lowres", "fade", "photocopy"]     # the degraded copy of subset pick i used DEGRADE[i % 4]
+
+
+def reduced(gts: dict, per_template: int = 1) -> dict:
+    """The reduced FATURA set: per_template invoice(s) from each of the 50 templates of the 200-invoice subset, rotating which
+    pick is taken (template index t -> pick t % 4) so the degraded copies still cover all four degradations. Deterministic."""
+    stems = list(gts)                         # insertion order = subset pick order (4 per template)
+    by_t = defaultdict(list)
+    for i, st in enumerate(stems):
+        by_t[st.split("_")[0]].append((i, st))
+    out = {}
+    for t_idx, t in enumerate(sorted(by_t, key=lambda x: int(x.replace("Template", "")))):
+        g = by_t[t]
+        for j in range(per_template):
+            i, st = g[(t_idx + j) % len(g)]
+            out[st] = dict(gts[st], _degrade=DEGRADE[i % 4])
+    return out
+
+
+def run(limit: int | None = None, per_template: int | None = 1, deadline: float | None = None):
+    """per_template=1 -> 50 invoices x (clean + degraded) = 100 readings. Invoices not read by `deadline` (epoch s) are not run."""
     from app import llm, pipeline
     from app.readers.text import layout_text
     from eval.metrics import same
     gts = json.loads((SUB / "ground_truth.json").read_text())
+    gts = reduced(gts, per_template) if per_template else gts
+    degr_mix = defaultdict(int)
+    for g in gts.values():
+        degr_mix[g.get("_degrade", "?")] += 1
+    not_run = 0
     res = {}
     deferred = 0
     for cond in ("clean", "degraded"):
@@ -100,6 +125,9 @@ def run(limit: int | None = None):
         for k, (stem, gt) in enumerate(sorted(gts.items())):
             if limit and k >= limit:
                 break
+            if deadline and time.time() > deadline:
+                not_run += 1           # past the reporting deadline: reported as not run, never scored
+                continue
             data = (SUB / cond / f"{stem}.jpg").read_bytes()
             doc = pipeline.read_document(data, f"{stem}.jpg", pipeline.Options())
             if doc["error"]:
@@ -112,7 +140,7 @@ def run(limit: int | None = None):
             if not r.cached:
                 lat.append((r.ms + doc["ocr_ms"]) / 1000)
             for f, v in gt.items():
-                if v is None:
+                if v is None or f.startswith("_"):
                     continue
                 good = same(f, v, pred.get(f))
                 ok += good
@@ -124,7 +152,8 @@ def run(limit: int | None = None):
         res[cond] = dict(field_accuracy=round(ok / n, 4) if n else None, fields=n, per_field={f: round(a / b, 4) for f, (a, b) in per.items()},
                          invoices=scored, latency_p50_s=sorted(lat)[len(lat) // 2] if lat else None)
         print(f"\n{cond}: {res[cond]['field_accuracy']} over {n} fields")
-    res["_meta"] = dict(deferred=deferred, complete=deferred == 0)
+    res["_meta"] = dict(deferred=deferred, not_run=not_run, complete=deferred == 0 and not_run == 0, planned_invoices=len(gts),
+                        planned_readings=2 * len(gts), degraded_mix=dict(degr_mix))
     (config.RESULTS / "fatura.json").write_text(json.dumps(res, indent=1))
     md = ["| Condition | Invoices | Fields | Field accuracy | " + " | ".join(sorted(FIELD_MAP.values())) + " |",
           "|---|---|---|---|" + "---|" * len(FIELD_MAP)]
@@ -133,12 +162,16 @@ def run(limit: int | None = None):
             continue
         md.append(f"| {c} | {r['invoices']} | {r['fields']} | {r['field_accuracy']:.1%} | " +
                   " | ".join(f"{r['per_field'][f]:.0%}" if f in r["per_field"] else "-" for f in sorted(FIELD_MAP.values())) + " |")
-    md.append("\nFATURA (Limam et al., 2023; CC BY 4.0): 4 invoices from each of its 50 templates (its own test split), read by the production "
+    md.append(f"\nFATURA (Limam et al., 2023; CC BY 4.0): {len(gts) // 50 if len(gts) >= 50 else len(gts)} invoice(s) from each of its 50 templates "
+              f"(its own test split; {len(gts)} invoices, each read clean and degraded = {2 * len(gts)} readings planned), read by the production "
               "OCR + text-LLM reader. Degraded = the same images through our Augraphy scan/low-res/fade/photocopy pipelines. FATURA has no POs, GRNs or "
               "vendor master, so **decisions are evaluated only on our synthetic set**; this table is field reading only. Ground-truth values are parsed "
               "from FATURA's annotated text (labels stripped).")
-    if deferred:
-        md.append(f"\n**PARTIAL: {deferred} invoices deferred for free-tier quota; re-run to complete.**")
+    md.append("Degraded copies: " + ", ".join(f"{k} {v}" for k, v in sorted(degr_mix.items())) + ".")
+    if deferred or not_run:
+        done = sum(r["invoices"] for c, r in res.items() if c != "_meta")
+        md.append(f"\n**PARTIAL: {done} of {2 * len(gts)} readings scored ({deferred} deferred for free-tier quota, {not_run} not run by the "
+                  "25 Dec 2026 23:59 IST reporting deadline).**")
     (config.RESULTS / "fatura.md").write_text("\n".join(md) + "\n")
     return res["_meta"]
     print("\n".join(md))

@@ -11,7 +11,7 @@ Successful reads by model: gemini:gemini-3.1-flash-lite 299, gemini:gemini-3.5-f
 |---|---|---|---|---|
 | Field accuracy | 97.5% | [96.4%, 98.3%] (bootstrap) | 6263 fields | >= 95% |
 | Decision accuracy | 94.1% | [90.9%, 97.2%] (bootstrap) | 254 | >= 90% |
-| False approvals | 4 | upper bound - (rule of three) | 108 should-not-pay | 0 |
+| False approvals | 4 / 108 | [1.5%, 9.1%] (Wilson) | 108 should-not-pay | 0 |
 | Auto-correction precision | 94.4% | [74.2%, 99.0%] (Wilson) | 18 corrections | 100% |
 | Missing-field recovery | 82.3% | [59.0%, 93.8%] (Wilson) | 17 fields | - |
 | Straight-through | 44.5% (113 approved; should-pay approved 93.2%) | - | 254 | - |
@@ -152,16 +152,16 @@ A flag is a blocking rule (hold, reject, freeze, partial). FP = blocking flags o
 
 | Reader | Cases | Field accuracy | CER (IDs, names, dates, account) | Latency p50 (live) | OCR p50 | Failures |
 |---|---|---|---|---|---|---|
-| Vision gemini-3.1-flash-lite | 24 | 99.4% | 1.9% | None s | - s | 0 |
-| Vision qwen/qwen3.8-27b | 22 | 97.7% | 2.8% | None s | - s | 0 |
-| OCR paddleocr + openai/gpt-oss-120b | 11 | 96.9% | 4.4% | None s | 25.64 s | 0 |
-| Vision gemini-3.5-flash | 8 | 91.4% | 11.1% | 30.98 s | - s | 1 |
-| OCR rapidocr + openai/gpt-oss-120b | 13 | 59.5% | 8.6% | 10.72 s | 1.34 s | 1 |
-| OCR doctr + openai/gpt-oss-120b | 13 | 57.0% | 9.8% | 64.94 s | 2.48 s | 1 |
+| Vision gemini-3.1-flash-lite | 24 | 99.4% | 1.9% | cached | - s | 0 |
+| Vision qwen/qwen3.8-27b | 23 | 97.8% | 2.7% | 2.29 s | - s | 0 |
+| OCR paddleocr + openai/gpt-oss-120b | 11 | 96.9% | 4.4% | cached | 25.64 s | 0 |
+| OCR rapidocr + openai/gpt-oss-120b | 13 | 95.7% | 1.8% | 2.64 s | 1.24 s | 0 |
+| Vision gemini-3.5-flash | 14 | 94.9% | 7.6% | 25.79 s | - s | 1 |
+| OCR doctr + openai/gpt-oss-120b | 12 | 91.8% | 3.2% | cached | 2.29 s | 0 |
 
 Dev scans only (n = 24: 300/150 dpi, photo, rotated, JPG/PNG, blur/fade/stain). Each OCR engine feeds the same text LLM (groq:openai/gpt-oss-120b); vision models read the page image alone. The production pipeline runs the best OCR reader AND a vision reader and reconciles them (Table 1). Latency counts live calls only.
 
-**PARTIAL: 53 reader calls deferred for free-tier quota; re-run `make bench` to complete.**
+**PARTIAL: 47 reader calls deferred for free-tier quota. The Cases column gives the exact n each reader was scored on; the run stopped at the 25 Dec 2026 23:59 IST reporting deadline and was not extended.**
 
 
 ## Confusion matrix (rows = expected, columns = got)
@@ -196,4 +196,4 @@ Dev scans only (n = 24: 300/150 dpi, photo, rotated, JPG/PNG, blur/fade/stain). 
 | test-198-5d-typo-po_transposed | APPROVED | HOLD | D4.6 | D1.6,D3.1,D3.6,D3.7,D4.7 | Needs human review: D3.1 2 of 2 line(s) not on PO PO-50348: 'Flexible coupling size 3', 'Spindle bearing assembly SB-22'; D3.6 Tax rate [19.0]% differs from the rate expected on th |
 | test-204-5d-typo-po_two_candidates | HOLD | APPROVED | D4.6 |  | All checks passed: duplicates (D1), bank (D2), 3-way match (D3) and data quality (D4). Work completed automatically: D4.6, D4.7. |
 
-Most frequent field errors: tax_rate (72), vendor_tax_id (11), bank.account_number (11), bank.ifsc (7), bank.swift (7), invoice_date (7), invoice_number (5), po_number (5), line.unit_price (5), line.amount (5), subtotal (4), payment_terms (4)
+Most frequent field errors: tax_rate (72), vendor_tax_id (11), bank.account_number (11), bank.ifsc (7), bank.swift (7), invoice_date (7), po_number (5), invoice_number (5), line.unit_price (5), line.amount (5), subtotal (4), payment_terms (4)

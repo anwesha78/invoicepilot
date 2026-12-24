@@ -1,7 +1,7 @@
 PY ?= .venv/bin/python
 export PADDLE_PDX_DISABLE_MODEL_SOURCE_CHECK = True
 
-.PHONY: test eval eval-dev bench reset-demo run data fatura
+.PHONY: test eval eval-dev bench reset-demo run data fatura pause-eval resume-eval
 
 test:            ## unit + rule tests (offline)
 	$(PY) -m pytest -q -m "not live"
@@ -29,3 +29,9 @@ data:            ## regenerate synthetic data (refuses if the frozen test set ex
 fatura:          ## download FATURA (CC BY 4.0) and build the stratified subset under data/external/ (git-ignored)
 	$(PY) -m eval.fatura download
 	$(PY) -m eval.fatura subset
+
+pause-eval:      ## pause the background evaluation campaign at once (e.g. while recording a demo) so it uses no quota
+	touch results/campaign.pause && kill -STOP $$(cat results/campaign.pid) && echo "campaign paused"
+
+resume-eval:     ## resume it
+	rm -f results/campaign.pause && kill -CONT $$(cat results/campaign.pid) && echo "campaign resumed"

@@ -30,6 +30,73 @@
    "started": "2026-12-22T22:38:23",
    "ended": "2026-12-22T22:39:40",
    "complete": false
+  },
+  {
+   "stage": "bench",
+   "started": "2026-12-23T01:39:32",
+   "ended": "2026-12-23T01:39:55",
+   "complete": false
+  },
+  {
+   "stage": "bench",
+   "started": "2026-12-23T02:09:55",
+   "ended": "2026-12-23T02:10:14",
+   "complete": false
+  },
+  {
+   "stage": "bench",
+   "started": "2026-12-23T05:10:07",
+   "ended": "2026-12-23T05:11:15",
+   "complete": false
+  },
+  {
+   "stage": "bench",
+   "started": "2026-12-23T05:41:15",
+   "ended": "2026-12-23T05:42:27",
+   "complete": false
+  },
+  {
+   "stage": "bench",
+   "started": "2026-12-23T06:12:27",
+   "ended": "2026-12-23T06:12:46",
+   "complete": false
+  },
+  {
+   "stage": "bench",
+   "started": "2026-12-23T09:40:13",
+   "ended": "2026-12-23T15:54:35",
+   "complete": false
+  },
+  {
+   "stage": "bench",
+   "started": "2026-12-23T16:32:58",
+   "ended": "2026-12-23T16:49:58",
+   "complete": false
+  },
+  {
+   "stage": "bench",
+   "started": "2026-12-23T20:21:02",
+   "ended": "2026-12-23T20:23:35",
+   "complete": false
+  },
+  {
+   "stage": "bench",
+   "started": "2026-12-23T23:22:08",
+   "ended": "2026-12-23T23:24:18",
+   "complete": false
+  },
+  {
+   "stage": "bench",
+   "started": "2026-12-24T14:46:18",
+   "ended": "2026-12-24T18:49:17",
+   "complete": false
+  },
+  {
+   "stage": "bench",
+   "started": "2026-12-24T19:39:53",
+   "ended": "2026-12-24T19:43:37",
+   "complete": false
   }
- ]
+ ],
+ "complete_stages": []
 }

@@ -30,3 +30,46 @@ them "text", so every text PDF was counted as a scan and text latency showed as 
 text p50/p95 8.7 / 51.9 s (n=110 live), scan p50/p95 36.6 / 409.6 s (n=132 live). Decisions and accuracy are unchanged.
 Added latency per format (by_format). Note: the running campaign process still has the old metrics code loaded; re-run
 `python -m eval.metrics --split test` after it finishes.
+### 2026-12-23 01:39
+(b) reader benchmark: 24 dev scans, 95 reader calls deferred for quota.
+Next: resume benchmark after the quota resets.
+
+### 2026-12-23 02:10
+(b) reader benchmark: 24 dev scans, 95 reader calls deferred for quota.
+Next: resume benchmark after the quota resets.
+
+### 2026-12-23 05:11
+(b) reader benchmark: 24 dev scans, 95 reader calls deferred for quota.
+Next: resume benchmark after the quota resets.
+
+### 2026-12-23 05:42
+(b) reader benchmark: 24 dev scans, 94 reader calls deferred for quota.
+Next: resume benchmark after the quota resets.
+
+### 2026-12-23 06:12
+(b) reader benchmark: 24 dev scans, 95 reader calls deferred for quota.
+Next: resume benchmark after the quota resets.
+
+### 2026-12-23 15:54
+(b) reader benchmark: 24 dev scans, 79 reader calls deferred for quota.
+Next: resume benchmark after the quota resets.
+
+### 2026-12-23 16:49
+(b) reader benchmark: 24 dev scans, 52 reader calls deferred for quota.
+Next: resume benchmark after the quota resets.
+
+### 2026-12-23 20:23
+(b) reader benchmark: 24 dev scans, 53 reader calls deferred for quota.
+Next: resume benchmark after the quota resets.
+
+### 2026-12-23 23:24
+(b) reader benchmark: 24 dev scans, 53 reader calls deferred for quota.
+Next: resume benchmark after the quota resets.
+
+### 2026-12-24 18:49
+(b) reader benchmark: 24 dev scans, 55 reader calls deferred for quota.
+Next: resume benchmark after the quota resets.
+
+### 2026-12-24 19:43
+(b) reader benchmark: 24 dev scans, 47 reader calls deferred for quota.
+

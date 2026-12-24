@@ -5,6 +5,7 @@ import csv
 import json
 import sqlite3
 import threading
+import time
 from contextlib import contextmanager
 from pathlib import Path
 
@@ -76,7 +77,14 @@ class DB:
     def conn(self):
         c = sqlite3.connect(self.path, timeout=30, check_same_thread=False)
         c.row_factory = sqlite3.Row
-        c.execute("PRAGMA journal_mode=WAL")
+        # switching to WAL needs a moment with no other connection; right after a demo reset (a fresh DB file) a parallel
+        # request can hold it, and the busy timeout does not cover this pragma. WAL is persistent, so retry briefly, then go on.
+        for i in range(20):
+            try:
+                c.execute("PRAGMA journal_mode=WAL")
+                break
+            except sqlite3.OperationalError:
+                time.sleep(0.05 * (i + 1))
         return c
 
     @contextmanager

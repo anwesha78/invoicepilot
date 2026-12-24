@@ -1,22 +1,4 @@
 {
- "OCR rapidocr + openai/gpt-oss-120b": {
-  "cases": 6,
-  "field_accuracy": 0.3986,
-  "cer": 0.1599,
-  "latency_p50_s": 10.73,
-  "ocr_p50_s": 1.09,
-  "failures": 1,
-  "cached_calls": 5
- },
- "OCR doctr + openai/gpt-oss-120b": {
-  "cases": 6,
-  "field_accuracy": 0.3986,
-  "cer": 0.1535,
-  "latency_p50_s": 68.96,
-  "ocr_p50_s": 2.26,
-  "failures": 1,
-  "cached_calls": 5
- },
  "Vision gemini-3.1-flash-lite": {
   "cases": 24,
   "field_accuracy": 0.9943,
@@ -27,35 +9,54 @@
   "cached_calls": 24
  },
  "Vision gemini-3.5-flash": {
-  "cases": 1,
-  "field_accuracy": 1.0,
-  "cer": 0.0,
-  "latency_p50_s": null,
+  "cases": 14,
+  "field_accuracy": 0.9488,
+  "cer": 0.0765,
+  "latency_p50_s": 25.79,
   "ocr_p50_s": null,
+  "failures": 1,
+  "cached_calls": 7
+ },
+ "OCR rapidocr + openai/gpt-oss-120b": {
+  "cases": 13,
+  "field_accuracy": 0.9571,
+  "cer": 0.0179,
+  "latency_p50_s": 2.64,
+  "ocr_p50_s": 1.24,
   "failures": 0,
-  "cached_calls": 1
+  "cached_calls": 12
+ },
+ "OCR doctr + openai/gpt-oss-120b": {
+  "cases": 12,
+  "field_accuracy": 0.9184,
+  "cer": 0.0318,
+  "latency_p50_s": null,
+  "ocr_p50_s": 2.29,
+  "failures": 0,
+  "cached_calls": 12
  },
  "OCR paddleocr + openai/gpt-oss-120b": {
-  "cases": 3,
-  "field_accuracy": 0.9851,
-  "cer": 0.0,
+  "cases": 11,
+  "field_accuracy": 0.9693,
+  "cer": 0.0444,
   "latency_p50_s": null,
-  "ocr_p50_s": 40.31,
+  "ocr_p50_s": 25.64,
   "failures": 0,
-  "cached_calls": 3
+  "cached_calls": 11
  },
  "Vision qwen/qwen3.8-27b": {
-  "cases": 10,
-  "field_accuracy": 0.9737,
-  "cer": 0.039,
-  "latency_p50_s": null,
+  "cases": 23,
+  "field_accuracy": 0.9776,
+  "cer": 0.0268,
+  "latency_p50_s": 2.29,
   "ocr_p50_s": null,
   "failures": 0,
-  "cached_calls": 10
+  "cached_calls": 22
  },
  "_meta": {
   "cases": 24,
-  "deferred_calls": 94,
+  "deferred_calls": 47,
+  "not_run": 0,
   "complete": false
  }
 }

@@ -26,3 +26,4 @@ ui-preview/
 results/campaign.pid
 results/campaign.log
 results/latency_quota.json
+results/campaign.pause

@@ -104,7 +104,7 @@ export default function RunView({ runId, onDone }) {
       <section aria-labelledby="def-h">
         <div className="mb-4 flex items-end justify-between gap-4 border-b border-ink pb-2">
           <h2 id="def-h" className="text-2xl">Four defences</h2>
-          <p className="hidden text-sm text-ink-60 sm:block">Seven checks each. Rules decide; nothing is paid until every check has run.</p>
+          <p className="hidden text-sm text-ink-60 sm:block">38 rules: 7 intake checks, then 7, 7, 8 and 9 per defence. Rules decide; nothing is paid until every check has run.</p>
         </div>
         <IntakeStrip rules={byDef('D0')} finished={finished} plain={plain} />
         <div className="mt-5 grid gap-6 md:grid-cols-2 2xl:grid-cols-4">
@@ -172,7 +172,7 @@ function ReplayBadge({ replay }) {
     <div className="mt-3 rounded-md border border-ink-20 bg-sand/60 px-2.5 py-2 text-[12px] leading-snug text-ink-70">
       <div className="flex items-center gap-1.5 font-medium text-ink"><History size={13} strokeWidth={1.75} aria-hidden />Replayed from cache · live run ≈ {x != null ? `${Math.round(x)} s` : 'n/a'}</div>
       <div className="mt-0.5 text-ink-60">Readers answered from recorded responses, so these times are not real latency.
-        {x != null && <> Live figure: median of {replay.n} uncached {replay.basis} runs in the frozen test.</>}</div>
+        {x != null && <> Live figure: median of {replay.n} uncached {replay.basis} runs in the final test (v3).</>}</div>
     </div>
   )
 }

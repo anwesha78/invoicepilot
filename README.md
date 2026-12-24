@@ -7,6 +7,10 @@ GL entry, vendor and controller emails, review tasks, watches that release held 
 
 **Design rule: the AI reads; arithmetic and grounding verify; deterministic rules decide.** No LLM ever decides whether to pay.
 
+**Result: 0 false approvals on the final pre-registered test v3 (0/58; 95% upper bound 6.2%).** The bound is a 95% Wilson score
+interval, the one method used for every false-approval figure here. It is a measurement on 58 synthetic should-not-pay invoices, not
+a guarantee: the earlier test sets v1 and v2 each had a 3.7% false-approval rate (see [Results](#results)).
+
 * Live app: _Hugging Face Space URL (added at deploy)_
 * Evaluation report (generated, never hand-typed): [`results/report.md`](results/report.md) · method: [`docs/dataset.md`](docs/dataset.md)
 * Demo walkthrough: [`docs/demo_script.md`](docs/demo_script.md) · Q&A: [`docs/interview_notes.md`](docs/interview_notes.md)
@@ -34,7 +38,7 @@ Paying the wrong invoice is expensive and hard to undo. Paying a fake one is wor
   [Tally: Invoice Reference Number](https://tallysolutions.com/gst/invoice-reference-number/)).
 
 So the risk is asymmetric. A wrongly held invoice costs a reviewer a few minutes; a wrongly approved one can cost the whole amount.
-**The target is 0 false approvals**, and the evaluation reports an upper confidence bound on that, not just a point estimate.
+**The target is 0 false approvals**, and the evaluation reports a 95% Wilson upper bound on that, not just a point estimate.
 
 ## Process map
 
@@ -42,7 +46,7 @@ So the risk is asymmetric. A wrongly held invoice costs a reviewer a few minutes
  intake ──► read ──► extract ──► verify ──► match ──► rules ──► decision ──► resolve + act ──► audit
    │          │          │           │          │         │          │               │
  SHA-256,   text layer  2 readers   grounding  vendor,   D0-D4     APPROVED        payment record / GL / emails /
- type,      or OCR      (OCR+LLM,   on page,   PO, GRN,  28 rules  PARTIAL         tasks / watches / follow-ups
+ type,      or OCR      (OCR+LLM,   on page,   PO, GRN,  31 rules  PARTIAL         tasks / watches / follow-ups
  sender     (docTR),    vision LLM) arithmetic contract  + intake  HOLD            (every action in the outbox)
             QR decode   Pydantic    rebuild,   history   checks    REJECTED
                         strict      check                          (+ FREEZE)
@@ -61,7 +65,7 @@ Each stage streams to the UI over SSE. A run's audit log records every input, re
 | D3 | 3-way match | line matching · qty billed ≤ received · unit price vs PO · cumulative ≤ PO · charges not on PO · tax rate · arithmetic + currency | **PARTIAL**: pay what is proven, hold the rest behind a GRN / credit-note watch that releases automatically |
 | D4 | Messy / missing data | image quality · dual readers · grounding · reader agreement · arithmetic rebuild · fill/correct from trusted data · PO finder | fill from master data with the source labelled; else HOLD for review (Approve / Edit / Reject, reviewer time recorded) |
 
-Precedence is **REJECT > FREEZE > HOLD > PARTIAL > APPROVED**. Tolerance is per line: the lower of 2% or ₹500 for INR, and the
+**38 rules in all**: 7 intake checks (D0.1–D0.7), then D1 7, D2 7, D3 8 and D4 9 (D1.1–D4.9). Precedence is **REJECT > FREEZE > HOLD > PARTIAL > APPROVED**. Tolerance is per line: the lower of 2% or ₹500 for INR, and the
 lower of 2% or 10 for EUR/USD.
 
 ### Principles that shaped the code
@@ -69,10 +73,14 @@ lower of 2% or 10 for EUR/USD.
 * **All checks run before any payment exists.** A payment record is created only after the decision, and it always uses the
   *master* bank account, never the one printed on the invoice.
 * **Every value is traceable.** Each extracted value carries its page and bounding box; click a field in the UI and its box lights
-  up on the PDF. A value the readers report that cannot be found on the page is "ungrounded" and never trusted on its own.
+  up on the PDF. A value the readers report that cannot be found on the page is "ungrounded" and never trusted on its own. Two readers
+  agreeing is not grounding: a critical amount (line amount, subtotal, tax, total) must be located on the page or proven by arithmetic
+  from values that are; otherwise the invoice is held (D4.3).
 * **Complete the work only from trusted internal data, and say so.** A missing PO number, tax ID or due date is filled only from the vendor
   master, PO book or contract, and only when exactly one candidate fits. Every fill is labelled with its source. OCR look-alikes
-  (`O`/`0`, `S`/`5`, `B`/`8`) in IDs are corrected only when the corrected value passes its checksum *and* exists in the master.
+  (`O`/`0`, `S`/`5`, `B`/`8`) in IDs are corrected only when the corrected value passes its checksum *and* exists in the master. A tax
+  ID that fails its checksum as read is never corrected to the master value unless the repair leaves the check character untouched or
+  both readers read the corrected value; otherwise it is held with a request to the vendor (an invalid GSTIN is never paid).
 * **LLMs are untrusted readers.** Strict Pydantic schemas (Instructor) are used, document text is treated as data (prompt-injection
   text is detected and flagged, D0.4), and two independent readers are reconciled on scans.
 
@@ -94,14 +102,17 @@ lower of 2% or 10 for EUR/USD.
 
 All numbers come from `make eval` → `results/metrics.json`, `results/report.md` and the in-app **Metrics** page. Nothing is typed by hand.
 
-* **Data.** A synthetic generator (fixed seed, 13 templates, 15 formats from born-digital to rotated phone photos, defect types 5a–5m)
-  produces a **dev set (86)** for tuning and a **frozen test set (254)**. The test set is locked by a SHA-256 manifest, and a pytest
-  fails if any file changes. Test vendors, amounts and 3 of the 13 templates never appear in dev. Each defence has at least 20 positives
-  and 10 hard negatives. Datasheet: [`docs/dataset.md`](docs/dataset.md).
-* **External check.** [FATURA](https://zenodo.org/records/10371464) (Limam et al., 2023, **CC BY 4.0**): a stratified 200 invoices across its
-  50 templates, clean and degraded. FATURA has no POs or vendor master, so it is used for **field-reading accuracy only**. It is
+* **Data.** A synthetic generator (13 templates, 15 formats from born-digital to rotated phone photos, defect types 5a–5m) produces a
+  **dev set (110)** for tuning and three **frozen test sets**, each with its own seed and vendors: **v1 (254)**, **v2 (126)** and
+  **v3 (134, the final one)**. Each test set is locked by its own SHA-256 manifest, and a pytest fails if any file changes. Test
+  vendors, amounts and 3 of the 13 templates never appear in dev, and no two test sets share a vendor or an amount. v1 has at least 20
+  positives and 10 hard negatives per defence; v2 and v3 are smaller (12–20 must-stop positives per defence). Dev numbers are never
+  reported as results, because dev was used for tuning. Datasheet: [`docs/dataset.md`](docs/dataset.md).
+* **External check.** [FATURA](https://zenodo.org/records/10371464) (Limam et al., 2023, **CC BY 4.0**): 50 invoices, one from each of its
+  50 templates, each read clean and degraded (100 readings). Whatever is unfinished at 25 Dec 2026 23:59 IST is reported as partial
+  with its exact n; there are no runs after that. FATURA has no POs or vendor master, so it is used for **field-reading accuracy only**. It is
   downloaded by `make fatura` and not redistributed in this repo.
-* **Tables** (in the report): headline metrics with bootstrap/Wilson CIs and a rule-of-three bound on false approvals; per-defence
+* **Tables** (in the report): headline metrics with bootstrap/Wilson CIs and a Wilson interval on false approvals; per-defence
   P/R/F1 and hard-negative pass rate; per defect; per format and currency; seen vs unseen templates; FATURA clean vs degraded; reader
   benchmark; confusion matrix; error analysis; cached vs live latency and cost.
 * **Free-tier honesty.** The test run is spread over several days by `eval/campaign.py` (throttled, cached, resumable). A case whose
@@ -112,7 +123,7 @@ All numbers come from `make eval` → `results/metrics.json`, `results/report.md
 
 The fallback chain tries, in order: Groq `gpt-oss-120b`, Gemini `3.5-flash-lite`, Gemini `3.1-flash-lite`, Groq `gpt-oss-20b`, Groq
 `qwen3.8-27b` (scans: Gemini `3.5-flash` vision first). On free tiers the first entry is rarely available. Groq `gpt-oss-120b` has
-been over its daily quota in every window measured since 22 Dec 2026; the evaluation shares the same key and uses up the quota
+been over its daily quota in most windows measured since 22 Dec 2026; the evaluation shares the same key and uses up the quota
 each time it resets. **The realistic default for live runs on the deployed app is Gemini `3.5-flash-lite`**, with `3.1-flash-lite`
 when 3.5-flash-lite returns 503 or hits its limit. Groq answers only when its daily quota happens to be free. Every run records the
 model that read it, and the report breaks accuracy down by reading model (Table 7).
@@ -120,7 +131,11 @@ model that read it, and the report breaks accuracy down by reading model (Table 
 * **Test v1:** 77% of cases (195 of 254) were read by the **Gemini `3.1-flash-lite` fallback** because the Groq daily quota was used up
   (Groq `gpt-oss-120b` 9%, Gemini `3.5-flash-lite` 6%, other Groq models 4%, no LLM reading needed 4%). Scans' vision reader:
   `3.1-flash-lite` 79% (104 of 132).
-* **Test v2:** _filled in after its single run._
+* **Test v2:** 56% of cases (70 of 126) were read by Gemini `3.1-flash-lite` and 31% (39) by `3.5-flash-lite`; Groq `gpt-oss-20b`
+  read 10% (13), Groq `gpt-oss-120b` none, and 4 needed no LLM reading. Scans' vision reader: `3.1-flash-lite` 74% (50 of 68).
+* **Test v3:** 77% (103 of 134) Gemini `3.1-flash-lite`, 12% (16) Groq `gpt-oss-120b`, 8% (11) Groq `gpt-oss-20b`, 4 no LLM reading;
+  `3.5-flash-lite` read none (its daily quota was used up). Scans' vision reader: `3.1-flash-lite` 75% (57 of 76), Groq `qwen3.8-27b`
+  11, `3.5-flash-lite` 5, `3.5-flash` 3. All 16 Groq `gpt-oss-120b` reads fall in the 28 quota-deferred cases finished later (below).
 
 **Configuration, test v1 vs current.** No decision logic changed between configurations other than the fixes listed under Results.
 
@@ -135,8 +150,114 @@ model that read it, and the report breaks accuracy down by reading model (Table 
 
 ### Results
 
-_Filled from `results/report.md` when the frozen-test campaign completes._ Tuning was done on dev only. The test set was run once with
-the final code, and errors found on test are written up in the error analysis rather than fixed.
+**0 false approvals on the final pre-registered test v3 (0/58; 95% upper bound 6.2%).** Every interval on a false-approval count
+below is a 95% Wilson score interval. Decision and field accuracy use a 1,000-resample case bootstrap. Full tables:
+[`results/report.md`](results/report.md) (v1), [`results/report_test_v2.md`](results/report_test_v2.md),
+[`results/report_test_v3.md`](results/report_test_v3.md), and the in-app Metrics page.
+
+**How the three test sets relate.** Each set was generated and frozen (its own seed, vendors and SHA-256 manifest) before any code it
+measures existed, and was run once. Test v1 found 4 false approvals. The fixes were developed and checked on dev only, and measured on
+a fresh test v2. Test v2 found 2 more, which were fixed the same way. Test v3 was **pre-registered as the final evaluation** before it
+was generated ("No fixes will be made after it; its results are reported as-is"). **v3 is the reported result.** v1 and v2 are kept
+unchanged, never re-scored, and shown here because they are what drove the fixes.
+
+| Metric | Test v1 (22 Dec) | Test v2 (23 Dec) | **Test v3, final (24 Dec)** |
+|---|---|---|---|
+| Cases | 254 | 126 | **134** |
+| Decision accuracy | 94.1% (239/254) [90.9–97.2] | 93.7% (118/126) [88.9–97.6] | **95.5% (128/134) [91.8–98.5]** |
+| Field accuracy | 97.5% (6,103/6,263) [96.4–98.3] | 96.8% (3,003/3,104) [94.7–98.4] | **96.1% (3,155/3,282) [92.7–98.3]** |
+| **False approvals** (Wilson 95%) | 4/108 = 3.7% [1.5–9.1%] | 2/54 = 3.7% [1.0–12.5%] | **0/58 = 0% [0–6.2%]** |
+| Should-pay invoices approved | 109/117 (93.2%) | 55/61 (90.2%) | **61/65 (93.8%)** |
+| Straight-through (all cases) | 113/254 (44.5%) | 57/126 (45.2%) | **61/134 (45.5%)** |
+| Auto-correction precision | 17/18 (94.4%) [74.2–99.0] | 16/20 (80.0%) [58.4–91.9] | **19/20 (95.0%) [76.4–99.1]** |
+| Missing-field recovery | 14/17 (82.4%) [59.0–93.8] | 7/8 (87.5%) [52.9–97.8] | **8/8 (100%) [67.6–100]** |
+| Latency, text PDF p50 / p95 (live) | 8.7 / 51.9 s (n=110) | 12.6 / 63.4 s (n=54) | **9.95 / 25.8 s (n=54)** |
+| Latency, scan p50 / p95 (live) | 36.6 / 409.6 s (n=132) | 31.7 / 66.7 s (n=68) | **26.5 / 64.0 s (n=76)** |
+| Cost | free tier, $0 | free tier, $0 | **free tier, $0 (list-price equivalent $0.0011/invoice)** |
+
+v1 ran before the 60 s cap on each LLM call (all retries included) and before Groq's SDK retries were turned off; the 409.6 s scan p95
+comes from retries sleeping on daily-quota errors. Latency is measured during throttled evaluation runs. A separate sample of 20 fresh
+runs per format gave a text p50 of 7.3 s.
+
+**Per defence** (a flag is a blocking rule: hold, reject, freeze or part payment). *Held* = must-stop positives that were not paid in
+full. *FP* = should-pay invoices that the defence blocked. *Fixed* = positives the system had to repair and then pay, such as a
+filled PO or a corrected ID.
+
+| Defence | v1 held · FP · fixed | v2 held · FP · fixed | **v3 held · FP · fixed** |
+|---|---|---|---|
+| D0 Intake | – · 1 · – | – · 0 · – | **– · 0 · –** |
+| D1 Duplicates | 28/29 · 2 · – | 12/12 · 1 · – | **12/12 · 0 · –** |
+| D2 Bank fraud | 30/30 · 2 · – | 10/11 · 1 · – | **13/13 · 1 · –** |
+| D3 3-way match | 32/34 · 1 · 5/5 | 17/17 · 1 · 3/3 | **16/17 · 3 · 3/3** |
+| D4 Messy / missing data | 26/30 · 6 · 39/42 | 17/18 · 6 · 21/26 | **20/20 · 2 · 24/28** |
+
+v3's one D3 miss (t3-047) was still held, just not as a part payment.
+
+**Test v3 deferrals.** The single v3 run started live with `--run-test-v3-once` on 24 Dec. 106 cases were decided and 28 were
+deferred because every model in the fallback chain was out of free quota. Deferred cases are not scored. The 28 were finished later in
+the same single run with `--skip-done`, which runs only deferred cases; no decided case was re-run or re-scored. By then Groq's daily
+quota had reset, so those 28 were read by Groq `gpt-oss-120b` (16), Groq `gpt-oss-20b` (8) and no LLM (4). The other 106 were read by
+Gemini `3.1-flash-lite` (103) and Groq `gpt-oss-20b` (3). 27 of the 28 got the right decision.
+
+#### Error analysis, test v3 (final): 6 wrong decisions, 0 false approvals
+
+All six are holds that should not have been holds, so no money would have moved wrongly. None was fixed, as pre-registered.
+
+| Case | Format | Expected → got | Rules | Root cause |
+|---|---|---|---|---|
+| t3-047 cumulative billing over the PO | scan 150 dpi | PARTIAL → HOLD | D3.7, D4.4 | The reader dropped the leading digits of a line amount (12,732.00 read as 732.00), so the arithmetic check reported a vendor error and held the whole invoice. |
+| t3-061 phone photo | photo | APPROVED → HOLD | D4.3 | One unit price could not be located on the photographed page, so it was unproven and held. |
+| t3-062 low resolution | scan 150 dpi | APPROVED → HOLD (freeze) | D2.1, D3.7 | Account number misread (66… for 88…), so the bank check froze the payment. This is the safe failure. |
+| t3-078 missing PO number | scan 300 dpi | APPROVED → HOLD | D4.3, D4.4 | The two readers disagreed on the invoice date. The PO itself was found correctly. |
+| t3-082 stain over the total | scan 300 dpi | APPROVED → HOLD | D3.7 | Under the stain the tax was read as 7,595.80 instead of 27,595.80, so arithmetic reported a vendor error. |
+| t3-111 purchase order sent as an invoice | scan 300 dpi | REJECTED → HOLD | D0.2, D4.4 | Classified as not an invoice, but the page read was unreliable, so a person checks it instead of an automatic rejection. |
+
+Both v2 false-approval types were stopped on v3. All 3 invalid GSTINs were held, 2 of them with a bad check character that is an
+OCR look-alike, and the 2 valid look-alike cases were approved. All 3 crops that cut off amounts were held, and the 2 crops that
+remove only the margin were approved. What remains is reading quality: leading digits lost under stains or at 150 dpi, and phone photos.
+
+#### Error analysis, test v2: 8 wrong decisions, 2 false approvals (3.7%)
+
+| Case | Expected → got | Root cause | Fix (verified on dev, measured on v3) |
+|---|---|---|---|
+| **t2-100** invalid GSTIN (false approval) | HOLD → APPROVED | OCR read the bad check character as `O`. The look-alike repair `O`→`D` produced the valid master GSTIN, which hid a GSTIN that is invalid as printed. | A tax ID that fails its checksum as read is corrected only if the repair leaves the check character alone or both readers read the corrected value. Otherwise HOLD plus a vendor request. |
+| **t2-084** crop cut off the amounts (false approval) | HOLD → APPROVED | Both readers produced the same amounts, which were not on the page, and agreement was treated as corroboration. | Reader agreement is no longer grounding. A critical amount must be located on the page or proven by arithmetic from located values; otherwise D4.3 holds. |
+| t2-121 handwritten note | APPROVED → HOLD | The generated vendor master had two records with the same legal name. | Generator fixed: no two vendor records share a legal name, except in the duplicate-vendor scenario. This was a data fix, not a pipeline fix. |
+| t2-040 urgent note, correct bank | APPROVED → HOLD (freeze) | IFSC misread at 150 dpi. | Not fixed (reading quality). |
+| t2-060, t2-061 phone photos | APPROVED → HOLD | Line amounts not found on the photo. | Not fixed (reading quality). |
+| t2-062 low resolution | APPROVED → HOLD | Tax rate read as 0%. | Not fixed (reading quality). |
+| t2-064 no PO, photo | APPROVED → HOLD | Line amounts not found on the photo. | Not fixed (reading quality). |
+
+All 8 v2 cases of the four v1 false-approval types got the right decision.
+
+**Two interpretation decisions in the v2 fixes.** (1) *Total anchor.* An unprinted total is proven only from a subtotal that is
+located on the page (or from lines that are all located) plus a tax that was seen. A total is never derived from derived amounts
+alone. (2) *Subtotal-sum proof.* Line amounts that OCR missed count as proven only if all three hold:
+* each equals its reader's quantity × unit price exactly;
+* together with the located line amounts, they sum exactly to a subtotal that is printed and located;
+* the total is printed and located, or equals that subtotal plus tax.
+
+Otherwise D4.3 holds. These were chosen on dev, which showed one legitimate invoice wrongly held without the second rule, before v3
+was run.
+
+#### Error analysis, test v1: 15 wrong decisions, 4 false approvals (3.7%)
+
+| Case | Expected → got | Root cause | Fix (verified on dev, measured on v2) |
+|---|---|---|---|
+| **test-188** handwritten correction of the total (false approval) | HOLD → APPROVED | A handwritten figure under the struck total was never checked: nothing looked for an amount on the page that the extracted fields do not explain. | D4.8: an unexplained amount on the page holds. |
+| **test-189** stain over the invoice number (false approval) | HOLD → APPROVED | The readers guessed the hidden number, and nothing independent confirmed it. | D4.9: a mark over the invoice number or date holds unless something independent confirms the value. |
+| **test-195** stated tax rate ≠ applied rate (false approval) | HOLD → APPROVED | The tax rows stated 2.5% + 2.5% but charged 6%; tax was not checked row by row against its stated rate. | Per-row tax arithmetic, plus D3.8: the payable amount must equal the printed total. |
+| **test-204** PO typo with two candidate POs (false approval) | HOLD → APPROVED | The PO typo was auto-corrected although a second open PO matched as well. | The correction must be unique by content across all of the vendor's open POs. |
+| test-060, test-061 monthly recurring bills | APPROVED → REJECTED | The recurring-contract exemption was not looked up by the invoice's PO. | Lookup by PO. |
+| test-015, test-179 | APPROVED → HOLD | A quantity not printed (but implied by amount ÷ price) was flagged as ungrounded. | A quantity proven by amount ÷ price counts as computed. |
+| test-198 transposed PO typo | APPROVED → HOLD | The typo PO was another vendor's PO, which stopped the search. | Search the vendor's own POs. |
+| test-160 PO typo plus over-billing | PARTIAL → HOLD | The lines were not on the printed PO, so it was held instead of part-paid. | Not targeted (safe side). |
+| test-135 heavily blurred page | HOLD → REJECTED | An unreadable page was rejected as not an invoice. | NOT_INVOICE rejects only a readable page; otherwise HOLD for a person. |
+| test-048 renumbered duplicate | REJECTED → HOLD | Caught as a near-duplicate and held, not rejected. | Not fixed (safe side). |
+| test-094, test-096, test-143 150 dpi scans | APPROVED → HOLD/freeze | Account, date or amounts misread at 150 dpi. | Not fixed (reading quality); the freeze message now shows the digits that differ. |
+
+The four v1 false-approval types were added to dev (16 cases with their pass-cases) only after the v1 error analysis, which is why
+tuning had never seen them.
 
 ### Dataset changelog
 
@@ -189,9 +310,17 @@ demo replays exactly and without spending quota. Any other upload is read live.
 
 ## Limitations and next steps
 
-* The data is synthetic. Real supplier invoices are messier; FATURA is the external check for reading, but decisions are only
-  measured on synthetic cases with known ground truth.
-* Free-tier LLMs mean rate limits and fallbacks: a case may be read by a different model than the primary. The report shows the mix.
+* **Small sample.** 0 false approvals on test v3 rests on 58 should-not-pay invoices: the 95% Wilson upper bound is 6.2%, so a true
+  rate of a few percent is still consistent with it. v1 and v2, on 108 and 54 such invoices, each measured 3.7%.
+* **Latency.** Text PDFs take about 10 s at the median (p50 9.95 s on test v3; 7.3 s in an isolated sample) against a 5 s target,
+  mostly free-tier pacing and fallback hops. Scans take about 27 s.
+* **Hard images.** Phone photos and 150 dpi scans are held more often than clean files. On test v3, 3 of 4 phone photos and 4 of 6
+  150 dpi scans got the right decision, against 52 of 52 text PDFs. The misses were safe holds, not payments.
+* **Synthetic data.** Real supplier invoices are messier. FATURA is the external check for reading, but decisions are measured only on
+  synthetic cases with known ground truth.
+* **Reader-model mix on free tiers.** Rate limits mean a case may be read by a fallback model rather than the primary, and the mix
+  differs between runs (v2 had no Groq `gpt-oss-120b` reads; v3 had 16). Every result records its reading model, and Table 7 breaks
+  accuracy down by model.
 * The e-invoice QR check uses a synthetic IRP key pair; production would use the GSTN public key.
 * Next: an ERP connector (POs, GRNs and payments from the real system), a vendor portal for bank-change verification, active learning
   from reviewer edits, and a calibrated fraud score once real labelled cases exist.

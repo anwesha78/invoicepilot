@@ -385,7 +385,7 @@ def report(m: dict, split: str, extra: dict | None = None) -> str:
          "## Table 1 - Headline", "", "| Metric | Value | 95% CI | n | Target |", "|---|---|---|---|---|",
          f"| Field accuracy | {fmt(t['field_accuracy']['value'])} | {ci(t['field_accuracy']['ci95'])} (bootstrap) | {t['field_accuracy']['n']} fields | >= 95% |",
          f"| Decision accuracy | {fmt(t['decision_accuracy']['value'])} | {ci(t['decision_accuracy']['ci95'])} (bootstrap) | {t['decision_accuracy']['n']} | >= 90% |",
-         f"| False approvals | {t['false_approvals']['value']} | upper bound {fmt(t['false_approvals']['upper95_rule_of_three'])} (rule of three) | "
+         f"| False approvals | {t['false_approvals']['value']} / {t['false_approvals']['n_negatives']} | {ci(t['false_approvals']['wilson95'])} (Wilson) | "
          f"{t['false_approvals']['n_negatives']} should-not-pay | 0 |",
          f"| Auto-correction precision | {fmt(t['autocorrection_precision']['value'])} | {ci(t['autocorrection_precision']['wilson95'])} (Wilson) | "
          f"{t['autocorrection_precision']['made']} corrections | 100% |",

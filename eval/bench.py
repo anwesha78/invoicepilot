@@ -43,6 +43,7 @@ def main(argv=None):
     ap.add_argument("--text-model", default=config.TEXT_LLM)
     ap.add_argument("--engines", default="rapidocr,doctr,paddleocr")
     ap.add_argument("--vision", default="gemini:gemini-3.1-flash-lite,gemini:gemini-3.5-flash,groq:qwen/qwen3.8-27b")
+    ap.add_argument("--deadline", type=float, default=None, help="epoch seconds; scans not reached by then are reported as not run")
     a = ap.parse_args(argv)
     gts = []
     for p in sorted(glob.glob(str(config.EVAL_DIR / "dev" / "ground_truth" / "*.json"))):
@@ -52,8 +53,11 @@ def main(argv=None):
         gts.append(g)
     gts = gts[: a.n]
     rows = {}
-    deferred = 0
+    deferred = not_run = 0
     for g in gts:
+        if a.deadline and time.time() > a.deadline:
+            not_run += 1
+            continue
         data = (config.EVAL_DIR / "dev" / "files" / g["file"]).read_bytes()
         for eng in a.engines.split(","):
             t = time.perf_counter()
@@ -83,17 +87,19 @@ def main(argv=None):
     for k, v in rows.items():
         out[k] = dict(cases=v["n"], field_accuracy=round(v["ok"] / v["f"], 4) if v["f"] else None, cer=round(v["e"] / v["c"], 4) if v["c"] else None,
                       latency_p50_s=pct(v["lat"], .5), ocr_p50_s=pct(v["ocr"], .5), failures=v["fail"], cached_calls=v["cached"])
-    out["_meta"] = dict(cases=len(gts), deferred_calls=deferred, complete=deferred == 0)
+    out["_meta"] = dict(cases=len(gts), deferred_calls=deferred, not_run=not_run, complete=deferred == 0 and not_run == 0)
     config.RESULTS.mkdir(exist_ok=True)
     (config.RESULTS / "readers.json").write_text(json.dumps(out, indent=1))
     md = ["| Reader | Cases | Field accuracy | CER (IDs, names, dates, account) | Latency p50 (live) | OCR p50 | Failures |", "|---|---|---|---|---|---|---|"]
     for k, r in sorted(((k, v) for k, v in out.items() if k != "_meta"), key=lambda x: -(x[1]["field_accuracy"] or 0)):
-        md.append(f"| {k} | {r['cases']} | {_p(r['field_accuracy'])} | {_p(r['cer'])} | {r['latency_p50_s']} s | {r['ocr_p50_s'] or '-'} s | {r['failures']} |")
+        md.append(f"| {k} | {r['cases']} | {_p(r['field_accuracy'])} | {_p(r['cer'])} | {str(r['latency_p50_s']) + ' s' if r['latency_p50_s'] is not None else 'cached'} | {r['ocr_p50_s'] or '-'} s | {r['failures']} |")
     md.append(f"\nDev scans only (n = {len(gts)}: 300/150 dpi, photo, rotated, JPG/PNG, blur/fade/stain). Each OCR engine feeds the same text LLM "
               f"({a.text_model}); vision models read the page image alone. The production pipeline runs the best OCR reader AND a vision reader and "
               "reconciles them (Table 1). Latency counts live calls only.")
-    if deferred:
-        md.append(f"\n**PARTIAL: {deferred} reader calls deferred for free-tier quota; re-run `make bench` to complete.**")
+    if deferred or not_run:
+        md.append(f"\n**PARTIAL: {deferred} reader calls deferred for free-tier quota" + (f", {not_run} scans not run" if not_run else "") +
+                  ". The Cases column gives the exact n each reader was scored on; the run stopped at the 25 Dec 2026 23:59 IST reporting deadline "
+                  "and was not extended.**")
     (config.RESULTS / "readers.md").write_text("\n".join(md) + "\n")
     return out["_meta"]
     print("\n".join(md))

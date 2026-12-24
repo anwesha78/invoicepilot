@@ -119,6 +119,8 @@ def demo_cases():
 
 
 _lat_cache: dict = {}
+FINAL_SPLIT = "test_v3"        # the final, pre-registered test set; its numbers are the reported result
+PUBLIC_SPLITS = ("test_v3", "test_v2", "test")   # dev was used for tuning, so its numbers are never shown as a result
 
 
 def _live_latency() -> dict:
@@ -130,7 +132,7 @@ def _live_latency() -> dict:
         return {}
     if _lat_cache.get("mt") != mt:
         try:
-            _lat_cache.update(mt=mt, v=json.loads(p.read_text()).get("test", {}).get("table1", {}).get("latency_s", {}) or {})
+            _lat_cache.update(mt=mt, v=json.loads(p.read_text()).get(FINAL_SPLIT, {}).get("table1", {}).get("latency_s", {}) or {})
         except (ValueError, OSError):
             _lat_cache.update(mt=mt, v={})
     return _lat_cache["v"]
@@ -367,7 +369,8 @@ def impact():
 @app.get("/api/metrics")
 def metrics():
     p = config.RESULTS / "metrics.json"
-    out = dict(splits=json.loads(p.read_text()) if p.exists() else {})
+    allm = json.loads(p.read_text()) if p.exists() else {}
+    out = dict(splits={k: allm[k] for k in PUBLIC_SPLITS if k in allm}, final=FINAL_SPLIT)
     for k in ("readers", "fatura"):        # Table 6 (reader benchmark) and Table 5c (FATURA), once they have run
         q = config.RESULTS / f"{k}.json"
         out[k] = json.loads(q.read_text()) if q.exists() else None
