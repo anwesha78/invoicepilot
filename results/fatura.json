@@ -1,0 +1,47 @@
+{
+ "clean": {
+  "field_accuracy": 0.9752,
+  "fields": 242,
+  "per_field": {
+   "invoice_number": 0.9773,
+   "invoice_date": 1.0,
+   "due_date": 1.0,
+   "vendor_name": 0.9412,
+   "total": 1.0,
+   "subtotal": 1.0,
+   "vendor_tax_id": 0.4,
+   "po_number": 1.0
+  },
+  "invoices": 50,
+  "latency_p50_s": 4.6417165831662714
+ },
+ "degraded": {
+  "field_accuracy": 0.9504,
+  "fields": 242,
+  "per_field": {
+   "invoice_number": 0.9318,
+   "invoice_date": 0.9388,
+   "due_date": 0.9655,
+   "vendor_name": 0.9118,
+   "total": 1.0,
+   "subtotal": 1.0,
+   "vendor_tax_id": 0.6,
+   "po_number": 1.0
+  },
+  "invoices": 50,
+  "latency_p50_s": 4.695984208025038
+ },
+ "_meta": {
+  "deferred": 0,
+  "not_run": 0,
+  "complete": true,
+  "planned_invoices": 50,
+  "planned_readings": 100,
+  "degraded_mix": {
+   "scan": 13,
+   "lowres": 13,
+   "fade": 12,
+   "photocopy": 12
+  }
+ }
+}

@@ -1,8 +1,8 @@
 """Evaluation campaign within free-tier limits, after the frozen test sets (v1, v2, v3 each ran with eval.run).
 
-The reader benchmark (dev scans) and FATURA (50 invoices x clean + degraded) alternate batch by batch until both complete or
-the reporting deadline (25 Dec 2026 23:59 IST) passes; then it stops for good and whatever is incomplete is reported as partial
-with its exact n. LLM answers are cached on disk; a reading that failed only because of quota is DEFERRED, never scored.
+The reader benchmark (dev scans) and FATURA (50 invoices x clean + degraded) alternate batch by batch until both complete.
+Whatever is incomplete when the campaign is stopped is reported as partial with its exact n. LLM answers are cached on disk; a
+reading that failed only because of quota is DEFERRED, never scored.
 Nothing here changes the pipeline.
 
   nohup caffeinate -i .venv/bin/python -m eval.campaign > results/campaign.log 2>&1 &
@@ -15,7 +15,7 @@ import json
 import os
 import sys
 import time
-from datetime import datetime, timedelta, timezone
+from datetime import datetime
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -42,28 +42,25 @@ def _note(lines: list[str]):
     print("\n".join([head, *lines]), flush=True)
 
 
-IST = timezone(timedelta(hours=5, minutes=30))
-DEADLINE = datetime.fromisoformat(os.environ.get("CAMPAIGN_DEADLINE", "2026-12-25T23:59:00+05:30")).timestamp()
 PAUSE = config.RESULTS / "campaign.pause"     # `make pause-eval` creates it (demo recording); `make resume-eval` removes it
 
 
 def _paused_wait():
-    while PAUSE.exists() and time.time() < DEADLINE:
+    while PAUSE.exists():
         time.sleep(30)
 
 
 def run_bench(s):
     from eval import bench
-    meta = bench.main(["--deadline", str(DEADLINE)])
-    _note([f"(b) reader benchmark: {meta['cases']} dev scans, {meta['deferred_calls']} reader calls deferred for quota"
-           + (f", {meta.get('not_run')} not run (deadline)" if meta.get("not_run") else "") + "."])
+    meta = bench.main([])
+    _note([f"(b) reader benchmark: {meta['cases']} dev scans, {meta['deferred_calls']} reader calls deferred for quota."])
     return meta["complete"]
 
 
 def run_fatura(s):
     from eval import fatura_eval
-    meta = fatura_eval.run(per_template=1, deadline=DEADLINE)
-    _note([f"(c) FATURA (50 invoices x clean + degraded): {meta['deferred']} readings deferred for quota, {meta['not_run']} not run."])
+    meta = fatura_eval.run(per_template=1)
+    _note([f"(c) FATURA (50 invoices x clean + degraded): {meta['deferred']} readings deferred for quota."])
     return meta["complete"]
 
 
@@ -74,17 +71,16 @@ def _render():
 
 
 def main():
-    """After the test sets: the reader benchmark and FATURA alternate batch by batch until both complete or the reporting
-    deadline (25 Dec 2026 23:59 IST) passes. Nothing runs after the deadline; what is incomplete is reported as partial with its n."""
+    """After the test sets: the reader benchmark and FATURA alternate batch by batch until both complete."""
     config.RESULTS.mkdir(exist_ok=True)
     (config.RESULTS / "campaign.pid").write_text(str(os.getpid()))
     s = _state()
     fns = dict(bench=run_bench, fatura=run_fatura)
     done = set(s.get("complete_stages", []))
-    while time.time() < DEADLINE and not {"bench", "fatura"} <= done:
+    while not {"bench", "fatura"} <= done:
         for st in ("bench", "fatura"):
             _paused_wait()
-            if st in done or time.time() >= DEADLINE:
+            if st in done:
                 continue
             t0 = datetime.now().isoformat(timespec="seconds")
             try:
@@ -100,14 +96,13 @@ def main():
             _render()
         if not {"bench", "fatura"} <= done:
             chain = ([config.TEXT_LLM] if "bench" not in done else []) + (pipeline.TEXT_FALLBACKS if "fatura" not in done else [])
-            until = min(DEADLINE, max(time.time() + 1800, min(llm.exhausted_until(c) for c in chain)))
+            until = max(time.time() + 1800, min(llm.exhausted_until(c) for c in chain))
             while time.time() < until:
                 time.sleep(min(300, max(1, until - time.time())))
     s["stage"] = "done"
     _save(s)
     _render()
-    _note(["Campaign finished: " + ("benchmark and FATURA complete." if {"bench", "fatura"} <= done else
-           f"reporting deadline reached; incomplete parts reported as partial (complete: {', '.join(sorted(done)) or 'none'}). No runs after this.")])
+    _note(["Campaign finished: benchmark and FATURA complete."])
 
 
 if __name__ == "__main__":

@@ -85,3 +85,6 @@ Next: resume benchmark after the quota resets.
 ### 2026-12-24 21:29
 (b) reader benchmark: 24 dev scans, 47 reader calls deferred for quota.
 
+### 2026-12-24 22:02
+(b) reader benchmark: 24 dev scans, 45 reader calls deferred for quota.
+

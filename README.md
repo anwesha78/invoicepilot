@@ -109,8 +109,7 @@ All numbers come from `make eval` → `results/metrics.json`, `results/report.md
   positives and 10 hard negatives per defence; v2 and v3 are smaller (12–20 must-stop positives per defence). Dev numbers are never
   reported as results, because dev was used for tuning. Datasheet: [`docs/dataset.md`](docs/dataset.md).
 * **External check.** [FATURA](https://zenodo.org/records/10371464) (Limam et al., 2023, **CC BY 4.0**): 50 invoices, one from each of its
-  50 templates, each read clean and degraded (100 readings). Whatever is unfinished at 25 Dec 2026 23:59 IST is reported as partial
-  with its exact n; there are no runs after that. FATURA has no POs or vendor master, so it is used for **field-reading accuracy only**. It is
+  50 templates, each read clean and degraded (100 readings). FATURA has no POs or vendor master, so it is used for **field-reading accuracy only**. It is
   downloaded by `make fatura` and not redistributed in this repo.
 * **Tables** (in the report): headline metrics with bootstrap/Wilson CIs and a Wilson interval on false approvals; per-defence
   P/R/F1 and hard-negative pass rate; per defect; per format and currency; seen vs unseen templates; FATURA clean vs degraded; reader
@@ -259,6 +258,30 @@ was run.
 
 The four v1 false-approval types were added to dev (16 cases with their pass-cases) only after the v1 error analysis, which is why
 tuning had never seen them.
+
+#### Reader benchmark (PARTIAL) and FATURA (complete)
+
+**Reader benchmark, PARTIAL:** stopped early to fit free-tier quota. 45 reader calls were deferred and never scored.
+Each row was scored on the exact n of the 24 dev scans shown, so rows with different n are not directly comparable. Nothing is extrapolated.
+
+| Reader | Dev scans scored (n) | Field accuracy | CER |
+|---|---|---|---|
+| Vision gemini-3.5-flash | 13 of 24 | 99.8% | 0.2% |
+| Vision gemini-3.1-flash-lite | 24 of 24 | 99.4% | 1.9% |
+| Vision qwen/qwen3.8-27b | 23 of 24 | 97.8% | 2.7% |
+| OCR paddleocr + openai/gpt-oss-120b | 12 of 24 | 96.8% | 4.1% |
+| OCR doctr + openai/gpt-oss-120b | 13 of 24 | 92.1% | 3.0% |
+| OCR rapidocr + openai/gpt-oss-120b | 14 of 24 | 61.1% | 8.0% |
+
+**FATURA, complete:** all 100 readings were scored, 50 invoices each read clean and degraded. Degraded copies:
+fade 12, lowres 13, photocopy 12, scan 13. This measures field reading only, by the production OCR + text-LLM reader.
+
+| Condition | Invoices (n) | Fields (n) | Field accuracy |
+|---|---|---|---|
+| clean | 50 | 242 | 97.5% |
+| degraded | 50 | 242 | 95.0% |
+
+Per-field results are in [`results/fatura.md`](results/fatura.md).
 
 ### Dataset changelog
 

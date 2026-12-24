@@ -3,7 +3,7 @@
   "cases": 14,
   "field_accuracy": 0.6105,
   "cer": 0.0804,
-  "latency_p50_s": 10.29,
+  "latency_p50_s": 10.34,
   "ocr_p50_s": 1.24,
   "failures": 1,
   "cached_calls": 13
@@ -27,19 +27,19 @@
   "cached_calls": 13
  },
  "OCR doctr + openai/gpt-oss-120b": {
-  "cases": 12,
-  "field_accuracy": 0.9184,
-  "cer": 0.0318,
-  "latency_p50_s": null,
+  "cases": 13,
+  "field_accuracy": 0.9208,
+  "cer": 0.0296,
+  "latency_p50_s": 4.87,
   "ocr_p50_s": 2.29,
   "failures": 0,
   "cached_calls": 12
  },
  "OCR paddleocr + openai/gpt-oss-120b": {
-  "cases": 11,
-  "field_accuracy": 0.9693,
-  "cer": 0.0444,
-  "latency_p50_s": null,
+  "cases": 12,
+  "field_accuracy": 0.9681,
+  "cer": 0.0411,
+  "latency_p50_s": 46.0,
   "ocr_p50_s": 25.64,
   "failures": 0,
   "cached_calls": 11
@@ -55,7 +55,7 @@
  },
  "_meta": {
   "cases": 24,
-  "deferred_calls": 47,
+  "deferred_calls": 45,
   "not_run": 0,
   "complete": false
  }

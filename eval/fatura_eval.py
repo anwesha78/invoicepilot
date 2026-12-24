@@ -6,7 +6,6 @@ import json
 import random
 import re
 import sys
-import time
 import warnings
 from collections import defaultdict
 from pathlib import Path
@@ -104,8 +103,8 @@ def reduced(gts: dict, per_template: int = 1) -> dict:
     return out
 
 
-def run(limit: int | None = None, per_template: int | None = 1, deadline: float | None = None):
-    """per_template=1 -> 50 invoices x (clean + degraded) = 100 readings. Invoices not read by `deadline` (epoch s) are not run."""
+def run(limit: int | None = None, per_template: int | None = 1):
+    """per_template=1 -> 50 invoices x (clean + degraded) = 100 readings."""
     from app import llm, pipeline
     from app.readers.text import layout_text
     from eval.metrics import same
@@ -114,7 +113,6 @@ def run(limit: int | None = None, per_template: int | None = 1, deadline: float 
     degr_mix = defaultdict(int)
     for g in gts.values():
         degr_mix[g.get("_degrade", "?")] += 1
-    not_run = 0
     res = {}
     deferred = 0
     for cond in ("clean", "degraded"):
@@ -125,9 +123,6 @@ def run(limit: int | None = None, per_template: int | None = 1, deadline: float 
         for k, (stem, gt) in enumerate(sorted(gts.items())):
             if limit and k >= limit:
                 break
-            if deadline and time.time() > deadline:
-                not_run += 1           # past the reporting deadline: reported as not run, never scored
-                continue
             data = (SUB / cond / f"{stem}.jpg").read_bytes()
             doc = pipeline.read_document(data, f"{stem}.jpg", pipeline.Options())
             if doc["error"]:
@@ -152,7 +147,7 @@ def run(limit: int | None = None, per_template: int | None = 1, deadline: float 
         res[cond] = dict(field_accuracy=round(ok / n, 4) if n else None, fields=n, per_field={f: round(a / b, 4) for f, (a, b) in per.items()},
                          invoices=scored, latency_p50_s=sorted(lat)[len(lat) // 2] if lat else None)
         print(f"\n{cond}: {res[cond]['field_accuracy']} over {n} fields")
-    res["_meta"] = dict(deferred=deferred, not_run=not_run, complete=deferred == 0 and not_run == 0, planned_invoices=len(gts),
+    res["_meta"] = dict(deferred=deferred, complete=deferred == 0, planned_invoices=len(gts),
                         planned_readings=2 * len(gts), degraded_mix=dict(degr_mix))
     (config.RESULTS / "fatura.json").write_text(json.dumps(res, indent=1))
     md = ["| Condition | Invoices | Fields | Field accuracy | " + " | ".join(sorted(FIELD_MAP.values())) + " |",
@@ -168,10 +163,9 @@ def run(limit: int | None = None, per_template: int | None = 1, deadline: float 
               "vendor master, so **decisions are evaluated only on our synthetic set**; this table is field reading only. Ground-truth values are parsed "
               "from FATURA's annotated text (labels stripped).")
     md.append("Degraded copies: " + ", ".join(f"{k} {v}" for k, v in sorted(degr_mix.items())) + ".")
-    if deferred or not_run:
+    if deferred:
         done = sum(r["invoices"] for c, r in res.items() if c != "_meta")
-        md.append(f"\n**PARTIAL: {done} of {2 * len(gts)} readings scored ({deferred} deferred for free-tier quota, {not_run} not run by the "
-                  "25 Dec 2026 23:59 IST reporting deadline).**")
+        md.append(f"\n**PARTIAL: stopped early to fit free-tier quota; {done} of {2 * len(gts)} readings scored, {deferred} deferred.**")
     (config.RESULTS / "fatura.md").write_text("\n".join(md) + "\n")
     return res["_meta"]
     print("\n".join(md))

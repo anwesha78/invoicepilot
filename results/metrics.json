@@ -59,24 +59,44 @@
     "of_expected_approved": 0.975
    },
    "latency_s": {
-    "text_p50": null,
-    "text_p95": null,
-    "n_text_live": 0,
-    "scan_p50": 23.91,
+    "text_p50": 6.13,
+    "text_p95": 6.13,
+    "n_text_live": 1,
+    "scan_p50": 24.24,
     "scan_p95": 72.88,
-    "n_scan_live": 14,
+    "n_scan_live": 13,
     "all_runs": {
-     "text_p50": null,
-     "text_p95": null,
-     "scan_p50": 12.97,
-     "scan_p95": 38.37
+     "text_p50": 0.14,
+     "text_p95": 0.77,
+     "scan_p50": 16.73,
+     "scan_p95": 60.06
+    },
+    "by_format": {
+     "born_digital": {
+      "p50": 6.13,
+      "n": 1
+     },
+     "photo": {
+      "p50": 12.62,
+      "n": 1
+     },
+     "png": {
+      "p50": 24.24,
+      "n": 3
+     },
+     "scan150": {
+      "p50": 38.37,
+      "n": 1
+     },
+     "scan300": {
+      "p50": 23.91,
+      "n": 8
+     }
     }
    },
    "cost": {
     "free_tier_usd": 0.0,
-    "list_price_usd_total": 0.153,
-    "list_price_usd_per_invoice": 0.00178,
-    "note": "Groq + Gemini free tiers; list price = public per-token prices x tokens used (live calls only; cached calls cost 0)"
+    "note": "Groq + Gemini free tiers. No paid-tier equivalent is reported: token counts are not logged per case, so it could not be checked from results/."
    },
    "cache": {
     "cases_fully_cached": 69,
@@ -92,6 +112,25 @@
     "precision": null,
     "recall": null,
     "f1": null,
+    "new": {
+     "stop_positives": 0,
+     "tp": 0,
+     "fn": 0,
+     "fp": 0,
+     "precision": null,
+     "recall": null,
+     "f1": null,
+     "fp_cases": [],
+     "signals_cases": 0,
+     "held_correctly": {
+      "k": 0,
+      "n": 0
+     },
+     "fixed_and_approved_correctly": {
+      "k": 0,
+      "n": 0
+     }
+    },
     "decision_acc_positives": null,
     "hard_negatives": 0,
     "hard_negative_pass": null,
@@ -105,6 +144,25 @@
     "precision": 0.6471,
     "recall": 1.0,
     "f1": 0.7857,
+    "new": {
+     "stop_positives": 11,
+     "tp": 11,
+     "fn": 0,
+     "fp": 0,
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0,
+     "fp_cases": [],
+     "signals_cases": 6,
+     "held_correctly": {
+      "k": 11,
+      "n": 11
+     },
+     "fixed_and_approved_correctly": {
+      "k": 0,
+      "n": 0
+     }
+    },
     "decision_acc_positives": 1.0,
     "hard_negatives": 5,
     "hard_negative_pass": 0.8,
@@ -120,6 +178,27 @@
     "precision": 0.2432,
     "recall": 0.9,
     "f1": 0.383,
+    "new": {
+     "stop_positives": 10,
+     "tp": 9,
+     "fn": 1,
+     "fp": 1,
+     "precision": 0.9,
+     "recall": 0.9,
+     "f1": 0.9,
+     "fp_cases": [
+      "dev-026-d1neg-split-invoices-one-po"
+     ],
+     "signals_cases": 35,
+     "held_correctly": {
+      "k": 10,
+      "n": 10
+     },
+     "fixed_and_approved_correctly": {
+      "k": 0,
+      "n": 0
+     }
+    },
     "decision_acc_positives": 1.0,
     "hard_negatives": 4,
     "hard_negative_pass": 1.0,
@@ -133,6 +212,25 @@
     "precision": 0.5238,
     "recall": 0.9167,
     "f1": 0.6667,
+    "new": {
+     "stop_positives": 11,
+     "tp": 11,
+     "fn": 0,
+     "fp": 0,
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0,
+     "fp_cases": [],
+     "signals_cases": 0,
+     "held_correctly": {
+      "k": 11,
+      "n": 11
+     },
+     "fixed_and_approved_correctly": {
+      "k": 1,
+      "n": 1
+     }
+    },
     "decision_acc_positives": 1.0,
     "hard_negatives": 3,
     "hard_negative_pass": 1.0,
@@ -146,6 +244,25 @@
     "precision": 0.8571,
     "recall": 0.2609,
     "f1": 0.4,
+    "new": {
+     "stop_positives": 10,
+     "tp": 6,
+     "fn": 4,
+     "fp": 0,
+     "precision": 1.0,
+     "recall": 0.6,
+     "f1": 0.75,
+     "fp_cases": [],
+     "signals_cases": 0,
+     "held_correctly": {
+      "k": 10,
+      "n": 10
+     },
+     "fixed_and_approved_correctly": {
+      "k": 13,
+      "n": 13
+     }
+    },
     "decision_acc_positives": 1.0,
     "hard_negatives": 3,
     "hard_negative_pass": 1.0,
@@ -418,6 +535,92 @@
     }
    }
   },
+  "table7": {
+   "text_or_ocr": {
+    "gemini:gemini-3.1-flash-lite (fallback)": {
+     "n": 7,
+     "decision_acc": 1.0,
+     "field_acc": 0.994,
+     "false_approvals": 0
+    },
+    "gemini:gemini-3.5-flash-lite (fallback)": {
+     "n": 4,
+     "decision_acc": 1.0,
+     "field_acc": 0.9793,
+     "false_approvals": 0
+    },
+    "groq:openai/gpt-oss-120b (primary)": {
+     "n": 70,
+     "decision_acc": 0.9857,
+     "field_acc": 0.964,
+     "false_approvals": 0
+    },
+    "groq:openai/gpt-oss-20b (fallback)": {
+     "n": 2,
+     "decision_acc": 1.0,
+     "field_acc": 0.9362,
+     "false_approvals": 0
+    },
+    "no text/OCR reading": {
+     "n": 3,
+     "decision_acc": 1.0,
+     "field_acc": 0.9592,
+     "false_approvals": 0
+    }
+   },
+   "provider": {
+    "Gemini fallback": {
+     "n": 11,
+     "decision_acc": 1.0,
+     "field_acc": 0.9853,
+     "false_approvals": 0
+    },
+    "Groq fallback": {
+     "n": 2,
+     "decision_acc": 1.0,
+     "field_acc": 0.9362,
+     "false_approvals": 0
+    },
+    "Groq primary (gpt-oss-120b)": {
+     "n": 70,
+     "decision_acc": 0.9857,
+     "field_acc": 0.964,
+     "false_approvals": 0
+    },
+    "no text/OCR reading": {
+     "n": 3,
+     "decision_acc": 1.0,
+     "field_acc": 0.9592,
+     "false_approvals": 0
+    }
+   },
+   "vision": {
+    "gemini:gemini-3.1-flash-lite": {
+     "n": 44,
+     "decision_acc": 1.0,
+     "field_acc": 0.9624,
+     "false_approvals": 0
+    },
+    "gemini:gemini-3.5-flash": {
+     "n": 3,
+     "decision_acc": 1.0,
+     "field_acc": 1.0,
+     "false_approvals": 0
+    },
+    "gemini:gemini-3.5-flash-lite": {
+     "n": 2,
+     "decision_acc": 1.0,
+     "field_acc": 0.9545,
+     "false_approvals": 0
+    },
+    "no vision reader (text PDF)": {
+     "n": 37,
+     "decision_acc": 0.973,
+     "field_acc": 0.9655,
+     "false_approvals": 0
+    }
+   }
+  },
   "confusion": {
    "APPROVED": {
     "APPROVED": 39,
@@ -464,18 +667,18 @@
    "bank.swift": 2,
    "line.unit_price": 2,
    "line.amount": 2,
+   "payment_terms": 1,
    "vendor_name": 1,
    "tax_amount": 1,
-   "total": 1,
    "currency": 1,
-   "payment_terms": 1,
+   "total": 1,
    "document_type": 1
   },
   "coverage": {
-   "in_set": 86,
+   "in_set": 110,
    "evaluated": 86,
    "deferred": 0,
-   "not_run": 0,
+   "not_run": 24,
    "reader_models": {
     "groq:openai/gpt-oss-120b": 70,
     "gemini:gemini-3.5-flash-lite": 6,
@@ -1482,8 +1685,8 @@
    "payment_terms": 4,
    "total": 4,
    "currency": 3,
-   "vendor_name": 3,
    "tax_amount": 3,
+   "vendor_name": 3,
    "line.quantity": 2,
    "due_date": 1,
    "document_type": 1
@@ -2337,9 +2540,9 @@
    "po_number": 3,
    "bank.account_number": 3,
    "bank.swift": 3,
+   "currency": 1,
    "document_type": 1,
    "vendor_name": 1,
-   "currency": 1,
    "due_date": 1
   },
   "coverage": {

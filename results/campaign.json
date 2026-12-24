@@ -120,6 +120,12 @@
    "started": "2026-12-24T21:28:54",
    "ended": "2026-12-24T21:29:11",
    "complete": false
+  },
+  {
+   "stage": "bench",
+   "started": "2026-12-24T21:59:40",
+   "ended": "2026-12-24T22:02:27",
+   "complete": false
   }
  ],
  "complete_stages": [
