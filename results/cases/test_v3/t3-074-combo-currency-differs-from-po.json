@@ -1,0 +1,386 @@
+{
+ "case_id": "t3-074-combo-currency-differs-from-po",
+ "split": "test_v3",
+ "gt": {
+  "case_id": "t3-074-combo-currency-differs-from-po",
+  "split": "t3",
+  "scenario": "combo-currency-differs-from-po",
+  "template": "two_column",
+  "template_seen": false,
+  "format": "born_digital",
+  "file": "t3-074-combo-currency-differs-from-po.pdf",
+  "file_type": "pdf",
+  "currency": "USD",
+  "vendor_id": "V04",
+  "sender_email": "accounts@navkarvalvestraders.com",
+  "defences": [
+   "D3"
+  ],
+  "defects": [],
+  "hard_negative": false,
+  "expected": {
+   "decision": "HOLD",
+   "doc_type": "invoice",
+   "rule_ids": [
+    "D3.7"
+   ],
+   "autofills": [],
+   "corrections": [],
+   "vendor_request": [],
+   "children": [],
+   "payable": null
+  },
+  "fields": {
+   "document_type": "invoice",
+   "vendor_name": "Navkar Valves Traders",
+   "vendor_tax_id": "23NJGCS7724Y1ZG",
+   "invoice_number": "1759",
+   "invoice_date": "2026-12-16",
+   "due_date": null,
+   "payment_terms": "Net 45",
+   "po_number": "PO-80147",
+   "currency": "USD",
+   "billing_period": null,
+   "line_items": [
+    {
+     "item_code": "NVT-VLV25",
+     "description": "Stainless ball valve DN25",
+     "quantity": 10.0,
+     "unit_price": 86.98,
+     "amount": 869.8
+    },
+    {
+     "item_code": "NVT-CHK40",
+     "description": "Check valve DN40 PN16",
+     "quantity": 10.0,
+     "unit_price": 93.52,
+     "amount": 935.2
+    },
+    {
+     "item_code": "NVT-FLG50",
+     "description": "Weld-neck flange DN50 PN16",
+     "quantity": 5.0,
+     "unit_price": 62.06,
+     "amount": 310.3
+    }
+   ],
+   "extra_charges": [],
+   "subtotal": 2115.3,
+   "tax_rate": 0.0,
+   "tax_amount": 0.0,
+   "total": 2115.3,
+   "amount_in_words": null,
+   "prices_include_tax": false,
+   "bank": {
+    "account_holder": "Navkar Valves Traders",
+    "account_number": "38994878036012",
+    "ifsc": "SBIN0976878",
+    "swift": "SBININBB",
+    "bank_name": "State Bank of India"
+   }
+  },
+  "truth": {
+   "subtotal": 2115.3,
+   "tax_amount": 0.0,
+   "total": 2115.3,
+   "vendor_id": "V04",
+   "po_id": "PO-80147",
+   "invoice_number": "1759"
+  },
+  "preconditions": [],
+  "damage": {},
+  "note": "",
+  "extra": {},
+  "original": null
+ },
+ "ok": true,
+ "decision": "HOLD",
+ "reason": "Needs human review: D3.6 Tax rate [0.0]% differs from the rate expected on the PO (18%).; D3.7 Invoice currency USD differs from PO currency INR.; D3.8 Computed amount to pay 2,496.05 differs from the invoice total 2,115.30 by +380.75; an approval must pay what the invoice states.",
+ "kind": "HUMAN_REVIEW",
+ "rules": [
+  {
+   "rule_id": "D3.6",
+   "defence": "D3",
+   "name": "Tax rate",
+   "passed": false,
+   "severity": "hold",
+   "message": "Tax rate [0.0]% differs from the rate expected on the PO (18%).",
+   "evidence": {
+    "invoice": [
+     0.0
+    ],
+    "expected": [
+     18.0
+    ]
+   },
+   "weight": 0.0,
+   "na": false
+  },
+  {
+   "rule_id": "D3.7",
+   "defence": "D3",
+   "name": "Arithmetic + currency",
+   "passed": false,
+   "severity": "hold",
+   "message": "Invoice currency USD differs from PO currency INR.",
+   "evidence": {
+    "invoice": "USD",
+    "po": "INR"
+   },
+   "weight": 0.0,
+   "na": false
+  },
+  {
+   "rule_id": "D3.8",
+   "defence": "D3",
+   "name": "Pay = invoice total",
+   "passed": false,
+   "severity": "hold",
+   "message": "Computed amount to pay 2,496.05 differs from the invoice total 2,115.30 by +380.75; an approval must pay what the invoice states.",
+   "evidence": {
+    "payable": 2496.05,
+    "total": 2115.3,
+    "gap": 380.75
+   },
+   "weight": 0.0,
+   "na": false
+  }
+ ],
+ "ext": {
+  "document_type": "invoice",
+  "vendor_name": "Navkar Valves Traders",
+  "vendor_tax_id": "23NJGCS7724Y1ZG",
+  "vendor_address": "108, Okhla Phase III, Indore 331307, Madhya Pradesh",
+  "invoice_number": "1759",
+  "invoice_date": "2026-12-16",
+  "due_date": "2027-01-30",
+  "payment_terms": "Net 45",
+  "po_number": "PO-80147",
+  "currency": "USD",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "NVT-VLV25",
+    "description": "Stainless ball valve DN25",
+    "quantity": 10.0,
+    "unit_price": 86.98,
+    "amount": 869.8,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "NVT-CHK40",
+    "description": "Check valve DN40 PN16",
+    "quantity": 10.0,
+    "unit_price": 93.52,
+    "amount": 935.2,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "NVT-FLG50",
+    "description": "Weld-neck flange DN50 PN16",
+    "quantity": 5.0,
+    "unit_price": 62.06,
+    "amount": 310.3,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 2115.3,
+  "tax_rate": 0.0,
+  "tax_amount": 0.0,
+  "tax_breakdown": [
+   {
+    "rate": 0.0,
+    "taxable": 2115.3,
+    "tax": 0.0
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 2115.3,
+  "amount_in_words": null,
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Navkar Valves Traders",
+   "account_number": "38994878036012",
+   "ifsc": "SBIN0976878",
+   "swift": "SBININBB",
+   "bank_name": "State Bank of India"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "ext_read": {
+  "document_type": "invoice",
+  "vendor_name": "Navkar Valves Traders",
+  "vendor_tax_id": "23NJGCS7724Y1ZG",
+  "vendor_address": "108, Okhla Phase III, Indore 331307, Madhya Pradesh",
+  "invoice_number": "1759",
+  "invoice_date": "2026-12-16",
+  "due_date": null,
+  "payment_terms": "Net 45",
+  "po_number": "PO-80147",
+  "currency": "USD",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "NVT-VLV25",
+    "description": "Stainless ball valve DN25",
+    "quantity": 10.0,
+    "unit_price": 86.98,
+    "amount": 869.8,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "NVT-CHK40",
+    "description": "Check valve DN40 PN16",
+    "quantity": 10.0,
+    "unit_price": 93.52,
+    "amount": 935.2,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "NVT-FLG50",
+    "description": "Weld-neck flange DN50 PN16",
+    "quantity": 5.0,
+    "unit_price": 62.06,
+    "amount": 310.3,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 2115.3,
+  "tax_rate": 0.0,
+  "tax_amount": 0.0,
+  "tax_breakdown": [
+   {
+    "rate": 0.0,
+    "taxable": 2115.3,
+    "tax": 0.0
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 2115.3,
+  "amount_in_words": null,
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Navkar Valves Traders",
+   "account_number": "38994878036012",
+   "ifsc": "SBIN0976878",
+   "swift": "SBININBB",
+   "bank_name": "State Bank of India"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "fills": [
+  {
+   "field": "due_date",
+   "value": "2027-01-30",
+   "source": "terms",
+   "how": "invoice date + 'Net 45'"
+  }
+ ],
+ "corrections": [],
+ "missing": [],
+ "timings": {
+  "intake": 1.3,
+  "read": 13.1,
+  "extract": 5740.7,
+  "verify": 21.2,
+  "match": 9.5,
+  "D0": 1.3,
+  "D1": 8.0,
+  "D2": 2.6,
+  "D3": 1.1,
+  "D4": 1.3,
+  "decide": 1.0,
+  "resolve": 5.5,
+  "total": 5859.5,
+  "complete": 5859.5
+ },
+ "cost_usd": 0.00038990000000000004,
+ "cached": false,
+ "readers": {
+  "text": {
+   "ok": true,
+   "model": "gemini:gemini-3.1-flash-lite",
+   "ms": 2711,
+   "cached": false,
+   "error": null,
+   "tried": [
+    {
+     "model": "groq:openai/gpt-oss-120b",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: groq:openai/gpt-oss-120b rate-limited until 02:24"
+    },
+    {
+     "model": "gemini:gemini-3.5-flash-lite",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: gemini:gemini-3.5-flash-lite rate-limited until 04:42"
+    },
+    {
+     "model": "gemini:gemini-3.1-flash-lite",
+     "ok": true,
+     "ms": 2711,
+     "cached": false,
+     "error": null
+    }
+   ],
+   "engine": null
+  }
+ },
+ "quality": {
+  "kind": "text"
+ },
+ "vendor_id": "V04",
+ "po_id": "PO-80147",
+ "po_source": "invoice",
+ "internal_ref": null,
+ "payable": 2496.05,
+ "children": null,
+ "audit": [
+  {
+   "event": "intake",
+   "data": "{\"filename\": \"t3-074-combo-currency-differs-from-po.pdf\", \"sha256\": \"6e49b9d29da99cc64942418f506a6c071c036581fa313a26077f1917eff25328\", \"sender\": \"accounts@navkarvalvestraders.com\", \"bytes\": 3069}"
+  },
+  {
+   "event": "decision",
+   "data": "{\"decision\": \"HOLD\", \"reason\": \"Needs human review: D3.6 Tax rate [0.0]% differs from the rate expected on the PO (18%).; D3.7 Invoice currency USD differs from PO currency INR.; D3.8 Computed amount to pay 2,496.05 differs from the invoice total 2,115.30 by +380.75; an approval must pay what the invoice states.\", \"failed\": [\"D3.6\", \"D3.7\", \"D3.8\"]}"
+  },
+  {
+   "event": "resolved",
+   "data": "{\"decision\": \"HOLD\", \"payments\": [], \"notifications\": [], \"tasks\": [\"T-00001\"]}"
+  }
+ ],
+ "notifications": [],
+ "tasks": [
+  {
+   "type": "scan_review",
+   "title": "Review 1759: Needs human review: D3.6 Tax rate [0.0]% differs from the rate expected on the PO (18%), D3.7 Invoice currency USD differs from PO currency INR, D3.8 Computed a",
+   "assignee_role": "ap"
+  }
+ ],
+ "wall_s": 5.86
+}

@@ -1,0 +1,354 @@
+{
+ "case_id": "t3-001-happy-plain",
+ "split": "test_v3",
+ "gt": {
+  "case_id": "t3-001-happy-plain",
+  "split": "t3",
+  "scenario": "happy-plain",
+  "template": "corporate",
+  "template_seen": true,
+  "format": "born_digital",
+  "file": "t3-001-happy-plain.pdf",
+  "file_type": "pdf",
+  "currency": "INR",
+  "vendor_id": "V01",
+  "sender_email": "accounts@bhimafastenersllp.co.in",
+  "defences": [],
+  "defects": [],
+  "hard_negative": false,
+  "expected": {
+   "decision": "APPROVED",
+   "doc_type": "invoice",
+   "rule_ids": [],
+   "autofills": [],
+   "corrections": [],
+   "vendor_request": [],
+   "children": [],
+   "payable": null
+  },
+  "fields": {
+   "document_type": "invoice",
+   "vendor_name": "Bhima Fasteners LLP",
+   "vendor_tax_id": "29BRSCK9671N1Z8",
+   "invoice_number": "1739",
+   "invoice_date": "2026-12-16",
+   "due_date": "2027-01-15",
+   "payment_terms": "Net 30",
+   "po_number": "PO-80001",
+   "currency": "INR",
+   "billing_period": null,
+   "line_items": [
+    {
+     "item_code": "BFL-WS12",
+     "description": "Flat washer 12 mm (box of 200)",
+     "quantity": 50.0,
+     "unit_price": 339,
+     "amount": 16950.0
+    },
+    {
+     "item_code": "BFL-HB12",
+     "description": "Hex bolt M12 x 50 zinc plated (box of 100)",
+     "quantity": 12.0,
+     "unit_price": 1476,
+     "amount": 17712.0
+    },
+    {
+     "item_code": "BFL-TR10",
+     "description": "Threaded rod M10 x 1 m",
+     "quantity": 40.0,
+     "unit_price": 226,
+     "amount": 9040.0
+    },
+    {
+     "item_code": "BFL-AN10",
+     "description": "Anchor fastener 10 mm (pack of 50)",
+     "quantity": 8.0,
+     "unit_price": 2485,
+     "amount": 19880.0
+    }
+   ],
+   "extra_charges": [],
+   "subtotal": 63582.0,
+   "tax_rate": 12.0,
+   "tax_amount": 7629.84,
+   "total": 71211.84,
+   "amount_in_words": "Rupees Seventy-One Thousand Two Hundred Eleven and Eighty-Four Paise Only",
+   "prices_include_tax": false,
+   "bank": {
+    "account_holder": "Bhima Fasteners LLP",
+    "account_number": "76216200605659",
+    "ifsc": "IDFB0318850",
+    "swift": "IDFBINBB",
+    "bank_name": "IDFC First Bank"
+   }
+  },
+  "truth": {
+   "subtotal": 63582.0,
+   "tax_amount": 7629.84,
+   "total": 71211.84,
+   "vendor_id": "V01",
+   "po_id": "PO-80001",
+   "invoice_number": "1739"
+  },
+  "preconditions": [],
+  "damage": {},
+  "note": "plain",
+  "extra": {},
+  "original": null
+ },
+ "ok": true,
+ "decision": "APPROVED",
+ "reason": "All checks passed: duplicates (D1), bank (D2), 3-way match (D3) and data quality (D4).",
+ "kind": "STRAIGHT_THROUGH",
+ "rules": [],
+ "ext": {
+  "document_type": "invoice",
+  "vendor_name": "Bhima Fasteners LLP",
+  "vendor_tax_id": "29BRSCK9671N1Z8",
+  "vendor_address": "69, Pithampur Sector 3, Mysuru 623911, Karnataka",
+  "invoice_number": "1739",
+  "invoice_date": "2026-12-16",
+  "due_date": "2027-01-15",
+  "payment_terms": "Net 30",
+  "po_number": "PO-80001",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "BFL-WS12",
+    "description": "Flat washer 12 mm (box of 200)",
+    "quantity": 50.0,
+    "unit_price": 339.0,
+    "amount": 16950.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "BFL-HB12",
+    "description": "Hex bolt M12 x 50 zinc plated (box of 100)",
+    "quantity": 12.0,
+    "unit_price": 1476.0,
+    "amount": 17712.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "BFL-TR10",
+    "description": "Threaded rod M10 x 1 m",
+    "quantity": 40.0,
+    "unit_price": 226.0,
+    "amount": 9040.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "BFL-AN10",
+    "description": "Anchor fastener 10 mm (pack of 50)",
+    "quantity": 8.0,
+    "unit_price": 2485.0,
+    "amount": 19880.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 63582.0,
+  "tax_rate": null,
+  "tax_amount": 7629.84,
+  "tax_breakdown": [
+   {
+    "rate": 6.0,
+    "taxable": null,
+    "tax": 3814.92
+   },
+   {
+    "rate": 6.0,
+    "taxable": null,
+    "tax": 3814.92
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 71211.84,
+  "amount_in_words": "Rupees Seventy-One Thousand Two Hundred Eleven and Eighty-Four Paise Only",
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Bhima Fasteners LLP",
+   "account_number": "76216200605659",
+   "ifsc": "IDFB0318850",
+   "swift": "IDFBINBB",
+   "bank_name": "IDFC First Bank"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "ext_read": {
+  "document_type": "invoice",
+  "vendor_name": "Bhima Fasteners LLP",
+  "vendor_tax_id": "29BRSCK9671N1Z8",
+  "vendor_address": "69, Pithampur Sector 3, Mysuru 623911, Karnataka",
+  "invoice_number": "1739",
+  "invoice_date": "2026-12-16",
+  "due_date": "2027-01-15",
+  "payment_terms": "Net 30",
+  "po_number": "PO-80001",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "BFL-WS12",
+    "description": "Flat washer 12 mm (box of 200)",
+    "quantity": 50.0,
+    "unit_price": 339.0,
+    "amount": 16950.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "BFL-HB12",
+    "description": "Hex bolt M12 x 50 zinc plated (box of 100)",
+    "quantity": 12.0,
+    "unit_price": 1476.0,
+    "amount": 17712.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "BFL-TR10",
+    "description": "Threaded rod M10 x 1 m",
+    "quantity": 40.0,
+    "unit_price": 226.0,
+    "amount": 9040.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "BFL-AN10",
+    "description": "Anchor fastener 10 mm (pack of 50)",
+    "quantity": 8.0,
+    "unit_price": 2485.0,
+    "amount": 19880.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 63582.0,
+  "tax_rate": null,
+  "tax_amount": 7629.84,
+  "tax_breakdown": [
+   {
+    "rate": 6.0,
+    "taxable": null,
+    "tax": 3814.92
+   },
+   {
+    "rate": 6.0,
+    "taxable": null,
+    "tax": 3814.92
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 71211.84,
+  "amount_in_words": "Rupees Seventy-One Thousand Two Hundred Eleven and Eighty-Four Paise Only",
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Bhima Fasteners LLP",
+   "account_number": "76216200605659",
+   "ifsc": "IDFB0318850",
+   "swift": "IDFBINBB",
+   "bank_name": "IDFC First Bank"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "fills": [],
+ "corrections": [],
+ "missing": [],
+ "timings": {
+  "intake": 1.1,
+  "read": 421.1,
+  "extract": 9212.7,
+  "verify": 51.5,
+  "match": 20.1,
+  "D0": 6.6,
+  "D1": 15.1,
+  "D2": 6.1,
+  "D3": 1.1,
+  "D4": 2.0,
+  "decide": 1.8,
+  "resolve": 33.3,
+  "total": 9945.7,
+  "complete": 9945.7
+ },
+ "cost_usd": 0.00046170000000000006,
+ "cached": false,
+ "readers": {
+  "text": {
+   "ok": true,
+   "model": "gemini:gemini-3.1-flash-lite",
+   "ms": 2700,
+   "cached": false,
+   "error": null,
+   "tried": [
+    {
+     "model": "groq:openai/gpt-oss-120b",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: groq:openai/gpt-oss-120b rate-limited until 02:24"
+    },
+    {
+     "model": "gemini:gemini-3.5-flash-lite",
+     "ok": false,
+     "ms": 2297,
+     "cached": false,
+     "error": "Quota: InstructorRetryException: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate"
+    },
+    {
+     "model": "gemini:gemini-3.1-flash-lite",
+     "ok": true,
+     "ms": 2700,
+     "cached": false,
+     "error": null
+    }
+   ],
+   "engine": null
+  }
+ },
+ "quality": {
+  "kind": "text"
+ },
+ "vendor_id": "V01",
+ "po_id": "PO-80001",
+ "po_source": "invoice",
+ "internal_ref": null,
+ "payable": 71211.84,
+ "children": null,
+ "audit": [
+  {
+   "event": "intake",
+   "data": "{\"filename\": \"t3-001-happy-plain.pdf\", \"sha256\": \"86a0790589cac1fdabf8efbcfde063e80fcbe199ffd05244563f358808680a93\", \"sender\": \"accounts@bhimafastenersllp.co.in\", \"bytes\": 3179}"
+  },
+  {
+   "event": "decision",
+   "data": "{\"decision\": \"APPROVED\", \"reason\": \"All checks passed: duplicates (D1), bank (D2), 3-way match (D3) and data quality (D4).\", \"failed\": []}"
+  },
+  {
+   "event": "resolved",
+   "data": "{\"decision\": \"APPROVED\", \"payments\": [\"PAY-00001\"], \"notifications\": [], \"tasks\": []}"
+  }
+ ],
+ "notifications": [],
+ "tasks": [],
+ "wall_s": 9.95
+}

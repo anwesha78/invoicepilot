@@ -1,0 +1,394 @@
+{
+ "case_id": "t3-092-5c-calc-stated_vs_applied",
+ "split": "test_v3",
+ "gt": {
+  "case_id": "t3-092-5c-calc-stated_vs_applied",
+  "split": "t3",
+  "scenario": "5c-calc-stated_vs_applied",
+  "template": "corporate",
+  "template_seen": true,
+  "format": "born_digital",
+  "file": "t3-092-5c-calc-stated_vs_applied.pdf",
+  "file_type": "pdf",
+  "currency": "INR",
+  "vendor_id": "V09",
+  "sender_email": "accounts@ajantasteel.co.in",
+  "defences": [
+   "D3"
+  ],
+  "defects": [
+   "5c"
+  ],
+  "hard_negative": false,
+  "expected": {
+   "decision": "HOLD",
+   "doc_type": "invoice",
+   "rule_ids": [
+    "D3.7"
+   ],
+   "autofills": [],
+   "corrections": [],
+   "vendor_request": [
+    "corrected_invoice"
+   ],
+   "children": [],
+   "payable": null
+  },
+  "fields": {
+   "document_type": "invoice",
+   "vendor_name": "Ajanta Steel Private Limited",
+   "vendor_tax_id": "32AEQCG1935K1Z6",
+   "invoice_number": "INV-01760",
+   "invoice_date": "2026-12-19",
+   "due_date": null,
+   "payment_terms": "2/10 Net 30",
+   "po_number": "PO-80182",
+   "currency": "INR",
+   "billing_period": null,
+   "line_items": [
+    {
+     "item_code": "ASP-MS08",
+     "description": "MS plate 8 mm (per tonne)",
+     "quantity": 4.0,
+     "unit_price": 57918,
+     "amount": 231672.0
+    },
+    {
+     "item_code": "ASP-ANG50",
+     "description": "MS angle 50x50x6 (per tonne)",
+     "quantity": 6.0,
+     "unit_price": 55830,
+     "amount": 334980.0
+    },
+    {
+     "item_code": "ASP-CHN75",
+     "description": "MS channel 75x40 (per tonne)",
+     "quantity": 3.0,
+     "unit_price": 71353,
+     "amount": 214059.0
+    }
+   ],
+   "extra_charges": [],
+   "subtotal": 780711.0,
+   "tax_rate": 18.0,
+   "tax_amount": 93685.32,
+   "total": 874396.32,
+   "amount_in_words": "Rupees Eight Lakh Seventy-Four Thousand Three Hundred Ninety-Six and Thirty-Two Paise Only",
+   "prices_include_tax": false,
+   "bank": {
+    "account_holder": "Ajanta Steel Private Limited",
+    "account_number": "50153759915477",
+    "ifsc": "ICIC0869617",
+    "swift": "ICICINBB",
+    "bank_name": "ICICI Bank"
+   }
+  },
+  "truth": {
+   "subtotal": 780711.0,
+   "tax_amount": 140527.98,
+   "total": 921238.98,
+   "vendor_id": "V09",
+   "po_id": "PO-80182",
+   "invoice_number": "INV-01760"
+  },
+  "preconditions": [],
+  "damage": {},
+  "note": "",
+  "extra": {
+   "arithmetic_error": "genuine"
+  },
+  "original": null
+ },
+ "ok": true,
+ "decision": "HOLD",
+ "reason": "Needs human review: D3.7 Vendor arithmetic error (confirmed on re-read): subtotal x tax rate = tax: printed 93,685.32, should be 140,527.98; tax row 1: base x 18% = tax: printed 93,685.32, should be 140,527.98. Corrected invoice requested.; D3.8 Computed amount to pay 921,238.98 differs from the invoice total 874,396.32 by +46,842.66; an approval must pay what the invoice states.",
+ "kind": "HUMAN_REVIEW",
+ "rules": [
+  {
+   "rule_id": "D3.7",
+   "defence": "D3",
+   "name": "Arithmetic + currency",
+   "passed": false,
+   "severity": "hold",
+   "message": "Vendor arithmetic error (confirmed on re-read): subtotal x tax rate = tax: printed 93,685.32, should be 140,527.98; tax row 1: base x 18% = tax: printed 93,685.32, should be 140,527.98. Corrected invoice requested.",
+   "evidence": {
+    "checks": [
+     {
+      "check": "subtotal x tax rate = tax",
+      "ok": false,
+      "expected": 140527.98,
+      "got": 93685.32,
+      "fields": [
+       "tax_rate",
+       "tax_amount"
+      ]
+     },
+     {
+      "check": "tax row 1: base x 18% = tax",
+      "ok": false,
+      "expected": 140527.98,
+      "got": 93685.32,
+      "fields": [
+       "tax_breakdown",
+       "tax_amount"
+      ]
+     }
+    ]
+   },
+   "weight": 0.0,
+   "na": false
+  },
+  {
+   "rule_id": "D3.8",
+   "defence": "D3",
+   "name": "Pay = invoice total",
+   "passed": false,
+   "severity": "hold",
+   "message": "Computed amount to pay 921,238.98 differs from the invoice total 874,396.32 by +46,842.66; an approval must pay what the invoice states.",
+   "evidence": {
+    "payable": 921238.98,
+    "total": 874396.32,
+    "gap": 46842.66
+   },
+   "weight": 0.0,
+   "na": false
+  }
+ ],
+ "ext": {
+  "document_type": "invoice",
+  "vendor_name": "AS Ajanta Steel Private Limited",
+  "vendor_tax_id": "32AEQCG1935K1Z6",
+  "vendor_address": "62, SIPCOT Industrial Park, Kochi 125620, Kerala",
+  "invoice_number": "INV-01760",
+  "invoice_date": "2026-12-19",
+  "due_date": "2027-01-18",
+  "payment_terms": "2/10 Net 30",
+  "po_number": "PO-80182",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "ASP-MS08",
+    "description": "MS plate 8 mm (per tonne)",
+    "quantity": 4.0,
+    "unit_price": 57918.0,
+    "amount": 231672.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "ASP-ANG50",
+    "description": "MS angle 50x50x6 (per tonne)",
+    "quantity": 6.0,
+    "unit_price": 55830.0,
+    "amount": 334980.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "ASP-CHN75",
+    "description": "MS channel 75x40 (per tonne)",
+    "quantity": 3.0,
+    "unit_price": 71353.0,
+    "amount": 214059.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 780711.0,
+  "tax_rate": 18.0,
+  "tax_amount": 93685.32,
+  "tax_breakdown": [
+   {
+    "rate": 18.0,
+    "taxable": 780711.0,
+    "tax": 93685.32
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 874396.32,
+  "amount_in_words": "Rupees Eight Lakh Seventy-Four Thousand Three Hundred Ninety-Six and Thirty-Two Paise Only",
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Ajanta Steel Private Limited",
+   "account_number": "50153759915477",
+   "ifsc": "ICIC0869617",
+   "swift": "ICICINBB",
+   "bank_name": "ICICI Bank"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "ext_read": {
+  "document_type": "invoice",
+  "vendor_name": "AS Ajanta Steel Private Limited",
+  "vendor_tax_id": "32AEQCG1935K1Z6",
+  "vendor_address": "62, SIPCOT Industrial Park, Kochi 125620, Kerala",
+  "invoice_number": "INV-01760",
+  "invoice_date": "2026-12-19",
+  "due_date": null,
+  "payment_terms": "2/10 Net 30",
+  "po_number": "PO-80182",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "ASP-MS08",
+    "description": "MS plate 8 mm (per tonne)",
+    "quantity": 4.0,
+    "unit_price": 57918.0,
+    "amount": 231672.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "ASP-ANG50",
+    "description": "MS angle 50x50x6 (per tonne)",
+    "quantity": 6.0,
+    "unit_price": 55830.0,
+    "amount": 334980.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "ASP-CHN75",
+    "description": "MS channel 75x40 (per tonne)",
+    "quantity": 3.0,
+    "unit_price": 71353.0,
+    "amount": 214059.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 780711.0,
+  "tax_rate": 18.0,
+  "tax_amount": 93685.32,
+  "tax_breakdown": [
+   {
+    "rate": 18.0,
+    "taxable": 780711.0,
+    "tax": 93685.32
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 874396.32,
+  "amount_in_words": "Rupees Eight Lakh Seventy-Four Thousand Three Hundred Ninety-Six and Thirty-Two Paise Only",
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Ajanta Steel Private Limited",
+   "account_number": "50153759915477",
+   "ifsc": "ICIC0869617",
+   "swift": "ICICINBB",
+   "bank_name": "ICICI Bank"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "fills": [
+  {
+   "field": "due_date",
+   "value": "2027-01-18",
+   "source": "terms",
+   "how": "invoice date + '2/10 Net 30'"
+  }
+ ],
+ "corrections": [],
+ "missing": [],
+ "timings": {
+  "intake": 1.0,
+  "read": 13.8,
+  "extract": 13204.0,
+  "verify": 12473.5,
+  "match": 8.4,
+  "D0": 2.2,
+  "D1": 11.6,
+  "D2": 3.8,
+  "D3": 1.5,
+  "D4": 1.5,
+  "decide": 1.6,
+  "resolve": 7.3,
+  "total": 25807.7,
+  "complete": 25807.7
+ },
+ "cost_usd": 0.0008492,
+ "cached": false,
+ "readers": {
+  "text": {
+   "ok": true,
+   "model": "gemini:gemini-3.1-flash-lite",
+   "ms": 2677,
+   "cached": false,
+   "error": null,
+   "tried": [
+    {
+     "model": "groq:openai/gpt-oss-120b",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: groq:openai/gpt-oss-120b rate-limited until 02:24"
+    },
+    {
+     "model": "gemini:gemini-3.5-flash-lite",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: gemini:gemini-3.5-flash-lite rate-limited until 04:42"
+    },
+    {
+     "model": "gemini:gemini-3.1-flash-lite",
+     "ok": true,
+     "ms": 2677,
+     "cached": false,
+     "error": null
+    }
+   ],
+   "engine": null
+  }
+ },
+ "quality": {
+  "kind": "text"
+ },
+ "vendor_id": "V09",
+ "po_id": "PO-80182",
+ "po_source": "invoice",
+ "internal_ref": null,
+ "payable": 921238.98,
+ "children": null,
+ "audit": [
+  {
+   "event": "intake",
+   "data": "{\"filename\": \"t3-092-5c-calc-stated_vs_applied.pdf\", \"sha256\": \"8157c2e9ee52f9949edcae5cb7e8e0bb360d7efd64af27212ddfd39d1494e440\", \"sender\": \"accounts@ajantasteel.co.in\", \"bytes\": 3212}"
+  },
+  {
+   "event": "decision",
+   "data": "{\"decision\": \"HOLD\", \"reason\": \"Needs human review: D3.7 Vendor arithmetic error (confirmed on re-read): subtotal x tax rate = tax: printed 93,685.32, should be 140,527.98; tax row 1: base x 18% = tax: printed 93,685.32, should be 140,527.98. Corrected invoice requested.; D3.8 Computed amount to pay 921,238.98 differs from the invoice total 874,396.32 by +46,842.66; an approval must pay what the invoice states.\", \"failed\": [\"D3.7\", \"D3.8\"]}"
+  },
+  {
+   "event": "resolved",
+   "data": "{\"decision\": \"HOLD\", \"payments\": [], \"notifications\": [], \"tasks\": [\"T-00001\"]}"
+  }
+ ],
+ "notifications": [],
+ "tasks": [
+  {
+   "type": "scan_review",
+   "title": "Review INV-01760: Needs human review: D3.7 Vendor arithmetic error (confirmed on re-read): subtotal x tax rate = tax: printed 93,685.32, should be 1,40,527.98, tax row 1: base x ",
+   "assignee_role": "ap"
+  }
+ ],
+ "wall_s": 25.81
+}

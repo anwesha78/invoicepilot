@@ -1,0 +1,382 @@
+{
+ "case_id": "t3-048-d3-unagreed-fee",
+ "split": "test_v3",
+ "gt": {
+  "case_id": "t3-048-d3-unagreed-fee",
+  "split": "t3",
+  "scenario": "d3-unagreed-fee",
+  "template": "eu_vat",
+  "template_seen": true,
+  "format": "born_digital",
+  "file": "t3-048-d3-unagreed-fee.pdf",
+  "file_type": "pdf",
+  "currency": "EUR",
+  "vendor_id": "VX5",
+  "sender_email": "accounts@zeewoldeelectronicsbv.nl",
+  "defences": [
+   "D3"
+  ],
+  "defects": [],
+  "hard_negative": false,
+  "expected": {
+   "decision": "PARTIAL",
+   "doc_type": "invoice",
+   "rule_ids": [
+    "D3.5"
+   ],
+   "autofills": [],
+   "corrections": [],
+   "vendor_request": [],
+   "children": [],
+   "payable": 1843.68
+  },
+  "fields": {
+   "document_type": "invoice",
+   "vendor_name": "Zeewolde Electronics B.V.",
+   "vendor_tax_id": "NL729429734B01",
+   "invoice_number": "ZE/26-27/1273",
+   "invoice_date": "2026-12-20",
+   "due_date": null,
+   "payment_terms": "Net 45",
+   "po_number": "PO-80096",
+   "currency": "EUR",
+   "billing_period": null,
+   "line_items": [
+    {
+     "item_code": "ZE-PCB7A",
+     "description": "Controller PCB assembly rev 7A",
+     "quantity": 4.0,
+     "unit_price": 236.76,
+     "amount": 947.04
+    },
+    {
+     "item_code": "ZE-SNT3",
+     "description": "Temperature sensor T3 (PT100)",
+     "quantity": 4.0,
+     "unit_price": 66.16,
+     "amount": 264.64
+    },
+    {
+     "item_code": "ZE-HAR12",
+     "description": "Wiring harness 12-pin 1.5 m",
+     "quantity": 20.0,
+     "unit_price": 31.6,
+     "amount": 632.0
+    }
+   ],
+   "extra_charges": [
+    {
+     "description": "Handling fee",
+     "amount": 8.33
+    }
+   ],
+   "subtotal": 1852.01,
+   "tax_rate": 0.0,
+   "tax_amount": 0.0,
+   "total": 1852.01,
+   "amount_in_words": null,
+   "prices_include_tax": false,
+   "bank": {
+    "account_holder": "Zeewolde Electronics B.V.",
+    "account_number": "NL7820676783471750",
+    "ifsc": null,
+    "swift": "INGBNL2AXXX",
+    "bank_name": "ING Bank N.V."
+   }
+  },
+  "truth": {
+   "subtotal": 1852.01,
+   "tax_amount": 0.0,
+   "total": 1852.01,
+   "vendor_id": "VX5",
+   "po_id": "PO-80096",
+   "invoice_number": "ZE/26-27/1273"
+  },
+  "preconditions": [],
+  "damage": {},
+  "note": "",
+  "extra": {},
+  "original": null
+ },
+ "ok": true,
+ "decision": "PARTIAL",
+ "reason": "Pay EUR 1,843.68 for received, correctly priced lines; hold EUR 8.33: D3.5 Charges not on PO held: Handling fee 8.33.",
+ "kind": "PARTIAL",
+ "rules": [
+  {
+   "rule_id": "D3.5",
+   "defence": "D3",
+   "name": "Charges not on PO",
+   "passed": false,
+   "severity": "partial",
+   "message": "Charges not on PO held: Handling fee 8.33.",
+   "evidence": {
+    "charges": [
+     {
+      "description": "Handling fee",
+      "amount": 8.33,
+      "po_line": null
+     }
+    ]
+   },
+   "weight": 0.0,
+   "na": false
+  }
+ ],
+ "ext": {
+  "document_type": "invoice",
+  "vendor_name": "Zeewolde Electronics B.V.",
+  "vendor_tax_id": "NL729429734B01",
+  "vendor_address": "23 Mill Lane, Eindhoven",
+  "invoice_number": "ZE/26-27/1273",
+  "invoice_date": "2026-12-20",
+  "due_date": "2027-02-03",
+  "payment_terms": "Net 45",
+  "po_number": "PO-80096",
+  "currency": "EUR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "ZE-PCB7A",
+    "description": "Controller PCB assembly rev 7A",
+    "quantity": 4.0,
+    "unit_price": 236.76,
+    "amount": 947.04,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "ZE-SNT3",
+    "description": "Temperature sensor T3 (PT100)",
+    "quantity": 4.0,
+    "unit_price": 66.16,
+    "amount": 264.64,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "ZE-HAR12",
+    "description": "Wiring harness 12-pin 1.5 m",
+    "quantity": 20.0,
+    "unit_price": 31.6,
+    "amount": 632.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [
+   {
+    "description": "Handling fee",
+    "amount": 8.33
+   }
+  ],
+  "subtotal": 1852.01,
+  "tax_rate": 0.0,
+  "tax_amount": 0.0,
+  "tax_breakdown": [
+   {
+    "rate": 0.0,
+    "taxable": null,
+    "tax": 0.0
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 1852.01,
+  "amount_in_words": null,
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Zeewolde Electronics B.V.",
+   "account_number": "NL7820676783471750",
+   "ifsc": null,
+   "swift": "INGBNL2AXXX",
+   "bank_name": "ING Bank N.V."
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "ext_read": {
+  "document_type": "invoice",
+  "vendor_name": "Zeewolde Electronics B.V.",
+  "vendor_tax_id": "NL729429734B01",
+  "vendor_address": "23 Mill Lane, Eindhoven",
+  "invoice_number": "ZE/26-27/1273",
+  "invoice_date": "2026-12-20",
+  "due_date": null,
+  "payment_terms": "Net 45",
+  "po_number": "PO-80096",
+  "currency": "EUR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "ZE-PCB7A",
+    "description": "Controller PCB assembly rev 7A",
+    "quantity": 4.0,
+    "unit_price": 236.76,
+    "amount": 947.04,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "ZE-SNT3",
+    "description": "Temperature sensor T3 (PT100)",
+    "quantity": 4.0,
+    "unit_price": 66.16,
+    "amount": 264.64,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "ZE-HAR12",
+    "description": "Wiring harness 12-pin 1.5 m",
+    "quantity": 20.0,
+    "unit_price": 31.6,
+    "amount": 632.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [
+   {
+    "description": "Handling fee",
+    "amount": 8.33
+   }
+  ],
+  "subtotal": 1852.01,
+  "tax_rate": 0.0,
+  "tax_amount": 0.0,
+  "tax_breakdown": [
+   {
+    "rate": 0.0,
+    "taxable": null,
+    "tax": 0.0
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 1852.01,
+  "amount_in_words": null,
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Zeewolde Electronics B.V.",
+   "account_number": "NL7820676783471750",
+   "ifsc": null,
+   "swift": "INGBNL2AXXX",
+   "bank_name": "ING Bank N.V."
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "fills": [
+  {
+   "field": "due_date",
+   "value": "2027-02-03",
+   "source": "terms",
+   "how": "invoice date + 'Net 45'"
+  }
+ ],
+ "corrections": [],
+ "missing": [],
+ "timings": {
+  "intake": 1.0,
+  "read": 19.2,
+  "extract": 9505.6,
+  "verify": 16.1,
+  "match": 7.3,
+  "D0": 1.0,
+  "D1": 6.2,
+  "D2": 4.0,
+  "D3": 1.1,
+  "D4": 1.0,
+  "decide": 0.8,
+  "resolve": 22.4,
+  "total": 9635.2,
+  "complete": 9635.2
+ },
+ "cost_usd": 0.0004008,
+ "cached": false,
+ "readers": {
+  "text": {
+   "ok": true,
+   "model": "gemini:gemini-3.1-flash-lite",
+   "ms": 6203,
+   "cached": false,
+   "error": null,
+   "tried": [
+    {
+     "model": "groq:openai/gpt-oss-120b",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: groq:openai/gpt-oss-120b rate-limited until 02:24"
+    },
+    {
+     "model": "gemini:gemini-3.5-flash-lite",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: gemini:gemini-3.5-flash-lite rate-limited until 04:42"
+    },
+    {
+     "model": "gemini:gemini-3.1-flash-lite",
+     "ok": true,
+     "ms": 6203,
+     "cached": false,
+     "error": null
+    }
+   ],
+   "engine": null
+  }
+ },
+ "quality": {
+  "kind": "text"
+ },
+ "vendor_id": "VX5",
+ "po_id": "PO-80096",
+ "po_source": "invoice",
+ "internal_ref": null,
+ "payable": 1843.68,
+ "children": null,
+ "audit": [
+  {
+   "event": "intake",
+   "data": "{\"filename\": \"t3-048-d3-unagreed-fee.pdf\", \"sha256\": \"d51f3d011419c53ccc3d439a8fdade8f76adcf9c53a8b95b10d546971b9c7603\", \"sender\": \"accounts@zeewoldeelectronicsbv.nl\", \"bytes\": 3202}"
+  },
+  {
+   "event": "decision",
+   "data": "{\"decision\": \"PARTIAL\", \"reason\": \"Pay EUR 1,843.68 for received, correctly priced lines; hold EUR 8.33: D3.5 Charges not on PO held: Handling fee 8.33.\", \"failed\": [\"D3.5\"]}"
+  },
+  {
+   "event": "resolved",
+   "data": "{\"decision\": \"PARTIAL\", \"payments\": [\"PAY-00001\"], \"notifications\": [\"N-00001\", \"N-00002\"], \"tasks\": []}"
+  }
+ ],
+ "notifications": [
+  {
+   "kind": "credit_note_request",
+   "to_role": "vendor",
+   "to_email": "meowyadav2+vendor.vx5@gmail.com",
+   "subject": "Credit note request: invoice ZE/26-27/1273",
+   "status": "logged"
+  },
+  {
+   "kind": "po_owner_note",
+   "to_role": "po_owner",
+   "to_email": "meowyadav2+po.farhan@gmail.com",
+   "subject": "PO PO-80096 is 100% consumed",
+   "status": "logged"
+  }
+ ],
+ "tasks": [],
+ "wall_s": 9.64
+}

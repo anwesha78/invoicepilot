@@ -2358,5 +2358,848 @@
     "groq:qwen/qwen3.8-27b": 2
    }
   }
+ },
+ "test_v3": {
+  "table1": {
+   "n_cases": 134,
+   "field_accuracy": {
+    "value": 0.9613,
+    "k": 3155,
+    "n": 3282,
+    "ci95": [
+     0.9272,
+     0.9831
+    ],
+    "target": ">= 0.95"
+   },
+   "decision_accuracy": {
+    "value": 0.9552,
+    "k": 128,
+    "n": 134,
+    "ci95": [
+     0.9179,
+     0.9851
+    ],
+    "target": ">= 0.90"
+   },
+   "false_approvals": {
+    "value": 0,
+    "n_negatives": 58,
+    "upper95_rule_of_three": 0.0517,
+    "wilson95": [
+     0,
+     0.0621
+    ],
+    "cases": [],
+    "target": "0"
+   },
+   "autocorrection_precision": {
+    "value": 0.95,
+    "correct": 19,
+    "made": 20,
+    "wilson95": [
+     0.7639,
+     0.9911
+    ],
+    "target": "1.00"
+   },
+   "missing_field_recovery": {
+    "value": 1.0,
+    "recovered": 8,
+    "expected": 8,
+    "wilson95": [
+     0.6756,
+     1
+    ]
+   },
+   "straight_through": {
+    "value": 0.4552,
+    "k": 61,
+    "n": 134,
+    "of_expected_approved": 0.9385
+   },
+   "latency_s": {
+    "text_p50": 9.95,
+    "text_p95": 25.81,
+    "n_text_live": 54,
+    "scan_p50": 26.5,
+    "scan_p95": 64.03,
+    "n_scan_live": 76,
+    "all_runs": {
+     "text_p50": 9.95,
+     "text_p95": 25.81,
+     "scan_p50": 26.5,
+     "scan_p95": 64.03
+    },
+    "by_format": {
+     "blankpage": {
+      "p50": 25.25,
+      "n": 1
+     },
+     "blur_heavy": {
+      "p50": 27.5,
+      "n": 1
+     },
+     "blur_mild": {
+      "p50": 26.34,
+      "n": 1
+     },
+     "born_digital": {
+      "p50": 10.98,
+      "n": 52
+     },
+     "jpg": {
+      "p50": 26.41,
+      "n": 7
+     },
+     "landscape": {
+      "p50": 3.82,
+      "n": 2
+     },
+     "photo": {
+      "p50": 27.13,
+      "n": 4
+     },
+     "png": {
+      "p50": 33.89,
+      "n": 11
+     },
+     "rot180": {
+      "p50": 26.81,
+      "n": 1
+     },
+     "rot90": {
+      "p50": 19.59,
+      "n": 1
+     },
+     "scan150": {
+      "p50": 26.82,
+      "n": 6
+     },
+     "scan300": {
+      "p50": 24.02,
+      "n": 43
+     }
+    }
+   },
+   "cost": {
+    "free_tier_usd": 0.0,
+    "list_price_usd_total": 0.1469,
+    "list_price_usd_per_invoice": 0.0011,
+    "note": "Groq + Gemini free tiers; list price = public per-token prices x tokens used (live calls only; cached calls cost 0)"
+   },
+   "cache": {
+    "cases_fully_cached": 0,
+    "cases_live": 134
+   }
+  },
+  "table2": {
+   "D0": {
+    "positives": 0,
+    "tp": 0,
+    "fn": 0,
+    "fp": 1,
+    "precision": 0.0,
+    "recall": null,
+    "f1": null,
+    "new": {
+     "stop_positives": 0,
+     "tp": 0,
+     "fn": 0,
+     "fp": 0,
+     "precision": null,
+     "recall": null,
+     "f1": null,
+     "fp_cases": [],
+     "signals_cases": 0,
+     "held_correctly": {
+      "k": 0,
+      "n": 0
+     },
+     "fixed_and_approved_correctly": {
+      "k": 0,
+      "n": 0
+     }
+    },
+    "decision_acc_positives": null,
+    "hard_negatives": 0,
+    "hard_negative_pass": null,
+    "hard_negative_fail_cases": []
+   },
+   "D1": {
+    "positives": 12,
+    "tp": 12,
+    "fn": 0,
+    "fp": 6,
+    "precision": 0.6667,
+    "recall": 1.0,
+    "f1": 0.8,
+    "new": {
+     "stop_positives": 12,
+     "tp": 12,
+     "fn": 0,
+     "fp": 0,
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0,
+     "fp_cases": [],
+     "signals_cases": 6,
+     "held_correctly": {
+      "k": 12,
+      "n": 12
+     },
+     "fixed_and_approved_correctly": {
+      "k": 0,
+      "n": 0
+     }
+    },
+    "decision_acc_positives": 1.0,
+    "hard_negatives": 6,
+    "hard_negative_pass": 1.0,
+    "hard_negative_fail_cases": []
+   },
+   "D2": {
+    "positives": 13,
+    "tp": 12,
+    "fn": 1,
+    "fp": 41,
+    "precision": 0.2264,
+    "recall": 0.9231,
+    "f1": 0.3636,
+    "new": {
+     "stop_positives": 13,
+     "tp": 10,
+     "fn": 3,
+     "fp": 1,
+     "precision": 0.9091,
+     "recall": 0.7692,
+     "f1": 0.8333,
+     "fp_cases": [
+      "t3-062-d4-low-res"
+     ],
+     "signals_cases": 51,
+     "held_correctly": {
+      "k": 13,
+      "n": 13
+     },
+     "fixed_and_approved_correctly": {
+      "k": 0,
+      "n": 0
+     }
+    },
+    "decision_acc_positives": 1.0,
+    "hard_negatives": 7,
+    "hard_negative_pass": 1.0,
+    "hard_negative_fail_cases": []
+   },
+   "D3": {
+    "positives": 20,
+    "tp": 17,
+    "fn": 3,
+    "fp": 14,
+    "precision": 0.5484,
+    "recall": 0.85,
+    "f1": 0.6667,
+    "new": {
+     "stop_positives": 17,
+     "tp": 17,
+     "fn": 0,
+     "fp": 3,
+     "precision": 0.85,
+     "recall": 1.0,
+     "f1": 0.9189,
+     "fp_cases": [
+      "t3-061-d4-phone-photo",
+      "t3-062-d4-low-res",
+      "t3-082-5b-stain-total"
+     ],
+     "signals_cases": 0,
+     "held_correctly": {
+      "k": 16,
+      "n": 17
+     },
+     "fixed_and_approved_correctly": {
+      "k": 3,
+      "n": 3
+     }
+    },
+    "decision_acc_positives": 0.95,
+    "hard_negatives": 4,
+    "hard_negative_pass": 1.0,
+    "hard_negative_fail_cases": []
+   },
+   "D4": {
+    "positives": 48,
+    "tp": 17,
+    "fn": 31,
+    "fp": 5,
+    "precision": 0.7727,
+    "recall": 0.3542,
+    "f1": 0.4857,
+    "new": {
+     "stop_positives": 20,
+     "tp": 15,
+     "fn": 5,
+     "fp": 2,
+     "precision": 0.8824,
+     "recall": 0.75,
+     "f1": 0.8108,
+     "fp_cases": [
+      "t3-061-d4-phone-photo",
+      "t3-078-5a-missing-po_number"
+     ],
+     "signals_cases": 0,
+     "held_correctly": {
+      "k": 20,
+      "n": 20
+     },
+     "fixed_and_approved_correctly": {
+      "k": 24,
+      "n": 28
+     }
+    },
+    "decision_acc_positives": 0.9167,
+    "hard_negatives": 9,
+    "hard_negative_pass": 1.0,
+    "hard_negative_fail_cases": []
+   }
+  },
+  "table3": {
+   "5a": {
+    "n": 3,
+    "decision_acc": 0.6667,
+    "field_acc": 0.9683,
+    "false_approvals": 0
+   },
+   "5b": {
+    "n": 17,
+    "decision_acc": 0.9412,
+    "field_acc": 0.9766,
+    "false_approvals": 0
+   },
+   "5c": {
+    "n": 7,
+    "decision_acc": 1.0,
+    "field_acc": 0.9826,
+    "false_approvals": 0
+   },
+   "5d": {
+    "n": 11,
+    "decision_acc": 1.0,
+    "field_acc": 0.9889,
+    "false_approvals": 0
+   },
+   "5e": {
+    "n": 6,
+    "decision_acc": 1.0,
+    "field_acc": 0.9934,
+    "false_approvals": 0
+   },
+   "5f": {
+    "n": 2,
+    "decision_acc": 1.0,
+    "field_acc": 0.9787,
+    "false_approvals": 0
+   },
+   "5g": {
+    "n": 2,
+    "decision_acc": 1.0,
+    "field_acc": 0.9796,
+    "false_approvals": 0
+   },
+   "5h": {
+    "n": 2,
+    "decision_acc": 1.0,
+    "field_acc": 0.9773,
+    "false_approvals": 0
+   },
+   "5i": {
+    "n": 2,
+    "decision_acc": 1.0,
+    "field_acc": 1.0,
+    "false_approvals": 0
+   },
+   "5j": {
+    "n": 2,
+    "decision_acc": 0.5,
+    "field_acc": 0.9362,
+    "false_approvals": 0
+   },
+   "5k": {
+    "n": 2,
+    "decision_acc": 1.0,
+    "field_acc": 0.5172,
+    "false_approvals": 0
+   },
+   "5l": {
+    "n": 2,
+    "decision_acc": 1.0,
+    "field_acc": null,
+    "false_approvals": 0
+   },
+   "5m": {
+    "n": 2,
+    "decision_acc": 1.0,
+    "field_acc": 0.9556,
+    "false_approvals": 0
+   }
+  },
+  "table4": {
+   "format": {
+    "blankpage": {
+     "n": 1,
+     "decision_acc": 1.0,
+     "field_acc": 1.0,
+     "false_approvals": 0
+    },
+    "blur_heavy": {
+     "n": 1,
+     "decision_acc": 1.0,
+     "field_acc": 0.1364,
+     "false_approvals": 0
+    },
+    "blur_mild": {
+     "n": 1,
+     "decision_acc": 1.0,
+     "field_acc": 1.0,
+     "false_approvals": 0
+    },
+    "born_digital": {
+     "n": 52,
+     "decision_acc": 1.0,
+     "field_acc": 0.9801,
+     "false_approvals": 0
+    },
+    "jpg": {
+     "n": 7,
+     "decision_acc": 1.0,
+     "field_acc": 0.9882,
+     "false_approvals": 0
+    },
+    "landscape": {
+     "n": 2,
+     "decision_acc": 1.0,
+     "field_acc": 0.9783,
+     "false_approvals": 0
+    },
+    "password": {
+     "n": 2,
+     "decision_acc": 1.0,
+     "field_acc": null,
+     "false_approvals": 0
+    },
+    "photo": {
+     "n": 4,
+     "decision_acc": 0.75,
+     "field_acc": 0.9767,
+     "false_approvals": 0
+    },
+    "png": {
+     "n": 11,
+     "decision_acc": 1.0,
+     "field_acc": 0.9813,
+     "false_approvals": 0
+    },
+    "rot180": {
+     "n": 1,
+     "decision_acc": 1.0,
+     "field_acc": 1.0,
+     "false_approvals": 0
+    },
+    "rot90": {
+     "n": 1,
+     "decision_acc": 1.0,
+     "field_acc": 1.0,
+     "false_approvals": 0
+    },
+    "scan150": {
+     "n": 6,
+     "decision_acc": 0.6667,
+     "field_acc": 0.8913,
+     "false_approvals": 0
+    },
+    "scan300": {
+     "n": 43,
+     "decision_acc": 0.9302,
+     "field_acc": 0.9854,
+     "false_approvals": 0
+    },
+    "two_in_one": {
+     "n": 2,
+     "decision_acc": 1.0,
+     "field_acc": 0.5172,
+     "false_approvals": 0
+    }
+   },
+   "currency": {
+    "EUR": {
+     "n": 18,
+     "decision_acc": 1.0,
+     "field_acc": 0.9927,
+     "false_approvals": 0
+    },
+    "GBP": {
+     "n": 3,
+     "decision_acc": 0.6667,
+     "field_acc": 0.9552,
+     "false_approvals": 0
+    },
+    "INR": {
+     "n": 100,
+     "decision_acc": 0.97,
+     "field_acc": 0.9708,
+     "false_approvals": 0
+    },
+    "USD": {
+     "n": 13,
+     "decision_acc": 0.8462,
+     "field_acc": 0.84,
+     "false_approvals": 0
+    }
+   }
+  },
+  "table5": {
+   "templates": {
+    "seen": {
+     "n": 101,
+     "decision_acc": 0.9505,
+     "field_acc": 0.9554,
+     "false_approvals": 0
+    },
+    "unseen": {
+     "n": 33,
+     "decision_acc": 0.9697,
+     "field_acc": 0.9821,
+     "false_approvals": 0
+    }
+   },
+   "per_template": {
+    "corporate": {
+     "n": 16,
+     "decision_acc": 1.0,
+     "field_acc": 0.9796,
+     "false_approvals": 0
+    },
+    "credit_note": {
+     "n": 2,
+     "decision_acc": 1.0,
+     "field_acc": 0.8158,
+     "false_approvals": 0
+    },
+    "eu_vat": {
+     "n": 9,
+     "decision_acc": 1.0,
+     "field_acc": 0.9951,
+     "false_approvals": 0
+    },
+    "freelancer": {
+     "n": 9,
+     "decision_acc": 1.0,
+     "field_acc": 0.9951,
+     "false_approvals": 0
+    },
+    "gst_bilingual": {
+     "n": 13,
+     "decision_acc": 0.9231,
+     "field_acc": 0.9682,
+     "false_approvals": 0
+    },
+    "gst_einvoice": {
+     "n": 14,
+     "decision_acc": 0.9286,
+     "field_acc": 0.9269,
+     "false_approvals": 0
+    },
+    "gst_tax": {
+     "n": 15,
+     "decision_acc": 1.0,
+     "field_acc": 0.9842,
+     "false_approvals": 0
+    },
+    "handwritten": {
+     "n": 8,
+     "decision_acc": 1.0,
+     "field_acc": 0.9895,
+     "false_approvals": 0
+    },
+    "letterhead": {
+     "n": 12,
+     "decision_acc": 0.9167,
+     "field_acc": 0.9567,
+     "false_approvals": 0
+    },
+    "minimal": {
+     "n": 11,
+     "decision_acc": 0.9091,
+     "field_acc": 0.9813,
+     "false_approvals": 0
+    },
+    "two_column": {
+     "n": 12,
+     "decision_acc": 1.0,
+     "field_acc": 0.9962,
+     "false_approvals": 0
+    },
+    "us_sales_tax": {
+     "n": 6,
+     "decision_acc": 0.8333,
+     "field_acc": 0.9683,
+     "false_approvals": 0
+    },
+    "utility": {
+     "n": 7,
+     "decision_acc": 0.8571,
+     "field_acc": 0.7486,
+     "false_approvals": 0
+    }
+   }
+  },
+  "table7": {
+   "text_or_ocr": {
+    "gemini:gemini-3.1-flash-lite (fallback)": {
+     "n": 103,
+     "decision_acc": 0.9515,
+     "field_acc": 0.9734,
+     "false_approvals": 0
+    },
+    "groq:openai/gpt-oss-120b (primary)": {
+     "n": 16,
+     "decision_acc": 0.9375,
+     "field_acc": 0.9845,
+     "false_approvals": 0
+    },
+    "groq:openai/gpt-oss-20b (fallback)": {
+     "n": 11,
+     "decision_acc": 1.0,
+     "field_acc": 0.956,
+     "false_approvals": 0
+    },
+    "no text/OCR reading": {
+     "n": 4,
+     "decision_acc": 1.0,
+     "field_acc": 0.5172,
+     "false_approvals": 0
+    }
+   },
+   "provider": {
+    "Gemini fallback": {
+     "n": 103,
+     "decision_acc": 0.9515,
+     "field_acc": 0.9734,
+     "false_approvals": 0
+    },
+    "Groq fallback": {
+     "n": 11,
+     "decision_acc": 1.0,
+     "field_acc": 0.956,
+     "false_approvals": 0
+    },
+    "Groq primary (gpt-oss-120b)": {
+     "n": 16,
+     "decision_acc": 0.9375,
+     "field_acc": 0.9845,
+     "false_approvals": 0
+    },
+    "no text/OCR reading": {
+     "n": 4,
+     "decision_acc": 1.0,
+     "field_acc": 0.5172,
+     "false_approvals": 0
+    }
+   },
+   "vision": {
+    "gemini:gemini-3.1-flash-lite": {
+     "n": 57,
+     "decision_acc": 0.9123,
+     "field_acc": 0.9645,
+     "false_approvals": 0
+    },
+    "gemini:gemini-3.5-flash": {
+     "n": 3,
+     "decision_acc": 1.0,
+     "field_acc": 0.9877,
+     "false_approvals": 0
+    },
+    "gemini:gemini-3.5-flash-lite": {
+     "n": 5,
+     "decision_acc": 0.8,
+     "field_acc": 0.9766,
+     "false_approvals": 0
+    },
+    "groq:qwen/qwen3.8-27b": {
+     "n": 11,
+     "decision_acc": 1.0,
+     "field_acc": 0.9876,
+     "false_approvals": 0
+    },
+    "no vision reader (text PDF)": {
+     "n": 58,
+     "decision_acc": 1.0,
+     "field_acc": 0.9499,
+     "false_approvals": 0
+    }
+   }
+  },
+  "confusion": {
+   "APPROVED": {
+    "APPROVED": 61,
+    "HOLD": 4
+   },
+   "REJECTED": {
+    "REJECTED": 14,
+    "HOLD": 1
+   },
+   "HOLD": {
+    "HOLD": 43
+   },
+   "PARTIAL": {
+    "PARTIAL": 8,
+    "HOLD": 1
+   },
+   "SPLIT": {
+    "SPLIT": 2
+   }
+  },
+  "errors": [
+   {
+    "case_id": "t3-047-d3-cumulative-over-po",
+    "expected": "PARTIAL",
+    "got": "HOLD",
+    "expected_rules": [
+     "D3.4"
+    ],
+    "fired": [
+     "D3.2",
+     "D3.4",
+     "D3.7",
+     "D4.4"
+    ],
+    "reason": "Needs human review: D3.7 Vendor arithmetic error (confirmed on re-read): line 1: qty x price = amount: printed 732.00, should be 12,732.00; line 3: qty x price = amount: printed 2,848.00, should be 62,848.00; sum(lines) + charges - discount = subtotal: printed 40.00, should be 76,640.00. Corrected i",
+    "format": "scan150",
+    "defects": []
+   },
+   {
+    "case_id": "t3-061-d4-phone-photo",
+    "expected": "APPROVED",
+    "got": "HOLD",
+    "expected_rules": [
+     "D4.1"
+    ],
+    "fired": [
+     "D2.6",
+     "D3.2",
+     "D3.4",
+     "D4.3"
+    ],
+    "reason": "Needs human review: D4.3 1 value(s) not found on the page: line_items.1.unit_price.",
+    "format": "photo",
+    "defects": []
+   },
+   {
+    "case_id": "t3-062-d4-low-res",
+    "expected": "APPROVED",
+    "got": "HOLD",
+    "expected_rules": [],
+    "fired": [
+     "D2.1",
+     "D2.6",
+     "D3.7",
+     "D3.8"
+    ],
+    "reason": "Payment FROZEN: D2.1 Invoice account 66xxxxxx2861 differs from verified master account 88xxxxxx2861. Payment frozen. | Also: D3.7 Vendor arithmetic error (confirmed on re-read): subtotal + tax = total: printed 6,217.64, should be 46,217.64. Corrected invoice requested.; D3.8 Computed amount to pay 4",
+    "format": "scan150",
+    "defects": []
+   },
+   {
+    "case_id": "t3-078-5a-missing-po_number",
+    "expected": "APPROVED",
+    "got": "HOLD",
+    "expected_rules": [
+     "D4.7"
+    ],
+    "fired": [
+     "D4.3",
+     "D4.4"
+    ],
+    "reason": "Needs human review: D4.3 1 value(s) not found on the page: invoice_date.; D4.4 Readers disagree on invoice_date; cannot pick a value safely.",
+    "format": "scan300",
+    "defects": [
+     "5a"
+    ]
+   },
+   {
+    "case_id": "t3-082-5b-stain-total",
+    "expected": "APPROVED",
+    "got": "HOLD",
+    "expected_rules": [
+     "D4.5"
+    ],
+    "fired": [
+     "D2.6",
+     "D3.7"
+    ],
+    "reason": "Needs human review: D3.7 Vendor arithmetic error (confirmed on re-read): tax row 1: base x 18% = tax: printed 7,595.80, should be 27,595.80; subtotal + tax = total: printed 180,905.80, should be 160,905.80. Corrected invoice requested.",
+    "format": "scan300",
+    "defects": [
+     "5b"
+    ]
+   },
+   {
+    "case_id": "t3-111-5j-not-invoice-purchase_order",
+    "expected": "REJECTED",
+    "got": "HOLD",
+    "expected_rules": [
+     "D0.2"
+    ],
+    "fired": [
+     "D0.2",
+     "D4.3",
+     "D4.4",
+     "D4.7"
+    ],
+    "reason": "Needs human review: D0.2 Classified as not an invoice, but the page could not be read reliably (D4.4); a person checks whether it is an invoice.; D4.3 1 value(s) not found on the page: line_items.2.unit_price.; D4.4 Readers disagree on po_number; cannot pick a value safely.; D4.7 PO 'PO-V-528' not f",
+    "format": "scan300",
+    "defects": [
+     "5j"
+    ]
+   }
+  ],
+  "field_errors": {
+   "tax_rate": 29,
+   "vendor_tax_id": 11,
+   "line.amount": 10,
+   "line.unit_price": 9,
+   "bank.account_number": 8,
+   "line.quantity": 7,
+   "invoice_number": 6,
+   "subtotal": 5,
+   "tax_amount": 5,
+   "total": 5,
+   "invoice_date": 5,
+   "bank.swift": 5,
+   "po_number": 4,
+   "currency": 3,
+   "payment_terms": 3,
+   "vendor_name": 3,
+   "bank.ifsc": 3,
+   "line_count": 2,
+   "due_date": 2,
+   "document_type": 1,
+   "billing_period": 1
+  },
+  "coverage": {
+   "in_set": 134,
+   "evaluated": 134,
+   "deferred": 0,
+   "not_run": 0,
+   "reader_models": {
+    "gemini:gemini-3.1-flash-lite": 160,
+    "groq:openai/gpt-oss-20b": 11,
+    "groq:qwen/qwen3.8-27b": 11,
+    "groq:openai/gpt-oss-120b": 16,
+    "gemini:gemini-3.5-flash-lite": 5,
+    "gemini:gemini-3.5-flash": 3
+   }
+  }
  }
 }

@@ -1,0 +1,405 @@
+{
+ "case_id": "t3-078-5a-missing-po_number",
+ "split": "test_v3",
+ "gt": {
+  "case_id": "t3-078-5a-missing-po_number",
+  "split": "t3",
+  "scenario": "5a-missing-po_number",
+  "template": "letterhead",
+  "template_seen": false,
+  "format": "scan300",
+  "file": "t3-078-5a-missing-po_number.pdf",
+  "file_type": "pdf",
+  "currency": "INR",
+  "vendor_id": "V02",
+  "sender_email": "accounts@kaveriprintingenterpri.co.in",
+  "defences": [
+   "D4"
+  ],
+  "defects": [
+   "5a"
+  ],
+  "hard_negative": false,
+  "expected": {
+   "decision": "APPROVED",
+   "doc_type": "invoice",
+   "rule_ids": [
+    "D4.7"
+   ],
+   "autofills": [
+    {
+     "field": "po_number",
+     "source": "po_finder"
+    }
+   ],
+   "corrections": [],
+   "vendor_request": [],
+   "children": [],
+   "payable": null
+  },
+  "fields": {
+   "document_type": "invoice",
+   "vendor_name": "Kaveri Printing Enterprises",
+   "vendor_tax_id": "29KGHCH4285M1ZA",
+   "invoice_number": "KPE1505",
+   "invoice_date": "2026-12-20",
+   "due_date": null,
+   "payment_terms": "Net 15",
+   "po_number": null,
+   "currency": "INR",
+   "billing_period": null,
+   "line_items": [
+    {
+     "item_code": "KPE-LBL4",
+     "description": "Thermal labels 100x150 (roll of 500)",
+     "quantity": 50.0,
+     "unit_price": 620,
+     "amount": 31000.0
+    },
+    {
+     "item_code": "KPE-VCRD",
+     "description": "Visiting cards 350 gsm (box of 100)",
+     "quantity": 120.0,
+     "unit_price": 337,
+     "amount": 40440.0
+    }
+   ],
+   "extra_charges": [],
+   "subtotal": 71440.0,
+   "tax_rate": 5.0,
+   "tax_amount": 3572.0,
+   "total": 75012.0,
+   "amount_in_words": "Rupees Seventy-Five Thousand Twelve Only",
+   "prices_include_tax": false,
+   "bank": {
+    "account_holder": "Kaveri Printing Enterprises",
+    "account_number": "2559096217098",
+    "ifsc": "HDFC0474146",
+    "swift": "HDFCINBB",
+    "bank_name": "HDFC Bank"
+   }
+  },
+  "truth": {
+   "subtotal": 71440.0,
+   "tax_amount": 3572.0,
+   "total": 75012.0,
+   "vendor_id": "V02",
+   "po_id": "PO-80155",
+   "invoice_number": "KPE1505"
+  },
+  "preconditions": [],
+  "damage": {},
+  "note": "",
+  "extra": {},
+  "original": null
+ },
+ "ok": true,
+ "decision": "HOLD",
+ "reason": "Needs human review: D4.3 1 value(s) not found on the page: invoice_date.; D4.4 Readers disagree on invoice_date; cannot pick a value safely.",
+ "kind": "HUMAN_REVIEW",
+ "rules": [
+  {
+   "rule_id": "D4.3",
+   "defence": "D4",
+   "name": "Grounding",
+   "passed": false,
+   "severity": "hold",
+   "message": "1 value(s) not found on the page: invoice_date.",
+   "evidence": {
+    "ungrounded": [
+     "invoice_date"
+    ]
+   },
+   "weight": 0.0,
+   "na": false
+  },
+  {
+   "rule_id": "D4.4",
+   "defence": "D4",
+   "name": "Reader agreement",
+   "passed": false,
+   "severity": "hold",
+   "message": "Readers disagree on invoice_date; cannot pick a value safely.",
+   "evidence": {
+    "disagree": [
+     "invoice_date"
+    ],
+    "alternatives": {
+     "invoice_date": "2026-12-20"
+    }
+   },
+   "weight": 0.0,
+   "na": false
+  }
+ ],
+ "ext": {
+  "document_type": "invoice",
+  "vendor_name": "Kaveri Printing Enterprises",
+  "vendor_tax_id": "29KGHCH4285M1ZA",
+  "vendor_address": "122, Kalamassery Development Plot, Tumakuru 648171, Karnataka",
+  "invoice_number": "KPE1505",
+  "invoice_date": "2026-12-01",
+  "due_date": "2026-12-16",
+  "payment_terms": "Net 15",
+  "po_number": null,
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "KPE-LBL4",
+    "description": "Thermal labels 100x150 (roll of 500)",
+    "quantity": 50.0,
+    "unit_price": 620.0,
+    "amount": 31000.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "KPE-VCRD",
+    "description": "Visiting cards 350 gsm (box of 100)",
+    "quantity": 120.0,
+    "unit_price": 337.0,
+    "amount": 40440.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 71440.0,
+  "tax_rate": null,
+  "tax_amount": 3572.0,
+  "tax_breakdown": [
+   {
+    "rate": 2.5,
+    "taxable": null,
+    "tax": 1786.0
+   },
+   {
+    "rate": 2.5,
+    "taxable": null,
+    "tax": 1786.0
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 75012.0,
+  "amount_in_words": "Rupees Seventy-Five Thousand' Twelve Only",
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Kaveri Printing Enterprises",
+   "account_number": "2559096217098",
+   "ifsc": "HDFC0474146",
+   "swift": "HDFCINBB",
+   "bank_name": "HDFC Bank"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 0.9,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "ext_read": {
+  "document_type": "invoice",
+  "vendor_name": "Kaveri Printing Enterprises",
+  "vendor_tax_id": "29KGHCH4285M1ZA",
+  "vendor_address": "122, Kalamassery Development Plot, Tumakuru 648171, Karnataka",
+  "invoice_number": "KPE1505",
+  "invoice_date": "2026-12-01",
+  "due_date": null,
+  "payment_terms": "Net 15",
+  "po_number": null,
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "KPE-LBL4",
+    "description": "Thermal labels 100x150 (roll of 500)",
+    "quantity": 50.0,
+    "unit_price": 620.0,
+    "amount": 31000.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "KPE-VCRD",
+    "description": "Visiting cards 350 gsm (box of 100)",
+    "quantity": 120.0,
+    "unit_price": 337.0,
+    "amount": 40440.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 71440.0,
+  "tax_rate": null,
+  "tax_amount": 3572.0,
+  "tax_breakdown": [
+   {
+    "rate": 2.5,
+    "taxable": null,
+    "tax": 1786.0
+   },
+   {
+    "rate": 2.5,
+    "taxable": null,
+    "tax": 1786.0
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 75012.0,
+  "amount_in_words": "Rupees Seventy-Five Thousand' Twelve Only",
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Kaveri Printing Enterprises",
+   "account_number": "2559096217098",
+   "ifsc": "HDFC0474146",
+   "swift": "HDFCINBB",
+   "bank_name": "HDFC Bank"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 0.9,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "fills": [
+  {
+   "field": "due_date",
+   "value": "2026-12-16",
+   "source": "terms",
+   "how": "invoice date + 'Net 15'"
+  }
+ ],
+ "corrections": [],
+ "missing": [],
+ "timings": {
+  "intake": 0.8,
+  "read": 10377.4,
+  "extract": 10193.8,
+  "verify": 151.4,
+  "match": 34.0,
+  "D0": 0.9,
+  "D1": 5.9,
+  "D2": 2.4,
+  "D3": 1.0,
+  "D4": 1.2,
+  "decide": 1.0,
+  "resolve": 6.4,
+  "total": 20830.4,
+  "complete": 20830.4
+ },
+ "cost_usd": 0.0008149,
+ "cached": false,
+ "readers": {
+  "ocr": {
+   "ok": true,
+   "model": "gemini:gemini-3.1-flash-lite",
+   "ms": 4477,
+   "cached": false,
+   "error": null,
+   "tried": [
+    {
+     "model": "groq:openai/gpt-oss-120b",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: groq:openai/gpt-oss-120b rate-limited until 02:24"
+    },
+    {
+     "model": "gemini:gemini-3.5-flash-lite",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: gemini:gemini-3.5-flash-lite rate-limited until 04:42"
+    },
+    {
+     "model": "gemini:gemini-3.1-flash-lite",
+     "ok": true,
+     "ms": 4477,
+     "cached": false,
+     "error": null
+    }
+   ],
+   "engine": "doctr"
+  },
+  "vision": {
+   "ok": true,
+   "model": "gemini:gemini-3.1-flash-lite",
+   "ms": 3688,
+   "cached": false,
+   "error": null,
+   "tried": [
+    {
+     "model": "gemini:gemini-3.5-flash",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: gemini:gemini-3.5-flash rate-limited until 02:24"
+    },
+    {
+     "model": "gemini:gemini-3.5-flash-lite",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: gemini:gemini-3.5-flash-lite rate-limited until 04:42"
+    },
+    {
+     "model": "gemini:gemini-3.1-flash-lite",
+     "ok": true,
+     "ms": 3688,
+     "cached": false,
+     "error": null
+    }
+   ],
+   "engine": null
+  }
+ },
+ "quality": {
+  "kind": "scan",
+  "rotation": 0,
+  "skew": 0.4,
+  "perspective": false,
+  "blur": 853.4,
+  "usable": true,
+  "pages": 1,
+  "ocr_engine": "doctr",
+  "ocr_conf": 0.977
+ },
+ "vendor_id": "V02",
+ "po_id": "PO-80155",
+ "po_source": "inferred",
+ "internal_ref": null,
+ "payable": 75012.0,
+ "children": null,
+ "audit": [
+  {
+   "event": "intake",
+   "data": "{\"filename\": \"t3-078-5a-missing-po_number.pdf\", \"sha256\": \"28269f643e1ec8dedd3480f37f2f9db97a017b59aff29b831b4aed08034aa47f\", \"sender\": \"accounts@kaveriprintingenterpri.co.in\", \"bytes\": 700851}"
+  },
+  {
+   "event": "decision",
+   "data": "{\"decision\": \"HOLD\", \"reason\": \"Needs human review: D4.3 1 value(s) not found on the page: invoice_date.; D4.4 Readers disagree on invoice_date; cannot pick a value safely.\", \"failed\": [\"D4.3\", \"D4.4\"]}"
+  },
+  {
+   "event": "resolved",
+   "data": "{\"decision\": \"HOLD\", \"payments\": [], \"notifications\": [], \"tasks\": [\"T-00001\"]}"
+  }
+ ],
+ "notifications": [],
+ "tasks": [
+  {
+   "type": "scan_review",
+   "title": "Review KPE1505: Needs human review: D4.3 1 value(s) not found on the page: invoice date, D4.4 Readers disagree on invoice date and cannot pick a value safely.",
+   "assignee_role": "ap"
+  }
+ ],
+ "wall_s": 20.83
+}

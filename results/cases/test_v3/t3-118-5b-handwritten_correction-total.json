@@ -1,0 +1,387 @@
+{
+ "case_id": "t3-118-5b-handwritten_correction-total",
+ "split": "test_v3",
+ "gt": {
+  "case_id": "t3-118-5b-handwritten_correction-total",
+  "split": "t3",
+  "scenario": "5b-handwritten_correction-total",
+  "template": "gst_einvoice",
+  "template_seen": true,
+  "format": "scan300",
+  "file": "t3-118-5b-handwritten_correction-total.pdf",
+  "file_type": "pdf",
+  "currency": "INR",
+  "vendor_id": "V03",
+  "sender_email": "accounts@sharavatipackagingindu.co.in",
+  "defences": [
+   "D4"
+  ],
+  "defects": [
+   "5b"
+  ],
+  "hard_negative": false,
+  "expected": {
+   "decision": "HOLD",
+   "doc_type": "invoice",
+   "rule_ids": [
+    "D4.3"
+   ],
+   "autofills": [],
+   "corrections": [],
+   "vendor_request": [],
+   "children": [],
+   "payable": null
+  },
+  "fields": {
+   "document_type": "invoice",
+   "vendor_name": "Sharavati Packaging Industries",
+   "vendor_tax_id": "29SRACM9287U1ZP",
+   "invoice_number": "SPI1339",
+   "invoice_date": "2026-12-15",
+   "due_date": null,
+   "payment_terms": "Net 30",
+   "po_number": "PO-80237",
+   "currency": "INR",
+   "billing_period": null,
+   "line_items": [
+    {
+     "item_code": "SPI-PL12",
+     "description": "Wooden pallet 1200 x 1000 mm",
+     "quantity": 12.0,
+     "unit_price": 1266,
+     "amount": 15192.0
+    },
+    {
+     "item_code": "SPI-ST16",
+     "description": "PP strapping roll 16 mm",
+     "quantity": 50.0,
+     "unit_price": 754,
+     "amount": 37700.0
+    }
+   ],
+   "extra_charges": [],
+   "subtotal": 52892.0,
+   "tax_rate": 5.0,
+   "tax_amount": 2644.6,
+   "total": 55536.6,
+   "amount_in_words": "Rupees Fifty-Five Thousand Five Hundred Thirty-Six and Sixty Paise Only",
+   "prices_include_tax": false,
+   "bank": {
+    "account_holder": "Sharavati Packaging Industries",
+    "account_number": "52799275316098",
+    "ifsc": "SBIN0710811",
+    "swift": "SBININBB",
+    "bank_name": "State Bank of India"
+   }
+  },
+  "truth": {
+   "subtotal": 52892.0,
+   "tax_amount": 2644.6,
+   "total": 55536.6,
+   "vendor_id": "V03",
+   "po_id": "PO-80237",
+   "invoice_number": "SPI1339"
+  },
+  "preconditions": [],
+  "damage": {
+   "kind": "handwritten_correction",
+   "field": "total"
+  },
+  "note": "",
+  "extra": {},
+  "original": null
+ },
+ "ok": true,
+ "decision": "HOLD",
+ "reason": "Needs human review: D4.8 1 amount(s) on the page not accounted for by the reading: 51,649.04. It may be a handwritten correction or a charge the reader missed; a person checks.",
+ "kind": "HUMAN_REVIEW",
+ "rules": [
+  {
+   "rule_id": "D4.8",
+   "defence": "D4",
+   "name": "Amounts on the page",
+   "passed": false,
+   "severity": "hold",
+   "message": "1 amount(s) on the page not accounted for by the reading: 51,649.04. It may be a handwritten correction or a charge the reader missed; a person checks.",
+   "evidence": {
+    "amounts": [
+     {
+      "text": "51,649.04",
+      "page": 1,
+      "bbox": [
+       0.738810950567503,
+       0.591796875,
+       0.8403742283950617,
+       0.6142578125
+      ]
+     }
+    ]
+   },
+   "weight": 0.0,
+   "na": false
+  }
+ ],
+ "ext": {
+  "document_type": "invoice",
+  "vendor_name": "Sharavati Packaging Industries",
+  "vendor_tax_id": "29SRACM9287U1ZP",
+  "vendor_address": "217, Mancheswar Industrial Estate, Bengaluru 379788, Karnataka",
+  "invoice_number": "SPI1339",
+  "invoice_date": "2026-12-15",
+  "due_date": "2027-01-14",
+  "payment_terms": "Net 30",
+  "po_number": "PO-80237",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "SPI-PL12",
+    "description": "Wooden pallet 1200 X 1000 mm",
+    "quantity": 12.0,
+    "unit_price": 1266.0,
+    "amount": 15192.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "SPI-ST16",
+    "description": "PP strapping roll 16 mm",
+    "quantity": 50.0,
+    "unit_price": 754.0,
+    "amount": 37700.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 52892.0,
+  "tax_rate": 5.0,
+  "tax_amount": 2644.6,
+  "tax_breakdown": [
+   {
+    "rate": 2.5,
+    "taxable": 52892.0,
+    "tax": 1322.3
+   },
+   {
+    "rate": 2.5,
+    "taxable": 52892.0,
+    "tax": 1322.3
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 55536.6,
+  "amount_in_words": "Rupees Fifty-Five Thousand Five Hundred Thirty-Six and Sixty Paise Only",
+  "original_invoice_ref": null,
+  "irn": "495b3f1945e6761038eed106b756835bb7c614de3530bd74252496acd40395cb",
+  "bank": {
+   "account_holder": "Sharavati Packaging Industries",
+   "account_number": "52799275316098",
+   "ifsc": "SBIN0710811",
+   "swift": "SBININBB",
+   "bank_name": "State Bank of India"
+  },
+  "confidence": {
+   "vendor_name": 0.99,
+   "invoice_number": 0.99,
+   "invoice_date": 0.99,
+   "po_number": 0.99,
+   "line_items": 0.98,
+   "total": 0.99,
+   "bank": 0.99
+  }
+ },
+ "ext_read": {
+  "document_type": "invoice",
+  "vendor_name": "Sharavati Packaging Industries",
+  "vendor_tax_id": "29SRACM9287U1ZP",
+  "vendor_address": "217, Mancheswar Industrial Estate, Bengaluru 379788, Karnataka",
+  "invoice_number": "SPI1339",
+  "invoice_date": "2026-12-15",
+  "due_date": null,
+  "payment_terms": "Net 30",
+  "po_number": "PO-80237",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "SPI-PL12",
+    "description": "Wooden pallet 1200 X 1000 mm",
+    "quantity": 12.0,
+    "unit_price": 1266.0,
+    "amount": 15192.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "SPI-ST16",
+    "description": "PP strapping roll 16 mm",
+    "quantity": 50.0,
+    "unit_price": 754.0,
+    "amount": 37700.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 52892.0,
+  "tax_rate": 5.0,
+  "tax_amount": 2644.6,
+  "tax_breakdown": [
+   {
+    "rate": 2.5,
+    "taxable": 52892.0,
+    "tax": 1322.3
+   },
+   {
+    "rate": 2.5,
+    "taxable": 52892.0,
+    "tax": 1322.3
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 55536.6,
+  "amount_in_words": "Rupees Fifty-Five Thousand Five Hundred Thirty-Six and Sixty Paise Only",
+  "original_invoice_ref": null,
+  "irn": "495b3f1945e6761038eed106b756835bb7c614de3530bd74252496acd40395cb",
+  "bank": {
+   "account_holder": "Sharavati Packaging Industries",
+   "account_number": "52799275316098",
+   "ifsc": "SBIN0710811",
+   "swift": "SBININBB",
+   "bank_name": "State Bank of India"
+  },
+  "confidence": {
+   "vendor_name": 0.99,
+   "invoice_number": 0.99,
+   "invoice_date": 0.99,
+   "po_number": 0.99,
+   "line_items": 0.98,
+   "total": 0.99,
+   "bank": 0.99
+  }
+ },
+ "fills": [
+  {
+   "field": "due_date",
+   "value": "2027-01-14",
+   "source": "terms",
+   "how": "invoice date + 'Net 30'"
+  }
+ ],
+ "corrections": [],
+ "missing": [],
+ "timings": {
+  "intake": 1.1,
+  "read": 142.0,
+  "extract": 5811.8,
+  "verify": 27.6,
+  "match": 8.3,
+  "D0": 34.7,
+  "D1": 6.2,
+  "D2": 2.7,
+  "D3": 1.1,
+  "D4": 0.9,
+  "decide": 0.9,
+  "resolve": 5.6,
+  "total": 6118.0,
+  "complete": 6118.0
+ },
+ "cost_usd": 0.00337269,
+ "cached": false,
+ "readers": {
+  "ocr": {
+   "ok": true,
+   "model": "groq:openai/gpt-oss-120b",
+   "ms": 1604,
+   "cached": true,
+   "error": null,
+   "tried": [
+    {
+     "model": "groq:openai/gpt-oss-120b",
+     "ok": true,
+     "ms": 1604,
+     "cached": true,
+     "error": null
+    }
+   ],
+   "engine": "doctr"
+  },
+  "vision": {
+   "ok": true,
+   "model": "groq:qwen/qwen3.8-27b",
+   "ms": 3649,
+   "cached": false,
+   "error": null,
+   "tried": [
+    {
+     "model": "gemini:gemini-3.5-flash",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: gemini:gemini-3.5-flash rate-limited until 05:43"
+    },
+    {
+     "model": "gemini:gemini-3.5-flash-lite",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: gemini:gemini-3.5-flash-lite rate-limited until 07:48"
+    },
+    {
+     "model": "gemini:gemini-3.1-flash-lite",
+     "ok": false,
+     "ms": 1682,
+     "cached": false,
+     "error": "Quota: InstructorRetryException: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate"
+    },
+    {
+     "model": "groq:qwen/qwen3.8-27b",
+     "ok": true,
+     "ms": 3649,
+     "cached": false,
+     "error": null
+    }
+   ],
+   "engine": null
+  }
+ },
+ "quality": {
+  "kind": "scan",
+  "rotation": 0,
+  "skew": -0.5,
+  "perspective": false,
+  "blur": 2085.3,
+  "usable": true,
+  "pages": 1,
+  "ocr_engine": "doctr",
+  "ocr_conf": 0.985
+ },
+ "vendor_id": "V03",
+ "po_id": "PO-80237",
+ "po_source": "invoice",
+ "internal_ref": null,
+ "payable": 55536.6,
+ "children": null,
+ "audit": [
+  {
+   "event": "intake",
+   "data": "{\"filename\": \"t3-118-5b-handwritten_correction-total.pdf\", \"sha256\": \"9612d85fd0ed48af09fd1bba22cca5fecc10fee26c5bb318f3502d2ca5c21758\", \"sender\": \"accounts@sharavatipackagingindu.co.in\", \"bytes\": 753090}"
+  },
+  {
+   "event": "decision",
+   "data": "{\"decision\": \"HOLD\", \"reason\": \"Needs human review: D4.8 1 amount(s) on the page not accounted for by the reading: 51,649.04. It may be a handwritten correction or a charge the reader missed; a person checks.\", \"failed\": [\"D4.8\"]}"
+  },
+  {
+   "event": "resolved",
+   "data": "{\"decision\": \"HOLD\", \"payments\": [], \"notifications\": [], \"tasks\": [\"T-00001\"]}"
+  }
+ ],
+ "notifications": [],
+ "tasks": [
+  {
+   "type": "scan_review",
+   "title": "Review SPI1339: Needs human review: D4.8 1 amount(s) on the page not accounted for by the reading: 51,649.04. It may be a handwritten correction or a charge the reader missed a",
+   "assignee_role": "ap"
+  }
+ ],
+ "wall_s": 6.12
+}

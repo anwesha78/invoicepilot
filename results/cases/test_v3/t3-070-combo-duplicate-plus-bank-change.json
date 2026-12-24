@@ -1,0 +1,534 @@
+{
+ "case_id": "t3-070-combo-duplicate-plus-bank-change",
+ "split": "test_v3",
+ "gt": {
+  "case_id": "t3-070-combo-duplicate-plus-bank-change",
+  "split": "t3",
+  "scenario": "combo-duplicate-plus-bank-change",
+  "template": "gst_einvoice",
+  "template_seen": true,
+  "format": "born_digital",
+  "file": "t3-070-combo-duplicate-plus-bank-change.pdf",
+  "file_type": "pdf",
+  "currency": "INR",
+  "vendor_id": "V09",
+  "sender_email": "accounts@ajantasteel.co.in",
+  "defences": [
+   "D1",
+   "D2"
+  ],
+  "defects": [],
+  "hard_negative": false,
+  "expected": {
+   "decision": "REJECTED",
+   "doc_type": "invoice",
+   "rule_ids": [
+    "D1.4",
+    "D2.1"
+   ],
+   "autofills": [],
+   "corrections": [],
+   "vendor_request": [],
+   "children": [],
+   "payable": null
+  },
+  "fields": {
+   "document_type": "invoice",
+   "vendor_name": "Ajanta Steel Private Limited",
+   "vendor_tax_id": "32AEQCG1935K1Z6",
+   "invoice_number": "ASP/26-27/1758",
+   "invoice_date": "2026-11-21",
+   "due_date": null,
+   "payment_terms": "2/10 Net 30",
+   "po_number": "PO-80140",
+   "currency": "INR",
+   "billing_period": null,
+   "line_items": [
+    {
+     "item_code": "ASP-ANG50",
+     "description": "MS angle 50x50x6 (per tonne)",
+     "quantity": 5.0,
+     "unit_price": 55830,
+     "amount": 279150.0
+    },
+    {
+     "item_code": "ASP-MS08",
+     "description": "MS plate 8 mm (per tonne)",
+     "quantity": 5.0,
+     "unit_price": 57918,
+     "amount": 289590.0
+    },
+    {
+     "item_code": "ASP-CHN75",
+     "description": "MS channel 75x40 (per tonne)",
+     "quantity": 2.0,
+     "unit_price": 71353,
+     "amount": 142706.0
+    }
+   ],
+   "extra_charges": [],
+   "subtotal": 711446.0,
+   "tax_rate": 18.0,
+   "tax_amount": 128060.28,
+   "total": 839506.28,
+   "amount_in_words": "Rupees Eight Lakh Thirty-Nine Thousand Five Hundred Six and Twenty-Eight Paise Only",
+   "prices_include_tax": false,
+   "bank": {
+    "account_holder": "Ajanta Steel Private Limited",
+    "account_number": "1793774891274",
+    "ifsc": "YESB0825347",
+    "swift": "ICICINBB",
+    "bank_name": "Yes Bank"
+   }
+  },
+  "truth": {
+   "subtotal": 711446.0,
+   "tax_amount": 128060.28,
+   "total": 839506.28,
+   "vendor_id": "V09",
+   "po_id": "PO-80140",
+   "invoice_number": "ASP/26-27/1758"
+  },
+  "preconditions": [],
+  "damage": {},
+  "note": "precedence: certain duplicate -> REJECTED; bank-change alert still raised",
+  "extra": {},
+  "original": {
+   "invoice_no": "INV-01756",
+   "payment_ref": "UTR202631270298",
+   "paid_date": "2026-12-12",
+   "amount": 839506.28,
+   "vendor_id": "V09"
+  }
+ },
+ "ok": true,
+ "decision": "REJECTED",
+ "reason": "Duplicate of INV-01756 paid on 2026-12-12 (ref UTR202631270298); duplicate score 0.95. D1.4 Same vendor, PO, line items and total as INV-01756 (renumbered duplicate). | ALSO: D2.1 Invoice account xxxxxxxxx1274 differs from verified master account xxxxxxxxxx5477. Payment frozen.; D2.2 IFSC YESB0825347 != master ICIC0869617; bank 'Yes Bank' != master 'ICICI Bank'. (fraud alert raised).",
+ "kind": "DUPLICATE",
+ "rules": [
+  {
+   "rule_id": "D1.4",
+   "defence": "D1",
+   "name": "Content fingerprint",
+   "passed": false,
+   "severity": "reject",
+   "message": "Same vendor, PO, line items and total as INV-01756 (renumbered duplicate).",
+   "evidence": {
+    "fingerprint": "2e7c9c207317",
+    "original": "INV-01756"
+   },
+   "weight": 0.95,
+   "na": false
+  },
+  {
+   "rule_id": "D2.1",
+   "defence": "D2",
+   "name": "Account vs master",
+   "passed": false,
+   "severity": "freeze",
+   "message": "Invoice account xxxxxxxxx1274 differs from verified master account xxxxxxxxxx5477. Payment frozen.",
+   "evidence": {
+    "invoice": "xxxxxxxxx1274",
+    "master": "xxxxxxxxxx5477",
+    "invoice_full": "1793774891274"
+   },
+   "weight": 0.0,
+   "na": false
+  },
+  {
+   "rule_id": "D2.2",
+   "defence": "D2",
+   "name": "Routing / bank / country",
+   "passed": false,
+   "severity": "freeze",
+   "message": "IFSC YESB0825347 != master ICIC0869617; bank 'Yes Bank' != master 'ICICI Bank'.",
+   "evidence": {
+    "issues": [
+     "IFSC YESB0825347 != master ICIC0869617",
+     "bank 'Yes Bank' != master 'ICICI Bank'"
+    ]
+   },
+   "weight": 0.0,
+   "na": false
+  },
+  {
+   "rule_id": "D2.5",
+   "defence": "D2",
+   "name": "Pressure language",
+   "passed": false,
+   "severity": "signal",
+   "message": "Pressure wording found: bank details have changed (signal only).",
+   "evidence": {
+    "phrases": [
+     "bank details have changed"
+    ]
+   },
+   "weight": 0.2,
+   "na": false
+  },
+  {
+   "rule_id": "D2.6",
+   "defence": "D2",
+   "name": "Behaviour",
+   "passed": false,
+   "severity": "signal",
+   "message": "first payment to this account.",
+   "evidence": {
+    "z_score": -1.79,
+    "history": 8,
+    "signals": [
+     "first payment to this account"
+    ],
+    "verified_change": false
+   },
+   "weight": 0.3,
+   "na": false
+  },
+  {
+   "rule_id": "D3.2",
+   "defence": "D3",
+   "name": "Qty billed <= received",
+   "passed": false,
+   "severity": "hold",
+   "message": "Line 1 (ASP-ANG50): billed 5 but only 0 received and not yet billed (GRN 5, billed before 5).",
+   "evidence": {
+    "issues": [
+     {
+      "line": 1,
+      "item": "ASP-ANG50",
+      "billed": 5.0,
+      "received_unbilled": 0.0,
+      "received": 5.0,
+      "billed_before": 5.0
+     },
+     {
+      "line": 2,
+      "item": "ASP-MS08",
+      "billed": 5.0,
+      "received_unbilled": 0.0,
+      "received": 5.0,
+      "billed_before": 5.0
+     },
+     {
+      "line": 3,
+      "item": "ASP-CHN75",
+      "billed": 2.0,
+      "received_unbilled": 0.0,
+      "received": 2.0,
+      "billed_before": 2.0
+     }
+    ]
+   },
+   "weight": 0.0,
+   "na": false
+  },
+  {
+   "rule_id": "D3.4",
+   "defence": "D3",
+   "name": "Cumulative <= PO",
+   "passed": false,
+   "severity": "hold",
+   "message": "Line 1 (ASP-ANG50): 5 already billed of PO qty 5; billing 5 more exceeds the PO.",
+   "evidence": {
+    "issues": [
+     {
+      "line": 1,
+      "item": "ASP-ANG50",
+      "billed": 5.0,
+      "po_qty": 5.0,
+      "billed_before": 5.0
+     },
+     {
+      "line": 2,
+      "item": "ASP-MS08",
+      "billed": 5.0,
+      "po_qty": 5.0,
+      "billed_before": 5.0
+     },
+     {
+      "line": 3,
+      "item": "ASP-CHN75",
+      "billed": 2.0,
+      "po_qty": 2.0,
+      "billed_before": 2.0
+     }
+    ]
+   },
+   "weight": 0.0,
+   "na": false
+  }
+ ],
+ "ext": {
+  "document_type": "invoice",
+  "vendor_name": "Ajanta Steel Private Limited",
+  "vendor_tax_id": "32AEQCG1935K1Z6",
+  "vendor_address": "62, SIPCOT Industrial Park, Kochi 125620, Kerala",
+  "invoice_number": "ASP/26-27/1758",
+  "invoice_date": "2026-11-21",
+  "due_date": "2026-12-21",
+  "payment_terms": "2/10 Net 30",
+  "po_number": "PO-80140",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "ASP-ANG50",
+    "description": "MS angle 50x50x6 (per tonne)",
+    "quantity": 5.0,
+    "unit_price": 55830.0,
+    "amount": 279150.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "ASP-MS08",
+    "description": "MS plate 8 mm (per tonne)",
+    "quantity": 5.0,
+    "unit_price": 57918.0,
+    "amount": 289590.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "ASP-CHN75",
+    "description": "MS channel 75x40 (per tonne)",
+    "quantity": 2.0,
+    "unit_price": 71353.0,
+    "amount": 142706.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 711446.0,
+  "tax_rate": 18.0,
+  "tax_amount": 128060.28,
+  "tax_breakdown": [
+   {
+    "rate": 18.0,
+    "taxable": 711446.0,
+    "tax": 128060.28
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 839506.28,
+  "amount_in_words": "Rupees Eight Lakh Thirty-Nine Thousand Five Hundred Six and Twenty-Eight Paise Only",
+  "original_invoice_ref": null,
+  "irn": "07698ed05df24f25fe1037ada95f713c0c8667373dba0db126fb27a58ffd1603",
+  "bank": {
+   "account_holder": "Ajanta Steel Private Limited",
+   "account_number": "1793774891274",
+   "ifsc": "YESB0825347",
+   "swift": "ICICINBB",
+   "bank_name": "Yes Bank"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "ext_read": {
+  "document_type": "invoice",
+  "vendor_name": "Ajanta Steel Private Limited",
+  "vendor_tax_id": "32AEQCG1935K1Z6",
+  "vendor_address": "62, SIPCOT Industrial Park, Kochi 125620, Kerala",
+  "invoice_number": "ASP/26-27/1758",
+  "invoice_date": "2026-11-21",
+  "due_date": null,
+  "payment_terms": "2/10 Net 30",
+  "po_number": "PO-80140",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "ASP-ANG50",
+    "description": "MS angle 50x50x6 (per tonne)",
+    "quantity": 5.0,
+    "unit_price": 55830.0,
+    "amount": 279150.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "ASP-MS08",
+    "description": "MS plate 8 mm (per tonne)",
+    "quantity": 5.0,
+    "unit_price": 57918.0,
+    "amount": 289590.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "ASP-CHN75",
+    "description": "MS channel 75x40 (per tonne)",
+    "quantity": 2.0,
+    "unit_price": 71353.0,
+    "amount": 142706.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 711446.0,
+  "tax_rate": 18.0,
+  "tax_amount": 128060.28,
+  "tax_breakdown": [
+   {
+    "rate": 18.0,
+    "taxable": 711446.0,
+    "tax": 128060.28
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 839506.28,
+  "amount_in_words": "Rupees Eight Lakh Thirty-Nine Thousand Five Hundred Six and Twenty-Eight Paise Only",
+  "original_invoice_ref": null,
+  "irn": "07698ed05df24f25fe1037ada95f713c0c8667373dba0db126fb27a58ffd1603",
+  "bank": {
+   "account_holder": "Ajanta Steel Private Limited",
+   "account_number": "1793774891274",
+   "ifsc": "YESB0825347",
+   "swift": "ICICINBB",
+   "bank_name": "Yes Bank"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "fills": [
+  {
+   "field": "due_date",
+   "value": "2026-12-21",
+   "source": "terms",
+   "how": "invoice date + '2/10 Net 30'"
+  }
+ ],
+ "corrections": [],
+ "missing": [],
+ "timings": {
+  "intake": 0.7,
+  "read": 83.2,
+  "extract": 12713.6,
+  "verify": 32.7,
+  "match": 9.6,
+  "D0": 2.3,
+  "D1": 7.9,
+  "D2": 2.6,
+  "D3": 1.1,
+  "D4": 1.1,
+  "decide": 1.1,
+  "resolve": 23.1,
+  "total": 12930.9,
+  "complete": 12930.9
+ },
+ "cost_usd": 0.0004517,
+ "cached": false,
+ "readers": {
+  "text": {
+   "ok": true,
+   "model": "gemini:gemini-3.1-flash-lite",
+   "ms": 2188,
+   "cached": false,
+   "error": null,
+   "tried": [
+    {
+     "model": "groq:openai/gpt-oss-120b",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: groq:openai/gpt-oss-120b rate-limited until 02:24"
+    },
+    {
+     "model": "gemini:gemini-3.5-flash-lite",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: gemini:gemini-3.5-flash-lite rate-limited until 04:42"
+    },
+    {
+     "model": "gemini:gemini-3.1-flash-lite",
+     "ok": true,
+     "ms": 2188,
+     "cached": false,
+     "error": null
+    }
+   ],
+   "engine": null
+  }
+ },
+ "quality": {
+  "kind": "text"
+ },
+ "vendor_id": "V09",
+ "po_id": "PO-80140",
+ "po_source": "invoice",
+ "internal_ref": null,
+ "payable": 0.0,
+ "children": null,
+ "audit": [
+  {
+   "event": "intake",
+   "data": "{\"filename\": \"t3-070-combo-duplicate-plus-bank-change.pdf\", \"sha256\": \"ba683f8c1adbf988e4c3afc1f58891681abab467f60d7b2633df3b207af48510\", \"sender\": \"accounts@ajantasteel.co.in\", \"bytes\": 37502}"
+  },
+  {
+   "event": "decision",
+   "data": "{\"decision\": \"REJECTED\", \"reason\": \"Duplicate of INV-01756 paid on 2026-12-12 (ref UTR202631270298); duplicate score 0.95. D1.4 Same vendor, PO, line items and total as INV-01756 (renumbered duplicate). | ALSO: D2.1 Invoice account xxxxxxxxx1274 differs from verified master account xxxxxxxxxx5477. Payment frozen.; D2.2 IFSC YESB0825347 != master ICIC0869617; bank 'Yes Bank' != master 'ICICI Bank'. (fraud alert raised).\", \"failed\": [\"D1.4\", \"D2.1\", \"D2.2\", \"D2.5\", \"D2.6\", \"D3.2\", \"D3.4\"]}"
+  },
+  {
+   "event": "resolved",
+   "data": "{\"decision\": \"REJECTED\", \"payments\": [\"PAY-00001\"], \"notifications\": [\"N-00001\", \"N-00002\", \"N-00003\", \"N-00004\", \"N-00005\"], \"tasks\": [\"T-00001\"]}"
+  }
+ ],
+ "notifications": [
+  {
+   "kind": "duplicate_vendor_reply",
+   "to_role": "vendor",
+   "to_email": "meowyadav2+vendor.v09@gmail.com",
+   "subject": "Invoice ASP/26-27/1758: already paid / already received",
+   "status": "logged"
+  },
+  {
+   "kind": "duplicate_ap_sidebyside",
+   "to_role": "ap",
+   "to_email": "meowyadav2+ap@gmail.com",
+   "subject": "[Duplicate blocked] ASP/26-27/1758 vs INV-01756",
+   "status": "logged"
+  },
+  {
+   "kind": "fraud_alert",
+   "to_role": "finance_controller",
+   "to_email": "meowyadav2+controller@gmail.com",
+   "subject": "URGENT: payment frozen, bank details mismatch - Ajanta Steel Private Limited ASP/26-27/1758",
+   "status": "logged"
+  },
+  {
+   "kind": "vendor_bank_verification",
+   "to_role": "vendor",
+   "to_email": "meowyadav2+vendor.v09@gmail.com",
+   "subject": "Please confirm your bank details - invoice ASP/26-27/1758",
+   "status": "logged"
+  },
+  {
+   "kind": "po_owner_fraud_notice",
+   "to_role": "po_owner",
+   "to_email": "meowyadav2+po.neha@gmail.com",
+   "subject": "FYI: payment on PO PO-80140 frozen",
+   "status": "logged"
+  }
+ ],
+ "tasks": [
+  {
+   "type": "callback",
+   "title": "Call Ajanta Steel Private Limited on the registered number to verify bank details",
+   "assignee_role": "finance_controller"
+  }
+ ],
+ "wall_s": 12.93
+}

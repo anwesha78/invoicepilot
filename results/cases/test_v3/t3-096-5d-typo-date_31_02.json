@@ -1,0 +1,406 @@
+{
+ "case_id": "t3-096-5d-typo-date_31_02",
+ "split": "test_v3",
+ "gt": {
+  "case_id": "t3-096-5d-typo-date_31_02",
+  "split": "t3",
+  "scenario": "5d-typo-date_31_02",
+  "template": "eu_vat",
+  "template_seen": true,
+  "format": "scan300",
+  "file": "t3-096-5d-typo-date_31_02.pdf",
+  "file_type": "pdf",
+  "currency": "EUR",
+  "vendor_id": "VX5",
+  "sender_email": "accounts@zeewoldeelectronicsbv.nl",
+  "defences": [
+   "D4"
+  ],
+  "defects": [
+   "5d"
+  ],
+  "hard_negative": false,
+  "expected": {
+   "decision": "HOLD",
+   "doc_type": "invoice",
+   "rule_ids": [
+    "D4.6"
+   ],
+   "autofills": [],
+   "corrections": [],
+   "vendor_request": [],
+   "children": [],
+   "payable": null
+  },
+  "fields": {
+   "document_type": "invoice",
+   "vendor_name": "Zeewolde Electronics B.V.",
+   "vendor_tax_id": "NL729429734B01",
+   "invoice_number": "ZE1277",
+   "invoice_date": "2026-02-31",
+   "due_date": null,
+   "payment_terms": "Net 45",
+   "po_number": "PO-80188",
+   "currency": "EUR",
+   "billing_period": null,
+   "line_items": [
+    {
+     "item_code": "ZE-PCB7A",
+     "description": "Controller PCB assembly rev 7A",
+     "quantity": 5.0,
+     "unit_price": 236.76,
+     "amount": 1183.8
+    },
+    {
+     "item_code": "ZE-HAR12",
+     "description": "Wiring harness 12-pin 1.5 m",
+     "quantity": 4.0,
+     "unit_price": 31.6,
+     "amount": 126.4
+    },
+    {
+     "item_code": "ZE-SNT3",
+     "description": "Temperature sensor T3 (PT100)",
+     "quantity": 25.0,
+     "unit_price": 66.16,
+     "amount": 1654.0
+    }
+   ],
+   "extra_charges": [],
+   "subtotal": 2964.2,
+   "tax_rate": 0.0,
+   "tax_amount": 0.0,
+   "total": 2964.2,
+   "amount_in_words": null,
+   "prices_include_tax": false,
+   "bank": {
+    "account_holder": "Zeewolde Electronics B.V.",
+    "account_number": "NL7820676783471750",
+    "ifsc": null,
+    "swift": "INGBNL2AXXX",
+    "bank_name": "ING Bank N.V."
+   }
+  },
+  "truth": {
+   "subtotal": 2964.2,
+   "tax_amount": 0.0,
+   "total": 2964.2,
+   "vendor_id": "VX5",
+   "po_id": "PO-80188",
+   "invoice_number": "ZE1277"
+  },
+  "preconditions": [],
+  "damage": {},
+  "note": "",
+  "extra": {},
+  "original": null
+ },
+ "ok": true,
+ "decision": "HOLD",
+ "reason": "Needs human review: D4.6 Cannot fill from trusted data: invoice_date (impossible date '2026-02-31'). Vendor request sent.",
+ "kind": "HUMAN_REVIEW",
+ "rules": [
+  {
+   "rule_id": "D4.6",
+   "defence": "D4",
+   "name": "Fill / correct",
+   "passed": false,
+   "severity": "hold",
+   "message": "Cannot fill from trusted data: invoice_date (impossible date '2026-02-31'). Vendor request sent.",
+   "evidence": {
+    "missing": [
+     {
+      "field": "invoice_date",
+      "why": "impossible date '2026-02-31'"
+     }
+    ],
+    "fills": [],
+    "corrections": []
+   },
+   "weight": 0.0,
+   "na": false
+  }
+ ],
+ "ext": {
+  "document_type": "invoice",
+  "vendor_name": "Zeewolde Electronics B.V.",
+  "vendor_tax_id": "NL729429734B01",
+  "vendor_address": "23 Mill Lane, Eindhoven",
+  "invoice_number": "ZE1277",
+  "invoice_date": "2026-02-31",
+  "due_date": null,
+  "payment_terms": "Net 45",
+  "po_number": "PO-80188",
+  "currency": "EUR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "ZE-PCB7A",
+    "description": "Controller PCB assembly rev 7A",
+    "quantity": 5.0,
+    "unit_price": 236.76,
+    "amount": 1183.8,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "ZE-HAR12",
+    "description": "Wiring harness 12-pin 1.5 m",
+    "quantity": 4.0,
+    "unit_price": 31.6,
+    "amount": 126.4,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "ZE-SNT3",
+    "description": "Temperature sensor T3 (PT100)",
+    "quantity": 25.0,
+    "unit_price": 66.16,
+    "amount": 1654.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 2964.2,
+  "tax_rate": 0.0,
+  "tax_amount": 0.0,
+  "tax_breakdown": [
+   {
+    "rate": 0.0,
+    "taxable": 2964.2,
+    "tax": 0.0
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 2964.2,
+  "amount_in_words": null,
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Zeewolde Electronics B.V.",
+   "account_number": "NL7820676783471750",
+   "ifsc": null,
+   "swift": "INGBNL2AXXX",
+   "bank_name": "ING Bank N.V."
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "ext_read": {
+  "document_type": "invoice",
+  "vendor_name": "Zeewolde Electronics B.V.",
+  "vendor_tax_id": "NL729429734B01",
+  "vendor_address": "23 Mill Lane, Eindhoven",
+  "invoice_number": "ZE1277",
+  "invoice_date": "2026-02-31",
+  "due_date": null,
+  "payment_terms": "Net 45",
+  "po_number": "PO-80188",
+  "currency": "EUR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "ZE-PCB7A",
+    "description": "Controller PCB assembly rev 7A",
+    "quantity": 5.0,
+    "unit_price": 236.76,
+    "amount": 1183.8,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "ZE-HAR12",
+    "description": "Wiring harness 12-pin 1.5 m",
+    "quantity": 4.0,
+    "unit_price": 31.6,
+    "amount": 126.4,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "ZE-SNT3",
+    "description": "Temperature sensor T3 (PT100)",
+    "quantity": 25.0,
+    "unit_price": 66.16,
+    "amount": 1654.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 2964.2,
+  "tax_rate": 0.0,
+  "tax_amount": 0.0,
+  "tax_breakdown": [
+   {
+    "rate": 0.0,
+    "taxable": 2964.2,
+    "tax": 0.0
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 2964.2,
+  "amount_in_words": null,
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Zeewolde Electronics B.V.",
+   "account_number": "NL7820676783471750",
+   "ifsc": null,
+   "swift": "INGBNL2AXXX",
+   "bank_name": "ING Bank N.V."
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "fills": [],
+ "corrections": [],
+ "missing": [
+  {
+   "field": "invoice_date",
+   "why": "impossible date '2026-02-31'"
+  }
+ ],
+ "timings": {
+  "intake": 0.8,
+  "read": 10420.6,
+  "extract": 28370.5,
+  "verify": 7.1,
+  "match": 14.0,
+  "D0": 1.6,
+  "D1": 10.4,
+  "D2": 4.7,
+  "D3": 1.4,
+  "D4": 1.4,
+  "decide": 1.1,
+  "resolve": 9.2,
+  "total": 38903.0,
+  "complete": 38903.0
+ },
+ "cost_usd": 0.0007995000000000001,
+ "cached": false,
+ "readers": {
+  "ocr": {
+   "ok": true,
+   "model": "gemini:gemini-3.1-flash-lite",
+   "ms": 3882,
+   "cached": false,
+   "error": null,
+   "tried": [
+    {
+     "model": "groq:openai/gpt-oss-120b",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: groq:openai/gpt-oss-120b rate-limited until 02:24"
+    },
+    {
+     "model": "gemini:gemini-3.5-flash-lite",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: gemini:gemini-3.5-flash-lite rate-limited until 04:42"
+    },
+    {
+     "model": "gemini:gemini-3.1-flash-lite",
+     "ok": true,
+     "ms": 3882,
+     "cached": false,
+     "error": null
+    }
+   ],
+   "engine": "doctr"
+  },
+  "vision": {
+   "ok": true,
+   "model": "gemini:gemini-3.1-flash-lite",
+   "ms": 2770,
+   "cached": false,
+   "error": null,
+   "tried": [
+    {
+     "model": "gemini:gemini-3.5-flash",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: gemini:gemini-3.5-flash rate-limited until 02:24"
+    },
+    {
+     "model": "gemini:gemini-3.5-flash-lite",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: gemini:gemini-3.5-flash-lite rate-limited until 04:42"
+    },
+    {
+     "model": "gemini:gemini-3.1-flash-lite",
+     "ok": true,
+     "ms": 2770,
+     "cached": false,
+     "error": null
+    }
+   ],
+   "engine": null
+  }
+ },
+ "quality": {
+  "kind": "scan",
+  "rotation": 0,
+  "skew": 0.6,
+  "perspective": false,
+  "blur": 1092.5,
+  "usable": true,
+  "pages": 1,
+  "ocr_engine": "doctr",
+  "ocr_conf": 0.992
+ },
+ "vendor_id": "VX5",
+ "po_id": "PO-80188",
+ "po_source": "invoice",
+ "internal_ref": null,
+ "payable": 2964.2,
+ "children": null,
+ "audit": [
+  {
+   "event": "intake",
+   "data": "{\"filename\": \"t3-096-5d-typo-date_31_02.pdf\", \"sha256\": \"c8b6a4e983f670915333b67794fc091bf64b4c9438ea55fffb184546e96e9fa4\", \"sender\": \"accounts@zeewoldeelectronicsbv.nl\", \"bytes\": 511180}"
+  },
+  {
+   "event": "decision",
+   "data": "{\"decision\": \"HOLD\", \"reason\": \"Needs human review: D4.6 Cannot fill from trusted data: invoice_date (impossible date '2026-02-31'). Vendor request sent.\", \"failed\": [\"D4.6\"]}"
+  },
+  {
+   "event": "resolved",
+   "data": "{\"decision\": \"HOLD\", \"payments\": [], \"notifications\": [\"N-00001\"], \"tasks\": [\"T-00001\"]}"
+  }
+ ],
+ "notifications": [
+  {
+   "kind": "vendor_request",
+   "to_role": "vendor",
+   "to_email": "meowyadav2+vendor.vx5@gmail.com",
+   "subject": "Information needed for your invoice ZE1277",
+   "status": "logged"
+  }
+ ],
+ "tasks": [
+  {
+   "type": "scan_review",
+   "title": "Review ZE1277: Needs human review: D4.6 Cannot fill from trusted data: invoice date (impossible date 31 Feb 2026). Vendor request sent.",
+   "assignee_role": "ap"
+  }
+ ],
+ "wall_s": 38.91
+}

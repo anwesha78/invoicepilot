@@ -1,0 +1,346 @@
+{
+ "case_id": "t3-077-5a-missing-invoice_date",
+ "split": "test_v3",
+ "gt": {
+  "case_id": "t3-077-5a-missing-invoice_date",
+  "split": "t3",
+  "scenario": "5a-missing-invoice_date",
+  "template": "freelancer",
+  "template_seen": false,
+  "format": "born_digital",
+  "file": "t3-077-5a-missing-invoice_date.pdf",
+  "file_type": "pdf",
+  "currency": "INR",
+  "vendor_id": "VF2",
+  "sender_email": "accounts@rohitbhandaridesignstu.co.in",
+  "defences": [
+   "D4"
+  ],
+  "defects": [
+   "5a"
+  ],
+  "hard_negative": false,
+  "expected": {
+   "decision": "HOLD",
+   "doc_type": "invoice",
+   "rule_ids": [
+    "D4.6"
+   ],
+   "autofills": [],
+   "corrections": [],
+   "vendor_request": [
+    "invoice_date"
+   ],
+   "children": [],
+   "payable": null
+  },
+  "fields": {
+   "document_type": "invoice",
+   "vendor_name": "Rohit Bhandari Design Studio",
+   "vendor_tax_id": "27RKSCR7743E1ZT",
+   "invoice_number": "RBD/26-27/1743",
+   "invoice_date": null,
+   "due_date": null,
+   "payment_terms": "Net 45",
+   "po_number": "PO-80153",
+   "currency": "INR",
+   "billing_period": null,
+   "line_items": [
+    {
+     "item_code": "RBD-BKUP",
+     "description": "Managed backup per TB-month",
+     "quantity": 10.0,
+     "unit_price": 2242,
+     "amount": 22420.0
+    },
+    {
+     "item_code": "RBD-LAPR",
+     "description": "Laptop refurbishment service",
+     "quantity": 20.0,
+     "unit_price": 3925,
+     "amount": 78500.0
+    }
+   ],
+   "extra_charges": [],
+   "subtotal": 100920.0,
+   "tax_rate": 0.0,
+   "tax_amount": 0.0,
+   "total": 100920.0,
+   "amount_in_words": null,
+   "prices_include_tax": false,
+   "bank": {
+    "account_holder": "Rohit Bhandari Design Studio",
+    "account_number": "58310213319533",
+    "ifsc": "HDFC0622423",
+    "swift": "HDFCINBB",
+    "bank_name": "HDFC Bank"
+   }
+  },
+  "truth": {
+   "subtotal": 100920.0,
+   "tax_amount": 0.0,
+   "total": 100920.0,
+   "vendor_id": "VF2",
+   "po_id": "PO-80153",
+   "invoice_number": "RBD/26-27/1743"
+  },
+  "preconditions": [],
+  "damage": {},
+  "note": "",
+  "extra": {},
+  "original": null
+ },
+ "ok": true,
+ "decision": "HOLD",
+ "reason": "Needs human review: D4.6 Cannot fill from trusted data: invoice_date (missing). Vendor request sent.",
+ "kind": "HUMAN_REVIEW",
+ "rules": [
+  {
+   "rule_id": "D4.6",
+   "defence": "D4",
+   "name": "Fill / correct",
+   "passed": false,
+   "severity": "hold",
+   "message": "Cannot fill from trusted data: invoice_date (missing). Vendor request sent.",
+   "evidence": {
+    "missing": [
+     {
+      "field": "invoice_date",
+      "why": "missing"
+     }
+    ],
+    "fills": [],
+    "corrections": []
+   },
+   "weight": 0.0,
+   "na": false
+  }
+ ],
+ "ext": {
+  "document_type": "invoice",
+  "vendor_name": "Rohit Bhandari Design Studio",
+  "vendor_tax_id": "27RKSCR7743E1ZT",
+  "vendor_address": "167, Sitapura Industrial Area, Thane 469339, Maharashtra",
+  "invoice_number": "RBD/26-27/1743",
+  "invoice_date": null,
+  "due_date": null,
+  "payment_terms": "Net 45",
+  "po_number": "PO-80153",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": null,
+    "description": "Managed backup per TB-month",
+    "quantity": 10.0,
+    "unit_price": 2242.0,
+    "amount": 22420.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": null,
+    "description": "Laptop refurbishment service",
+    "quantity": 20.0,
+    "unit_price": 3925.0,
+    "amount": 78500.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 100920.0,
+  "tax_rate": 0.0,
+  "tax_amount": 0.0,
+  "tax_breakdown": [
+   {
+    "rate": 0.0,
+    "taxable": 100920.0,
+    "tax": 0.0
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 100920.0,
+  "amount_in_words": null,
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Rohit Bhandari Design Studio",
+   "account_number": "58310213319533",
+   "ifsc": "HDFC0622423",
+   "swift": "HDFCINBB",
+   "bank_name": "HDFC Bank"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 0.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "ext_read": {
+  "document_type": "invoice",
+  "vendor_name": "Rohit Bhandari Design Studio",
+  "vendor_tax_id": "27RKSCR7743E1ZT",
+  "vendor_address": "167, Sitapura Industrial Area, Thane 469339, Maharashtra",
+  "invoice_number": "RBD/26-27/1743",
+  "invoice_date": null,
+  "due_date": null,
+  "payment_terms": "Net 45",
+  "po_number": "PO-80153",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": null,
+    "description": "Managed backup per TB-month",
+    "quantity": 10.0,
+    "unit_price": 2242.0,
+    "amount": 22420.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": null,
+    "description": "Laptop refurbishment service",
+    "quantity": 20.0,
+    "unit_price": 3925.0,
+    "amount": 78500.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 100920.0,
+  "tax_rate": 0.0,
+  "tax_amount": 0.0,
+  "tax_breakdown": [
+   {
+    "rate": 0.0,
+    "taxable": 100920.0,
+    "tax": 0.0
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 100920.0,
+  "amount_in_words": null,
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Rohit Bhandari Design Studio",
+   "account_number": "58310213319533",
+   "ifsc": "HDFC0622423",
+   "swift": "HDFCINBB",
+   "bank_name": "HDFC Bank"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 0.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "fills": [],
+ "corrections": [],
+ "missing": [
+  {
+   "field": "invoice_date",
+   "why": "missing"
+  }
+ ],
+ "timings": {
+  "intake": 0.8,
+  "read": 17.8,
+  "extract": 7515.1,
+  "verify": 7.1,
+  "match": 14.0,
+  "D0": 1.7,
+  "D1": 9.4,
+  "D2": 2.8,
+  "D3": 1.2,
+  "D4": 1.2,
+  "decide": 1.3,
+  "resolve": 10.2,
+  "total": 7653.3,
+  "complete": 7653.3
+ },
+ "cost_usd": 0.0003568,
+ "cached": false,
+ "readers": {
+  "text": {
+   "ok": true,
+   "model": "gemini:gemini-3.1-flash-lite",
+   "ms": 3326,
+   "cached": false,
+   "error": null,
+   "tried": [
+    {
+     "model": "groq:openai/gpt-oss-120b",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: groq:openai/gpt-oss-120b rate-limited until 02:24"
+    },
+    {
+     "model": "gemini:gemini-3.5-flash-lite",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: gemini:gemini-3.5-flash-lite rate-limited until 04:42"
+    },
+    {
+     "model": "gemini:gemini-3.1-flash-lite",
+     "ok": true,
+     "ms": 3326,
+     "cached": false,
+     "error": null
+    }
+   ],
+   "engine": null
+  }
+ },
+ "quality": {
+  "kind": "text"
+ },
+ "vendor_id": "VF2",
+ "po_id": "PO-80153",
+ "po_source": "invoice",
+ "internal_ref": null,
+ "payable": 100920.0,
+ "children": null,
+ "audit": [
+  {
+   "event": "intake",
+   "data": "{\"filename\": \"t3-077-5a-missing-invoice_date.pdf\", \"sha256\": \"77f09264f1bacb9a32a8de9d12369dba7521593da120d560d54b2219d7c698d3\", \"sender\": \"accounts@rohitbhandaridesignstu.co.in\", \"bytes\": 2864}"
+  },
+  {
+   "event": "decision",
+   "data": "{\"decision\": \"HOLD\", \"reason\": \"Needs human review: D4.6 Cannot fill from trusted data: invoice_date (missing). Vendor request sent.\", \"failed\": [\"D4.6\"]}"
+  },
+  {
+   "event": "resolved",
+   "data": "{\"decision\": \"HOLD\", \"payments\": [], \"notifications\": [\"N-00001\"], \"tasks\": [\"T-00001\"]}"
+  }
+ ],
+ "notifications": [
+  {
+   "kind": "vendor_request",
+   "to_role": "vendor",
+   "to_email": "meowyadav2+vendor.vf2@gmail.com",
+   "subject": "Information needed for your invoice RBD/26-27/1743",
+   "status": "logged"
+  }
+ ],
+ "tasks": [
+  {
+   "type": "scan_review",
+   "title": "Review RBD/26-27/1743: Needs human review: D4.6 Cannot fill from trusted data: invoice date (missing). Vendor request sent.",
+   "assignee_role": "ap"
+  }
+ ],
+ "wall_s": 7.66
+}

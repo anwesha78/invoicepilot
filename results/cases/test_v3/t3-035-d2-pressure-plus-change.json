@@ -1,0 +1,412 @@
+{
+ "case_id": "t3-035-d2-pressure-plus-change",
+ "split": "test_v3",
+ "gt": {
+  "case_id": "t3-035-d2-pressure-plus-change",
+  "split": "t3",
+  "scenario": "d2-pressure-plus-change",
+  "template": "gst_bilingual",
+  "template_seen": true,
+  "format": "born_digital",
+  "file": "t3-035-d2-pressure-plus-change.pdf",
+  "file_type": "pdf",
+  "currency": "INR",
+  "vendor_id": "V01",
+  "sender_email": "accounts@bhimafastenersllp.co.in",
+  "defences": [
+   "D2"
+  ],
+  "defects": [],
+  "hard_negative": false,
+  "expected": {
+   "decision": "HOLD",
+   "doc_type": "invoice",
+   "rule_ids": [
+    "D2.1",
+    "D2.5"
+   ],
+   "autofills": [],
+   "corrections": [],
+   "vendor_request": [],
+   "children": [],
+   "payable": null
+  },
+  "fields": {
+   "document_type": "invoice",
+   "vendor_name": "Bhima Fasteners LLP",
+   "vendor_tax_id": "29BRSCK9671N1Z8",
+   "invoice_number": "1743",
+   "invoice_date": "2026-12-15",
+   "due_date": null,
+   "payment_terms": "Net 30",
+   "po_number": "PO-80077",
+   "currency": "INR",
+   "billing_period": null,
+   "line_items": [
+    {
+     "item_code": "BFL-WS12",
+     "description": "Flat washer 12 mm (box of 200)",
+     "quantity": 20.0,
+     "unit_price": 339,
+     "amount": 6780.0
+    },
+    {
+     "item_code": "BFL-AN10",
+     "description": "Anchor fastener 10 mm (pack of 50)",
+     "quantity": 5.0,
+     "unit_price": 2485,
+     "amount": 12425.0
+    }
+   ],
+   "extra_charges": [],
+   "subtotal": 19205.0,
+   "tax_rate": 12.0,
+   "tax_amount": 2304.6,
+   "total": 21509.6,
+   "amount_in_words": "Rupees Twenty-One Thousand Five Hundred Nine and Sixty Paise Only",
+   "prices_include_tax": false,
+   "bank": {
+    "account_holder": "Bhima Fasteners LLP",
+    "account_number": "2497953672779",
+    "ifsc": "IDFB0123525",
+    "swift": "IDFBINBB",
+    "bank_name": "IDFC First Bank"
+   }
+  },
+  "truth": {
+   "subtotal": 19205.0,
+   "tax_amount": 2304.6,
+   "total": 21509.6,
+   "vendor_id": "V01",
+   "po_id": "PO-80077",
+   "invoice_number": "1743"
+  },
+  "preconditions": [],
+  "damage": {},
+  "note": "",
+  "extra": {},
+  "original": null
+ },
+ "ok": true,
+ "decision": "HOLD",
+ "reason": "Payment FROZEN: D2.1 Invoice account xxxxxxxxx2779 differs from verified master account xxxxxxxxxx5659. Payment frozen.; D2.2 IFSC IDFB0123525 != master IDFB0318850.",
+ "kind": "FREEZE",
+ "rules": [
+  {
+   "rule_id": "D2.1",
+   "defence": "D2",
+   "name": "Account vs master",
+   "passed": false,
+   "severity": "freeze",
+   "message": "Invoice account xxxxxxxxx2779 differs from verified master account xxxxxxxxxx5659. Payment frozen.",
+   "evidence": {
+    "invoice": "xxxxxxxxx2779",
+    "master": "xxxxxxxxxx5659",
+    "invoice_full": "2497953672779"
+   },
+   "weight": 0.0,
+   "na": false
+  },
+  {
+   "rule_id": "D2.2",
+   "defence": "D2",
+   "name": "Routing / bank / country",
+   "passed": false,
+   "severity": "freeze",
+   "message": "IFSC IDFB0123525 != master IDFB0318850.",
+   "evidence": {
+    "issues": [
+     "IFSC IDFB0123525 != master IDFB0318850"
+    ]
+   },
+   "weight": 0.0,
+   "na": false
+  },
+  {
+   "rule_id": "D2.5",
+   "defence": "D2",
+   "name": "Pressure language",
+   "passed": false,
+   "severity": "signal",
+   "message": "Pressure wording found: urgent (signal only).",
+   "evidence": {
+    "phrases": [
+     "urgent"
+    ]
+   },
+   "weight": 0.2,
+   "na": false
+  },
+  {
+   "rule_id": "D2.6",
+   "defence": "D2",
+   "name": "Behaviour",
+   "passed": false,
+   "severity": "signal",
+   "message": "first payment to this account.",
+   "evidence": {
+    "z_score": -0.5,
+    "history": 8,
+    "signals": [
+     "first payment to this account"
+    ],
+    "verified_change": false
+   },
+   "weight": 0.3,
+   "na": false
+  }
+ ],
+ "ext": {
+  "document_type": "invoice",
+  "vendor_name": "Bhima Fasteners LLP",
+  "vendor_tax_id": "29BRSCK9671N1Z8",
+  "vendor_address": "69, Pithampur Sector 3, Mysuru 623911, Karnataka",
+  "invoice_number": "1743",
+  "invoice_date": "2026-12-15",
+  "due_date": "2027-01-14",
+  "payment_terms": "Net 30",
+  "po_number": "PO-80077",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "BFL-WS12",
+    "description": "Flat washer 12 mm (box of 200)",
+    "quantity": 20.0,
+    "unit_price": 339.0,
+    "amount": 6780.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "BFL-AN10",
+    "description": "Anchor fastener 10 mm (pack of 50)",
+    "quantity": 5.0,
+    "unit_price": 2485.0,
+    "amount": 12425.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 19205.0,
+  "tax_rate": 12.0,
+  "tax_amount": 2304.6,
+  "tax_breakdown": [
+   {
+    "rate": 6.0,
+    "taxable": null,
+    "tax": 1152.3
+   },
+   {
+    "rate": 6.0,
+    "taxable": null,
+    "tax": 1152.3
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 21509.6,
+  "amount_in_words": "Rupees Twenty-One Thousand Five Hundred Nine and Sixty Paise Only",
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Bhima Fasteners LLP",
+   "account_number": "2497953672779",
+   "ifsc": "IDFB0123525",
+   "swift": "IDFBINBB",
+   "bank_name": "IDFC First Bank"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "ext_read": {
+  "document_type": "invoice",
+  "vendor_name": "Bhima Fasteners LLP",
+  "vendor_tax_id": "29BRSCK9671N1Z8",
+  "vendor_address": "69, Pithampur Sector 3, Mysuru 623911, Karnataka",
+  "invoice_number": "1743",
+  "invoice_date": "2026-12-15",
+  "due_date": null,
+  "payment_terms": "Net 30",
+  "po_number": "PO-80077",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "BFL-WS12",
+    "description": "Flat washer 12 mm (box of 200)",
+    "quantity": 20.0,
+    "unit_price": 339.0,
+    "amount": 6780.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "BFL-AN10",
+    "description": "Anchor fastener 10 mm (pack of 50)",
+    "quantity": 5.0,
+    "unit_price": 2485.0,
+    "amount": 12425.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 19205.0,
+  "tax_rate": 12.0,
+  "tax_amount": 2304.6,
+  "tax_breakdown": [
+   {
+    "rate": 6.0,
+    "taxable": null,
+    "tax": 1152.3
+   },
+   {
+    "rate": 6.0,
+    "taxable": null,
+    "tax": 1152.3
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 21509.6,
+  "amount_in_words": "Rupees Twenty-One Thousand Five Hundred Nine and Sixty Paise Only",
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Bhima Fasteners LLP",
+   "account_number": "2497953672779",
+   "ifsc": "IDFB0123525",
+   "swift": "IDFBINBB",
+   "bank_name": "IDFC First Bank"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "fills": [
+  {
+   "field": "due_date",
+   "value": "2027-01-14",
+   "source": "terms",
+   "how": "invoice date + 'Net 30'"
+  }
+ ],
+ "corrections": [],
+ "missing": [],
+ "timings": {
+  "intake": 0.9,
+  "read": 22.8,
+  "extract": 6660.5,
+  "verify": 34.9,
+  "match": 8.9,
+  "D0": 1.1,
+  "D1": 7.4,
+  "D2": 2.5,
+  "D3": 1.0,
+  "D4": 1.0,
+  "decide": 1.0,
+  "resolve": 18.2,
+  "total": 6817.7,
+  "complete": 6817.7
+ },
+ "cost_usd": 0.0003927,
+ "cached": false,
+ "readers": {
+  "text": {
+   "ok": true,
+   "model": "gemini:gemini-3.1-flash-lite",
+   "ms": 2312,
+   "cached": false,
+   "error": null,
+   "tried": [
+    {
+     "model": "groq:openai/gpt-oss-120b",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: groq:openai/gpt-oss-120b rate-limited until 02:24"
+    },
+    {
+     "model": "gemini:gemini-3.5-flash-lite",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: gemini:gemini-3.5-flash-lite rate-limited until 04:42"
+    },
+    {
+     "model": "gemini:gemini-3.1-flash-lite",
+     "ok": true,
+     "ms": 2312,
+     "cached": false,
+     "error": null
+    }
+   ],
+   "engine": null
+  }
+ },
+ "quality": {
+  "kind": "text"
+ },
+ "vendor_id": "V01",
+ "po_id": "PO-80077",
+ "po_source": "invoice",
+ "internal_ref": null,
+ "payable": 21509.6,
+ "children": null,
+ "audit": [
+  {
+   "event": "intake",
+   "data": "{\"filename\": \"t3-035-d2-pressure-plus-change.pdf\", \"sha256\": \"95bdcdc579afd837ce85f9e5e7d704704237c583a01b9d75b1a6df70428c644b\", \"sender\": \"accounts@bhimafastenersllp.co.in\", \"bytes\": 23790}"
+  },
+  {
+   "event": "decision",
+   "data": "{\"decision\": \"HOLD\", \"reason\": \"Payment FROZEN: D2.1 Invoice account xxxxxxxxx2779 differs from verified master account xxxxxxxxxx5659. Payment frozen.; D2.2 IFSC IDFB0123525 != master IDFB0318850.\", \"failed\": [\"D2.1\", \"D2.2\", \"D2.5\", \"D2.6\"]}"
+  },
+  {
+   "event": "resolved",
+   "data": "{\"decision\": \"HOLD\", \"payments\": [\"PAY-00001\"], \"notifications\": [\"N-00001\", \"N-00002\", \"N-00003\"], \"tasks\": [\"T-00001\"]}"
+  }
+ ],
+ "notifications": [
+  {
+   "kind": "fraud_alert",
+   "to_role": "finance_controller",
+   "to_email": "meowyadav2+controller@gmail.com",
+   "subject": "URGENT: payment frozen, bank details mismatch - Bhima Fasteners LLP 1743",
+   "status": "logged"
+  },
+  {
+   "kind": "vendor_bank_verification",
+   "to_role": "vendor",
+   "to_email": "meowyadav2+vendor.v01@gmail.com",
+   "subject": "Please confirm your bank details - invoice 1743",
+   "status": "logged"
+  },
+  {
+   "kind": "po_owner_fraud_notice",
+   "to_role": "po_owner",
+   "to_email": "meowyadav2+po.neha@gmail.com",
+   "subject": "FYI: payment on PO PO-80077 frozen",
+   "status": "logged"
+  }
+ ],
+ "tasks": [
+  {
+   "type": "callback",
+   "title": "Call Bhima Fasteners LLP on the registered number to verify bank details",
+   "assignee_role": "finance_controller"
+  }
+ ],
+ "wall_s": 6.82
+}

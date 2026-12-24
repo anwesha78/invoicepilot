@@ -1,0 +1,401 @@
+{
+ "case_id": "t3-080-5b-blur-invoice_date",
+ "split": "test_v3",
+ "gt": {
+  "case_id": "t3-080-5b-blur-invoice_date",
+  "split": "t3",
+  "scenario": "5b-blur-invoice_date",
+  "template": "corporate",
+  "template_seen": true,
+  "format": "scan300",
+  "file": "t3-080-5b-blur-invoice_date.pdf",
+  "file_type": "pdf",
+  "currency": "EUR",
+  "vendor_id": "VX2",
+  "sender_email": "accounts@aubracelectronicssas.fr",
+  "defences": [
+   "D4"
+  ],
+  "defects": [
+   "5b"
+  ],
+  "hard_negative": false,
+  "expected": {
+   "decision": "HOLD",
+   "doc_type": "invoice",
+   "rule_ids": [
+    "D4.3"
+   ],
+   "autofills": [],
+   "corrections": [],
+   "vendor_request": [
+    "invoice_date"
+   ],
+   "children": [],
+   "payable": null
+  },
+  "fields": {
+   "document_type": "invoice",
+   "vendor_name": "Aubrac Electronics SAS",
+   "vendor_tax_id": "FR10457223318",
+   "invoice_number": "INV-01649",
+   "invoice_date": "2026-12-17",
+   "due_date": null,
+   "payment_terms": "Net 45",
+   "po_number": "PO-80161",
+   "currency": "EUR",
+   "billing_period": null,
+   "line_items": [
+    {
+     "item_code": "AE-SNT3",
+     "description": "Temperature sensor T3 (PT100)",
+     "quantity": 20.0,
+     "unit_price": 67.81,
+     "amount": 1356.2
+    },
+    {
+     "item_code": "AE-HAR12",
+     "description": "Wiring harness 12-pin 1.5 m",
+     "quantity": 2.0,
+     "unit_price": 33.08,
+     "amount": 66.16
+    }
+   ],
+   "extra_charges": [],
+   "subtotal": 1422.36,
+   "tax_rate": 0.0,
+   "tax_amount": 0.0,
+   "total": 1422.36,
+   "amount_in_words": null,
+   "prices_include_tax": false,
+   "bank": {
+    "account_holder": "Aubrac Electronics SAS",
+    "account_number": "FR8055286877620486323411011",
+    "ifsc": null,
+    "swift": "SOGEFRPPXXX",
+    "bank_name": "Societe Generale"
+   }
+  },
+  "truth": {
+   "subtotal": 1422.36,
+   "tax_amount": 0.0,
+   "total": 1422.36,
+   "vendor_id": "VX2",
+   "po_id": "PO-80161",
+   "invoice_number": "INV-01649"
+  },
+  "preconditions": [],
+  "damage": {
+   "kind": "blur",
+   "field": "invoice_date",
+   "box_px": [
+    1871,
+    503,
+    2049,
+    552
+   ]
+  },
+  "note": "",
+  "extra": {},
+  "original": null
+ },
+ "ok": true,
+ "decision": "HOLD",
+ "reason": "Needs human review: D4.3 1 value(s) not found on the page: invoice_date.; D4.4 Readers disagree on invoice_date; cannot pick a value safely.",
+ "kind": "HUMAN_REVIEW",
+ "rules": [
+  {
+   "rule_id": "D4.3",
+   "defence": "D4",
+   "name": "Grounding",
+   "passed": false,
+   "severity": "hold",
+   "message": "1 value(s) not found on the page: invoice_date.",
+   "evidence": {
+    "ungrounded": [
+     "invoice_date"
+    ]
+   },
+   "weight": 0.0,
+   "na": false
+  },
+  {
+   "rule_id": "D4.4",
+   "defence": "D4",
+   "name": "Reader agreement",
+   "passed": false,
+   "severity": "hold",
+   "message": "Readers disagree on invoice_date; cannot pick a value safely.",
+   "evidence": {
+    "disagree": [
+     "invoice_date"
+    ],
+    "alternatives": {
+     "invoice_date": "2026-12-17"
+    }
+   },
+   "weight": 0.0,
+   "na": false
+  }
+ ],
+ "ext": {
+  "document_type": "invoice",
+  "vendor_name": "Aubrac Electronics SAS",
+  "vendor_tax_id": "FR10457223318",
+  "vendor_address": "103 Mill Lane, Toulouse",
+  "invoice_number": "INV-01649",
+  "invoice_date": "2020-12-17",
+  "due_date": "2021-01-31",
+  "payment_terms": "Net 45",
+  "po_number": "PO-80161",
+  "currency": "EUR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "AE-SNT3",
+    "description": "Temperature sensor T3 (PT100)",
+    "quantity": 20.0,
+    "unit_price": 67.81,
+    "amount": 1356.2,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "AE-HAR12",
+    "description": "Wiring harness 12-pin 1.5 m",
+    "quantity": 2.0,
+    "unit_price": 33.08,
+    "amount": 66.16,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 1422.36,
+  "tax_rate": 0.0,
+  "tax_amount": 0.0,
+  "tax_breakdown": [
+   {
+    "rate": 0.0,
+    "taxable": 1422.36,
+    "tax": 0.0
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 1422.36,
+  "amount_in_words": null,
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Aubrac Electronics SAS",
+   "account_number": "FR8055286877620486323411011",
+   "ifsc": null,
+   "swift": "SOGEFRPPXXX",
+   "bank_name": "Societe Generale"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "ext_read": {
+  "document_type": "invoice",
+  "vendor_name": "Aubrac Electronics SAS",
+  "vendor_tax_id": "FR10457223318",
+  "vendor_address": "103 Mill Lane, Toulouse",
+  "invoice_number": "INV-01649",
+  "invoice_date": "2020-12-17",
+  "due_date": null,
+  "payment_terms": "Net 45",
+  "po_number": "PO-80161",
+  "currency": "EUR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "AE-SNT3",
+    "description": "Temperature sensor T3 (PT100)",
+    "quantity": 20.0,
+    "unit_price": 67.81,
+    "amount": 1356.2,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "AE-HAR12",
+    "description": "Wiring harness 12-pin 1.5 m",
+    "quantity": 2.0,
+    "unit_price": 33.08,
+    "amount": 66.16,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 1422.36,
+  "tax_rate": 0.0,
+  "tax_amount": 0.0,
+  "tax_breakdown": [
+   {
+    "rate": 0.0,
+    "taxable": 1422.36,
+    "tax": 0.0
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 1422.36,
+  "amount_in_words": null,
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Aubrac Electronics SAS",
+   "account_number": "FR8055286877620486323411011",
+   "ifsc": null,
+   "swift": "SOGEFRPPXXX",
+   "bank_name": "Societe Generale"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "fills": [
+  {
+   "field": "due_date",
+   "value": "2021-01-31",
+   "source": "terms",
+   "how": "invoice date + 'Net 45'"
+  }
+ ],
+ "corrections": [],
+ "missing": [],
+ "timings": {
+  "intake": 0.8,
+  "read": 16581.8,
+  "extract": 16389.7,
+  "verify": 153.7,
+  "match": 8.0,
+  "D0": 1.2,
+  "D1": 6.6,
+  "D2": 2.6,
+  "D3": 1.0,
+  "D4": 1.1,
+  "decide": 1.0,
+  "resolve": 5.6,
+  "total": 33207.2,
+  "complete": 33207.2
+ },
+ "cost_usd": 0.0007332,
+ "cached": false,
+ "readers": {
+  "ocr": {
+   "ok": true,
+   "model": "gemini:gemini-3.1-flash-lite",
+   "ms": 2827,
+   "cached": false,
+   "error": null,
+   "tried": [
+    {
+     "model": "groq:openai/gpt-oss-120b",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: groq:openai/gpt-oss-120b rate-limited until 02:24"
+    },
+    {
+     "model": "gemini:gemini-3.5-flash-lite",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: gemini:gemini-3.5-flash-lite rate-limited until 04:42"
+    },
+    {
+     "model": "gemini:gemini-3.1-flash-lite",
+     "ok": true,
+     "ms": 2827,
+     "cached": false,
+     "error": null
+    }
+   ],
+   "engine": "doctr"
+  },
+  "vision": {
+   "ok": true,
+   "model": "gemini:gemini-3.1-flash-lite",
+   "ms": 3377,
+   "cached": false,
+   "error": null,
+   "tried": [
+    {
+     "model": "gemini:gemini-3.5-flash",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: gemini:gemini-3.5-flash rate-limited until 02:24"
+    },
+    {
+     "model": "gemini:gemini-3.5-flash-lite",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: gemini:gemini-3.5-flash-lite rate-limited until 04:42"
+    },
+    {
+     "model": "gemini:gemini-3.1-flash-lite",
+     "ok": true,
+     "ms": 3377,
+     "cached": false,
+     "error": null
+    }
+   ],
+   "engine": null
+  }
+ },
+ "quality": {
+  "kind": "scan",
+  "rotation": 0,
+  "skew": 0.0,
+  "perspective": false,
+  "blur": 1379.2,
+  "usable": true,
+  "pages": 1,
+  "ocr_engine": "doctr",
+  "ocr_conf": 0.994
+ },
+ "vendor_id": "VX2",
+ "po_id": "PO-80161",
+ "po_source": "invoice",
+ "internal_ref": null,
+ "payable": 1422.36,
+ "children": null,
+ "audit": [
+  {
+   "event": "intake",
+   "data": "{\"filename\": \"t3-080-5b-blur-invoice_date.pdf\", \"sha256\": \"0d9a97a689ed22f18d9ff64773150261f9bb597ff12947a756bf44663821822e\", \"sender\": \"accounts@aubracelectronicssas.fr\", \"bytes\": 498941}"
+  },
+  {
+   "event": "decision",
+   "data": "{\"decision\": \"HOLD\", \"reason\": \"Needs human review: D4.3 1 value(s) not found on the page: invoice_date.; D4.4 Readers disagree on invoice_date; cannot pick a value safely.\", \"failed\": [\"D4.3\", \"D4.4\"]}"
+  },
+  {
+   "event": "resolved",
+   "data": "{\"decision\": \"HOLD\", \"payments\": [], \"notifications\": [], \"tasks\": [\"T-00001\"]}"
+  }
+ ],
+ "notifications": [],
+ "tasks": [
+  {
+   "type": "scan_review",
+   "title": "Review INV-01649: Needs human review: D4.3 1 value(s) not found on the page: invoice date, D4.4 Readers disagree on invoice date and cannot pick a value safely.",
+   "assignee_role": "ap"
+  }
+ ],
+ "wall_s": 33.21
+}

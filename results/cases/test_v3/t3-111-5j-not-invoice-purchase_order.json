@@ -1,0 +1,429 @@
+{
+ "case_id": "t3-111-5j-not-invoice-purchase_order",
+ "split": "test_v3",
+ "gt": {
+  "case_id": "t3-111-5j-not-invoice-purchase_order",
+  "split": "t3",
+  "scenario": "5j-not-invoice-purchase_order",
+  "template": "minimal",
+  "template_seen": true,
+  "format": "scan300",
+  "file": "t3-111-5j-not-invoice-purchase_order.pdf",
+  "file_type": "pdf",
+  "currency": "GBP",
+  "vendor_id": "VX4",
+  "sender_email": "accounts@kingsburyvalvesltd.co.uk",
+  "defences": [],
+  "defects": [
+   "5j"
+  ],
+  "hard_negative": false,
+  "expected": {
+   "decision": "REJECTED",
+   "doc_type": "purchase_order",
+   "rule_ids": [
+    "D0.2"
+   ],
+   "autofills": [],
+   "corrections": [],
+   "vendor_request": [],
+   "children": [],
+   "payable": null
+  },
+  "fields": {
+   "document_type": "purchase_order",
+   "vendor_name": "Kingsbury Valves Ltd",
+   "vendor_tax_id": "GB399728964",
+   "invoice_number": "PO-V-528",
+   "invoice_date": "2026-12-15",
+   "due_date": null,
+   "payment_terms": "Net 45",
+   "po_number": "PO-80216",
+   "currency": "GBP",
+   "billing_period": null,
+   "line_items": [
+    {
+     "item_code": "KV-GSK50",
+     "description": "Spiral wound gasket DN50",
+     "quantity": 4.0,
+     "unit_price": 10.36,
+     "amount": 41.44
+    },
+    {
+     "item_code": "KV-VLV25",
+     "description": "Stainless ball valve DN25",
+     "quantity": 4.0,
+     "unit_price": 57.52,
+     "amount": 230.08
+    },
+    {
+     "item_code": "KV-FLG50",
+     "description": "Weld-neck flange DN50 PN16",
+     "quantity": 12.0,
+     "unit_price": 37.73,
+     "amount": 452.76
+    }
+   ],
+   "extra_charges": [],
+   "subtotal": 724.28,
+   "tax_rate": 0.0,
+   "tax_amount": 0.0,
+   "total": 724.28,
+   "amount_in_words": null,
+   "prices_include_tax": false,
+   "bank": {
+    "account_holder": null,
+    "account_number": null,
+    "ifsc": null,
+    "swift": null,
+    "bank_name": null
+   }
+  },
+  "truth": {
+   "subtotal": 724.28,
+   "tax_amount": 0.0,
+   "total": 724.28,
+   "vendor_id": "VX4",
+   "po_id": "PO-80216",
+   "invoice_number": "PO-V-528"
+  },
+  "preconditions": [],
+  "damage": {},
+  "note": "",
+  "extra": {},
+  "original": null
+ },
+ "ok": true,
+ "decision": "HOLD",
+ "reason": "Needs human review: D0.2 Classified as not an invoice, but the page could not be read reliably (D4.4); a person checks whether it is an invoice.; D4.3 1 value(s) not found on the page: line_items.2.unit_price.; D4.4 Readers disagree on po_number; cannot pick a value safely.; D4.7 PO 'PO-V-528' not found and no unique correction.",
+ "kind": "HUMAN_REVIEW",
+ "rules": [
+  {
+   "rule_id": "D0.2",
+   "defence": "D0",
+   "name": "Document type",
+   "passed": false,
+   "severity": "hold",
+   "message": "Classified as not an invoice, but the page could not be read reliably (D4.4); a person checks whether it is an invoice.",
+   "evidence": {
+    "llm": "invoice",
+    "title": "purchase_order",
+    "unreliable_read": [
+     "D4.4"
+    ]
+   },
+   "weight": 0.0,
+   "na": false
+  },
+  {
+   "rule_id": "D4.3",
+   "defence": "D4",
+   "name": "Grounding",
+   "passed": false,
+   "severity": "hold",
+   "message": "1 value(s) not found on the page: line_items.2.unit_price.",
+   "evidence": {
+    "ungrounded": [
+     "line_items.2.unit_price"
+    ]
+   },
+   "weight": 0.0,
+   "na": false
+  },
+  {
+   "rule_id": "D4.4",
+   "defence": "D4",
+   "name": "Reader agreement",
+   "passed": false,
+   "severity": "hold",
+   "message": "Readers disagree on po_number; cannot pick a value safely.",
+   "evidence": {
+    "disagree": [
+     "po_number"
+    ],
+    "alternatives": {
+     "po_number": "PO-80216"
+    }
+   },
+   "weight": 0.0,
+   "na": false
+  },
+  {
+   "rule_id": "D4.7",
+   "defence": "D4",
+   "name": "PO",
+   "passed": false,
+   "severity": "hold",
+   "message": "PO 'PO-V-528' not found and no unique correction.",
+   "evidence": {
+    "candidates": [],
+    "chosen": null,
+    "unique": false,
+    "ambiguous_content": false
+   },
+   "weight": 0.0,
+   "na": false
+  }
+ ],
+ "ext": {
+  "document_type": "invoice",
+  "vendor_name": "KINGSBURY VALVES LTD",
+  "vendor_tax_id": "GB399728964",
+  "vendor_address": "117 Commerce Drive, Sheffield",
+  "invoice_number": "PO-V-528",
+  "invoice_date": "2026-12-15",
+  "due_date": "2027-01-14",
+  "payment_terms": "Net,45",
+  "po_number": "PO-V-528",
+  "currency": "GBP",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "KV-GSK50",
+    "description": "Spiral wound gasket DN50",
+    "quantity": 4.0,
+    "unit_price": 10.36,
+    "amount": 41.44,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "KV-VLV25",
+    "description": "Stainless ball valve DN25",
+    "quantity": 4.0,
+    "unit_price": 57.52,
+    "amount": 230.08,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "KV-FLG50",
+    "description": "Weld-neck flange DN50 PN16",
+    "quantity": 12.0,
+    "unit_price": 37.73,
+    "amount": 452.76,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 724.28,
+  "tax_rate": 0.0,
+  "tax_amount": 0.0,
+  "tax_breakdown": [
+   {
+    "rate": 0.0,
+    "taxable": 724.28,
+    "tax": 0.0
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 724.28,
+  "amount_in_words": null,
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Kingsbury Valves Ltd",
+   "account_number": "GB61BARC28614284148124",
+   "ifsc": null,
+   "swift": "LOYDGB2LXXX",
+   "bank_name": "Lloyds Bank"
+  },
+  "confidence": {
+   "vendor_name": 0.99,
+   "invoice_number": 1.0,
+   "invoice_date": 0.99,
+   "po_number": 0.98,
+   "line_items": 0.95,
+   "total": 0.99,
+   "bank": 1.0
+  }
+ },
+ "ext_read": {
+  "document_type": "invoice",
+  "vendor_name": "KINGSBURY VALVES LTD",
+  "vendor_tax_id": "GB399728964",
+  "vendor_address": "117 Commerce Drive, Sheffield",
+  "invoice_number": "PO-V-528",
+  "invoice_date": "2026-12-15",
+  "due_date": null,
+  "payment_terms": "Net,45",
+  "po_number": "PO-V-528",
+  "currency": "GBP",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "KV-GSK50",
+    "description": "Spiral wound gasket DN50",
+    "quantity": 4.0,
+    "unit_price": 10.36,
+    "amount": 41.44,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "KV-VLV25",
+    "description": "Stainless ball valve DN25",
+    "quantity": 4.0,
+    "unit_price": 57.52,
+    "amount": 230.08,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "KV-FLG50",
+    "description": "Weld-neck flange DN50 PN16",
+    "quantity": 12.0,
+    "unit_price": 37.73,
+    "amount": 452.76,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 724.28,
+  "tax_rate": 0.0,
+  "tax_amount": 0.0,
+  "tax_breakdown": [
+   {
+    "rate": 0.0,
+    "taxable": 724.28,
+    "tax": 0.0
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 724.28,
+  "amount_in_words": null,
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": null,
+   "account_number": null,
+   "ifsc": null,
+   "swift": null,
+   "bank_name": null
+  },
+  "confidence": {
+   "vendor_name": 0.99,
+   "invoice_number": 1.0,
+   "invoice_date": 0.99,
+   "po_number": 0.98,
+   "line_items": 0.95,
+   "total": 0.99,
+   "bank": 1.0
+  }
+ },
+ "fills": [
+  {
+   "field": "bank.account_number",
+   "value": "GB61BARC28614284148124",
+   "source": "vendor_master",
+   "how": "no bank details printed; verified master account"
+  },
+  {
+   "field": "due_date",
+   "value": "2027-01-14",
+   "source": "terms",
+   "how": "invoice date + 'Net,45'"
+  }
+ ],
+ "corrections": [],
+ "missing": [],
+ "timings": {
+  "intake": 1.5,
+  "read": 261.8,
+  "extract": 58030.9,
+  "verify": 20.7,
+  "match": 58.5,
+  "D0": 2.9,
+  "D1": 10.3,
+  "D2": 2.4,
+  "D3": 1.1,
+  "D4": 1.4,
+  "decide": 1.2,
+  "resolve": 9.1,
+  "total": 58510.2,
+  "complete": 58510.2
+ },
+ "cost_usd": 0.00166925,
+ "cached": false,
+ "readers": {
+  "ocr": {
+   "ok": true,
+   "model": "groq:openai/gpt-oss-120b",
+   "ms": 2632,
+   "cached": true,
+   "error": null,
+   "tried": [
+    {
+     "model": "groq:openai/gpt-oss-120b",
+     "ok": true,
+     "ms": 2632,
+     "cached": true,
+     "error": null
+    }
+   ],
+   "engine": "doctr"
+  },
+  "vision": {
+   "ok": true,
+   "model": "gemini:gemini-3.5-flash-lite",
+   "ms": 5838,
+   "cached": false,
+   "error": null,
+   "tried": [
+    {
+     "model": "gemini:gemini-3.5-flash",
+     "ok": false,
+     "ms": 51470,
+     "cached": false,
+     "error": "InstructorRetryException: The read operation timed out"
+    },
+    {
+     "model": "gemini:gemini-3.5-flash-lite",
+     "ok": true,
+     "ms": 5838,
+     "cached": false,
+     "error": null
+    }
+   ],
+   "engine": null
+  }
+ },
+ "quality": {
+  "kind": "scan",
+  "rotation": 0,
+  "skew": 0.0,
+  "perspective": false,
+  "blur": 743.2,
+  "usable": true,
+  "pages": 1,
+  "ocr_engine": "doctr",
+  "ocr_conf": 0.967
+ },
+ "vendor_id": "VX4",
+ "po_id": null,
+ "po_source": "none",
+ "internal_ref": null,
+ "payable": null,
+ "children": null,
+ "audit": [
+  {
+   "event": "intake",
+   "data": "{\"filename\": \"t3-111-5j-not-invoice-purchase_order.pdf\", \"sha256\": \"a78b707366bf97184a22319d048e23e5691fa857c1e966678104b23b29e18e76\", \"sender\": \"accounts@kingsburyvalvesltd.co.uk\", \"bytes\": 633640}"
+  },
+  {
+   "event": "decision",
+   "data": "{\"decision\": \"HOLD\", \"reason\": \"Needs human review: D0.2 Classified as not an invoice, but the page could not be read reliably (D4.4); a person checks whether it is an invoice.; D4.3 1 value(s) not found on the page: line_items.2.unit_price.; D4.4 Readers disagree on po_number; cannot pick a value safely.; D4.7 PO 'PO-V-528' not found and no unique correction.\", \"failed\": [\"D0.2\", \"D4.3\", \"D4.4\", \"D4.7\"]}"
+  },
+  {
+   "event": "resolved",
+   "data": "{\"decision\": \"HOLD\", \"payments\": [], \"notifications\": [], \"tasks\": [\"T-00001\"]}"
+  }
+ ],
+ "notifications": [],
+ "tasks": [
+  {
+   "type": "scan_review",
+   "title": "Review PO-V-528: Needs human review: D0.2 Classified as not an invoice, but the page could not be read reliably (D4.4), a person checks whether it is an invoice, D4.3 1 value(s)",
+   "assignee_role": "ap"
+  }
+ ],
+ "wall_s": 58.52
+}

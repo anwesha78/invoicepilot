@@ -1,0 +1,363 @@
+{
+ "case_id": "t3-009-happy-zero",
+ "split": "test_v3",
+ "gt": {
+  "case_id": "t3-009-happy-zero",
+  "split": "t3",
+  "scenario": "happy-zero",
+  "template": "letterhead",
+  "template_seen": false,
+  "format": "scan300",
+  "file": "t3-009-happy-zero.pdf",
+  "file_type": "pdf",
+  "currency": "GBP",
+  "vendor_id": "VX4",
+  "sender_email": "accounts@kingsburyvalvesltd.co.uk",
+  "defences": [],
+  "defects": [],
+  "hard_negative": false,
+  "expected": {
+   "decision": "APPROVED",
+   "doc_type": "invoice",
+   "rule_ids": [],
+   "autofills": [],
+   "corrections": [],
+   "vendor_request": [],
+   "children": [],
+   "payable": null
+  },
+  "fields": {
+   "document_type": "invoice",
+   "vendor_name": "Kingsbury Valves Ltd",
+   "vendor_tax_id": "GB399728964",
+   "invoice_number": "KV-1689",
+   "invoice_date": "2026-12-19",
+   "due_date": null,
+   "payment_terms": "Net 45",
+   "po_number": "PO-80019",
+   "currency": "GBP",
+   "billing_period": null,
+   "line_items": [
+    {
+     "item_code": "KV-VLV25",
+     "description": "Stainless ball valve DN25",
+     "quantity": 20.0,
+     "unit_price": 57.52,
+     "amount": 1150.4
+    },
+    {
+     "item_code": "KV-GSK50",
+     "description": "Spiral wound gasket DN50",
+     "quantity": 12.0,
+     "unit_price": 10.36,
+     "amount": 124.32
+    }
+   ],
+   "extra_charges": [],
+   "subtotal": 1274.72,
+   "tax_rate": 0.0,
+   "tax_amount": 0.0,
+   "total": 1274.72,
+   "amount_in_words": null,
+   "prices_include_tax": false,
+   "bank": {
+    "account_holder": "Kingsbury Valves Ltd",
+    "account_number": "GB61BARC28614284148124",
+    "ifsc": null,
+    "swift": "LOYDGB2LXXX",
+    "bank_name": "Lloyds Bank"
+   }
+  },
+  "truth": {
+   "subtotal": 1274.72,
+   "tax_amount": 0.0,
+   "total": 1274.72,
+   "vendor_id": "VX4",
+   "po_id": "PO-80019",
+   "invoice_number": "KV-1689"
+  },
+  "preconditions": [],
+  "damage": {},
+  "note": "zero",
+  "extra": {},
+  "original": null
+ },
+ "ok": true,
+ "decision": "APPROVED",
+ "reason": "All checks passed: duplicates (D1), bank (D2), 3-way match (D3) and data quality (D4). Work completed automatically: D4.1, D4.6. Signals noted (not blocking): D2.6 amount z-score 5.0 vs vendor history.",
+ "kind": "STRAIGHT_THROUGH",
+ "rules": [
+  {
+   "rule_id": "D2.6",
+   "defence": "D2",
+   "name": "Behaviour",
+   "passed": false,
+   "severity": "signal",
+   "message": "amount z-score 5.0 vs vendor history.",
+   "evidence": {
+    "z_score": 4.95,
+    "history": 10,
+    "signals": [
+     "amount z-score 5.0 vs vendor history"
+    ],
+    "verified_change": false
+   },
+   "weight": 0.15,
+   "na": false
+  }
+ ],
+ "ext": {
+  "document_type": "invoice",
+  "vendor_name": "Kingsbury Valves Ltd",
+  "vendor_tax_id": "GB399728964",
+  "vendor_address": "117 Commerce Drive, Sheffield",
+  "invoice_number": "KV-1689",
+  "invoice_date": "2026-12-19",
+  "due_date": "2027-02-02",
+  "payment_terms": "Net 45",
+  "po_number": "PO-80019",
+  "currency": "GBP",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "KV-VLV25",
+    "description": "Stainless ball valve DN25",
+    "quantity": 20.0,
+    "unit_price": 57.52,
+    "amount": 1150.4,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "KV-GSK50",
+    "description": "Spiral wound gasket DN50",
+    "quantity": 12.0,
+    "unit_price": 10.36,
+    "amount": 124.32,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 1274.72,
+  "tax_rate": 0.0,
+  "tax_amount": 0.0,
+  "tax_breakdown": [
+   {
+    "rate": 0.0,
+    "taxable": null,
+    "tax": 0.0
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 1274.72,
+  "amount_in_words": null,
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Kingsbury Valves Ltd",
+   "account_number": "GB61BARC28614284148124",
+   "ifsc": null,
+   "swift": "LOYDGB2LXXX",
+   "bank_name": "Lloyds Bank"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "ext_read": {
+  "document_type": "invoice",
+  "vendor_name": "Kingsbury Valves Ltd",
+  "vendor_tax_id": "GB399728964",
+  "vendor_address": "117 Commerce Drive, Sheffield",
+  "invoice_number": "KV-1689",
+  "invoice_date": "2026-12-19",
+  "due_date": null,
+  "payment_terms": "Net 45",
+  "po_number": "PO-80019",
+  "currency": "GBP",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "KV-VLV25",
+    "description": "Stainless ball valve DN25",
+    "quantity": 20.0,
+    "unit_price": 57.52,
+    "amount": 1150.4,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "KV-GSK50",
+    "description": "Spiral wound gasket DN50",
+    "quantity": 12.0,
+    "unit_price": 10.36,
+    "amount": 124.32,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 1274.72,
+  "tax_rate": 0.0,
+  "tax_amount": 0.0,
+  "tax_breakdown": [
+   {
+    "rate": 0.0,
+    "taxable": null,
+    "tax": 0.0
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 1274.72,
+  "amount_in_words": null,
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Kingsbury Valves Ltd",
+   "account_number": "GB61BARC28614284148124",
+   "ifsc": null,
+   "swift": "LOYDGB2LXXX",
+   "bank_name": "Lloyds Bank"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "fills": [
+  {
+   "field": "due_date",
+   "value": "2027-02-02",
+   "source": "terms",
+   "how": "invoice date + 'Net 45'"
+  }
+ ],
+ "corrections": [],
+ "missing": [],
+ "timings": {
+  "intake": 0.9,
+  "read": 8354.4,
+  "extract": 10829.5,
+  "verify": 12.7,
+  "match": 7.4,
+  "D0": 0.9,
+  "D1": 5.8,
+  "D2": 2.4,
+  "D3": 0.9,
+  "D4": 0.9,
+  "decide": 1.0,
+  "resolve": 11.4,
+  "total": 19279.2,
+  "complete": 19279.2
+ },
+ "cost_usd": 0.0006961000000000001,
+ "cached": false,
+ "readers": {
+  "ocr": {
+   "ok": true,
+   "model": "gemini:gemini-3.1-flash-lite",
+   "ms": 2781,
+   "cached": false,
+   "error": null,
+   "tried": [
+    {
+     "model": "groq:openai/gpt-oss-120b",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: groq:openai/gpt-oss-120b rate-limited until 02:24"
+    },
+    {
+     "model": "gemini:gemini-3.5-flash-lite",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: gemini:gemini-3.5-flash-lite rate-limited until 04:42"
+    },
+    {
+     "model": "gemini:gemini-3.1-flash-lite",
+     "ok": true,
+     "ms": 2781,
+     "cached": false,
+     "error": null
+    }
+   ],
+   "engine": "doctr"
+  },
+  "vision": {
+   "ok": true,
+   "model": "gemini:gemini-3.1-flash-lite",
+   "ms": 2548,
+   "cached": false,
+   "error": null,
+   "tried": [
+    {
+     "model": "gemini:gemini-3.5-flash",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: gemini:gemini-3.5-flash rate-limited until 02:24"
+    },
+    {
+     "model": "gemini:gemini-3.5-flash-lite",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: gemini:gemini-3.5-flash-lite rate-limited until 04:42"
+    },
+    {
+     "model": "gemini:gemini-3.1-flash-lite",
+     "ok": true,
+     "ms": 2548,
+     "cached": false,
+     "error": null
+    }
+   ],
+   "engine": null
+  }
+ },
+ "quality": {
+  "kind": "scan",
+  "rotation": 0,
+  "skew": -0.3,
+  "perspective": false,
+  "blur": 704.9,
+  "usable": true,
+  "pages": 1,
+  "ocr_engine": "doctr",
+  "ocr_conf": 0.994
+ },
+ "vendor_id": "VX4",
+ "po_id": "PO-80019",
+ "po_source": "invoice",
+ "internal_ref": null,
+ "payable": 1274.72,
+ "children": null,
+ "audit": [
+  {
+   "event": "intake",
+   "data": "{\"filename\": \"t3-009-happy-zero.pdf\", \"sha256\": \"63f12af391065a8315d58ee044000f9ecb1191dd1c1f33d8aae12f54097f28d4\", \"sender\": \"accounts@kingsburyvalvesltd.co.uk\", \"bytes\": 312268}"
+  },
+  {
+   "event": "decision",
+   "data": "{\"decision\": \"APPROVED\", \"reason\": \"All checks passed: duplicates (D1), bank (D2), 3-way match (D3) and data quality (D4). Work completed automatically: D4.1, D4.6. Signals noted (not blocking): D2.6 amount z-score 5.0 vs vendor history.\", \"failed\": [\"D2.6\"]}"
+  },
+  {
+   "event": "resolved",
+   "data": "{\"decision\": \"APPROVED\", \"payments\": [\"PAY-00001\"], \"notifications\": [], \"tasks\": []}"
+  }
+ ],
+ "notifications": [],
+ "tasks": [],
+ "wall_s": 19.28
+}

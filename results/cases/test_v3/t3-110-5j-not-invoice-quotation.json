@@ -1,0 +1,407 @@
+{
+ "case_id": "t3-110-5j-not-invoice-quotation",
+ "split": "test_v3",
+ "gt": {
+  "case_id": "t3-110-5j-not-invoice-quotation",
+  "split": "t3",
+  "scenario": "5j-not-invoice-quotation",
+  "template": "corporate",
+  "template_seen": true,
+  "format": "born_digital",
+  "file": "t3-110-5j-not-invoice-quotation.pdf",
+  "file_type": "pdf",
+  "currency": "INR",
+  "vendor_id": "V10",
+  "sender_email": "accounts@penchchemicalsltd.co.in",
+  "defences": [],
+  "defects": [
+   "5j"
+  ],
+  "hard_negative": false,
+  "expected": {
+   "decision": "REJECTED",
+   "doc_type": "quotation",
+   "rule_ids": [
+    "D0.2"
+   ],
+   "autofills": [],
+   "corrections": [],
+   "vendor_request": [],
+   "children": [],
+   "payable": null
+  },
+  "fields": {
+   "document_type": "quotation",
+   "vendor_name": "Pench Chemicals Ltd",
+   "vendor_tax_id": "09PQGCK5085W1Z0",
+   "invoice_number": "Q-128",
+   "invoice_date": "2026-12-18",
+   "due_date": null,
+   "payment_terms": "Net 15",
+   "po_number": "PO-80213",
+   "currency": "INR",
+   "billing_period": null,
+   "line_items": [
+    {
+     "item_code": "PCL-IPA35",
+     "description": "Isopropyl alcohol 99% (35 L drum)",
+     "quantity": 20.0,
+     "unit_price": 8835,
+     "amount": 176700.0
+    },
+    {
+     "item_code": "PCL-NAOH",
+     "description": "Caustic soda flakes (25 kg bag)",
+     "quantity": 10.0,
+     "unit_price": 2161,
+     "amount": 21610.0
+    },
+    {
+     "item_code": "PCL-HCL30",
+     "description": "Hydrochloric acid 30% (35 kg can)",
+     "quantity": 5.0,
+     "unit_price": 1134,
+     "amount": 5670.0
+    },
+    {
+     "item_code": "PCL-DEGR",
+     "description": "Industrial degreaser (20 L)",
+     "quantity": 10.0,
+     "unit_price": 3906,
+     "amount": 39060.0
+    }
+   ],
+   "extra_charges": [],
+   "subtotal": 243040.0,
+   "tax_rate": 12.0,
+   "tax_amount": 29164.8,
+   "total": 272204.8,
+   "amount_in_words": "Rupees Two Lakh Seventy-Two Thousand Two Hundred Four and Eighty Paise Only",
+   "prices_include_tax": false,
+   "bank": {
+    "account_holder": null,
+    "account_number": null,
+    "ifsc": null,
+    "swift": null,
+    "bank_name": null
+   }
+  },
+  "truth": {
+   "subtotal": 243040.0,
+   "tax_amount": 29164.8,
+   "total": 272204.8,
+   "vendor_id": "V10",
+   "po_id": "PO-80213",
+   "invoice_number": "Q-128"
+  },
+  "preconditions": [],
+  "damage": {},
+  "note": "",
+  "extra": {},
+  "original": null
+ },
+ "ok": true,
+ "decision": "REJECTED",
+ "reason": "D0.2 Classified as NOT_INVOICE (quotation); nothing to pay.",
+ "kind": "NOT_INVOICE",
+ "rules": [
+  {
+   "rule_id": "D0.2",
+   "defence": "D0",
+   "name": "Document type",
+   "passed": false,
+   "severity": "reject",
+   "message": "Classified as NOT_INVOICE (quotation); nothing to pay.",
+   "evidence": {
+    "llm": "quotation",
+    "title": "quotation"
+   },
+   "weight": 0.0,
+   "na": false
+  },
+  {
+   "rule_id": "D2.6",
+   "defence": "D2",
+   "name": "Behaviour",
+   "passed": false,
+   "severity": "signal",
+   "message": "amount z-score 15.2 vs vendor history.",
+   "evidence": {
+    "z_score": 15.19,
+    "history": 6,
+    "signals": [
+     "amount z-score 15.2 vs vendor history"
+    ],
+    "verified_change": false
+   },
+   "weight": 0.15,
+   "na": false
+  }
+ ],
+ "ext": {
+  "document_type": "quotation",
+  "vendor_name": "PC Pench Chemicals Ltd",
+  "vendor_tax_id": "09PQGCK5085W1Z0",
+  "vendor_address": "164, SIPCOT Industrial Park, Kanpur 408509, Uttar Pradesh",
+  "invoice_number": null,
+  "invoice_date": "2026-12-18",
+  "due_date": "2027-01-02",
+  "payment_terms": "Net 15",
+  "po_number": "PO-80213",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "PCL-IPA35",
+    "description": "Isopropyl alcohol 99% (35 L drum)",
+    "quantity": 20.0,
+    "unit_price": 8835.0,
+    "amount": 176700.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "PCL-NAOH",
+    "description": "Caustic soda flakes (25 kg bag)",
+    "quantity": 10.0,
+    "unit_price": 2161.0,
+    "amount": 21610.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "PCL-HCL30",
+    "description": "Hydrochloric acid 30% (35 kg can)",
+    "quantity": 5.0,
+    "unit_price": 1134.0,
+    "amount": 5670.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "PCL-DEGR",
+    "description": "Industrial degreaser (20 L)",
+    "quantity": 10.0,
+    "unit_price": 3906.0,
+    "amount": 39060.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 243040.0,
+  "tax_rate": 12.0,
+  "tax_amount": 29164.8,
+  "tax_breakdown": [
+   {
+    "rate": 12.0,
+    "taxable": 243040.0,
+    "tax": 29164.8
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 272204.8,
+  "amount_in_words": "Rupees Two Lakh Seventy-Two Thousand Two Hundred Four and Eighty Paise Only",
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Pench Chemicals Ltd",
+   "account_number": "90380423392050",
+   "ifsc": "PUNB0952194",
+   "swift": "PUNBINBB",
+   "bank_name": "Punjab National Bank"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "ext_read": {
+  "document_type": "quotation",
+  "vendor_name": "PC Pench Chemicals Ltd",
+  "vendor_tax_id": "09PQGCK5085W1Z0",
+  "vendor_address": "164, SIPCOT Industrial Park, Kanpur 408509, Uttar Pradesh",
+  "invoice_number": null,
+  "invoice_date": "2026-12-18",
+  "due_date": null,
+  "payment_terms": "Net 15",
+  "po_number": "PO-80213",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "PCL-IPA35",
+    "description": "Isopropyl alcohol 99% (35 L drum)",
+    "quantity": 20.0,
+    "unit_price": 8835.0,
+    "amount": 176700.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "PCL-NAOH",
+    "description": "Caustic soda flakes (25 kg bag)",
+    "quantity": 10.0,
+    "unit_price": 2161.0,
+    "amount": 21610.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "PCL-HCL30",
+    "description": "Hydrochloric acid 30% (35 kg can)",
+    "quantity": 5.0,
+    "unit_price": 1134.0,
+    "amount": 5670.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "PCL-DEGR",
+    "description": "Industrial degreaser (20 L)",
+    "quantity": 10.0,
+    "unit_price": 3906.0,
+    "amount": 39060.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 243040.0,
+  "tax_rate": 12.0,
+  "tax_amount": 29164.8,
+  "tax_breakdown": [
+   {
+    "rate": 12.0,
+    "taxable": 243040.0,
+    "tax": 29164.8
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 272204.8,
+  "amount_in_words": "Rupees Two Lakh Seventy-Two Thousand Two Hundred Four and Eighty Paise Only",
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": null,
+   "account_number": null,
+   "ifsc": null,
+   "swift": null,
+   "bank_name": null
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "fills": [
+  {
+   "field": "bank.account_number",
+   "value": "90380423392050",
+   "source": "vendor_master",
+   "how": "no bank details printed; verified master account"
+  },
+  {
+   "field": "due_date",
+   "value": "2027-01-02",
+   "source": "terms",
+   "how": "invoice date + 'Net 15'"
+  }
+ ],
+ "corrections": [],
+ "missing": [],
+ "timings": {
+  "intake": 1.1,
+  "read": 346.3,
+  "extract": 10811.2,
+  "verify": 31.4,
+  "match": 11.3,
+  "D0": 2.4,
+  "D1": 6.7,
+  "D2": 1.8,
+  "D3": 0.8,
+  "D4": 0.9,
+  "decide": 0.7,
+  "resolve": 4.9,
+  "total": 11295.5,
+  "complete": 11295.5
+ },
+ "cost_usd": 0.0004680749999999999,
+ "cached": false,
+ "readers": {
+  "text": {
+   "ok": true,
+   "model": "groq:openai/gpt-oss-20b",
+   "ms": 1006,
+   "cached": false,
+   "error": null,
+   "tried": [
+    {
+     "model": "groq:openai/gpt-oss-120b",
+     "ok": false,
+     "ms": 146,
+     "cached": false,
+     "error": "Quota: InstructorRetryException: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m7w6s23tewj8sd47hezgkp3v` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 4313, Requested 4511. Please try again in 6.18s. Need more tokens? Upgrade to Dev Tier to"
+    },
+    {
+     "model": "gemini:gemini-3.5-flash-lite",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: gemini:gemini-3.5-flash-lite rate-limited until 04:42"
+    },
+    {
+     "model": "gemini:gemini-3.1-flash-lite",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: gemini:gemini-3.1-flash-lite rate-limited until 05:02"
+    },
+    {
+     "model": "groq:openai/gpt-oss-20b",
+     "ok": true,
+     "ms": 1006,
+     "cached": false,
+     "error": null
+    }
+   ],
+   "engine": null
+  }
+ },
+ "quality": {
+  "kind": "text"
+ },
+ "vendor_id": "V10",
+ "po_id": "PO-80213",
+ "po_source": "invoice",
+ "internal_ref": null,
+ "payable": 272204.8,
+ "children": null,
+ "audit": [
+  {
+   "event": "intake",
+   "data": "{\"filename\": \"t3-110-5j-not-invoice-quotation.pdf\", \"sha256\": \"acf53e9ce500832ecd21cd6f9b875b2e5cb4ca3cb548d47920866a073da3ff48\", \"sender\": \"accounts@penchchemicalsltd.co.in\", \"bytes\": 3182}"
+  },
+  {
+   "event": "decision",
+   "data": "{\"decision\": \"REJECTED\", \"reason\": \"D0.2 Classified as NOT_INVOICE (quotation); nothing to pay.\", \"failed\": [\"D0.2\", \"D2.6\"]}"
+  },
+  {
+   "event": "resolved",
+   "data": "{\"decision\": \"REJECTED\", \"payments\": [], \"notifications\": [], \"tasks\": [\"T-00001\"]}"
+  }
+ ],
+ "notifications": [],
+ "tasks": [
+  {
+   "type": "not_invoice",
+   "title": "Document is not an invoice (quotation); file or route",
+   "assignee_role": "ap"
+  }
+ ],
+ "wall_s": 11.3
+}

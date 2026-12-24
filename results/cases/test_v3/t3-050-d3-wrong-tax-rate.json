@@ -1,0 +1,390 @@
+{
+ "case_id": "t3-050-d3-wrong-tax-rate",
+ "split": "test_v3",
+ "gt": {
+  "case_id": "t3-050-d3-wrong-tax-rate",
+  "split": "t3",
+  "scenario": "d3-wrong-tax-rate",
+  "template": "gst_bilingual",
+  "template_seen": true,
+  "format": "born_digital",
+  "file": "t3-050-d3-wrong-tax-rate.pdf",
+  "file_type": "pdf",
+  "currency": "INR",
+  "vendor_id": "V16",
+  "sender_email": "accounts@prithvitoolingindustri.co.in",
+  "defences": [
+   "D3"
+  ],
+  "defects": [],
+  "hard_negative": false,
+  "expected": {
+   "decision": "HOLD",
+   "doc_type": "invoice",
+   "rule_ids": [
+    "D3.6"
+   ],
+   "autofills": [],
+   "corrections": [],
+   "vendor_request": [],
+   "children": [],
+   "payable": null
+  },
+  "fields": {
+   "document_type": "invoice",
+   "vendor_name": "Prithvi Tooling Industries",
+   "vendor_tax_id": "21PXKCP4437V1ZZ",
+   "invoice_number": "PTI-1162",
+   "invoice_date": "2026-12-15",
+   "due_date": null,
+   "payment_terms": "Net 30",
+   "po_number": "PO-80099",
+   "currency": "INR",
+   "billing_period": null,
+   "line_items": [
+    {
+     "item_code": "PTI-EMIL",
+     "description": "End mill 12 mm 4-flute",
+     "quantity": 25.0,
+     "unit_price": 3111,
+     "amount": 77775.0
+    },
+    {
+     "item_code": "PTI-TAPM8",
+     "description": "Machine tap M8 (set of 3)",
+     "quantity": 10.0,
+     "unit_price": 1527,
+     "amount": 15270.0
+    },
+    {
+     "item_code": "PTI-DRL10",
+     "description": "Carbide drill 10 mm",
+     "quantity": 10.0,
+     "unit_price": 2563,
+     "amount": 25630.0
+    }
+   ],
+   "extra_charges": [],
+   "subtotal": 118675.0,
+   "tax_rate": 28.0,
+   "tax_amount": 33229.0,
+   "total": 151904.0,
+   "amount_in_words": "Rupees One Lakh Fifty-One Thousand Nine Hundred Four Only",
+   "prices_include_tax": false,
+   "bank": {
+    "account_holder": "Prithvi Tooling Industries",
+    "account_number": "31378847654672",
+    "ifsc": "PUNB0724536",
+    "swift": "PUNBINBB",
+    "bank_name": "Punjab National Bank"
+   }
+  },
+  "truth": {
+   "subtotal": 118675.0,
+   "tax_amount": 33229.0,
+   "total": 151904.0,
+   "vendor_id": "V16",
+   "po_id": "PO-80099",
+   "invoice_number": "PTI-1162"
+  },
+  "preconditions": [],
+  "damage": {},
+  "note": "",
+  "extra": {},
+  "original": null
+ },
+ "ok": true,
+ "decision": "HOLD",
+ "reason": "Needs human review: D3.6 Tax rate [28.0]% differs from the rate expected on the PO (18%).; D3.8 Computed amount to pay 140,036.50 differs from the invoice total 151,904.00 by -11,867.50; an approval must pay what the invoice states.",
+ "kind": "HUMAN_REVIEW",
+ "rules": [
+  {
+   "rule_id": "D2.6",
+   "defence": "D2",
+   "name": "Behaviour",
+   "passed": false,
+   "severity": "signal",
+   "message": "amount z-score 3.9 vs vendor history.",
+   "evidence": {
+    "z_score": 3.95,
+    "history": 6,
+    "signals": [
+     "amount z-score 3.9 vs vendor history"
+    ],
+    "verified_change": false
+   },
+   "weight": 0.15,
+   "na": false
+  },
+  {
+   "rule_id": "D3.6",
+   "defence": "D3",
+   "name": "Tax rate",
+   "passed": false,
+   "severity": "hold",
+   "message": "Tax rate [28.0]% differs from the rate expected on the PO (18%).",
+   "evidence": {
+    "invoice": [
+     28.0
+    ],
+    "expected": [
+     18.0
+    ]
+   },
+   "weight": 0.0,
+   "na": false
+  },
+  {
+   "rule_id": "D3.8",
+   "defence": "D3",
+   "name": "Pay = invoice total",
+   "passed": false,
+   "severity": "hold",
+   "message": "Computed amount to pay 140,036.50 differs from the invoice total 151,904.00 by -11,867.50; an approval must pay what the invoice states.",
+   "evidence": {
+    "payable": 140036.5,
+    "total": 151904.0,
+    "gap": -11867.5
+   },
+   "weight": 0.0,
+   "na": false
+  }
+ ],
+ "ext": {
+  "document_type": "invoice",
+  "vendor_name": "Prithvi Tooling Industries",
+  "vendor_tax_id": "21PXKCP4437V1ZZ",
+  "vendor_address": "10, Okhla Phase III, Bhubaneswar 653286, Odisha",
+  "invoice_number": "PTI-1162",
+  "invoice_date": "2026-12-15",
+  "due_date": "2027-01-14",
+  "payment_terms": "Net 30",
+  "po_number": "PO-80099",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "PTI-EMIL",
+    "description": "End mill 12 mm 4-flute",
+    "quantity": 25.0,
+    "unit_price": 3111.0,
+    "amount": 77775.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "PTI-TAPM8",
+    "description": "Machine tap M8 (set of 3)",
+    "quantity": 10.0,
+    "unit_price": 1527.0,
+    "amount": 15270.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "PTI-DRL10",
+    "description": "Carbide drill 10 mm",
+    "quantity": 10.0,
+    "unit_price": 2563.0,
+    "amount": 25630.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 118675.0,
+  "tax_rate": null,
+  "tax_amount": 33229.0,
+  "tax_breakdown": [
+   {
+    "rate": 28.0,
+    "taxable": 118675.0,
+    "tax": 33229.0
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 151904.0,
+  "amount_in_words": "Rupees One Lakh Fifty-One Thousand Nine Hundred Four Only",
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Prithvi Tooling Industries",
+   "account_number": "31378847654672",
+   "ifsc": "PUNB0724536",
+   "swift": "PUNBINBB",
+   "bank_name": "Punjab National Bank"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "ext_read": {
+  "document_type": "invoice",
+  "vendor_name": "Prithvi Tooling Industries",
+  "vendor_tax_id": "21PXKCP4437V1ZZ",
+  "vendor_address": "10, Okhla Phase III, Bhubaneswar 653286, Odisha",
+  "invoice_number": "PTI-1162",
+  "invoice_date": "2026-12-15",
+  "due_date": null,
+  "payment_terms": "Net 30",
+  "po_number": "PO-80099",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "PTI-EMIL",
+    "description": "End mill 12 mm 4-flute",
+    "quantity": 25.0,
+    "unit_price": 3111.0,
+    "amount": 77775.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "PTI-TAPM8",
+    "description": "Machine tap M8 (set of 3)",
+    "quantity": 10.0,
+    "unit_price": 1527.0,
+    "amount": 15270.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "PTI-DRL10",
+    "description": "Carbide drill 10 mm",
+    "quantity": 10.0,
+    "unit_price": 2563.0,
+    "amount": 25630.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 118675.0,
+  "tax_rate": null,
+  "tax_amount": 33229.0,
+  "tax_breakdown": [
+   {
+    "rate": 28.0,
+    "taxable": 118675.0,
+    "tax": 33229.0
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 151904.0,
+  "amount_in_words": "Rupees One Lakh Fifty-One Thousand Nine Hundred Four Only",
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Prithvi Tooling Industries",
+   "account_number": "31378847654672",
+   "ifsc": "PUNB0724536",
+   "swift": "PUNBINBB",
+   "bank_name": "Punjab National Bank"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "fills": [
+  {
+   "field": "due_date",
+   "value": "2027-01-14",
+   "source": "terms",
+   "how": "invoice date + 'Net 30'"
+  }
+ ],
+ "corrections": [],
+ "missing": [],
+ "timings": {
+  "intake": 1.1,
+  "read": 22.0,
+  "extract": 3014.4,
+  "verify": 22.4,
+  "match": 11.8,
+  "D0": 2.6,
+  "D1": 12.1,
+  "D2": 5.7,
+  "D3": 2.0,
+  "D4": 1.6,
+  "decide": 1.6,
+  "resolve": 10.4,
+  "total": 3198.0,
+  "complete": 3198.0
+ },
+ "cost_usd": 0.000412,
+ "cached": false,
+ "readers": {
+  "text": {
+   "ok": true,
+   "model": "gemini:gemini-3.1-flash-lite",
+   "ms": 3006,
+   "cached": false,
+   "error": null,
+   "tried": [
+    {
+     "model": "groq:openai/gpt-oss-120b",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: groq:openai/gpt-oss-120b rate-limited until 02:24"
+    },
+    {
+     "model": "gemini:gemini-3.5-flash-lite",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: gemini:gemini-3.5-flash-lite rate-limited until 04:42"
+    },
+    {
+     "model": "gemini:gemini-3.1-flash-lite",
+     "ok": true,
+     "ms": 3006,
+     "cached": false,
+     "error": null
+    }
+   ],
+   "engine": null
+  }
+ },
+ "quality": {
+  "kind": "text"
+ },
+ "vendor_id": "V16",
+ "po_id": "PO-80099",
+ "po_source": "invoice",
+ "internal_ref": null,
+ "payable": 140036.5,
+ "children": null,
+ "audit": [
+  {
+   "event": "intake",
+   "data": "{\"filename\": \"t3-050-d3-wrong-tax-rate.pdf\", \"sha256\": \"1ea3ae70c882b98ce793a250d1c8fbf1a2531037c06726605800a6db5a79afdb\", \"sender\": \"accounts@prithvitoolingindustri.co.in\", \"bytes\": 23741}"
+  },
+  {
+   "event": "decision",
+   "data": "{\"decision\": \"HOLD\", \"reason\": \"Needs human review: D3.6 Tax rate [28.0]% differs from the rate expected on the PO (18%).; D3.8 Computed amount to pay 140,036.50 differs from the invoice total 151,904.00 by -11,867.50; an approval must pay what the invoice states.\", \"failed\": [\"D2.6\", \"D3.6\", \"D3.8\"]}"
+  },
+  {
+   "event": "resolved",
+   "data": "{\"decision\": \"HOLD\", \"payments\": [], \"notifications\": [], \"tasks\": [\"T-00001\"]}"
+  }
+ ],
+ "notifications": [],
+ "tasks": [
+  {
+   "type": "scan_review",
+   "title": "Review PTI-1162: Needs human review: D3.6 Tax rate [28.0]% differs from the rate expected on the PO (18%), D3.8 Computed amount to pay 1,40,036.50 differs from the invoice total",
+   "assignee_role": "ap"
+  }
+ ],
+ "wall_s": 3.2
+}

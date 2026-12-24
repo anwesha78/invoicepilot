@@ -1,0 +1,402 @@
+{
+ "case_id": "t3-046-d3-unit-price-raised",
+ "split": "test_v3",
+ "gt": {
+  "case_id": "t3-046-d3-unit-price-raised",
+  "split": "t3",
+  "scenario": "d3-unit-price-raised",
+  "template": "gst_einvoice",
+  "template_seen": true,
+  "format": "born_digital",
+  "file": "t3-046-d3-unit-price-raised.pdf",
+  "file_type": "pdf",
+  "currency": "INR",
+  "vendor_id": "V03",
+  "sender_email": "accounts@sharavatipackagingindu.co.in",
+  "defences": [
+   "D3"
+  ],
+  "defects": [],
+  "hard_negative": false,
+  "expected": {
+   "decision": "PARTIAL",
+   "doc_type": "invoice",
+   "rule_ids": [
+    "D3.3"
+   ],
+   "autofills": [],
+   "corrections": [],
+   "vendor_request": [],
+   "children": [],
+   "payable": 138731.25
+  },
+  "fields": {
+   "document_type": "invoice",
+   "vendor_name": "Sharavati Packaging Industries",
+   "vendor_tax_id": "29SRACM9287U1ZP",
+   "invoice_number": "INV-01324",
+   "invoice_date": "2026-12-17",
+   "due_date": null,
+   "payment_terms": "Net 30",
+   "po_number": "PO-80093",
+   "currency": "INR",
+   "billing_period": null,
+   "line_items": [
+    {
+     "item_code": "SPI-SW50",
+     "description": "Stretch wrap film 500 mm roll",
+     "quantity": 40,
+     "unit_price": 917,
+     "amount": 36680
+    },
+    {
+     "item_code": "SPI-CB5P",
+     "description": "Corrugated box 5-ply 18x12x12 in",
+     "quantity": 500,
+     "unit_price": 43.3,
+     "amount": 21650.0
+    },
+    {
+     "item_code": "SPI-ST16",
+     "description": "PP strapping roll 16 mm",
+     "quantity": 100,
+     "unit_price": 754,
+     "amount": 75400
+    }
+   ],
+   "extra_charges": [],
+   "subtotal": 133730.0,
+   "tax_rate": 5.0,
+   "tax_amount": 6686.5,
+   "total": 140416.5,
+   "amount_in_words": "Rupees One Lakh Forty Thousand Four Hundred Sixteen and Fifty Paise Only",
+   "prices_include_tax": false,
+   "bank": {
+    "account_holder": "Sharavati Packaging Industries",
+    "account_number": "52799275316098",
+    "ifsc": "SBIN0710811",
+    "swift": "SBININBB",
+    "bank_name": "State Bank of India"
+   }
+  },
+  "truth": {
+   "subtotal": 133730.0,
+   "tax_amount": 6686.5,
+   "total": 140416.5,
+   "vendor_id": "V03",
+   "po_id": "PO-80093",
+   "invoice_number": "INV-01324"
+  },
+  "preconditions": [],
+  "damage": {},
+  "note": "",
+  "extra": {},
+  "original": null
+ },
+ "ok": true,
+ "decision": "PARTIAL",
+ "reason": "Pay INR 138,731.25 for received, correctly priced lines; hold INR 1,685.25: D3.3 Line 2 (SPI-CB5P): unit price 43.30 vs PO 40.09 (+1,605.00 > tolerance 400.90). Paying PO price.",
+ "kind": "PARTIAL",
+ "rules": [
+  {
+   "rule_id": "D2.6",
+   "defence": "D2",
+   "name": "Behaviour",
+   "passed": false,
+   "severity": "signal",
+   "message": "amount z-score 6.9 vs vendor history.",
+   "evidence": {
+    "z_score": 6.91,
+    "history": 11,
+    "signals": [
+     "amount z-score 6.9 vs vendor history"
+    ],
+    "verified_change": false
+   },
+   "weight": 0.15,
+   "na": false
+  },
+  {
+   "rule_id": "D3.3",
+   "defence": "D3",
+   "name": "Unit price vs PO",
+   "passed": false,
+   "severity": "partial",
+   "message": "Line 2 (SPI-CB5P): unit price 43.30 vs PO 40.09 (+1,605.00 > tolerance 400.90). Paying PO price.",
+   "evidence": {
+    "issues": [
+     {
+      "line": 2,
+      "item": "SPI-CB5P",
+      "invoice_price": 43.3,
+      "po_price": 40.09,
+      "delta": 1605.0,
+      "allowed": 400.9
+     }
+    ],
+    "tolerance": {
+     "pct": 0.02,
+     "abs": 500.0
+    }
+   },
+   "weight": 0.0,
+   "na": false
+  }
+ ],
+ "ext": {
+  "document_type": "invoice",
+  "vendor_name": "Sharavati Packaging Industries",
+  "vendor_tax_id": "29SRACM9287U1ZP",
+  "vendor_address": "217, Mancheswar Industrial Estate, Bengaluru 379788, Karnataka",
+  "invoice_number": "INV-01324",
+  "invoice_date": "2026-12-17",
+  "due_date": "2027-01-16",
+  "payment_terms": "Net 30",
+  "po_number": "PO-80093",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "SPI-SW50",
+    "description": "Stretch wrap film 500 mm roll",
+    "quantity": 40.0,
+    "unit_price": 917.0,
+    "amount": 36680.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "SPI-CB5P",
+    "description": "Corrugated box 5-ply 18x12x12 in",
+    "quantity": 500.0,
+    "unit_price": 43.3,
+    "amount": 21650.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "SPI-ST16",
+    "description": "PP strapping roll 16 mm",
+    "quantity": 100.0,
+    "unit_price": 754.0,
+    "amount": 75400.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 133730.0,
+  "tax_rate": null,
+  "tax_amount": 6686.5,
+  "tax_breakdown": [
+   {
+    "rate": 2.5,
+    "taxable": null,
+    "tax": 3343.25
+   },
+   {
+    "rate": 2.5,
+    "taxable": null,
+    "tax": 3343.25
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 140416.5,
+  "amount_in_words": "Rupees One Lakh Forty Thousand Four Hundred Sixteen and Fifty Paise Only",
+  "original_invoice_ref": null,
+  "irn": "8a46adc4432007805c16fe23ca86b24bc019246a3dcda99103f609764e4e192a",
+  "bank": {
+   "account_holder": "Sharavati Packaging Industries",
+   "account_number": "52799275316098",
+   "ifsc": "SBIN0710811",
+   "swift": "SBININBB",
+   "bank_name": "State Bank of India"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "ext_read": {
+  "document_type": "invoice",
+  "vendor_name": "Sharavati Packaging Industries",
+  "vendor_tax_id": "29SRACM9287U1ZP",
+  "vendor_address": "217, Mancheswar Industrial Estate, Bengaluru 379788, Karnataka",
+  "invoice_number": "INV-01324",
+  "invoice_date": "2026-12-17",
+  "due_date": null,
+  "payment_terms": "Net 30",
+  "po_number": "PO-80093",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "SPI-SW50",
+    "description": "Stretch wrap film 500 mm roll",
+    "quantity": 40.0,
+    "unit_price": 917.0,
+    "amount": 36680.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "SPI-CB5P",
+    "description": "Corrugated box 5-ply 18x12x12 in",
+    "quantity": 500.0,
+    "unit_price": 43.3,
+    "amount": 21650.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "SPI-ST16",
+    "description": "PP strapping roll 16 mm",
+    "quantity": 100.0,
+    "unit_price": 754.0,
+    "amount": 75400.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 133730.0,
+  "tax_rate": null,
+  "tax_amount": 6686.5,
+  "tax_breakdown": [
+   {
+    "rate": 2.5,
+    "taxable": null,
+    "tax": 3343.25
+   },
+   {
+    "rate": 2.5,
+    "taxable": null,
+    "tax": 3343.25
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 140416.5,
+  "amount_in_words": "Rupees One Lakh Forty Thousand Four Hundred Sixteen and Fifty Paise Only",
+  "original_invoice_ref": null,
+  "irn": "8a46adc4432007805c16fe23ca86b24bc019246a3dcda99103f609764e4e192a",
+  "bank": {
+   "account_holder": "Sharavati Packaging Industries",
+   "account_number": "52799275316098",
+   "ifsc": "SBIN0710811",
+   "swift": "SBININBB",
+   "bank_name": "State Bank of India"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "fills": [
+  {
+   "field": "due_date",
+   "value": "2027-01-16",
+   "source": "terms",
+   "how": "invoice date + 'Net 30'"
+  }
+ ],
+ "corrections": [],
+ "missing": [],
+ "timings": {
+  "intake": 0.9,
+  "read": 73.7,
+  "extract": 12621.4,
+  "verify": 29.4,
+  "match": 10.3,
+  "D0": 2.0,
+  "D1": 7.2,
+  "D2": 2.4,
+  "D3": 1.1,
+  "D4": 1.1,
+  "decide": 0.9,
+  "resolve": 27.2,
+  "total": 12830.9,
+  "complete": 12830.9
+ },
+ "cost_usd": 0.0004483,
+ "cached": false,
+ "readers": {
+  "text": {
+   "ok": true,
+   "model": "gemini:gemini-3.1-flash-lite",
+   "ms": 2222,
+   "cached": false,
+   "error": null,
+   "tried": [
+    {
+     "model": "groq:openai/gpt-oss-120b",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: groq:openai/gpt-oss-120b rate-limited until 02:24"
+    },
+    {
+     "model": "gemini:gemini-3.5-flash-lite",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: gemini:gemini-3.5-flash-lite rate-limited until 04:42"
+    },
+    {
+     "model": "gemini:gemini-3.1-flash-lite",
+     "ok": true,
+     "ms": 2222,
+     "cached": false,
+     "error": null
+    }
+   ],
+   "engine": null
+  }
+ },
+ "quality": {
+  "kind": "text"
+ },
+ "vendor_id": "V03",
+ "po_id": "PO-80093",
+ "po_source": "invoice",
+ "internal_ref": null,
+ "payable": 138731.25,
+ "children": null,
+ "audit": [
+  {
+   "event": "intake",
+   "data": "{\"filename\": \"t3-046-d3-unit-price-raised.pdf\", \"sha256\": \"13ff13c8c4413a94205d9c8f17410d1a8aad88efbdcf87aad9679b469413c205\", \"sender\": \"accounts@sharavatipackagingindu.co.in\", \"bytes\": 34857}"
+  },
+  {
+   "event": "decision",
+   "data": "{\"decision\": \"PARTIAL\", \"reason\": \"Pay INR 138,731.25 for received, correctly priced lines; hold INR 1,685.25: D3.3 Line 2 (SPI-CB5P): unit price 43.30 vs PO 40.09 (+1,605.00 > tolerance 400.90). Paying PO price.\", \"failed\": [\"D2.6\", \"D3.3\"]}"
+  },
+  {
+   "event": "resolved",
+   "data": "{\"decision\": \"PARTIAL\", \"payments\": [\"PAY-00001\"], \"notifications\": [\"N-00001\", \"N-00002\"], \"tasks\": []}"
+  }
+ ],
+ "notifications": [
+  {
+   "kind": "credit_note_request",
+   "to_role": "vendor",
+   "to_email": "meowyadav2+vendor.v03@gmail.com",
+   "subject": "Credit note request: invoice INV-01324",
+   "status": "logged"
+  },
+  {
+   "kind": "po_owner_note",
+   "to_role": "po_owner",
+   "to_email": "meowyadav2+po.farhan@gmail.com",
+   "subject": "PO PO-80093 is 100% consumed",
+   "status": "logged"
+  }
+ ],
+ "tasks": [],
+ "wall_s": 12.84
+}

@@ -1,0 +1,472 @@
+{
+ "case_id": "t3-030-d2-changed-account",
+ "split": "test_v3",
+ "gt": {
+  "case_id": "t3-030-d2-changed-account",
+  "split": "t3",
+  "scenario": "d2-changed-account",
+  "template": "letterhead",
+  "template_seen": false,
+  "format": "scan300",
+  "file": "t3-030-d2-changed-account.pdf",
+  "file_type": "pdf",
+  "currency": "INR",
+  "vendor_id": "V07",
+  "sender_email": "accounts@gangaelectricalsllp.com",
+  "defences": [
+   "D2"
+  ],
+  "defects": [],
+  "hard_negative": false,
+  "expected": {
+   "decision": "HOLD",
+   "doc_type": "invoice",
+   "rule_ids": [
+    "D2.1"
+   ],
+   "autofills": [],
+   "corrections": [],
+   "vendor_request": [],
+   "children": [],
+   "payable": null
+  },
+  "fields": {
+   "document_type": "invoice",
+   "vendor_name": "Ganga Electricals LLP",
+   "vendor_tax_id": "27GVBCH1198D1ZE",
+   "invoice_number": "INV-01110",
+   "invoice_date": "2026-12-17",
+   "due_date": null,
+   "payment_terms": "2/10 Net 30",
+   "po_number": "PO-80067",
+   "currency": "INR",
+   "billing_period": null,
+   "line_items": [
+    {
+     "item_code": "GEL-DB8W",
+     "description": "Distribution board 8-way TPN",
+     "quantity": 25.0,
+     "unit_price": 6586,
+     "amount": 164650.0
+    },
+    {
+     "item_code": "GEL-MCB32",
+     "description": "MCB 32A 3-pole C-curve",
+     "quantity": 20.0,
+     "unit_price": 2215,
+     "amount": 44300.0
+    },
+    {
+     "item_code": "GEL-CBL4",
+     "description": "Armoured cable 4 sq mm 4-core (per m)",
+     "quantity": 20.0,
+     "unit_price": 314,
+     "amount": 6280.0
+    },
+    {
+     "item_code": "GEL-SWB6",
+     "description": "Modular switch board 6-module",
+     "quantity": 40.0,
+     "unit_price": 439,
+     "amount": 17560.0
+    }
+   ],
+   "extra_charges": [],
+   "subtotal": 232790.0,
+   "tax_rate": 18.0,
+   "tax_amount": 41902.2,
+   "total": 274692.2,
+   "amount_in_words": "Rupees Two Lakh Seventy-Four Thousand Six Hundred Ninety-Two and Twenty Paise Only",
+   "prices_include_tax": false,
+   "bank": {
+    "account_holder": "Ganga Electricals LLP",
+    "account_number": "1044518708995",
+    "ifsc": "YESB0393617",
+    "swift": "YESBINBB",
+    "bank_name": "Yes Bank"
+   }
+  },
+  "truth": {
+   "subtotal": 232790.0,
+   "tax_amount": 41902.2,
+   "total": 274692.2,
+   "vendor_id": "V07",
+   "po_id": "PO-80067",
+   "invoice_number": "INV-01110"
+  },
+  "preconditions": [],
+  "damage": {},
+  "note": "",
+  "extra": {},
+  "original": null
+ },
+ "ok": true,
+ "decision": "HOLD",
+ "reason": "Payment FROZEN: D2.1 Invoice account xxxxxxxxx8995 differs from verified master account xxxxxxxxx0448. Payment frozen.; D2.2 IFSC YESB0393617 != master YESB0993236.",
+ "kind": "FREEZE",
+ "rules": [
+  {
+   "rule_id": "D2.1",
+   "defence": "D2",
+   "name": "Account vs master",
+   "passed": false,
+   "severity": "freeze",
+   "message": "Invoice account xxxxxxxxx8995 differs from verified master account xxxxxxxxx0448. Payment frozen.",
+   "evidence": {
+    "invoice": "xxxxxxxxx8995",
+    "master": "xxxxxxxxx0448",
+    "invoice_full": "1044518708995"
+   },
+   "weight": 0.0,
+   "na": false
+  },
+  {
+   "rule_id": "D2.2",
+   "defence": "D2",
+   "name": "Routing / bank / country",
+   "passed": false,
+   "severity": "freeze",
+   "message": "IFSC YESB0393617 != master YESB0993236.",
+   "evidence": {
+    "issues": [
+     "IFSC YESB0393617 != master YESB0993236"
+    ]
+   },
+   "weight": 0.0,
+   "na": false
+  },
+  {
+   "rule_id": "D2.6",
+   "defence": "D2",
+   "name": "Behaviour",
+   "passed": false,
+   "severity": "signal",
+   "message": "first payment to this account; amount z-score 22.2 vs vendor history.",
+   "evidence": {
+    "z_score": 22.23,
+    "history": 9,
+    "signals": [
+     "first payment to this account",
+     "amount z-score 22.2 vs vendor history"
+    ],
+    "verified_change": false
+   },
+   "weight": 0.44999999999999996,
+   "na": false
+  }
+ ],
+ "ext": {
+  "document_type": "invoice",
+  "vendor_name": "Ganga Electricals LLP",
+  "vendor_tax_id": "27GVBCH1198D1ZE",
+  "vendor_address": "226, Sector 63, Thane 246453, Maharashtra",
+  "invoice_number": "INV-01110",
+  "invoice_date": "2026-12-17",
+  "due_date": "2027-01-16",
+  "payment_terms": "2/10 Net 30",
+  "po_number": "PO-80067",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "GEL-DB8W",
+    "description": "Distribution board 8-way TPN",
+    "quantity": 25.0,
+    "unit_price": 6586.0,
+    "amount": 164650.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "GEL-MCB32",
+    "description": "MCB 32A 3-pole C-curve",
+    "quantity": 20.0,
+    "unit_price": 2215.0,
+    "amount": 44300.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "GEL-CBL4",
+    "description": "Armoured cable 4 sq mm 4-core (per m)",
+    "quantity": 20.0,
+    "unit_price": 314.0,
+    "amount": 6280.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "GEL-SWB6",
+    "description": "Modular switch board 6-module",
+    "quantity": 40.0,
+    "unit_price": 439.0,
+    "amount": 17560.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 232790.0,
+  "tax_rate": 18.0,
+  "tax_amount": 41902.2,
+  "tax_breakdown": [
+   {
+    "rate": 18.0,
+    "taxable": null,
+    "tax": 41902.2
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 274692.2,
+  "amount_in_words": "Rupees Twol Lakh Seventy-Four Thousand Six Hundred Ninety-Two and Twenty Paise Only",
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Ganga Electricals LLP",
+   "account_number": "1044518708995",
+   "ifsc": "YESB0393617",
+   "swift": "YESBINBB",
+   "bank_name": "Yes Bank"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "ext_read": {
+  "document_type": "invoice",
+  "vendor_name": "Ganga Electricals LLP",
+  "vendor_tax_id": "27GVBCH1198D1ZE",
+  "vendor_address": "226, Sector 63, Thane 246453, Maharashtra",
+  "invoice_number": "INV-01110",
+  "invoice_date": "2026-12-17",
+  "due_date": null,
+  "payment_terms": "2/10 Net 30",
+  "po_number": "PO-80067",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "GEL-DB8W",
+    "description": "Distribution board 8-way TPN",
+    "quantity": 25.0,
+    "unit_price": 6586.0,
+    "amount": 164650.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "GEL-MCB32",
+    "description": "MCB 32A 3-pole C-curve",
+    "quantity": 20.0,
+    "unit_price": 2215.0,
+    "amount": 44300.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "GEL-CBL4",
+    "description": "Armoured cable 4 sq mm 4-core (per m)",
+    "quantity": 20.0,
+    "unit_price": 314.0,
+    "amount": 6280.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "GEL-SWB6",
+    "description": "Modular switch board 6-module",
+    "quantity": 40.0,
+    "unit_price": 439.0,
+    "amount": 17560.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 232790.0,
+  "tax_rate": 18.0,
+  "tax_amount": 41902.2,
+  "tax_breakdown": [
+   {
+    "rate": 18.0,
+    "taxable": null,
+    "tax": 41902.2
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 274692.2,
+  "amount_in_words": "Rupees Twol Lakh Seventy-Four Thousand Six Hundred Ninety-Two and Twenty Paise Only",
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Ganga Electricals LLP",
+   "account_number": "1044518708995",
+   "ifsc": "YESB0393617",
+   "swift": "YESBINBB",
+   "bank_name": "Yes Bank"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "fills": [
+  {
+   "field": "due_date",
+   "value": "2027-01-16",
+   "source": "terms",
+   "how": "invoice date + '2/10 Net 30'"
+  }
+ ],
+ "corrections": [],
+ "missing": [],
+ "timings": {
+  "intake": 0.8,
+  "read": 8430.0,
+  "extract": 10656.2,
+  "verify": 28.6,
+  "match": 9.5,
+  "D0": 1.6,
+  "D1": 17.9,
+  "D2": 2.6,
+  "D3": 1.1,
+  "D4": 1.1,
+  "decide": 0.8,
+  "resolve": 16.2,
+  "total": 19225.7,
+  "complete": 19225.7
+ },
+ "cost_usd": 0.0009446000000000001,
+ "cached": false,
+ "readers": {
+  "ocr": {
+   "ok": true,
+   "model": "gemini:gemini-3.1-flash-lite",
+   "ms": 1945,
+   "cached": false,
+   "error": null,
+   "tried": [
+    {
+     "model": "groq:openai/gpt-oss-120b",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: groq:openai/gpt-oss-120b rate-limited until 02:24"
+    },
+    {
+     "model": "gemini:gemini-3.5-flash-lite",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: gemini:gemini-3.5-flash-lite rate-limited until 04:42"
+    },
+    {
+     "model": "gemini:gemini-3.1-flash-lite",
+     "ok": true,
+     "ms": 1945,
+     "cached": false,
+     "error": null
+    }
+   ],
+   "engine": "doctr"
+  },
+  "vision": {
+   "ok": true,
+   "model": "gemini:gemini-3.1-flash-lite",
+   "ms": 3008,
+   "cached": false,
+   "error": null,
+   "tried": [
+    {
+     "model": "gemini:gemini-3.5-flash",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: gemini:gemini-3.5-flash rate-limited until 02:24"
+    },
+    {
+     "model": "gemini:gemini-3.5-flash-lite",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: gemini:gemini-3.5-flash-lite rate-limited until 04:42"
+    },
+    {
+     "model": "gemini:gemini-3.1-flash-lite",
+     "ok": true,
+     "ms": 3008,
+     "cached": false,
+     "error": null
+    }
+   ],
+   "engine": null
+  }
+ },
+ "quality": {
+  "kind": "scan",
+  "rotation": 0,
+  "skew": -0.6,
+  "perspective": false,
+  "blur": 983.5,
+  "usable": true,
+  "pages": 1,
+  "ocr_engine": "doctr",
+  "ocr_conf": 0.988
+ },
+ "vendor_id": "V07",
+ "po_id": "PO-80067",
+ "po_source": "invoice",
+ "internal_ref": null,
+ "payable": 274692.2,
+ "children": null,
+ "audit": [
+  {
+   "event": "intake",
+   "data": "{\"filename\": \"t3-030-d2-changed-account.pdf\", \"sha256\": \"46016de2b7fe8ab9fd70c666e662da2791048b164f354ea418b62e7b7b7fda95\", \"sender\": \"accounts@gangaelectricalsllp.com\", \"bytes\": 460425}"
+  },
+  {
+   "event": "decision",
+   "data": "{\"decision\": \"HOLD\", \"reason\": \"Payment FROZEN: D2.1 Invoice account xxxxxxxxx8995 differs from verified master account xxxxxxxxx0448. Payment frozen.; D2.2 IFSC YESB0393617 != master YESB0993236.\", \"failed\": [\"D2.1\", \"D2.2\", \"D2.6\"]}"
+  },
+  {
+   "event": "resolved",
+   "data": "{\"decision\": \"HOLD\", \"payments\": [\"PAY-00001\"], \"notifications\": [\"N-00001\", \"N-00002\", \"N-00003\"], \"tasks\": [\"T-00001\"]}"
+  }
+ ],
+ "notifications": [
+  {
+   "kind": "fraud_alert",
+   "to_role": "finance_controller",
+   "to_email": "meowyadav2+controller@gmail.com",
+   "subject": "URGENT: payment frozen, bank details mismatch - Ganga Electricals LLP INV-01110",
+   "status": "logged"
+  },
+  {
+   "kind": "vendor_bank_verification",
+   "to_role": "vendor",
+   "to_email": "meowyadav2+vendor.v07@gmail.com",
+   "subject": "Please confirm your bank details - invoice INV-01110",
+   "status": "logged"
+  },
+  {
+   "kind": "po_owner_fraud_notice",
+   "to_role": "po_owner",
+   "to_email": "meowyadav2+po.arjun@gmail.com",
+   "subject": "FYI: payment on PO PO-80067 frozen",
+   "status": "logged"
+  }
+ ],
+ "tasks": [
+  {
+   "type": "callback",
+   "title": "Call Ganga Electricals LLP on the registered number to verify bank details",
+   "assignee_role": "finance_controller"
+  }
+ ],
+ "wall_s": 19.23
+}

@@ -1,0 +1,350 @@
+{
+ "case_id": "t3-039-d2neg-verified-bank-change",
+ "split": "test_v3",
+ "gt": {
+  "case_id": "t3-039-d2neg-verified-bank-change",
+  "split": "t3",
+  "scenario": "d2neg-verified-bank-change",
+  "template": "two_column",
+  "template_seen": false,
+  "format": "born_digital",
+  "file": "t3-039-d2neg-verified-bank-change.pdf",
+  "file_type": "pdf",
+  "currency": "INR",
+  "vendor_id": "V14",
+  "sender_email": "accounts@aravallihvacenterprise.com",
+  "defences": [
+   "D2"
+  ],
+  "defects": [],
+  "hard_negative": true,
+  "expected": {
+   "decision": "APPROVED",
+   "doc_type": "invoice",
+   "rule_ids": [],
+   "autofills": [],
+   "corrections": [],
+   "vendor_request": [],
+   "children": [],
+   "payable": null
+  },
+  "fields": {
+   "document_type": "invoice",
+   "vendor_name": "Aravalli HVAC Enterprises",
+   "vendor_tax_id": "32AZFCT8909K1ZL",
+   "invoice_number": "AHE/26-27/1504",
+   "invoice_date": "2026-12-20",
+   "due_date": null,
+   "payment_terms": "2/10 Net 30",
+   "po_number": "PO-80083",
+   "currency": "INR",
+   "billing_period": null,
+   "line_items": [
+    {
+     "item_code": "AHE-GASR",
+     "description": "Refrigerant top-up R32 (per kg)",
+     "quantity": 12.0,
+     "unit_price": 1005,
+     "amount": 12060.0
+    },
+    {
+     "item_code": "AHE-AMCH",
+     "description": "HVAC preventive maintenance - monthly",
+     "quantity": 2.0,
+     "unit_price": 46724,
+     "amount": 93448.0
+    },
+    {
+     "item_code": "AHE-FLTR",
+     "description": "AHU filter replacement (per unit)",
+     "quantity": 12.0,
+     "unit_price": 2400,
+     "amount": 28800.0
+    }
+   ],
+   "extra_charges": [],
+   "subtotal": 134308.0,
+   "tax_rate": 18.0,
+   "tax_amount": 24175.44,
+   "total": 158483.44,
+   "amount_in_words": null,
+   "prices_include_tax": false,
+   "bank": {
+    "account_holder": "Aravalli HVAC Enterprises",
+    "account_number": "6744825897005",
+    "ifsc": "IDFB0620281",
+    "swift": "SBININBB",
+    "bank_name": "IDFC First Bank"
+   }
+  },
+  "truth": {
+   "subtotal": 134308.0,
+   "tax_amount": 24175.44,
+   "total": 158483.44,
+   "vendor_id": "V14",
+   "po_id": "PO-80083",
+   "invoice_number": "AHE/26-27/1504"
+  },
+  "preconditions": [],
+  "damage": {},
+  "note": "",
+  "extra": {},
+  "original": null
+ },
+ "ok": true,
+ "decision": "APPROVED",
+ "reason": "All checks passed: duplicates (D1), bank (D2), 3-way match (D3) and data quality (D4). Work completed automatically: D4.6. Signals noted (not blocking): D2.6 amount z-score 13.8 vs vendor history; master bank changed 13 days ago (verified by C-FC).",
+ "kind": "STRAIGHT_THROUGH",
+ "rules": [
+  {
+   "rule_id": "D2.6",
+   "defence": "D2",
+   "name": "Behaviour",
+   "passed": false,
+   "severity": "signal",
+   "message": "amount z-score 13.8 vs vendor history; master bank changed 13 days ago (verified by C-FC).",
+   "evidence": {
+    "z_score": 13.82,
+    "history": 9,
+    "signals": [
+     "amount z-score 13.8 vs vendor history",
+     "master bank changed 13 days ago (verified by C-FC)"
+    ],
+    "verified_change": true
+   },
+   "weight": 0.15,
+   "na": false
+  }
+ ],
+ "ext": {
+  "document_type": "invoice",
+  "vendor_name": "Aravalli HVAC Enterprises",
+  "vendor_tax_id": "32AZFCT8909K1ZL",
+  "vendor_address": "20, Mancheswar Industrial Estate, Kochi 265561, Kerala",
+  "invoice_number": "AHE/26-27/1504",
+  "invoice_date": "2026-12-20",
+  "due_date": "2027-01-19",
+  "payment_terms": "2/10 Net 30",
+  "po_number": "PO-80083",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "AHE-GASR",
+    "description": "Refrigerant top-up R32 (per kg)",
+    "quantity": 12.0,
+    "unit_price": 1005.0,
+    "amount": 12060.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "AHE-AMCH",
+    "description": "HVAC preventive maintenance - monthly",
+    "quantity": 2.0,
+    "unit_price": 46724.0,
+    "amount": 93448.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "AHE-FLTR",
+    "description": "AHU filter replacement (per unit)",
+    "quantity": 12.0,
+    "unit_price": 2400.0,
+    "amount": 28800.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 134308.0,
+  "tax_rate": 18.0,
+  "tax_amount": 24175.44,
+  "tax_breakdown": [
+   {
+    "rate": 18.0,
+    "taxable": 134308.0,
+    "tax": 24175.44
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 158483.44,
+  "amount_in_words": null,
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Aravalli HVAC Enterprises",
+   "account_number": "6744825897005",
+   "ifsc": "IDFB0620281",
+   "swift": "SBININBB",
+   "bank_name": "IDFC First Bank"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "ext_read": {
+  "document_type": "invoice",
+  "vendor_name": "Aravalli HVAC Enterprises",
+  "vendor_tax_id": "32AZFCT8909K1ZL",
+  "vendor_address": "20, Mancheswar Industrial Estate, Kochi 265561, Kerala",
+  "invoice_number": "AHE/26-27/1504",
+  "invoice_date": "2026-12-20",
+  "due_date": null,
+  "payment_terms": "2/10 Net 30",
+  "po_number": "PO-80083",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "AHE-GASR",
+    "description": "Refrigerant top-up R32 (per kg)",
+    "quantity": 12.0,
+    "unit_price": 1005.0,
+    "amount": 12060.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "AHE-AMCH",
+    "description": "HVAC preventive maintenance - monthly",
+    "quantity": 2.0,
+    "unit_price": 46724.0,
+    "amount": 93448.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "AHE-FLTR",
+    "description": "AHU filter replacement (per unit)",
+    "quantity": 12.0,
+    "unit_price": 2400.0,
+    "amount": 28800.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 134308.0,
+  "tax_rate": 18.0,
+  "tax_amount": 24175.44,
+  "tax_breakdown": [
+   {
+    "rate": 18.0,
+    "taxable": 134308.0,
+    "tax": 24175.44
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 158483.44,
+  "amount_in_words": null,
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Aravalli HVAC Enterprises",
+   "account_number": "6744825897005",
+   "ifsc": "IDFB0620281",
+   "swift": "SBININBB",
+   "bank_name": "IDFC First Bank"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "fills": [
+  {
+   "field": "due_date",
+   "value": "2027-01-19",
+   "source": "terms",
+   "how": "invoice date + '2/10 Net 30'"
+  }
+ ],
+ "corrections": [],
+ "missing": [],
+ "timings": {
+  "intake": 0.8,
+  "read": 19.7,
+  "extract": 19131.8,
+  "verify": 9.8,
+  "match": 11.4,
+  "D0": 2.0,
+  "D1": 13.7,
+  "D2": 5.2,
+  "D3": 2.1,
+  "D4": 2.5,
+  "decide": 1.4,
+  "resolve": 26.5,
+  "total": 19306.1,
+  "complete": 19306.1
+ },
+ "cost_usd": 0.00039490000000000006,
+ "cached": false,
+ "readers": {
+  "text": {
+   "ok": true,
+   "model": "gemini:gemini-3.1-flash-lite",
+   "ms": 1748,
+   "cached": false,
+   "error": null,
+   "tried": [
+    {
+     "model": "groq:openai/gpt-oss-120b",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: groq:openai/gpt-oss-120b rate-limited until 02:24"
+    },
+    {
+     "model": "gemini:gemini-3.5-flash-lite",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: gemini:gemini-3.5-flash-lite rate-limited until 04:42"
+    },
+    {
+     "model": "gemini:gemini-3.1-flash-lite",
+     "ok": true,
+     "ms": 1748,
+     "cached": false,
+     "error": null
+    }
+   ],
+   "engine": null
+  }
+ },
+ "quality": {
+  "kind": "text"
+ },
+ "vendor_id": "V14",
+ "po_id": "PO-80083",
+ "po_source": "invoice",
+ "internal_ref": null,
+ "payable": 158483.44,
+ "children": null,
+ "audit": [
+  {
+   "event": "intake",
+   "data": "{\"filename\": \"t3-039-d2neg-verified-bank-change.pdf\", \"sha256\": \"32cc50cbfd9ab0b1d338370d7995646028c07aa9428f1e78b532097025dd6dea\", \"sender\": \"accounts@aravallihvacenterprise.com\", \"bytes\": 2988}"
+  },
+  {
+   "event": "decision",
+   "data": "{\"decision\": \"APPROVED\", \"reason\": \"All checks passed: duplicates (D1), bank (D2), 3-way match (D3) and data quality (D4). Work completed automatically: D4.6. Signals noted (not blocking): D2.6 amount z-score 13.8 vs vendor history; master bank changed 13 days ago (verified by C-FC).\", \"failed\": [\"D2.6\"]}"
+  },
+  {
+   "event": "resolved",
+   "data": "{\"decision\": \"APPROVED\", \"payments\": [\"PAY-00001\"], \"notifications\": [], \"tasks\": []}"
+  }
+ ],
+ "notifications": [],
+ "tasks": [],
+ "wall_s": 19.31
+}

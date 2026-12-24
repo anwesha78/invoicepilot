@@ -1,0 +1,725 @@
+{
+ "case_id": "t3-112-5k-two-invoices-one-pdf",
+ "split": "test_v3",
+ "gt": {
+  "case_id": "t3-112-5k-two-invoices-one-pdf",
+  "split": "t3",
+  "scenario": "5k-two-invoices-one-pdf",
+  "template": "utility",
+  "template_seen": true,
+  "format": "two_in_one",
+  "file": "t3-112-5k-two-invoices-one-pdf.pdf",
+  "file_type": "pdf",
+  "currency": "USD",
+  "vendor_id": "VX3",
+  "sender_email": "accounts@copperhillanalyticsinc.com",
+  "defences": [],
+  "defects": [
+   "5k"
+  ],
+  "hard_negative": false,
+  "expected": {
+   "decision": "SPLIT",
+   "doc_type": "invoice",
+   "rule_ids": [
+    "D0.3"
+   ],
+   "autofills": [],
+   "corrections": [],
+   "vendor_request": [],
+   "children": [
+    {
+     "invoice_number": "CH-1274",
+     "decision": "APPROVED",
+     "vendor_id": "VX3",
+     "total": 13471.97
+    },
+    {
+     "invoice_number": "SH1303",
+     "decision": "APPROVED",
+     "vendor_id": "VX6",
+     "total": 95728.78
+    }
+   ],
+   "payable": null
+  },
+  "fields": {
+   "document_type": "invoice",
+   "vendor_name": "Copper Hill Analytics Inc.",
+   "vendor_tax_id": "19-9847093",
+   "invoice_number": "CH-1274",
+   "invoice_date": "2026-12-16",
+   "due_date": null,
+   "payment_terms": "Net 30",
+   "po_number": "PO-80218",
+   "currency": "USD",
+   "billing_period": "Nov 2026",
+   "line_items": [
+    {
+     "item_code": "CH-DSHM",
+     "description": "Analytics dashboard subscription - monthly",
+     "quantity": 2.0,
+     "unit_price": 4081.92,
+     "amount": 8163.84
+    },
+    {
+     "item_code": "CH-CONH",
+     "description": "Data consulting (per hour)",
+     "quantity": 20.0,
+     "unit_price": 214.07,
+     "amount": 4281.4
+    }
+   ],
+   "extra_charges": [],
+   "subtotal": 12445.24,
+   "tax_rate": 8.25,
+   "tax_amount": 1026.73,
+   "total": 13471.97,
+   "amount_in_words": null,
+   "prices_include_tax": false,
+   "bank": {
+    "account_holder": "Copper Hill Analytics Inc.",
+    "account_number": "292531804604",
+    "ifsc": null,
+    "swift": "CHASUS33XXX",
+    "bank_name": "JPMorgan Chase Bank"
+   }
+  },
+  "truth": {
+   "subtotal": 12445.24,
+   "tax_amount": 1026.73,
+   "total": 13471.97,
+   "vendor_id": "VX3",
+   "po_id": "PO-80218",
+   "invoice_number": "CH-1274"
+  },
+  "preconditions": [],
+  "damage": {},
+  "note": "",
+  "extra": {},
+  "original": null,
+  "children_fields": [
+   {
+    "document_type": "invoice",
+    "vendor_name": "Copper Hill Analytics Inc.",
+    "vendor_tax_id": "19-9847093",
+    "invoice_number": "CH-1274",
+    "invoice_date": "2026-12-16",
+    "due_date": null,
+    "payment_terms": "Net 30",
+    "po_number": "PO-80218",
+    "currency": "USD",
+    "billing_period": "Nov 2026",
+    "line_items": [
+     {
+      "item_code": "CH-DSHM",
+      "description": "Analytics dashboard subscription - monthly",
+      "quantity": 2.0,
+      "unit_price": 4081.92,
+      "amount": 8163.84
+     },
+     {
+      "item_code": "CH-CONH",
+      "description": "Data consulting (per hour)",
+      "quantity": 20.0,
+      "unit_price": 214.07,
+      "amount": 4281.4
+     }
+    ],
+    "extra_charges": [],
+    "subtotal": 12445.24,
+    "tax_rate": 8.25,
+    "tax_amount": 1026.73,
+    "total": 13471.97,
+    "amount_in_words": null,
+    "prices_include_tax": false,
+    "bank": {
+     "account_holder": "Copper Hill Analytics Inc.",
+     "account_number": "292531804604",
+     "ifsc": null,
+     "swift": "CHASUS33XXX",
+     "bank_name": "JPMorgan Chase Bank"
+    }
+   },
+   {
+    "document_type": "invoice",
+    "vendor_name": "Stone Harbor Analytics Inc.",
+    "vendor_tax_id": "70-9276316",
+    "invoice_number": "SH1303",
+    "invoice_date": "2026-12-18",
+    "due_date": null,
+    "payment_terms": "Net 30",
+    "po_number": "PO-80220",
+    "currency": "USD",
+    "billing_period": null,
+    "line_items": [
+     {
+      "item_code": "SH-CONH",
+      "description": "Data consulting (per hour)",
+      "quantity": 25.0,
+      "unit_price": 178.97,
+      "amount": 4474.25
+     },
+     {
+      "item_code": "SH-DSHM",
+      "description": "Analytics dashboard subscription - monthly",
+      "quantity": 20.0,
+      "unit_price": 4197.94,
+      "amount": 83958.8
+     }
+    ],
+    "extra_charges": [],
+    "subtotal": 88433.05,
+    "tax_rate": 8.25,
+    "tax_amount": 7295.73,
+    "total": 95728.78,
+    "amount_in_words": null,
+    "prices_include_tax": false,
+    "bank": {
+     "account_holder": "Stone Harbor Analytics Inc.",
+     "account_number": "882393652861",
+     "ifsc": null,
+     "swift": "CHASUS33XXX",
+     "bank_name": "JPMorgan Chase Bank"
+    }
+   }
+  ]
+ },
+ "ok": true,
+ "decision": "SPLIT",
+ "reason": "File contained 2 invoices; split and processed separately: CH-1274 -> HOLD; SH1303 -> REJECTED",
+ "kind": null,
+ "rules": [],
+ "ext": {},
+ "ext_read": null,
+ "fills": null,
+ "corrections": null,
+ "missing": null,
+ "timings": {
+  "intake": 0.8,
+  "read": 19.8,
+  "decide": 0,
+  "complete": 4262.4
+ },
+ "cost_usd": 0,
+ "cached": null,
+ "readers": null,
+ "quality": null,
+ "vendor_id": null,
+ "po_id": null,
+ "po_source": null,
+ "internal_ref": null,
+ "payable": null,
+ "children": [
+  {
+   "run_id": "E-t3-112-5k-two-invoices-one-pdf-1",
+   "decision": "HOLD",
+   "invoice_number": "CH-1274",
+   "vendor": "Copper Hill Analytics Inc.",
+   "total": null,
+   "reason": "Needs human review: D4.5 Total unreadable and cannot be rebuilt from lines + tax.; D4.6 Cannot fill from trusted data: invoice_date (missing). Vendor request sent.; D4.7 No PO printed and no unique match: candidates PO-80052 (0.03), PO-80120 (0.03), PO-80172 (0.03)."
+  },
+  {
+   "run_id": "E-t3-112-5k-two-invoices-one-pdf-2",
+   "decision": "REJECTED",
+   "invoice_number": "SH1303",
+   "vendor": "Copper Hill Analytics Inc.",
+   "total": null,
+   "reason": "Duplicate of CH-1274 (in review); duplicate score 0.95. D1.4 Same vendor, PO, line items and total as CH-1274 (renumbered duplicate)."
+  }
+ ],
+ "audit": [
+  {
+   "event": "intake",
+   "data": "{\"filename\": \"t3-112-5k-two-invoices-one-pdf.pdf\", \"sha256\": \"8d94850ceff0eb0111745a5b850598b442d9fd65d4f03c2527b3b176b7c3610b\", \"sender\": \"accounts@copperhillanalyticsinc.com\", \"bytes\": 4774}"
+  },
+  {
+   "event": "decision",
+   "data": "{\"decision\": \"HOLD\", \"reason\": \"Needs human review: D4.5 Total unreadable and cannot be rebuilt from lines + tax.; D4.6 Cannot fill from trusted data: invoice_date (missing). Vendor request sent.; D4.7 No PO printed and no unique match: candidates PO-80052 (0.03), PO-80120 (0.03), PO-80172 (0.03).\", \"failed\": [\"D4.5\", \"D4.6\", \"D4.7\"]}"
+  },
+  {
+   "event": "resolved",
+   "data": "{\"decision\": \"HOLD\", \"payments\": [], \"notifications\": [\"N-00001\"], \"tasks\": [\"T-00001\"]}"
+  },
+  {
+   "event": "decision",
+   "data": "{\"decision\": \"REJECTED\", \"reason\": \"Duplicate of CH-1274 (in review); duplicate score 0.95. D1.4 Same vendor, PO, line items and total as CH-1274 (renumbered duplicate).\", \"failed\": [\"D1.4\", \"D4.5\", \"D4.6\", \"D4.7\"]}"
+  },
+  {
+   "event": "resolved",
+   "data": "{\"decision\": \"REJECTED\", \"payments\": [], \"notifications\": [\"N-00002\", \"N-00003\"], \"tasks\": []}"
+  }
+ ],
+ "notifications": [
+  {
+   "kind": "vendor_request",
+   "to_role": "vendor",
+   "to_email": "meowyadav2+vendor.vx3@gmail.com",
+   "subject": "Information needed for your invoice CH-1274",
+   "status": "logged"
+  },
+  {
+   "kind": "duplicate_vendor_reply",
+   "to_role": "vendor",
+   "to_email": "meowyadav2+vendor.vx3@gmail.com",
+   "subject": "Invoice SH1303: already paid / already received",
+   "status": "logged"
+  },
+  {
+   "kind": "duplicate_ap_sidebyside",
+   "to_role": "ap",
+   "to_email": "meowyadav2+ap@gmail.com",
+   "subject": "[Duplicate blocked] SH1303 vs CH-1274",
+   "status": "logged"
+  }
+ ],
+ "tasks": [
+  {
+   "type": "scan_review",
+   "title": "Review CH-1274: Needs human review: D4.5 Total unreadable and cannot be rebuilt from lines + tax, D4.6 Cannot fill from trusted data: invoice date (missing). Vendor request sen",
+   "assignee_role": "ap"
+  }
+ ],
+ "child_results": [
+  {
+   "ext": {
+    "line_items": [],
+    "extra_charges": [],
+    "bank": {
+     "account_holder": "Copper Hill Analytics Inc.",
+     "account_number": "292531804604",
+     "ifsc": null,
+     "swift": "CHASUS33XXX",
+     "bank_name": "JPMorgan Chase Bank"
+    },
+    "document_type": "invoice",
+    "invoice_number": "CH-1274",
+    "vendor_tax_id": "19-9847093",
+    "vendor_name": "Copper Hill Analytics Inc.",
+    "currency": "USD"
+   },
+   "ext_read": {
+    "line_items": [],
+    "extra_charges": [],
+    "bank": {},
+    "document_type": "invoice"
+   },
+   "fills": [
+    {
+     "field": "invoice_number",
+     "value": "CH-1274",
+     "source": "invoice_label",
+     "how": "printed next to an invoice-number label; reader returned null"
+    },
+    {
+     "field": "vendor_tax_id",
+     "value": "19-9847093",
+     "source": "vendor_master",
+     "how": "vendor master record"
+    },
+    {
+     "field": "vendor_name",
+     "value": "Copper Hill Analytics Inc.",
+     "source": "vendor_master",
+     "how": "identified by sender_domain"
+    },
+    {
+     "field": "bank.account_number",
+     "value": "292531804604",
+     "source": "vendor_master",
+     "how": "no bank details printed; verified master account"
+    },
+    {
+     "field": "currency",
+     "value": "USD",
+     "source": "vendor_master",
+     "how": "PO / vendor currency"
+    }
+   ],
+   "corrections": [],
+   "missing": [
+    {
+     "field": "invoice_date",
+     "why": "missing"
+    }
+   ],
+   "internal_ref": null,
+   "readers": {
+    "text": {
+     "ok": false,
+     "model": "groq:qwen/qwen3.8-27b",
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: groq:qwen/qwen3.8-27b rate-limited until 03:05",
+     "tried": [
+      {
+       "model": "groq:openai/gpt-oss-120b",
+       "ok": false,
+       "ms": 0,
+       "cached": false,
+       "error": "QuotaSkip: groq:openai/gpt-oss-120b rate-limited until 03:05"
+      },
+      {
+       "model": "gemini:gemini-3.5-flash-lite",
+       "ok": false,
+       "ms": 0,
+       "cached": false,
+       "error": "QuotaSkip: gemini:gemini-3.5-flash-lite rate-limited until 04:42"
+      },
+      {
+       "model": "gemini:gemini-3.1-flash-lite",
+       "ok": false,
+       "ms": 0,
+       "cached": false,
+       "error": "QuotaSkip: gemini:gemini-3.1-flash-lite rate-limited until 05:02"
+      },
+      {
+       "model": "groq:openai/gpt-oss-20b",
+       "ok": false,
+       "ms": 209,
+       "cached": false,
+       "error": "Quota: InstructorRetryException: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01m7w6s23tewj8sd47hezgkp3v` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 3826, Requested 4300. Please try again in 945ms. Need more tokens? Upgrade to Dev Tier tod"
+      },
+      {
+       "model": "groq:qwen/qwen3.8-27b",
+       "ok": false,
+       "ms": 0,
+       "cached": false,
+       "error": "QuotaSkip: groq:qwen/qwen3.8-27b rate-limited until 03:05"
+      }
+     ],
+     "engine": null
+    }
+   },
+   "quality": {
+    "kind": "text"
+   },
+   "agreement": {},
+   "decision": "HOLD",
+   "d1": {
+    "score": 0.0,
+    "level": "none",
+    "original": null
+   },
+   "d2": {
+    "freeze": false,
+    "risk": 0
+   },
+   "d3": {
+    "lines": [],
+    "payable_net": 0.0,
+    "payable_tax": 0.0,
+    "held_net": 0.0,
+    "held_tax": 0.0,
+    "watches": [],
+    "partial": false,
+    "applicable": false
+   },
+   "po_finder": {
+    "candidates": [
+     {
+      "po_id": "PO-80052",
+      "score": 0.03,
+      "items": 0.0,
+      "amount": 0.0,
+      "date": 0.3,
+      "balance_ok": false,
+      "remaining": 8163.84,
+      "exact": false,
+      "fit": null
+     },
+     {
+      "po_id": "PO-80120",
+      "score": 0.03,
+      "items": 0.0,
+      "amount": 0.0,
+      "date": 0.3,
+      "balance_ok": false,
+      "remaining": 82066.54,
+      "exact": false,
+      "fit": null
+     },
+     {
+      "po_id": "PO-80172",
+      "score": 0.03,
+      "items": 0.0,
+      "amount": 0.0,
+      "date": 0.3,
+      "balance_ok": false,
+      "remaining": 22978.44,
+      "exact": false,
+      "fit": null
+     },
+     {
+      "po_id": "PO-80189",
+      "score": 0.03,
+      "items": 0.0,
+      "amount": 0.0,
+      "date": 0.3,
+      "balance_ok": false,
+      "remaining": 46170.95,
+      "exact": false,
+      "fit": null
+     },
+     {
+      "po_id": "PO-80202",
+      "score": 0.03,
+      "items": 0.0,
+      "amount": 0.0,
+      "date": 0.3,
+      "balance_ok": false,
+      "remaining": 43388.04,
+      "exact": false,
+      "fit": null
+     }
+    ],
+    "chosen": null,
+    "unique": false,
+    "gap": 0.0
+   },
+   "po_source": "none",
+   "vendor_match": {
+    "tax_id": null,
+    "tax_match": null,
+    "name": null,
+    "name_match": "T01",
+    "name_score": 0.0,
+    "runner_up": 0.0,
+    "method": "sender_domain"
+   },
+   "fingerprint": "32499d3f39d49319dc41d3f9",
+   "page_count": 1,
+   "blank_pages": 0,
+   "run_id": "E-t3-112-5k-two-invoices-one-pdf-1"
+  },
+  {
+   "ext": {
+    "line_items": [],
+    "extra_charges": [],
+    "bank": {
+     "account_holder": "Copper Hill Analytics Inc.",
+     "account_number": "292531804604",
+     "ifsc": null,
+     "swift": "CHASUS33XXX",
+     "bank_name": "JPMorgan Chase Bank"
+    },
+    "document_type": "invoice",
+    "invoice_number": "SH1303",
+    "vendor_tax_id": "19-9847093",
+    "vendor_name": "Copper Hill Analytics Inc.",
+    "currency": "USD"
+   },
+   "ext_read": {
+    "line_items": [],
+    "extra_charges": [],
+    "bank": {},
+    "document_type": "invoice"
+   },
+   "fills": [
+    {
+     "field": "invoice_number",
+     "value": "SH1303",
+     "source": "invoice_label",
+     "how": "printed next to an invoice-number label; reader returned null"
+    },
+    {
+     "field": "vendor_tax_id",
+     "value": "19-9847093",
+     "source": "vendor_master",
+     "how": "vendor master record"
+    },
+    {
+     "field": "vendor_name",
+     "value": "Copper Hill Analytics Inc.",
+     "source": "vendor_master",
+     "how": "identified by sender_domain"
+    },
+    {
+     "field": "bank.account_number",
+     "value": "292531804604",
+     "source": "vendor_master",
+     "how": "no bank details printed; verified master account"
+    },
+    {
+     "field": "currency",
+     "value": "USD",
+     "source": "vendor_master",
+     "how": "PO / vendor currency"
+    }
+   ],
+   "corrections": [],
+   "missing": [
+    {
+     "field": "invoice_date",
+     "why": "missing"
+    }
+   ],
+   "internal_ref": null,
+   "readers": {
+    "text": {
+     "ok": false,
+     "model": "groq:qwen/qwen3.8-27b",
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: groq:qwen/qwen3.8-27b rate-limited until 03:05",
+     "tried": [
+      {
+       "model": "groq:openai/gpt-oss-120b",
+       "ok": false,
+       "ms": 0,
+       "cached": false,
+       "error": "QuotaSkip: groq:openai/gpt-oss-120b rate-limited until 03:05"
+      },
+      {
+       "model": "gemini:gemini-3.5-flash-lite",
+       "ok": false,
+       "ms": 0,
+       "cached": false,
+       "error": "QuotaSkip: gemini:gemini-3.5-flash-lite rate-limited until 04:42"
+      },
+      {
+       "model": "gemini:gemini-3.1-flash-lite",
+       "ok": false,
+       "ms": 0,
+       "cached": false,
+       "error": "QuotaSkip: gemini:gemini-3.1-flash-lite rate-limited until 05:02"
+      },
+      {
+       "model": "groq:openai/gpt-oss-20b",
+       "ok": false,
+       "ms": 0,
+       "cached": false,
+       "error": "QuotaSkip: groq:openai/gpt-oss-20b rate-limited until 03:05"
+      },
+      {
+       "model": "groq:qwen/qwen3.8-27b",
+       "ok": false,
+       "ms": 0,
+       "cached": false,
+       "error": "QuotaSkip: groq:qwen/qwen3.8-27b rate-limited until 03:05"
+      }
+     ],
+     "engine": null
+    }
+   },
+   "quality": {
+    "kind": "text"
+   },
+   "agreement": {},
+   "decision": "REJECTED",
+   "d1": {
+    "score": 0.95,
+    "level": "certain",
+    "original": {
+     "run_id": "E-t3-112-5k-two-invoices-one-pdf-1",
+     "vendor_id": "VX3",
+     "invoice_no": "CH-1274",
+     "invoice_date": null,
+     "po_id": null,
+     "amount": null,
+     "sha256": "8d94850ceff0eb0111745a5b850598b442d9fd65d4f03c2527b3b176b7c3610b#1",
+     "phash": "8f2f707150667279",
+     "fingerprint": "32499d3f39d49319dc41d3f9",
+     "billing_period": null,
+     "decision": "HOLD",
+     "currency": "USD",
+     "origin": "run",
+     "payment_ref": null,
+     "paid_date": null,
+     "pay_status": "in review"
+    }
+   },
+   "d2": {
+    "freeze": false,
+    "risk": 0
+   },
+   "d3": {
+    "lines": [],
+    "payable_net": 0.0,
+    "payable_tax": 0.0,
+    "held_net": 0.0,
+    "held_tax": 0.0,
+    "watches": [],
+    "partial": false,
+    "applicable": false
+   },
+   "po_finder": {
+    "candidates": [
+     {
+      "po_id": "PO-80052",
+      "score": 0.03,
+      "items": 0.0,
+      "amount": 0.0,
+      "date": 0.3,
+      "balance_ok": false,
+      "remaining": 8163.84,
+      "exact": false,
+      "fit": null
+     },
+     {
+      "po_id": "PO-80120",
+      "score": 0.03,
+      "items": 0.0,
+      "amount": 0.0,
+      "date": 0.3,
+      "balance_ok": false,
+      "remaining": 82066.54,
+      "exact": false,
+      "fit": null
+     },
+     {
+      "po_id": "PO-80172",
+      "score": 0.03,
+      "items": 0.0,
+      "amount": 0.0,
+      "date": 0.3,
+      "balance_ok": false,
+      "remaining": 22978.44,
+      "exact": false,
+      "fit": null
+     },
+     {
+      "po_id": "PO-80189",
+      "score": 0.03,
+      "items": 0.0,
+      "amount": 0.0,
+      "date": 0.3,
+      "balance_ok": false,
+      "remaining": 46170.95,
+      "exact": false,
+      "fit": null
+     },
+     {
+      "po_id": "PO-80202",
+      "score": 0.03,
+      "items": 0.0,
+      "amount": 0.0,
+      "date": 0.3,
+      "balance_ok": false,
+      "remaining": 43388.04,
+      "exact": false,
+      "fit": null
+     }
+    ],
+    "chosen": null,
+    "unique": false,
+    "gap": 0.0
+   },
+   "po_source": "none",
+   "vendor_match": {
+    "tax_id": null,
+    "tax_match": null,
+    "name": null,
+    "name_match": "T01",
+    "name_score": 0.0,
+    "runner_up": 0.0,
+    "method": "sender_domain"
+   },
+   "fingerprint": "32499d3f39d49319dc41d3f9",
+   "page_count": 1,
+   "blank_pages": 0,
+   "run_id": "E-t3-112-5k-two-invoices-one-pdf-2"
+  }
+ ],
+ "wall_s": 4.27
+}

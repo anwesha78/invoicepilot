@@ -1,0 +1,795 @@
+{
+ "case_id": "t3-113-5k-two-invoices-one-pdf",
+ "split": "test_v3",
+ "gt": {
+  "case_id": "t3-113-5k-two-invoices-one-pdf",
+  "split": "t3",
+  "scenario": "5k-two-invoices-one-pdf",
+  "template": "minimal",
+  "template_seen": true,
+  "format": "two_in_one",
+  "file": "t3-113-5k-two-invoices-one-pdf.pdf",
+  "file_type": "pdf",
+  "currency": "INR",
+  "vendor_id": "V07",
+  "sender_email": "accounts@gangaelectricalsllp.com",
+  "defences": [],
+  "defects": [
+   "5k"
+  ],
+  "hard_negative": false,
+  "expected": {
+   "decision": "SPLIT",
+   "doc_type": "invoice",
+   "rule_ids": [
+    "D0.3"
+   ],
+   "autofills": [],
+   "corrections": [],
+   "vendor_request": [],
+   "children": [
+    {
+     "invoice_number": "GEL1118",
+     "decision": "APPROVED",
+     "vendor_id": "V07",
+     "total": 67094.8
+    },
+    {
+     "invoice_number": "RBD1747",
+     "decision": "PARTIAL",
+     "vendor_id": "VF2",
+     "total": 50460.0
+    }
+   ],
+   "payable": null
+  },
+  "fields": {
+   "document_type": "invoice",
+   "vendor_name": "Ganga Electricals LLP",
+   "vendor_tax_id": "27GVBCH1198D1ZE",
+   "invoice_number": "GEL1118",
+   "invoice_date": "2026-12-18",
+   "due_date": null,
+   "payment_terms": "2/10 Net 30",
+   "po_number": "PO-80221",
+   "currency": "INR",
+   "billing_period": null,
+   "line_items": [
+    {
+     "item_code": "GEL-MCB32",
+     "description": "MCB 32A 3-pole C-curve",
+     "quantity": 20.0,
+     "unit_price": 2215,
+     "amount": 44300.0
+    },
+    {
+     "item_code": "GEL-CBL4",
+     "description": "Armoured cable 4 sq mm 4-core (per m)",
+     "quantity": 40.0,
+     "unit_price": 314,
+     "amount": 12560.0
+    }
+   ],
+   "extra_charges": [],
+   "subtotal": 56860.0,
+   "tax_rate": 18.0,
+   "tax_amount": 10234.8,
+   "total": 67094.8,
+   "amount_in_words": null,
+   "prices_include_tax": false,
+   "bank": {
+    "account_holder": "Ganga Electricals LLP",
+    "account_number": "9904988660448",
+    "ifsc": "YESB0993236",
+    "swift": "YESBINBB",
+    "bank_name": "Yes Bank"
+   }
+  },
+  "truth": {
+   "subtotal": 56860.0,
+   "tax_amount": 10234.8,
+   "total": 67094.8,
+   "vendor_id": "V07",
+   "po_id": "PO-80221",
+   "invoice_number": "GEL1118"
+  },
+  "preconditions": [],
+  "damage": {},
+  "note": "",
+  "extra": {},
+  "original": null,
+  "children_fields": [
+   {
+    "document_type": "invoice",
+    "vendor_name": "Ganga Electricals LLP",
+    "vendor_tax_id": "27GVBCH1198D1ZE",
+    "invoice_number": "GEL1118",
+    "invoice_date": "2026-12-18",
+    "due_date": null,
+    "payment_terms": "2/10 Net 30",
+    "po_number": "PO-80221",
+    "currency": "INR",
+    "billing_period": null,
+    "line_items": [
+     {
+      "item_code": "GEL-MCB32",
+      "description": "MCB 32A 3-pole C-curve",
+      "quantity": 20.0,
+      "unit_price": 2215,
+      "amount": 44300.0
+     },
+     {
+      "item_code": "GEL-CBL4",
+      "description": "Armoured cable 4 sq mm 4-core (per m)",
+      "quantity": 40.0,
+      "unit_price": 314,
+      "amount": 12560.0
+     }
+    ],
+    "extra_charges": [],
+    "subtotal": 56860.0,
+    "tax_rate": 18.0,
+    "tax_amount": 10234.8,
+    "total": 67094.8,
+    "amount_in_words": null,
+    "prices_include_tax": false,
+    "bank": {
+     "account_holder": "Ganga Electricals LLP",
+     "account_number": "9904988660448",
+     "ifsc": "YESB0993236",
+     "swift": "YESBINBB",
+     "bank_name": "Yes Bank"
+    }
+   },
+   {
+    "document_type": "invoice",
+    "vendor_name": "Rohit Bhandari Design Studio",
+    "vendor_tax_id": "27RKSCR7743E1ZT",
+    "invoice_number": "RBD1747",
+    "invoice_date": "2026-12-16",
+    "due_date": null,
+    "payment_terms": "Net 45",
+    "po_number": "PO-80222",
+    "currency": "INR",
+    "billing_period": null,
+    "line_items": [
+     {
+      "item_code": "RBD-BKUP",
+      "description": "Managed backup per TB-month",
+      "quantity": 5.0,
+      "unit_price": 2242,
+      "amount": 11210.0
+     },
+     {
+      "item_code": "RBD-LAPR",
+      "description": "Laptop refurbishment service",
+      "quantity": 10.0,
+      "unit_price": 3925,
+      "amount": 39250.0
+     }
+    ],
+    "extra_charges": [],
+    "subtotal": 50460.0,
+    "tax_rate": 0.0,
+    "tax_amount": 0.0,
+    "total": 50460.0,
+    "amount_in_words": null,
+    "prices_include_tax": false,
+    "bank": {
+     "account_holder": "Rohit Bhandari Design Studio",
+     "account_number": "58310213319533",
+     "ifsc": "HDFC0622423",
+     "swift": "HDFCINBB",
+     "bank_name": "HDFC Bank"
+    }
+   }
+  ]
+ },
+ "ok": true,
+ "decision": "SPLIT",
+ "reason": "File contained 2 invoices; split and processed separately: GEL1118 -> APPROVED; RBD1747 -> PARTIAL",
+ "kind": null,
+ "rules": [],
+ "ext": {},
+ "ext_read": null,
+ "fills": null,
+ "corrections": null,
+ "missing": null,
+ "timings": {
+  "intake": 0.8,
+  "read": 280.3,
+  "decide": 0,
+  "complete": 6061.5
+ },
+ "cost_usd": 0,
+ "cached": null,
+ "readers": null,
+ "quality": null,
+ "vendor_id": null,
+ "po_id": null,
+ "po_source": null,
+ "internal_ref": null,
+ "payable": null,
+ "children": [
+  {
+   "run_id": "E-t3-113-5k-two-invoices-one-pdf-1",
+   "decision": "APPROVED",
+   "invoice_number": "GEL1118",
+   "vendor": "GANGA ELECTRICALS LLP",
+   "total": 67094.8,
+   "reason": "All checks passed: duplicates (D1), bank (D2), 3-way match (D3) and data quality (D4). Work completed automatically: D4.6."
+  },
+  {
+   "run_id": "E-t3-113-5k-two-invoices-one-pdf-2",
+   "decision": "PARTIAL",
+   "invoice_number": "RBD1747",
+   "vendor": "Rohit Bhandari Design Studio",
+   "total": 50460.0,
+   "reason": "Pay INR 45,976.00 for received, correctly priced lines; hold INR 4,484.00: D3.2 Line 1 (RBD-BKUP): billed 5 but only 3 received and not yet billed (GRN 3, billed before 0)."
+  }
+ ],
+ "audit": [
+  {
+   "event": "intake",
+   "data": "{\"filename\": \"t3-113-5k-two-invoices-one-pdf.pdf\", \"sha256\": \"887cf1a54bf27f9170159ff8cce5c2c4d048a051a9e9322680a4d9a54b468610\", \"sender\": \"accounts@gangaelectricalsllp.com\", \"bytes\": 4686}"
+  },
+  {
+   "event": "decision",
+   "data": "{\"decision\": \"APPROVED\", \"reason\": \"All checks passed: duplicates (D1), bank (D2), 3-way match (D3) and data quality (D4). Work completed automatically: D4.6.\", \"failed\": []}"
+  },
+  {
+   "event": "resolved",
+   "data": "{\"decision\": \"APPROVED\", \"payments\": [\"PAY-00001\"], \"notifications\": [], \"tasks\": []}"
+  },
+  {
+   "event": "decision",
+   "data": "{\"decision\": \"PARTIAL\", \"reason\": \"Pay INR 45,976.00 for received, correctly priced lines; hold INR 4,484.00: D3.2 Line 1 (RBD-BKUP): billed 5 but only 3 received and not yet billed (GRN 3, billed before 0).\", \"failed\": [\"D2.4\", \"D3.2\"]}"
+  },
+  {
+   "event": "resolved",
+   "data": "{\"decision\": \"PARTIAL\", \"payments\": [\"PAY-00002\"], \"notifications\": [\"N-00001\", \"N-00002\"], \"tasks\": []}"
+  }
+ ],
+ "notifications": [
+  {
+   "kind": "warehouse_check",
+   "to_role": "warehouse",
+   "to_email": "meowyadav2+warehouse@gmail.com",
+   "subject": "GRN check: PO PO-80222 / invoice RBD1747",
+   "status": "logged"
+  },
+  {
+   "kind": "po_owner_note",
+   "to_role": "po_owner",
+   "to_email": "meowyadav2+po.farhan@gmail.com",
+   "subject": "PO PO-80222 is 91% consumed",
+   "status": "logged"
+  }
+ ],
+ "tasks": [],
+ "child_results": [
+  {
+   "ext": {
+    "document_type": "invoice",
+    "vendor_name": "GANGA ELECTRICALS LLP",
+    "vendor_tax_id": "27GVBCH1198D1ZE",
+    "vendor_address": "226, Sector 63, Thane 246453, Maharashtra",
+    "invoice_number": "GEL1118",
+    "invoice_date": "2026-12-18",
+    "due_date": "2027-01-17",
+    "payment_terms": "2/10 Net 30",
+    "po_number": "PO-80221",
+    "currency": "INR",
+    "billing_period": null,
+    "line_items": [
+     {
+      "item_code": "GEL-MCB32",
+      "description": "MCB 32A 3-pole C-curve",
+      "quantity": 20.0,
+      "unit_price": 2215.0,
+      "amount": 44300.0,
+      "quantity_printed": true
+     },
+     {
+      "item_code": "GEL-CBL4",
+      "description": "Armoured cable 4 sq mm 4-core (per m)",
+      "quantity": 40.0,
+      "unit_price": 314.0,
+      "amount": 12560.0,
+      "quantity_printed": true
+     }
+    ],
+    "extra_charges": [],
+    "subtotal": 56860.0,
+    "tax_rate": 18.0,
+    "tax_amount": 10234.8,
+    "tax_breakdown": [
+     {
+      "rate": 18.0,
+      "taxable": 56860.0,
+      "tax": 10234.8
+     }
+    ],
+    "prices_include_tax": false,
+    "discount": null,
+    "total": 67094.8,
+    "amount_in_words": null,
+    "original_invoice_ref": null,
+    "irn": null,
+    "bank": {
+     "account_holder": "Ganga Electricals LLP",
+     "account_number": "9904988660448",
+     "ifsc": "YESB0993236",
+     "swift": "YESBINBB",
+     "bank_name": "Yes Bank"
+    },
+    "confidence": {
+     "vendor_name": 0.99,
+     "invoice_number": 0.99,
+     "invoice_date": 0.99,
+     "po_number": 0.99,
+     "line_items": 0.99,
+     "total": 0.99,
+     "bank": 0.99
+    }
+   },
+   "ext_read": {
+    "document_type": "invoice",
+    "vendor_name": "GANGA ELECTRICALS LLP",
+    "vendor_tax_id": "27GVBCH1198D1ZE",
+    "vendor_address": "226, Sector 63, Thane 246453, Maharashtra",
+    "invoice_number": "GEL1118",
+    "invoice_date": "2026-12-18",
+    "due_date": null,
+    "payment_terms": "2/10 Net 30",
+    "po_number": "PO-80221",
+    "currency": "INR",
+    "billing_period": null,
+    "line_items": [
+     {
+      "item_code": "GEL-MCB32",
+      "description": "MCB 32A 3-pole C-curve",
+      "quantity": 20.0,
+      "unit_price": 2215.0,
+      "amount": 44300.0,
+      "quantity_printed": true
+     },
+     {
+      "item_code": "GEL-CBL4",
+      "description": "Armoured cable 4 sq mm 4-core (per m)",
+      "quantity": 40.0,
+      "unit_price": 314.0,
+      "amount": 12560.0,
+      "quantity_printed": true
+     }
+    ],
+    "extra_charges": [],
+    "subtotal": 56860.0,
+    "tax_rate": 18.0,
+    "tax_amount": 10234.8,
+    "tax_breakdown": [
+     {
+      "rate": 18.0,
+      "taxable": 56860.0,
+      "tax": 10234.8
+     }
+    ],
+    "prices_include_tax": false,
+    "discount": null,
+    "total": 67094.8,
+    "amount_in_words": null,
+    "original_invoice_ref": null,
+    "irn": null,
+    "bank": {
+     "account_holder": "Ganga Electricals LLP",
+     "account_number": "9904988660448",
+     "ifsc": "YESB0993236",
+     "swift": "YESBINBB",
+     "bank_name": "Yes Bank"
+    },
+    "confidence": {
+     "vendor_name": 0.99,
+     "invoice_number": 0.99,
+     "invoice_date": 0.99,
+     "po_number": 0.99,
+     "line_items": 0.99,
+     "total": 0.99,
+     "bank": 0.99
+    }
+   },
+   "fills": [
+    {
+     "field": "due_date",
+     "value": "2027-01-17",
+     "source": "terms",
+     "how": "invoice date + '2/10 Net 30'"
+    }
+   ],
+   "corrections": [],
+   "missing": [],
+   "internal_ref": null,
+   "readers": {
+    "text": {
+     "ok": true,
+     "model": "groq:openai/gpt-oss-120b",
+     "ms": 2133,
+     "cached": false,
+     "error": null,
+     "tried": [
+      {
+       "model": "groq:openai/gpt-oss-120b",
+       "ok": true,
+       "ms": 2133,
+       "cached": false,
+       "error": null
+      }
+     ],
+     "engine": null
+    }
+   },
+   "quality": {
+    "kind": "text"
+   },
+   "agreement": {},
+   "decision": "APPROVED",
+   "d1": {
+    "score": 0.0,
+    "level": "none",
+    "original": null
+   },
+   "d2": {
+    "freeze": false,
+    "risk": 0
+   },
+   "d3": {
+    "lines": [
+     {
+      "inv_line": 1,
+      "po_line": 1,
+      "item_code": "GEL-MCB32",
+      "match": "item_code",
+      "match_score": 100.0,
+      "status": "ok",
+      "qty_billed": 20.0,
+      "qty_received": 20.0,
+      "billed_before": 0.0,
+      "payable_qty": 20.0,
+      "invoice_price": 2215.0,
+      "po_price": 2215.0,
+      "accepted_price": 2215.0,
+      "payable_net": 44300.0,
+      "held_net": 0.0,
+      "tax_rate": 18.0,
+      "amended": false,
+      "reason": ""
+     },
+     {
+      "inv_line": 2,
+      "po_line": 2,
+      "item_code": "GEL-CBL4",
+      "match": "item_code",
+      "match_score": 100.0,
+      "status": "ok",
+      "qty_billed": 40.0,
+      "qty_received": 40.0,
+      "billed_before": 0.0,
+      "payable_qty": 40.0,
+      "invoice_price": 314.0,
+      "po_price": 314.0,
+      "accepted_price": 314.0,
+      "payable_net": 12560.0,
+      "held_net": 0.0,
+      "tax_rate": 18.0,
+      "amended": false,
+      "reason": ""
+     }
+    ],
+    "payable_net": 56860.0,
+    "payable_tax": 10234.8,
+    "held_net": 0.0,
+    "held_tax": 0.0,
+    "watches": [],
+    "partial": false,
+    "applicable": true,
+    "po_id": "PO-80221",
+    "tolerance": {
+     "pct": 0.02,
+     "abs": 500.0
+    }
+   },
+   "po_finder": {},
+   "po_source": "invoice",
+   "vendor_match": {
+    "tax_id": "27GVBCH1198D1ZE",
+    "tax_match": "V07",
+    "name": "GANGA ELECTRICALS LLP",
+    "name_match": "V07",
+    "name_score": 100.0,
+    "runner_up": 78.6,
+    "method": "tax_id"
+   },
+   "fingerprint": "a321359be17399561ea022bb",
+   "page_count": 1,
+   "blank_pages": 0,
+   "run_id": "E-t3-113-5k-two-invoices-one-pdf-1"
+  },
+  {
+   "ext": {
+    "document_type": "invoice",
+    "vendor_name": "Rohit Bhandari Design Studio",
+    "vendor_tax_id": "27RKSCR7743E1ZT",
+    "vendor_address": "167, Sitapura Industrial Area, Thane 469339, Maharashtra",
+    "invoice_number": "RBD1747",
+    "invoice_date": "2026-12-16",
+    "due_date": "2027-01-30",
+    "payment_terms": "Net 45",
+    "po_number": "PO-80222",
+    "currency": "INR",
+    "billing_period": null,
+    "line_items": [
+     {
+      "item_code": null,
+      "description": "Managed backup per TB-month",
+      "quantity": 5.0,
+      "unit_price": 2242.0,
+      "amount": 11210.0,
+      "quantity_printed": true
+     },
+     {
+      "item_code": null,
+      "description": "Laptop refurbishment service",
+      "quantity": 10.0,
+      "unit_price": 3925.0,
+      "amount": 39250.0,
+      "quantity_printed": true
+     }
+    ],
+    "extra_charges": [],
+    "subtotal": 50460.0,
+    "tax_rate": null,
+    "tax_amount": 0.0,
+    "tax_breakdown": [
+     {
+      "rate": 0.0,
+      "taxable": 50460.0,
+      "tax": 0.0
+     }
+    ],
+    "prices_include_tax": false,
+    "discount": null,
+    "total": 50460.0,
+    "amount_in_words": null,
+    "original_invoice_ref": null,
+    "irn": null,
+    "bank": {
+     "account_holder": "Rohit Bhandari Design Studio",
+     "account_number": "58310213319533",
+     "ifsc": "HDFC0622423",
+     "swift": "HDFCINBB",
+     "bank_name": "HDFC Bank"
+    },
+    "confidence": {
+     "vendor_name": 1.0,
+     "invoice_number": 1.0,
+     "invoice_date": 1.0,
+     "po_number": 1.0,
+     "line_items": 1.0,
+     "total": 1.0,
+     "bank": 1.0
+    }
+   },
+   "ext_read": {
+    "document_type": "invoice",
+    "vendor_name": "Rohit Bhandari Design Studio",
+    "vendor_tax_id": "27RKSCR7743E1ZT",
+    "vendor_address": "167, Sitapura Industrial Area, Thane 469339, Maharashtra",
+    "invoice_number": "RBD1747",
+    "invoice_date": "2026-12-16",
+    "due_date": null,
+    "payment_terms": "Net 45",
+    "po_number": "PO-80222",
+    "currency": "INR",
+    "billing_period": null,
+    "line_items": [
+     {
+      "item_code": null,
+      "description": "Managed backup per TB-month",
+      "quantity": 5.0,
+      "unit_price": 2242.0,
+      "amount": 11210.0,
+      "quantity_printed": true
+     },
+     {
+      "item_code": null,
+      "description": "Laptop refurbishment service",
+      "quantity": 10.0,
+      "unit_price": 3925.0,
+      "amount": 39250.0,
+      "quantity_printed": true
+     }
+    ],
+    "extra_charges": [],
+    "subtotal": 50460.0,
+    "tax_rate": null,
+    "tax_amount": 0.0,
+    "tax_breakdown": [
+     {
+      "rate": 0.0,
+      "taxable": 50460.0,
+      "tax": 0.0
+     }
+    ],
+    "prices_include_tax": false,
+    "discount": null,
+    "total": 50460.0,
+    "amount_in_words": null,
+    "original_invoice_ref": null,
+    "irn": null,
+    "bank": {
+     "account_holder": "Rohit Bhandari Design Studio",
+     "account_number": "58310213319533",
+     "ifsc": "HDFC0622423",
+     "swift": "HDFCINBB",
+     "bank_name": "HDFC Bank"
+    },
+    "confidence": {
+     "vendor_name": 1.0,
+     "invoice_number": 1.0,
+     "invoice_date": 1.0,
+     "po_number": 1.0,
+     "line_items": 1.0,
+     "total": 1.0,
+     "bank": 1.0
+    }
+   },
+   "fills": [
+    {
+     "field": "due_date",
+     "value": "2027-01-30",
+     "source": "terms",
+     "how": "invoice date + 'Net 45'"
+    }
+   ],
+   "corrections": [],
+   "missing": [],
+   "internal_ref": null,
+   "readers": {
+    "text": {
+     "ok": true,
+     "model": "groq:openai/gpt-oss-20b",
+     "ms": 635,
+     "cached": false,
+     "error": null,
+     "tried": [
+      {
+       "model": "groq:openai/gpt-oss-120b",
+       "ok": false,
+       "ms": 126,
+       "cached": false,
+       "error": "Quota: InstructorRetryException: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m7w6s23tewj8sd47hezgkp3v` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 4571, Requested 4417. Please try again in 7.41s. Need more tokens? Upgrade to Dev Tier to"
+      },
+      {
+       "model": "gemini:gemini-3.5-flash-lite",
+       "ok": false,
+       "ms": 0,
+       "cached": false,
+       "error": "QuotaSkip: gemini:gemini-3.5-flash-lite rate-limited until 04:42"
+      },
+      {
+       "model": "gemini:gemini-3.1-flash-lite",
+       "ok": false,
+       "ms": 0,
+       "cached": false,
+       "error": "QuotaSkip: gemini:gemini-3.1-flash-lite rate-limited until 05:02"
+      },
+      {
+       "model": "groq:openai/gpt-oss-20b",
+       "ok": true,
+       "ms": 635,
+       "cached": false,
+       "error": null
+      }
+     ],
+     "engine": null
+    }
+   },
+   "quality": {
+    "kind": "text"
+   },
+   "agreement": {},
+   "decision": "PARTIAL",
+   "d1": {
+    "score": 0.0,
+    "level": "none",
+    "original": null
+   },
+   "d2": {
+    "freeze": false,
+    "risk": 0.3
+   },
+   "d3": {
+    "lines": [
+     {
+      "inv_line": 1,
+      "po_line": 1,
+      "item_code": "RBD-BKUP",
+      "match": "description_fuzzy",
+      "match_score": 100.0,
+      "status": "held",
+      "qty_billed": 5.0,
+      "qty_received": 3.0,
+      "billed_before": 0.0,
+      "payable_qty": 3.0,
+      "invoice_price": 2242.0,
+      "po_price": 2242.0,
+      "accepted_price": 2242.0,
+      "payable_net": 6726.0,
+      "held_net": 4484.0,
+      "tax_rate": 0.0,
+      "amended": false,
+      "reason": "billed 5, received-not-billed 3"
+     },
+     {
+      "inv_line": 2,
+      "po_line": 2,
+      "item_code": "RBD-LAPR",
+      "match": "description_fuzzy",
+      "match_score": 100.0,
+      "status": "ok",
+      "qty_billed": 10.0,
+      "qty_received": 10.0,
+      "billed_before": 0.0,
+      "payable_qty": 10.0,
+      "invoice_price": 3925.0,
+      "po_price": 3925.0,
+      "accepted_price": 3925.0,
+      "payable_net": 39250.0,
+      "held_net": 0.0,
+      "tax_rate": 0.0,
+      "amended": false,
+      "reason": ""
+     }
+    ],
+    "payable_net": 45976.0,
+    "payable_tax": 0.0,
+    "held_net": 4484.0,
+    "held_tax": 0.0,
+    "watches": [
+     {
+      "kind": "grn",
+      "po_line": 1,
+      "item_code": "RBD-BKUP",
+      "qty_needed": 2.0,
+      "held_net": 4484.0,
+      "reason": "awaiting GRN for 2 more",
+      "held_tax": 0.0,
+      "currency": "INR"
+     }
+    ],
+    "partial": true,
+    "applicable": true,
+    "po_id": "PO-80222",
+    "tolerance": {
+     "pct": 0.02,
+     "abs": 500.0
+    }
+   },
+   "po_finder": {},
+   "po_source": "invoice",
+   "vendor_match": {
+    "tax_id": "27RKSCR7743E1ZT",
+    "tax_match": "VF2",
+    "name": "Rohit Bhandari Design Studio",
+    "name_match": "VF2",
+    "name_score": 100.0,
+    "runner_up": 75.5,
+    "method": "tax_id"
+   },
+   "fingerprint": "f33d8f907063544c905b4b26",
+   "page_count": 1,
+   "blank_pages": 0,
+   "run_id": "E-t3-113-5k-two-invoices-one-pdf-2"
+  }
+ ],
+ "wall_s": 6.06
+}

@@ -1,0 +1,349 @@
+{
+ "case_id": "t3-027-d1neg-same-amount-other-vendor",
+ "split": "test_v3",
+ "gt": {
+  "case_id": "t3-027-d1neg-same-amount-other-vendor",
+  "split": "t3",
+  "scenario": "d1neg-same-amount-other-vendor",
+  "template": "handwritten",
+  "template_seen": true,
+  "format": "born_digital",
+  "file": "t3-027-d1neg-same-amount-other-vendor.pdf",
+  "file_type": "pdf",
+  "currency": "INR",
+  "vendor_id": "V12",
+  "sender_email": "accounts@sahyadripackaging.in",
+  "defences": [
+   "D1"
+  ],
+  "defects": [],
+  "hard_negative": true,
+  "expected": {
+   "decision": "APPROVED",
+   "doc_type": "invoice",
+   "rule_ids": [],
+   "autofills": [],
+   "corrections": [],
+   "vendor_request": [],
+   "children": [],
+   "payable": null
+  },
+  "fields": {
+   "document_type": "invoice",
+   "vendor_name": "Sahyadri Packaging Pvt Ltd",
+   "vendor_tax_id": "33SYZCH9586H1ZR",
+   "invoice_number": "SPP1617",
+   "invoice_date": "2026-12-16",
+   "due_date": null,
+   "payment_terms": "Net 30",
+   "po_number": "PO-80058",
+   "currency": "INR",
+   "billing_period": null,
+   "line_items": [
+    {
+     "item_code": "SPP-TP48",
+     "description": "BOPP tape 48 mm x 65 m",
+     "quantity": 500.0,
+     "unit_price": 82.43,
+     "amount": 41215.0
+    },
+    {
+     "item_code": "SPP-CB5P",
+     "description": "Corrugated box 5-ply 18x12x12 in",
+     "quantity": 250.0,
+     "unit_price": 52.99,
+     "amount": 13247.5
+    },
+    {
+     "item_code": "SPP-SW50",
+     "description": "Stretch wrap film 500 mm roll",
+     "quantity": 20.0,
+     "unit_price": 802,
+     "amount": 16040.0
+    }
+   ],
+   "extra_charges": [],
+   "subtotal": 70502.5,
+   "tax_rate": 18.0,
+   "tax_amount": 12690.45,
+   "total": 83192.95,
+   "amount_in_words": "Rupees Eighty-Three Thousand One Hundred Ninety-Two and Ninety-Five Paise Only",
+   "prices_include_tax": false,
+   "bank": {
+    "account_holder": "Sahyadri Packaging Pvt Ltd",
+    "account_number": "91701255263228",
+    "ifsc": "YESB0610633",
+    "swift": "YESBINBB",
+    "bank_name": "Yes Bank"
+   }
+  },
+  "truth": {
+   "subtotal": 70502.5,
+   "tax_amount": 12690.45,
+   "total": 83192.95,
+   "vendor_id": "V12",
+   "po_id": "PO-80058",
+   "invoice_number": "SPP1617"
+  },
+  "preconditions": [],
+  "damage": {},
+  "note": "",
+  "extra": {},
+  "original": null
+ },
+ "ok": true,
+ "decision": "APPROVED",
+ "reason": "All checks passed: duplicates (D1), bank (D2), 3-way match (D3) and data quality (D4). Work completed automatically: D4.6. Signals noted (not blocking): D2.6 amount z-score 41.1 vs vendor history.",
+ "kind": "STRAIGHT_THROUGH",
+ "rules": [
+  {
+   "rule_id": "D2.6",
+   "defence": "D2",
+   "name": "Behaviour",
+   "passed": false,
+   "severity": "signal",
+   "message": "amount z-score 41.1 vs vendor history.",
+   "evidence": {
+    "z_score": 41.13,
+    "history": 8,
+    "signals": [
+     "amount z-score 41.1 vs vendor history"
+    ],
+    "verified_change": false
+   },
+   "weight": 0.15,
+   "na": false
+  }
+ ],
+ "ext": {
+  "document_type": "invoice",
+  "vendor_name": "SP Sahyadri Packaging Pvt Ltd",
+  "vendor_tax_id": "33SYZCH9586H1ZR",
+  "vendor_address": "53, GIDC Estate, Coimbatore 721982, Tamil Nadu",
+  "invoice_number": "SPP1617",
+  "invoice_date": "2026-12-16",
+  "due_date": "2027-01-15",
+  "payment_terms": "Net 30",
+  "po_number": "PO-80058",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "SPP-TP48",
+    "description": "BOPP tape 48 mm x 65 m",
+    "quantity": 500.0,
+    "unit_price": 82.43,
+    "amount": 41215.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "SPP-CB5P",
+    "description": "Corrugated box 5-ply 18x12x12 in",
+    "quantity": 250.0,
+    "unit_price": 52.99,
+    "amount": 13247.5,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "SPP-SW50",
+    "description": "Stretch wrap film 500 mm roll",
+    "quantity": 20.0,
+    "unit_price": 802.0,
+    "amount": 16040.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 70502.5,
+  "tax_rate": 18.0,
+  "tax_amount": 12690.45,
+  "tax_breakdown": [
+   {
+    "rate": 18.0,
+    "taxable": 70502.5,
+    "tax": 12690.45
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 83192.95,
+  "amount_in_words": "Rupees Eighty-Three Thousand One Hundred Ninety-Two and Ninety-Five Paise Only",
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Sahyadri Packaging Pvt Ltd",
+   "account_number": "91701255263228",
+   "ifsc": "YESB0610633",
+   "swift": "YESBINBB",
+   "bank_name": "Yes Bank"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "ext_read": {
+  "document_type": "invoice",
+  "vendor_name": "SP Sahyadri Packaging Pvt Ltd",
+  "vendor_tax_id": "33SYZCH9586H1ZR",
+  "vendor_address": "53, GIDC Estate, Coimbatore 721982, Tamil Nadu",
+  "invoice_number": "SPP1617",
+  "invoice_date": "2026-12-16",
+  "due_date": null,
+  "payment_terms": "Net 30",
+  "po_number": "PO-80058",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "SPP-TP48",
+    "description": "BOPP tape 48 mm x 65 m",
+    "quantity": 500.0,
+    "unit_price": 82.43,
+    "amount": 41215.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "SPP-CB5P",
+    "description": "Corrugated box 5-ply 18x12x12 in",
+    "quantity": 250.0,
+    "unit_price": 52.99,
+    "amount": 13247.5,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "SPP-SW50",
+    "description": "Stretch wrap film 500 mm roll",
+    "quantity": 20.0,
+    "unit_price": 802.0,
+    "amount": 16040.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 70502.5,
+  "tax_rate": 18.0,
+  "tax_amount": 12690.45,
+  "tax_breakdown": [
+   {
+    "rate": 18.0,
+    "taxable": 70502.5,
+    "tax": 12690.45
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 83192.95,
+  "amount_in_words": "Rupees Eighty-Three Thousand One Hundred Ninety-Two and Ninety-Five Paise Only",
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Sahyadri Packaging Pvt Ltd",
+   "account_number": "91701255263228",
+   "ifsc": "YESB0610633",
+   "swift": "YESBINBB",
+   "bank_name": "Yes Bank"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "fills": [
+  {
+   "field": "due_date",
+   "value": "2027-01-15",
+   "source": "terms",
+   "how": "invoice date + 'Net 30'"
+  }
+ ],
+ "corrections": [],
+ "missing": [],
+ "timings": {
+  "intake": 0.8,
+  "read": 17.2,
+  "extract": 12259.9,
+  "verify": 31.1,
+  "match": 9.2,
+  "D0": 1.3,
+  "D1": 7.4,
+  "D2": 2.4,
+  "D3": 1.2,
+  "D4": 1.0,
+  "decide": 1.0,
+  "resolve": 14.6,
+  "total": 12398.3,
+  "complete": 12398.3
+ },
+ "cost_usd": 0.00041119999999999997,
+ "cached": false,
+ "readers": {
+  "text": {
+   "ok": true,
+   "model": "gemini:gemini-3.1-flash-lite",
+   "ms": 2151,
+   "cached": false,
+   "error": null,
+   "tried": [
+    {
+     "model": "groq:openai/gpt-oss-120b",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: groq:openai/gpt-oss-120b rate-limited until 02:24"
+    },
+    {
+     "model": "gemini:gemini-3.5-flash-lite",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: gemini:gemini-3.5-flash-lite rate-limited until 04:42"
+    },
+    {
+     "model": "gemini:gemini-3.1-flash-lite",
+     "ok": true,
+     "ms": 2151,
+     "cached": false,
+     "error": null
+    }
+   ],
+   "engine": null
+  }
+ },
+ "quality": {
+  "kind": "text"
+ },
+ "vendor_id": "V12",
+ "po_id": "PO-80058",
+ "po_source": "invoice",
+ "internal_ref": null,
+ "payable": 83192.95,
+ "children": null,
+ "audit": [
+  {
+   "event": "intake",
+   "data": "{\"filename\": \"t3-027-d1neg-same-amount-other-vendor.pdf\", \"sha256\": \"72d446372310353e855e38f9b668774c821135204c8018ed40a41c1b45f0b87b\", \"sender\": \"accounts@sahyadripackaging.in\", \"bytes\": 3178}"
+  },
+  {
+   "event": "decision",
+   "data": "{\"decision\": \"APPROVED\", \"reason\": \"All checks passed: duplicates (D1), bank (D2), 3-way match (D3) and data quality (D4). Work completed automatically: D4.6. Signals noted (not blocking): D2.6 amount z-score 41.1 vs vendor history.\", \"failed\": [\"D2.6\"]}"
+  },
+  {
+   "event": "resolved",
+   "data": "{\"decision\": \"APPROVED\", \"payments\": [\"PAY-00001\"], \"notifications\": [], \"tasks\": []}"
+  }
+ ],
+ "notifications": [],
+ "tasks": [],
+ "wall_s": 12.4
+}

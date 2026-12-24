@@ -1,0 +1,366 @@
+{
+ "case_id": "t3-095-5d-typo-vendor_misspelled",
+ "split": "test_v3",
+ "gt": {
+  "case_id": "t3-095-5d-typo-vendor_misspelled",
+  "split": "t3",
+  "scenario": "5d-typo-vendor_misspelled",
+  "template": "gst_bilingual",
+  "template_seen": true,
+  "format": "born_digital",
+  "file": "t3-095-5d-typo-vendor_misspelled.pdf",
+  "file_type": "pdf",
+  "currency": "INR",
+  "vendor_id": "V07",
+  "sender_email": "accounts@gangaelectricalsllp.com",
+  "defences": [
+   "D4"
+  ],
+  "defects": [
+   "5d"
+  ],
+  "hard_negative": false,
+  "expected": {
+   "decision": "APPROVED",
+   "doc_type": "invoice",
+   "rule_ids": [
+    "D4.6"
+   ],
+   "autofills": [],
+   "corrections": [
+    {
+     "field": "vendor_name",
+     "from": "Genga Electricals LLP",
+     "to": "Ganga Electricals LLP"
+    }
+   ],
+   "vendor_request": [],
+   "children": [],
+   "payable": null
+  },
+  "fields": {
+   "document_type": "invoice",
+   "vendor_name": "Genga Electricals LLP",
+   "vendor_tax_id": "27GVBCH1198D1ZE",
+   "invoice_number": "INV-01115",
+   "invoice_date": "2026-12-18",
+   "due_date": null,
+   "payment_terms": "2/10 Net 30",
+   "po_number": "PO-80187",
+   "currency": "INR",
+   "billing_period": null,
+   "line_items": [
+    {
+     "item_code": "GEL-DB8W",
+     "description": "Distribution board 8-way TPN",
+     "quantity": 10.0,
+     "unit_price": 6586,
+     "amount": 65860.0
+    },
+    {
+     "item_code": "GEL-CBL4",
+     "description": "Armoured cable 4 sq mm 4-core (per m)",
+     "quantity": 120.0,
+     "unit_price": 314,
+     "amount": 37680.0
+    },
+    {
+     "item_code": "GEL-MCB32",
+     "description": "MCB 32A 3-pole C-curve",
+     "quantity": 12.0,
+     "unit_price": 2215,
+     "amount": 26580.0
+    }
+   ],
+   "extra_charges": [],
+   "subtotal": 130120.0,
+   "tax_rate": 18.0,
+   "tax_amount": 23421.6,
+   "total": 153541.6,
+   "amount_in_words": "Rupees One Lakh Fifty-Three Thousand Five Hundred Forty-One and Sixty Paise Only",
+   "prices_include_tax": false,
+   "bank": {
+    "account_holder": "Ganga Electricals LLP",
+    "account_number": "9904988660448",
+    "ifsc": "YESB0993236",
+    "swift": "YESBINBB",
+    "bank_name": "Yes Bank"
+   }
+  },
+  "truth": {
+   "subtotal": 130120.0,
+   "tax_amount": 23421.6,
+   "total": 153541.6,
+   "vendor_id": "V07",
+   "po_id": "PO-80187",
+   "invoice_number": "INV-01115"
+  },
+  "preconditions": [],
+  "damage": {},
+  "note": "",
+  "extra": {},
+  "original": null
+ },
+ "ok": true,
+ "decision": "APPROVED",
+ "reason": "All checks passed: duplicates (D1), bank (D2), 3-way match (D3) and data quality (D4). Work completed automatically: D4.6. Signals noted (not blocking): D2.6 amount z-score 8.1 vs vendor history.",
+ "kind": "STRAIGHT_THROUGH",
+ "rules": [
+  {
+   "rule_id": "D2.6",
+   "defence": "D2",
+   "name": "Behaviour",
+   "passed": false,
+   "severity": "signal",
+   "message": "amount z-score 8.1 vs vendor history.",
+   "evidence": {
+    "z_score": 8.13,
+    "history": 9,
+    "signals": [
+     "amount z-score 8.1 vs vendor history"
+    ],
+    "verified_change": false
+   },
+   "weight": 0.15,
+   "na": false
+  }
+ ],
+ "ext": {
+  "document_type": "invoice",
+  "vendor_name": "Genga Electricals LLP",
+  "vendor_tax_id": "27GVBCH1198D1ZE",
+  "vendor_address": "226, Sector 63, Thane 246453, Maharashtra",
+  "invoice_number": "INV-01115",
+  "invoice_date": "2026-12-18",
+  "due_date": "2027-01-17",
+  "payment_terms": "2/10 Net 30",
+  "po_number": "PO-80187",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "GEL-DB8W",
+    "description": "Distribution board 8-way TPN",
+    "quantity": 10.0,
+    "unit_price": 6586.0,
+    "amount": 65860.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "GEL-CBL4",
+    "description": "Armoured cable 4 sq mm 4-core (per m)",
+    "quantity": 120.0,
+    "unit_price": 314.0,
+    "amount": 37680.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "GEL-MCB32",
+    "description": "MCB 32A 3-pole C-curve",
+    "quantity": 12.0,
+    "unit_price": 2215.0,
+    "amount": 26580.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 130120.0,
+  "tax_rate": 18.0,
+  "tax_amount": 23421.6,
+  "tax_breakdown": [
+   {
+    "rate": 18.0,
+    "taxable": 130120.0,
+    "tax": 23421.6
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 153541.6,
+  "amount_in_words": "Rupees One Lakh Fifty-Three Thousand Five Hundred Forty-One and Sixty Paise Only",
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Ganga Electricals LLP",
+   "account_number": "9904988660448",
+   "ifsc": "YESB0993236",
+   "swift": "YESBINBB",
+   "bank_name": "Yes Bank"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "ext_read": {
+  "document_type": "invoice",
+  "vendor_name": "Genga Electricals LLP",
+  "vendor_tax_id": "27GVBCH1198D1ZE",
+  "vendor_address": "226, Sector 63, Thane 246453, Maharashtra",
+  "invoice_number": "INV-01115",
+  "invoice_date": "2026-12-18",
+  "due_date": null,
+  "payment_terms": "2/10 Net 30",
+  "po_number": "PO-80187",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "GEL-DB8W",
+    "description": "Distribution board 8-way TPN",
+    "quantity": 10.0,
+    "unit_price": 6586.0,
+    "amount": 65860.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "GEL-CBL4",
+    "description": "Armoured cable 4 sq mm 4-core (per m)",
+    "quantity": 120.0,
+    "unit_price": 314.0,
+    "amount": 37680.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "GEL-MCB32",
+    "description": "MCB 32A 3-pole C-curve",
+    "quantity": 12.0,
+    "unit_price": 2215.0,
+    "amount": 26580.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 130120.0,
+  "tax_rate": 18.0,
+  "tax_amount": 23421.6,
+  "tax_breakdown": [
+   {
+    "rate": 18.0,
+    "taxable": 130120.0,
+    "tax": 23421.6
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 153541.6,
+  "amount_in_words": "Rupees One Lakh Fifty-Three Thousand Five Hundred Forty-One and Sixty Paise Only",
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Ganga Electricals LLP",
+   "account_number": "9904988660448",
+   "ifsc": "YESB0993236",
+   "swift": "YESBINBB",
+   "bank_name": "Yes Bank"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "fills": [
+  {
+   "field": "due_date",
+   "value": "2027-01-17",
+   "source": "terms",
+   "how": "invoice date + '2/10 Net 30'"
+  }
+ ],
+ "corrections": [
+  {
+   "field": "vendor_name",
+   "from": "Genga Electricals LLP",
+   "to": "Ganga Electricals LLP",
+   "why": "matched by tax_id"
+  }
+ ],
+ "missing": [],
+ "timings": {
+  "intake": 1.6,
+  "read": 30.0,
+  "extract": 19261.9,
+  "verify": 27.3,
+  "match": 13.4,
+  "D0": 2.2,
+  "D1": 13.0,
+  "D2": 4.5,
+  "D3": 1.9,
+  "D4": 1.7,
+  "decide": 1.6,
+  "resolve": 33.8,
+  "total": 19457.8,
+  "complete": 19457.8
+ },
+ "cost_usd": 0.0004202,
+ "cached": false,
+ "readers": {
+  "text": {
+   "ok": true,
+   "model": "gemini:gemini-3.1-flash-lite",
+   "ms": 2053,
+   "cached": false,
+   "error": null,
+   "tried": [
+    {
+     "model": "groq:openai/gpt-oss-120b",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: groq:openai/gpt-oss-120b rate-limited until 02:24"
+    },
+    {
+     "model": "gemini:gemini-3.5-flash-lite",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: gemini:gemini-3.5-flash-lite rate-limited until 04:42"
+    },
+    {
+     "model": "gemini:gemini-3.1-flash-lite",
+     "ok": true,
+     "ms": 2053,
+     "cached": false,
+     "error": null
+    }
+   ],
+   "engine": null
+  }
+ },
+ "quality": {
+  "kind": "text"
+ },
+ "vendor_id": "V07",
+ "po_id": "PO-80187",
+ "po_source": "invoice",
+ "internal_ref": null,
+ "payable": 153541.6,
+ "children": null,
+ "audit": [
+  {
+   "event": "intake",
+   "data": "{\"filename\": \"t3-095-5d-typo-vendor_misspelled.pdf\", \"sha256\": \"c01a854395d5111c053a2d6d9c19ba7993850ae9b15bc2e01c57c798225626ab\", \"sender\": \"accounts@gangaelectricalsllp.com\", \"bytes\": 23788}"
+  },
+  {
+   "event": "decision",
+   "data": "{\"decision\": \"APPROVED\", \"reason\": \"All checks passed: duplicates (D1), bank (D2), 3-way match (D3) and data quality (D4). Work completed automatically: D4.6. Signals noted (not blocking): D2.6 amount z-score 8.1 vs vendor history.\", \"failed\": [\"D2.6\"]}"
+  },
+  {
+   "event": "resolved",
+   "data": "{\"decision\": \"APPROVED\", \"payments\": [\"PAY-00001\"], \"notifications\": [], \"tasks\": []}"
+  }
+ ],
+ "notifications": [],
+ "tasks": [],
+ "wall_s": 19.47
+}

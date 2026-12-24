@@ -1,0 +1,359 @@
+{
+ "case_id": "t3-056-d4-rotated",
+ "split": "test_v3",
+ "gt": {
+  "case_id": "t3-056-d4-rotated",
+  "split": "t3",
+  "scenario": "d4-rotated",
+  "template": "corporate",
+  "template_seen": true,
+  "format": "rot90",
+  "file": "t3-056-d4-rotated.jpg",
+  "file_type": "jpg",
+  "currency": "EUR",
+  "vendor_id": "VX1",
+  "sender_email": "accounts@weserlandmaschinenbaug.de",
+  "defences": [
+   "D4"
+  ],
+  "defects": [],
+  "hard_negative": false,
+  "expected": {
+   "decision": "APPROVED",
+   "doc_type": "invoice",
+   "rule_ids": [
+    "D4.1"
+   ],
+   "autofills": [],
+   "corrections": [],
+   "vendor_request": [],
+   "children": [],
+   "payable": null
+  },
+  "fields": {
+   "document_type": "invoice",
+   "vendor_name": "Weserland Maschinenbau GmbH",
+   "vendor_tax_id": "DE506145229",
+   "invoice_number": "WM/26-27/1520",
+   "invoice_date": "2026-12-17",
+   "due_date": null,
+   "payment_terms": "Net 45",
+   "po_number": "PO-80113",
+   "currency": "EUR",
+   "billing_period": null,
+   "line_items": [
+    {
+     "item_code": "WM-CPL3",
+     "description": "Flexible coupling size 3",
+     "quantity": 5.0,
+     "unit_price": 97.84,
+     "amount": 489.2
+    },
+    {
+     "item_code": "WM-LG40",
+     "description": "Linear guide rail 40 mm x 1 m",
+     "quantity": 12.0,
+     "unit_price": 389.18,
+     "amount": 4670.16
+    },
+    {
+     "item_code": "WM-GR118",
+     "description": "Helical gear module 2.5, 118 T",
+     "quantity": 5.0,
+     "unit_price": 526.9,
+     "amount": 2634.5
+    }
+   ],
+   "extra_charges": [],
+   "subtotal": 7793.86,
+   "tax_rate": 19.0,
+   "tax_amount": 1480.83,
+   "total": 9274.69,
+   "amount_in_words": null,
+   "prices_include_tax": false,
+   "bank": {
+    "account_holder": "Weserland Maschinenbau GmbH",
+    "account_number": "DE05392790567952588882",
+    "ifsc": null,
+    "swift": "COBADEFFXXX",
+    "bank_name": "Commerzbank AG"
+   }
+  },
+  "truth": {
+   "subtotal": 7793.86,
+   "tax_amount": 1480.83,
+   "total": 9274.69,
+   "vendor_id": "VX1",
+   "po_id": "PO-80113",
+   "invoice_number": "WM/26-27/1520"
+  },
+  "preconditions": [],
+  "damage": {},
+  "note": "",
+  "extra": {},
+  "original": null
+ },
+ "ok": true,
+ "decision": "APPROVED",
+ "reason": "All checks passed: duplicates (D1), bank (D2), 3-way match (D3) and data quality (D4). Work completed automatically: D4.1, D4.6.",
+ "kind": "STRAIGHT_THROUGH",
+ "rules": [],
+ "ext": {
+  "document_type": "invoice",
+  "vendor_name": "Weserland Maschinenbau GmbH",
+  "vendor_tax_id": "DE506145229",
+  "vendor_address": "93 Industrieweg, Dortmund",
+  "invoice_number": "WM/26-27/1520",
+  "invoice_date": "2026-12-17",
+  "due_date": "2027-01-31",
+  "payment_terms": "Net 45",
+  "po_number": "PO-80113",
+  "currency": "EUR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "WM-CPL3",
+    "description": "Flexible coupling size 3",
+    "quantity": 5.0,
+    "unit_price": 97.84,
+    "amount": 489.2,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "WM-LG40",
+    "description": "Linear guide rail 40 mm X 1 m",
+    "quantity": 12.0,
+    "unit_price": 389.18,
+    "amount": 4670.16,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "WM-GR118",
+    "description": "Helical gear module 2.5, 118 T",
+    "quantity": 5.0,
+    "unit_price": 526.9,
+    "amount": 2634.5,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 7793.86,
+  "tax_rate": 19.0,
+  "tax_amount": 1480.83,
+  "tax_breakdown": [],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 9274.69,
+  "amount_in_words": null,
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Weserland Maschinenbau GmbH",
+   "account_number": "DE05392790567952588882",
+   "ifsc": null,
+   "swift": "COBADEFFXXX",
+   "bank_name": "Commerzbank AG"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "ext_read": {
+  "document_type": "invoice",
+  "vendor_name": "Weserland Maschinenbau GmbH",
+  "vendor_tax_id": "DE506145229",
+  "vendor_address": "93 Industrieweg, Dortmund",
+  "invoice_number": "WM/26-27/1520",
+  "invoice_date": "2026-12-17",
+  "due_date": null,
+  "payment_terms": "Net 45",
+  "po_number": "PO-80113",
+  "currency": "EUR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "WM-CPL3",
+    "description": "Flexible coupling size 3",
+    "quantity": 5.0,
+    "unit_price": 97.84,
+    "amount": 489.2,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "WM-LG40",
+    "description": "Linear guide rail 40 mm X 1 m",
+    "quantity": 12.0,
+    "unit_price": 389.18,
+    "amount": 4670.16,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "WM-GR118",
+    "description": "Helical gear module 2.5, 118 T",
+    "quantity": 5.0,
+    "unit_price": 526.9,
+    "amount": 2634.5,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 7793.86,
+  "tax_rate": 19.0,
+  "tax_amount": 1480.83,
+  "tax_breakdown": [],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 9274.69,
+  "amount_in_words": null,
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Weserland Maschinenbau GmbH",
+   "account_number": "DE05392790567952588882",
+   "ifsc": null,
+   "swift": "COBADEFFXXX",
+   "bank_name": "Commerzbank AG"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "fills": [
+  {
+   "field": "due_date",
+   "value": "2027-01-31",
+   "source": "terms",
+   "how": "invoice date + 'Net 45'"
+  }
+ ],
+ "corrections": [],
+ "missing": [],
+ "timings": {
+  "intake": 0.7,
+  "read": 7627.1,
+  "extract": 11854.5,
+  "verify": 20.7,
+  "match": 9.7,
+  "D0": 1.2,
+  "D1": 7.8,
+  "D2": 2.5,
+  "D3": 1.1,
+  "D4": 1.5,
+  "decide": 1.0,
+  "resolve": 14.0,
+  "total": 19593.2,
+  "complete": 19593.2
+ },
+ "cost_usd": 0.0007670999999999999,
+ "cached": false,
+ "readers": {
+  "ocr": {
+   "ok": true,
+   "model": "gemini:gemini-3.1-flash-lite",
+   "ms": 2334,
+   "cached": false,
+   "error": null,
+   "tried": [
+    {
+     "model": "groq:openai/gpt-oss-120b",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: groq:openai/gpt-oss-120b rate-limited until 02:24"
+    },
+    {
+     "model": "gemini:gemini-3.5-flash-lite",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: gemini:gemini-3.5-flash-lite rate-limited until 04:42"
+    },
+    {
+     "model": "gemini:gemini-3.1-flash-lite",
+     "ok": true,
+     "ms": 2334,
+     "cached": false,
+     "error": null
+    }
+   ],
+   "engine": "doctr"
+  },
+  "vision": {
+   "ok": true,
+   "model": "gemini:gemini-3.1-flash-lite",
+   "ms": 3615,
+   "cached": false,
+   "error": null,
+   "tried": [
+    {
+     "model": "gemini:gemini-3.5-flash",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: gemini:gemini-3.5-flash rate-limited until 02:24"
+    },
+    {
+     "model": "gemini:gemini-3.5-flash-lite",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: gemini:gemini-3.5-flash-lite rate-limited until 04:42"
+    },
+    {
+     "model": "gemini:gemini-3.1-flash-lite",
+     "ok": true,
+     "ms": 3615,
+     "cached": false,
+     "error": null
+    }
+   ],
+   "engine": null
+  }
+ },
+ "quality": {
+  "kind": "scan",
+  "rotation": 90,
+  "skew": 0.0,
+  "perspective": false,
+  "blur": 1183.8,
+  "usable": true,
+  "pages": 1,
+  "ocr_engine": "doctr",
+  "ocr_conf": 0.987
+ },
+ "vendor_id": "VX1",
+ "po_id": "PO-80113",
+ "po_source": "invoice",
+ "internal_ref": null,
+ "payable": 9274.689999999999,
+ "children": null,
+ "audit": [
+  {
+   "event": "intake",
+   "data": "{\"filename\": \"t3-056-d4-rotated.jpg\", \"sha256\": \"0b12ed8ed4e3392a8025d852118bcdb974176879d2b98ec2ce9a65369ca397ac\", \"sender\": \"accounts@weserlandmaschinenbaug.de\", \"bytes\": 278071}"
+  },
+  {
+   "event": "decision",
+   "data": "{\"decision\": \"APPROVED\", \"reason\": \"All checks passed: duplicates (D1), bank (D2), 3-way match (D3) and data quality (D4). Work completed automatically: D4.1, D4.6.\", \"failed\": []}"
+  },
+  {
+   "event": "resolved",
+   "data": "{\"decision\": \"APPROVED\", \"payments\": [\"PAY-00001\"], \"notifications\": [], \"tasks\": []}"
+  }
+ ],
+ "notifications": [],
+ "tasks": [],
+ "wall_s": 19.6
+}

@@ -1,0 +1,391 @@
+{
+ "case_id": "t3-134-5e-valid-gstin-lookalike-check",
+ "split": "test_v3",
+ "gt": {
+  "case_id": "t3-134-5e-valid-gstin-lookalike-check",
+  "split": "t3",
+  "scenario": "5e-valid-gstin-lookalike-check",
+  "template": "gst_einvoice",
+  "template_seen": true,
+  "format": "png",
+  "file": "t3-134-5e-valid-gstin-lookalike-check.png",
+  "file_type": "png",
+  "currency": "INR",
+  "vendor_id": "V17",
+  "sender_email": "accounts@malabarlabinstrumentsi.in",
+  "defences": [
+   "D2"
+  ],
+  "defects": [
+   "5e"
+  ],
+  "hard_negative": true,
+  "expected": {
+   "decision": "APPROVED",
+   "doc_type": "invoice",
+   "rule_ids": [],
+   "autofills": [],
+   "corrections": [],
+   "vendor_request": [],
+   "children": [],
+   "payable": null
+  },
+  "fields": {
+   "document_type": "invoice",
+   "vendor_name": "Malabar Lab Instruments Industries",
+   "vendor_tax_id": "29MULCH8762J1ZB",
+   "invoice_number": "1288",
+   "invoice_date": "2026-12-17",
+   "due_date": null,
+   "payment_terms": "Net 15",
+   "po_number": "PO-80277",
+   "currency": "INR",
+   "billing_period": null,
+   "line_items": [
+    {
+     "item_code": "MLI-BKR5",
+     "description": "Borosilicate beaker set (5 pcs)",
+     "quantity": 20.0,
+     "unit_price": 1502,
+     "amount": 30040.0
+    },
+    {
+     "item_code": "MLI-BAL220",
+     "description": "Analytical balance 220 g / 0.1 mg",
+     "quantity": 4.0,
+     "unit_price": 97320,
+     "amount": 389280.0
+    },
+    {
+     "item_code": "MLI-PHM1",
+     "description": "Benchtop pH meter with probe",
+     "quantity": 8.0,
+     "unit_price": 17990,
+     "amount": 143920.0
+    },
+    {
+     "item_code": "MLI-PIP3",
+     "description": "Micropipette set (3 pcs)",
+     "quantity": 12.0,
+     "unit_price": 12213,
+     "amount": 146556.0
+    }
+   ],
+   "extra_charges": [],
+   "subtotal": 709796.0,
+   "tax_rate": 18.0,
+   "tax_amount": 127763.28,
+   "total": 837559.28,
+   "amount_in_words": "Rupees Eight Lakh Thirty-Seven Thousand Five Hundred Fifty-Nine and Twenty-Eight Paise Only",
+   "prices_include_tax": false,
+   "bank": {
+    "account_holder": "Malabar Lab Instruments Industries",
+    "account_number": "70966814197720",
+    "ifsc": "KKBK0792339",
+    "swift": "KKBKINBB",
+    "bank_name": "Kotak Mahindra Bank"
+   }
+  },
+  "truth": {
+   "subtotal": 709796.0,
+   "tax_amount": 127763.28,
+   "total": 837559.28,
+   "vendor_id": "V17",
+   "po_id": "PO-80277",
+   "invoice_number": "1288"
+  },
+  "preconditions": [],
+  "damage": {},
+  "note": "",
+  "extra": {},
+  "original": null
+ },
+ "ok": true,
+ "decision": "APPROVED",
+ "reason": "All checks passed: duplicates (D1), bank (D2), 3-way match (D3) and data quality (D4). Work completed automatically: D4.1, D4.6. Signals noted (not blocking): D1.6 Vendor record V17 duplicates V17D (Malabar Lab Instruments Industries (Unit 2)): same tax ID / bank account. (invoices are de-duplicated across both records)",
+ "kind": "STRAIGHT_THROUGH",
+ "rules": [
+  {
+   "rule_id": "D1.6",
+   "defence": "D1",
+   "name": "Cross-vendor",
+   "passed": false,
+   "severity": "signal",
+   "message": "Vendor record V17 duplicates V17D (Malabar Lab Instruments Industries (Unit 2)): same tax ID / bank account. (invoices are de-duplicated across both records)",
+   "evidence": {
+    "duplicate_record": "V17",
+    "original_record": "V17D"
+   },
+   "weight": 0.1,
+   "na": false
+  }
+ ],
+ "ext": {
+  "document_type": "invoice",
+  "vendor_name": "Malabar Lab Instruments Industries",
+  "vendor_tax_id": "29MULCH8762J1ZB",
+  "vendor_address": "198, Pithampur Sector 3, Bengaluru 708961, Karnataka",
+  "invoice_number": "1288",
+  "invoice_date": "2026-12-17",
+  "due_date": "2027-01-01",
+  "payment_terms": "Net 15",
+  "po_number": "PO-80277",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "MLI-BKR5",
+    "description": "Borosilicate beaker set (5 pcs)",
+    "quantity": 20.0,
+    "unit_price": 1502.0,
+    "amount": 30040.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "MLI-BAL220",
+    "description": "Analytical balance 220 g/0.1 mg",
+    "quantity": 4.0,
+    "unit_price": 97320.0,
+    "amount": 389280.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "MLI-PHM1",
+    "description": "Benchtop pH meter with probe",
+    "quantity": 8.0,
+    "unit_price": 17990.0,
+    "amount": 143920.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "MLI-PIP3",
+    "description": "Micropipette set (3 pcs)",
+    "quantity": 12.0,
+    "unit_price": 12213.0,
+    "amount": 146556.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 709796.0,
+  "tax_rate": 18.0,
+  "tax_amount": 127763.28,
+  "tax_breakdown": [
+   {
+    "rate": 9.0,
+    "taxable": 709796.0,
+    "tax": 63881.64
+   },
+   {
+    "rate": 9.0,
+    "taxable": 709796.0,
+    "tax": 63881.64
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 837559.28,
+  "amount_in_words": "Rupees Eight Lakh Thirty-Seven Thousand Five Hundred Fifty-Nine and Twenty-Eight Paise Only",
+  "original_invoice_ref": null,
+  "irn": "5892d88568ccd7cdfce91eb730e90efcc345b56e1958a3846d4e94bbd8bba25",
+  "bank": {
+   "account_holder": "Malabar Lab Instruments Industries",
+   "account_number": "70966814197720",
+   "ifsc": "KKBK0792339",
+   "swift": "KKBKINBB",
+   "bank_name": "Kotak Mahindral Bank"
+  },
+  "confidence": {
+   "vendor_name": 0.99,
+   "invoice_number": 0.99,
+   "invoice_date": 0.99,
+   "po_number": 0.99,
+   "line_items": 0.98,
+   "total": 0.99,
+   "bank": 0.99
+  }
+ },
+ "ext_read": {
+  "document_type": "invoice",
+  "vendor_name": "Malabar Lab Instruments Industries",
+  "vendor_tax_id": "29MULCH8762J1ZB",
+  "vendor_address": "198, Pithampur Sector 3, Bengaluru 708961, Karnataka",
+  "invoice_number": "1288",
+  "invoice_date": "2026-12-17",
+  "due_date": null,
+  "payment_terms": "Net 15",
+  "po_number": "PO-80277",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "MLI-BKR5",
+    "description": "Borosilicate beaker set (5 pcs)",
+    "quantity": 20.0,
+    "unit_price": 1502.0,
+    "amount": 30040.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "MLI-BAL220",
+    "description": "Analytical balance 220 g/0.1 mg",
+    "quantity": 4.0,
+    "unit_price": 97320.0,
+    "amount": 389280.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "MLI-PHM1",
+    "description": "Benchtop pH meter with probe",
+    "quantity": 8.0,
+    "unit_price": 17990.0,
+    "amount": 143920.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "MLI-PIP3",
+    "description": "Micropipette set (3 pcs)",
+    "quantity": 12.0,
+    "unit_price": 12213.0,
+    "amount": 146556.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 709796.0,
+  "tax_rate": 18.0,
+  "tax_amount": 127763.28,
+  "tax_breakdown": [
+   {
+    "rate": 9.0,
+    "taxable": 709796.0,
+    "tax": 63881.64
+   },
+   {
+    "rate": 9.0,
+    "taxable": 709796.0,
+    "tax": 63881.64
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 837559.28,
+  "amount_in_words": "Rupees Eight Lakh Thirty-Seven Thousand Five Hundred Fifty-Nine and Twenty-Eight Paise Only",
+  "original_invoice_ref": null,
+  "irn": "5892d88568ccd7cdfce91eb730e90efcc345b56e1958a3846d4e94bbd8bba25",
+  "bank": {
+   "account_holder": "Malabar Lab Instruments Industries",
+   "account_number": "70966814197720",
+   "ifsc": "KKBK0792339",
+   "swift": "KKBKINBB",
+   "bank_name": "Kotak Mahindral Bank"
+  },
+  "confidence": {
+   "vendor_name": 0.99,
+   "invoice_number": 0.99,
+   "invoice_date": 0.99,
+   "po_number": 0.99,
+   "line_items": 0.98,
+   "total": 0.99,
+   "bank": 0.99
+  }
+ },
+ "fills": [
+  {
+   "field": "due_date",
+   "value": "2027-01-01",
+   "source": "terms",
+   "how": "invoice date + 'Net 15'"
+  }
+ ],
+ "corrections": [],
+ "missing": [],
+ "timings": {
+  "intake": 1.0,
+  "read": 138.4,
+  "extract": 33502.9,
+  "verify": 35.6,
+  "match": 10.9,
+  "D0": 53.6,
+  "D1": 9.6,
+  "D2": 3.3,
+  "D3": 1.4,
+  "D4": 1.4,
+  "decide": 1.1,
+  "resolve": 21.8,
+  "total": 33855.7,
+  "complete": 33855.7
+ },
+ "cost_usd": 0.010271999999999998,
+ "cached": false,
+ "readers": {
+  "ocr": {
+   "ok": true,
+   "model": "groq:openai/gpt-oss-120b",
+   "ms": 1604,
+   "cached": false,
+   "error": null,
+   "tried": [
+    {
+     "model": "groq:openai/gpt-oss-120b",
+     "ok": true,
+     "ms": 1604,
+     "cached": false,
+     "error": null
+    }
+   ],
+   "engine": "doctr"
+  },
+  "vision": {
+   "ok": true,
+   "model": "gemini:gemini-3.5-flash",
+   "ms": 31517,
+   "cached": false,
+   "error": null,
+   "tried": [
+    {
+     "model": "gemini:gemini-3.5-flash",
+     "ok": true,
+     "ms": 31517,
+     "cached": false,
+     "error": null
+    }
+   ],
+   "engine": null
+  }
+ },
+ "quality": {
+  "kind": "scan",
+  "rotation": 0,
+  "skew": -0.4,
+  "perspective": false,
+  "blur": 1165.3,
+  "usable": true,
+  "pages": 1,
+  "ocr_engine": "doctr",
+  "ocr_conf": 0.988
+ },
+ "vendor_id": "V17",
+ "po_id": "PO-80277",
+ "po_source": "invoice",
+ "internal_ref": null,
+ "payable": 837559.28,
+ "children": null,
+ "audit": [
+  {
+   "event": "intake",
+   "data": "{\"filename\": \"t3-134-5e-valid-gstin-lookalike-check.png\", \"sha256\": \"e6518e2905d0361aa28e7706989320076078b7ef313591d8d34b89fa17b7d039\", \"sender\": \"accounts@malabarlabinstrumentsi.in\", \"bytes\": 5649463}"
+  },
+  {
+   "event": "decision",
+   "data": "{\"decision\": \"APPROVED\", \"reason\": \"All checks passed: duplicates (D1), bank (D2), 3-way match (D3) and data quality (D4). Work completed automatically: D4.1, D4.6. Signals noted (not blocking): D1.6 Vendor record V17 duplicates V17D (Malabar Lab Instruments Industries (Unit 2)): same tax ID / bank account. (invoices are de-duplicated across both records)\", \"failed\": [\"D1.6\"]}"
+  },
+  {
+   "event": "resolved",
+   "data": "{\"decision\": \"APPROVED\", \"payments\": [\"PAY-00001\"], \"notifications\": [], \"tasks\": []}"
+  }
+ ],
+ "notifications": [],
+ "tasks": [],
+ "wall_s": 33.86
+}

@@ -1,0 +1,447 @@
+{
+ "case_id": "t3-082-5b-stain-total",
+ "split": "test_v3",
+ "gt": {
+  "case_id": "t3-082-5b-stain-total",
+  "split": "t3",
+  "scenario": "5b-stain-total",
+  "template": "gst_einvoice",
+  "template_seen": true,
+  "format": "scan300",
+  "file": "t3-082-5b-stain-total.pdf",
+  "file_type": "pdf",
+  "currency": "INR",
+  "vendor_id": "V12",
+  "sender_email": "accounts@sahyadripackaging.in",
+  "defences": [
+   "D4"
+  ],
+  "defects": [
+   "5b"
+  ],
+  "hard_negative": false,
+  "expected": {
+   "decision": "APPROVED",
+   "doc_type": "invoice",
+   "rule_ids": [
+    "D4.5"
+   ],
+   "autofills": [
+    {
+     "field": "total",
+     "source": "computed"
+    }
+   ],
+   "corrections": [],
+   "vendor_request": [],
+   "children": [],
+   "payable": null
+  },
+  "fields": {
+   "document_type": "invoice",
+   "vendor_name": "Sahyadri Packaging Pvt Ltd",
+   "vendor_tax_id": "33SYZCH9586H1ZR",
+   "invoice_number": "1618",
+   "invoice_date": "2026-12-18",
+   "due_date": null,
+   "payment_terms": "Net 30",
+   "po_number": "PO-80164",
+   "currency": "INR",
+   "billing_period": null,
+   "line_items": [
+    {
+     "item_code": "SPP-SW50",
+     "description": "Stretch wrap film 500 mm roll",
+     "quantity": 120.0,
+     "unit_price": 802,
+     "amount": 96240.0
+    },
+    {
+     "item_code": "SPP-CB5P",
+     "description": "Corrugated box 5-ply 18x12x12 in",
+     "quantity": 500.0,
+     "unit_price": 52.99,
+     "amount": 26495.0
+    },
+    {
+     "item_code": "SPP-PL12",
+     "description": "Wooden pallet 1200 x 1000 mm",
+     "quantity": 25.0,
+     "unit_price": 1223,
+     "amount": 30575.0
+    }
+   ],
+   "extra_charges": [],
+   "subtotal": 153310.0,
+   "tax_rate": 18.0,
+   "tax_amount": 27595.8,
+   "total": 180905.8,
+   "amount_in_words": "Rupees One Lakh Eighty Thousand Nine Hundred Five and Eighty Paise Only",
+   "prices_include_tax": false,
+   "bank": {
+    "account_holder": "Sahyadri Packaging Pvt Ltd",
+    "account_number": "91701255263228",
+    "ifsc": "YESB0610633",
+    "swift": "YESBINBB",
+    "bank_name": "Yes Bank"
+   }
+  },
+  "truth": {
+   "subtotal": 153310.0,
+   "tax_amount": 27595.8,
+   "total": 180905.8,
+   "vendor_id": "V12",
+   "po_id": "PO-80164",
+   "invoice_number": "1618"
+  },
+  "preconditions": [],
+  "damage": {
+   "kind": "stain",
+   "field": "total",
+   "box_px": [
+    2082,
+    2024,
+    2313,
+    2084
+   ]
+  },
+  "note": "",
+  "extra": {},
+  "original": null
+ },
+ "ok": true,
+ "decision": "HOLD",
+ "reason": "Needs human review: D3.7 Vendor arithmetic error (confirmed on re-read): tax row 1: base x 18% = tax: printed 7,595.80, should be 27,595.80; subtotal + tax = total: printed 180,905.80, should be 160,905.80. Corrected invoice requested.",
+ "kind": "HUMAN_REVIEW",
+ "rules": [
+  {
+   "rule_id": "D2.6",
+   "defence": "D2",
+   "name": "Behaviour",
+   "passed": false,
+   "severity": "signal",
+   "message": "amount z-score 101.1 vs vendor history.",
+   "evidence": {
+    "z_score": 101.11,
+    "history": 8,
+    "signals": [
+     "amount z-score 101.1 vs vendor history"
+    ],
+    "verified_change": false
+   },
+   "weight": 0.15,
+   "na": false
+  },
+  {
+   "rule_id": "D3.7",
+   "defence": "D3",
+   "name": "Arithmetic + currency",
+   "passed": false,
+   "severity": "hold",
+   "message": "Vendor arithmetic error (confirmed on re-read): tax row 1: base x 18% = tax: printed 7,595.80, should be 27,595.80; subtotal + tax = total: printed 180,905.80, should be 160,905.80. Corrected invoice requested.",
+   "evidence": {
+    "checks": [
+     {
+      "check": "tax row 1: base x 18% = tax",
+      "ok": false,
+      "expected": 27595.8,
+      "got": 7595.8,
+      "fields": [
+       "tax_breakdown",
+       "tax_amount"
+      ]
+     },
+     {
+      "check": "subtotal + tax = total",
+      "ok": false,
+      "expected": 160905.8,
+      "got": 180905.8,
+      "fields": [
+       "total",
+       "subtotal",
+       "tax_amount"
+      ]
+     }
+    ]
+   },
+   "weight": 0.0,
+   "na": false
+  }
+ ],
+ "ext": {
+  "document_type": "invoice",
+  "vendor_name": "Sahyadri Packaging Pvt Ltd",
+  "vendor_tax_id": "33SYZCH9586H1ZR",
+  "vendor_address": "53, GIDC Estate, Coimbatore 721982, Tamil Nadu",
+  "invoice_number": "1618",
+  "invoice_date": "2026-12-18",
+  "due_date": "2027-01-17",
+  "payment_terms": "Net 30",
+  "po_number": "PO-80164",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "SPP-SW50",
+    "description": "Stretch wrap film 500 mm roll",
+    "quantity": 120.0,
+    "unit_price": 802.0,
+    "amount": 96240.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "SPP-CB5P",
+    "description": "Corrugated box 5-ply 18x12x12 in",
+    "quantity": 500.0,
+    "unit_price": 52.99,
+    "amount": 26495.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "SPP-PL12",
+    "description": "Wooden pallet 1200 x 1000 mm",
+    "quantity": 25.0,
+    "unit_price": 1223.0,
+    "amount": 30575.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 153310.0,
+  "tax_rate": null,
+  "tax_amount": 7595.8,
+  "tax_breakdown": [
+   {
+    "rate": 18.0,
+    "taxable": null,
+    "tax": 7595.8
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 180905.8,
+  "amount_in_words": "Rupees One Lakh Eighty Thousand Nine Hundred Five and Eighty Paise Only",
+  "original_invoice_ref": null,
+  "irn": "4b86beddb8b58a9a8136276996b2a6c2d679848d3ab1e3157219369a36762d1f",
+  "bank": {
+   "account_holder": "Sahyadri Packaging Pvt Ltd",
+   "account_number": "91701255263228",
+   "ifsc": "YESB0610633",
+   "swift": "YESBINBB",
+   "bank_name": "Yes Bank"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "ext_read": {
+  "document_type": "invoice",
+  "vendor_name": "Sahyadri Packaging Pvt Ltd",
+  "vendor_tax_id": "33SYZCH9586H1ZR",
+  "vendor_address": "53, GIDC Estate, Coimbatore 721982, Tamil Nadu",
+  "invoice_number": "1618",
+  "invoice_date": "2026-12-18",
+  "due_date": null,
+  "payment_terms": "Net 30",
+  "po_number": "PO-80164",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "SPP-SW50",
+    "description": "Stretch wrap film 500 mm roll",
+    "quantity": 120.0,
+    "unit_price": 802.0,
+    "amount": 96240.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "SPP-CB5P",
+    "description": "Corrugated box 5-ply 18x12x12 in",
+    "quantity": 500.0,
+    "unit_price": 52.99,
+    "amount": 26495.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "SPP-PL12",
+    "description": "Wooden pallet 1200 x 1000 mm",
+    "quantity": 25.0,
+    "unit_price": 1223.0,
+    "amount": 30575.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 153310.0,
+  "tax_rate": null,
+  "tax_amount": 7595.8,
+  "tax_breakdown": [
+   {
+    "rate": 18.0,
+    "taxable": null,
+    "tax": 7595.8
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 180905.8,
+  "amount_in_words": "Rupees One Lakh Eighty Thousand Nine Hundred Five and Eighty Paise Only",
+  "original_invoice_ref": null,
+  "irn": "4b86beddb8b58a9a8136276996b2a6c2d679848d3ab1e3157219369a36762d1f",
+  "bank": {
+   "account_holder": "Sahyadri Packaging Pvt Ltd",
+   "account_number": "91701255263228",
+   "ifsc": "YESB0610633",
+   "swift": "YESBINBB",
+   "bank_name": "Yes Bank"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "fills": [
+  {
+   "field": "due_date",
+   "value": "2027-01-17",
+   "source": "terms",
+   "how": "invoice date + 'Net 30'"
+  }
+ ],
+ "corrections": [],
+ "missing": [],
+ "timings": {
+  "intake": 0.8,
+  "read": 6390.1,
+  "extract": 13233.3,
+  "verify": 5424.6,
+  "match": 13.9,
+  "D0": 4.2,
+  "D1": 8.5,
+  "D2": 4.0,
+  "D3": 1.3,
+  "D4": 2.7,
+  "decide": 1.7,
+  "resolve": 5.1,
+  "total": 25155.4,
+  "complete": 25155.4
+ },
+ "cost_usd": 0.0013998,
+ "cached": false,
+ "readers": {
+  "ocr": {
+   "ok": true,
+   "model": "gemini:gemini-3.1-flash-lite",
+   "ms": 2687,
+   "cached": false,
+   "error": null,
+   "tried": [
+    {
+     "model": "groq:openai/gpt-oss-120b",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: groq:openai/gpt-oss-120b rate-limited until 02:24"
+    },
+    {
+     "model": "gemini:gemini-3.5-flash-lite",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: gemini:gemini-3.5-flash-lite rate-limited until 04:42"
+    },
+    {
+     "model": "gemini:gemini-3.1-flash-lite",
+     "ok": true,
+     "ms": 2687,
+     "cached": false,
+     "error": null
+    }
+   ],
+   "engine": "doctr"
+  },
+  "vision": {
+   "ok": true,
+   "model": "gemini:gemini-3.1-flash-lite",
+   "ms": 3736,
+   "cached": false,
+   "error": null,
+   "tried": [
+    {
+     "model": "gemini:gemini-3.5-flash",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: gemini:gemini-3.5-flash rate-limited until 02:24"
+    },
+    {
+     "model": "gemini:gemini-3.5-flash-lite",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: gemini:gemini-3.5-flash-lite rate-limited until 04:42"
+    },
+    {
+     "model": "gemini:gemini-3.1-flash-lite",
+     "ok": true,
+     "ms": 3736,
+     "cached": false,
+     "error": null
+    }
+   ],
+   "engine": null
+  }
+ },
+ "quality": {
+  "kind": "scan",
+  "rotation": 0,
+  "skew": 0.0,
+  "perspective": false,
+  "blur": 2565.0,
+  "usable": true,
+  "pages": 1,
+  "ocr_engine": "doctr",
+  "ocr_conf": 0.992
+ },
+ "vendor_id": "V12",
+ "po_id": "PO-80164",
+ "po_source": "invoice",
+ "internal_ref": null,
+ "payable": 180905.8,
+ "children": null,
+ "audit": [
+  {
+   "event": "intake",
+   "data": "{\"filename\": \"t3-082-5b-stain-total.pdf\", \"sha256\": \"102bae00a2c96a59efe73455fd61e5573050c69e16ed3df1b500c171da14ae9a\", \"sender\": \"accounts@sahyadripackaging.in\", \"bytes\": 747332}"
+  },
+  {
+   "event": "decision",
+   "data": "{\"decision\": \"HOLD\", \"reason\": \"Needs human review: D3.7 Vendor arithmetic error (confirmed on re-read): tax row 1: base x 18% = tax: printed 7,595.80, should be 27,595.80; subtotal + tax = total: printed 180,905.80, should be 160,905.80. Corrected invoice requested.\", \"failed\": [\"D2.6\", \"D3.7\"]}"
+  },
+  {
+   "event": "resolved",
+   "data": "{\"decision\": \"HOLD\", \"payments\": [], \"notifications\": [], \"tasks\": [\"T-00001\"]}"
+  }
+ ],
+ "notifications": [],
+ "tasks": [
+  {
+   "type": "scan_review",
+   "title": "Review 1618: Needs human review: D3.7 Vendor arithmetic error (confirmed on re-read): tax row 1: base x 18% = tax: printed 7,595.80, should be 27,595.80 and subtotal + tax =",
+   "assignee_role": "ap"
+  }
+ ],
+ "wall_s": 25.16
+}

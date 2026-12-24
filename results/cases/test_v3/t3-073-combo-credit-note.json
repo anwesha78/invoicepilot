@@ -1,0 +1,306 @@
+{
+ "case_id": "t3-073-combo-credit-note",
+ "split": "test_v3",
+ "gt": {
+  "case_id": "t3-073-combo-credit-note",
+  "split": "t3",
+  "scenario": "combo-credit-note",
+  "template": "credit_note",
+  "template_seen": true,
+  "format": "born_digital",
+  "file": "t3-073-combo-credit-note.pdf",
+  "file_type": "pdf",
+  "currency": "INR",
+  "vendor_id": "V03",
+  "sender_email": "accounts@sharavatipackagingindu.co.in",
+  "defences": [
+   "D3"
+  ],
+  "defects": [],
+  "hard_negative": false,
+  "expected": {
+   "decision": "APPROVED",
+   "doc_type": "credit_note",
+   "rule_ids": [],
+   "autofills": [],
+   "corrections": [],
+   "vendor_request": [],
+   "children": [],
+   "payable": null
+  },
+  "fields": {
+   "document_type": "credit_note",
+   "vendor_name": "Sharavati Packaging Industries",
+   "vendor_tax_id": "29SRACM9287U1ZP",
+   "invoice_number": "CN-699",
+   "invoice_date": "2026-12-15",
+   "due_date": null,
+   "payment_terms": "Net 30",
+   "po_number": "PO-80145",
+   "currency": "INR",
+   "billing_period": null,
+   "line_items": [
+    {
+     "item_code": "SPI-CB5P",
+     "description": "Return: Corrugated box 5-ply 18x12x12 in",
+     "quantity": 50.0,
+     "unit_price": 40.09,
+     "amount": 2004.5
+    }
+   ],
+   "extra_charges": [],
+   "subtotal": 2004.5,
+   "tax_rate": 5.0,
+   "tax_amount": 100.22,
+   "total": 2104.72,
+   "amount_in_words": "Rupees Two Thousand One Hundred Four and Seventy-Two Paise Only",
+   "prices_include_tax": false,
+   "bank": {
+    "account_holder": "Sharavati Packaging Industries",
+    "account_number": "52799275316098",
+    "ifsc": "SBIN0710811",
+    "swift": "SBININBB",
+    "bank_name": "State Bank of India"
+   }
+  },
+  "truth": {
+   "subtotal": 2004.5,
+   "tax_amount": 100.22,
+   "total": 2104.72,
+   "vendor_id": "V03",
+   "po_id": "PO-80145",
+   "invoice_number": "CN-699"
+  },
+  "preconditions": [],
+  "damage": {},
+  "note": "credit note against a paid invoice -> recorded as vendor credit, no payment",
+  "extra": {},
+  "original": {
+   "invoice_no": "SPI-1333",
+   "payment_ref": "UTR202682723780",
+   "paid_date": "2026-12-12",
+   "amount": 82023.9,
+   "vendor_id": "V03"
+  }
+ },
+ "ok": true,
+ "decision": "APPROVED",
+ "reason": "Credit note CN-699 against SPI-1333 verified; recorded as vendor credit INR 2,104.72 (no payment).",
+ "kind": "CREDIT_NOTE",
+ "rules": [],
+ "ext": {
+  "document_type": "credit_note",
+  "vendor_name": "Sharavati Packaging Industries",
+  "vendor_tax_id": "29SRACM9287U1ZP",
+  "vendor_address": "217, Mancheswar Industrial Estate, Bengaluru 379788, Karnataka",
+  "invoice_number": "CN-699",
+  "invoice_date": "2026-12-15",
+  "due_date": "2027-01-14",
+  "payment_terms": "Net 30",
+  "po_number": "PO-80145",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "SPI-CB5P",
+    "description": "Return: Corrugated box 5-ply 18x12x12 in",
+    "quantity": 50.0,
+    "unit_price": 40.09,
+    "amount": 2004.5,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 2004.5,
+  "tax_rate": null,
+  "tax_amount": 100.22,
+  "tax_breakdown": [
+   {
+    "rate": 2.5,
+    "taxable": null,
+    "tax": 50.11
+   },
+   {
+    "rate": 2.5,
+    "taxable": null,
+    "tax": 50.11
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 2104.72,
+  "amount_in_words": "Rupees Two Thousand One Hundred Four and Seventy-Two Paise Only",
+  "original_invoice_ref": "SPI-1333",
+  "irn": null,
+  "bank": {
+   "account_holder": "Sharavati Packaging Industries",
+   "account_number": "52799275316098",
+   "ifsc": "SBIN0710811",
+   "swift": "SBININBB",
+   "bank_name": "State Bank of India"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "ext_read": {
+  "document_type": "credit_note",
+  "vendor_name": "Sharavati Packaging Industries",
+  "vendor_tax_id": "29SRACM9287U1ZP",
+  "vendor_address": "217, Mancheswar Industrial Estate, Bengaluru 379788, Karnataka",
+  "invoice_number": "CN-699",
+  "invoice_date": "2026-12-15",
+  "due_date": null,
+  "payment_terms": "Net 30",
+  "po_number": "PO-80145",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "SPI-CB5P",
+    "description": "Return: Corrugated box 5-ply 18x12x12 in",
+    "quantity": 50.0,
+    "unit_price": 40.09,
+    "amount": 2004.5,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 2004.5,
+  "tax_rate": null,
+  "tax_amount": 100.22,
+  "tax_breakdown": [
+   {
+    "rate": 2.5,
+    "taxable": null,
+    "tax": 50.11
+   },
+   {
+    "rate": 2.5,
+    "taxable": null,
+    "tax": 50.11
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 2104.72,
+  "amount_in_words": "Rupees Two Thousand One Hundred Four and Seventy-Two Paise Only",
+  "original_invoice_ref": "SPI-1333",
+  "irn": null,
+  "bank": {
+   "account_holder": null,
+   "account_number": null,
+   "ifsc": null,
+   "swift": null,
+   "bank_name": null
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "fills": [
+  {
+   "field": "bank.account_number",
+   "value": "52799275316098",
+   "source": "vendor_master",
+   "how": "no bank details printed; verified master account"
+  },
+  {
+   "field": "due_date",
+   "value": "2027-01-14",
+   "source": "terms",
+   "how": "invoice date + 'Net 30'"
+  }
+ ],
+ "corrections": [],
+ "missing": [],
+ "timings": {
+  "intake": 0.8,
+  "read": 14.0,
+  "extract": 7186.5,
+  "verify": 28.2,
+  "match": 9.7,
+  "D0": 1.2,
+  "D1": 7.6,
+  "D2": 1.8,
+  "D3": 1.3,
+  "D4": 1.1,
+  "decide": 1.0,
+  "resolve": 6.2,
+  "total": 7312.8,
+  "complete": 7312.8
+ },
+ "cost_usd": 0.0003453,
+ "cached": false,
+ "readers": {
+  "text": {
+   "ok": true,
+   "model": "gemini:gemini-3.1-flash-lite",
+   "ms": 3344,
+   "cached": false,
+   "error": null,
+   "tried": [
+    {
+     "model": "groq:openai/gpt-oss-120b",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: groq:openai/gpt-oss-120b rate-limited until 02:24"
+    },
+    {
+     "model": "gemini:gemini-3.5-flash-lite",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: gemini:gemini-3.5-flash-lite rate-limited until 04:42"
+    },
+    {
+     "model": "gemini:gemini-3.1-flash-lite",
+     "ok": true,
+     "ms": 3344,
+     "cached": false,
+     "error": null
+    }
+   ],
+   "engine": null
+  }
+ },
+ "quality": {
+  "kind": "text"
+ },
+ "vendor_id": "V03",
+ "po_id": "PO-80145",
+ "po_source": "invoice",
+ "internal_ref": null,
+ "payable": null,
+ "children": null,
+ "audit": [
+  {
+   "event": "intake",
+   "data": "{\"filename\": \"t3-073-combo-credit-note.pdf\", \"sha256\": \"92778a0513787242892826084fcf45cc79251dd9037269990f4e5668f5cd963d\", \"sender\": \"accounts@sharavatipackagingindu.co.in\", \"bytes\": 2759}"
+  },
+  {
+   "event": "decision",
+   "data": "{\"decision\": \"APPROVED\", \"reason\": \"Credit note CN-699 against SPI-1333 verified; recorded as vendor credit INR 2,104.72 (no payment).\", \"failed\": []}"
+  },
+  {
+   "event": "resolved",
+   "data": "{\"decision\": \"APPROVED\", \"payments\": [], \"notifications\": [], \"tasks\": []}"
+  }
+ ],
+ "notifications": [],
+ "tasks": [],
+ "wall_s": 7.32
+}

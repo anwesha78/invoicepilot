@@ -1,0 +1,411 @@
+{
+ "case_id": "t3-075-combo-unknown-vendor",
+ "split": "test_v3",
+ "gt": {
+  "case_id": "t3-075-combo-unknown-vendor",
+  "split": "t3",
+  "scenario": "combo-unknown-vendor",
+  "template": "gst_tax",
+  "template_seen": true,
+  "format": "born_digital",
+  "file": "t3-075-combo-unknown-vendor.pdf",
+  "file_type": "pdf",
+  "currency": "INR",
+  "vendor_id": "UNKNOWN-t3-0",
+  "sender_email": "accounts@aravalliofficesupplies.com",
+  "defences": [
+   "D4"
+  ],
+  "defects": [],
+  "hard_negative": false,
+  "expected": {
+   "decision": "HOLD",
+   "doc_type": "invoice",
+   "rule_ids": [
+    "D4.6"
+   ],
+   "autofills": [],
+   "corrections": [],
+   "vendor_request": [],
+   "children": [],
+   "payable": null
+  },
+  "fields": {
+   "document_type": "invoice",
+   "vendor_name": "Aravalli Office Supplies Enterprises",
+   "vendor_tax_id": "32AZFCT8909K1ZL",
+   "invoice_number": "AOS-1461",
+   "invoice_date": "2026-12-19",
+   "due_date": null,
+   "payment_terms": "2/10 Net 30",
+   "po_number": null,
+   "currency": "INR",
+   "billing_period": null,
+   "line_items": [
+    {
+     "item_code": "AOS-A475",
+     "description": "A4 copier paper 75 gsm (ream)",
+     "quantity": 10,
+     "unit_price": 284,
+     "amount": 2840
+    },
+    {
+     "item_code": "AOS-CALC",
+     "description": "Calculator 12-digit desktop",
+     "quantity": 10,
+     "unit_price": 551,
+     "amount": 5510
+    }
+   ],
+   "extra_charges": [],
+   "subtotal": 8350.0,
+   "tax_rate": 12.0,
+   "tax_amount": 1002.0,
+   "total": 9352.0,
+   "amount_in_words": "Rupees Nine Thousand Three Hundred Fifty-Two Only",
+   "prices_include_tax": false,
+   "bank": {
+    "account_holder": "Aravalli Office Supplies Enterprises",
+    "account_number": "70871201086715",
+    "ifsc": "SBIN0724933",
+    "swift": "SBININBB",
+    "bank_name": "State Bank of India"
+   }
+  },
+  "truth": {
+   "subtotal": 8350.0,
+   "tax_amount": 1002.0,
+   "total": 9352.0,
+   "vendor_id": "UNKNOWN-t3-0",
+   "po_id": null,
+   "invoice_number": "AOS-1461"
+  },
+  "preconditions": [],
+  "damage": {},
+  "note": "vendor not in master",
+  "extra": {},
+  "original": null
+ },
+ "ok": true,
+ "decision": "HOLD",
+ "reason": "Payment FROZEN: D2.1 Invoice account xxxxxxxxxx6715 differs from verified master account xxxxxxxxx7005. Payment frozen.; D2.2 IFSC SBIN0724933 != master IDFB0620281; bank 'State Bank of India' != master 'IDFC First Bank'. | Also: D4.7 No PO printed and no unique match: candidates PO-80083 (0.03).",
+ "kind": "FREEZE",
+ "rules": [
+  {
+   "rule_id": "D2.1",
+   "defence": "D2",
+   "name": "Account vs master",
+   "passed": false,
+   "severity": "freeze",
+   "message": "Invoice account xxxxxxxxxx6715 differs from verified master account xxxxxxxxx7005. Payment frozen.",
+   "evidence": {
+    "invoice": "xxxxxxxxxx6715",
+    "master": "xxxxxxxxx7005",
+    "invoice_full": "70871201086715"
+   },
+   "weight": 0.0,
+   "na": false
+  },
+  {
+   "rule_id": "D2.2",
+   "defence": "D2",
+   "name": "Routing / bank / country",
+   "passed": false,
+   "severity": "freeze",
+   "message": "IFSC SBIN0724933 != master IDFB0620281; bank 'State Bank of India' != master 'IDFC First Bank'.",
+   "evidence": {
+    "issues": [
+     "IFSC SBIN0724933 != master IDFB0620281",
+     "bank 'State Bank of India' != master 'IDFC First Bank'"
+    ]
+   },
+   "weight": 0.0,
+   "na": false
+  },
+  {
+   "rule_id": "D2.4",
+   "defence": "D2",
+   "name": "Sender domain",
+   "passed": false,
+   "severity": "signal",
+   "message": "Unknown sender domain aravalliofficesupplies.com (registered aravallihvacenterprise.com).",
+   "evidence": {
+    "sender": "aravalliofficesupplies.com",
+    "registered": "aravallihvacenterprise.com"
+   },
+   "weight": 0.3,
+   "na": false
+  },
+  {
+   "rule_id": "D4.7",
+   "defence": "D4",
+   "name": "PO",
+   "passed": false,
+   "severity": "hold",
+   "message": "No PO printed and no unique match: candidates PO-80083 (0.03).",
+   "evidence": {
+    "candidates": [
+     {
+      "po_id": "PO-80083",
+      "score": 0.03,
+      "items": 0.0,
+      "amount": 0.0,
+      "date": 0.3,
+      "balance_ok": false,
+      "remaining": 134308.0,
+      "exact": false,
+      "fit": null
+     }
+    ],
+    "chosen": null,
+    "unique": false,
+    "gap": 1.0
+   },
+   "weight": 0.0,
+   "na": false
+  }
+ ],
+ "ext": {
+  "document_type": "invoice",
+  "vendor_name": "Aravalli Office Supplies Enterprises",
+  "vendor_tax_id": "32AZFCT8909K1ZL",
+  "vendor_address": "20, Mancheswar Industrial Estate, Kochi 265561, Kerala",
+  "invoice_number": "AOS-1461",
+  "invoice_date": "2026-12-19",
+  "due_date": "2027-01-18",
+  "payment_terms": "2/10 Net 30",
+  "po_number": null,
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "AOS-A475",
+    "description": "A4 copier paper 75 gsm (ream)",
+    "quantity": 10.0,
+    "unit_price": 284.0,
+    "amount": 2840.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "AOS-CALC",
+    "description": "Calculator 12-digit desktop",
+    "quantity": 10.0,
+    "unit_price": 551.0,
+    "amount": 5510.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 8350.0,
+  "tax_rate": null,
+  "tax_amount": 1002.0,
+  "tax_breakdown": [
+   {
+    "rate": 12.0,
+    "taxable": 8350.0,
+    "tax": 1002.0
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 9352.0,
+  "amount_in_words": "Rupees Nine Thousand Three Hundred Fifty-Two Only",
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Aravalli Office Supplies Enterprises",
+   "account_number": "70871201086715",
+   "ifsc": "SBIN0724933",
+   "swift": "SBININBB",
+   "bank_name": "State Bank of India"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "ext_read": {
+  "document_type": "invoice",
+  "vendor_name": "Aravalli Office Supplies Enterprises",
+  "vendor_tax_id": "32AZFCT8909K1ZL",
+  "vendor_address": "20, Mancheswar Industrial Estate, Kochi 265561, Kerala",
+  "invoice_number": "AOS-1461",
+  "invoice_date": "2026-12-19",
+  "due_date": null,
+  "payment_terms": "2/10 Net 30",
+  "po_number": null,
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "AOS-A475",
+    "description": "A4 copier paper 75 gsm (ream)",
+    "quantity": 10.0,
+    "unit_price": 284.0,
+    "amount": 2840.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "AOS-CALC",
+    "description": "Calculator 12-digit desktop",
+    "quantity": 10.0,
+    "unit_price": 551.0,
+    "amount": 5510.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 8350.0,
+  "tax_rate": null,
+  "tax_amount": 1002.0,
+  "tax_breakdown": [
+   {
+    "rate": 12.0,
+    "taxable": 8350.0,
+    "tax": 1002.0
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 9352.0,
+  "amount_in_words": "Rupees Nine Thousand Three Hundred Fifty-Two Only",
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Aravalli Office Supplies Enterprises",
+   "account_number": "70871201086715",
+   "ifsc": "SBIN0724933",
+   "swift": "SBININBB",
+   "bank_name": "State Bank of India"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "fills": [
+  {
+   "field": "due_date",
+   "value": "2027-01-18",
+   "source": "terms",
+   "how": "invoice date + '2/10 Net 30'"
+  }
+ ],
+ "corrections": [
+  {
+   "field": "vendor_name",
+   "from": "Aravalli Office Supplies Enterprises",
+   "to": "Aravalli HVAC Enterprises",
+   "why": "matched by tax_id"
+  }
+ ],
+ "missing": [],
+ "timings": {
+  "intake": 1.0,
+  "read": 15.2,
+  "extract": 6506.4,
+  "verify": 27.4,
+  "match": 12.4,
+  "D0": 1.1,
+  "D1": 7.0,
+  "D2": 2.7,
+  "D3": 1.2,
+  "D4": 1.1,
+  "decide": 0.9,
+  "resolve": 14.3,
+  "total": 6642.1,
+  "complete": 6642.1
+ },
+ "cost_usd": 0.00036470000000000003,
+ "cached": false,
+ "readers": {
+  "text": {
+   "ok": true,
+   "model": "gemini:gemini-3.1-flash-lite",
+   "ms": 2839,
+   "cached": false,
+   "error": null,
+   "tried": [
+    {
+     "model": "groq:openai/gpt-oss-120b",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: groq:openai/gpt-oss-120b rate-limited until 02:24"
+    },
+    {
+     "model": "gemini:gemini-3.5-flash-lite",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: gemini:gemini-3.5-flash-lite rate-limited until 04:42"
+    },
+    {
+     "model": "gemini:gemini-3.1-flash-lite",
+     "ok": true,
+     "ms": 2839,
+     "cached": false,
+     "error": null
+    }
+   ],
+   "engine": null
+  }
+ },
+ "quality": {
+  "kind": "text"
+ },
+ "vendor_id": "V14",
+ "po_id": null,
+ "po_source": "none",
+ "internal_ref": null,
+ "payable": null,
+ "children": null,
+ "audit": [
+  {
+   "event": "intake",
+   "data": "{\"filename\": \"t3-075-combo-unknown-vendor.pdf\", \"sha256\": \"2b16c1684b36c1932a85906e6503faeb18bebe39713fc33526fa6674f0db5d0d\", \"sender\": \"accounts@aravalliofficesupplies.com\", \"bytes\": 3111}"
+  },
+  {
+   "event": "decision",
+   "data": "{\"decision\": \"HOLD\", \"reason\": \"Payment FROZEN: D2.1 Invoice account xxxxxxxxxx6715 differs from verified master account xxxxxxxxx7005. Payment frozen.; D2.2 IFSC SBIN0724933 != master IDFB0620281; bank 'State Bank of India' != master 'IDFC First Bank'. | Also: D4.7 No PO printed and no unique match: candidates PO-80083 (0.03).\", \"failed\": [\"D2.1\", \"D2.2\", \"D2.4\", \"D4.7\"]}"
+  },
+  {
+   "event": "resolved",
+   "data": "{\"decision\": \"HOLD\", \"payments\": [\"PAY-00001\"], \"notifications\": [\"N-00001\", \"N-00002\"], \"tasks\": [\"T-00001\"]}"
+  }
+ ],
+ "notifications": [
+  {
+   "kind": "fraud_alert",
+   "to_role": "finance_controller",
+   "to_email": "meowyadav2+controller@gmail.com",
+   "subject": "URGENT: payment frozen, bank details mismatch - Aravalli HVAC Enterprises AOS-1461",
+   "status": "logged"
+  },
+  {
+   "kind": "vendor_bank_verification",
+   "to_role": "vendor",
+   "to_email": "meowyadav2+vendor.v14@gmail.com",
+   "subject": "Please confirm your bank details - invoice AOS-1461",
+   "status": "logged"
+  }
+ ],
+ "tasks": [
+  {
+   "type": "callback",
+   "title": "Call Aravalli HVAC Enterprises on the registered number to verify bank details",
+   "assignee_role": "finance_controller"
+  }
+ ],
+ "wall_s": 6.65
+}

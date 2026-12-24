@@ -1,0 +1,422 @@
+{
+ "case_id": "t3-124-5b-crop_amounts-page",
+ "split": "test_v3",
+ "gt": {
+  "case_id": "t3-124-5b-crop_amounts-page",
+  "split": "t3",
+  "scenario": "5b-crop_amounts-page",
+  "template": "minimal",
+  "template_seen": true,
+  "format": "scan300",
+  "file": "t3-124-5b-crop_amounts-page.pdf",
+  "file_type": "pdf",
+  "currency": "INR",
+  "vendor_id": "V03",
+  "sender_email": "accounts@sharavatipackagingindu.co.in",
+  "defences": [
+   "D4"
+  ],
+  "defects": [
+   "5b"
+  ],
+  "hard_negative": false,
+  "expected": {
+   "decision": "HOLD",
+   "doc_type": "invoice",
+   "rule_ids": [
+    "D4.3"
+   ],
+   "autofills": [],
+   "corrections": [],
+   "vendor_request": [],
+   "children": [],
+   "payable": null
+  },
+  "fields": {
+   "document_type": "invoice",
+   "vendor_name": "Sharavati Packaging Industries",
+   "vendor_tax_id": "29SRACM9287U1ZP",
+   "invoice_number": "SPI1340",
+   "invoice_date": "2026-12-20",
+   "due_date": null,
+   "payment_terms": "Net 30",
+   "po_number": "PO-80245",
+   "currency": "INR",
+   "billing_period": null,
+   "line_items": [
+    {
+     "item_code": "SPI-BW01",
+     "description": "Bubble wrap roll 1 m x 100 m",
+     "quantity": 12.0,
+     "unit_price": 1931,
+     "amount": 23172.0
+    },
+    {
+     "item_code": "SPI-PL12",
+     "description": "Wooden pallet 1200 x 1000 mm",
+     "quantity": 25.0,
+     "unit_price": 1266,
+     "amount": 31650.0
+    }
+   ],
+   "extra_charges": [],
+   "subtotal": 54822.0,
+   "tax_rate": 5.0,
+   "tax_amount": 2741.1,
+   "total": 57563.1,
+   "amount_in_words": null,
+   "prices_include_tax": false,
+   "bank": {
+    "account_holder": "Sharavati Packaging Industries",
+    "account_number": "52799275316098",
+    "ifsc": "SBIN0710811",
+    "swift": "SBININBB",
+    "bank_name": "State Bank of India"
+   }
+  },
+  "truth": {
+   "subtotal": 54822.0,
+   "tax_amount": 2741.1,
+   "total": 57563.1,
+   "vendor_id": "V03",
+   "po_id": "PO-80245",
+   "invoice_number": "SPI1340"
+  },
+  "preconditions": [],
+  "damage": {
+   "kind": "crop_amounts",
+   "field": null,
+   "crop_frac": 0.1675
+  },
+  "note": "",
+  "extra": {},
+  "original": null
+ },
+ "ok": true,
+ "decision": "HOLD",
+ "reason": "Needs human review: D0.5 GSTIN 29SRACM928701ZP fails its check character. Never paid; vendor asked to confirm.; D4.3 1 value(s) not found on the page: total.",
+ "kind": "HUMAN_REVIEW",
+ "rules": [
+  {
+   "rule_id": "D0.5",
+   "defence": "D0",
+   "name": "ID check digits",
+   "passed": false,
+   "severity": "hold",
+   "message": "GSTIN 29SRACM928701ZP fails its check character. Never paid; vendor asked to confirm.",
+   "evidence": {
+    "issues": [
+     "GSTIN 29SRACM928701ZP fails its check character"
+    ]
+   },
+   "weight": 0.0,
+   "na": false
+  },
+  {
+   "rule_id": "D4.3",
+   "defence": "D4",
+   "name": "Grounding",
+   "passed": false,
+   "severity": "hold",
+   "message": "1 value(s) not found on the page: total.",
+   "evidence": {
+    "ungrounded": [
+     "total"
+    ]
+   },
+   "weight": 0.0,
+   "na": false
+  }
+ ],
+ "ext": {
+  "document_type": "invoice",
+  "vendor_name": "SHARAVATI PACKAGING INDUSTRIES",
+  "vendor_tax_id": "29SRACM928701ZP",
+  "vendor_address": "217, Mancheswar Industrial Estate, Bengaluru 379788, Karnataka",
+  "invoice_number": "SPI1340",
+  "invoice_date": "2026-12-20",
+  "due_date": "2027-01-19",
+  "payment_terms": "Net,30",
+  "po_number": "PO-80245",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "SPI-BW01",
+    "description": "Bubble wrap roll 1. m X 100 m",
+    "quantity": 12.0,
+    "unit_price": 1931.0,
+    "amount": 23172.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "SPI-PL12",
+    "description": "Wooden pallet 1200 x 1000 mm",
+    "quantity": 25.0,
+    "unit_price": 1266.0,
+    "amount": 31650.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 54822.0,
+  "tax_rate": 5.0,
+  "tax_amount": 2741.1,
+  "tax_breakdown": [
+   {
+    "rate": 2.5,
+    "taxable": 54822.0,
+    "tax": 1370.55
+   },
+   {
+    "rate": 2.5,
+    "taxable": 54822.0,
+    "tax": 1370.55
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 57563.1,
+  "amount_in_words": null,
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Sharavati Packaging Industries",
+   "account_number": "52799275316098",
+   "ifsc": "SBIN0710811",
+   "swift": "SBININBB",
+   "bank_name": "State Bank of India"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "ext_read": {
+  "document_type": "invoice",
+  "vendor_name": "SHARAVATI PACKAGING INDUSTRIES",
+  "vendor_tax_id": "29SRACM928701ZP",
+  "vendor_address": "217, Mancheswar Industrial Estate, Bengaluru 379788, Karnataka",
+  "invoice_number": "SPI1340",
+  "invoice_date": "2026-12-20",
+  "due_date": null,
+  "payment_terms": "Net,30",
+  "po_number": "PO-80245",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "SPI-BWO1",
+    "description": "Bubble wrap roll 1. m X 100 m",
+    "quantity": 12.0,
+    "unit_price": 1931.0,
+    "amount": 23172.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "SPI-PL12",
+    "description": "Wooden pallet 1200 x 1000 mm",
+    "quantity": 25.0,
+    "unit_price": 1266.0,
+    "amount": 31650.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 54822.0,
+  "tax_rate": 5.0,
+  "tax_amount": 2741.1,
+  "tax_breakdown": [
+   {
+    "rate": 2.5,
+    "taxable": 54822.0,
+    "tax": 1370.55
+   },
+   {
+    "rate": 2.5,
+    "taxable": 54822.0,
+    "tax": 1370.55
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 57563.1,
+  "amount_in_words": null,
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Sharavati Packaging Industries",
+   "account_number": "52799275316098",
+   "ifsc": "SBIN0710811",
+   "swift": "SBININBB",
+   "bank_name": "State Bank of India"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "fills": [
+  {
+   "field": "due_date",
+   "value": "2027-01-19",
+   "source": "terms",
+   "how": "invoice date + 'Net,30'"
+  }
+ ],
+ "corrections": [
+  {
+   "field": "line_items.0.item_code",
+   "from": "SPI-BWO1",
+   "to": "SPI-BW01",
+   "why": "description + price match PO line"
+  }
+ ],
+ "missing": [],
+ "timings": {
+  "intake": 0.7,
+  "read": 58.8,
+  "extract": 3927.0,
+  "verify": 13.3,
+  "match": 9.2,
+  "D0": 5.4,
+  "D1": 6.9,
+  "D2": 2.1,
+  "D3": 1.0,
+  "D4": 1.1,
+  "decide": 0.9,
+  "resolve": 9.1,
+  "total": 4151.7,
+  "complete": 4151.7
+ },
+ "cost_usd": 0.0025644149999999996,
+ "cached": false,
+ "readers": {
+  "ocr": {
+   "ok": true,
+   "model": "groq:openai/gpt-oss-20b",
+   "ms": 875,
+   "cached": false,
+   "error": null,
+   "tried": [
+    {
+     "model": "groq:openai/gpt-oss-120b",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: groq:openai/gpt-oss-120b rate-limited until 04:50"
+    },
+    {
+     "model": "gemini:gemini-3.5-flash-lite",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: gemini:gemini-3.5-flash-lite rate-limited until 07:48"
+    },
+    {
+     "model": "gemini:gemini-3.1-flash-lite",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: gemini:gemini-3.1-flash-lite rate-limited until 05:02"
+    },
+    {
+     "model": "groq:openai/gpt-oss-20b",
+     "ok": true,
+     "ms": 875,
+     "cached": false,
+     "error": null
+    }
+   ],
+   "engine": "doctr"
+  },
+  "vision": {
+   "ok": true,
+   "model": "groq:qwen/qwen3.8-27b",
+   "ms": 3248,
+   "cached": true,
+   "error": null,
+   "tried": [
+    {
+     "model": "gemini:gemini-3.5-flash",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: gemini:gemini-3.5-flash rate-limited until 05:43"
+    },
+    {
+     "model": "gemini:gemini-3.5-flash-lite",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: gemini:gemini-3.5-flash-lite rate-limited until 07:48"
+    },
+    {
+     "model": "gemini:gemini-3.1-flash-lite",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: gemini:gemini-3.1-flash-lite rate-limited until 05:02"
+    },
+    {
+     "model": "groq:qwen/qwen3.8-27b",
+     "ok": true,
+     "ms": 3248,
+     "cached": true,
+     "error": null
+    }
+   ],
+   "engine": null
+  }
+ },
+ "quality": {
+  "kind": "scan",
+  "rotation": 0,
+  "skew": 0.4,
+  "perspective": false,
+  "blur": 658.7,
+  "usable": true,
+  "pages": 1,
+  "ocr_engine": "doctr",
+  "ocr_conf": 0.962
+ },
+ "vendor_id": "V03",
+ "po_id": "PO-80245",
+ "po_source": "invoice",
+ "internal_ref": null,
+ "payable": 57563.1,
+ "children": null,
+ "audit": [
+  {
+   "event": "intake",
+   "data": "{\"filename\": \"t3-124-5b-crop_amounts-page.pdf\", \"sha256\": \"1cb54d888a3b5c766c91f2d53726d9a804ef0a19fab2ce49e4d5206b45dec188\", \"sender\": \"accounts@sharavatipackagingindu.co.in\", \"bytes\": 570990}"
+  },
+  {
+   "event": "decision",
+   "data": "{\"decision\": \"HOLD\", \"reason\": \"Needs human review: D0.5 GSTIN 29SRACM928701ZP fails its check character. Never paid; vendor asked to confirm.; D4.3 1 value(s) not found on the page: total.\", \"failed\": [\"D0.5\", \"D4.3\"]}"
+  },
+  {
+   "event": "resolved",
+   "data": "{\"decision\": \"HOLD\", \"payments\": [], \"notifications\": [], \"tasks\": [\"T-00001\"]}"
+  }
+ ],
+ "notifications": [],
+ "tasks": [
+  {
+   "type": "scan_review",
+   "title": "Review SPI1340: Needs human review: D0.5 GSTIN 29SRACM928701ZP fails its check character. Never paid, vendor asked to confirm and D4.3 1 value(s) not found on the page: total.",
+   "assignee_role": "ap"
+  }
+ ],
+ "wall_s": 4.16
+}

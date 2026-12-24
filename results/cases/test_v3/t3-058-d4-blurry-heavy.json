@@ -1,0 +1,570 @@
+{
+ "case_id": "t3-058-d4-blurry-heavy",
+ "split": "test_v3",
+ "gt": {
+  "case_id": "t3-058-d4-blurry-heavy",
+  "split": "t3",
+  "scenario": "d4-blurry-heavy",
+  "template": "gst_einvoice",
+  "template_seen": true,
+  "format": "blur_heavy",
+  "file": "t3-058-d4-blurry-heavy.jpg",
+  "file_type": "jpg",
+  "currency": "INR",
+  "vendor_id": "V06",
+  "sender_email": "accounts@amritfasteners.co.in",
+  "defences": [
+   "D4"
+  ],
+  "defects": [],
+  "hard_negative": false,
+  "expected": {
+   "decision": "HOLD",
+   "doc_type": "invoice",
+   "rule_ids": [
+    "D4.1",
+    "D4.3"
+   ],
+   "autofills": [],
+   "corrections": [],
+   "vendor_request": [],
+   "children": [],
+   "payable": null
+  },
+  "fields": {
+   "document_type": "invoice",
+   "vendor_name": "Amrit Fasteners Pvt Ltd",
+   "vendor_tax_id": "07AZKCF8884Y1ZL",
+   "invoice_number": "AFP/26-27/1639",
+   "invoice_date": "2026-12-17",
+   "due_date": null,
+   "payment_terms": "Net 30",
+   "po_number": "PO-80115",
+   "currency": "INR",
+   "billing_period": null,
+   "line_items": [
+    {
+     "item_code": "AFP-AN10",
+     "description": "Anchor fastener 10 mm (pack of 50)",
+     "quantity": 8.0,
+     "unit_price": 1974,
+     "amount": 15792.0
+    },
+    {
+     "item_code": "AFP-WS12",
+     "description": "Flat washer 12 mm (box of 200)",
+     "quantity": 50.0,
+     "unit_price": 431,
+     "amount": 21550.0
+    }
+   ],
+   "extra_charges": [],
+   "subtotal": 37342.0,
+   "tax_rate": 5.0,
+   "tax_amount": 1867.1,
+   "total": 39209.1,
+   "amount_in_words": "Rupees Thirty-Nine Thousand Two Hundred Nine and Ten Paise Only",
+   "prices_include_tax": false,
+   "bank": {
+    "account_holder": "Amrit Fasteners Pvt Ltd",
+    "account_number": "46936279784768",
+    "ifsc": "KKBK0316435",
+    "swift": "KKBKINBB",
+    "bank_name": "Kotak Mahindra Bank"
+   }
+  },
+  "truth": {
+   "subtotal": 37342.0,
+   "tax_amount": 1867.1,
+   "total": 39209.1,
+   "vendor_id": "V06",
+   "po_id": "PO-80115",
+   "invoice_number": "AFP/26-27/1639"
+  },
+  "preconditions": [],
+  "damage": {},
+  "note": "",
+  "extra": {},
+  "original": null
+ },
+ "ok": true,
+ "decision": "HOLD",
+ "reason": "Needs human review: D4.1 Image too degraded to read reliably (sharpness 3).; D4.3 9 value(s) not found on the page: total, line_items.0.quantity, line_items.0.unit_price, line_items.0.amount, line_items.1.quantity, line_items.1.unit_price.; D4.4 Readers disagree on vendor_name, invoice_number, invoice_date, po_number, bank.account_number; cannot pick a value safely.; D4.6 Cannot fill from trusted data: invoice_date (missing), invoice_number (not printed). Vendor request sent; internal ref IP-INT-00001.",
+ "kind": "HUMAN_REVIEW",
+ "rules": [
+  {
+   "rule_id": "D4.1",
+   "defence": "D4",
+   "name": "Image quality",
+   "passed": false,
+   "severity": "hold",
+   "message": "Image too degraded to read reliably (sharpness 3).",
+   "evidence": {
+    "kind": "scan",
+    "rotation": 0,
+    "skew": 0.0,
+    "perspective": false,
+    "blur": 2.9,
+    "usable": false,
+    "pages": 1,
+    "ocr_engine": "doctr",
+    "ocr_conf": 0.765
+   },
+   "weight": 0.0,
+   "na": false
+  },
+  {
+   "rule_id": "D4.3",
+   "defence": "D4",
+   "name": "Grounding",
+   "passed": false,
+   "severity": "hold",
+   "message": "9 value(s) not found on the page: total, line_items.0.quantity, line_items.0.unit_price, line_items.0.amount, line_items.1.quantity, line_items.1.unit_price.",
+   "evidence": {
+    "ungrounded": [
+     "total",
+     "line_items.0.quantity",
+     "line_items.0.unit_price",
+     "line_items.0.amount",
+     "line_items.1.quantity",
+     "line_items.1.unit_price",
+     "line_items.1.amount",
+     "subtotal",
+     "tax_amount"
+    ]
+   },
+   "weight": 0.0,
+   "na": false
+  },
+  {
+   "rule_id": "D4.4",
+   "defence": "D4",
+   "name": "Reader agreement",
+   "passed": false,
+   "severity": "hold",
+   "message": "Readers disagree on vendor_name, invoice_number, invoice_date, po_number, bank.account_number; cannot pick a value safely.",
+   "evidence": {
+    "disagree": [
+     "vendor_name",
+     "invoice_number",
+     "invoice_date",
+     "po_number",
+     "bank.account_number"
+    ],
+    "alternatives": {
+     "vendor_name": "Amrit Fasteners Pvt Ltd",
+     "invoice_number": "ABFP/20-21/1039",
+     "invoice_date": "2020-11-11",
+     "po_number": "PO-00115",
+     "bank.account_number": "1000000101010100"
+    }
+   },
+   "weight": 0.0,
+   "na": false
+  },
+  {
+   "rule_id": "D4.6",
+   "defence": "D4",
+   "name": "Fill / correct",
+   "passed": false,
+   "severity": "hold",
+   "message": "Cannot fill from trusted data: invoice_date (missing), invoice_number (not printed). Vendor request sent; internal ref IP-INT-00001.",
+   "evidence": {
+    "missing": [
+     {
+      "field": "invoice_date",
+      "why": "missing"
+     },
+     {
+      "field": "invoice_number",
+      "why": "not printed"
+     }
+    ],
+    "fills": [
+     {
+      "field": "vendor_tax_id",
+      "value": "07AZKCF8884Y1ZL",
+      "source": "vendor_master",
+      "how": "vendor master record"
+     },
+     {
+      "field": "vendor_name",
+      "value": "Amrit Fasteners Pvt Ltd",
+      "source": "vendor_master",
+      "how": "identified by sender_domain"
+     },
+     {
+      "field": "bank.account_number",
+      "value": "46936279784768",
+      "source": "vendor_master",
+      "how": "no bank details printed; verified master account"
+     },
+     {
+      "field": "currency",
+      "value": "INR",
+      "source": "vendor_master",
+      "how": "PO / vendor currency"
+     }
+    ],
+    "corrections": []
+   },
+   "weight": 0.0,
+   "na": false
+  },
+  {
+   "rule_id": "D4.7",
+   "defence": "D4",
+   "name": "PO",
+   "passed": false,
+   "severity": "hold",
+   "message": "No PO printed and no unique match: candidates PO-80115 (0.59), PO-80264 (0.59), PO-80267 (0.49).",
+   "evidence": {
+    "candidates": [
+     {
+      "po_id": "PO-80115",
+      "score": 0.593,
+      "items": 0.6,
+      "amount": 0.98,
+      "date": 0.3,
+      "balance_ok": false,
+      "remaining": 37342.0,
+      "exact": false,
+      "fit": null
+     },
+     {
+      "po_id": "PO-80264",
+      "score": 0.587,
+      "items": 0.6,
+      "amount": 0.96,
+      "date": 0.3,
+      "balance_ok": false,
+      "remaining": 39855.0,
+      "exact": false,
+      "fit": null
+     },
+     {
+      "po_id": "PO-80267",
+      "score": 0.491,
+      "items": 0.6,
+      "amount": 0.64,
+      "date": 0.3,
+      "balance_ok": false,
+      "remaining": 52131.0,
+      "exact": false,
+      "fit": null
+     },
+     {
+      "po_id": "PO-80010",
+      "score": 0.426,
+      "items": 0.3,
+      "amount": 0.87,
+      "date": 0.3,
+      "balance_ok": false,
+      "remaining": 33236.0,
+      "exact": false,
+      "fit": null
+     },
+     {
+      "po_id": "PO-80200",
+      "score": 0.365,
+      "items": 0.3,
+      "amount": 0.67,
+      "date": 0.3,
+      "balance_ok": false,
+      "remaining": 25490.0,
+      "exact": false,
+      "fit": null
+     }
+    ],
+    "chosen": null,
+    "unique": false,
+    "gap": 0.006
+   },
+   "weight": 0.0,
+   "na": false
+  }
+ ],
+ "ext": {
+  "document_type": "invoice",
+  "vendor_name": "Amrit Fasteners Pvt Ltd",
+  "vendor_tax_id": "07AZKCF8884Y1ZL",
+  "vendor_address": null,
+  "invoice_number": null,
+  "invoice_date": null,
+  "due_date": null,
+  "payment_terms": null,
+  "po_number": null,
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "AFP-001-1",
+    "description": "Anchor fastener 10 mm pack of 100",
+    "quantity": 10.0,
+    "unit_price": 1575.0,
+    "amount": 15750.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "AFP-002-2",
+    "description": "Flat washer 12 mm pack of 500",
+    "quantity": 50.0,
+    "unit_price": 450.0,
+    "amount": 22500.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 38250.0,
+  "tax_rate": null,
+  "tax_amount": 6885.0,
+  "tax_breakdown": [],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 45135.0,
+  "amount_in_words": null,
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Amrit Fasteners Pvt Ltd",
+   "account_number": "46936279784768",
+   "ifsc": "KKBK0316435",
+   "swift": "KKBKINBB",
+   "bank_name": "Kotak Mahindra Bank"
+  },
+  "confidence": {
+   "vendor_name": 0.0,
+   "invoice_number": 0.0,
+   "invoice_date": 0.0,
+   "po_number": 0.0,
+   "line_items": 0.0,
+   "total": 0.0,
+   "bank": 0.0
+  }
+ },
+ "ext_read": {
+  "document_type": "invoice",
+  "vendor_name": null,
+  "vendor_tax_id": null,
+  "vendor_address": null,
+  "invoice_number": null,
+  "invoice_date": null,
+  "due_date": null,
+  "payment_terms": null,
+  "po_number": null,
+  "currency": null,
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "AFP-001-1",
+    "description": "Anchor fastener 10 mm pack of 100",
+    "quantity": 10.0,
+    "unit_price": 1575.0,
+    "amount": 15750.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "AFP-002-2",
+    "description": "Flat washer 12 mm pack of 500",
+    "quantity": 50.0,
+    "unit_price": 450.0,
+    "amount": 22500.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 38250.0,
+  "tax_rate": null,
+  "tax_amount": 6885.0,
+  "tax_breakdown": [],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 45135.0,
+  "amount_in_words": null,
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": null,
+   "account_number": null,
+   "ifsc": null,
+   "swift": null,
+   "bank_name": null
+  },
+  "confidence": {
+   "vendor_name": 0.0,
+   "invoice_number": 0.0,
+   "invoice_date": 0.0,
+   "po_number": 0.0,
+   "line_items": 0.0,
+   "total": 0.0,
+   "bank": 0.0
+  }
+ },
+ "fills": [
+  {
+   "field": "vendor_tax_id",
+   "value": "07AZKCF8884Y1ZL",
+   "source": "vendor_master",
+   "how": "vendor master record"
+  },
+  {
+   "field": "vendor_name",
+   "value": "Amrit Fasteners Pvt Ltd",
+   "source": "vendor_master",
+   "how": "identified by sender_domain"
+  },
+  {
+   "field": "bank.account_number",
+   "value": "46936279784768",
+   "source": "vendor_master",
+   "how": "no bank details printed; verified master account"
+  },
+  {
+   "field": "currency",
+   "value": "INR",
+   "source": "vendor_master",
+   "how": "PO / vendor currency"
+  }
+ ],
+ "corrections": [],
+ "missing": [
+  {
+   "field": "invoice_date",
+   "why": "missing"
+  },
+  {
+   "field": "invoice_number",
+   "why": "not printed"
+  }
+ ],
+ "timings": {
+  "intake": 0.8,
+  "read": 6774.5,
+  "extract": 20549.8,
+  "verify": 80.7,
+  "match": 18.9,
+  "D0": 1.3,
+  "D1": 6.6,
+  "D2": 1.8,
+  "D3": 0.9,
+  "D4": 1.1,
+  "decide": 0.8,
+  "resolve": 9.5,
+  "total": 27497.5,
+  "complete": 27497.5
+ },
+ "cost_usd": 0.0006524,
+ "cached": false,
+ "readers": {
+  "ocr": {
+   "ok": true,
+   "model": "gemini:gemini-3.1-flash-lite",
+   "ms": 1579,
+   "cached": false,
+   "error": null,
+   "tried": [
+    {
+     "model": "groq:openai/gpt-oss-120b",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: groq:openai/gpt-oss-120b rate-limited until 02:24"
+    },
+    {
+     "model": "gemini:gemini-3.5-flash-lite",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: gemini:gemini-3.5-flash-lite rate-limited until 04:42"
+    },
+    {
+     "model": "gemini:gemini-3.1-flash-lite",
+     "ok": true,
+     "ms": 1579,
+     "cached": false,
+     "error": null
+    }
+   ],
+   "engine": "doctr"
+  },
+  "vision": {
+   "ok": true,
+   "model": "gemini:gemini-3.1-flash-lite",
+   "ms": 3765,
+   "cached": false,
+   "error": null,
+   "tried": [
+    {
+     "model": "gemini:gemini-3.5-flash",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: gemini:gemini-3.5-flash rate-limited until 02:24"
+    },
+    {
+     "model": "gemini:gemini-3.5-flash-lite",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: gemini:gemini-3.5-flash-lite rate-limited until 04:42"
+    },
+    {
+     "model": "gemini:gemini-3.1-flash-lite",
+     "ok": true,
+     "ms": 3765,
+     "cached": false,
+     "error": null
+    }
+   ],
+   "engine": null
+  }
+ },
+ "quality": {
+  "kind": "scan",
+  "rotation": 0,
+  "skew": 0.0,
+  "perspective": false,
+  "blur": 2.9,
+  "usable": false,
+  "pages": 1,
+  "ocr_engine": "doctr",
+  "ocr_conf": 0.765
+ },
+ "vendor_id": "V06",
+ "po_id": null,
+ "po_source": "none",
+ "internal_ref": "IP-INT-00001",
+ "payable": null,
+ "children": null,
+ "audit": [
+  {
+   "event": "intake",
+   "data": "{\"filename\": \"t3-058-d4-blurry-heavy.jpg\", \"sha256\": \"bbd56c3394ccca36e33fcbb1ce2673597f1f1432b6a7448c07249bf273f823ca\", \"sender\": \"accounts@amritfasteners.co.in\", \"bytes\": 129698}"
+  },
+  {
+   "event": "decision",
+   "data": "{\"decision\": \"HOLD\", \"reason\": \"Needs human review: D4.1 Image too degraded to read reliably (sharpness 3).; D4.3 9 value(s) not found on the page: total, line_items.0.quantity, line_items.0.unit_price, line_items.0.amount, line_items.1.quantity, line_items.1.unit_price.; D4.4 Readers disagree on vendor_name, invoice_number, invoice_date, po_number, bank.account_number; cannot pick a value safely.; D4.6 Cannot fill from trusted data: invoice_date (missing), invoice_number (not printed). Vendor request sent; internal ref IP-INT-00001.\", \"failed\": [\"D4.1\", \"D4.3\", \"D4.4\", \"D4.6\", \"D4.7\"]}"
+  },
+  {
+   "event": "resolved",
+   "data": "{\"decision\": \"HOLD\", \"payments\": [], \"notifications\": [\"N-00001\"], \"tasks\": [\"T-00001\"]}"
+  }
+ ],
+ "notifications": [
+  {
+   "kind": "vendor_request",
+   "to_role": "vendor",
+   "to_email": "meowyadav2+vendor.v06@gmail.com",
+   "subject": "Information needed for your invoice IP-INT-00001",
+   "status": "logged"
+  }
+ ],
+ "tasks": [
+  {
+   "type": "scan_review",
+   "title": "Review IP-INT-00001: Needs human review: D4.1 Image too degraded to read reliably (sharpness 3), D4.3 9 value(s) not found on the page: total, line 1 quantity, line 1 unit price, li",
+   "assignee_role": "ap"
+  }
+ ],
+ "wall_s": 27.5
+}

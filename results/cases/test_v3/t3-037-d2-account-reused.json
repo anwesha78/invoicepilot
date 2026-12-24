@@ -1,0 +1,387 @@
+{
+ "case_id": "t3-037-d2-account-reused",
+ "split": "test_v3",
+ "gt": {
+  "case_id": "t3-037-d2-account-reused",
+  "split": "t3",
+  "scenario": "d2-account-reused",
+  "template": "us_sales_tax",
+  "template_seen": true,
+  "format": "born_digital",
+  "file": "t3-037-d2-account-reused.pdf",
+  "file_type": "pdf",
+  "currency": "USD",
+  "vendor_id": "VX6",
+  "sender_email": "accounts@stoneharboranalyticsin.com",
+  "defences": [
+   "D2"
+  ],
+  "defects": [],
+  "hard_negative": false,
+  "expected": {
+   "decision": "HOLD",
+   "doc_type": "invoice",
+   "rule_ids": [
+    "D2.7",
+    "D2.1"
+   ],
+   "autofills": [],
+   "corrections": [],
+   "vendor_request": [],
+   "children": [],
+   "payable": null
+  },
+  "fields": {
+   "document_type": "invoice",
+   "vendor_name": "Stone Harbor Analytics Inc.",
+   "vendor_tax_id": "70-9276316",
+   "invoice_number": "SH/26-27/1300",
+   "invoice_date": "2026-12-15",
+   "due_date": null,
+   "payment_terms": "Net 30",
+   "po_number": "PO-80080",
+   "currency": "USD",
+   "billing_period": null,
+   "line_items": [
+    {
+     "item_code": "SH-DSHM",
+     "description": "Analytics dashboard subscription - monthly",
+     "quantity": 10.0,
+     "unit_price": 4197.94,
+     "amount": 41979.4
+    },
+    {
+     "item_code": "SH-CONH",
+     "description": "Data consulting (per hour)",
+     "quantity": 12.0,
+     "unit_price": 178.97,
+     "amount": 2147.64
+    }
+   ],
+   "extra_charges": [],
+   "subtotal": 44127.04,
+   "tax_rate": 8.25,
+   "tax_amount": 3640.48,
+   "total": 47767.52,
+   "amount_in_words": null,
+   "prices_include_tax": false,
+   "bank": {
+    "account_holder": "Stone Harbor Analytics Inc.",
+    "account_number": "292531804604",
+    "ifsc": null,
+    "swift": "CHASUS33XXX",
+    "bank_name": "JPMorgan Chase Bank"
+   }
+  },
+  "truth": {
+   "subtotal": 44127.04,
+   "tax_amount": 3640.48,
+   "total": 47767.52,
+   "vendor_id": "VX6",
+   "po_id": "PO-80080",
+   "invoice_number": "SH/26-27/1300"
+  },
+  "preconditions": [],
+  "damage": {},
+  "note": "",
+  "extra": {},
+  "original": null
+ },
+ "ok": true,
+ "decision": "HOLD",
+ "reason": "Payment FROZEN: D2.1 Invoice account xxxxxxxx4604 differs from verified master account xxxxxxxx2861. Payment frozen.; D2.7 Account xxxxxxxx4604 is registered to vendor Copper Hill Analytics Inc. (VX3). | Also: D1.6 Invoice bank account belongs to another vendor record: Copper Hill Analytics Inc. (VX3).",
+ "kind": "FREEZE",
+ "rules": [
+  {
+   "rule_id": "D1.6",
+   "defence": "D1",
+   "name": "Cross-vendor",
+   "passed": false,
+   "severity": "hold",
+   "message": "Invoice bank account belongs to another vendor record: Copper Hill Analytics Inc. (VX3).",
+   "evidence": {
+    "other_vendor": "VX3",
+    "field": "bank account"
+   },
+   "weight": 0.6,
+   "na": false
+  },
+  {
+   "rule_id": "D2.1",
+   "defence": "D2",
+   "name": "Account vs master",
+   "passed": false,
+   "severity": "freeze",
+   "message": "Invoice account xxxxxxxx4604 differs from verified master account xxxxxxxx2861. Payment frozen.",
+   "evidence": {
+    "invoice": "xxxxxxxx4604",
+    "master": "xxxxxxxx2861",
+    "invoice_full": "292531804604"
+   },
+   "weight": 0.0,
+   "na": false
+  },
+  {
+   "rule_id": "D2.6",
+   "defence": "D2",
+   "name": "Behaviour",
+   "passed": false,
+   "severity": "signal",
+   "message": "first payment to this account.",
+   "evidence": {
+    "z_score": 0.99,
+    "history": 11,
+    "signals": [
+     "first payment to this account"
+    ],
+    "verified_change": false
+   },
+   "weight": 0.3,
+   "na": false
+  },
+  {
+   "rule_id": "D2.7",
+   "defence": "D2",
+   "name": "Account reuse",
+   "passed": false,
+   "severity": "freeze",
+   "message": "Account xxxxxxxx4604 is registered to vendor Copper Hill Analytics Inc. (VX3).",
+   "evidence": {
+    "owner": "vendor Copper Hill Analytics Inc. (VX3)"
+   },
+   "weight": 0.0,
+   "na": false
+  }
+ ],
+ "ext": {
+  "document_type": "invoice",
+  "vendor_name": "Stone Harbor Analytics Inc.",
+  "vendor_tax_id": "70-9276316",
+  "vendor_address": "87 Commerce Drive, San Antonio, TX",
+  "invoice_number": "SH/26-27/1300",
+  "invoice_date": "2026-12-15",
+  "due_date": "2027-01-14",
+  "payment_terms": "Net 30",
+  "po_number": "PO-80080",
+  "currency": "USD",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "SH-DSHM",
+    "description": "Analytics dashboard subscription - monthly",
+    "quantity": 10.0,
+    "unit_price": 4197.94,
+    "amount": 41979.4,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "SH-CONH",
+    "description": "Data consulting (per hour)",
+    "quantity": 12.0,
+    "unit_price": 178.97,
+    "amount": 2147.64,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 44127.04,
+  "tax_rate": 8.25,
+  "tax_amount": 3640.48,
+  "tax_breakdown": [],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 47767.52,
+  "amount_in_words": null,
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Stone Harbor Analytics Inc.",
+   "account_number": "292531804604",
+   "ifsc": null,
+   "swift": "CHASUS33XXX",
+   "bank_name": "JPMorgan Chase Bank"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "ext_read": {
+  "document_type": "invoice",
+  "vendor_name": "Stone Harbor Analytics Inc.",
+  "vendor_tax_id": "70-9276316",
+  "vendor_address": "87 Commerce Drive, San Antonio, TX",
+  "invoice_number": "SH/26-27/1300",
+  "invoice_date": "2026-12-15",
+  "due_date": null,
+  "payment_terms": "Net 30",
+  "po_number": "PO-80080",
+  "currency": "USD",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "SH-DSHM",
+    "description": "Analytics dashboard subscription - monthly",
+    "quantity": 10.0,
+    "unit_price": 4197.94,
+    "amount": 41979.4,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "SH-CONH",
+    "description": "Data consulting (per hour)",
+    "quantity": 12.0,
+    "unit_price": 178.97,
+    "amount": 2147.64,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 44127.04,
+  "tax_rate": 8.25,
+  "tax_amount": 3640.48,
+  "tax_breakdown": [],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 47767.52,
+  "amount_in_words": null,
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Stone Harbor Analytics Inc.",
+   "account_number": "292531804604",
+   "ifsc": null,
+   "swift": "CHASUS33XXX",
+   "bank_name": "JPMorgan Chase Bank"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "fills": [
+  {
+   "field": "due_date",
+   "value": "2027-01-14",
+   "source": "terms",
+   "how": "invoice date + 'Net 30'"
+  }
+ ],
+ "corrections": [],
+ "missing": [],
+ "timings": {
+  "intake": 0.9,
+  "read": 16.7,
+  "extract": 12343.7,
+  "verify": 23.7,
+  "match": 8.7,
+  "D0": 1.2,
+  "D1": 143.3,
+  "D2": 2.1,
+  "D3": 1.0,
+  "D4": 1.1,
+  "decide": 0.9,
+  "resolve": 18.1,
+  "total": 12611.7,
+  "complete": 12611.7
+ },
+ "cost_usd": 0.0003083,
+ "cached": false,
+ "readers": {
+  "text": {
+   "ok": true,
+   "model": "gemini:gemini-3.1-flash-lite",
+   "ms": 2111,
+   "cached": false,
+   "error": null,
+   "tried": [
+    {
+     "model": "groq:openai/gpt-oss-120b",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: groq:openai/gpt-oss-120b rate-limited until 02:24"
+    },
+    {
+     "model": "gemini:gemini-3.5-flash-lite",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: gemini:gemini-3.5-flash-lite rate-limited until 04:42"
+    },
+    {
+     "model": "gemini:gemini-3.1-flash-lite",
+     "ok": true,
+     "ms": 2111,
+     "cached": false,
+     "error": null
+    }
+   ],
+   "engine": null
+  }
+ },
+ "quality": {
+  "kind": "text"
+ },
+ "vendor_id": "VX6",
+ "po_id": "PO-80080",
+ "po_source": "invoice",
+ "internal_ref": null,
+ "payable": 47767.520000000004,
+ "children": null,
+ "audit": [
+  {
+   "event": "intake",
+   "data": "{\"filename\": \"t3-037-d2-account-reused.pdf\", \"sha256\": \"663e24e9a196495e4847919208c9de76b7df7da38e16556df37424d8fb6829b4\", \"sender\": \"accounts@stoneharboranalyticsin.com\", \"bytes\": 2906}"
+  },
+  {
+   "event": "decision",
+   "data": "{\"decision\": \"HOLD\", \"reason\": \"Payment FROZEN: D2.1 Invoice account xxxxxxxx4604 differs from verified master account xxxxxxxx2861. Payment frozen.; D2.7 Account xxxxxxxx4604 is registered to vendor Copper Hill Analytics Inc. (VX3). | Also: D1.6 Invoice bank account belongs to another vendor record: Copper Hill Analytics Inc. (VX3).\", \"failed\": [\"D1.6\", \"D2.1\", \"D2.6\", \"D2.7\"]}"
+  },
+  {
+   "event": "resolved",
+   "data": "{\"decision\": \"HOLD\", \"payments\": [\"PAY-00001\"], \"notifications\": [\"N-00001\", \"N-00002\", \"N-00003\"], \"tasks\": [\"T-00001\"]}"
+  }
+ ],
+ "notifications": [
+  {
+   "kind": "fraud_alert",
+   "to_role": "finance_controller",
+   "to_email": "meowyadav2+controller@gmail.com",
+   "subject": "URGENT: payment frozen, bank details mismatch - Stone Harbor Analytics Inc. SH/26-27/1300",
+   "status": "logged"
+  },
+  {
+   "kind": "vendor_bank_verification",
+   "to_role": "vendor",
+   "to_email": "meowyadav2+vendor.vx6@gmail.com",
+   "subject": "Please confirm your bank details - invoice SH/26-27/1300",
+   "status": "logged"
+  },
+  {
+   "kind": "po_owner_fraud_notice",
+   "to_role": "po_owner",
+   "to_email": "meowyadav2+po.neha@gmail.com",
+   "subject": "FYI: payment on PO PO-80080 frozen",
+   "status": "logged"
+  }
+ ],
+ "tasks": [
+  {
+   "type": "callback",
+   "title": "Call Stone Harbor Analytics Inc. on the registered number to verify bank details",
+   "assignee_role": "finance_controller"
+  }
+ ],
+ "wall_s": 12.62
+}

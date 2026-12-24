@@ -1,0 +1,457 @@
+{
+ "case_id": "t3-019-d1-renumber-format",
+ "split": "test_v3",
+ "gt": {
+  "case_id": "t3-019-d1-renumber-format",
+  "split": "t3",
+  "scenario": "d1-renumber-format",
+  "template": "freelancer",
+  "template_seen": false,
+  "format": "born_digital",
+  "file": "t3-019-d1-renumber-format.pdf",
+  "file_type": "pdf",
+  "currency": "INR",
+  "vendor_id": "V04",
+  "sender_email": "accounts@navkarvalvestraders.com",
+  "defences": [
+   "D1"
+  ],
+  "defects": [],
+  "hard_negative": false,
+  "expected": {
+   "decision": "REJECTED",
+   "doc_type": "invoice",
+   "rule_ids": [
+    "D1.3"
+   ],
+   "autofills": [],
+   "corrections": [],
+   "vendor_request": [],
+   "children": [],
+   "payable": null
+  },
+  "fields": {
+   "document_type": "invoice",
+   "vendor_name": "Navkar Valves Traders",
+   "vendor_tax_id": "23NJGCS7724Y1ZG",
+   "invoice_number": "800",
+   "invoice_date": "2026-11-21",
+   "due_date": null,
+   "payment_terms": "Net 45",
+   "po_number": "PO-80041",
+   "currency": "INR",
+   "billing_period": null,
+   "line_items": [
+    {
+     "item_code": "NVT-VLV25",
+     "description": "Stainless ball valve DN25",
+     "quantity": 25.0,
+     "unit_price": 7306,
+     "amount": 182650.0
+    },
+    {
+     "item_code": "NVT-GSK50",
+     "description": "Spiral wound gasket DN50",
+     "quantity": 5.0,
+     "unit_price": 1061,
+     "amount": 5305.0
+    },
+    {
+     "item_code": "NVT-CHK40",
+     "description": "Check valve DN40 PN16",
+     "quantity": 25.0,
+     "unit_price": 7856,
+     "amount": 196400.0
+    }
+   ],
+   "extra_charges": [],
+   "subtotal": 384355.0,
+   "tax_rate": 18.0,
+   "tax_amount": 69183.9,
+   "total": 453538.9,
+   "amount_in_words": null,
+   "prices_include_tax": false,
+   "bank": {
+    "account_holder": "Navkar Valves Traders",
+    "account_number": "38994878036012",
+    "ifsc": "SBIN0976878",
+    "swift": "SBININBB",
+    "bank_name": "State Bank of India"
+   }
+  },
+  "truth": {
+   "subtotal": 384355.0,
+   "tax_amount": 69183.9,
+   "total": 453538.9,
+   "vendor_id": "V04",
+   "po_id": "PO-80041",
+   "invoice_number": "800"
+  },
+  "preconditions": [],
+  "damage": {},
+  "note": "INV-0800 -> 800",
+  "extra": {},
+  "original": {
+   "invoice_no": "INV-0800",
+   "payment_ref": "UTR202644191705",
+   "paid_date": "2026-12-12",
+   "amount": 453538.9,
+   "vendor_id": "V04"
+  }
+ },
+ "ok": true,
+ "decision": "REJECTED",
+ "reason": "Duplicate of INV-0800 paid on 2026-12-12 (ref UTR202644191705); duplicate score 1.00. D1.3 Invoice no. '800' normalises to '800', same as INV-0800 from this vendor.",
+ "kind": "DUPLICATE",
+ "rules": [
+  {
+   "rule_id": "D1.3",
+   "defence": "D1",
+   "name": "Normalised invoice no.",
+   "passed": false,
+   "severity": "reject",
+   "message": "Invoice no. '800' normalises to '800', same as INV-0800 from this vendor.",
+   "evidence": {
+    "normalised": "800",
+    "original": "INV-0800"
+   },
+   "weight": 1.0,
+   "na": false
+  },
+  {
+   "rule_id": "D1.5",
+   "defence": "D1",
+   "name": "Near-match",
+   "passed": false,
+   "severity": "hold",
+   "message": "Similar to INV-0800: same PO, amount within 1% (453,538.90 vs 453,538.90), dated 2026-11-21.",
+   "evidence": {
+    "original": "INV-0800",
+    "their_amount": 453538.9,
+    "our_amount": 453538.9,
+    "their_date": "2026-11-21"
+   },
+   "weight": 0.6,
+   "na": false
+  },
+  {
+   "rule_id": "D3.2",
+   "defence": "D3",
+   "name": "Qty billed <= received",
+   "passed": false,
+   "severity": "hold",
+   "message": "Line 1 (NVT-VLV25): billed 25 but only 0 received and not yet billed (GRN 25, billed before 25).",
+   "evidence": {
+    "issues": [
+     {
+      "line": 1,
+      "item": "NVT-VLV25",
+      "billed": 25.0,
+      "received_unbilled": 0.0,
+      "received": 25.0,
+      "billed_before": 25.0
+     },
+     {
+      "line": 2,
+      "item": "NVT-GSK50",
+      "billed": 5.0,
+      "received_unbilled": 0.0,
+      "received": 5.0,
+      "billed_before": 5.0
+     },
+     {
+      "line": 3,
+      "item": "NVT-CHK40",
+      "billed": 25.0,
+      "received_unbilled": 0.0,
+      "received": 25.0,
+      "billed_before": 25.0
+     }
+    ]
+   },
+   "weight": 0.0,
+   "na": false
+  },
+  {
+   "rule_id": "D3.4",
+   "defence": "D3",
+   "name": "Cumulative <= PO",
+   "passed": false,
+   "severity": "hold",
+   "message": "Line 1 (NVT-VLV25): 25 already billed of PO qty 25; billing 25 more exceeds the PO.",
+   "evidence": {
+    "issues": [
+     {
+      "line": 1,
+      "item": "NVT-VLV25",
+      "billed": 25.0,
+      "po_qty": 25.0,
+      "billed_before": 25.0
+     },
+     {
+      "line": 2,
+      "item": "NVT-GSK50",
+      "billed": 5.0,
+      "po_qty": 5.0,
+      "billed_before": 5.0
+     },
+     {
+      "line": 3,
+      "item": "NVT-CHK40",
+      "billed": 25.0,
+      "po_qty": 25.0,
+      "billed_before": 25.0
+     }
+    ]
+   },
+   "weight": 0.0,
+   "na": false
+  }
+ ],
+ "ext": {
+  "document_type": "invoice",
+  "vendor_name": "Navkar Valves Traders",
+  "vendor_tax_id": "23NJGCS7724Y1ZG",
+  "vendor_address": "108, Okhla Phase III, Indore 331307, Madhya Pradesh",
+  "invoice_number": "800",
+  "invoice_date": "2026-11-21",
+  "due_date": "2027-01-05",
+  "payment_terms": "Net 45",
+  "po_number": "PO-80041",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": null,
+    "description": "Stainless ball valve DN25",
+    "quantity": 25.0,
+    "unit_price": 7306.0,
+    "amount": 182650.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": null,
+    "description": "Spiral wound gasket DN50",
+    "quantity": 5.0,
+    "unit_price": 1061.0,
+    "amount": 5305.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": null,
+    "description": "Check valve DN40 PN16",
+    "quantity": 25.0,
+    "unit_price": 7856.0,
+    "amount": 196400.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 384355.0,
+  "tax_rate": 18.0,
+  "tax_amount": 69183.9,
+  "tax_breakdown": [
+   {
+    "rate": 18.0,
+    "taxable": 384355.0,
+    "tax": 69183.9
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 453538.9,
+  "amount_in_words": null,
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Navkar Valves Traders",
+   "account_number": "38994878036012",
+   "ifsc": "SBIN0976878",
+   "swift": "SBININBB",
+   "bank_name": "State Bank of India"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "ext_read": {
+  "document_type": "invoice",
+  "vendor_name": "Navkar Valves Traders",
+  "vendor_tax_id": "23NJGCS7724Y1ZG",
+  "vendor_address": "108, Okhla Phase III, Indore 331307, Madhya Pradesh",
+  "invoice_number": "800",
+  "invoice_date": "2026-11-21",
+  "due_date": null,
+  "payment_terms": "Net 45",
+  "po_number": "PO-80041",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": null,
+    "description": "Stainless ball valve DN25",
+    "quantity": 25.0,
+    "unit_price": 7306.0,
+    "amount": 182650.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": null,
+    "description": "Spiral wound gasket DN50",
+    "quantity": 5.0,
+    "unit_price": 1061.0,
+    "amount": 5305.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": null,
+    "description": "Check valve DN40 PN16",
+    "quantity": 25.0,
+    "unit_price": 7856.0,
+    "amount": 196400.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 384355.0,
+  "tax_rate": 18.0,
+  "tax_amount": 69183.9,
+  "tax_breakdown": [
+   {
+    "rate": 18.0,
+    "taxable": 384355.0,
+    "tax": 69183.9
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 453538.9,
+  "amount_in_words": null,
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Navkar Valves Traders",
+   "account_number": "38994878036012",
+   "ifsc": "SBIN0976878",
+   "swift": "SBININBB",
+   "bank_name": "State Bank of India"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "fills": [
+  {
+   "field": "due_date",
+   "value": "2027-01-05",
+   "source": "terms",
+   "how": "invoice date + 'Net 45'"
+  }
+ ],
+ "corrections": [],
+ "missing": [],
+ "timings": {
+  "intake": 1.0,
+  "read": 16.0,
+  "extract": 13421.2,
+  "verify": 16.5,
+  "match": 6.9,
+  "D0": 1.1,
+  "D1": 6.9,
+  "D2": 2.4,
+  "D3": 1.1,
+  "D4": 1.0,
+  "decide": 0.9,
+  "resolve": 8.3,
+  "total": 13532.0,
+  "complete": 13532.0
+ },
+ "cost_usd": 0.0003849,
+ "cached": false,
+ "readers": {
+  "text": {
+   "ok": true,
+   "model": "gemini:gemini-3.1-flash-lite",
+   "ms": 2449,
+   "cached": false,
+   "error": null,
+   "tried": [
+    {
+     "model": "groq:openai/gpt-oss-120b",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: groq:openai/gpt-oss-120b rate-limited until 02:24"
+    },
+    {
+     "model": "gemini:gemini-3.5-flash-lite",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: gemini:gemini-3.5-flash-lite rate-limited until 04:42"
+    },
+    {
+     "model": "gemini:gemini-3.1-flash-lite",
+     "ok": true,
+     "ms": 2449,
+     "cached": false,
+     "error": null
+    }
+   ],
+   "engine": null
+  }
+ },
+ "quality": {
+  "kind": "text"
+ },
+ "vendor_id": "V04",
+ "po_id": "PO-80041",
+ "po_source": "invoice",
+ "internal_ref": null,
+ "payable": 0.0,
+ "children": null,
+ "audit": [
+  {
+   "event": "intake",
+   "data": "{\"filename\": \"t3-019-d1-renumber-format.pdf\", \"sha256\": \"f2d51d0d3a3aa6a1d301e6b211bb6f931ce4cd667ef1f793ff01acd38e5e8f51\", \"sender\": \"accounts@navkarvalvestraders.com\", \"bytes\": 2909}"
+  },
+  {
+   "event": "decision",
+   "data": "{\"decision\": \"REJECTED\", \"reason\": \"Duplicate of INV-0800 paid on 2026-12-12 (ref UTR202644191705); duplicate score 1.00. D1.3 Invoice no. '800' normalises to '800', same as INV-0800 from this vendor.\", \"failed\": [\"D1.3\", \"D1.5\", \"D3.2\", \"D3.4\"]}"
+  },
+  {
+   "event": "resolved",
+   "data": "{\"decision\": \"REJECTED\", \"payments\": [], \"notifications\": [\"N-00001\", \"N-00002\"], \"tasks\": []}"
+  }
+ ],
+ "notifications": [
+  {
+   "kind": "duplicate_vendor_reply",
+   "to_role": "vendor",
+   "to_email": "meowyadav2+vendor.v04@gmail.com",
+   "subject": "Invoice 800: already paid / already received",
+   "status": "logged"
+  },
+  {
+   "kind": "duplicate_ap_sidebyside",
+   "to_role": "ap",
+   "to_email": "meowyadav2+ap@gmail.com",
+   "subject": "[Duplicate blocked] 800 vs INV-0800",
+   "status": "logged"
+  }
+ ],
+ "tasks": [],
+ "wall_s": 13.54
+}

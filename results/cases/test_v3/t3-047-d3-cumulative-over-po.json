@@ -1,0 +1,535 @@
+{
+ "case_id": "t3-047-d3-cumulative-over-po",
+ "split": "test_v3",
+ "gt": {
+  "case_id": "t3-047-d3-cumulative-over-po",
+  "split": "t3",
+  "scenario": "d3-cumulative-over-po",
+  "template": "gst_bilingual",
+  "template_seen": true,
+  "format": "scan150",
+  "file": "t3-047-d3-cumulative-over-po.jpg",
+  "file_type": "jpg",
+  "currency": "INR",
+  "vendor_id": "V04",
+  "sender_email": "accounts@navkarvalvestraders.com",
+  "defences": [
+   "D3"
+  ],
+  "defects": [],
+  "hard_negative": false,
+  "expected": {
+   "decision": "PARTIAL",
+   "doc_type": "invoice",
+   "rule_ids": [
+    "D3.4"
+   ],
+   "autofills": [],
+   "corrections": [],
+   "vendor_request": [],
+   "children": [],
+   "payable": null
+  },
+  "fields": {
+   "document_type": "invoice",
+   "vendor_name": "Navkar Valves Traders",
+   "vendor_tax_id": "23NJGCS7724Y1ZG",
+   "invoice_number": "1755",
+   "invoice_date": "2026-12-17",
+   "due_date": null,
+   "payment_terms": "Net 45",
+   "po_number": "PO-80094",
+   "currency": "INR",
+   "billing_period": null,
+   "line_items": [
+    {
+     "item_code": "NVT-GSK50",
+     "description": "Spiral wound gasket DN50",
+     "quantity": 12,
+     "unit_price": 1061,
+     "amount": 12732
+    },
+    {
+     "item_code": "NVT-VLV25",
+     "description": "Stainless ball valve DN25",
+     "quantity": 10,
+     "unit_price": 7306,
+     "amount": 73060
+    },
+    {
+     "item_code": "NVT-CHK40",
+     "description": "Check valve DN40 PN16",
+     "quantity": 8,
+     "unit_price": 7856,
+     "amount": 62848
+    }
+   ],
+   "extra_charges": [],
+   "subtotal": 148640.0,
+   "tax_rate": 18.0,
+   "tax_amount": 26755.2,
+   "total": 175395.2,
+   "amount_in_words": "Rupees One Lakh Seventy-Five Thousand Three Hundred Ninety-Five and Twenty Paise Only",
+   "prices_include_tax": false,
+   "bank": {
+    "account_holder": "Navkar Valves Traders",
+    "account_number": "38994878036012",
+    "ifsc": "SBIN0976878",
+    "swift": "SBININBB",
+    "bank_name": "State Bank of India"
+   }
+  },
+  "truth": {
+   "subtotal": 148640.0,
+   "tax_amount": 26755.2,
+   "total": 175395.2,
+   "vendor_id": "V04",
+   "po_id": "PO-80094",
+   "invoice_number": "1755"
+  },
+  "preconditions": [],
+  "damage": {},
+  "note": "",
+  "extra": {},
+  "original": null
+ },
+ "ok": true,
+ "decision": "HOLD",
+ "reason": "Needs human review: D3.7 Vendor arithmetic error (confirmed on re-read): line 1: qty x price = amount: printed 732.00, should be 12,732.00; line 3: qty x price = amount: printed 2,848.00, should be 62,848.00; sum(lines) + charges - discount = subtotal: printed 40.00, should be 76,640.00. Corrected invoice requested.; D4.4 Readers disagree on line_items; cannot pick a value safely.",
+ "kind": "HUMAN_REVIEW",
+ "rules": [
+  {
+   "rule_id": "D3.2",
+   "defence": "D3",
+   "name": "Qty billed <= received",
+   "passed": false,
+   "severity": "partial",
+   "message": "Line 1 (NVT-GSK50): billed 12 but only 6 received and not yet billed (GRN 25, billed before 19).",
+   "evidence": {
+    "issues": [
+     {
+      "line": 1,
+      "item": "NVT-GSK50",
+      "billed": 12.0,
+      "received_unbilled": 6.0,
+      "received": 25.0,
+      "billed_before": 19.0
+     }
+    ]
+   },
+   "weight": 0.0,
+   "na": false
+  },
+  {
+   "rule_id": "D3.4",
+   "defence": "D3",
+   "name": "Cumulative <= PO",
+   "passed": false,
+   "severity": "partial",
+   "message": "Line 1 (NVT-GSK50): 19 already billed of PO qty 25; billing 12 more exceeds the PO.",
+   "evidence": {
+    "issues": [
+     {
+      "line": 1,
+      "item": "NVT-GSK50",
+      "billed": 12.0,
+      "po_qty": 25.0,
+      "billed_before": 19.0
+     }
+    ]
+   },
+   "weight": 0.0,
+   "na": false
+  },
+  {
+   "rule_id": "D3.7",
+   "defence": "D3",
+   "name": "Arithmetic + currency",
+   "passed": false,
+   "severity": "hold",
+   "message": "Vendor arithmetic error (confirmed on re-read): line 1: qty x price = amount: printed 732.00, should be 12,732.00; line 3: qty x price = amount: printed 2,848.00, should be 62,848.00; sum(lines) + charges - discount = subtotal: printed 40.00, should be 76,640.00. Corrected invoice requested.",
+   "evidence": {
+    "checks": [
+     {
+      "check": "line 1: qty x price = amount",
+      "ok": false,
+      "expected": 12732.0,
+      "got": 732.0,
+      "fields": [
+       "line_items.0.quantity",
+       "line_items.0.unit_price",
+       "line_items.0.amount"
+      ]
+     },
+     {
+      "check": "line 3: qty x price = amount",
+      "ok": false,
+      "expected": 62848.0,
+      "got": 2848.0,
+      "fields": [
+       "line_items.2.quantity",
+       "line_items.2.unit_price",
+       "line_items.2.amount"
+      ]
+     },
+     {
+      "check": "sum(lines) + charges - discount = subtotal",
+      "ok": false,
+      "expected": 76640.0,
+      "got": 40.0,
+      "fields": [
+       "subtotal",
+       "line_items"
+      ]
+     },
+     {
+      "check": "subtotal x tax rate = tax",
+      "ok": false,
+      "expected": 7.2,
+      "got": 67755.2,
+      "fields": [
+       "tax_rate",
+       "tax_amount"
+      ]
+     },
+     {
+      "check": "tax row 1: base x 18% = tax",
+      "ok": false,
+      "expected": 7.2,
+      "got": 67755.2,
+      "fields": [
+       "tax_breakdown",
+       "tax_amount"
+      ]
+     },
+     {
+      "check": "subtotal + tax = total",
+      "ok": false,
+      "expected": 67795.2,
+      "got": 5.2,
+      "fields": [
+       "total",
+       "subtotal",
+       "tax_amount"
+      ]
+     }
+    ]
+   },
+   "weight": 0.0,
+   "na": false
+  },
+  {
+   "rule_id": "D4.4",
+   "defence": "D4",
+   "name": "Reader agreement",
+   "passed": false,
+   "severity": "hold",
+   "message": "Readers disagree on line_items; cannot pick a value safely.",
+   "evidence": {
+    "disagree": [
+     "line_items"
+    ],
+    "alternatives": {
+     "line_items": null
+    }
+   },
+   "weight": 0.0,
+   "na": false
+  }
+ ],
+ "ext": {
+  "document_type": "invoice",
+  "vendor_name": "Naukar Valves Traders",
+  "vendor_tax_id": "23NJCES7724Y1ZG",
+  "vendor_address": "108, Okhla Phase * III, Indore 331307, Madhya Pradesh",
+  "invoice_number": "1755",
+  "invoice_date": "2026-12-17",
+  "due_date": "2027-01-31",
+  "payment_terms": "Net 45",
+  "po_number": "PO-80094",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "NVT-GSK50",
+    "description": "Spiral wound gasket DN50",
+    "quantity": 12.0,
+    "unit_price": 1061.0,
+    "amount": 732.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "NVT-VLV25",
+    "description": "Stainless ball valve DN25",
+    "quantity": 10.0,
+    "unit_price": 7306.0,
+    "amount": 73060.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "NVT-CHK40",
+    "description": "Check valve DN40 PN16",
+    "quantity": 8.0,
+    "unit_price": 7856.0,
+    "amount": 2848.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 40.0,
+  "tax_rate": 18.0,
+  "tax_amount": 67755.2,
+  "tax_breakdown": [
+   {
+    "rate": 18.0,
+    "taxable": null,
+    "tax": 67755.2
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 5.2,
+  "amount_in_words": "Rupees Onel Lakh Seventy-Fivel Thousand Three Hundred*Ninety-Five and Twenty Paise Only",
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Navkar Valves Traders",
+   "account_number": "38994878036012",
+   "ifsc": "SBIN0976878",
+   "swift": "SBININBB",
+   "bank_name": "State Bank of India"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 0.9,
+   "total": 0.8,
+   "bank": 1.0
+  }
+ },
+ "ext_read": {
+  "document_type": "invoice",
+  "vendor_name": "Naukar Valves Traders",
+  "vendor_tax_id": "23NJCES7724Y1ZG",
+  "vendor_address": "108, Okhla Phase * III, Indore 331307, Madhya Pradesh",
+  "invoice_number": "1755",
+  "invoice_date": "2026-12-17",
+  "due_date": null,
+  "payment_terms": "Net 45",
+  "po_number": "PO-80094",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "NVT-GSK50",
+    "description": "Spiral wound gasket DN50",
+    "quantity": 12.0,
+    "unit_price": 1061.0,
+    "amount": 732.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "VT-VLV25",
+    "description": "Stainless ball valve DN25",
+    "quantity": 10.0,
+    "unit_price": 7306.0,
+    "amount": 73060.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "VT-CHK4O",
+    "description": "Check valve DN40 PN16",
+    "quantity": 8.0,
+    "unit_price": 7856.0,
+    "amount": 2848.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 40.0,
+  "tax_rate": 18.0,
+  "tax_amount": 67755.2,
+  "tax_breakdown": [
+   {
+    "rate": 18.0,
+    "taxable": null,
+    "tax": 67755.2
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 5.2,
+  "amount_in_words": "Rupees Onel Lakh Seventy-Fivel Thousand Three Hundred*Ninety-Five and Twenty Paise Only",
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Navkar Valves Traders",
+   "account_number": "38994878036012",
+   "ifsc": "SBIN0976878",
+   "swift": "SBININBB",
+   "bank_name": "State Bank of India"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 0.9,
+   "total": 0.8,
+   "bank": 1.0
+  }
+ },
+ "fills": [
+  {
+   "field": "due_date",
+   "value": "2027-01-31",
+   "source": "terms",
+   "how": "invoice date + 'Net 45'"
+  }
+ ],
+ "corrections": [
+  {
+   "field": "vendor_name",
+   "from": "Naukar Valves Traders",
+   "to": "Navkar Valves Traders",
+   "why": "matched by name_fuzzy"
+  },
+  {
+   "field": "line_items.1.item_code",
+   "from": "VT-VLV25",
+   "to": "NVT-VLV25",
+   "why": "description + price match PO line"
+  },
+  {
+   "field": "line_items.2.item_code",
+   "from": "VT-CHK4O",
+   "to": "NVT-CHK40",
+   "why": "description + price match PO line"
+  }
+ ],
+ "missing": [],
+ "timings": {
+  "intake": 0.8,
+  "read": 8628.4,
+  "extract": 11150.5,
+  "verify": 6957.5,
+  "match": 11.2,
+  "D0": 1.2,
+  "D1": 7.5,
+  "D2": 2.9,
+  "D3": 1.2,
+  "D4": 1.2,
+  "decide": 1.0,
+  "resolve": 5.8,
+  "total": 26823.2,
+  "complete": 26823.2
+ },
+ "cost_usd": 0.0012782,
+ "cached": false,
+ "readers": {
+  "ocr": {
+   "ok": true,
+   "model": "gemini:gemini-3.1-flash-lite",
+   "ms": 2631,
+   "cached": false,
+   "error": null,
+   "tried": [
+    {
+     "model": "groq:openai/gpt-oss-120b",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: groq:openai/gpt-oss-120b rate-limited until 02:24"
+    },
+    {
+     "model": "gemini:gemini-3.5-flash-lite",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: gemini:gemini-3.5-flash-lite rate-limited until 04:42"
+    },
+    {
+     "model": "gemini:gemini-3.1-flash-lite",
+     "ok": true,
+     "ms": 2631,
+     "cached": false,
+     "error": null
+    }
+   ],
+   "engine": "doctr"
+  },
+  "vision": {
+   "ok": true,
+   "model": "gemini:gemini-3.1-flash-lite",
+   "ms": 3844,
+   "cached": false,
+   "error": null,
+   "tried": [
+    {
+     "model": "gemini:gemini-3.5-flash",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: gemini:gemini-3.5-flash rate-limited until 02:24"
+    },
+    {
+     "model": "gemini:gemini-3.5-flash-lite",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: gemini:gemini-3.5-flash-lite rate-limited until 04:42"
+    },
+    {
+     "model": "gemini:gemini-3.1-flash-lite",
+     "ok": true,
+     "ms": 3844,
+     "cached": false,
+     "error": null
+    }
+   ],
+   "engine": null
+  }
+ },
+ "quality": {
+  "kind": "scan",
+  "rotation": 0,
+  "skew": 0.5,
+  "perspective": false,
+  "blur": 450.9,
+  "usable": true,
+  "pages": 1,
+  "ocr_engine": "doctr",
+  "ocr_conf": 0.877
+ },
+ "vendor_id": "V04",
+ "po_id": "PO-80094",
+ "po_source": "invoice",
+ "internal_ref": null,
+ "payable": 167883.32,
+ "children": null,
+ "audit": [
+  {
+   "event": "intake",
+   "data": "{\"filename\": \"t3-047-d3-cumulative-over-po.jpg\", \"sha256\": \"a721329d0c3e00aa15c73b920f8d7b9bfa856aa4654274c76129103ffed978c9\", \"sender\": \"accounts@navkarvalvestraders.com\", \"bytes\": 206392}"
+  },
+  {
+   "event": "decision",
+   "data": "{\"decision\": \"HOLD\", \"reason\": \"Needs human review: D3.7 Vendor arithmetic error (confirmed on re-read): line 1: qty x price = amount: printed 732.00, should be 12,732.00; line 3: qty x price = amount: printed 2,848.00, should be 62,848.00; sum(lines) + charges - discount = subtotal: printed 40.00, should be 76,640.00. Corrected invoice requested.; D4.4 Readers disagree on line_items; cannot pick a value safely.\", \"failed\": [\"D3.2\", \"D3.4\", \"D3.7\", \"D4.4\"]}"
+  },
+  {
+   "event": "resolved",
+   "data": "{\"decision\": \"HOLD\", \"payments\": [], \"notifications\": [], \"tasks\": [\"T-00001\"]}"
+  }
+ ],
+ "notifications": [],
+ "tasks": [
+  {
+   "type": "scan_review",
+   "title": "Review 1755: Needs human review: D3.7 Vendor arithmetic error (confirmed on re-read): line 1: qty x price = amount: printed 732.00, should be 12,732.00, line 3: qty x price ",
+   "assignee_role": "ap"
+  }
+ ],
+ "wall_s": 26.83
+}

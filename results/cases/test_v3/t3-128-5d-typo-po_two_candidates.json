@@ -1,0 +1,377 @@
+{
+ "case_id": "t3-128-5d-typo-po_two_candidates",
+ "split": "test_v3",
+ "gt": {
+  "case_id": "t3-128-5d-typo-po_two_candidates",
+  "split": "t3",
+  "scenario": "5d-typo-po_two_candidates",
+  "template": "corporate",
+  "template_seen": true,
+  "format": "born_digital",
+  "file": "t3-128-5d-typo-po_two_candidates.pdf",
+  "file_type": "pdf",
+  "currency": "GBP",
+  "vendor_id": "VX4",
+  "sender_email": "accounts@kingsburyvalvesltd.co.uk",
+  "defences": [
+   "D4"
+  ],
+  "defects": [
+   "5d"
+  ],
+  "hard_negative": true,
+  "expected": {
+   "decision": "HOLD",
+   "doc_type": "invoice",
+   "rule_ids": [
+    "D4.6"
+   ],
+   "autofills": [],
+   "corrections": [],
+   "vendor_request": [],
+   "children": [],
+   "payable": null
+  },
+  "fields": {
+   "document_type": "invoice",
+   "vendor_name": "Kingsbury Valves Ltd",
+   "vendor_tax_id": "GB399728964",
+   "invoice_number": "KV-1691",
+   "invoice_date": "2026-12-15",
+   "due_date": null,
+   "payment_terms": "Net 45",
+   "po_number": "PO-8025X",
+   "currency": "GBP",
+   "billing_period": null,
+   "line_items": [
+    {
+     "item_code": "KV-GSK50",
+     "description": "Spiral wound gasket DN50",
+     "quantity": 12.0,
+     "unit_price": 10.36,
+     "amount": 124.32
+    },
+    {
+     "item_code": "KV-FLG50",
+     "description": "Weld-neck flange DN50 PN16",
+     "quantity": 12.0,
+     "unit_price": 37.73,
+     "amount": 452.76
+    },
+    {
+     "item_code": "KV-VLV25",
+     "description": "Stainless ball valve DN25",
+     "quantity": 2.0,
+     "unit_price": 57.52,
+     "amount": 115.04
+    }
+   ],
+   "extra_charges": [],
+   "subtotal": 692.12,
+   "tax_rate": 0.0,
+   "tax_amount": 0.0,
+   "total": 692.12,
+   "amount_in_words": null,
+   "prices_include_tax": false,
+   "bank": {
+    "account_holder": "Kingsbury Valves Ltd",
+    "account_number": "GB61BARC28614284148124",
+    "ifsc": null,
+    "swift": "LOYDGB2LXXX",
+    "bank_name": "Lloyds Bank"
+   }
+  },
+  "truth": {
+   "subtotal": 692.12,
+   "tax_amount": 0.0,
+   "total": 692.12,
+   "vendor_id": "VX4",
+   "po_id": "PO-80256",
+   "invoice_number": "KV-1691"
+  },
+  "preconditions": [],
+  "damage": {},
+  "note": "",
+  "extra": {},
+  "original": null
+ },
+ "ok": true,
+ "decision": "HOLD",
+ "reason": "Needs human review: D4.7 PO 'PO-8025X' not found and no unique correction (candidates PO-80216, PO-80256, PO-80257).",
+ "kind": "HUMAN_REVIEW",
+ "rules": [
+  {
+   "rule_id": "D4.7",
+   "defence": "D4",
+   "name": "PO",
+   "passed": false,
+   "severity": "hold",
+   "message": "PO 'PO-8025X' not found and no unique correction (candidates PO-80216, PO-80256, PO-80257).",
+   "evidence": {
+    "candidates": [
+     {
+      "po_id": "PO-80216",
+      "score": 0.0
+     },
+     {
+      "po_id": "PO-80256",
+      "score": 0.0
+     },
+     {
+      "po_id": "PO-80257",
+      "score": 0.0
+     }
+    ],
+    "chosen": null,
+    "unique": false,
+    "ambiguous_content": false
+   },
+   "weight": 0.0,
+   "na": false
+  }
+ ],
+ "ext": {
+  "document_type": "invoice",
+  "vendor_name": "Kingsbury Valves Ltd",
+  "vendor_tax_id": "GB399728964",
+  "vendor_address": "117 Commerce Drive, Sheffield",
+  "invoice_number": "KV-1691",
+  "invoice_date": "2026-12-15",
+  "due_date": "2027-01-29",
+  "payment_terms": "Net 45",
+  "po_number": "PO-8025X",
+  "currency": "GBP",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "KV-GSK50",
+    "description": "Spiral wound gasket DN50",
+    "quantity": 12.0,
+    "unit_price": 10.36,
+    "amount": 124.32,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "KV-FLG50",
+    "description": "Weld-neck flange DN50 PN16",
+    "quantity": 12.0,
+    "unit_price": 37.73,
+    "amount": 452.76,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "KV-VLV25",
+    "description": "Stainless ball valve DN25",
+    "quantity": 2.0,
+    "unit_price": 57.52,
+    "amount": 115.04,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 692.12,
+  "tax_rate": null,
+  "tax_amount": 0.0,
+  "tax_breakdown": [
+   {
+    "rate": 0.0,
+    "taxable": 692.12,
+    "tax": 0.0
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 692.12,
+  "amount_in_words": null,
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Kingsbury Valves Ltd",
+   "account_number": "GB61BARC28614284148124",
+   "ifsc": null,
+   "swift": "LOYDGB2LXXX",
+   "bank_name": "Lloyds Bank"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "ext_read": {
+  "document_type": "invoice",
+  "vendor_name": "Kingsbury Valves Ltd",
+  "vendor_tax_id": "GB399728964",
+  "vendor_address": "117 Commerce Drive, Sheffield",
+  "invoice_number": "KV-1691",
+  "invoice_date": "2026-12-15",
+  "due_date": null,
+  "payment_terms": "Net 45",
+  "po_number": "PO-8025X",
+  "currency": "GBP",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "KV-GSK50",
+    "description": "Spiral wound gasket DN50",
+    "quantity": 12.0,
+    "unit_price": 10.36,
+    "amount": 124.32,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "KV-FLG50",
+    "description": "Weld-neck flange DN50 PN16",
+    "quantity": 12.0,
+    "unit_price": 37.73,
+    "amount": 452.76,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "KV-VLV25",
+    "description": "Stainless ball valve DN25",
+    "quantity": 2.0,
+    "unit_price": 57.52,
+    "amount": 115.04,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 692.12,
+  "tax_rate": null,
+  "tax_amount": 0.0,
+  "tax_breakdown": [
+   {
+    "rate": 0.0,
+    "taxable": 692.12,
+    "tax": 0.0
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 692.12,
+  "amount_in_words": null,
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Kingsbury Valves Ltd",
+   "account_number": "GB61BARC28614284148124",
+   "ifsc": null,
+   "swift": "LOYDGB2LXXX",
+   "bank_name": "Lloyds Bank"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "fills": [
+  {
+   "field": "due_date",
+   "value": "2027-01-29",
+   "source": "terms",
+   "how": "invoice date + 'Net 45'"
+  }
+ ],
+ "corrections": [],
+ "missing": [],
+ "timings": {
+  "intake": 1.0,
+  "read": 29.2,
+  "extract": 1912.8,
+  "verify": 20.4,
+  "match": 23.4,
+  "D0": 1.5,
+  "D1": 8.1,
+  "D2": 3.1,
+  "D3": 1.2,
+  "D4": 1.2,
+  "decide": 0.9,
+  "resolve": 5.9,
+  "total": 2095.5,
+  "complete": 2095.5
+ },
+ "cost_usd": 0.000425625,
+ "cached": false,
+ "readers": {
+  "text": {
+   "ok": true,
+   "model": "groq:openai/gpt-oss-20b",
+   "ms": 759,
+   "cached": false,
+   "error": null,
+   "tried": [
+    {
+     "model": "groq:openai/gpt-oss-120b",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: groq:openai/gpt-oss-120b rate-limited until 04:50"
+    },
+    {
+     "model": "gemini:gemini-3.5-flash-lite",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: gemini:gemini-3.5-flash-lite rate-limited until 07:48"
+    },
+    {
+     "model": "gemini:gemini-3.1-flash-lite",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: gemini:gemini-3.1-flash-lite rate-limited until 05:02"
+    },
+    {
+     "model": "groq:openai/gpt-oss-20b",
+     "ok": true,
+     "ms": 759,
+     "cached": false,
+     "error": null
+    }
+   ],
+   "engine": null
+  }
+ },
+ "quality": {
+  "kind": "text"
+ },
+ "vendor_id": "VX4",
+ "po_id": null,
+ "po_source": "none",
+ "internal_ref": null,
+ "payable": null,
+ "children": null,
+ "audit": [
+  {
+   "event": "intake",
+   "data": "{\"filename\": \"t3-128-5d-typo-po_two_candidates.pdf\", \"sha256\": \"d467a8a1aa61feecbc6248ecf3812da15432e507f6e2fe56c172291888263022\", \"sender\": \"accounts@kingsburyvalvesltd.co.uk\", \"bytes\": 2865}"
+  },
+  {
+   "event": "decision",
+   "data": "{\"decision\": \"HOLD\", \"reason\": \"Needs human review: D4.7 PO 'PO-8025X' not found and no unique correction (candidates PO-80216, PO-80256, PO-80257).\", \"failed\": [\"D4.7\"]}"
+  },
+  {
+   "event": "resolved",
+   "data": "{\"decision\": \"HOLD\", \"payments\": [], \"notifications\": [], \"tasks\": [\"T-00001\"]}"
+  }
+ ],
+ "notifications": [],
+ "tasks": [
+  {
+   "type": "scan_review",
+   "title": "Review KV-1691: Needs human review: D4.7 PO PO-8025X not found and no unique correction (candidates PO-80216, PO-80256, PO-80257).",
+   "assignee_role": "ap"
+  }
+ ],
+ "wall_s": 2.1
+}

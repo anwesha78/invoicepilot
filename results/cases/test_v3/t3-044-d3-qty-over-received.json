@@ -1,0 +1,427 @@
+{
+ "case_id": "t3-044-d3-qty-over-received",
+ "split": "test_v3",
+ "gt": {
+  "case_id": "t3-044-d3-qty-over-received",
+  "split": "t3",
+  "scenario": "d3-qty-over-received",
+  "template": "corporate",
+  "template_seen": true,
+  "format": "jpg",
+  "file": "t3-044-d3-qty-over-received.jpg",
+  "file_type": "jpg",
+  "currency": "INR",
+  "vendor_id": "V06",
+  "sender_email": "accounts@amritfasteners.co.in",
+  "defences": [
+   "D3"
+  ],
+  "defects": [],
+  "hard_negative": false,
+  "expected": {
+   "decision": "PARTIAL",
+   "doc_type": "invoice",
+   "rule_ids": [
+    "D3.2"
+   ],
+   "autofills": [],
+   "corrections": [],
+   "vendor_request": [],
+   "children": [],
+   "payable": 91045.5
+  },
+  "fields": {
+   "document_type": "invoice",
+   "vendor_name": "Amrit Fasteners Pvt Ltd",
+   "vendor_tax_id": "07AZKCF8884Y1ZL",
+   "invoice_number": "AFP/26-27/1636",
+   "invoice_date": "2026-12-16",
+   "due_date": null,
+   "payment_terms": "Net 30",
+   "po_number": "PO-80090",
+   "currency": "INR",
+   "billing_period": null,
+   "line_items": [
+    {
+     "item_code": "AFP-HB12",
+     "description": "Hex bolt M12 x 50 zinc plated (box of 100)",
+     "quantity": 25.0,
+     "unit_price": 1687,
+     "amount": 42175.0
+    },
+    {
+     "item_code": "AFP-WS12",
+     "description": "Flat washer 12 mm (box of 200)",
+     "quantity": 100.0,
+     "unit_price": 431,
+     "amount": 43100.0
+    },
+    {
+     "item_code": "AFP-AN10",
+     "description": "Anchor fastener 10 mm (pack of 50)",
+     "quantity": 5.0,
+     "unit_price": 1974,
+     "amount": 9870.0
+    }
+   ],
+   "extra_charges": [],
+   "subtotal": 95145.0,
+   "tax_rate": 5.0,
+   "tax_amount": 4757.25,
+   "total": 99902.25,
+   "amount_in_words": "Rupees Ninety-Nine Thousand Nine Hundred Two and Twenty-Five Paise Only",
+   "prices_include_tax": false,
+   "bank": {
+    "account_holder": "Amrit Fasteners Pvt Ltd",
+    "account_number": "46936279784768",
+    "ifsc": "KKBK0316435",
+    "swift": "KKBKINBB",
+    "bank_name": "Kotak Mahindra Bank"
+   }
+  },
+  "truth": {
+   "subtotal": 95145.0,
+   "tax_amount": 4757.25,
+   "total": 99902.25,
+   "vendor_id": "V06",
+   "po_id": "PO-80090",
+   "invoice_number": "AFP/26-27/1636"
+  },
+  "preconditions": [],
+  "damage": {},
+  "note": "",
+  "extra": {},
+  "original": null
+ },
+ "ok": true,
+ "decision": "PARTIAL",
+ "reason": "Pay INR 91,045.50 for received, correctly priced lines; hold INR 8,856.75: D3.2 Line 1 (AFP-HB12): billed 25 but only 20 received and not yet billed (GRN 20, billed before 0).",
+ "kind": "PARTIAL",
+ "rules": [
+  {
+   "rule_id": "D2.6",
+   "defence": "D2",
+   "name": "Behaviour",
+   "passed": false,
+   "severity": "signal",
+   "message": "amount z-score 12.6 vs vendor history.",
+   "evidence": {
+    "z_score": 12.55,
+    "history": 10,
+    "signals": [
+     "amount z-score 12.6 vs vendor history"
+    ],
+    "verified_change": false
+   },
+   "weight": 0.15,
+   "na": false
+  },
+  {
+   "rule_id": "D3.2",
+   "defence": "D3",
+   "name": "Qty billed <= received",
+   "passed": false,
+   "severity": "partial",
+   "message": "Line 1 (AFP-HB12): billed 25 but only 20 received and not yet billed (GRN 20, billed before 0).",
+   "evidence": {
+    "issues": [
+     {
+      "line": 1,
+      "item": "AFP-HB12",
+      "billed": 25.0,
+      "received_unbilled": 20.0,
+      "received": 20.0,
+      "billed_before": 0.0
+     }
+    ]
+   },
+   "weight": 0.0,
+   "na": false
+  }
+ ],
+ "ext": {
+  "document_type": "invoice",
+  "vendor_name": "Amrit Fasteners Pvt Ltd",
+  "vendor_tax_id": "07AZKCF8884Y1ZL",
+  "vendor_address": "194, Kalamassery Development Plot, New Delhi 621103, Delhi",
+  "invoice_number": "AFP/26-27/1636",
+  "invoice_date": "2026-12-16",
+  "due_date": "2027-01-15",
+  "payment_terms": "Net 30",
+  "po_number": "PO-80090",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "AFP-HB12",
+    "description": "Hex bolt M12 X 50 zinc plated (box of 100)",
+    "quantity": 25.0,
+    "unit_price": 1687.0,
+    "amount": 42175.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "AFP-WS12",
+    "description": "Flat washer 12 mm (box of 200)",
+    "quantity": 100.0,
+    "unit_price": 431.0,
+    "amount": 43100.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "AFP-AN10",
+    "description": "Anchor fastener 10 mm (pack of 50)",
+    "quantity": 5.0,
+    "unit_price": 1974.0,
+    "amount": 9870.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 95145.0,
+  "tax_rate": 5.0,
+  "tax_amount": 4757.25,
+  "tax_breakdown": [
+   {
+    "rate": 5.0,
+    "taxable": 95145.0,
+    "tax": 4757.25
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 99902.25,
+  "amount_in_words": "Rupees Ninety-Nine Thousand Nine Hundred Two and Twenty-Five Paise Only",
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Amrit Fasteners Pvt Ltd",
+   "account_number": "46936279784768",
+   "ifsc": "KKBK0316435",
+   "swift": "KKBKINBB",
+   "bank_name": "Kotak Mahindra Bank"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "ext_read": {
+  "document_type": "invoice",
+  "vendor_name": "Amrit Fasteners Pvt Ltd",
+  "vendor_tax_id": "07AZKCF8884Y1ZL",
+  "vendor_address": "194, Kalamassery Development Plot, New Delhi 621103, Delhi",
+  "invoice_number": "AFP/26-27/1636",
+  "invoice_date": "2026-12-16",
+  "due_date": null,
+  "payment_terms": "Net 30",
+  "po_number": "PO-80090",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "AFP-HB12",
+    "description": "Hex bolt M12 X 50 zinc plated (box of 100)",
+    "quantity": 25.0,
+    "unit_price": 1687.0,
+    "amount": 42175.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "AFP-WS12",
+    "description": "Flat washer 12 mm (box of 200)",
+    "quantity": 100.0,
+    "unit_price": 431.0,
+    "amount": 43100.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "AFP-AN10",
+    "description": "Anchor fastener 10 mm (pack of 50)",
+    "quantity": 5.0,
+    "unit_price": 1974.0,
+    "amount": 9870.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 95145.0,
+  "tax_rate": 5.0,
+  "tax_amount": 4757.25,
+  "tax_breakdown": [
+   {
+    "rate": 5.0,
+    "taxable": 95145.0,
+    "tax": 4757.25
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 99902.25,
+  "amount_in_words": "Rupees Ninety-Nine Thousand Nine Hundred Two and Twenty-Five Paise Only",
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Amrit Fasteners Pvt Ltd",
+   "account_number": "46936279784768",
+   "ifsc": "KKBK0316435",
+   "swift": "KKBKINBB",
+   "bank_name": "Kotak Mahindra Bank"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "fills": [
+  {
+   "field": "due_date",
+   "value": "2027-01-15",
+   "source": "terms",
+   "how": "invoice date + 'Net 30'"
+  }
+ ],
+ "corrections": [],
+ "missing": [],
+ "timings": {
+  "intake": 1.4,
+  "read": 9029.0,
+  "extract": 18079.8,
+  "verify": 31.0,
+  "match": 10.4,
+  "D0": 1.3,
+  "D1": 7.6,
+  "D2": 2.5,
+  "D3": 1.1,
+  "D4": 1.1,
+  "decide": 0.8,
+  "resolve": 28.3,
+  "total": 27249.9,
+  "complete": 27249.9
+ },
+ "cost_usd": 0.0008914000000000001,
+ "cached": false,
+ "readers": {
+  "ocr": {
+   "ok": true,
+   "model": "gemini:gemini-3.1-flash-lite",
+   "ms": 2386,
+   "cached": false,
+   "error": null,
+   "tried": [
+    {
+     "model": "groq:openai/gpt-oss-120b",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: groq:openai/gpt-oss-120b rate-limited until 02:24"
+    },
+    {
+     "model": "gemini:gemini-3.5-flash-lite",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: gemini:gemini-3.5-flash-lite rate-limited until 04:42"
+    },
+    {
+     "model": "gemini:gemini-3.1-flash-lite",
+     "ok": true,
+     "ms": 2386,
+     "cached": false,
+     "error": null
+    }
+   ],
+   "engine": "doctr"
+  },
+  "vision": {
+   "ok": true,
+   "model": "gemini:gemini-3.1-flash-lite",
+   "ms": 3617,
+   "cached": false,
+   "error": null,
+   "tried": [
+    {
+     "model": "gemini:gemini-3.5-flash",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: gemini:gemini-3.5-flash rate-limited until 02:24"
+    },
+    {
+     "model": "gemini:gemini-3.5-flash-lite",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: gemini:gemini-3.5-flash-lite rate-limited until 04:42"
+    },
+    {
+     "model": "gemini:gemini-3.1-flash-lite",
+     "ok": true,
+     "ms": 3617,
+     "cached": false,
+     "error": null
+    }
+   ],
+   "engine": null
+  }
+ },
+ "quality": {
+  "kind": "scan",
+  "rotation": 0,
+  "skew": 0.3,
+  "perspective": false,
+  "blur": 687.8,
+  "usable": true,
+  "pages": 1,
+  "ocr_engine": "doctr",
+  "ocr_conf": 0.993
+ },
+ "vendor_id": "V06",
+ "po_id": "PO-80090",
+ "po_source": "invoice",
+ "internal_ref": null,
+ "payable": 91045.5,
+ "children": null,
+ "audit": [
+  {
+   "event": "intake",
+   "data": "{\"filename\": \"t3-044-d3-qty-over-received.jpg\", \"sha256\": \"7dcf1e86bf29a2b6a9fc077b6d28ce56f6672247540b1df21d8ff046636a4c7d\", \"sender\": \"accounts@amritfasteners.co.in\", \"bytes\": 207841}"
+  },
+  {
+   "event": "decision",
+   "data": "{\"decision\": \"PARTIAL\", \"reason\": \"Pay INR 91,045.50 for received, correctly priced lines; hold INR 8,856.75: D3.2 Line 1 (AFP-HB12): billed 25 but only 20 received and not yet billed (GRN 20, billed before 0).\", \"failed\": [\"D2.6\", \"D3.2\"]}"
+  },
+  {
+   "event": "resolved",
+   "data": "{\"decision\": \"PARTIAL\", \"payments\": [\"PAY-00001\"], \"notifications\": [\"N-00001\", \"N-00002\"], \"tasks\": []}"
+  }
+ ],
+ "notifications": [
+  {
+   "kind": "warehouse_check",
+   "to_role": "warehouse",
+   "to_email": "meowyadav2+warehouse@gmail.com",
+   "subject": "GRN check: PO PO-80090 / invoice AFP/26-27/1636",
+   "status": "logged"
+  },
+  {
+   "kind": "po_owner_note",
+   "to_role": "po_owner",
+   "to_email": "meowyadav2+po.farhan@gmail.com",
+   "subject": "PO PO-80090 is 91% consumed",
+   "status": "logged"
+  }
+ ],
+ "tasks": [],
+ "wall_s": 27.25
+}

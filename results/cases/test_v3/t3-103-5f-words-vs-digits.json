@@ -1,0 +1,334 @@
+{
+ "case_id": "t3-103-5f-words-vs-digits",
+ "split": "test_v3",
+ "gt": {
+  "case_id": "t3-103-5f-words-vs-digits",
+  "split": "t3",
+  "scenario": "5f-words-vs-digits",
+  "template": "gst_bilingual",
+  "template_seen": true,
+  "format": "born_digital",
+  "file": "t3-103-5f-words-vs-digits.pdf",
+  "file_type": "pdf",
+  "currency": "INR",
+  "vendor_id": "V06",
+  "sender_email": "accounts@amritfasteners.co.in",
+  "defences": [
+   "D4"
+  ],
+  "defects": [
+   "5f"
+  ],
+  "hard_negative": false,
+  "expected": {
+   "decision": "HOLD",
+   "doc_type": "invoice",
+   "rule_ids": [
+    "D0.6"
+   ],
+   "autofills": [],
+   "corrections": [],
+   "vendor_request": [
+    "corrected_invoice"
+   ],
+   "children": [],
+   "payable": null
+  },
+  "fields": {
+   "document_type": "invoice",
+   "vendor_name": "Amrit Fasteners Pvt Ltd",
+   "vendor_tax_id": "07AZKCF8884Y1ZL",
+   "invoice_number": "AFP/26-27/1642",
+   "invoice_date": "2026-12-15",
+   "due_date": null,
+   "payment_terms": "Net 30",
+   "po_number": "PO-80200",
+   "currency": "INR",
+   "billing_period": null,
+   "line_items": [
+    {
+     "item_code": "AFP-WS12",
+     "description": "Flat washer 12 mm (box of 200)",
+     "quantity": 20.0,
+     "unit_price": 431,
+     "amount": 8620.0
+    },
+    {
+     "item_code": "AFP-HB12",
+     "description": "Hex bolt M12 x 50 zinc plated (box of 100)",
+     "quantity": 10.0,
+     "unit_price": 1687,
+     "amount": 16870.0
+    }
+   ],
+   "extra_charges": [],
+   "subtotal": 25490.0,
+   "tax_rate": 5.0,
+   "tax_amount": 1274.5,
+   "total": 26764.5,
+   "amount_in_words": "Rupees Two Thousand Six Hundred Seventy-Six and Forty-Five Paise Only",
+   "prices_include_tax": false,
+   "bank": {
+    "account_holder": "Amrit Fasteners Pvt Ltd",
+    "account_number": "46936279784768",
+    "ifsc": "KKBK0316435",
+    "swift": "KKBKINBB",
+    "bank_name": "Kotak Mahindra Bank"
+   }
+  },
+  "truth": {
+   "subtotal": 25490.0,
+   "tax_amount": 1274.5,
+   "total": 26764.5,
+   "vendor_id": "V06",
+   "po_id": "PO-80200",
+   "invoice_number": "AFP/26-27/1642"
+  },
+  "preconditions": [],
+  "damage": {},
+  "note": "",
+  "extra": {},
+  "original": null
+ },
+ "ok": true,
+ "decision": "HOLD",
+ "reason": "Needs human review: D0.6 Amount in words = 2,676.45 but total in digits = 26,764.50.",
+ "kind": "HUMAN_REVIEW",
+ "rules": [
+  {
+   "rule_id": "D0.6",
+   "defence": "D0",
+   "name": "Amount in words",
+   "passed": false,
+   "severity": "hold",
+   "message": "Amount in words = 2,676.45 but total in digits = 26,764.50.",
+   "evidence": {
+    "words": 2676.45,
+    "digits": 26764.5
+   },
+   "weight": 0.0,
+   "na": false
+  }
+ ],
+ "ext": {
+  "document_type": "invoice",
+  "vendor_name": "Amrit Fasteners Pvt Ltd",
+  "vendor_tax_id": "07AZKCF8884Y1ZL",
+  "vendor_address": "194, Kalamassery Development Plot, New Delhi 621103, Delhi",
+  "invoice_number": "AFP/26-27/1642",
+  "invoice_date": "2026-12-15",
+  "due_date": "2027-01-14",
+  "payment_terms": "Net 30",
+  "po_number": "PO-80200",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "AFP-WS12",
+    "description": "Flat washer 12 mm (box of 200)",
+    "quantity": 20.0,
+    "unit_price": 431.0,
+    "amount": 8620.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "AFP-HB12",
+    "description": "Hex bolt M12 x 50 zinc plated (box of 100)",
+    "quantity": 10.0,
+    "unit_price": 1687.0,
+    "amount": 16870.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 25490.0,
+  "tax_rate": null,
+  "tax_amount": 1274.5,
+  "tax_breakdown": [
+   {
+    "rate": 5.0,
+    "taxable": 25490.0,
+    "tax": 1274.5
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 26764.5,
+  "amount_in_words": "Rupees Two Thousand Six Hundred Seventy-Six and Forty-Five Paise Only",
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Amrit Fasteners Pvt Ltd",
+   "account_number": "46936279784768",
+   "ifsc": "KKBK0316435",
+   "swift": "KKBKINBB",
+   "bank_name": "Kotak Mahindra Bank"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "ext_read": {
+  "document_type": "invoice",
+  "vendor_name": "Amrit Fasteners Pvt Ltd",
+  "vendor_tax_id": "07AZKCF8884Y1ZL",
+  "vendor_address": "194, Kalamassery Development Plot, New Delhi 621103, Delhi",
+  "invoice_number": "AFP/26-27/1642",
+  "invoice_date": "2026-12-15",
+  "due_date": null,
+  "payment_terms": "Net 30",
+  "po_number": "PO-80200",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "AFP-WS12",
+    "description": "Flat washer 12 mm (box of 200)",
+    "quantity": 20.0,
+    "unit_price": 431.0,
+    "amount": 8620.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "AFP-HB12",
+    "description": "Hex bolt M12 x 50 zinc plated (box of 100)",
+    "quantity": 10.0,
+    "unit_price": 1687.0,
+    "amount": 16870.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 25490.0,
+  "tax_rate": null,
+  "tax_amount": 1274.5,
+  "tax_breakdown": [
+   {
+    "rate": 5.0,
+    "taxable": 25490.0,
+    "tax": 1274.5
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 26764.5,
+  "amount_in_words": "Rupees Two Thousand Six Hundred Seventy-Six and Forty-Five Paise Only",
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Amrit Fasteners Pvt Ltd",
+   "account_number": "46936279784768",
+   "ifsc": "KKBK0316435",
+   "swift": "KKBKINBB",
+   "bank_name": "Kotak Mahindra Bank"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "fills": [
+  {
+   "field": "due_date",
+   "value": "2027-01-14",
+   "source": "terms",
+   "how": "invoice date + 'Net 30'"
+  }
+ ],
+ "corrections": [],
+ "missing": [],
+ "timings": {
+  "intake": 0.9,
+  "read": 15.7,
+  "extract": 4842.3,
+  "verify": 34.9,
+  "match": 9.2,
+  "D0": 1.1,
+  "D1": 7.2,
+  "D2": 2.5,
+  "D3": 1.1,
+  "D4": 1.1,
+  "decide": 0.9,
+  "resolve": 5.9,
+  "total": 4973.8,
+  "complete": 4973.8
+ },
+ "cost_usd": 0.0003793,
+ "cached": false,
+ "readers": {
+  "text": {
+   "ok": true,
+   "model": "gemini:gemini-3.1-flash-lite",
+   "ms": 2036,
+   "cached": false,
+   "error": null,
+   "tried": [
+    {
+     "model": "groq:openai/gpt-oss-120b",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: groq:openai/gpt-oss-120b rate-limited until 02:24"
+    },
+    {
+     "model": "gemini:gemini-3.5-flash-lite",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: gemini:gemini-3.5-flash-lite rate-limited until 04:42"
+    },
+    {
+     "model": "gemini:gemini-3.1-flash-lite",
+     "ok": true,
+     "ms": 2036,
+     "cached": false,
+     "error": null
+    }
+   ],
+   "engine": null
+  }
+ },
+ "quality": {
+  "kind": "text"
+ },
+ "vendor_id": "V06",
+ "po_id": "PO-80200",
+ "po_source": "invoice",
+ "internal_ref": null,
+ "payable": 26764.5,
+ "children": null,
+ "audit": [
+  {
+   "event": "intake",
+   "data": "{\"filename\": \"t3-103-5f-words-vs-digits.pdf\", \"sha256\": \"d3d38d92266521c709c6b462c1eb23a65adbe12b2da438dd6529c872b0aa7b81\", \"sender\": \"accounts@amritfasteners.co.in\", \"bytes\": 23683}"
+  },
+  {
+   "event": "decision",
+   "data": "{\"decision\": \"HOLD\", \"reason\": \"Needs human review: D0.6 Amount in words = 2,676.45 but total in digits = 26,764.50.\", \"failed\": [\"D0.6\"]}"
+  },
+  {
+   "event": "resolved",
+   "data": "{\"decision\": \"HOLD\", \"payments\": [], \"notifications\": [], \"tasks\": [\"T-00001\"]}"
+  }
+ ],
+ "notifications": [],
+ "tasks": [
+  {
+   "type": "scan_review",
+   "title": "Review AFP/26-27/1642: Needs human review: D0.6 Amount in words = 2,676.45 but total in digits = 26,764.50.",
+   "assignee_role": "ap"
+  }
+ ],
+ "wall_s": 4.98
+}

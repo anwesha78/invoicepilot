@@ -1,0 +1,369 @@
+{
+ "case_id": "t3-011-d4neg-clean-scan",
+ "split": "test_v3",
+ "gt": {
+  "case_id": "t3-011-d4neg-clean-scan",
+  "split": "t3",
+  "scenario": "d4neg-clean-scan",
+  "template": "corporate",
+  "template_seen": true,
+  "format": "png",
+  "file": "t3-011-d4neg-clean-scan.png",
+  "file_type": "png",
+  "currency": "INR",
+  "vendor_id": "V10",
+  "sender_email": "accounts@penchchemicalsltd.co.in",
+  "defences": [
+   "D4"
+  ],
+  "defects": [],
+  "hard_negative": true,
+  "expected": {
+   "decision": "APPROVED",
+   "doc_type": "invoice",
+   "rule_ids": [],
+   "autofills": [],
+   "corrections": [],
+   "vendor_request": [],
+   "children": [],
+   "payable": null
+  },
+  "fields": {
+   "document_type": "invoice",
+   "vendor_name": "Pench Chemicals Ltd",
+   "vendor_tax_id": "09PQGCK5085W1Z0",
+   "invoice_number": "INV-01558",
+   "invoice_date": "2026-12-16",
+   "due_date": null,
+   "payment_terms": "Net 15",
+   "po_number": "PO-80024",
+   "currency": "INR",
+   "billing_period": null,
+   "line_items": [
+    {
+     "item_code": "PCL-DEGR",
+     "description": "Industrial degreaser (20 L)",
+     "quantity": 12.0,
+     "unit_price": 3906,
+     "amount": 46872.0
+    },
+    {
+     "item_code": "PCL-HCL30",
+     "description": "Hydrochloric acid 30% (35 kg can)",
+     "quantity": 10.0,
+     "unit_price": 1134,
+     "amount": 11340.0
+    },
+    {
+     "item_code": "PCL-NAOH",
+     "description": "Caustic soda flakes (25 kg bag)",
+     "quantity": 5.0,
+     "unit_price": 2161,
+     "amount": 10805.0
+    }
+   ],
+   "extra_charges": [],
+   "subtotal": 69017.0,
+   "tax_rate": 12.0,
+   "tax_amount": 8282.04,
+   "total": 77299.04,
+   "amount_in_words": "Rupees Seventy-Seven Thousand Two Hundred Ninety-Nine and Four Paise Only",
+   "prices_include_tax": false,
+   "bank": {
+    "account_holder": "Pench Chemicals Ltd",
+    "account_number": "90380423392050",
+    "ifsc": "PUNB0952194",
+    "swift": "PUNBINBB",
+    "bank_name": "Punjab National Bank"
+   }
+  },
+  "truth": {
+   "subtotal": 69017.0,
+   "tax_amount": 8282.04,
+   "total": 77299.04,
+   "vendor_id": "V10",
+   "po_id": "PO-80024",
+   "invoice_number": "INV-01558"
+  },
+  "preconditions": [],
+  "damage": {},
+  "note": "",
+  "extra": {},
+  "original": null
+ },
+ "ok": true,
+ "decision": "APPROVED",
+ "reason": "All checks passed: duplicates (D1), bank (D2), 3-way match (D3) and data quality (D4). Work completed automatically: D4.1, D4.6.",
+ "kind": "STRAIGHT_THROUGH",
+ "rules": [],
+ "ext": {
+  "document_type": "invoice",
+  "vendor_name": "Pench Chemicals Ltd",
+  "vendor_tax_id": "09PQGCK5085W1Z0",
+  "vendor_address": "164, SIPCOT Industrial Park, Kanpur 408509, Uttar Pradesh",
+  "invoice_number": "INV-01558",
+  "invoice_date": "2026-12-16",
+  "due_date": "2026-12-31",
+  "payment_terms": "Net 15",
+  "po_number": "PO-80024",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "PCL-DEGR",
+    "description": "Industrial degreaser (20 L)",
+    "quantity": 12.0,
+    "unit_price": 3906.0,
+    "amount": 46872.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "PCL-HCL30",
+    "description": "Hydrochloric: acid 30% (35 kg can)",
+    "quantity": 10.0,
+    "unit_price": 1134.0,
+    "amount": 11340.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "PCL-NAOH",
+    "description": "Caustic soda flakes (25 kg bag)",
+    "quantity": 5.0,
+    "unit_price": 2161.0,
+    "amount": 10805.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 69017.0,
+  "tax_rate": null,
+  "tax_amount": 8282.04,
+  "tax_breakdown": [
+   {
+    "rate": 12.0,
+    "taxable": 69017.0,
+    "tax": 8282.04
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 77299.04,
+  "amount_in_words": "Rupees Seventy-Seven Thousand Two Hundred Ninety-Nine and Four Paise Only",
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Pench Chemicals Ltd",
+   "account_number": "90380423392050",
+   "ifsc": "PUNB0952194",
+   "swift": "PUNBINBB",
+   "bank_name": "Punjab National Bank"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "ext_read": {
+  "document_type": "invoice",
+  "vendor_name": "Pench Chemicals Ltd",
+  "vendor_tax_id": "09PQGCK5085W1Z0",
+  "vendor_address": "164, SIPCOT Industrial Park, Kanpur 408509, Uttar Pradesh",
+  "invoice_number": "INV-01558",
+  "invoice_date": "2026-12-16",
+  "due_date": null,
+  "payment_terms": "Net 15",
+  "po_number": "PO-80024",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "PCL-DEGR",
+    "description": "Industrial degreaser (20 L)",
+    "quantity": 12.0,
+    "unit_price": 3906.0,
+    "amount": 46872.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "PCL-HCL30",
+    "description": "Hydrochloric: acid 30% (35 kg can)",
+    "quantity": 10.0,
+    "unit_price": 1134.0,
+    "amount": 11340.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "PCL-NAOH",
+    "description": "Caustic soda flakes (25 kg bag)",
+    "quantity": 5.0,
+    "unit_price": 2161.0,
+    "amount": 10805.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 69017.0,
+  "tax_rate": null,
+  "tax_amount": 8282.04,
+  "tax_breakdown": [
+   {
+    "rate": 12.0,
+    "taxable": 69017.0,
+    "tax": 8282.04
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 77299.04,
+  "amount_in_words": "Rupees Seventy-Seven Thousand Two Hundred Ninety-Nine and Four Paise Only",
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Pench Chemicals Ltd",
+   "account_number": "90380423392050",
+   "ifsc": "PUNB0952194",
+   "swift": "PUNBINBB",
+   "bank_name": "Punjab National Bank"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "fills": [
+  {
+   "field": "due_date",
+   "value": "2026-12-31",
+   "source": "terms",
+   "how": "invoice date + 'Net 15'"
+  }
+ ],
+ "corrections": [],
+ "missing": [],
+ "timings": {
+  "intake": 0.9,
+  "read": 12193.4,
+  "extract": 14170.8,
+  "verify": 31.3,
+  "match": 9.9,
+  "D0": 1.5,
+  "D1": 8.4,
+  "D2": 2.8,
+  "D3": 1.1,
+  "D4": 1.2,
+  "decide": 0.8,
+  "resolve": 16.2,
+  "total": 26496.4,
+  "complete": 26496.4
+ },
+ "cost_usd": 0.0008507,
+ "cached": false,
+ "readers": {
+  "ocr": {
+   "ok": true,
+   "model": "gemini:gemini-3.1-flash-lite",
+   "ms": 3170,
+   "cached": false,
+   "error": null,
+   "tried": [
+    {
+     "model": "groq:openai/gpt-oss-120b",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: groq:openai/gpt-oss-120b rate-limited until 02:24"
+    },
+    {
+     "model": "gemini:gemini-3.5-flash-lite",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: gemini:gemini-3.5-flash-lite rate-limited until 04:42"
+    },
+    {
+     "model": "gemini:gemini-3.1-flash-lite",
+     "ok": true,
+     "ms": 3170,
+     "cached": false,
+     "error": null
+    }
+   ],
+   "engine": "doctr"
+  },
+  "vision": {
+   "ok": true,
+   "model": "gemini:gemini-3.1-flash-lite",
+   "ms": 3006,
+   "cached": false,
+   "error": null,
+   "tried": [
+    {
+     "model": "gemini:gemini-3.5-flash",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: gemini:gemini-3.5-flash rate-limited until 02:24"
+    },
+    {
+     "model": "gemini:gemini-3.5-flash-lite",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: gemini:gemini-3.5-flash-lite rate-limited until 04:42"
+    },
+    {
+     "model": "gemini:gemini-3.1-flash-lite",
+     "ok": true,
+     "ms": 3006,
+     "cached": false,
+     "error": null
+    }
+   ],
+   "engine": null
+  }
+ },
+ "quality": {
+  "kind": "scan",
+  "rotation": 0,
+  "skew": -0.4,
+  "perspective": false,
+  "blur": 718.6,
+  "usable": true,
+  "pages": 1,
+  "ocr_engine": "doctr",
+  "ocr_conf": 0.992
+ },
+ "vendor_id": "V10",
+ "po_id": "PO-80024",
+ "po_source": "invoice",
+ "internal_ref": null,
+ "payable": 77299.04000000001,
+ "children": null,
+ "audit": [
+  {
+   "event": "intake",
+   "data": "{\"filename\": \"t3-011-d4neg-clean-scan.png\", \"sha256\": \"42f134d6b50feb3c43de6b34efc2edd35dcd8c9ace4ba69fefe0dcf2d2ef4c0d\", \"sender\": \"accounts@penchchemicalsltd.co.in\", \"bytes\": 4896422}"
+  },
+  {
+   "event": "decision",
+   "data": "{\"decision\": \"APPROVED\", \"reason\": \"All checks passed: duplicates (D1), bank (D2), 3-way match (D3) and data quality (D4). Work completed automatically: D4.1, D4.6.\", \"failed\": []}"
+  },
+  {
+   "event": "resolved",
+   "data": "{\"decision\": \"APPROVED\", \"payments\": [\"PAY-00001\"], \"notifications\": [], \"tasks\": []}"
+  }
+ ],
+ "notifications": [],
+ "tasks": [],
+ "wall_s": 26.5
+}

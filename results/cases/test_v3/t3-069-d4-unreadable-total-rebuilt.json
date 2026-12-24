@@ -1,0 +1,404 @@
+{
+ "case_id": "t3-069-d4-unreadable-total-rebuilt",
+ "split": "test_v3",
+ "gt": {
+  "case_id": "t3-069-d4-unreadable-total-rebuilt",
+  "split": "t3",
+  "scenario": "d4-unreadable-total-rebuilt",
+  "template": "gst_tax",
+  "template_seen": true,
+  "format": "scan300",
+  "file": "t3-069-d4-unreadable-total-rebuilt.pdf",
+  "file_type": "pdf",
+  "currency": "INR",
+  "vendor_id": "V08",
+  "sender_email": "accounts@narmadautilitiestrader.in",
+  "defences": [
+   "D4"
+  ],
+  "defects": [],
+  "hard_negative": false,
+  "expected": {
+   "decision": "APPROVED",
+   "doc_type": "invoice",
+   "rule_ids": [
+    "D4.5"
+   ],
+   "autofills": [
+    {
+     "field": "total",
+     "source": "computed"
+    }
+   ],
+   "corrections": [],
+   "vendor_request": [],
+   "children": [],
+   "payable": null
+  },
+  "fields": {
+   "document_type": "invoice",
+   "vendor_name": "Narmada Utilities Traders",
+   "vendor_tax_id": "06NFSCF9439F1ZH",
+   "invoice_number": "NUT/26-27/1163",
+   "invoice_date": "2026-12-15",
+   "due_date": null,
+   "payment_terms": "Net 45",
+   "po_number": "PO-80139",
+   "currency": "INR",
+   "billing_period": null,
+   "line_items": [
+    {
+     "item_code": "NUT-BBND",
+     "description": "Leased line 200 Mbps - monthly rental",
+     "quantity": 6.0,
+     "unit_price": 38920,
+     "amount": 233520.0
+    },
+    {
+     "item_code": "NUT-WTR",
+     "description": "Treated water supply (per kL)",
+     "quantity": 100.0,
+     "unit_price": 65.29,
+     "amount": 6529.0
+    },
+    {
+     "item_code": "NUT-PWR",
+     "description": "Electricity supply - HT connection (per kWh)",
+     "quantity": 100.0,
+     "unit_price": 10.55,
+     "amount": 1055.0
+    }
+   ],
+   "extra_charges": [],
+   "subtotal": 241104.0,
+   "tax_rate": 18.0,
+   "tax_amount": 43398.72,
+   "total": 284502.72,
+   "amount_in_words": "Rupees Two Lakh Eighty-Four Thousand Five Hundred Two and Seventy-Two Paise Only",
+   "prices_include_tax": false,
+   "bank": {
+    "account_holder": "Narmada Utilities Traders",
+    "account_number": "76047796744341",
+    "ifsc": "IDFB0128857",
+    "swift": "IDFBINBB",
+    "bank_name": "IDFC First Bank"
+   }
+  },
+  "truth": {
+   "subtotal": 241104.0,
+   "tax_amount": 43398.72,
+   "total": 284502.72,
+   "vendor_id": "V08",
+   "po_id": "PO-80139",
+   "invoice_number": "NUT/26-27/1163"
+  },
+  "preconditions": [],
+  "damage": {
+   "kind": "blur",
+   "field": "total",
+   "box_px": [
+    2105,
+    1250,
+    2313,
+    1310
+   ]
+  },
+  "note": "",
+  "extra": {},
+  "original": null
+ },
+ "ok": true,
+ "decision": "APPROVED",
+ "reason": "All checks passed: duplicates (D1), bank (D2), 3-way match (D3) and data quality (D4). Work completed automatically: D4.6. Signals noted (not blocking): D2.6 amount z-score 4.5 vs vendor history.",
+ "kind": "STRAIGHT_THROUGH",
+ "rules": [
+  {
+   "rule_id": "D2.6",
+   "defence": "D2",
+   "name": "Behaviour",
+   "passed": false,
+   "severity": "signal",
+   "message": "amount z-score 4.5 vs vendor history.",
+   "evidence": {
+    "z_score": 4.5,
+    "history": 19,
+    "signals": [
+     "amount z-score 4.5 vs vendor history"
+    ],
+    "verified_change": false
+   },
+   "weight": 0.15,
+   "na": false
+  }
+ ],
+ "ext": {
+  "document_type": "invoice",
+  "vendor_name": "Narmada Utilities Traders",
+  "vendor_tax_id": "06NFSCF9439F1ZH",
+  "vendor_address": "106, Udyog Vihar Phase IV, Gurugram 694918, Haryana",
+  "invoice_number": "NUT/26-27/1163",
+  "invoice_date": "2026-12-15",
+  "due_date": "2027-01-14",
+  "payment_terms": "Net.45",
+  "po_number": "PO-80139",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "NUT-BBND",
+    "description": "Leased line 200 Mbps monthly rental",
+    "quantity": 6.0,
+    "unit_price": 38920.0,
+    "amount": 233520.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "NUT-WTR",
+    "description": "Treated water supply (per KL)",
+    "quantity": 100.0,
+    "unit_price": 65.29,
+    "amount": 6529.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "NUT-PWR",
+    "description": "Electricity supply -HT connection (per kWh)",
+    "quantity": 100.0,
+    "unit_price": 10.55,
+    "amount": 1055.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 241104.0,
+  "tax_rate": 18.0,
+  "tax_amount": 43398.72,
+  "tax_breakdown": [
+   {
+    "rate": 18.0,
+    "taxable": 241104.0,
+    "tax": 43398.72
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 284502.72,
+  "amount_in_words": "Rupees Two Lakh Eighty-Four ThousandFive Hundred Two and Seventy-Two Paise Only.",
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Narmada Utilities Traders",
+   "account_number": "76047796744341",
+   "ifsc": "IDFB0128857",
+   "swift": "IDFBINBB",
+   "bank_name": "IDFCFirst Bank"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 0.9,
+   "bank": 1.0
+  }
+ },
+ "ext_read": {
+  "document_type": "invoice",
+  "vendor_name": "Narmada Utilities Traders",
+  "vendor_tax_id": "06NFSCF9439F1ZH",
+  "vendor_address": "106, Udyog Vihar Phase IV, Gurugram 694918, Haryana",
+  "invoice_number": "NUT/26-27/1163",
+  "invoice_date": "2026-12-15",
+  "due_date": null,
+  "payment_terms": "Net.45",
+  "po_number": "PO-80139",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "NUT-BBND",
+    "description": "Leased line 200 Mbps monthly rental",
+    "quantity": 6.0,
+    "unit_price": 38920.0,
+    "amount": 233520.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "NUT-WTR",
+    "description": "Treated water supply (per KL)",
+    "quantity": 100.0,
+    "unit_price": 65.29,
+    "amount": 6529.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "NUT-PWR",
+    "description": "Electricity supply -HT connection (per kWh)",
+    "quantity": 100.0,
+    "unit_price": 10.55,
+    "amount": 1055.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 241104.0,
+  "tax_rate": 18.0,
+  "tax_amount": 43398.72,
+  "tax_breakdown": [
+   {
+    "rate": 18.0,
+    "taxable": 241104.0,
+    "tax": 43398.72
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 284502.72,
+  "amount_in_words": "Rupees Two Lakh Eighty-Four ThousandFive Hundred Two and Seventy-Two Paise Only.",
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Narmada Utilities Traders",
+   "account_number": "76047796744341",
+   "ifsc": "IDFB0128857",
+   "swift": "IDFBINBB",
+   "bank_name": "IDFCFirst Bank"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 0.9,
+   "bank": 1.0
+  }
+ },
+ "fills": [
+  {
+   "field": "due_date",
+   "value": "2027-01-14",
+   "source": "terms",
+   "how": "invoice date + 'Net.45'"
+  }
+ ],
+ "corrections": [],
+ "missing": [],
+ "timings": {
+  "intake": 0.8,
+  "read": 10472.0,
+  "extract": 17502.1,
+  "verify": 22.0,
+  "match": 9.1,
+  "D0": 1.1,
+  "D1": 7.1,
+  "D2": 2.6,
+  "D3": 1.0,
+  "D4": 1.2,
+  "decide": 1.0,
+  "resolve": 14.4,
+  "total": 28087.2,
+  "complete": 28087.2
+ },
+ "cost_usd": 0.000849,
+ "cached": false,
+ "readers": {
+  "ocr": {
+   "ok": true,
+   "model": "gemini:gemini-3.1-flash-lite",
+   "ms": 2287,
+   "cached": false,
+   "error": null,
+   "tried": [
+    {
+     "model": "groq:openai/gpt-oss-120b",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: groq:openai/gpt-oss-120b rate-limited until 02:24"
+    },
+    {
+     "model": "gemini:gemini-3.5-flash-lite",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: gemini:gemini-3.5-flash-lite rate-limited until 04:42"
+    },
+    {
+     "model": "gemini:gemini-3.1-flash-lite",
+     "ok": true,
+     "ms": 2287,
+     "cached": false,
+     "error": null
+    }
+   ],
+   "engine": "doctr"
+  },
+  "vision": {
+   "ok": true,
+   "model": "gemini:gemini-3.1-flash-lite",
+   "ms": 4246,
+   "cached": false,
+   "error": null,
+   "tried": [
+    {
+     "model": "gemini:gemini-3.5-flash",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: gemini:gemini-3.5-flash rate-limited until 02:24"
+    },
+    {
+     "model": "gemini:gemini-3.5-flash-lite",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: gemini:gemini-3.5-flash-lite rate-limited until 04:42"
+    },
+    {
+     "model": "gemini:gemini-3.1-flash-lite",
+     "ok": true,
+     "ms": 4246,
+     "cached": false,
+     "error": null
+    }
+   ],
+   "engine": null
+  }
+ },
+ "quality": {
+  "kind": "scan",
+  "rotation": 0,
+  "skew": 0.0,
+  "perspective": false,
+  "blur": 1286.6,
+  "usable": true,
+  "pages": 1,
+  "ocr_engine": "doctr",
+  "ocr_conf": 0.951
+ },
+ "vendor_id": "V08",
+ "po_id": "PO-80139",
+ "po_source": "invoice",
+ "internal_ref": null,
+ "payable": 284502.72,
+ "children": null,
+ "audit": [
+  {
+   "event": "intake",
+   "data": "{\"filename\": \"t3-069-d4-unreadable-total-rebuilt.pdf\", \"sha256\": \"b9de3664376f0a2403219ee8f3420c51845e8733cbab79de811432fe5f11d0e7\", \"sender\": \"accounts@narmadautilitiestrader.in\", \"bytes\": 688390}"
+  },
+  {
+   "event": "decision",
+   "data": "{\"decision\": \"APPROVED\", \"reason\": \"All checks passed: duplicates (D1), bank (D2), 3-way match (D3) and data quality (D4). Work completed automatically: D4.6. Signals noted (not blocking): D2.6 amount z-score 4.5 vs vendor history.\", \"failed\": [\"D2.6\"]}"
+  },
+  {
+   "event": "resolved",
+   "data": "{\"decision\": \"APPROVED\", \"payments\": [\"PAY-00001\"], \"notifications\": [], \"tasks\": []}"
+  }
+ ],
+ "notifications": [],
+ "tasks": [],
+ "wall_s": 28.09
+}

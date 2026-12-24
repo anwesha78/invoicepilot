@@ -1,0 +1,371 @@
+{
+ "case_id": "t3-089-5c-calc-tax",
+ "split": "test_v3",
+ "gt": {
+  "case_id": "t3-089-5c-calc-tax",
+  "split": "t3",
+  "scenario": "5c-calc-tax",
+  "template": "freelancer",
+  "template_seen": false,
+  "format": "born_digital",
+  "file": "t3-089-5c-calc-tax.pdf",
+  "file_type": "pdf",
+  "currency": "INR",
+  "vendor_id": "VF1",
+  "sender_email": "accounts@ishitaraoconsulting.in",
+  "defences": [
+   "D3"
+  ],
+  "defects": [
+   "5c"
+  ],
+  "hard_negative": false,
+  "expected": {
+   "decision": "HOLD",
+   "doc_type": "invoice",
+   "rule_ids": [
+    "D3.7"
+   ],
+   "autofills": [],
+   "corrections": [],
+   "vendor_request": [
+    "corrected_invoice"
+   ],
+   "children": [],
+   "payable": null
+  },
+  "fields": {
+   "document_type": "invoice",
+   "vendor_name": "Ishita Rao Consulting",
+   "vendor_tax_id": "33IZXCZ2206X1ZJ",
+   "invoice_number": "IRC-1477",
+   "invoice_date": "2026-12-17",
+   "due_date": null,
+   "payment_terms": "2/10 Net 30",
+   "po_number": "PO-80176",
+   "currency": "INR",
+   "billing_period": null,
+   "line_items": [
+    {
+     "item_code": "IRC-NETA",
+     "description": "Network audit (per site)",
+     "quantity": 4.0,
+     "unit_price": 33315,
+     "amount": 133260.0
+    },
+    {
+     "item_code": "IRC-LAPR",
+     "description": "Laptop refurbishment service",
+     "quantity": 25.0,
+     "unit_price": 3847,
+     "amount": 96175.0
+    }
+   ],
+   "extra_charges": [],
+   "subtotal": 229435.0,
+   "tax_rate": 18.0,
+   "tax_amount": 45428.13,
+   "total": 274863.13,
+   "amount_in_words": null,
+   "prices_include_tax": false,
+   "bank": {
+    "account_holder": "Ishita Rao Consulting",
+    "account_number": "43113099817081",
+    "ifsc": "ICIC0349772",
+    "swift": "ICICINBB",
+    "bank_name": "ICICI Bank"
+   }
+  },
+  "truth": {
+   "subtotal": 229435.0,
+   "tax_amount": 41298.3,
+   "total": 270733.3,
+   "vendor_id": "VF1",
+   "po_id": "PO-80176",
+   "invoice_number": "IRC-1477"
+  },
+  "preconditions": [],
+  "damage": {},
+  "note": "",
+  "extra": {
+   "arithmetic_error": "genuine"
+  },
+  "original": null
+ },
+ "ok": true,
+ "decision": "HOLD",
+ "reason": "Needs human review: D3.7 Vendor arithmetic error (confirmed on re-read): subtotal x tax rate = tax: printed 45,428.13, should be 41,298.30; tax row 1: base x 18% = tax: printed 45,428.13, should be 41,298.30. Corrected invoice requested.; D3.8 Computed amount to pay 270,733.30 differs from the invoice total 274,863.13 by -4,129.83; an approval must pay what the invoice states.",
+ "kind": "HUMAN_REVIEW",
+ "rules": [
+  {
+   "rule_id": "D3.7",
+   "defence": "D3",
+   "name": "Arithmetic + currency",
+   "passed": false,
+   "severity": "hold",
+   "message": "Vendor arithmetic error (confirmed on re-read): subtotal x tax rate = tax: printed 45,428.13, should be 41,298.30; tax row 1: base x 18% = tax: printed 45,428.13, should be 41,298.30. Corrected invoice requested.",
+   "evidence": {
+    "checks": [
+     {
+      "check": "subtotal x tax rate = tax",
+      "ok": false,
+      "expected": 41298.3,
+      "got": 45428.13,
+      "fields": [
+       "tax_rate",
+       "tax_amount"
+      ]
+     },
+     {
+      "check": "tax row 1: base x 18% = tax",
+      "ok": false,
+      "expected": 41298.3,
+      "got": 45428.13,
+      "fields": [
+       "tax_breakdown",
+       "tax_amount"
+      ]
+     }
+    ]
+   },
+   "weight": 0.0,
+   "na": false
+  },
+  {
+   "rule_id": "D3.8",
+   "defence": "D3",
+   "name": "Pay = invoice total",
+   "passed": false,
+   "severity": "hold",
+   "message": "Computed amount to pay 270,733.30 differs from the invoice total 274,863.13 by -4,129.83; an approval must pay what the invoice states.",
+   "evidence": {
+    "payable": 270733.3,
+    "total": 274863.13,
+    "gap": -4129.83
+   },
+   "weight": 0.0,
+   "na": false
+  }
+ ],
+ "ext": {
+  "document_type": "invoice",
+  "vendor_name": "Ishita Rao Consulting",
+  "vendor_tax_id": "33IZXCZ2206X1ZJ",
+  "vendor_address": "93, GIDC Estate, Chennai 333917, Tamil Nadu",
+  "invoice_number": "IRC-1477",
+  "invoice_date": "2026-12-17",
+  "due_date": "2027-01-16",
+  "payment_terms": "2/10 Net 30",
+  "po_number": "PO-80176",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": null,
+    "description": "Network audit (per site)",
+    "quantity": 4.0,
+    "unit_price": 33315.0,
+    "amount": 133260.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": null,
+    "description": "Laptop refurbishment service",
+    "quantity": 25.0,
+    "unit_price": 3847.0,
+    "amount": 96175.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 229435.0,
+  "tax_rate": 18.0,
+  "tax_amount": 45428.13,
+  "tax_breakdown": [
+   {
+    "rate": 18.0,
+    "taxable": 229435.0,
+    "tax": 45428.13
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 274863.13,
+  "amount_in_words": null,
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Ishita Rao Consulting",
+   "account_number": "43113099817081",
+   "ifsc": "ICIC0349772",
+   "swift": "ICICINBB",
+   "bank_name": "ICICI Bank"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "ext_read": {
+  "document_type": "invoice",
+  "vendor_name": "Ishita Rao Consulting",
+  "vendor_tax_id": "33IZXCZ2206X1ZJ",
+  "vendor_address": "93, GIDC Estate, Chennai 333917, Tamil Nadu",
+  "invoice_number": "IRC-1477",
+  "invoice_date": "2026-12-17",
+  "due_date": null,
+  "payment_terms": "2/10 Net 30",
+  "po_number": "PO-80176",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": null,
+    "description": "Network audit (per site)",
+    "quantity": 4.0,
+    "unit_price": 33315.0,
+    "amount": 133260.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": null,
+    "description": "Laptop refurbishment service",
+    "quantity": 25.0,
+    "unit_price": 3847.0,
+    "amount": 96175.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 229435.0,
+  "tax_rate": 18.0,
+  "tax_amount": 45428.13,
+  "tax_breakdown": [
+   {
+    "rate": 18.0,
+    "taxable": 229435.0,
+    "tax": 45428.13
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 274863.13,
+  "amount_in_words": null,
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Ishita Rao Consulting",
+   "account_number": "43113099817081",
+   "ifsc": "ICIC0349772",
+   "swift": "ICICINBB",
+   "bank_name": "ICICI Bank"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "fills": [
+  {
+   "field": "due_date",
+   "value": "2027-01-16",
+   "source": "terms",
+   "how": "invoice date + '2/10 Net 30'"
+  }
+ ],
+ "corrections": [],
+ "missing": [],
+ "timings": {
+  "intake": 0.9,
+  "read": 15.9,
+  "extract": 9828.2,
+  "verify": 12734.4,
+  "match": 10.3,
+  "D0": 1.3,
+  "D1": 10.3,
+  "D2": 6.2,
+  "D3": 1.5,
+  "D4": 1.4,
+  "decide": 1.3,
+  "resolve": 9.8,
+  "total": 22708.4,
+  "complete": 22708.4
+ },
+ "cost_usd": 0.0007268,
+ "cached": false,
+ "readers": {
+  "text": {
+   "ok": true,
+   "model": "gemini:gemini-3.1-flash-lite",
+   "ms": 2181,
+   "cached": false,
+   "error": null,
+   "tried": [
+    {
+     "model": "groq:openai/gpt-oss-120b",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: groq:openai/gpt-oss-120b rate-limited until 02:24"
+    },
+    {
+     "model": "gemini:gemini-3.5-flash-lite",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: gemini:gemini-3.5-flash-lite rate-limited until 04:42"
+    },
+    {
+     "model": "gemini:gemini-3.1-flash-lite",
+     "ok": true,
+     "ms": 2181,
+     "cached": false,
+     "error": null
+    }
+   ],
+   "engine": null
+  }
+ },
+ "quality": {
+  "kind": "text"
+ },
+ "vendor_id": "VF1",
+ "po_id": "PO-80176",
+ "po_source": "invoice",
+ "internal_ref": null,
+ "payable": 270733.3,
+ "children": null,
+ "audit": [
+  {
+   "event": "intake",
+   "data": "{\"filename\": \"t3-089-5c-calc-tax.pdf\", \"sha256\": \"bc0a8ca7d5442a5433a05cae03d7f4eadca18e94b8921cf8476d41d390aca94d\", \"sender\": \"accounts@ishitaraoconsulting.in\", \"bytes\": 2864}"
+  },
+  {
+   "event": "decision",
+   "data": "{\"decision\": \"HOLD\", \"reason\": \"Needs human review: D3.7 Vendor arithmetic error (confirmed on re-read): subtotal x tax rate = tax: printed 45,428.13, should be 41,298.30; tax row 1: base x 18% = tax: printed 45,428.13, should be 41,298.30. Corrected invoice requested.; D3.8 Computed amount to pay 270,733.30 differs from the invoice total 274,863.13 by -4,129.83; an approval must pay what the invoice states.\", \"failed\": [\"D3.7\", \"D3.8\"]}"
+  },
+  {
+   "event": "resolved",
+   "data": "{\"decision\": \"HOLD\", \"payments\": [], \"notifications\": [], \"tasks\": [\"T-00001\"]}"
+  }
+ ],
+ "notifications": [],
+ "tasks": [
+  {
+   "type": "scan_review",
+   "title": "Review IRC-1477: Needs human review: D3.7 Vendor arithmetic error (confirmed on re-read): subtotal x tax rate = tax: printed 45,428.13, should be 41,298.30, tax row 1: base x 18",
+   "assignee_role": "ap"
+  }
+ ],
+ "wall_s": 22.72
+}

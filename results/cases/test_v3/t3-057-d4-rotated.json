@@ -1,0 +1,355 @@
+{
+ "case_id": "t3-057-d4-rotated",
+ "split": "test_v3",
+ "gt": {
+  "case_id": "t3-057-d4-rotated",
+  "split": "t3",
+  "scenario": "d4-rotated",
+  "template": "gst_tax",
+  "template_seen": true,
+  "format": "rot180",
+  "file": "t3-057-d4-rotated.pdf",
+  "file_type": "pdf",
+  "currency": "INR",
+  "vendor_id": "V05",
+  "sender_email": "accounts@shivalikfurnitureindus.in",
+  "defences": [
+   "D4"
+  ],
+  "defects": [],
+  "hard_negative": false,
+  "expected": {
+   "decision": "APPROVED",
+   "doc_type": "invoice",
+   "rule_ids": [
+    "D4.1"
+   ],
+   "autofills": [],
+   "corrections": [],
+   "vendor_request": [],
+   "children": [],
+   "payable": null
+  },
+  "fields": {
+   "document_type": "invoice",
+   "vendor_name": "Shivalik Furniture Industries",
+   "vendor_tax_id": "08SGDCB6766F1ZP",
+   "invoice_number": "INV-01187",
+   "invoice_date": "2026-12-17",
+   "due_date": null,
+   "payment_terms": "Net 15",
+   "po_number": "PO-80114",
+   "currency": "INR",
+   "billing_period": null,
+   "line_items": [
+    {
+     "item_code": "SFI-DSK12",
+     "description": "Workstation desk 1200 x 600",
+     "quantity": 8.0,
+     "unit_price": 14033,
+     "amount": 112264.0
+    },
+    {
+     "item_code": "SFI-CHR1",
+     "description": "Ergonomic task chair mesh back",
+     "quantity": 12.0,
+     "unit_price": 9373,
+     "amount": 112476.0
+    }
+   ],
+   "extra_charges": [],
+   "subtotal": 224740.0,
+   "tax_rate": 18.0,
+   "tax_amount": 40453.2,
+   "total": 265193.2,
+   "amount_in_words": "Rupees Two Lakh Sixty-Five Thousand One Hundred Ninety-Three and Twenty Paise Only",
+   "prices_include_tax": false,
+   "bank": {
+    "account_holder": "Shivalik Furniture Industries",
+    "account_number": "54237519706422",
+    "ifsc": "SBIN0217573",
+    "swift": "SBININBB",
+    "bank_name": "State Bank of India"
+   }
+  },
+  "truth": {
+   "subtotal": 224740.0,
+   "tax_amount": 40453.2,
+   "total": 265193.2,
+   "vendor_id": "V05",
+   "po_id": "PO-80114",
+   "invoice_number": "INV-01187"
+  },
+  "preconditions": [],
+  "damage": {},
+  "note": "",
+  "extra": {},
+  "original": null
+ },
+ "ok": true,
+ "decision": "APPROVED",
+ "reason": "All checks passed: duplicates (D1), bank (D2), 3-way match (D3) and data quality (D4). Work completed automatically: D4.1, D4.6.",
+ "kind": "STRAIGHT_THROUGH",
+ "rules": [],
+ "ext": {
+  "document_type": "invoice",
+  "vendor_name": "Shivalik Furniture Industries",
+  "vendor_tax_id": "08SGDCB6766F1ZP",
+  "vendor_address": "1, Bommasandra Industrial Area, Jaipur 798181, Rajasthan",
+  "invoice_number": "INV-01187",
+  "invoice_date": "2026-12-17",
+  "due_date": "2027-01-01",
+  "payment_terms": "Net 15",
+  "po_number": "PO-80114",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "SFI-DSK12",
+    "description": "Workstation desk 1200: X 600",
+    "quantity": 8.0,
+    "unit_price": 14033.0,
+    "amount": 112264.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "SFI-CHR1",
+    "description": "Ergonomic task chair mesh back",
+    "quantity": 12.0,
+    "unit_price": 9373.0,
+    "amount": 112476.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 224740.0,
+  "tax_rate": 18.0,
+  "tax_amount": 40453.2,
+  "tax_breakdown": [
+   {
+    "rate": 18.0,
+    "taxable": 224740.0,
+    "tax": 40453.2
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 265193.2,
+  "amount_in_words": "Rupees\" Two Lakh Sixty-Five Thousand One Hundred Ninety-Three and Twenty Paise Only",
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Shivalik Furniture Industries",
+   "account_number": "54237519706422",
+   "ifsc": "SBIN0217573",
+   "swift": "SBININBB",
+   "bank_name": "State Bank of India"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "ext_read": {
+  "document_type": "invoice",
+  "vendor_name": "Shivalik Furniture Industries",
+  "vendor_tax_id": "08SGDCB6766F1ZP",
+  "vendor_address": "1, Bommasandra Industrial Area, Jaipur 798181, Rajasthan",
+  "invoice_number": "INV-01187",
+  "invoice_date": "2026-12-17",
+  "due_date": null,
+  "payment_terms": "Net 15",
+  "po_number": "PO-80114",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "SFI-DSK12",
+    "description": "Workstation desk 1200: X 600",
+    "quantity": 8.0,
+    "unit_price": 14033.0,
+    "amount": 112264.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "SFI-CHRI",
+    "description": "Ergonomic task chair mesh back",
+    "quantity": 12.0,
+    "unit_price": 9373.0,
+    "amount": 112476.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 224740.0,
+  "tax_rate": 18.0,
+  "tax_amount": 40453.2,
+  "tax_breakdown": [
+   {
+    "rate": 18.0,
+    "taxable": 224740.0,
+    "tax": 40453.2
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 265193.2,
+  "amount_in_words": "Rupees\" Two Lakh Sixty-Five Thousand One Hundred Ninety-Three and Twenty Paise Only",
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Shivalik Furniture Industries",
+   "account_number": "54237519706422",
+   "ifsc": "SBIN0217573",
+   "swift": "SBININBB",
+   "bank_name": "State Bank of India"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "fills": [
+  {
+   "field": "due_date",
+   "value": "2027-01-01",
+   "source": "terms",
+   "how": "invoice date + 'Net 15'"
+  }
+ ],
+ "corrections": [
+  {
+   "field": "line_items.1.item_code",
+   "from": "SFI-CHRI",
+   "to": "SFI-CHR1",
+   "why": "description + price match PO line"
+  }
+ ],
+ "missing": [],
+ "timings": {
+  "intake": 1.2,
+  "read": 8071.1,
+  "extract": 18612.1,
+  "verify": 30.4,
+  "match": 10.5,
+  "D0": 1.3,
+  "D1": 7.5,
+  "D2": 2.9,
+  "D3": 1.1,
+  "D4": 1.2,
+  "decide": 1.0,
+  "resolve": 13.6,
+  "total": 26813.4,
+  "complete": 26813.4
+ },
+ "cost_usd": 0.0007917,
+ "cached": false,
+ "readers": {
+  "ocr": {
+   "ok": true,
+   "model": "gemini:gemini-3.1-flash-lite",
+   "ms": 2101,
+   "cached": false,
+   "error": null,
+   "tried": [
+    {
+     "model": "groq:openai/gpt-oss-120b",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: groq:openai/gpt-oss-120b rate-limited until 02:24"
+    },
+    {
+     "model": "gemini:gemini-3.5-flash-lite",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: gemini:gemini-3.5-flash-lite rate-limited until 04:42"
+    },
+    {
+     "model": "gemini:gemini-3.1-flash-lite",
+     "ok": true,
+     "ms": 2101,
+     "cached": false,
+     "error": null
+    }
+   ],
+   "engine": "doctr"
+  },
+  "vision": {
+   "ok": true,
+   "model": "gemini:gemini-3.1-flash-lite",
+   "ms": 2753,
+   "cached": false,
+   "error": null,
+   "tried": [
+    {
+     "model": "gemini:gemini-3.5-flash",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: gemini:gemini-3.5-flash rate-limited until 02:24"
+    },
+    {
+     "model": "gemini:gemini-3.5-flash-lite",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: gemini:gemini-3.5-flash-lite rate-limited until 04:42"
+    },
+    {
+     "model": "gemini:gemini-3.1-flash-lite",
+     "ok": true,
+     "ms": 2753,
+     "cached": false,
+     "error": null
+    }
+   ],
+   "engine": null
+  }
+ },
+ "quality": {
+  "kind": "scan",
+  "rotation": 180,
+  "skew": -2.0,
+  "perspective": false,
+  "blur": 608.2,
+  "usable": true,
+  "pages": 1,
+  "ocr_engine": "doctr",
+  "ocr_conf": 0.973
+ },
+ "vendor_id": "V05",
+ "po_id": "PO-80114",
+ "po_source": "invoice",
+ "internal_ref": null,
+ "payable": 265193.2,
+ "children": null,
+ "audit": [
+  {
+   "event": "intake",
+   "data": "{\"filename\": \"t3-057-d4-rotated.pdf\", \"sha256\": \"4cccfb818a25fc74bef0929bb39db533f1ddc5abe28e469d4269cebfef11260b\", \"sender\": \"accounts@shivalikfurnitureindus.in\", \"bytes\": 197243}"
+  },
+  {
+   "event": "decision",
+   "data": "{\"decision\": \"APPROVED\", \"reason\": \"All checks passed: duplicates (D1), bank (D2), 3-way match (D3) and data quality (D4). Work completed automatically: D4.1, D4.6.\", \"failed\": []}"
+  },
+  {
+   "event": "resolved",
+   "data": "{\"decision\": \"APPROVED\", \"payments\": [\"PAY-00001\"], \"notifications\": [], \"tasks\": []}"
+  }
+ ],
+ "notifications": [],
+ "tasks": [],
+ "wall_s": 26.82
+}

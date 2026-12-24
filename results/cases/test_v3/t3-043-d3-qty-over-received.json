@@ -1,0 +1,409 @@
+{
+ "case_id": "t3-043-d3-qty-over-received",
+ "split": "test_v3",
+ "gt": {
+  "case_id": "t3-043-d3-qty-over-received",
+  "split": "t3",
+  "scenario": "d3-qty-over-received",
+  "template": "two_column",
+  "template_seen": false,
+  "format": "scan300",
+  "file": "t3-043-d3-qty-over-received.pdf",
+  "file_type": "pdf",
+  "currency": "INR",
+  "vendor_id": "V04",
+  "sender_email": "accounts@navkarvalvestraders.com",
+  "defences": [
+   "D3"
+  ],
+  "defects": [],
+  "hard_negative": false,
+  "expected": {
+   "decision": "PARTIAL",
+   "doc_type": "invoice",
+   "rule_ids": [
+    "D3.2"
+   ],
+   "autofills": [],
+   "corrections": [],
+   "vendor_request": [],
+   "children": [],
+   "payable": 292588.08
+  },
+  "fields": {
+   "document_type": "invoice",
+   "vendor_name": "Navkar Valves Traders",
+   "vendor_tax_id": "23NJGCS7724Y1ZG",
+   "invoice_number": "INV-01751",
+   "invoice_date": "2026-12-17",
+   "due_date": null,
+   "payment_terms": "Net 45",
+   "po_number": "PO-80087",
+   "currency": "INR",
+   "billing_period": null,
+   "line_items": [
+    {
+     "item_code": "NVT-VLV25",
+     "description": "Stainless ball valve DN25",
+     "quantity": 25.0,
+     "unit_price": 7306,
+     "amount": 182650.0
+    },
+    {
+     "item_code": "NVT-CHK40",
+     "description": "Check valve DN40 PN16",
+     "quantity": 5.0,
+     "unit_price": 7856,
+     "amount": 39280.0
+    },
+    {
+     "item_code": "NVT-FLG50",
+     "description": "Weld-neck flange DN50 PN16",
+     "quantity": 12.0,
+     "unit_price": 5213,
+     "amount": 62556.0
+    }
+   ],
+   "extra_charges": [],
+   "subtotal": 284486.0,
+   "tax_rate": 18.0,
+   "tax_amount": 51207.48,
+   "total": 335693.48,
+   "amount_in_words": null,
+   "prices_include_tax": false,
+   "bank": {
+    "account_holder": "Navkar Valves Traders",
+    "account_number": "38994878036012",
+    "ifsc": "SBIN0976878",
+    "swift": "SBININBB",
+    "bank_name": "State Bank of India"
+   }
+  },
+  "truth": {
+   "subtotal": 284486.0,
+   "tax_amount": 51207.48,
+   "total": 335693.48,
+   "vendor_id": "V04",
+   "po_id": "PO-80087",
+   "invoice_number": "INV-01751"
+  },
+  "preconditions": [],
+  "damage": {},
+  "note": "",
+  "extra": {},
+  "original": null
+ },
+ "ok": true,
+ "decision": "PARTIAL",
+ "reason": "Pay INR 292,588.08 for received, correctly priced lines; hold INR 43,105.40: D3.2 Line 1 (NVT-VLV25): billed 25 but only 20 received and not yet billed (GRN 20, billed before 0).",
+ "kind": "PARTIAL",
+ "rules": [
+  {
+   "rule_id": "D3.2",
+   "defence": "D3",
+   "name": "Qty billed <= received",
+   "passed": false,
+   "severity": "partial",
+   "message": "Line 1 (NVT-VLV25): billed 25 but only 20 received and not yet billed (GRN 20, billed before 0).",
+   "evidence": {
+    "issues": [
+     {
+      "line": 1,
+      "item": "NVT-VLV25",
+      "billed": 25.0,
+      "received_unbilled": 20.0,
+      "received": 20.0,
+      "billed_before": 0.0
+     }
+    ]
+   },
+   "weight": 0.0,
+   "na": false
+  }
+ ],
+ "ext": {
+  "document_type": "invoice",
+  "vendor_name": "Navkar Valves Traders",
+  "vendor_tax_id": "23NJGCS7724Y1ZG",
+  "vendor_address": "108, Okhla Phase III, Indore 331307, Madhya Pradesh",
+  "invoice_number": "INV-01751",
+  "invoice_date": "2026-12-17",
+  "due_date": "2027-01-31",
+  "payment_terms": "Net 45",
+  "po_number": "PO-80087",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "NVT-VLV25",
+    "description": "Stainless ball valve DN25",
+    "quantity": 25.0,
+    "unit_price": 7306.0,
+    "amount": 182650.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "NVT-CHK40",
+    "description": "Check valve DN40 PN16",
+    "quantity": 5.0,
+    "unit_price": 7856.0,
+    "amount": 39280.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "NVT-FLG50",
+    "description": "Weld-neck flange DN50 PN16",
+    "quantity": 12.0,
+    "unit_price": 5213.0,
+    "amount": 62556.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 284486.0,
+  "tax_rate": 18.0,
+  "tax_amount": 51207.48,
+  "tax_breakdown": [
+   {
+    "rate": 18.0,
+    "taxable": 284486.0,
+    "tax": 51207.48
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 335693.48,
+  "amount_in_words": null,
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Navkar Valves Traders",
+   "account_number": "38994878036012",
+   "ifsc": "SBIN0976878",
+   "swift": "SBININBB",
+   "bank_name": "State Bank of India"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "ext_read": {
+  "document_type": "invoice",
+  "vendor_name": "Navkar Valves Traders",
+  "vendor_tax_id": "23NJGCS7724Y1ZG",
+  "vendor_address": "108, Okhla Phase III, Indore 331307, Madhya Pradesh",
+  "invoice_number": "INV-01751",
+  "invoice_date": "2026-12-17",
+  "due_date": null,
+  "payment_terms": "Net 45",
+  "po_number": "PO-80087",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "NVT-VLV25",
+    "description": "Stainless ball valve DN25",
+    "quantity": 25.0,
+    "unit_price": 7306.0,
+    "amount": 182650.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "NVT-CHK40",
+    "description": "Check valve DN40 PN16",
+    "quantity": 5.0,
+    "unit_price": 7856.0,
+    "amount": 39280.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "NVT-FLG50",
+    "description": "Weld-neck flange DN50 PN16",
+    "quantity": 12.0,
+    "unit_price": 5213.0,
+    "amount": 62556.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 284486.0,
+  "tax_rate": 18.0,
+  "tax_amount": 51207.48,
+  "tax_breakdown": [
+   {
+    "rate": 18.0,
+    "taxable": 284486.0,
+    "tax": 51207.48
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 335693.48,
+  "amount_in_words": null,
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Navkar Valves Traders",
+   "account_number": "38994878036012",
+   "ifsc": "SBIN0976878",
+   "swift": "SBININBB",
+   "bank_name": "State Bank of India"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "fills": [
+  {
+   "field": "due_date",
+   "value": "2027-01-31",
+   "source": "terms",
+   "how": "invoice date + 'Net 45'"
+  }
+ ],
+ "corrections": [],
+ "missing": [],
+ "timings": {
+  "intake": 0.7,
+  "read": 10667.2,
+  "extract": 10221.1,
+  "verify": 19.2,
+  "match": 9.9,
+  "D0": 1.4,
+  "D1": 10.0,
+  "D2": 4.4,
+  "D3": 2.4,
+  "D4": 1.2,
+  "decide": 1.0,
+  "resolve": 25.9,
+  "total": 21025.5,
+  "complete": 21025.5
+ },
+ "cost_usd": 0.0008428999999999999,
+ "cached": false,
+ "readers": {
+  "ocr": {
+   "ok": true,
+   "model": "gemini:gemini-3.1-flash-lite",
+   "ms": 3737,
+   "cached": false,
+   "error": null,
+   "tried": [
+    {
+     "model": "groq:openai/gpt-oss-120b",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: groq:openai/gpt-oss-120b rate-limited until 02:24"
+    },
+    {
+     "model": "gemini:gemini-3.5-flash-lite",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: gemini:gemini-3.5-flash-lite rate-limited until 04:42"
+    },
+    {
+     "model": "gemini:gemini-3.1-flash-lite",
+     "ok": true,
+     "ms": 3737,
+     "cached": false,
+     "error": null
+    }
+   ],
+   "engine": "doctr"
+  },
+  "vision": {
+   "ok": true,
+   "model": "gemini:gemini-3.1-flash-lite",
+   "ms": 3710,
+   "cached": false,
+   "error": null,
+   "tried": [
+    {
+     "model": "gemini:gemini-3.5-flash",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: gemini:gemini-3.5-flash rate-limited until 02:24"
+    },
+    {
+     "model": "gemini:gemini-3.5-flash-lite",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: gemini:gemini-3.5-flash-lite rate-limited until 04:42"
+    },
+    {
+     "model": "gemini:gemini-3.1-flash-lite",
+     "ok": true,
+     "ms": 3710,
+     "cached": false,
+     "error": null
+    }
+   ],
+   "engine": null
+  }
+ },
+ "quality": {
+  "kind": "scan",
+  "rotation": 0,
+  "skew": 0.0,
+  "perspective": false,
+  "blur": 1618.5,
+  "usable": true,
+  "pages": 1,
+  "ocr_engine": "doctr",
+  "ocr_conf": 0.991
+ },
+ "vendor_id": "V04",
+ "po_id": "PO-80087",
+ "po_source": "invoice",
+ "internal_ref": null,
+ "payable": 292588.08,
+ "children": null,
+ "audit": [
+  {
+   "event": "intake",
+   "data": "{\"filename\": \"t3-043-d3-qty-over-received.pdf\", \"sha256\": \"dda257a7a7655563bda6ea22a89a570129e4c943481a3819302d6db5ebd1f36f\", \"sender\": \"accounts@navkarvalvestraders.com\", \"bytes\": 756250}"
+  },
+  {
+   "event": "decision",
+   "data": "{\"decision\": \"PARTIAL\", \"reason\": \"Pay INR 292,588.08 for received, correctly priced lines; hold INR 43,105.40: D3.2 Line 1 (NVT-VLV25): billed 25 but only 20 received and not yet billed (GRN 20, billed before 0).\", \"failed\": [\"D3.2\"]}"
+  },
+  {
+   "event": "resolved",
+   "data": "{\"decision\": \"PARTIAL\", \"payments\": [\"PAY-00001\"], \"notifications\": [\"N-00001\", \"N-00002\"], \"tasks\": []}"
+  }
+ ],
+ "notifications": [
+  {
+   "kind": "warehouse_check",
+   "to_role": "warehouse",
+   "to_email": "meowyadav2+warehouse@gmail.com",
+   "subject": "GRN check: PO PO-80087 / invoice INV-01751",
+   "status": "logged"
+  },
+  {
+   "kind": "po_owner_note",
+   "to_role": "po_owner",
+   "to_email": "meowyadav2+po.farhan@gmail.com",
+   "subject": "PO PO-80087 is 87% consumed",
+   "status": "logged"
+  }
+ ],
+ "tasks": [],
+ "wall_s": 21.03
+}

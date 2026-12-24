@@ -1,0 +1,355 @@
+{
+ "case_id": "t3-033-d2-holder-mismatch",
+ "split": "test_v3",
+ "gt": {
+  "case_id": "t3-033-d2-holder-mismatch",
+  "split": "t3",
+  "scenario": "d2-holder-mismatch",
+  "template": "gst_tax",
+  "template_seen": true,
+  "format": "born_digital",
+  "file": "t3-033-d2-holder-mismatch.pdf",
+  "file_type": "pdf",
+  "currency": "INR",
+  "vendor_id": "V17",
+  "sender_email": "accounts@malabarlabinstrumentsi.in",
+  "defences": [
+   "D2"
+  ],
+  "defects": [],
+  "hard_negative": false,
+  "expected": {
+   "decision": "HOLD",
+   "doc_type": "invoice",
+   "rule_ids": [
+    "D2.3"
+   ],
+   "autofills": [],
+   "corrections": [],
+   "vendor_request": [],
+   "children": [],
+   "payable": null
+  },
+  "fields": {
+   "document_type": "invoice",
+   "vendor_name": "Malabar Lab Instruments Industries",
+   "vendor_tax_id": "29MULCH8762J1ZB",
+   "invoice_number": "1279",
+   "invoice_date": "2026-12-19",
+   "due_date": null,
+   "payment_terms": "Net 15",
+   "po_number": "PO-80073",
+   "currency": "INR",
+   "billing_period": null,
+   "line_items": [
+    {
+     "item_code": "MLI-BAL220",
+     "description": "Analytical balance 220 g / 0.1 mg",
+     "quantity": 5.0,
+     "unit_price": 97320,
+     "amount": 486600.0
+    },
+    {
+     "item_code": "MLI-PHM1",
+     "description": "Benchtop pH meter with probe",
+     "quantity": 25.0,
+     "unit_price": 17990,
+     "amount": 449750.0
+    }
+   ],
+   "extra_charges": [],
+   "subtotal": 936350.0,
+   "tax_rate": 18.0,
+   "tax_amount": 168543.0,
+   "total": 1104893.0,
+   "amount_in_words": "Rupees Eleven Lakh Four Thousand Eight Hundred Ninety-Three Only",
+   "prices_include_tax": false,
+   "bank": {
+    "account_holder": "R K Enterprises",
+    "account_number": "70966814197720",
+    "ifsc": "KKBK0792339",
+    "swift": "KKBKINBB",
+    "bank_name": "Kotak Mahindra Bank"
+   }
+  },
+  "truth": {
+   "subtotal": 936350.0,
+   "tax_amount": 168543.0,
+   "total": 1104893.0,
+   "vendor_id": "V17",
+   "po_id": "PO-80073",
+   "invoice_number": "1279"
+  },
+  "preconditions": [],
+  "damage": {},
+  "note": "",
+  "extra": {},
+  "original": null
+ },
+ "ok": true,
+ "decision": "HOLD",
+ "reason": "Needs human review: D2.3 Holder 'R K Enterprises' does not match legal name 'Malabar Lab Instruments Industries' (similarity 42).",
+ "kind": "HUMAN_REVIEW",
+ "rules": [
+  {
+   "rule_id": "D1.6",
+   "defence": "D1",
+   "name": "Cross-vendor",
+   "passed": false,
+   "severity": "signal",
+   "message": "Vendor record V17 duplicates V17D (Malabar Lab Instruments Industries (Unit 2)): same tax ID / bank account. (invoices are de-duplicated across both records)",
+   "evidence": {
+    "duplicate_record": "V17",
+    "original_record": "V17D"
+   },
+   "weight": 0.1,
+   "na": false
+  },
+  {
+   "rule_id": "D2.3",
+   "defence": "D2",
+   "name": "Account holder",
+   "passed": false,
+   "severity": "hold",
+   "message": "Holder 'R K Enterprises' does not match legal name 'Malabar Lab Instruments Industries' (similarity 42).",
+   "evidence": {
+    "holder": "R K Enterprises",
+    "legal": "Malabar Lab Instruments Industries",
+    "score": 42.10526315789474
+   },
+   "weight": 0.4,
+   "na": false
+  }
+ ],
+ "ext": {
+  "document_type": "invoice",
+  "vendor_name": "Malabar Lab Instruments Industries",
+  "vendor_tax_id": "29MULCH8762J1ZB",
+  "vendor_address": "198, Pithampur Sector 3, Bengaluru 708961, Karnataka",
+  "invoice_number": "1279",
+  "invoice_date": "2026-12-19",
+  "due_date": "2027-01-03",
+  "payment_terms": "Net 15",
+  "po_number": "PO-80073",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "MLI-BAL220",
+    "description": "Analytical balance 220 g / 0.1 mg",
+    "quantity": 5.0,
+    "unit_price": 97320.0,
+    "amount": 486600.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "MLI-PHM1",
+    "description": "Benchtop pH meter with probe",
+    "quantity": 25.0,
+    "unit_price": 17990.0,
+    "amount": 449750.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 936350.0,
+  "tax_rate": 18.0,
+  "tax_amount": 168543.0,
+  "tax_breakdown": [
+   {
+    "rate": 9.0,
+    "taxable": null,
+    "tax": 84271.5
+   },
+   {
+    "rate": 9.0,
+    "taxable": null,
+    "tax": 84271.5
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 1104893.0,
+  "amount_in_words": "Rupees Eleven Lakh Four Thousand Eight Hundred Ninety-Three Only",
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "R K Enterprises",
+   "account_number": "70966814197720",
+   "ifsc": "KKBK0792339",
+   "swift": "KKBKINBB",
+   "bank_name": "Kotak Mahindra Bank"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "ext_read": {
+  "document_type": "invoice",
+  "vendor_name": "Malabar Lab Instruments Industries",
+  "vendor_tax_id": "29MULCH8762J1ZB",
+  "vendor_address": "198, Pithampur Sector 3, Bengaluru 708961, Karnataka",
+  "invoice_number": "1279",
+  "invoice_date": "2026-12-19",
+  "due_date": null,
+  "payment_terms": "Net 15",
+  "po_number": "PO-80073",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "MLI-BAL220",
+    "description": "Analytical balance 220 g / 0.1 mg",
+    "quantity": 5.0,
+    "unit_price": 97320.0,
+    "amount": 486600.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "MLI-PHM1",
+    "description": "Benchtop pH meter with probe",
+    "quantity": 25.0,
+    "unit_price": 17990.0,
+    "amount": 449750.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 936350.0,
+  "tax_rate": 18.0,
+  "tax_amount": 168543.0,
+  "tax_breakdown": [
+   {
+    "rate": 9.0,
+    "taxable": null,
+    "tax": 84271.5
+   },
+   {
+    "rate": 9.0,
+    "taxable": null,
+    "tax": 84271.5
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 1104893.0,
+  "amount_in_words": "Rupees Eleven Lakh Four Thousand Eight Hundred Ninety-Three Only",
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "R K Enterprises",
+   "account_number": "70966814197720",
+   "ifsc": "KKBK0792339",
+   "swift": "KKBKINBB",
+   "bank_name": "Kotak Mahindra Bank"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "fills": [
+  {
+   "field": "due_date",
+   "value": "2027-01-03",
+   "source": "terms",
+   "how": "invoice date + 'Net 15'"
+  }
+ ],
+ "corrections": [],
+ "missing": [],
+ "timings": {
+  "intake": 0.9,
+  "read": 18.9,
+  "extract": 17996.5,
+  "verify": 16.3,
+  "match": 11.6,
+  "D0": 2.6,
+  "D1": 12.7,
+  "D2": 3.9,
+  "D3": 1.8,
+  "D4": 1.5,
+  "decide": 1.3,
+  "resolve": 7.1,
+  "total": 18154.4,
+  "complete": 18154.4
+ },
+ "cost_usd": 0.0003907,
+ "cached": false,
+ "readers": {
+  "text": {
+   "ok": true,
+   "model": "gemini:gemini-3.1-flash-lite",
+   "ms": 1982,
+   "cached": false,
+   "error": null,
+   "tried": [
+    {
+     "model": "groq:openai/gpt-oss-120b",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: groq:openai/gpt-oss-120b rate-limited until 02:24"
+    },
+    {
+     "model": "gemini:gemini-3.5-flash-lite",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: gemini:gemini-3.5-flash-lite rate-limited until 04:42"
+    },
+    {
+     "model": "gemini:gemini-3.1-flash-lite",
+     "ok": true,
+     "ms": 1982,
+     "cached": false,
+     "error": null
+    }
+   ],
+   "engine": null
+  }
+ },
+ "quality": {
+  "kind": "text"
+ },
+ "vendor_id": "V17",
+ "po_id": "PO-80073",
+ "po_source": "invoice",
+ "internal_ref": null,
+ "payable": 1104893.0,
+ "children": null,
+ "audit": [
+  {
+   "event": "intake",
+   "data": "{\"filename\": \"t3-033-d2-holder-mismatch.pdf\", \"sha256\": \"f27e0e0ae3a8ae55b613fbd84101beb453a1e9b84a4d4e212085780fe9abe1f3\", \"sender\": \"accounts@malabarlabinstrumentsi.in\", \"bytes\": 3206}"
+  },
+  {
+   "event": "decision",
+   "data": "{\"decision\": \"HOLD\", \"reason\": \"Needs human review: D2.3 Holder 'R K Enterprises' does not match legal name 'Malabar Lab Instruments Industries' (similarity 42).\", \"failed\": [\"D1.6\", \"D2.3\"]}"
+  },
+  {
+   "event": "resolved",
+   "data": "{\"decision\": \"HOLD\", \"payments\": [], \"notifications\": [], \"tasks\": [\"T-00001\"]}"
+  }
+ ],
+ "notifications": [],
+ "tasks": [
+  {
+   "type": "scan_review",
+   "title": "Review 1279: Needs human review: D2.3 Holder R K Enterprises does not match legal name Malabar Lab Instruments Industries (similarity 42).",
+   "assignee_role": "ap"
+  }
+ ],
+ "wall_s": 18.16
+}

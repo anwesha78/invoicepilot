@@ -1,0 +1,427 @@
+{
+ "case_id": "t3-032-d2-lookalike-domain",
+ "split": "test_v3",
+ "gt": {
+  "case_id": "t3-032-d2-lookalike-domain",
+  "split": "t3",
+  "scenario": "d2-lookalike-domain",
+  "template": "corporate",
+  "template_seen": true,
+  "format": "png",
+  "file": "t3-032-d2-lookalike-domain.png",
+  "file_type": "png",
+  "currency": "INR",
+  "vendor_id": "V01",
+  "sender_email": "accounts@bhimafasteners1lp.co.in",
+  "defences": [
+   "D2"
+  ],
+  "defects": [],
+  "hard_negative": false,
+  "expected": {
+   "decision": "HOLD",
+   "doc_type": "invoice",
+   "rule_ids": [
+    "D2.4"
+   ],
+   "autofills": [],
+   "corrections": [],
+   "vendor_request": [],
+   "children": [],
+   "payable": null
+  },
+  "fields": {
+   "document_type": "invoice",
+   "vendor_name": "Bhima Fasteners LLP",
+   "vendor_tax_id": "29BRSCK9671N1Z8",
+   "invoice_number": "BFL/26-27/1740",
+   "invoice_date": "2026-12-16",
+   "due_date": null,
+   "payment_terms": "Net 30",
+   "po_number": "PO-80070",
+   "currency": "INR",
+   "billing_period": null,
+   "line_items": [
+    {
+     "item_code": "BFL-SS08",
+     "description": "Socket head cap screw M8 x 30 (box of 100)",
+     "quantity": 20.0,
+     "unit_price": 974,
+     "amount": 19480.0
+    },
+    {
+     "item_code": "BFL-AN10",
+     "description": "Anchor fastener 10 mm (pack of 50)",
+     "quantity": 25.0,
+     "unit_price": 2485,
+     "amount": 62125.0
+    },
+    {
+     "item_code": "BFL-HB12",
+     "description": "Hex bolt M12 x 50 zinc plated (box of 100)",
+     "quantity": 12.0,
+     "unit_price": 1476,
+     "amount": 17712.0
+    },
+    {
+     "item_code": "BFL-WS12",
+     "description": "Flat washer 12 mm (box of 200)",
+     "quantity": 100.0,
+     "unit_price": 339,
+     "amount": 33900.0
+    }
+   ],
+   "extra_charges": [],
+   "subtotal": 133217.0,
+   "tax_rate": 12.0,
+   "tax_amount": 15986.04,
+   "total": 149203.04,
+   "amount_in_words": "Rupees One Lakh Forty-Nine Thousand Two Hundred Three and Four Paise Only",
+   "prices_include_tax": false,
+   "bank": {
+    "account_holder": "Bhima Fasteners LLP",
+    "account_number": "76216200605659",
+    "ifsc": "IDFB0318850",
+    "swift": "IDFBINBB",
+    "bank_name": "IDFC First Bank"
+   }
+  },
+  "truth": {
+   "subtotal": 133217.0,
+   "tax_amount": 15986.04,
+   "total": 149203.04,
+   "vendor_id": "V01",
+   "po_id": "PO-80070",
+   "invoice_number": "BFL/26-27/1740"
+  },
+  "preconditions": [],
+  "damage": {},
+  "note": "",
+  "extra": {},
+  "original": null
+ },
+ "ok": true,
+ "decision": "HOLD",
+ "reason": "Needs human review: D2.4 Look-alike sender domain bhimafasteners1lp.co.in vs registered bhimafastenersllp.co.in (edit distance 1).",
+ "kind": "HUMAN_REVIEW",
+ "rules": [
+  {
+   "rule_id": "D2.4",
+   "defence": "D2",
+   "name": "Sender domain",
+   "passed": false,
+   "severity": "hold",
+   "message": "Look-alike sender domain bhimafasteners1lp.co.in vs registered bhimafastenersllp.co.in (edit distance 1).",
+   "evidence": {
+    "sender": "bhimafasteners1lp.co.in",
+    "registered": "bhimafastenersllp.co.in",
+    "distance": 1,
+    "homoglyph": true
+   },
+   "weight": 0.6,
+   "na": false
+  }
+ ],
+ "ext": {
+  "document_type": "invoice",
+  "vendor_name": "Bhima Fasteners LLP",
+  "vendor_tax_id": "29BRSCK9671N1Z8",
+  "vendor_address": "69, Pithampur Sector 3, Mysuru 623911, Karnataka",
+  "invoice_number": "BFL/26-27/1740",
+  "invoice_date": "2026-12-16",
+  "due_date": "2027-01-15",
+  "payment_terms": "Net 30",
+  "po_number": "PO-80070",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "BFL-SS08",
+    "description": "Socket head cap screw M8 x 30 (box of 100)",
+    "quantity": 20.0,
+    "unit_price": 974.0,
+    "amount": 19480.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "BFL-AN10",
+    "description": "Anchor fastener 10 mm (pack of 50)",
+    "quantity": 25.0,
+    "unit_price": 2485.0,
+    "amount": 62125.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "BFL-HB12",
+    "description": "Hex bolt M12 x 50 zinc plated (box of 100)",
+    "quantity": 12.0,
+    "unit_price": 1476.0,
+    "amount": 17712.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "BFL-WS12",
+    "description": "Flat washer 12 mm (box of 200)",
+    "quantity": 100.0,
+    "unit_price": 339.0,
+    "amount": 33900.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 133217.0,
+  "tax_rate": null,
+  "tax_amount": 15986.04,
+  "tax_breakdown": [
+   {
+    "rate": 6.0,
+    "taxable": null,
+    "tax": 7993.02
+   },
+   {
+    "rate": 6.0,
+    "taxable": null,
+    "tax": 7993.02
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 149203.04,
+  "amount_in_words": "Rupees One Lakh Forty-Nine Thousand Two Hundred Three and Four Paise Only",
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Bhima Fasteners LLP",
+   "account_number": "76216200605659",
+   "ifsc": "IDFB0318850",
+   "swift": "IDFBINBB",
+   "bank_name": "IDFC First Bank"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "ext_read": {
+  "document_type": "invoice",
+  "vendor_name": "Bhima Fasteners LLP",
+  "vendor_tax_id": "29BRSCK9671N1Z8",
+  "vendor_address": "69, Pithampur Sector 3, Mysuru 623911, Karnataka",
+  "invoice_number": "BFL/26-27/1740",
+  "invoice_date": "2026-12-16",
+  "due_date": null,
+  "payment_terms": "Net 30",
+  "po_number": "PO-80070",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "BFL-SS08",
+    "description": "Socket head cap screw M8 x 30 (box of 100)",
+    "quantity": 20.0,
+    "unit_price": 974.0,
+    "amount": 19480.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "BFL-AN10",
+    "description": "Anchor fastener 10 mm (pack of 50)",
+    "quantity": 25.0,
+    "unit_price": 2485.0,
+    "amount": 62125.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "BFL-HB12",
+    "description": "Hex bolt M12 x 50 zinc plated (box of 100)",
+    "quantity": 12.0,
+    "unit_price": 1476.0,
+    "amount": 17712.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "BFL-WS12",
+    "description": "Flat washer 12 mm (box of 200)",
+    "quantity": 100.0,
+    "unit_price": 339.0,
+    "amount": 33900.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 133217.0,
+  "tax_rate": null,
+  "tax_amount": 15986.04,
+  "tax_breakdown": [
+   {
+    "rate": 6.0,
+    "taxable": null,
+    "tax": 7993.02
+   },
+   {
+    "rate": 6.0,
+    "taxable": null,
+    "tax": 7993.02
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 149203.04,
+  "amount_in_words": "Rupees One Lakh Forty-Nine Thousand Two Hundred Three and Four Paise Only",
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Bhima Fasteners LLP",
+   "account_number": "76216200605659",
+   "ifsc": "IDFB0318850",
+   "swift": "IDFBINBB",
+   "bank_name": "IDFC First Bank"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "fills": [
+  {
+   "field": "due_date",
+   "value": "2027-01-15",
+   "source": "terms",
+   "how": "invoice date + 'Net 30'"
+  }
+ ],
+ "corrections": [],
+ "missing": [],
+ "timings": {
+  "intake": 0.9,
+  "read": 7417.4,
+  "extract": 19319.6,
+  "verify": 32.8,
+  "match": 10.1,
+  "D0": 1.2,
+  "D1": 7.5,
+  "D2": 2.6,
+  "D3": 1.0,
+  "D4": 1.1,
+  "decide": 0.9,
+  "resolve": 6.9,
+  "total": 26859.8,
+  "complete": 26859.8
+ },
+ "cost_usd": 0.0009976,
+ "cached": false,
+ "readers": {
+  "ocr": {
+   "ok": true,
+   "model": "gemini:gemini-3.1-flash-lite",
+   "ms": 2824,
+   "cached": false,
+   "error": null,
+   "tried": [
+    {
+     "model": "groq:openai/gpt-oss-120b",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: groq:openai/gpt-oss-120b rate-limited until 02:24"
+    },
+    {
+     "model": "gemini:gemini-3.5-flash-lite",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: gemini:gemini-3.5-flash-lite rate-limited until 04:42"
+    },
+    {
+     "model": "gemini:gemini-3.1-flash-lite",
+     "ok": true,
+     "ms": 2824,
+     "cached": false,
+     "error": null
+    }
+   ],
+   "engine": "doctr"
+  },
+  "vision": {
+   "ok": true,
+   "model": "gemini:gemini-3.1-flash-lite",
+   "ms": 3548,
+   "cached": false,
+   "error": null,
+   "tried": [
+    {
+     "model": "gemini:gemini-3.5-flash",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: gemini:gemini-3.5-flash rate-limited until 02:24"
+    },
+    {
+     "model": "gemini:gemini-3.5-flash-lite",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: gemini:gemini-3.5-flash-lite rate-limited until 04:42"
+    },
+    {
+     "model": "gemini:gemini-3.1-flash-lite",
+     "ok": true,
+     "ms": 3548,
+     "cached": false,
+     "error": null
+    }
+   ],
+   "engine": null
+  }
+ },
+ "quality": {
+  "kind": "scan",
+  "rotation": 0,
+  "skew": 0.0,
+  "perspective": false,
+  "blur": 944.7,
+  "usable": true,
+  "pages": 1,
+  "ocr_engine": "doctr",
+  "ocr_conf": 0.988
+ },
+ "vendor_id": "V01",
+ "po_id": "PO-80070",
+ "po_source": "invoice",
+ "internal_ref": null,
+ "payable": 149203.04,
+ "children": null,
+ "audit": [
+  {
+   "event": "intake",
+   "data": "{\"filename\": \"t3-032-d2-lookalike-domain.png\", \"sha256\": \"8f58ec413433ad0d557b7ce30abe39416c2957e22ddf2a11b0554a9fc784d585\", \"sender\": \"accounts@bhimafasteners1lp.co.in\", \"bytes\": 5560907}"
+  },
+  {
+   "event": "decision",
+   "data": "{\"decision\": \"HOLD\", \"reason\": \"Needs human review: D2.4 Look-alike sender domain bhimafasteners1lp.co.in vs registered bhimafastenersllp.co.in (edit distance 1).\", \"failed\": [\"D2.4\"]}"
+  },
+  {
+   "event": "resolved",
+   "data": "{\"decision\": \"HOLD\", \"payments\": [], \"notifications\": [], \"tasks\": [\"T-00001\"]}"
+  }
+ ],
+ "notifications": [],
+ "tasks": [
+  {
+   "type": "scan_review",
+   "title": "Review BFL/26-27/1740: Needs human review: D2.4 Look-alike sender domain bhimafasteners1lp.co.in vs registered bhimafastenersllp.co.in (edit distance 1).",
+   "assignee_role": "ap"
+  }
+ ],
+ "wall_s": 26.86
+}

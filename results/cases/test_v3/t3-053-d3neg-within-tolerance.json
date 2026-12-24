@@ -1,0 +1,337 @@
+{
+ "case_id": "t3-053-d3neg-within-tolerance",
+ "split": "test_v3",
+ "gt": {
+  "case_id": "t3-053-d3neg-within-tolerance",
+  "split": "t3",
+  "scenario": "d3neg-within-tolerance",
+  "template": "freelancer",
+  "template_seen": false,
+  "format": "born_digital",
+  "file": "t3-053-d3neg-within-tolerance.pdf",
+  "file_type": "pdf",
+  "currency": "INR",
+  "vendor_id": "VF2",
+  "sender_email": "accounts@rohitbhandaridesignstu.co.in",
+  "defences": [
+   "D3"
+  ],
+  "defects": [],
+  "hard_negative": true,
+  "expected": {
+   "decision": "APPROVED",
+   "doc_type": "invoice",
+   "rule_ids": [],
+   "autofills": [],
+   "corrections": [],
+   "vendor_request": [],
+   "children": [],
+   "payable": null
+  },
+  "fields": {
+   "document_type": "invoice",
+   "vendor_name": "Rohit Bhandari Design Studio",
+   "vendor_tax_id": "27RKSCR7743E1ZT",
+   "invoice_number": "RBD-1742",
+   "invoice_date": "2026-12-15",
+   "due_date": null,
+   "payment_terms": "Net 45",
+   "po_number": "PO-80106",
+   "currency": "INR",
+   "billing_period": null,
+   "line_items": [
+    {
+     "item_code": "RBD-LAPR",
+     "description": "Laptop refurbishment service",
+     "quantity": 8,
+     "unit_price": 3975.0,
+     "amount": 31800.0
+    },
+    {
+     "item_code": "RBD-BKUP",
+     "description": "Managed backup per TB-month",
+     "quantity": 5,
+     "unit_price": 2242,
+     "amount": 11210
+    },
+    {
+     "item_code": "RBD-AMCM",
+     "description": "IT support AMC - monthly fee (50 seats)",
+     "quantity": 6,
+     "unit_price": 60363,
+     "amount": 362178
+    }
+   ],
+   "extra_charges": [],
+   "subtotal": 405188.0,
+   "tax_rate": 0.0,
+   "tax_amount": 0.0,
+   "total": 405188.0,
+   "amount_in_words": null,
+   "prices_include_tax": false,
+   "bank": {
+    "account_holder": "Rohit Bhandari Design Studio",
+    "account_number": "58310213319533",
+    "ifsc": "HDFC0622423",
+    "swift": "HDFCINBB",
+    "bank_name": "HDFC Bank"
+   }
+  },
+  "truth": {
+   "subtotal": 405188.0,
+   "tax_amount": 0.0,
+   "total": 405188.0,
+   "vendor_id": "VF2",
+   "po_id": "PO-80106",
+   "invoice_number": "RBD-1742"
+  },
+  "preconditions": [],
+  "damage": {},
+  "note": "",
+  "extra": {},
+  "original": null
+ },
+ "ok": true,
+ "decision": "APPROVED",
+ "reason": "All checks passed: duplicates (D1), bank (D2), 3-way match (D3) and data quality (D4). Work completed automatically: D4.6. Signals noted (not blocking): D2.6 amount z-score 28.6 vs vendor history.",
+ "kind": "STRAIGHT_THROUGH",
+ "rules": [
+  {
+   "rule_id": "D2.6",
+   "defence": "D2",
+   "name": "Behaviour",
+   "passed": false,
+   "severity": "signal",
+   "message": "amount z-score 28.6 vs vendor history.",
+   "evidence": {
+    "z_score": 28.63,
+    "history": 8,
+    "signals": [
+     "amount z-score 28.6 vs vendor history"
+    ],
+    "verified_change": false
+   },
+   "weight": 0.15,
+   "na": false
+  }
+ ],
+ "ext": {
+  "document_type": "invoice",
+  "vendor_name": "Rohit Bhandari Design Studio",
+  "vendor_tax_id": "27RKSCR7743E1ZT",
+  "vendor_address": "167, Sitapura Industrial Area, Thane 469339, Maharashtra",
+  "invoice_number": "RBD-1742",
+  "invoice_date": "2026-12-15",
+  "due_date": "2027-01-29",
+  "payment_terms": "Net 45",
+  "po_number": "PO-80106",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": null,
+    "description": "Laptop refurbishment service",
+    "quantity": 8.0,
+    "unit_price": 3975.0,
+    "amount": 31800.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": null,
+    "description": "Managed backup per TB-month",
+    "quantity": 5.0,
+    "unit_price": 2242.0,
+    "amount": 11210.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": null,
+    "description": "IT support AMC - monthly fee (50 seats)",
+    "quantity": 6.0,
+    "unit_price": 60363.0,
+    "amount": 362178.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 405188.0,
+  "tax_rate": 0.0,
+  "tax_amount": 0.0,
+  "tax_breakdown": [],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 405188.0,
+  "amount_in_words": null,
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Rohit Bhandari Design Studio",
+   "account_number": "58310213319533",
+   "ifsc": "HDFC0622423",
+   "swift": "HDFCINBB",
+   "bank_name": "HDFC Bank"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "ext_read": {
+  "document_type": "invoice",
+  "vendor_name": "Rohit Bhandari Design Studio",
+  "vendor_tax_id": "27RKSCR7743E1ZT",
+  "vendor_address": "167, Sitapura Industrial Area, Thane 469339, Maharashtra",
+  "invoice_number": "RBD-1742",
+  "invoice_date": "2026-12-15",
+  "due_date": null,
+  "payment_terms": "Net 45",
+  "po_number": "PO-80106",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": null,
+    "description": "Laptop refurbishment service",
+    "quantity": 8.0,
+    "unit_price": 3975.0,
+    "amount": 31800.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": null,
+    "description": "Managed backup per TB-month",
+    "quantity": 5.0,
+    "unit_price": 2242.0,
+    "amount": 11210.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": null,
+    "description": "IT support AMC - monthly fee (50 seats)",
+    "quantity": 6.0,
+    "unit_price": 60363.0,
+    "amount": 362178.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 405188.0,
+  "tax_rate": 0.0,
+  "tax_amount": 0.0,
+  "tax_breakdown": [],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 405188.0,
+  "amount_in_words": null,
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Rohit Bhandari Design Studio",
+   "account_number": "58310213319533",
+   "ifsc": "HDFC0622423",
+   "swift": "HDFCINBB",
+   "bank_name": "HDFC Bank"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "fills": [
+  {
+   "field": "due_date",
+   "value": "2027-01-29",
+   "source": "terms",
+   "how": "invoice date + 'Net 45'"
+  }
+ ],
+ "corrections": [],
+ "missing": [],
+ "timings": {
+  "intake": 1.0,
+  "read": 68.6,
+  "extract": 5427.0,
+  "verify": 27.4,
+  "match": 9.7,
+  "D0": 1.6,
+  "D1": 7.8,
+  "D2": 2.6,
+  "D3": 2.6,
+  "D4": 1.1,
+  "decide": 1.0,
+  "resolve": 13.8,
+  "total": 5631.3,
+  "complete": 5631.3
+ },
+ "cost_usd": 0.00035890000000000005,
+ "cached": false,
+ "readers": {
+  "text": {
+   "ok": true,
+   "model": "gemini:gemini-3.1-flash-lite",
+   "ms": 1763,
+   "cached": false,
+   "error": null,
+   "tried": [
+    {
+     "model": "groq:openai/gpt-oss-120b",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: groq:openai/gpt-oss-120b rate-limited until 02:24"
+    },
+    {
+     "model": "gemini:gemini-3.5-flash-lite",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: gemini:gemini-3.5-flash-lite rate-limited until 04:42"
+    },
+    {
+     "model": "gemini:gemini-3.1-flash-lite",
+     "ok": true,
+     "ms": 1763,
+     "cached": false,
+     "error": null
+    }
+   ],
+   "engine": null
+  }
+ },
+ "quality": {
+  "kind": "text"
+ },
+ "vendor_id": "VF2",
+ "po_id": "PO-80106",
+ "po_source": "invoice",
+ "internal_ref": null,
+ "payable": 405188.0,
+ "children": null,
+ "audit": [
+  {
+   "event": "intake",
+   "data": "{\"filename\": \"t3-053-d3neg-within-tolerance.pdf\", \"sha256\": \"7ce7bc95dc8519c76ca2860d8dc0e32dd06418171c1944feb7ec610cb2a3b981\", \"sender\": \"accounts@rohitbhandaridesignstu.co.in\", \"bytes\": 2968}"
+  },
+  {
+   "event": "decision",
+   "data": "{\"decision\": \"APPROVED\", \"reason\": \"All checks passed: duplicates (D1), bank (D2), 3-way match (D3) and data quality (D4). Work completed automatically: D4.6. Signals noted (not blocking): D2.6 amount z-score 28.6 vs vendor history.\", \"failed\": [\"D2.6\"]}"
+  },
+  {
+   "event": "resolved",
+   "data": "{\"decision\": \"APPROVED\", \"payments\": [\"PAY-00001\"], \"notifications\": [], \"tasks\": []}"
+  }
+ ],
+ "notifications": [],
+ "tasks": [],
+ "wall_s": 5.63
+}

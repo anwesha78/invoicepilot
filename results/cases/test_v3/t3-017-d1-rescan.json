@@ -1,0 +1,475 @@
+{
+ "case_id": "t3-017-d1-rescan",
+ "split": "test_v3",
+ "gt": {
+  "case_id": "t3-017-d1-rescan",
+  "split": "t3",
+  "scenario": "d1-rescan",
+  "template": "utility",
+  "template_seen": true,
+  "format": "scan300",
+  "file": "t3-017-d1-rescan.pdf",
+  "file_type": "pdf",
+  "currency": "INR",
+  "vendor_id": "V08",
+  "sender_email": "accounts@narmadautilitiestrader.in",
+  "defences": [
+   "D1"
+  ],
+  "defects": [],
+  "hard_negative": false,
+  "expected": {
+   "decision": "REJECTED",
+   "doc_type": "invoice",
+   "rule_ids": [
+    "D1.2",
+    "D1.3"
+   ],
+   "autofills": [],
+   "corrections": [],
+   "vendor_request": [],
+   "children": [],
+   "payable": null
+  },
+  "fields": {
+   "document_type": "invoice",
+   "vendor_name": "Narmada Utilities Traders",
+   "vendor_tax_id": "06NFSCF9439F1ZH",
+   "invoice_number": "1161",
+   "invoice_date": "2026-11-21",
+   "due_date": null,
+   "payment_terms": "Net 45",
+   "po_number": "PO-80038",
+   "currency": "INR",
+   "billing_period": "Nov 2026",
+   "line_items": [
+    {
+     "item_code": "NUT-BBND",
+     "description": "Leased line 200 Mbps - monthly rental",
+     "quantity": 5.0,
+     "unit_price": 38920,
+     "amount": 194600.0
+    },
+    {
+     "item_code": "NUT-PWR",
+     "description": "Electricity supply - HT connection (per kWh)",
+     "quantity": 200.0,
+     "unit_price": 10.55,
+     "amount": 2110.0
+    }
+   ],
+   "extra_charges": [],
+   "subtotal": 196710.0,
+   "tax_rate": 18.0,
+   "tax_amount": 35407.8,
+   "total": 232117.8,
+   "amount_in_words": null,
+   "prices_include_tax": false,
+   "bank": {
+    "account_holder": "Narmada Utilities Traders",
+    "account_number": "76047796744341",
+    "ifsc": "IDFB0128857",
+    "swift": "IDFBINBB",
+    "bank_name": "IDFC First Bank"
+   }
+  },
+  "truth": {
+   "subtotal": 196710.0,
+   "tax_amount": 35407.8,
+   "total": 232117.8,
+   "vendor_id": "V08",
+   "po_id": "PO-80038",
+   "invoice_number": "1161"
+  },
+  "preconditions": [],
+  "damage": {},
+  "note": "",
+  "extra": {},
+  "original": {
+   "invoice_no": "1161",
+   "payment_ref": "UTR202648203999",
+   "paid_date": "2026-12-12",
+   "amount": 232117.8,
+   "vendor_id": "V08"
+  }
+ },
+ "ok": true,
+ "decision": "REJECTED",
+ "reason": "Duplicate of 1161 paid on 2026-12-12 (ref UTR202648203999); duplicate score 1.00. D1.3 Invoice no. '1161' normalises to '1161', same as 1161 from this vendor.; D1.4 Same vendor, PO, line items and total as 1161 (renumbered duplicate).",
+ "kind": "DUPLICATE",
+ "rules": [
+  {
+   "rule_id": "D1.3",
+   "defence": "D1",
+   "name": "Normalised invoice no.",
+   "passed": false,
+   "severity": "reject",
+   "message": "Invoice no. '1161' normalises to '1161', same as 1161 from this vendor.",
+   "evidence": {
+    "normalised": "1161",
+    "original": "1161"
+   },
+   "weight": 1.0,
+   "na": false
+  },
+  {
+   "rule_id": "D1.4",
+   "defence": "D1",
+   "name": "Content fingerprint",
+   "passed": false,
+   "severity": "reject",
+   "message": "Same vendor, PO, line items and total as 1161 (renumbered duplicate).",
+   "evidence": {
+    "fingerprint": "ee1631088607",
+    "original": "1161"
+   },
+   "weight": 0.95,
+   "na": false
+  },
+  {
+   "rule_id": "D2.6",
+   "defence": "D2",
+   "name": "Behaviour",
+   "passed": false,
+   "severity": "signal",
+   "message": "amount z-score 3.5 vs vendor history.",
+   "evidence": {
+    "z_score": 3.55,
+    "history": 19,
+    "signals": [
+     "amount z-score 3.5 vs vendor history"
+    ],
+    "verified_change": false
+   },
+   "weight": 0.15,
+   "na": false
+  },
+  {
+   "rule_id": "D3.2",
+   "defence": "D3",
+   "name": "Qty billed <= received",
+   "passed": false,
+   "severity": "hold",
+   "message": "Line 1 (NUT-BBND): billed 5 but only 0 received and not yet billed (GRN 5, billed before 5).",
+   "evidence": {
+    "issues": [
+     {
+      "line": 1,
+      "item": "NUT-BBND",
+      "billed": 5.0,
+      "received_unbilled": 0.0,
+      "received": 5.0,
+      "billed_before": 5.0
+     },
+     {
+      "line": 2,
+      "item": "NUT-PWR",
+      "billed": 200.0,
+      "received_unbilled": 0.0,
+      "received": 200.0,
+      "billed_before": 200.0
+     }
+    ]
+   },
+   "weight": 0.0,
+   "na": false
+  },
+  {
+   "rule_id": "D3.4",
+   "defence": "D3",
+   "name": "Cumulative <= PO",
+   "passed": false,
+   "severity": "hold",
+   "message": "Line 1 (NUT-BBND): 5 already billed of PO qty 5; billing 5 more exceeds the PO.",
+   "evidence": {
+    "issues": [
+     {
+      "line": 1,
+      "item": "NUT-BBND",
+      "billed": 5.0,
+      "po_qty": 5.0,
+      "billed_before": 5.0
+     },
+     {
+      "line": 2,
+      "item": "NUT-PWR",
+      "billed": 200.0,
+      "po_qty": 200.0,
+      "billed_before": 200.0
+     }
+    ]
+   },
+   "weight": 0.0,
+   "na": false
+  }
+ ],
+ "ext": {
+  "document_type": "invoice",
+  "vendor_name": "Narmada Utilities Traders",
+  "vendor_tax_id": "06NFSCF9439F1ZH",
+  "vendor_address": "106, Udyog Vihar Phase IV, Gurugram 694918, Haryana",
+  "invoice_number": "1161",
+  "invoice_date": "2026-11-21",
+  "due_date": "2027-01-05",
+  "payment_terms": "Net 45",
+  "po_number": "PO-80038",
+  "currency": "INR",
+  "billing_period": "Nov 2026",
+  "line_items": [
+   {
+    "item_code": "NUT-BBND",
+    "description": "Leased line 200 Mbps monthly rental",
+    "quantity": 5.0,
+    "unit_price": 38920.0,
+    "amount": 194600.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "NUT-PWR",
+    "description": "Electricity supply HT connection (per kWh)",
+    "quantity": 200.0,
+    "unit_price": 10.55,
+    "amount": 2110.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 196710.0,
+  "tax_rate": 18.0,
+  "tax_amount": 35407.8,
+  "tax_breakdown": [
+   {
+    "rate": 18.0,
+    "taxable": 196710.0,
+    "tax": 35407.8
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 232117.8,
+  "amount_in_words": null,
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Narmada Utilities Traders",
+   "account_number": "76047796744341",
+   "ifsc": "IDFB0128857",
+   "swift": "IDFBINBB",
+   "bank_name": "IDFC First Bank"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "ext_read": {
+  "document_type": "invoice",
+  "vendor_name": "Narmada Utilities Traders",
+  "vendor_tax_id": "06NFSCF9439F1ZH",
+  "vendor_address": "106, Udyog Vihar Phase IV, Gurugram 694918, Haryana",
+  "invoice_number": "1161",
+  "invoice_date": "2026-11-21",
+  "due_date": null,
+  "payment_terms": "Net 45",
+  "po_number": "PO-80038",
+  "currency": "INR",
+  "billing_period": "Nov 2026",
+  "line_items": [
+   {
+    "item_code": "NUT-BBND",
+    "description": "Leased line 200 Mbps monthly rental",
+    "quantity": 5.0,
+    "unit_price": 38920.0,
+    "amount": 194600.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "NUT-PWR",
+    "description": "Electricity supply HT connection (per kWh)",
+    "quantity": 200.0,
+    "unit_price": 10.55,
+    "amount": 2110.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 196710.0,
+  "tax_rate": 18.0,
+  "tax_amount": 35407.8,
+  "tax_breakdown": [
+   {
+    "rate": 18.0,
+    "taxable": 196710.0,
+    "tax": 35407.8
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 232117.8,
+  "amount_in_words": null,
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Narmada Utilities Traders",
+   "account_number": "76047796744341",
+   "ifsc": "IDFB0128857",
+   "swift": "IDFBINBB",
+   "bank_name": "IDFC First Bank"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "fills": [
+  {
+   "field": "due_date",
+   "value": "2027-01-05",
+   "source": "terms",
+   "how": "invoice date + 'Net 45'"
+  }
+ ],
+ "corrections": [],
+ "missing": [],
+ "timings": {
+  "intake": 0.8,
+  "read": 9272.5,
+  "extract": 10045.4,
+  "verify": 28.2,
+  "match": 11.0,
+  "D0": 1.3,
+  "D1": 8.4,
+  "D2": 3.1,
+  "D3": 1.0,
+  "D4": 1.0,
+  "decide": 2.6,
+  "resolve": 9.5,
+  "total": 19439.7,
+  "complete": 19439.7
+ },
+ "cost_usd": 0.0007959,
+ "cached": false,
+ "readers": {
+  "ocr": {
+   "ok": true,
+   "model": "gemini:gemini-3.1-flash-lite",
+   "ms": 1883,
+   "cached": false,
+   "error": null,
+   "tried": [
+    {
+     "model": "groq:openai/gpt-oss-120b",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: groq:openai/gpt-oss-120b rate-limited until 02:24"
+    },
+    {
+     "model": "gemini:gemini-3.5-flash-lite",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: gemini:gemini-3.5-flash-lite rate-limited until 04:42"
+    },
+    {
+     "model": "gemini:gemini-3.1-flash-lite",
+     "ok": true,
+     "ms": 1883,
+     "cached": false,
+     "error": null
+    }
+   ],
+   "engine": "doctr"
+  },
+  "vision": {
+   "ok": true,
+   "model": "gemini:gemini-3.1-flash-lite",
+   "ms": 3011,
+   "cached": false,
+   "error": null,
+   "tried": [
+    {
+     "model": "gemini:gemini-3.5-flash",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: gemini:gemini-3.5-flash rate-limited until 02:24"
+    },
+    {
+     "model": "gemini:gemini-3.5-flash-lite",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: gemini:gemini-3.5-flash-lite rate-limited until 04:42"
+    },
+    {
+     "model": "gemini:gemini-3.1-flash-lite",
+     "ok": true,
+     "ms": 3011,
+     "cached": false,
+     "error": null
+    }
+   ],
+   "engine": null
+  }
+ },
+ "quality": {
+  "kind": "scan",
+  "rotation": 0,
+  "skew": 0.3,
+  "perspective": false,
+  "blur": 990.6,
+  "usable": true,
+  "pages": 1,
+  "ocr_engine": "doctr",
+  "ocr_conf": 0.997
+ },
+ "vendor_id": "V08",
+ "po_id": "PO-80038",
+ "po_source": "invoice",
+ "internal_ref": null,
+ "payable": 0.0,
+ "children": null,
+ "audit": [
+  {
+   "event": "intake",
+   "data": "{\"filename\": \"t3-017-d1-rescan.pdf\", \"sha256\": \"1ceaa803ee3cdd5b2daffcc19771709bccd78f432e0ae5d773557ee57154cb2f\", \"sender\": \"accounts@narmadautilitiestrader.in\", \"bytes\": 464936}"
+  },
+  {
+   "event": "decision",
+   "data": "{\"decision\": \"REJECTED\", \"reason\": \"Duplicate of 1161 paid on 2026-12-12 (ref UTR202648203999); duplicate score 1.00. D1.3 Invoice no. '1161' normalises to '1161', same as 1161 from this vendor.; D1.4 Same vendor, PO, line items and total as 1161 (renumbered duplicate).\", \"failed\": [\"D1.3\", \"D1.4\", \"D2.6\", \"D3.2\", \"D3.4\"]}"
+  },
+  {
+   "event": "resolved",
+   "data": "{\"decision\": \"REJECTED\", \"payments\": [], \"notifications\": [\"N-00001\", \"N-00002\"], \"tasks\": []}"
+  }
+ ],
+ "notifications": [
+  {
+   "kind": "duplicate_vendor_reply",
+   "to_role": "vendor",
+   "to_email": "meowyadav2+vendor.v08@gmail.com",
+   "subject": "Invoice 1161: already paid / already received",
+   "status": "logged"
+  },
+  {
+   "kind": "duplicate_ap_sidebyside",
+   "to_role": "ap",
+   "to_email": "meowyadav2+ap@gmail.com",
+   "subject": "[Duplicate blocked] 1161 vs 1161",
+   "status": "logged"
+  }
+ ],
+ "tasks": [],
+ "wall_s": 19.44
+}

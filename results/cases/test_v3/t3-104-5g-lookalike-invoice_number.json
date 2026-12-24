@@ -1,0 +1,350 @@
+{
+ "case_id": "t3-104-5g-lookalike-invoice_number",
+ "split": "test_v3",
+ "gt": {
+  "case_id": "t3-104-5g-lookalike-invoice_number",
+  "split": "t3",
+  "scenario": "5g-lookalike-invoice_number",
+  "template": "corporate",
+  "template_seen": true,
+  "format": "born_digital",
+  "file": "t3-104-5g-lookalike-invoice_number.pdf",
+  "file_type": "pdf",
+  "currency": "USD",
+  "vendor_id": "VX3",
+  "sender_email": "accounts@copperhillanalyticsinc.com",
+  "defences": [
+   "D4"
+  ],
+  "defects": [
+   "5g"
+  ],
+  "hard_negative": false,
+  "expected": {
+   "decision": "APPROVED",
+   "doc_type": "invoice",
+   "rule_ids": [
+    "D4.6"
+   ],
+   "autofills": [],
+   "corrections": [
+    {
+     "field": "invoice_number",
+     "from": "INV-SB078",
+     "to": "INV-58078"
+    }
+   ],
+   "vendor_request": [],
+   "children": [],
+   "payable": null
+  },
+  "fields": {
+   "document_type": "invoice",
+   "vendor_name": "Copper Hill Analytics Inc.",
+   "vendor_tax_id": "19-9847093",
+   "invoice_number": "INV-SB078",
+   "invoice_date": "2026-12-16",
+   "due_date": null,
+   "payment_terms": "Net 30",
+   "po_number": "PO-80202",
+   "currency": "USD",
+   "billing_period": null,
+   "line_items": [
+    {
+     "item_code": "CH-DSHM",
+     "description": "Analytics dashboard subscription - monthly",
+     "quantity": 10.0,
+     "unit_price": 4081.92,
+     "amount": 40819.2
+    },
+    {
+     "item_code": "CH-CONH",
+     "description": "Data consulting (per hour)",
+     "quantity": 12.0,
+     "unit_price": 214.07,
+     "amount": 2568.84
+    }
+   ],
+   "extra_charges": [],
+   "subtotal": 43388.04,
+   "tax_rate": 8.25,
+   "tax_amount": 3579.51,
+   "total": 46967.55,
+   "amount_in_words": null,
+   "prices_include_tax": false,
+   "bank": {
+    "account_holder": "Copper Hill Analytics Inc.",
+    "account_number": "292531804604",
+    "ifsc": null,
+    "swift": "CHASUS33XXX",
+    "bank_name": "JPMorgan Chase Bank"
+   }
+  },
+  "truth": {
+   "subtotal": 43388.04,
+   "tax_amount": 3579.51,
+   "total": 46967.55,
+   "vendor_id": "VX3",
+   "po_id": "PO-80202",
+   "invoice_number": "INV-58078"
+  },
+  "preconditions": [],
+  "damage": {},
+  "note": "",
+  "extra": {},
+  "original": null
+ },
+ "ok": true,
+ "decision": "APPROVED",
+ "reason": "All checks passed: duplicates (D1), bank (D2), 3-way match (D3) and data quality (D4). Work completed automatically: D4.6. Signals noted (not blocking): D2.6 amount z-score 42.5 vs vendor history.",
+ "kind": "STRAIGHT_THROUGH",
+ "rules": [
+  {
+   "rule_id": "D2.6",
+   "defence": "D2",
+   "name": "Behaviour",
+   "passed": false,
+   "severity": "signal",
+   "message": "amount z-score 42.5 vs vendor history.",
+   "evidence": {
+    "z_score": 42.52,
+    "history": 17,
+    "signals": [
+     "amount z-score 42.5 vs vendor history"
+    ],
+    "verified_change": false
+   },
+   "weight": 0.15,
+   "na": false
+  }
+ ],
+ "ext": {
+  "document_type": "invoice",
+  "vendor_name": "Copper Hill Analytics Inc.",
+  "vendor_tax_id": "19-9847093",
+  "vendor_address": "53 Rue de la Gare, Raleigh, NC",
+  "invoice_number": "INV-58078",
+  "invoice_date": "2026-12-16",
+  "due_date": "2027-01-15",
+  "payment_terms": "Net 30",
+  "po_number": "PO-80202",
+  "currency": "USD",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "CH-DSHM",
+    "description": "Analytics dashboard subscription - monthly",
+    "quantity": 10.0,
+    "unit_price": 4081.92,
+    "amount": 40819.2,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "CH-CONH",
+    "description": "Data consulting (per hour)",
+    "quantity": 12.0,
+    "unit_price": 214.07,
+    "amount": 2568.84,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 43388.04,
+  "tax_rate": 8.25,
+  "tax_amount": 3579.51,
+  "tax_breakdown": [
+   {
+    "rate": 8.25,
+    "taxable": 43388.04,
+    "tax": 3579.51
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 46967.55,
+  "amount_in_words": null,
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Copper Hill Analytics Inc.",
+   "account_number": "292531804604",
+   "ifsc": null,
+   "swift": "CHASUS33XXX",
+   "bank_name": "JPMorgan Chase Bank"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "ext_read": {
+  "document_type": "invoice",
+  "vendor_name": "Copper Hill Analytics Inc.",
+  "vendor_tax_id": "19-9847093",
+  "vendor_address": "53 Rue de la Gare, Raleigh, NC",
+  "invoice_number": "INV-SB078",
+  "invoice_date": "2026-12-16",
+  "due_date": null,
+  "payment_terms": "Net 30",
+  "po_number": "PO-80202",
+  "currency": "USD",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "CH-DSHM",
+    "description": "Analytics dashboard subscription - monthly",
+    "quantity": 10.0,
+    "unit_price": 4081.92,
+    "amount": 40819.2,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "CH-CONH",
+    "description": "Data consulting (per hour)",
+    "quantity": 12.0,
+    "unit_price": 214.07,
+    "amount": 2568.84,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 43388.04,
+  "tax_rate": 8.25,
+  "tax_amount": 3579.51,
+  "tax_breakdown": [
+   {
+    "rate": 8.25,
+    "taxable": 43388.04,
+    "tax": 3579.51
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 46967.55,
+  "amount_in_words": null,
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Copper Hill Analytics Inc.",
+   "account_number": "292531804604",
+   "ifsc": null,
+   "swift": "CHASUS33XXX",
+   "bank_name": "JPMorgan Chase Bank"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "fills": [
+  {
+   "field": "due_date",
+   "value": "2027-01-15",
+   "source": "terms",
+   "how": "invoice date + 'Net 30'"
+  }
+ ],
+ "corrections": [
+  {
+   "field": "invoice_number",
+   "from": "INV-SB078",
+   "to": "INV-58078",
+   "why": "OCR look-alike characters"
+  }
+ ],
+ "missing": [],
+ "timings": {
+  "intake": 0.8,
+  "read": 12.6,
+  "extract": 25502.7,
+  "verify": 24.9,
+  "match": 19.0,
+  "D0": 4.8,
+  "D1": 14.4,
+  "D2": 4.7,
+  "D3": 3.6,
+  "D4": 1.5,
+  "decide": 1.6,
+  "resolve": 38.3,
+  "total": 25727.1,
+  "complete": 25727.1
+ },
+ "cost_usd": 0.00044715,
+ "cached": false,
+ "readers": {
+  "text": {
+   "ok": true,
+   "model": "groq:openai/gpt-oss-20b",
+   "ms": 1439,
+   "cached": false,
+   "error": null,
+   "tried": [
+    {
+     "model": "groq:openai/gpt-oss-120b",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: groq:openai/gpt-oss-120b rate-limited until 02:24"
+    },
+    {
+     "model": "gemini:gemini-3.5-flash-lite",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: gemini:gemini-3.5-flash-lite rate-limited until 04:42"
+    },
+    {
+     "model": "gemini:gemini-3.1-flash-lite",
+     "ok": false,
+     "ms": 213,
+     "cached": false,
+     "error": "Quota: InstructorRetryException: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate"
+    },
+    {
+     "model": "groq:openai/gpt-oss-20b",
+     "ok": true,
+     "ms": 1439,
+     "cached": false,
+     "error": null
+    }
+   ],
+   "engine": null
+  }
+ },
+ "quality": {
+  "kind": "text"
+ },
+ "vendor_id": "VX3",
+ "po_id": "PO-80202",
+ "po_source": "invoice",
+ "internal_ref": null,
+ "payable": 46967.55,
+ "children": null,
+ "audit": [
+  {
+   "event": "intake",
+   "data": "{\"filename\": \"t3-104-5g-lookalike-invoice_number.pdf\", \"sha256\": \"4b57bb616a01b8e5dde608ec7e551f333d2d52d7613f138f2aca3d23f3cf5121\", \"sender\": \"accounts@copperhillanalyticsinc.com\", \"bytes\": 2815}"
+  },
+  {
+   "event": "decision",
+   "data": "{\"decision\": \"APPROVED\", \"reason\": \"All checks passed: duplicates (D1), bank (D2), 3-way match (D3) and data quality (D4). Work completed automatically: D4.6. Signals noted (not blocking): D2.6 amount z-score 42.5 vs vendor history.\", \"failed\": [\"D2.6\"]}"
+  },
+  {
+   "event": "resolved",
+   "data": "{\"decision\": \"APPROVED\", \"payments\": [\"PAY-00001\"], \"notifications\": [], \"tasks\": []}"
+  }
+ ],
+ "notifications": [],
+ "tasks": [],
+ "wall_s": 25.74
+}

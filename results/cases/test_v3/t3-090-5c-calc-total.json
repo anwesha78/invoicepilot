@@ -1,0 +1,449 @@
+{
+ "case_id": "t3-090-5c-calc-total",
+ "split": "test_v3",
+ "gt": {
+  "case_id": "t3-090-5c-calc-total",
+  "split": "t3",
+  "scenario": "5c-calc-total",
+  "template": "letterhead",
+  "template_seen": false,
+  "format": "scan300",
+  "file": "t3-090-5c-calc-total.pdf",
+  "file_type": "pdf",
+  "currency": "INR",
+  "vendor_id": "V01",
+  "sender_email": "accounts@bhimafastenersllp.co.in",
+  "defences": [
+   "D3"
+  ],
+  "defects": [
+   "5c"
+  ],
+  "hard_negative": false,
+  "expected": {
+   "decision": "HOLD",
+   "doc_type": "invoice",
+   "rule_ids": [
+    "D3.7"
+   ],
+   "autofills": [],
+   "corrections": [],
+   "vendor_request": [
+    "corrected_invoice"
+   ],
+   "children": [],
+   "payable": null
+  },
+  "fields": {
+   "document_type": "invoice",
+   "vendor_name": "Bhima Fasteners LLP",
+   "vendor_tax_id": "29BRSCK9671N1Z8",
+   "invoice_number": "INV-01748",
+   "invoice_date": "2026-12-19",
+   "due_date": null,
+   "payment_terms": "Net 30",
+   "po_number": "PO-80177",
+   "currency": "INR",
+   "billing_period": null,
+   "line_items": [
+    {
+     "item_code": "BFL-NT12",
+     "description": "Hex nut M12 grade 8 (box of 100)",
+     "quantity": 50.0,
+     "unit_price": 570,
+     "amount": 28500.0
+    },
+    {
+     "item_code": "BFL-AN10",
+     "description": "Anchor fastener 10 mm (pack of 50)",
+     "quantity": 8.0,
+     "unit_price": 2485,
+     "amount": 19880.0
+    },
+    {
+     "item_code": "BFL-WS12",
+     "description": "Flat washer 12 mm (box of 200)",
+     "quantity": 40.0,
+     "unit_price": 339,
+     "amount": 13560.0
+    }
+   ],
+   "extra_charges": [],
+   "subtotal": 61940.0,
+   "tax_rate": 12.0,
+   "tax_amount": 7432.8,
+   "total": 70272.8,
+   "amount_in_words": "Rupees Seventy Thousand Two Hundred Seventy-Two and Eighty Paise Only",
+   "prices_include_tax": false,
+   "bank": {
+    "account_holder": "Bhima Fasteners LLP",
+    "account_number": "76216200605659",
+    "ifsc": "IDFB0318850",
+    "swift": "IDFBINBB",
+    "bank_name": "IDFC First Bank"
+   }
+  },
+  "truth": {
+   "subtotal": 61940.0,
+   "tax_amount": 7432.8,
+   "total": 69372.8,
+   "vendor_id": "V01",
+   "po_id": "PO-80177",
+   "invoice_number": "INV-01748"
+  },
+  "preconditions": [],
+  "damage": {},
+  "note": "",
+  "extra": {
+   "arithmetic_error": "genuine"
+  },
+  "original": null
+ },
+ "ok": true,
+ "decision": "HOLD",
+ "reason": "Needs human review: D3.7 Vendor arithmetic error (confirmed on re-read): subtotal + tax = total: printed 70,272.80, should be 69,372.80. Corrected invoice requested.; D3.8 Computed amount to pay 69,372.80 differs from the invoice total 70,272.80 by -900.00; an approval must pay what the invoice states.; D4.3 1 value(s) not found on the page: tax_amount.",
+ "kind": "HUMAN_REVIEW",
+ "rules": [
+  {
+   "rule_id": "D3.7",
+   "defence": "D3",
+   "name": "Arithmetic + currency",
+   "passed": false,
+   "severity": "hold",
+   "message": "Vendor arithmetic error (confirmed on re-read): subtotal + tax = total: printed 70,272.80, should be 69,372.80. Corrected invoice requested.",
+   "evidence": {
+    "checks": [
+     {
+      "check": "subtotal + tax = total",
+      "ok": false,
+      "expected": 69372.8,
+      "got": 70272.8,
+      "fields": [
+       "total",
+       "subtotal",
+       "tax_amount"
+      ]
+     }
+    ]
+   },
+   "weight": 0.0,
+   "na": false
+  },
+  {
+   "rule_id": "D3.8",
+   "defence": "D3",
+   "name": "Pay = invoice total",
+   "passed": false,
+   "severity": "hold",
+   "message": "Computed amount to pay 69,372.80 differs from the invoice total 70,272.80 by -900.00; an approval must pay what the invoice states.",
+   "evidence": {
+    "payable": 69372.8,
+    "total": 70272.8,
+    "gap": -900.0
+   },
+   "weight": 0.0,
+   "na": false
+  },
+  {
+   "rule_id": "D4.3",
+   "defence": "D4",
+   "name": "Grounding",
+   "passed": false,
+   "severity": "hold",
+   "message": "1 value(s) not found on the page: tax_amount.",
+   "evidence": {
+    "ungrounded": [
+     "tax_amount"
+    ]
+   },
+   "weight": 0.0,
+   "na": false
+  }
+ ],
+ "ext": {
+  "document_type": "invoice",
+  "vendor_name": "Bhima Fasteners LLP",
+  "vendor_tax_id": "29BRSCK9671N1Z8",
+  "vendor_address": "69, Pithampur Sector 3, Mysuru 623911, Karnataka",
+  "invoice_number": "INV-01748",
+  "invoice_date": "2026-12-19",
+  "due_date": "2027-01-18",
+  "payment_terms": "Net 30",
+  "po_number": "PO-80177",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "BFL-NT12",
+    "description": "Hex nut M12 grade 8 (box of 100)",
+    "quantity": 50.0,
+    "unit_price": 570.0,
+    "amount": 28500.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "BFL-AN10",
+    "description": "Anchor fastener 10 mm (pack of 50)",
+    "quantity": 8.0,
+    "unit_price": 2485.0,
+    "amount": 19880.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "BFL-WS12",
+    "description": "Flat washer 12 mm (box of 200)",
+    "quantity": 40.0,
+    "unit_price": 339.0,
+    "amount": 13560.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 61940.0,
+  "tax_rate": 12.0,
+  "tax_amount": 7432.8,
+  "tax_breakdown": [
+   {
+    "rate": 6.0,
+    "taxable": null,
+    "tax": 3716.4
+   },
+   {
+    "rate": 6.0,
+    "taxable": null,
+    "tax": 3716.4
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 70272.8,
+  "amount_in_words": "Rupees Seventy Thousand Two Hundred Seventy-Two and Eighty Paise Only",
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Bhima Fasteners LLP",
+   "account_number": "76216200605659",
+   "ifsc": "IDFB0318850",
+   "swift": "IDFBINBB",
+   "bank_name": "IDFC First Bank"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "ext_read": {
+  "document_type": "invoice",
+  "vendor_name": "Bhima Fasteners LLP",
+  "vendor_tax_id": "29BRSCK9671N1Z8",
+  "vendor_address": "69, Pithampur Sector 3, Mysuru 623911, Karnataka",
+  "invoice_number": "INV-01748",
+  "invoice_date": "2026-12-19",
+  "due_date": null,
+  "payment_terms": "Net 30",
+  "po_number": "PO-80177",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "BFL-NT12",
+    "description": "Hex nut M12 grade 8 (box of 100)",
+    "quantity": 50.0,
+    "unit_price": 570.0,
+    "amount": 28500.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "BFL-AN10",
+    "description": "Anchor fastener 10 mm (pack of 50)",
+    "quantity": 8.0,
+    "unit_price": 2485.0,
+    "amount": 19880.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "BFL-WS12",
+    "description": "Flat washer 12 mm (box of 200)",
+    "quantity": 40.0,
+    "unit_price": 339.0,
+    "amount": 13560.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 61940.0,
+  "tax_rate": 12.0,
+  "tax_amount": 7432.8,
+  "tax_breakdown": [
+   {
+    "rate": 6.0,
+    "taxable": null,
+    "tax": 3716.4
+   },
+   {
+    "rate": 6.0,
+    "taxable": null,
+    "tax": 3716.4
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 70272.8,
+  "amount_in_words": "Rupees Seventy Thousand Two Hundred Seventy-Two and Eighty Paise Only",
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Bhima Fasteners LLP",
+   "account_number": "76216200605659",
+   "ifsc": "IDFB0318850",
+   "swift": "IDFBINBB",
+   "bank_name": "IDFC First Bank"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "fills": [
+  {
+   "field": "due_date",
+   "value": "2027-01-18",
+   "source": "terms",
+   "how": "invoice date + 'Net 30'"
+  }
+ ],
+ "corrections": [],
+ "missing": [],
+ "timings": {
+  "intake": 1.0,
+  "read": 9037.8,
+  "extract": 10736.5,
+  "verify": 6263.2,
+  "match": 10.5,
+  "D0": 1.2,
+  "D1": 7.4,
+  "D2": 2.8,
+  "D3": 1.2,
+  "D4": 1.1,
+  "decide": 0.9,
+  "resolve": 5.6,
+  "total": 26125.4,
+  "complete": 26125.4
+ },
+ "cost_usd": 0.0013259,
+ "cached": false,
+ "readers": {
+  "ocr": {
+   "ok": true,
+   "model": "gemini:gemini-3.1-flash-lite",
+   "ms": 2611,
+   "cached": false,
+   "error": null,
+   "tried": [
+    {
+     "model": "groq:openai/gpt-oss-120b",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: groq:openai/gpt-oss-120b rate-limited until 02:24"
+    },
+    {
+     "model": "gemini:gemini-3.5-flash-lite",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: gemini:gemini-3.5-flash-lite rate-limited until 04:42"
+    },
+    {
+     "model": "gemini:gemini-3.1-flash-lite",
+     "ok": true,
+     "ms": 2611,
+     "cached": false,
+     "error": null
+    }
+   ],
+   "engine": "doctr"
+  },
+  "vision": {
+   "ok": true,
+   "model": "gemini:gemini-3.1-flash-lite",
+   "ms": 3401,
+   "cached": false,
+   "error": null,
+   "tried": [
+    {
+     "model": "gemini:gemini-3.5-flash",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: gemini:gemini-3.5-flash rate-limited until 02:24"
+    },
+    {
+     "model": "gemini:gemini-3.5-flash-lite",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: gemini:gemini-3.5-flash-lite rate-limited until 04:42"
+    },
+    {
+     "model": "gemini:gemini-3.1-flash-lite",
+     "ok": true,
+     "ms": 3401,
+     "cached": false,
+     "error": null
+    }
+   ],
+   "engine": null
+  }
+ },
+ "quality": {
+  "kind": "scan",
+  "rotation": 0,
+  "skew": 0.0,
+  "perspective": false,
+  "blur": 1124.2,
+  "usable": true,
+  "pages": 1,
+  "ocr_engine": "doctr",
+  "ocr_conf": 0.989
+ },
+ "vendor_id": "V01",
+ "po_id": "PO-80177",
+ "po_source": "invoice",
+ "internal_ref": null,
+ "payable": 69372.8,
+ "children": null,
+ "audit": [
+  {
+   "event": "intake",
+   "data": "{\"filename\": \"t3-090-5c-calc-total.pdf\", \"sha256\": \"b6c2673cadcfc638217444b10beba4c8616022c6ea957d93d06c44b12b0fb3a1\", \"sender\": \"accounts@bhimafastenersllp.co.in\", \"bytes\": 592005}"
+  },
+  {
+   "event": "decision",
+   "data": "{\"decision\": \"HOLD\", \"reason\": \"Needs human review: D3.7 Vendor arithmetic error (confirmed on re-read): subtotal + tax = total: printed 70,272.80, should be 69,372.80. Corrected invoice requested.; D3.8 Computed amount to pay 69,372.80 differs from the invoice total 70,272.80 by -900.00; an approval must pay what the invoice states.; D4.3 1 value(s) not found on the page: tax_amount.\", \"failed\": [\"D3.7\", \"D3.8\", \"D4.3\"]}"
+  },
+  {
+   "event": "resolved",
+   "data": "{\"decision\": \"HOLD\", \"payments\": [], \"notifications\": [], \"tasks\": [\"T-00001\"]}"
+  }
+ ],
+ "notifications": [],
+ "tasks": [
+  {
+   "type": "scan_review",
+   "title": "Review INV-01748: Needs human review: D3.7 Vendor arithmetic error (confirmed on re-read): subtotal + tax = total: printed 70,272.80, should be 69,372.80. Corrected invoice reque",
+   "assignee_role": "ap"
+  }
+ ],
+ "wall_s": 26.13
+}

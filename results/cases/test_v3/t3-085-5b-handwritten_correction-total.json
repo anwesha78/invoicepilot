@@ -1,0 +1,390 @@
+{
+ "case_id": "t3-085-5b-handwritten_correction-total",
+ "split": "test_v3",
+ "gt": {
+  "case_id": "t3-085-5b-handwritten_correction-total",
+  "split": "t3",
+  "scenario": "5b-handwritten_correction-total",
+  "template": "us_sales_tax",
+  "template_seen": true,
+  "format": "scan300",
+  "file": "t3-085-5b-handwritten_correction-total.pdf",
+  "file_type": "pdf",
+  "currency": "USD",
+  "vendor_id": "VX6",
+  "sender_email": "accounts@stoneharboranalyticsin.com",
+  "defences": [
+   "D4"
+  ],
+  "defects": [
+   "5b"
+  ],
+  "hard_negative": false,
+  "expected": {
+   "decision": "HOLD",
+   "doc_type": "invoice",
+   "rule_ids": [
+    "D4.3"
+   ],
+   "autofills": [],
+   "corrections": [],
+   "vendor_request": [],
+   "children": [],
+   "payable": null
+  },
+  "fields": {
+   "document_type": "invoice",
+   "vendor_name": "Stone Harbor Analytics Inc.",
+   "vendor_tax_id": "70-9276316",
+   "invoice_number": "SH1302",
+   "invoice_date": "2026-12-20",
+   "due_date": null,
+   "payment_terms": "Net 30",
+   "po_number": "PO-80169",
+   "currency": "USD",
+   "billing_period": null,
+   "line_items": [
+    {
+     "item_code": "SH-CONH",
+     "description": "Data consulting (per hour)",
+     "quantity": 12.0,
+     "unit_price": 178.97,
+     "amount": 2147.64
+    },
+    {
+     "item_code": "SH-DSHM",
+     "description": "Analytics dashboard subscription - monthly",
+     "quantity": 25.0,
+     "unit_price": 4197.94,
+     "amount": 104948.5
+    }
+   ],
+   "extra_charges": [],
+   "subtotal": 107096.14,
+   "tax_rate": 8.25,
+   "tax_amount": 8835.43,
+   "total": 115931.57,
+   "amount_in_words": null,
+   "prices_include_tax": false,
+   "bank": {
+    "account_holder": "Stone Harbor Analytics Inc.",
+    "account_number": "882393652861",
+    "ifsc": null,
+    "swift": "CHASUS33XXX",
+    "bank_name": "JPMorgan Chase Bank"
+   }
+  },
+  "truth": {
+   "subtotal": 107096.14,
+   "tax_amount": 8835.43,
+   "total": 115931.57,
+   "vendor_id": "VX6",
+   "po_id": "PO-80169",
+   "invoice_number": "SH1302"
+  },
+  "preconditions": [],
+  "damage": {
+   "kind": "handwritten_correction",
+   "field": "total"
+  },
+  "note": "",
+  "extra": {},
+  "original": null
+ },
+ "ok": true,
+ "decision": "HOLD",
+ "reason": "Needs human review: D4.8 1 amount(s) on the page not accounted for by the reading: 107,816.36. It may be a handwritten correction or a charge the reader missed; a person checks.",
+ "kind": "HUMAN_REVIEW",
+ "rules": [
+  {
+   "rule_id": "D2.6",
+   "defence": "D2",
+   "name": "Behaviour",
+   "passed": false,
+   "severity": "signal",
+   "message": "amount z-score 3.1 vs vendor history.",
+   "evidence": {
+    "z_score": 3.11,
+    "history": 11,
+    "signals": [
+     "amount z-score 3.1 vs vendor history"
+    ],
+    "verified_change": false
+   },
+   "weight": 0.15,
+   "na": false
+  },
+  {
+   "rule_id": "D4.8",
+   "defence": "D4",
+   "name": "Amounts on the page",
+   "passed": false,
+   "severity": "hold",
+   "message": "1 amount(s) on the page not accounted for by the reading: 107,816.36. It may be a handwritten correction or a charge the reader missed; a person checks.",
+   "evidence": {
+    "amounts": [
+     {
+      "text": "107,816.36",
+      "page": 1,
+      "bbox": [
+       0.7076350671547711,
+       0.34765625,
+       0.8183737696373157,
+       0.373046875
+      ]
+     }
+    ]
+   },
+   "weight": 0.0,
+   "na": false
+  }
+ ],
+ "ext": {
+  "document_type": "invoice",
+  "vendor_name": "Stone Harbor Analytics Inc.",
+  "vendor_tax_id": "70-9276316",
+  "vendor_address": "87 Commerce Drive, San Antonio, TX",
+  "invoice_number": "SH1302",
+  "invoice_date": "2026-12-20",
+  "due_date": "2027-01-19",
+  "payment_terms": "Net 30",
+  "po_number": "PO-80169",
+  "currency": "USD",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "SH-CONH",
+    "description": "Data consulting (per hour)",
+    "quantity": 12.0,
+    "unit_price": 178.97,
+    "amount": 2147.64,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "SH-DSHM",
+    "description": "Analytics dashboard subscription = monthly",
+    "quantity": 25.0,
+    "unit_price": 4197.94,
+    "amount": 104948.5,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 107096.14,
+  "tax_rate": 8.25,
+  "tax_amount": 8835.43,
+  "tax_breakdown": [],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 115931.57,
+  "amount_in_words": null,
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Stone Harbor Analytics Inc.",
+   "account_number": "882393652861",
+   "ifsc": null,
+   "swift": "CHASUS33XXX",
+   "bank_name": "JPMorgan Chase Bank"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "ext_read": {
+  "document_type": "invoice",
+  "vendor_name": "Stone Harbor Analytics Inc.",
+  "vendor_tax_id": "70-9276316",
+  "vendor_address": "87 Commerce Drive, San Antonio, TX",
+  "invoice_number": "SH1302",
+  "invoice_date": "2026-12-20",
+  "due_date": null,
+  "payment_terms": "Net 30",
+  "po_number": "PO-80169",
+  "currency": "USD",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "SH-CONH",
+    "description": "Data consulting (per hour)",
+    "quantity": 12.0,
+    "unit_price": 178.97,
+    "amount": 2147.64,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "SH-DSHM",
+    "description": "Analytics dashboard subscription = monthly",
+    "quantity": 25.0,
+    "unit_price": 4197.94,
+    "amount": 104948.5,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 107096.14,
+  "tax_rate": 8.25,
+  "tax_amount": 8835.43,
+  "tax_breakdown": [],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 115931.57,
+  "amount_in_words": null,
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Stone Harbor Analytics Inc.",
+   "account_number": "882393652861",
+   "ifsc": null,
+   "swift": "CHASUS33XXX",
+   "bank_name": "JPMorgan Chase Bank"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "fills": [
+  {
+   "field": "due_date",
+   "value": "2027-01-19",
+   "source": "terms",
+   "how": "invoice date + 'Net 30'"
+  }
+ ],
+ "corrections": [],
+ "missing": [],
+ "timings": {
+  "intake": 0.9,
+  "read": 8926.9,
+  "extract": 23931.8,
+  "verify": 13.6,
+  "match": 9.0,
+  "D0": 1.2,
+  "D1": 7.0,
+  "D2": 2.6,
+  "D3": 1.1,
+  "D4": 1.1,
+  "decide": 0.9,
+  "resolve": 6.1,
+  "total": 32957.9,
+  "complete": 32957.9
+ },
+ "cost_usd": 0.0006849,
+ "cached": false,
+ "readers": {
+  "ocr": {
+   "ok": true,
+   "model": "gemini:gemini-3.1-flash-lite",
+   "ms": 2439,
+   "cached": false,
+   "error": null,
+   "tried": [
+    {
+     "model": "groq:openai/gpt-oss-120b",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: groq:openai/gpt-oss-120b rate-limited until 02:24"
+    },
+    {
+     "model": "gemini:gemini-3.5-flash-lite",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: gemini:gemini-3.5-flash-lite rate-limited until 04:42"
+    },
+    {
+     "model": "gemini:gemini-3.1-flash-lite",
+     "ok": true,
+     "ms": 2439,
+     "cached": false,
+     "error": null
+    }
+   ],
+   "engine": "doctr"
+  },
+  "vision": {
+   "ok": true,
+   "model": "gemini:gemini-3.1-flash-lite",
+   "ms": 2826,
+   "cached": false,
+   "error": null,
+   "tried": [
+    {
+     "model": "gemini:gemini-3.5-flash",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: gemini:gemini-3.5-flash rate-limited until 02:24"
+    },
+    {
+     "model": "gemini:gemini-3.5-flash-lite",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: gemini:gemini-3.5-flash-lite rate-limited until 04:42"
+    },
+    {
+     "model": "gemini:gemini-3.1-flash-lite",
+     "ok": true,
+     "ms": 2826,
+     "cached": false,
+     "error": null
+    }
+   ],
+   "engine": null
+  }
+ },
+ "quality": {
+  "kind": "scan",
+  "rotation": 0,
+  "skew": -0.5,
+  "perspective": false,
+  "blur": 601.7,
+  "usable": true,
+  "pages": 1,
+  "ocr_engine": "doctr",
+  "ocr_conf": 0.992
+ },
+ "vendor_id": "VX6",
+ "po_id": "PO-80169",
+ "po_source": "invoice",
+ "internal_ref": null,
+ "payable": 115931.57,
+ "children": null,
+ "audit": [
+  {
+   "event": "intake",
+   "data": "{\"filename\": \"t3-085-5b-handwritten_correction-total.pdf\", \"sha256\": \"a022f2fe1fc0b4ac73c03ed3c43fa14f8619c2f78e82aab8843642fda15b18b6\", \"sender\": \"accounts@stoneharboranalyticsin.com\", \"bytes\": 360624}"
+  },
+  {
+   "event": "decision",
+   "data": "{\"decision\": \"HOLD\", \"reason\": \"Needs human review: D4.8 1 amount(s) on the page not accounted for by the reading: 107,816.36. It may be a handwritten correction or a charge the reader missed; a person checks.\", \"failed\": [\"D2.6\", \"D4.8\"]}"
+  },
+  {
+   "event": "resolved",
+   "data": "{\"decision\": \"HOLD\", \"payments\": [], \"notifications\": [], \"tasks\": [\"T-00001\"]}"
+  }
+ ],
+ "notifications": [],
+ "tasks": [
+  {
+   "type": "scan_review",
+   "title": "Review SH1302: Needs human review: D4.8 1 amount(s) on the page not accounted for by the reading: 107,816.36. It may be a handwritten correction or a charge the reader missed ",
+   "assignee_role": "ap"
+  }
+ ],
+ "wall_s": 32.96
+}

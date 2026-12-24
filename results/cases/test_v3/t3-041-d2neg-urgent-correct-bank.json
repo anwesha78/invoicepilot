@@ -1,0 +1,324 @@
+{
+ "case_id": "t3-041-d2neg-urgent-correct-bank",
+ "split": "test_v3",
+ "gt": {
+  "case_id": "t3-041-d2neg-urgent-correct-bank",
+  "split": "t3",
+  "scenario": "d2neg-urgent-correct-bank",
+  "template": "freelancer",
+  "template_seen": false,
+  "format": "born_digital",
+  "file": "t3-041-d2neg-urgent-correct-bank.pdf",
+  "file_type": "pdf",
+  "currency": "INR",
+  "vendor_id": "VF1",
+  "sender_email": "accounts@ishitaraoconsulting.in",
+  "defences": [
+   "D2"
+  ],
+  "defects": [],
+  "hard_negative": true,
+  "expected": {
+   "decision": "APPROVED",
+   "doc_type": "invoice",
+   "rule_ids": [],
+   "autofills": [],
+   "corrections": [],
+   "vendor_request": [],
+   "children": [],
+   "payable": null
+  },
+  "fields": {
+   "document_type": "invoice",
+   "vendor_name": "Ishita Rao Consulting",
+   "vendor_tax_id": "33IZXCZ2206X1ZJ",
+   "invoice_number": "IRC1472",
+   "invoice_date": "2026-12-17",
+   "due_date": null,
+   "payment_terms": "2/10 Net 30",
+   "po_number": "PO-80085",
+   "currency": "INR",
+   "billing_period": null,
+   "line_items": [
+    {
+     "item_code": "IRC-BKUP",
+     "description": "Managed backup per TB-month",
+     "quantity": 10.0,
+     "unit_price": 2761,
+     "amount": 27610.0
+    },
+    {
+     "item_code": "IRC-NETA",
+     "description": "Network audit (per site)",
+     "quantity": 5.0,
+     "unit_price": 33315,
+     "amount": 166575.0
+    }
+   ],
+   "extra_charges": [],
+   "subtotal": 194185.0,
+   "tax_rate": 18.0,
+   "tax_amount": 34953.3,
+   "total": 229138.3,
+   "amount_in_words": null,
+   "prices_include_tax": false,
+   "bank": {
+    "account_holder": "Ishita Rao Consulting",
+    "account_number": "43113099817081",
+    "ifsc": "ICIC0349772",
+    "swift": "ICICINBB",
+    "bank_name": "ICICI Bank"
+   }
+  },
+  "truth": {
+   "subtotal": 194185.0,
+   "tax_amount": 34953.3,
+   "total": 229138.3,
+   "vendor_id": "VF1",
+   "po_id": "PO-80085",
+   "invoice_number": "IRC1472"
+  },
+  "preconditions": [],
+  "damage": {},
+  "note": "",
+  "extra": {},
+  "original": null
+ },
+ "ok": true,
+ "decision": "APPROVED",
+ "reason": "All checks passed: duplicates (D1), bank (D2), 3-way match (D3) and data quality (D4). Work completed automatically: D4.6. Signals noted (not blocking): D2.5 Pressure wording found: urgent, immediately (signal only).",
+ "kind": "STRAIGHT_THROUGH",
+ "rules": [
+  {
+   "rule_id": "D2.5",
+   "defence": "D2",
+   "name": "Pressure language",
+   "passed": false,
+   "severity": "signal",
+   "message": "Pressure wording found: urgent, immediately (signal only).",
+   "evidence": {
+    "phrases": [
+     "urgent",
+     "immediately"
+    ]
+   },
+   "weight": 0.2,
+   "na": false
+  }
+ ],
+ "ext": {
+  "document_type": "invoice",
+  "vendor_name": "Ishita Rao Consulting",
+  "vendor_tax_id": "33IZXCZ2206X1ZJ",
+  "vendor_address": "93, GIDC Estate, Chennai 333917, Tamil Nadu",
+  "invoice_number": "IRC1472",
+  "invoice_date": "2026-12-17",
+  "due_date": "2027-01-16",
+  "payment_terms": "2/10 Net 30",
+  "po_number": "PO-80085",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": null,
+    "description": "Managed backup per TB-month",
+    "quantity": 10.0,
+    "unit_price": 2761.0,
+    "amount": 27610.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": null,
+    "description": "Network audit (per site)",
+    "quantity": 5.0,
+    "unit_price": 33315.0,
+    "amount": 166575.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 194185.0,
+  "tax_rate": 18.0,
+  "tax_amount": 34953.3,
+  "tax_breakdown": [
+   {
+    "rate": 18.0,
+    "taxable": 194185.0,
+    "tax": 34953.3
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 229138.3,
+  "amount_in_words": null,
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Ishita Rao Consulting",
+   "account_number": "43113099817081",
+   "ifsc": "ICIC0349772",
+   "swift": "ICICINBB",
+   "bank_name": "ICICI Bank"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "ext_read": {
+  "document_type": "invoice",
+  "vendor_name": "Ishita Rao Consulting",
+  "vendor_tax_id": "33IZXCZ2206X1ZJ",
+  "vendor_address": "93, GIDC Estate, Chennai 333917, Tamil Nadu",
+  "invoice_number": "IRC1472",
+  "invoice_date": "2026-12-17",
+  "due_date": null,
+  "payment_terms": "2/10 Net 30",
+  "po_number": "PO-80085",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": null,
+    "description": "Managed backup per TB-month",
+    "quantity": 10.0,
+    "unit_price": 2761.0,
+    "amount": 27610.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": null,
+    "description": "Network audit (per site)",
+    "quantity": 5.0,
+    "unit_price": 33315.0,
+    "amount": 166575.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 194185.0,
+  "tax_rate": 18.0,
+  "tax_amount": 34953.3,
+  "tax_breakdown": [
+   {
+    "rate": 18.0,
+    "taxable": 194185.0,
+    "tax": 34953.3
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 229138.3,
+  "amount_in_words": null,
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Ishita Rao Consulting",
+   "account_number": "43113099817081",
+   "ifsc": "ICIC0349772",
+   "swift": "ICICINBB",
+   "bank_name": "ICICI Bank"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "fills": [
+  {
+   "field": "due_date",
+   "value": "2027-01-16",
+   "source": "terms",
+   "how": "invoice date + '2/10 Net 30'"
+  }
+ ],
+ "corrections": [],
+ "missing": [],
+ "timings": {
+  "intake": 1.4,
+  "read": 23.6,
+  "extract": 6725.6,
+  "verify": 32.0,
+  "match": 12.0,
+  "D0": 1.5,
+  "D1": 7.6,
+  "D2": 2.7,
+  "D3": 1.1,
+  "D4": 0.9,
+  "decide": 0.9,
+  "resolve": 16.6,
+  "total": 6895.8,
+  "complete": 6895.8
+ },
+ "cost_usd": 0.00035140000000000003,
+ "cached": false,
+ "readers": {
+  "text": {
+   "ok": true,
+   "model": "gemini:gemini-3.1-flash-lite",
+   "ms": 2160,
+   "cached": false,
+   "error": null,
+   "tried": [
+    {
+     "model": "groq:openai/gpt-oss-120b",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: groq:openai/gpt-oss-120b rate-limited until 02:24"
+    },
+    {
+     "model": "gemini:gemini-3.5-flash-lite",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: gemini:gemini-3.5-flash-lite rate-limited until 04:42"
+    },
+    {
+     "model": "gemini:gemini-3.1-flash-lite",
+     "ok": true,
+     "ms": 2160,
+     "cached": false,
+     "error": null
+    }
+   ],
+   "engine": null
+  }
+ },
+ "quality": {
+  "kind": "text"
+ },
+ "vendor_id": "VF1",
+ "po_id": "PO-80085",
+ "po_source": "invoice",
+ "internal_ref": null,
+ "payable": 229138.3,
+ "children": null,
+ "audit": [
+  {
+   "event": "intake",
+   "data": "{\"filename\": \"t3-041-d2neg-urgent-correct-bank.pdf\", \"sha256\": \"7bed95286ad5432b5c2d12020155a067f21857fd760c55a51a1edd6ac02feceb\", \"sender\": \"accounts@ishitaraoconsulting.in\", \"bytes\": 2965}"
+  },
+  {
+   "event": "decision",
+   "data": "{\"decision\": \"APPROVED\", \"reason\": \"All checks passed: duplicates (D1), bank (D2), 3-way match (D3) and data quality (D4). Work completed automatically: D4.6. Signals noted (not blocking): D2.5 Pressure wording found: urgent, immediately (signal only).\", \"failed\": [\"D2.5\"]}"
+  },
+  {
+   "event": "resolved",
+   "data": "{\"decision\": \"APPROVED\", \"payments\": [\"PAY-00001\"], \"notifications\": [], \"tasks\": []}"
+  }
+ ],
+ "notifications": [],
+ "tasks": [],
+ "wall_s": 6.9
+}

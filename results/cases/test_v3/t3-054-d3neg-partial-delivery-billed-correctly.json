@@ -1,0 +1,376 @@
+{
+ "case_id": "t3-054-d3neg-partial-delivery-billed-correctly",
+ "split": "test_v3",
+ "gt": {
+  "case_id": "t3-054-d3neg-partial-delivery-billed-correctly",
+  "split": "t3",
+  "scenario": "d3neg-partial-delivery-billed-correctly",
+  "template": "letterhead",
+  "template_seen": false,
+  "format": "scan300",
+  "file": "t3-054-d3neg-partial-delivery-billed-correctly.pdf",
+  "file_type": "pdf",
+  "currency": "INR",
+  "vendor_id": "V18",
+  "sender_email": "accounts@malabarlogisticsindust.in",
+  "defences": [
+   "D3"
+  ],
+  "defects": [],
+  "hard_negative": true,
+  "expected": {
+   "decision": "APPROVED",
+   "doc_type": "invoice",
+   "rule_ids": [],
+   "autofills": [],
+   "corrections": [],
+   "vendor_request": [],
+   "children": [],
+   "payable": null
+  },
+  "fields": {
+   "document_type": "invoice",
+   "vendor_name": "Malabar Logistics Industries",
+   "vendor_tax_id": "32MDGCA1843M1Z9",
+   "invoice_number": "MLI/26-27/1677",
+   "invoice_date": "2026-12-20",
+   "due_date": null,
+   "payment_terms": "Net 45",
+   "po_number": "PO-80109",
+   "currency": "INR",
+   "billing_period": null,
+   "line_items": [
+    {
+     "item_code": "MLI-WHS1",
+     "description": "Warehousing per pallet-month",
+     "quantity": 20,
+     "unit_price": 562,
+     "amount": 11240
+    },
+    {
+     "item_code": "MLI-FTL32",
+     "description": "FTL trip 32 ft container",
+     "quantity": 6,
+     "unit_price": 45976,
+     "amount": 275856
+    },
+    {
+     "item_code": "MLI-RETM",
+     "description": "Monthly logistics retainer - hub operations",
+     "quantity": 3,
+     "unit_price": 76171,
+     "amount": 228513
+    }
+   ],
+   "extra_charges": [],
+   "subtotal": 515609.0,
+   "tax_rate": 18.0,
+   "tax_amount": 92809.62,
+   "total": 608418.62,
+   "amount_in_words": "Rupees Six Lakh Eight Thousand Four Hundred Eighteen and Sixty-Two Paise Only",
+   "prices_include_tax": false,
+   "bank": {
+    "account_holder": "Malabar Logistics Industries",
+    "account_number": "22004574335752",
+    "ifsc": "ICIC0845992",
+    "swift": "ICICINBB",
+    "bank_name": "ICICI Bank"
+   }
+  },
+  "truth": {
+   "subtotal": 515609.0,
+   "tax_amount": 92809.62,
+   "total": 608418.62,
+   "vendor_id": "V18",
+   "po_id": "PO-80109",
+   "invoice_number": "MLI/26-27/1677"
+  },
+  "preconditions": [],
+  "damage": {},
+  "note": "",
+  "extra": {},
+  "original": null
+ },
+ "ok": true,
+ "decision": "APPROVED",
+ "reason": "All checks passed: duplicates (D1), bank (D2), 3-way match (D3) and data quality (D4). Work completed automatically: D4.1, D4.6. Signals noted (not blocking): D2.6 amount z-score 18.8 vs vendor history.",
+ "kind": "STRAIGHT_THROUGH",
+ "rules": [
+  {
+   "rule_id": "D2.6",
+   "defence": "D2",
+   "name": "Behaviour",
+   "passed": false,
+   "severity": "signal",
+   "message": "amount z-score 18.8 vs vendor history.",
+   "evidence": {
+    "z_score": 18.79,
+    "history": 7,
+    "signals": [
+     "amount z-score 18.8 vs vendor history"
+    ],
+    "verified_change": false
+   },
+   "weight": 0.15,
+   "na": false
+  }
+ ],
+ "ext": {
+  "document_type": "invoice",
+  "vendor_name": "Malabar Logistics Industries",
+  "vendor_tax_id": "32MDGCA1843M1Z9",
+  "vendor_address": "218, Kalamassery Development Plot, Thrissur 754764, Kerala",
+  "invoice_number": "MLI/26-27/1677",
+  "invoice_date": "2026-12-20",
+  "due_date": "2027-02-03",
+  "payment_terms": "Net 45",
+  "po_number": "PO-80109",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "MLI-WHS1",
+    "description": "Warehousing per pallet-month",
+    "quantity": 20.0,
+    "unit_price": 562.0,
+    "amount": 11240.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "MLI-FTL32",
+    "description": "FTL trip 32 ft container",
+    "quantity": 6.0,
+    "unit_price": 45976.0,
+    "amount": 275856.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "MLI-RETM",
+    "description": "Monthly logistics retainer - hub operations",
+    "quantity": 3.0,
+    "unit_price": 76171.0,
+    "amount": 228513.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 515609.0,
+  "tax_rate": 18.0,
+  "tax_amount": 92809.62,
+  "tax_breakdown": [],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 608418.62,
+  "amount_in_words": "Rupees Six Lakh Eight Thousand Four Hundred Eighteen and Sixty-Two Paise Only",
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Malabar Logistics Industries",
+   "account_number": "22004574335752",
+   "ifsc": "ICIC0845992",
+   "swift": "ICICINBB",
+   "bank_name": "ICICI Bank"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "ext_read": {
+  "document_type": "invoice",
+  "vendor_name": "Malabar Logistics Industries",
+  "vendor_tax_id": "32MDGCA1843M1Z9",
+  "vendor_address": "218, Kalamassery Development Plot, Thrissur 754764, Kerala",
+  "invoice_number": "MLI/26-27/1677",
+  "invoice_date": "2026-12-20",
+  "due_date": null,
+  "payment_terms": "Net 45",
+  "po_number": "PO-80109",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "MLI-WHS1",
+    "description": "Warehousing per pallet-month",
+    "quantity": 20.0,
+    "unit_price": 562.0,
+    "amount": 11240.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "MLI-FTL32",
+    "description": "FTL trip 32 ft container",
+    "quantity": 6.0,
+    "unit_price": 45976.0,
+    "amount": 275856.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "MLI-RETM",
+    "description": "Monthly logistics retainer - hub operations",
+    "quantity": 3.0,
+    "unit_price": 76171.0,
+    "amount": 228513.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 515609.0,
+  "tax_rate": 18.0,
+  "tax_amount": 92809.62,
+  "tax_breakdown": [],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 608418.62,
+  "amount_in_words": "Rupees Six Lakh Eight Thousand Four Hundred Eighteen and Sixty-Two Paise Only",
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Malabar Logistics Industries",
+   "account_number": "22004574335752",
+   "ifsc": "ICIC0845992",
+   "swift": "ICICINBB",
+   "bank_name": "ICICI Bank"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "fills": [
+  {
+   "field": "due_date",
+   "value": "2027-02-03",
+   "source": "terms",
+   "how": "invoice date + 'Net 45'"
+  }
+ ],
+ "corrections": [],
+ "missing": [],
+ "timings": {
+  "intake": 0.8,
+  "read": 10603.9,
+  "extract": 8949.6,
+  "verify": 32.0,
+  "match": 10.3,
+  "D0": 1.2,
+  "D1": 8.0,
+  "D2": 2.8,
+  "D3": 1.1,
+  "D4": 1.4,
+  "decide": 1.0,
+  "resolve": 20.9,
+  "total": 19691.2,
+  "complete": 19691.2
+ },
+ "cost_usd": 0.0008626,
+ "cached": false,
+ "readers": {
+  "ocr": {
+   "ok": true,
+   "model": "gemini:gemini-3.1-flash-lite",
+   "ms": 1943,
+   "cached": false,
+   "error": null,
+   "tried": [
+    {
+     "model": "groq:openai/gpt-oss-120b",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: groq:openai/gpt-oss-120b rate-limited until 02:24"
+    },
+    {
+     "model": "gemini:gemini-3.5-flash-lite",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: gemini:gemini-3.5-flash-lite rate-limited until 04:42"
+    },
+    {
+     "model": "gemini:gemini-3.1-flash-lite",
+     "ok": true,
+     "ms": 1943,
+     "cached": false,
+     "error": null
+    }
+   ],
+   "engine": "doctr"
+  },
+  "vision": {
+   "ok": true,
+   "model": "gemini:gemini-3.1-flash-lite",
+   "ms": 3096,
+   "cached": false,
+   "error": null,
+   "tried": [
+    {
+     "model": "gemini:gemini-3.5-flash",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: gemini:gemini-3.5-flash rate-limited until 02:24"
+    },
+    {
+     "model": "gemini:gemini-3.5-flash-lite",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: gemini:gemini-3.5-flash-lite rate-limited until 04:42"
+    },
+    {
+     "model": "gemini:gemini-3.1-flash-lite",
+     "ok": true,
+     "ms": 3096,
+     "cached": false,
+     "error": null
+    }
+   ],
+   "engine": null
+  }
+ },
+ "quality": {
+  "kind": "scan",
+  "rotation": 0,
+  "skew": -0.6,
+  "perspective": false,
+  "blur": 862.5,
+  "usable": true,
+  "pages": 1,
+  "ocr_engine": "doctr",
+  "ocr_conf": 0.986
+ },
+ "vendor_id": "V18",
+ "po_id": "PO-80109",
+ "po_source": "invoice",
+ "internal_ref": null,
+ "payable": 608418.62,
+ "children": null,
+ "audit": [
+  {
+   "event": "intake",
+   "data": "{\"filename\": \"t3-054-d3neg-partial-delivery-billed-correctly.pdf\", \"sha256\": \"6bba44f8f349b1e07d282d0020ca648039c5989aab628acc3b1e1bbe77ee1657\", \"sender\": \"accounts@malabarlogisticsindust.in\", \"bytes\": 448006}"
+  },
+  {
+   "event": "decision",
+   "data": "{\"decision\": \"APPROVED\", \"reason\": \"All checks passed: duplicates (D1), bank (D2), 3-way match (D3) and data quality (D4). Work completed automatically: D4.1, D4.6. Signals noted (not blocking): D2.6 amount z-score 18.8 vs vendor history.\", \"failed\": [\"D2.6\"]}"
+  },
+  {
+   "event": "resolved",
+   "data": "{\"decision\": \"APPROVED\", \"payments\": [\"PAY-00001\"], \"notifications\": [], \"tasks\": []}"
+  }
+ ],
+ "notifications": [],
+ "tasks": [],
+ "wall_s": 19.7
+}

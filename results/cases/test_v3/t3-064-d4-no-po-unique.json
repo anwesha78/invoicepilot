@@ -1,0 +1,354 @@
+{
+ "case_id": "t3-064-d4-no-po-unique",
+ "split": "test_v3",
+ "gt": {
+  "case_id": "t3-064-d4-no-po-unique",
+  "split": "t3",
+  "scenario": "d4-no-po-unique",
+  "template": "minimal",
+  "template_seen": true,
+  "format": "photo",
+  "file": "t3-064-d4-no-po-unique.jpg",
+  "file_type": "jpg",
+  "currency": "EUR",
+  "vendor_id": "VX2",
+  "sender_email": "accounts@aubracelectronicssas.fr",
+  "defences": [
+   "D4"
+  ],
+  "defects": [],
+  "hard_negative": false,
+  "expected": {
+   "decision": "APPROVED",
+   "doc_type": "invoice",
+   "rule_ids": [
+    "D4.7"
+   ],
+   "autofills": [
+    {
+     "field": "po_number",
+     "source": "po_finder",
+     "value": "PO-80124"
+    }
+   ],
+   "corrections": [],
+   "vendor_request": [],
+   "children": [],
+   "payable": null
+  },
+  "fields": {
+   "document_type": "invoice",
+   "vendor_name": "Aubrac Electronics SAS",
+   "vendor_tax_id": "FR10457223318",
+   "invoice_number": "AE-1641",
+   "invoice_date": "2026-12-16",
+   "due_date": null,
+   "payment_terms": "Net 45",
+   "po_number": null,
+   "currency": "EUR",
+   "billing_period": null,
+   "line_items": [
+    {
+     "item_code": "AE-HAR12",
+     "description": "Wiring harness 12-pin 1.5 m",
+     "quantity": 25.0,
+     "unit_price": 33.08,
+     "amount": 827.0
+    },
+    {
+     "item_code": "AE-SNT3",
+     "description": "Temperature sensor T3 (PT100)",
+     "quantity": 12.0,
+     "unit_price": 67.81,
+     "amount": 813.72
+    }
+   ],
+   "extra_charges": [],
+   "subtotal": 1640.72,
+   "tax_rate": 0.0,
+   "tax_amount": 0.0,
+   "total": 1640.72,
+   "amount_in_words": null,
+   "prices_include_tax": false,
+   "bank": {
+    "account_holder": "Aubrac Electronics SAS",
+    "account_number": "FR8055286877620486323411011",
+    "ifsc": null,
+    "swift": "SOGEFRPPXXX",
+    "bank_name": "Societe Generale"
+   }
+  },
+  "truth": {
+   "subtotal": 1640.72,
+   "tax_amount": 0.0,
+   "total": 1640.72,
+   "vendor_id": "VX2",
+   "po_id": "PO-80124",
+   "invoice_number": "AE-1641"
+  },
+  "preconditions": [],
+  "damage": {},
+  "note": "",
+  "extra": {},
+  "original": null
+ },
+ "ok": true,
+ "decision": "APPROVED",
+ "reason": "All checks passed: duplicates (D1), bank (D2), 3-way match (D3) and data quality (D4). Work completed automatically: D4.1, D4.6, D4.7.",
+ "kind": "STRAIGHT_THROUGH",
+ "rules": [],
+ "ext": {
+  "document_type": "invoice",
+  "vendor_name": "AUBRAC ELECTRONICS SAS",
+  "vendor_tax_id": "FR10457223318",
+  "vendor_address": "103 Mill Lane, Toulouse",
+  "invoice_number": "AE-1641",
+  "invoice_date": "2026-12-16",
+  "due_date": "2027-01-30",
+  "payment_terms": "Net 45",
+  "po_number": null,
+  "currency": "EUR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "AE-HAR12",
+    "description": "Wiring harness 12-pin 1.5m",
+    "quantity": 25.0,
+    "unit_price": 33.08,
+    "amount": 827.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "AE-SNT3",
+    "description": "Temper erature sensor T3 (PT100)",
+    "quantity": 12.0,
+    "unit_price": 67.81,
+    "amount": 813.72,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 1640.72,
+  "tax_rate": 0.0,
+  "tax_amount": 0.0,
+  "tax_breakdown": [
+   {
+    "rate": 0.0,
+    "taxable": 1640.72,
+    "tax": 0.0
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 1640.72,
+  "amount_in_words": null,
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Aubrac Electronics SAS",
+   "account_number": "FR8055286877620486323411011",
+   "ifsc": null,
+   "swift": "SOGEFRPPXXX",
+   "bank_name": "Societe Generale"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "ext_read": {
+  "document_type": "invoice",
+  "vendor_name": "AUBRAC ELECTRONICS SAS",
+  "vendor_tax_id": "FR10457223318",
+  "vendor_address": "103 Mill Lane, Toulouse",
+  "invoice_number": "AE-1641",
+  "invoice_date": "2026-12-16",
+  "due_date": null,
+  "payment_terms": "Net 45",
+  "po_number": null,
+  "currency": "EUR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "AE-HAR12",
+    "description": "Wiring harness 12-pin 1.5m",
+    "quantity": 25.0,
+    "unit_price": 33.08,
+    "amount": 827.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "AE-SNT3",
+    "description": "Temper erature sensor T3 (PT100)",
+    "quantity": 12.0,
+    "unit_price": 67.81,
+    "amount": 813.72,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 1640.72,
+  "tax_rate": 0.0,
+  "tax_amount": 0.0,
+  "tax_breakdown": [
+   {
+    "rate": 0.0,
+    "taxable": 1640.72,
+    "tax": 0.0
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 1640.72,
+  "amount_in_words": null,
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Aubrac Electronics SAS",
+   "account_number": "FR8055286877620486323411011",
+   "ifsc": null,
+   "swift": "SOGEFRPPXXX",
+   "bank_name": "Societe Generale"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "fills": [
+  {
+   "field": "due_date",
+   "value": "2027-01-30",
+   "source": "terms",
+   "how": "invoice date + 'Net 45'"
+  }
+ ],
+ "corrections": [],
+ "missing": [],
+ "timings": {
+  "intake": 0.9,
+  "read": 7101.6,
+  "extract": 19859.7,
+  "verify": 17.5,
+  "match": 44.3,
+  "D0": 2.1,
+  "D1": 8.3,
+  "D2": 2.5,
+  "D3": 1.6,
+  "D4": 1.5,
+  "decide": 2.6,
+  "resolve": 19.2,
+  "total": 27130.6,
+  "complete": 27130.6
+ },
+ "cost_usd": 0.0007631000000000001,
+ "cached": false,
+ "readers": {
+  "ocr": {
+   "ok": true,
+   "model": "gemini:gemini-3.1-flash-lite",
+   "ms": 2150,
+   "cached": false,
+   "error": null,
+   "tried": [
+    {
+     "model": "groq:openai/gpt-oss-120b",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: groq:openai/gpt-oss-120b rate-limited until 02:24"
+    },
+    {
+     "model": "gemini:gemini-3.5-flash-lite",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: gemini:gemini-3.5-flash-lite rate-limited until 04:42"
+    },
+    {
+     "model": "gemini:gemini-3.1-flash-lite",
+     "ok": true,
+     "ms": 2150,
+     "cached": false,
+     "error": null
+    }
+   ],
+   "engine": "doctr"
+  },
+  "vision": {
+   "ok": true,
+   "model": "gemini:gemini-3.1-flash-lite",
+   "ms": 3243,
+   "cached": false,
+   "error": null,
+   "tried": [
+    {
+     "model": "gemini:gemini-3.5-flash",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: gemini:gemini-3.5-flash rate-limited until 02:24"
+    },
+    {
+     "model": "gemini:gemini-3.5-flash-lite",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: gemini:gemini-3.5-flash-lite rate-limited until 04:42"
+    },
+    {
+     "model": "gemini:gemini-3.1-flash-lite",
+     "ok": true,
+     "ms": 3243,
+     "cached": false,
+     "error": null
+    }
+   ],
+   "engine": null
+  }
+ },
+ "quality": {
+  "kind": "scan",
+  "rotation": 0,
+  "skew": 0.0,
+  "perspective": true,
+  "blur": 90.3,
+  "usable": true,
+  "pages": 1,
+  "ocr_engine": "doctr",
+  "ocr_conf": 0.985
+ },
+ "vendor_id": "VX2",
+ "po_id": "PO-80124",
+ "po_source": "inferred",
+ "internal_ref": null,
+ "payable": 1640.72,
+ "children": null,
+ "audit": [
+  {
+   "event": "intake",
+   "data": "{\"filename\": \"t3-064-d4-no-po-unique.jpg\", \"sha256\": \"cecf7eff4566459959c6e867f1a8948f3b2bc6ea74d89eae8edc9ca036e1d978\", \"sender\": \"accounts@aubracelectronicssas.fr\", \"bytes\": 256112}"
+  },
+  {
+   "event": "decision",
+   "data": "{\"decision\": \"APPROVED\", \"reason\": \"All checks passed: duplicates (D1), bank (D2), 3-way match (D3) and data quality (D4). Work completed automatically: D4.1, D4.6, D4.7.\", \"failed\": []}"
+  },
+  {
+   "event": "resolved",
+   "data": "{\"decision\": \"APPROVED\", \"payments\": [\"PAY-00001\"], \"notifications\": [], \"tasks\": []}"
+  }
+ ],
+ "notifications": [],
+ "tasks": [],
+ "wall_s": 27.14
+}

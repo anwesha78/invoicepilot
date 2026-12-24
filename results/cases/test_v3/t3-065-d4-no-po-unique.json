@@ -1,0 +1,338 @@
+{
+ "case_id": "t3-065-d4-no-po-unique",
+ "split": "test_v3",
+ "gt": {
+  "case_id": "t3-065-d4-no-po-unique",
+  "split": "t3",
+  "scenario": "d4-no-po-unique",
+  "template": "freelancer",
+  "template_seen": false,
+  "format": "born_digital",
+  "file": "t3-065-d4-no-po-unique.pdf",
+  "file_type": "pdf",
+  "currency": "INR",
+  "vendor_id": "VF1",
+  "sender_email": "accounts@ishitaraoconsulting.in",
+  "defences": [
+   "D4"
+  ],
+  "defects": [],
+  "hard_negative": false,
+  "expected": {
+   "decision": "APPROVED",
+   "doc_type": "invoice",
+   "rule_ids": [
+    "D4.7"
+   ],
+   "autofills": [
+    {
+     "field": "po_number",
+     "source": "po_finder",
+     "value": "PO-80125"
+    }
+   ],
+   "corrections": [],
+   "vendor_request": [],
+   "children": [],
+   "payable": null
+  },
+  "fields": {
+   "document_type": "invoice",
+   "vendor_name": "Ishita Rao Consulting",
+   "vendor_tax_id": "33IZXCZ2206X1ZJ",
+   "invoice_number": "IRC/26-27/1476",
+   "invoice_date": "2026-12-18",
+   "due_date": null,
+   "payment_terms": "2/10 Net 30",
+   "po_number": null,
+   "currency": "INR",
+   "billing_period": null,
+   "line_items": [
+    {
+     "item_code": "IRC-BKUP",
+     "description": "Managed backup per TB-month",
+     "quantity": 8.0,
+     "unit_price": 2761,
+     "amount": 22088.0
+    },
+    {
+     "item_code": "IRC-LAPR",
+     "description": "Laptop refurbishment service",
+     "quantity": 25.0,
+     "unit_price": 3847,
+     "amount": 96175.0
+    },
+    {
+     "item_code": "IRC-AMCM",
+     "description": "IT support AMC - monthly fee (50 seats)",
+     "quantity": 2.0,
+     "unit_price": 75611,
+     "amount": 151222.0
+    }
+   ],
+   "extra_charges": [],
+   "subtotal": 269485.0,
+   "tax_rate": 18.0,
+   "tax_amount": 48507.3,
+   "total": 317992.3,
+   "amount_in_words": null,
+   "prices_include_tax": false,
+   "bank": {
+    "account_holder": "Ishita Rao Consulting",
+    "account_number": "43113099817081",
+    "ifsc": "ICIC0349772",
+    "swift": "ICICINBB",
+    "bank_name": "ICICI Bank"
+   }
+  },
+  "truth": {
+   "subtotal": 269485.0,
+   "tax_amount": 48507.3,
+   "total": 317992.3,
+   "vendor_id": "VF1",
+   "po_id": "PO-80125",
+   "invoice_number": "IRC/26-27/1476"
+  },
+  "preconditions": [],
+  "damage": {},
+  "note": "",
+  "extra": {},
+  "original": null
+ },
+ "ok": true,
+ "decision": "APPROVED",
+ "reason": "All checks passed: duplicates (D1), bank (D2), 3-way match (D3) and data quality (D4). Work completed automatically: D4.6, D4.7.",
+ "kind": "STRAIGHT_THROUGH",
+ "rules": [],
+ "ext": {
+  "document_type": "invoice",
+  "vendor_name": "Ishita Rao Consulting",
+  "vendor_tax_id": "33IZXCZ2206X1ZJ",
+  "vendor_address": "93, GIDC Estate, Chennai 333917, Tamil Nadu",
+  "invoice_number": "IRC/26-27/1476",
+  "invoice_date": "2026-12-18",
+  "due_date": "2027-01-17",
+  "payment_terms": "2/10 Net 30",
+  "po_number": null,
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": null,
+    "description": "Managed backup per TB-month",
+    "quantity": 8.0,
+    "unit_price": 2761.0,
+    "amount": 22088.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": null,
+    "description": "Laptop refurbishment service",
+    "quantity": 25.0,
+    "unit_price": 3847.0,
+    "amount": 96175.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": null,
+    "description": "IT support AMC - monthly fee (50 seats)",
+    "quantity": 2.0,
+    "unit_price": 75611.0,
+    "amount": 151222.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 269485.0,
+  "tax_rate": 18.0,
+  "tax_amount": 48507.3,
+  "tax_breakdown": [
+   {
+    "rate": 18.0,
+    "taxable": 269485.0,
+    "tax": 48507.3
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 317992.3,
+  "amount_in_words": null,
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Ishita Rao Consulting",
+   "account_number": "43113099817081",
+   "ifsc": "ICIC0349772",
+   "swift": "ICICINBB",
+   "bank_name": "ICICI Bank"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "ext_read": {
+  "document_type": "invoice",
+  "vendor_name": "Ishita Rao Consulting",
+  "vendor_tax_id": "33IZXCZ2206X1ZJ",
+  "vendor_address": "93, GIDC Estate, Chennai 333917, Tamil Nadu",
+  "invoice_number": "IRC/26-27/1476",
+  "invoice_date": "2026-12-18",
+  "due_date": null,
+  "payment_terms": "2/10 Net 30",
+  "po_number": null,
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": null,
+    "description": "Managed backup per TB-month",
+    "quantity": 8.0,
+    "unit_price": 2761.0,
+    "amount": 22088.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": null,
+    "description": "Laptop refurbishment service",
+    "quantity": 25.0,
+    "unit_price": 3847.0,
+    "amount": 96175.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": null,
+    "description": "IT support AMC - monthly fee (50 seats)",
+    "quantity": 2.0,
+    "unit_price": 75611.0,
+    "amount": 151222.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 269485.0,
+  "tax_rate": 18.0,
+  "tax_amount": 48507.3,
+  "tax_breakdown": [
+   {
+    "rate": 18.0,
+    "taxable": 269485.0,
+    "tax": 48507.3
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 317992.3,
+  "amount_in_words": null,
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Ishita Rao Consulting",
+   "account_number": "43113099817081",
+   "ifsc": "ICIC0349772",
+   "swift": "ICICINBB",
+   "bank_name": "ICICI Bank"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "fills": [
+  {
+   "field": "due_date",
+   "value": "2027-01-17",
+   "source": "terms",
+   "how": "invoice date + '2/10 Net 30'"
+  }
+ ],
+ "corrections": [],
+ "missing": [],
+ "timings": {
+  "intake": 0.9,
+  "read": 30.0,
+  "extract": 15279.2,
+  "verify": 12.6,
+  "match": 19.6,
+  "D0": 1.0,
+  "D1": 6.1,
+  "D2": 2.2,
+  "D3": 1.1,
+  "D4": 1.2,
+  "decide": 1.0,
+  "resolve": 13.9,
+  "total": 15421.0,
+  "complete": 15421.0
+ },
+ "cost_usd": 0.00038280000000000003,
+ "cached": false,
+ "readers": {
+  "text": {
+   "ok": true,
+   "model": "gemini:gemini-3.1-flash-lite",
+   "ms": 4337,
+   "cached": false,
+   "error": null,
+   "tried": [
+    {
+     "model": "groq:openai/gpt-oss-120b",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: groq:openai/gpt-oss-120b rate-limited until 02:24"
+    },
+    {
+     "model": "gemini:gemini-3.5-flash-lite",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: gemini:gemini-3.5-flash-lite rate-limited until 04:42"
+    },
+    {
+     "model": "gemini:gemini-3.1-flash-lite",
+     "ok": true,
+     "ms": 4337,
+     "cached": false,
+     "error": null
+    }
+   ],
+   "engine": null
+  }
+ },
+ "quality": {
+  "kind": "text"
+ },
+ "vendor_id": "VF1",
+ "po_id": "PO-80125",
+ "po_source": "inferred",
+ "internal_ref": null,
+ "payable": 317992.3,
+ "children": null,
+ "audit": [
+  {
+   "event": "intake",
+   "data": "{\"filename\": \"t3-065-d4-no-po-unique.pdf\", \"sha256\": \"1567c8dbc7e196e6a53d94cd6f23c1be50d6f2c4ba7da6fe51093ba5ef57e455\", \"sender\": \"accounts@ishitaraoconsulting.in\", \"bytes\": 2927}"
+  },
+  {
+   "event": "decision",
+   "data": "{\"decision\": \"APPROVED\", \"reason\": \"All checks passed: duplicates (D1), bank (D2), 3-way match (D3) and data quality (D4). Work completed automatically: D4.6, D4.7.\", \"failed\": []}"
+  },
+  {
+   "event": "resolved",
+   "data": "{\"decision\": \"APPROVED\", \"payments\": [\"PAY-00001\"], \"notifications\": [], \"tasks\": []}"
+  }
+ ],
+ "notifications": [],
+ "tasks": [],
+ "wall_s": 15.42
+}

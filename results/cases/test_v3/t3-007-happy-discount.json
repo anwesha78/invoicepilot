@@ -1,0 +1,298 @@
+{
+ "case_id": "t3-007-happy-discount",
+ "split": "test_v3",
+ "gt": {
+  "case_id": "t3-007-happy-discount",
+  "split": "t3",
+  "scenario": "happy-discount",
+  "template": "minimal",
+  "template_seen": true,
+  "format": "born_digital",
+  "file": "t3-007-happy-discount.pdf",
+  "file_type": "pdf",
+  "currency": "INR",
+  "vendor_id": "V07",
+  "sender_email": "accounts@gangaelectricalsllp.com",
+  "defences": [],
+  "defects": [],
+  "hard_negative": false,
+  "expected": {
+   "decision": "APPROVED",
+   "doc_type": "invoice",
+   "rule_ids": [],
+   "autofills": [],
+   "corrections": [],
+   "vendor_request": [],
+   "children": [],
+   "payable": null
+  },
+  "fields": {
+   "document_type": "invoice",
+   "vendor_name": "Ganga Electricals LLP",
+   "vendor_tax_id": "27GVBCH1198D1ZE",
+   "invoice_number": "GEL/26-27/1106",
+   "invoice_date": "2026-12-18",
+   "due_date": "2027-01-17",
+   "payment_terms": "2/10 Net 30",
+   "po_number": "PO-80013",
+   "currency": "INR",
+   "billing_period": null,
+   "line_items": [
+    {
+     "item_code": "GEL-SWB6",
+     "description": "Modular switch board 6-module",
+     "quantity": 40.0,
+     "unit_price": 439,
+     "amount": 17560.0
+    },
+    {
+     "item_code": "GEL-MCB32",
+     "description": "MCB 32A 3-pole C-curve",
+     "quantity": 10.0,
+     "unit_price": 2215,
+     "amount": 22150.0
+    }
+   ],
+   "extra_charges": [],
+   "subtotal": 38915.8,
+   "tax_rate": 18.0,
+   "tax_amount": 7004.84,
+   "total": 45920.64,
+   "amount_in_words": null,
+   "prices_include_tax": false,
+   "bank": {
+    "account_holder": "Ganga Electricals LLP",
+    "account_number": "9904988660448",
+    "ifsc": "YESB0993236",
+    "swift": "YESBINBB",
+    "bank_name": "Yes Bank"
+   }
+  },
+  "truth": {
+   "subtotal": 38915.8,
+   "tax_amount": 7004.84,
+   "total": 45920.64,
+   "vendor_id": "V07",
+   "po_id": "PO-80013",
+   "invoice_number": "GEL/26-27/1106"
+  },
+  "preconditions": [],
+  "damage": {},
+  "note": "discount",
+  "extra": {},
+  "original": null
+ },
+ "ok": true,
+ "decision": "APPROVED",
+ "reason": "All checks passed: duplicates (D1), bank (D2), 3-way match (D3) and data quality (D4).",
+ "kind": "STRAIGHT_THROUGH",
+ "rules": [],
+ "ext": {
+  "document_type": "invoice",
+  "vendor_name": "GANGA ELECTRICALS LLP",
+  "vendor_tax_id": "27GVBCH1198D1ZE",
+  "vendor_address": "226, Sector 63, Thane 246453, Maharashtra",
+  "invoice_number": "GEL/26-27/1106",
+  "invoice_date": "2026-12-18",
+  "due_date": "2027-01-17",
+  "payment_terms": "2/10 Net 30",
+  "po_number": "PO-80013",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "GEL-SWB6",
+    "description": "Modular switch board 6-module",
+    "quantity": 40.0,
+    "unit_price": 439.0,
+    "amount": 17560.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "GEL-MCB32",
+    "description": "MCB 32A 3-pole C-curve",
+    "quantity": 10.0,
+    "unit_price": 2215.0,
+    "amount": 22150.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 38915.8,
+  "tax_rate": 18.0,
+  "tax_amount": 7004.84,
+  "tax_breakdown": [
+   {
+    "rate": 18.0,
+    "taxable": 38915.8,
+    "tax": 7004.84
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": 794.2,
+  "total": 45920.64,
+  "amount_in_words": null,
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Ganga Electricals LLP",
+   "account_number": "9904988660448",
+   "ifsc": "YESB0993236",
+   "swift": "YESBINBB",
+   "bank_name": "Yes Bank"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "ext_read": {
+  "document_type": "invoice",
+  "vendor_name": "GANGA ELECTRICALS LLP",
+  "vendor_tax_id": "27GVBCH1198D1ZE",
+  "vendor_address": "226, Sector 63, Thane 246453, Maharashtra",
+  "invoice_number": "GEL/26-27/1106",
+  "invoice_date": "2026-12-18",
+  "due_date": "2027-01-17",
+  "payment_terms": "2/10 Net 30",
+  "po_number": "PO-80013",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "GEL-SWB6",
+    "description": "Modular switch board 6-module",
+    "quantity": 40.0,
+    "unit_price": 439.0,
+    "amount": 17560.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "GEL-MCB32",
+    "description": "MCB 32A 3-pole C-curve",
+    "quantity": 10.0,
+    "unit_price": 2215.0,
+    "amount": 22150.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 38915.8,
+  "tax_rate": 18.0,
+  "tax_amount": 7004.84,
+  "tax_breakdown": [
+   {
+    "rate": 18.0,
+    "taxable": 38915.8,
+    "tax": 7004.84
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": 794.2,
+  "total": 45920.64,
+  "amount_in_words": null,
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Ganga Electricals LLP",
+   "account_number": "9904988660448",
+   "ifsc": "YESB0993236",
+   "swift": "YESBINBB",
+   "bank_name": "Yes Bank"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "fills": [],
+ "corrections": [],
+ "missing": [],
+ "timings": {
+  "intake": 0.8,
+  "read": 14.6,
+  "extract": 13679.3,
+  "verify": 26.0,
+  "match": 6.1,
+  "D0": 1.0,
+  "D1": 6.2,
+  "D2": 2.5,
+  "D3": 1.0,
+  "D4": 1.2,
+  "decide": 1.0,
+  "resolve": 12.0,
+  "total": 13797.6,
+  "complete": 13797.6
+ },
+ "cost_usd": 0.0003699,
+ "cached": false,
+ "readers": {
+  "text": {
+   "ok": true,
+   "model": "gemini:gemini-3.1-flash-lite",
+   "ms": 2760,
+   "cached": false,
+   "error": null,
+   "tried": [
+    {
+     "model": "groq:openai/gpt-oss-120b",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: groq:openai/gpt-oss-120b rate-limited until 02:24"
+    },
+    {
+     "model": "gemini:gemini-3.5-flash-lite",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: gemini:gemini-3.5-flash-lite rate-limited until 04:42"
+    },
+    {
+     "model": "gemini:gemini-3.1-flash-lite",
+     "ok": true,
+     "ms": 2760,
+     "cached": false,
+     "error": null
+    }
+   ],
+   "engine": null
+  }
+ },
+ "quality": {
+  "kind": "text"
+ },
+ "vendor_id": "V07",
+ "po_id": "PO-80013",
+ "po_source": "invoice",
+ "internal_ref": null,
+ "payable": 45920.64,
+ "children": null,
+ "audit": [
+  {
+   "event": "intake",
+   "data": "{\"filename\": \"t3-007-happy-discount.pdf\", \"sha256\": \"bb10efd5192f6a689b07bc2bda6bddda9bae401076615ca93553d894d14bb527\", \"sender\": \"accounts@gangaelectricalsllp.com\", \"bytes\": 2865}"
+  },
+  {
+   "event": "decision",
+   "data": "{\"decision\": \"APPROVED\", \"reason\": \"All checks passed: duplicates (D1), bank (D2), 3-way match (D3) and data quality (D4).\", \"failed\": []}"
+  },
+  {
+   "event": "resolved",
+   "data": "{\"decision\": \"APPROVED\", \"payments\": [\"PAY-00001\"], \"notifications\": [], \"tasks\": []}"
+  }
+ ],
+ "notifications": [],
+ "tasks": [],
+ "wall_s": 13.8
+}

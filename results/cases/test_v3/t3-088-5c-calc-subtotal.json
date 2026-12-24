@@ -1,0 +1,412 @@
+{
+ "case_id": "t3-088-5c-calc-subtotal",
+ "split": "test_v3",
+ "gt": {
+  "case_id": "t3-088-5c-calc-subtotal",
+  "split": "t3",
+  "scenario": "5c-calc-subtotal",
+  "template": "minimal",
+  "template_seen": true,
+  "format": "born_digital",
+  "file": "t3-088-5c-calc-subtotal.pdf",
+  "file_type": "pdf",
+  "currency": "INR",
+  "vendor_id": "V11",
+  "sender_email": "accounts@shivaliksafetyltd.com",
+  "defences": [
+   "D3"
+  ],
+  "defects": [
+   "5c"
+  ],
+  "hard_negative": false,
+  "expected": {
+   "decision": "HOLD",
+   "doc_type": "invoice",
+   "rule_ids": [
+    "D3.7"
+   ],
+   "autofills": [],
+   "corrections": [],
+   "vendor_request": [
+    "corrected_invoice"
+   ],
+   "children": [],
+   "payable": null
+  },
+  "fields": {
+   "document_type": "invoice",
+   "vendor_name": "Shivalik Safety Ltd",
+   "vendor_tax_id": "23SPRCD9940X1ZZ",
+   "invoice_number": "1629",
+   "invoice_date": "2026-12-18",
+   "due_date": null,
+   "payment_terms": "2/10 Net 30",
+   "po_number": "PO-80174",
+   "currency": "INR",
+   "billing_period": null,
+   "line_items": [
+    {
+     "item_code": "SSL-SHS3",
+     "description": "Safety shoes S3 steel toe",
+     "quantity": 25.0,
+     "unit_price": 1120,
+     "amount": 28000.0
+    },
+    {
+     "item_code": "SSL-EARP",
+     "description": "Ear plugs corded (box of 100)",
+     "quantity": 20.0,
+     "unit_price": 1379,
+     "amount": 27580.0
+    },
+    {
+     "item_code": "SSL-GLV5",
+     "description": "Cut-resistant gloves level 5 (pair)",
+     "quantity": 120.0,
+     "unit_price": 315,
+     "amount": 37800.0
+    }
+   ],
+   "extra_charges": [],
+   "subtotal": 94380.0,
+   "tax_rate": 5.0,
+   "tax_amount": 4669.0,
+   "total": 99049.0,
+   "amount_in_words": null,
+   "prices_include_tax": false,
+   "bank": {
+    "account_holder": "Shivalik Safety Ltd",
+    "account_number": "66076251325984",
+    "ifsc": "CNRB0608251",
+    "swift": "CNRBINBB",
+    "bank_name": "Canara Bank"
+   }
+  },
+  "truth": {
+   "subtotal": 93380.0,
+   "tax_amount": 4669.0,
+   "total": 98049.0,
+   "vendor_id": "V11",
+   "po_id": "PO-80174",
+   "invoice_number": "1629"
+  },
+  "preconditions": [],
+  "damage": {},
+  "note": "",
+  "extra": {
+   "arithmetic_error": "genuine"
+  },
+  "original": null
+ },
+ "ok": true,
+ "decision": "HOLD",
+ "reason": "Needs human review: D3.7 Vendor arithmetic error (confirmed on re-read): sum(lines) + charges - discount = subtotal: printed 94,380.00, should be 93,380.00; tax row 1: base x 5% = tax: printed 4,669.00, should be 4,719.00. Corrected invoice requested.; D3.8 Computed amount to pay 98,049.00 differs from the invoice total 99,049.00 by -1,000.00; an approval must pay what the invoice states.",
+ "kind": "HUMAN_REVIEW",
+ "rules": [
+  {
+   "rule_id": "D2.6",
+   "defence": "D2",
+   "name": "Behaviour",
+   "passed": false,
+   "severity": "signal",
+   "message": "amount z-score 17.7 vs vendor history.",
+   "evidence": {
+    "z_score": 17.69,
+    "history": 7,
+    "signals": [
+     "amount z-score 17.7 vs vendor history"
+    ],
+    "verified_change": false
+   },
+   "weight": 0.15,
+   "na": false
+  },
+  {
+   "rule_id": "D3.7",
+   "defence": "D3",
+   "name": "Arithmetic + currency",
+   "passed": false,
+   "severity": "hold",
+   "message": "Vendor arithmetic error (confirmed on re-read): sum(lines) + charges - discount = subtotal: printed 94,380.00, should be 93,380.00; tax row 1: base x 5% = tax: printed 4,669.00, should be 4,719.00. Corrected invoice requested.",
+   "evidence": {
+    "checks": [
+     {
+      "check": "sum(lines) + charges - discount = subtotal",
+      "ok": false,
+      "expected": 93380.0,
+      "got": 94380.0,
+      "fields": [
+       "subtotal",
+       "line_items"
+      ]
+     },
+     {
+      "check": "tax row 1: base x 5% = tax",
+      "ok": false,
+      "expected": 4719.0,
+      "got": 4669.0,
+      "fields": [
+       "tax_breakdown",
+       "tax_amount"
+      ]
+     }
+    ]
+   },
+   "weight": 0.0,
+   "na": false
+  },
+  {
+   "rule_id": "D3.8",
+   "defence": "D3",
+   "name": "Pay = invoice total",
+   "passed": false,
+   "severity": "hold",
+   "message": "Computed amount to pay 98,049.00 differs from the invoice total 99,049.00 by -1,000.00; an approval must pay what the invoice states.",
+   "evidence": {
+    "payable": 98049.0,
+    "total": 99049.0,
+    "gap": -1000.0
+   },
+   "weight": 0.0,
+   "na": false
+  }
+ ],
+ "ext": {
+  "document_type": "invoice",
+  "vendor_name": "SHIVALIK SAFETY LTD",
+  "vendor_tax_id": "23SPRCD9940X1ZZ",
+  "vendor_address": "113, Udyog Vihar Phase IV, Indore 465071, Madhya Pradesh",
+  "invoice_number": "1629",
+  "invoice_date": "2026-12-18",
+  "due_date": "2027-01-17",
+  "payment_terms": "2/10 Net 30",
+  "po_number": "PO-80174",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "SSL-SHS3",
+    "description": "Safety shoes S3 steel toe",
+    "quantity": 25.0,
+    "unit_price": 1120.0,
+    "amount": 28000.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "SSL-EARP",
+    "description": "Ear plugs corded (box of 100)",
+    "quantity": 20.0,
+    "unit_price": 1379.0,
+    "amount": 27580.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "SSL-GLV5",
+    "description": "Cut-resistant gloves level 5 (pair)",
+    "quantity": 120.0,
+    "unit_price": 315.0,
+    "amount": 37800.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 94380.0,
+  "tax_rate": null,
+  "tax_amount": 4669.0,
+  "tax_breakdown": [
+   {
+    "rate": 5.0,
+    "taxable": 94380.0,
+    "tax": 4669.0
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 99049.0,
+  "amount_in_words": null,
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Shivalik Safety Ltd",
+   "account_number": "66076251325984",
+   "ifsc": "CNRB0608251",
+   "swift": "CNRBINBB",
+   "bank_name": "Canara Bank"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "ext_read": {
+  "document_type": "invoice",
+  "vendor_name": "SHIVALIK SAFETY LTD",
+  "vendor_tax_id": "23SPRCD9940X1ZZ",
+  "vendor_address": "113, Udyog Vihar Phase IV, Indore 465071, Madhya Pradesh",
+  "invoice_number": "1629",
+  "invoice_date": "2026-12-18",
+  "due_date": null,
+  "payment_terms": "2/10 Net 30",
+  "po_number": "PO-80174",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "SSL-SHS3",
+    "description": "Safety shoes S3 steel toe",
+    "quantity": 25.0,
+    "unit_price": 1120.0,
+    "amount": 28000.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "SSL-EARP",
+    "description": "Ear plugs corded (box of 100)",
+    "quantity": 20.0,
+    "unit_price": 1379.0,
+    "amount": 27580.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "SSL-GLV5",
+    "description": "Cut-resistant gloves level 5 (pair)",
+    "quantity": 120.0,
+    "unit_price": 315.0,
+    "amount": 37800.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 94380.0,
+  "tax_rate": null,
+  "tax_amount": 4669.0,
+  "tax_breakdown": [
+   {
+    "rate": 5.0,
+    "taxable": 94380.0,
+    "tax": 4669.0
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 99049.0,
+  "amount_in_words": null,
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Shivalik Safety Ltd",
+   "account_number": "66076251325984",
+   "ifsc": "CNRB0608251",
+   "swift": "CNRBINBB",
+   "bank_name": "Canara Bank"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "fills": [
+  {
+   "field": "due_date",
+   "value": "2027-01-17",
+   "source": "terms",
+   "how": "invoice date + '2/10 Net 30'"
+  }
+ ],
+ "corrections": [],
+ "missing": [],
+ "timings": {
+  "intake": 1.0,
+  "read": 19.7,
+  "extract": 6070.5,
+  "verify": 15718.5,
+  "match": 10.1,
+  "D0": 1.4,
+  "D1": 7.6,
+  "D2": 2.7,
+  "D3": 1.2,
+  "D4": 1.3,
+  "decide": 1.0,
+  "resolve": 5.4,
+  "total": 21903.0,
+  "complete": 21903.0
+ },
+ "cost_usd": 0.0007843,
+ "cached": false,
+ "readers": {
+  "text": {
+   "ok": true,
+   "model": "gemini:gemini-3.1-flash-lite",
+   "ms": 2530,
+   "cached": false,
+   "error": null,
+   "tried": [
+    {
+     "model": "groq:openai/gpt-oss-120b",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: groq:openai/gpt-oss-120b rate-limited until 02:24"
+    },
+    {
+     "model": "gemini:gemini-3.5-flash-lite",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: gemini:gemini-3.5-flash-lite rate-limited until 04:42"
+    },
+    {
+     "model": "gemini:gemini-3.1-flash-lite",
+     "ok": true,
+     "ms": 2530,
+     "cached": false,
+     "error": null
+    }
+   ],
+   "engine": null
+  }
+ },
+ "quality": {
+  "kind": "text"
+ },
+ "vendor_id": "V11",
+ "po_id": "PO-80174",
+ "po_source": "invoice",
+ "internal_ref": null,
+ "payable": 98049.0,
+ "children": null,
+ "audit": [
+  {
+   "event": "intake",
+   "data": "{\"filename\": \"t3-088-5c-calc-subtotal.pdf\", \"sha256\": \"cd3ebb2ae7699d81796c5c619c66c22fea7a8d8350a0c58fe2068bf6457452cd\", \"sender\": \"accounts@shivaliksafetyltd.com\", \"bytes\": 2904}"
+  },
+  {
+   "event": "decision",
+   "data": "{\"decision\": \"HOLD\", \"reason\": \"Needs human review: D3.7 Vendor arithmetic error (confirmed on re-read): sum(lines) + charges - discount = subtotal: printed 94,380.00, should be 93,380.00; tax row 1: base x 5% = tax: printed 4,669.00, should be 4,719.00. Corrected invoice requested.; D3.8 Computed amount to pay 98,049.00 differs from the invoice total 99,049.00 by -1,000.00; an approval must pay what the invoice states.\", \"failed\": [\"D2.6\", \"D3.7\", \"D3.8\"]}"
+  },
+  {
+   "event": "resolved",
+   "data": "{\"decision\": \"HOLD\", \"payments\": [], \"notifications\": [], \"tasks\": [\"T-00001\"]}"
+  }
+ ],
+ "notifications": [],
+ "tasks": [
+  {
+   "type": "scan_review",
+   "title": "Review 1629: Needs human review: D3.7 Vendor arithmetic error (confirmed on re-read): sum(lines) + charges - discount = subtotal: printed 94,380.00, should be 93,380.00, tax",
+   "assignee_role": "ap"
+  }
+ ],
+ "wall_s": 21.91
+}

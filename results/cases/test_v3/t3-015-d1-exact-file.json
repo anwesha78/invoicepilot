@@ -1,0 +1,483 @@
+{
+ "case_id": "t3-015-d1-exact-file",
+ "split": "test_v3",
+ "gt": {
+  "case_id": "t3-015-d1-exact-file",
+  "split": "t3",
+  "scenario": "d1-exact-file",
+  "template": "eu_vat",
+  "template_seen": true,
+  "format": "born_digital",
+  "file": "t3-015-d1-exact-file.pdf",
+  "file_type": "pdf",
+  "currency": "EUR",
+  "vendor_id": "VX5",
+  "sender_email": "accounts@zeewoldeelectronicsbv.nl",
+  "defences": [
+   "D1"
+  ],
+  "defects": [],
+  "hard_negative": false,
+  "expected": {
+   "decision": "REJECTED",
+   "doc_type": "invoice",
+   "rule_ids": [
+    "D1.1"
+   ],
+   "autofills": [],
+   "corrections": [],
+   "vendor_request": [],
+   "children": [],
+   "payable": null
+  },
+  "fields": {
+   "document_type": "invoice",
+   "vendor_name": "Zeewolde Electronics B.V.",
+   "vendor_tax_id": "NL729429734B01",
+   "invoice_number": "INV-01268",
+   "invoice_date": "2026-11-21",
+   "due_date": null,
+   "payment_terms": "Net 45",
+   "po_number": "PO-80034",
+   "currency": "EUR",
+   "billing_period": null,
+   "line_items": [
+    {
+     "item_code": "ZE-SNT3",
+     "description": "Temperature sensor T3 (PT100)",
+     "quantity": 10.0,
+     "unit_price": 66.16,
+     "amount": 661.6
+    },
+    {
+     "item_code": "ZE-PCB7A",
+     "description": "Controller PCB assembly rev 7A",
+     "quantity": 4.0,
+     "unit_price": 236.76,
+     "amount": 947.04
+    },
+    {
+     "item_code": "ZE-HAR12",
+     "description": "Wiring harness 12-pin 1.5 m",
+     "quantity": 25.0,
+     "unit_price": 31.6,
+     "amount": 790.0
+    }
+   ],
+   "extra_charges": [],
+   "subtotal": 2398.64,
+   "tax_rate": 0.0,
+   "tax_amount": 0.0,
+   "total": 2398.64,
+   "amount_in_words": null,
+   "prices_include_tax": false,
+   "bank": {
+    "account_holder": "Zeewolde Electronics B.V.",
+    "account_number": "NL7820676783471750",
+    "ifsc": null,
+    "swift": "INGBNL2AXXX",
+    "bank_name": "ING Bank N.V."
+   }
+  },
+  "truth": {
+   "subtotal": 2398.64,
+   "tax_amount": 0.0,
+   "total": 2398.64,
+   "vendor_id": "VX5",
+   "po_id": "PO-80034",
+   "invoice_number": "INV-01268"
+  },
+  "preconditions": [],
+  "damage": {},
+  "note": "",
+  "extra": {},
+  "original": {
+   "invoice_no": "INV-01268",
+   "payment_ref": "SWIFT202621104699",
+   "paid_date": "2026-12-12",
+   "amount": 2398.64,
+   "vendor_id": "VX5"
+  }
+ },
+ "ok": true,
+ "decision": "REJECTED",
+ "reason": "Duplicate of INV-01268 paid on 2026-12-12 (ref SWIFT202621104699); duplicate score 1.00. D1.1 Identical file already received (INV-01268).; D1.2 Page looks like a re-scan of INV-01268 (pHash distance 0/64, same amount).; D1.3 Invoice no. 'INV-01268' normalises to '1268', same as INV-01268 from this vendor.",
+ "kind": "DUPLICATE",
+ "rules": [
+  {
+   "rule_id": "D1.1",
+   "defence": "D1",
+   "name": "File SHA-256",
+   "passed": false,
+   "severity": "reject",
+   "message": "Identical file already received (INV-01268).",
+   "evidence": {
+    "sha256": "c2b0255f2ba53838",
+    "original": "INV-01268"
+   },
+   "weight": 1.0,
+   "na": false
+  },
+  {
+   "rule_id": "D1.2",
+   "defence": "D1",
+   "name": "Perceptual page hash",
+   "passed": false,
+   "severity": "reject",
+   "message": "Page looks like a re-scan of INV-01268 (pHash distance 0/64, same amount).",
+   "evidence": {
+    "distance": 0,
+    "original": "INV-01268"
+   },
+   "weight": 0.95,
+   "na": false
+  },
+  {
+   "rule_id": "D1.3",
+   "defence": "D1",
+   "name": "Normalised invoice no.",
+   "passed": false,
+   "severity": "reject",
+   "message": "Invoice no. 'INV-01268' normalises to '1268', same as INV-01268 from this vendor.",
+   "evidence": {
+    "normalised": "1268",
+    "original": "INV-01268"
+   },
+   "weight": 1.0,
+   "na": false
+  },
+  {
+   "rule_id": "D1.4",
+   "defence": "D1",
+   "name": "Content fingerprint",
+   "passed": false,
+   "severity": "reject",
+   "message": "Same vendor, PO, line items and total as INV-01268 (renumbered duplicate).",
+   "evidence": {
+    "fingerprint": "1cd63cc63fce",
+    "original": "INV-01268"
+   },
+   "weight": 0.95,
+   "na": false
+  },
+  {
+   "rule_id": "D3.2",
+   "defence": "D3",
+   "name": "Qty billed <= received",
+   "passed": false,
+   "severity": "hold",
+   "message": "Line 1 (ZE-SNT3): billed 10 but only 0 received and not yet billed (GRN 10, billed before 10).",
+   "evidence": {
+    "issues": [
+     {
+      "line": 1,
+      "item": "ZE-SNT3",
+      "billed": 10.0,
+      "received_unbilled": 0.0,
+      "received": 10.0,
+      "billed_before": 10.0
+     },
+     {
+      "line": 2,
+      "item": "ZE-PCB7A",
+      "billed": 4.0,
+      "received_unbilled": 0.0,
+      "received": 4.0,
+      "billed_before": 4.0
+     },
+     {
+      "line": 3,
+      "item": "ZE-HAR12",
+      "billed": 25.0,
+      "received_unbilled": 0.0,
+      "received": 25.0,
+      "billed_before": 25.0
+     }
+    ]
+   },
+   "weight": 0.0,
+   "na": false
+  },
+  {
+   "rule_id": "D3.4",
+   "defence": "D3",
+   "name": "Cumulative <= PO",
+   "passed": false,
+   "severity": "hold",
+   "message": "Line 1 (ZE-SNT3): 10 already billed of PO qty 10; billing 10 more exceeds the PO.",
+   "evidence": {
+    "issues": [
+     {
+      "line": 1,
+      "item": "ZE-SNT3",
+      "billed": 10.0,
+      "po_qty": 10.0,
+      "billed_before": 10.0
+     },
+     {
+      "line": 2,
+      "item": "ZE-PCB7A",
+      "billed": 4.0,
+      "po_qty": 4.0,
+      "billed_before": 4.0
+     },
+     {
+      "line": 3,
+      "item": "ZE-HAR12",
+      "billed": 25.0,
+      "po_qty": 25.0,
+      "billed_before": 25.0
+     }
+    ]
+   },
+   "weight": 0.0,
+   "na": false
+  }
+ ],
+ "ext": {
+  "document_type": "invoice",
+  "vendor_name": "Zeewolde Electronics B.V.",
+  "vendor_tax_id": "NL729429734B01",
+  "vendor_address": "23 Mill Lane, Eindhoven",
+  "invoice_number": "INV-01268",
+  "invoice_date": "2026-11-21",
+  "due_date": "2027-01-05",
+  "payment_terms": "Net 45",
+  "po_number": "PO-80034",
+  "currency": "EUR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "ZE-SNT3",
+    "description": "Temperature sensor T3 (PT100)",
+    "quantity": 10.0,
+    "unit_price": 66.16,
+    "amount": 661.6,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "ZE-PCB7A",
+    "description": "Controller PCB assembly rev 7A",
+    "quantity": 4.0,
+    "unit_price": 236.76,
+    "amount": 947.04,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "ZE-HAR12",
+    "description": "Wiring harness 12-pin 1.5 m",
+    "quantity": 25.0,
+    "unit_price": 31.6,
+    "amount": 790.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 2398.64,
+  "tax_rate": 0.0,
+  "tax_amount": 0.0,
+  "tax_breakdown": [
+   {
+    "rate": 0.0,
+    "taxable": 2398.64,
+    "tax": 0.0
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 2398.64,
+  "amount_in_words": null,
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Zeewolde Electronics B.V.",
+   "account_number": "NL7820676783471750",
+   "ifsc": null,
+   "swift": "INGBNL2AXXX",
+   "bank_name": "ING Bank N.V."
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "ext_read": {
+  "document_type": "invoice",
+  "vendor_name": "Zeewolde Electronics B.V.",
+  "vendor_tax_id": "NL729429734B01",
+  "vendor_address": "23 Mill Lane, Eindhoven",
+  "invoice_number": "INV-01268",
+  "invoice_date": "2026-11-21",
+  "due_date": null,
+  "payment_terms": "Net 45",
+  "po_number": "PO-80034",
+  "currency": "EUR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "ZE-SNT3",
+    "description": "Temperature sensor T3 (PT100)",
+    "quantity": 10.0,
+    "unit_price": 66.16,
+    "amount": 661.6,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "ZE-PCB7A",
+    "description": "Controller PCB assembly rev 7A",
+    "quantity": 4.0,
+    "unit_price": 236.76,
+    "amount": 947.04,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "ZE-HAR12",
+    "description": "Wiring harness 12-pin 1.5 m",
+    "quantity": 25.0,
+    "unit_price": 31.6,
+    "amount": 790.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 2398.64,
+  "tax_rate": 0.0,
+  "tax_amount": 0.0,
+  "tax_breakdown": [
+   {
+    "rate": 0.0,
+    "taxable": 2398.64,
+    "tax": 0.0
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 2398.64,
+  "amount_in_words": null,
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Zeewolde Electronics B.V.",
+   "account_number": "NL7820676783471750",
+   "ifsc": null,
+   "swift": "INGBNL2AXXX",
+   "bank_name": "ING Bank N.V."
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "fills": [
+  {
+   "field": "due_date",
+   "value": "2027-01-05",
+   "source": "terms",
+   "how": "invoice date + 'Net 45'"
+  }
+ ],
+ "corrections": [],
+ "missing": [],
+ "timings": {
+  "intake": 0.9,
+  "read": 17.0,
+  "extract": 17611.4,
+  "verify": 32.7,
+  "match": 10.4,
+  "D0": 1.2,
+  "D1": 8.5,
+  "D2": 2.3,
+  "D3": 1.1,
+  "D4": 0.9,
+  "decide": 1.0,
+  "resolve": 10.8,
+  "total": 17757.6,
+  "complete": 17757.6
+ },
+ "cost_usd": 0.00038280000000000003,
+ "cached": false,
+ "readers": {
+  "text": {
+   "ok": true,
+   "model": "gemini:gemini-3.1-flash-lite",
+   "ms": 1933,
+   "cached": false,
+   "error": null,
+   "tried": [
+    {
+     "model": "groq:openai/gpt-oss-120b",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: groq:openai/gpt-oss-120b rate-limited until 02:24"
+    },
+    {
+     "model": "gemini:gemini-3.5-flash-lite",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: gemini:gemini-3.5-flash-lite rate-limited until 04:42"
+    },
+    {
+     "model": "gemini:gemini-3.1-flash-lite",
+     "ok": true,
+     "ms": 1933,
+     "cached": false,
+     "error": null
+    }
+   ],
+   "engine": null
+  }
+ },
+ "quality": {
+  "kind": "text"
+ },
+ "vendor_id": "VX5",
+ "po_id": "PO-80034",
+ "po_source": "invoice",
+ "internal_ref": null,
+ "payable": 0.0,
+ "children": null,
+ "audit": [
+  {
+   "event": "intake",
+   "data": "{\"filename\": \"t3-015-d1-exact-file.pdf\", \"sha256\": \"c2b0255f2ba53838ce33fbc0a1b52be099931cc1ccec7e8f83f7f35ae2c20c74\", \"sender\": \"accounts@zeewoldeelectronicsbv.nl\", \"bytes\": 3165}"
+  },
+  {
+   "event": "decision",
+   "data": "{\"decision\": \"REJECTED\", \"reason\": \"Duplicate of INV-01268 paid on 2026-12-12 (ref SWIFT202621104699); duplicate score 1.00. D1.1 Identical file already received (INV-01268).; D1.2 Page looks like a re-scan of INV-01268 (pHash distance 0/64, same amount).; D1.3 Invoice no. 'INV-01268' normalises to '1268', same as INV-01268 from this vendor.\", \"failed\": [\"D1.1\", \"D1.2\", \"D1.3\", \"D1.4\", \"D3.2\", \"D3.4\"]}"
+  },
+  {
+   "event": "resolved",
+   "data": "{\"decision\": \"REJECTED\", \"payments\": [], \"notifications\": [\"N-00001\", \"N-00002\"], \"tasks\": []}"
+  }
+ ],
+ "notifications": [
+  {
+   "kind": "duplicate_vendor_reply",
+   "to_role": "vendor",
+   "to_email": "meowyadav2+vendor.vx5@gmail.com",
+   "subject": "Invoice INV-01268: already paid / already received",
+   "status": "logged"
+  },
+  {
+   "kind": "duplicate_ap_sidebyside",
+   "to_role": "ap",
+   "to_email": "meowyadav2+ap@gmail.com",
+   "subject": "[Duplicate blocked] INV-01268 vs INV-01268",
+   "status": "logged"
+  }
+ ],
+ "tasks": [],
+ "wall_s": 17.76
+}

@@ -1,0 +1,350 @@
+{
+ "case_id": "t3-122-5b-stain-line_description",
+ "split": "test_v3",
+ "gt": {
+  "case_id": "t3-122-5b-stain-line_description",
+  "split": "t3",
+  "scenario": "5b-stain-line_description",
+  "template": "utility",
+  "template_seen": true,
+  "format": "scan300",
+  "file": "t3-122-5b-stain-line_description.pdf",
+  "file_type": "pdf",
+  "currency": "USD",
+  "vendor_id": "VX6",
+  "sender_email": "accounts@stoneharboranalyticsin.com",
+  "defences": [
+   "D4"
+  ],
+  "defects": [
+   "5b"
+  ],
+  "hard_negative": false,
+  "expected": {
+   "decision": "APPROVED",
+   "doc_type": "invoice",
+   "rule_ids": [],
+   "autofills": [],
+   "corrections": [],
+   "vendor_request": [],
+   "children": [],
+   "payable": null
+  },
+  "fields": {
+   "document_type": "invoice",
+   "vendor_name": "Stone Harbor Analytics Inc.",
+   "vendor_tax_id": "70-9276316",
+   "invoice_number": "INV-01311",
+   "invoice_date": "2026-12-17",
+   "due_date": null,
+   "payment_terms": "Net 30",
+   "po_number": "PO-80243",
+   "currency": "USD",
+   "billing_period": "Nov 2026",
+   "line_items": [
+    {
+     "item_code": "SH-CONH",
+     "description": "Data consulting (per hour)",
+     "quantity": 10.0,
+     "unit_price": 178.97,
+     "amount": 1789.7
+    },
+    {
+     "item_code": "SH-DSHM",
+     "description": "Analytics dashboard subscription - monthly",
+     "quantity": 2.0,
+     "unit_price": 4197.94,
+     "amount": 8395.88
+    }
+   ],
+   "extra_charges": [],
+   "subtotal": 10185.58,
+   "tax_rate": 8.25,
+   "tax_amount": 840.31,
+   "total": 11025.89,
+   "amount_in_words": null,
+   "prices_include_tax": false,
+   "bank": {
+    "account_holder": "Stone Harbor Analytics Inc.",
+    "account_number": "882393652861",
+    "ifsc": null,
+    "swift": "CHASUS33XXX",
+    "bank_name": "JPMorgan Chase Bank"
+   }
+  },
+  "truth": {
+   "subtotal": 10185.58,
+   "tax_amount": 840.31,
+   "total": 11025.89,
+   "vendor_id": "VX6",
+   "po_id": "PO-80243",
+   "invoice_number": "INV-01311"
+  },
+  "preconditions": [],
+  "damage": {
+   "kind": "stain",
+   "field": "line_description",
+   "box_px": [
+    162,
+    1095,
+    571,
+    1143
+   ]
+  },
+  "note": "",
+  "extra": {},
+  "original": null
+ },
+ "ok": true,
+ "decision": "APPROVED",
+ "reason": "All checks passed: duplicates (D1), bank (D2), 3-way match (D3) and data quality (D4). Work completed automatically: D4.1, D4.6.",
+ "kind": "STRAIGHT_THROUGH",
+ "rules": [],
+ "ext": {
+  "document_type": "invoice",
+  "vendor_name": "Stone Harbor Analytics Inc.",
+  "vendor_tax_id": "70-9276316",
+  "vendor_address": "87 Commerce Drive, San Antonio, TX",
+  "invoice_number": "INV-01311",
+  "invoice_date": "2026-12-17",
+  "due_date": "2027-01-16",
+  "payment_terms": "Net30",
+  "po_number": "PO-80243",
+  "currency": "USD",
+  "billing_period": "Nov 2026",
+  "line_items": [
+   {
+    "item_code": "SH-CONH",
+    "description": "Data.consulting (perhour)",
+    "quantity": 10.0,
+    "unit_price": 178.97,
+    "amount": 1789.7,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "SH-DSHM",
+    "description": "Analytics dashboar subscription monthly",
+    "quantity": 2.0,
+    "unit_price": 4197.94,
+    "amount": 8395.88,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 10185.58,
+  "tax_rate": 8.25,
+  "tax_amount": 840.31,
+  "tax_breakdown": [
+   {
+    "rate": 8.25,
+    "taxable": 10185.58,
+    "tax": 840.31
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 11025.89,
+  "amount_in_words": null,
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Stone Harbor Analytics Inc.",
+   "account_number": "882393652861",
+   "ifsc": null,
+   "swift": "CHASUS33XXX",
+   "bank_name": "JPMorgan Chase Bank"
+  },
+  "confidence": {
+   "vendor_name": 0.99,
+   "invoice_number": 0.99,
+   "invoice_date": 0.99,
+   "po_number": 0.99,
+   "line_items": 0.98,
+   "total": 0.99,
+   "bank": 0.99
+  }
+ },
+ "ext_read": {
+  "document_type": "invoice",
+  "vendor_name": "Stone Harbor Analytics Inc.",
+  "vendor_tax_id": "70-9276316",
+  "vendor_address": "87 Commerce Drive, San Antonio, TX",
+  "invoice_number": "INV-01311",
+  "invoice_date": "2026-12-17",
+  "due_date": null,
+  "payment_terms": "Net30",
+  "po_number": "PO-80243",
+  "currency": "USD",
+  "billing_period": "Nov 2026",
+  "line_items": [
+   {
+    "item_code": "SH-CONH",
+    "description": "Data.consulting (perhour)",
+    "quantity": 10.0,
+    "unit_price": 178.97,
+    "amount": 1789.7,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "SH-DSHM",
+    "description": "Analytics dashboar subscription monthly",
+    "quantity": 2.0,
+    "unit_price": 4197.94,
+    "amount": 8395.88,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 10185.58,
+  "tax_rate": 8.25,
+  "tax_amount": 840.31,
+  "tax_breakdown": [
+   {
+    "rate": 8.25,
+    "taxable": 10185.58,
+    "tax": 840.31
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 11025.89,
+  "amount_in_words": null,
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Stone Harbor Analytics Inc.",
+   "account_number": "882393652861",
+   "ifsc": null,
+   "swift": "CHASUS33XXX",
+   "bank_name": "JPMorgan Chase Bank"
+  },
+  "confidence": {
+   "vendor_name": 0.99,
+   "invoice_number": 0.99,
+   "invoice_date": 0.99,
+   "po_number": 0.99,
+   "line_items": 0.98,
+   "total": 0.99,
+   "bank": 0.99
+  }
+ },
+ "fills": [
+  {
+   "field": "due_date",
+   "value": "2027-01-16",
+   "source": "terms",
+   "how": "invoice date + 'Net30'"
+  }
+ ],
+ "corrections": [],
+ "missing": [],
+ "timings": {
+  "intake": 1.5,
+  "read": 245.5,
+  "extract": 4073.3,
+  "verify": 24.4,
+  "match": 11.3,
+  "D0": 2.8,
+  "D1": 25.5,
+  "D2": 6.0,
+  "D3": 1.8,
+  "D4": 2.0,
+  "decide": 1.5,
+  "resolve": 31.8,
+  "total": 4556.3,
+  "complete": 4556.3
+ },
+ "cost_usd": 0.0031417599999999995,
+ "cached": false,
+ "readers": {
+  "ocr": {
+   "ok": true,
+   "model": "groq:openai/gpt-oss-120b",
+   "ms": 1468,
+   "cached": true,
+   "error": null,
+   "tried": [
+    {
+     "model": "groq:openai/gpt-oss-120b",
+     "ok": true,
+     "ms": 1468,
+     "cached": true,
+     "error": null
+    }
+   ],
+   "engine": "doctr"
+  },
+  "vision": {
+   "ok": true,
+   "model": "groq:qwen/qwen3.8-27b",
+   "ms": 3347,
+   "cached": false,
+   "error": null,
+   "tried": [
+    {
+     "model": "gemini:gemini-3.5-flash",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: gemini:gemini-3.5-flash rate-limited until 08:51"
+    },
+    {
+     "model": "gemini:gemini-3.5-flash-lite",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: gemini:gemini-3.5-flash-lite rate-limited until 07:48"
+    },
+    {
+     "model": "gemini:gemini-3.1-flash-lite",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: gemini:gemini-3.1-flash-lite rate-limited until 08:09"
+    },
+    {
+     "model": "groq:qwen/qwen3.8-27b",
+     "ok": true,
+     "ms": 3347,
+     "cached": false,
+     "error": null
+    }
+   ],
+   "engine": null
+  }
+ },
+ "quality": {
+  "kind": "scan",
+  "rotation": 0,
+  "skew": 0.5,
+  "perspective": false,
+  "blur": 847.7,
+  "usable": true,
+  "pages": 1,
+  "ocr_engine": "doctr",
+  "ocr_conf": 0.988
+ },
+ "vendor_id": "VX6",
+ "po_id": "PO-80243",
+ "po_source": "invoice",
+ "internal_ref": null,
+ "payable": 11025.89,
+ "children": null,
+ "audit": [
+  {
+   "event": "intake",
+   "data": "{\"filename\": \"t3-122-5b-stain-line_description.pdf\", \"sha256\": \"293b6e7ba3bda82ca5c02dbab38f1bbce27aefe2cf7f04ff3802e83e4493798a\", \"sender\": \"accounts@stoneharboranalyticsin.com\", \"bytes\": 645409}"
+  },
+  {
+   "event": "decision",
+   "data": "{\"decision\": \"APPROVED\", \"reason\": \"All checks passed: duplicates (D1), bank (D2), 3-way match (D3) and data quality (D4). Work completed automatically: D4.1, D4.6.\", \"failed\": []}"
+  },
+  {
+   "event": "resolved",
+   "data": "{\"decision\": \"APPROVED\", \"payments\": [\"PAY-00001\"], \"notifications\": [], \"tasks\": []}"
+  }
+ ],
+ "notifications": [],
+ "tasks": [],
+ "wall_s": 4.56
+}

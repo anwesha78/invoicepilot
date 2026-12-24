@@ -1,0 +1,313 @@
+{
+ "case_id": "t3-072-combo-credit-note",
+ "split": "test_v3",
+ "gt": {
+  "case_id": "t3-072-combo-credit-note",
+  "split": "t3",
+  "scenario": "combo-credit-note",
+  "template": "credit_note",
+  "template_seen": true,
+  "format": "born_digital",
+  "file": "t3-072-combo-credit-note.pdf",
+  "file_type": "pdf",
+  "currency": "INR",
+  "vendor_id": "V03",
+  "sender_email": "accounts@sharavatipackagingindu.co.in",
+  "defences": [
+   "D3"
+  ],
+  "defects": [],
+  "hard_negative": false,
+  "expected": {
+   "decision": "APPROVED",
+   "doc_type": "credit_note",
+   "rule_ids": [],
+   "autofills": [],
+   "corrections": [],
+   "vendor_request": [],
+   "children": [],
+   "payable": null
+  },
+  "fields": {
+   "document_type": "credit_note",
+   "vendor_name": "Sharavati Packaging Industries",
+   "vendor_tax_id": "29SRACM9287U1ZP",
+   "invoice_number": "CN-673",
+   "invoice_date": "2026-12-20",
+   "due_date": null,
+   "payment_terms": "Net 30",
+   "po_number": "PO-80144",
+   "currency": "INR",
+   "billing_period": null,
+   "line_items": [
+    {
+     "item_code": "SPI-BW01",
+     "description": "Return: Bubble wrap roll 1 m x 100 m",
+     "quantity": 2.0,
+     "unit_price": 1931,
+     "amount": 3862.0
+    }
+   ],
+   "extra_charges": [],
+   "subtotal": 3862.0,
+   "tax_rate": 5.0,
+   "tax_amount": 193.1,
+   "total": 4055.1,
+   "amount_in_words": "Rupees Four Thousand Fifty-Five and Ten Paise Only",
+   "prices_include_tax": false,
+   "bank": {
+    "account_holder": "Sharavati Packaging Industries",
+    "account_number": "52799275316098",
+    "ifsc": "SBIN0710811",
+    "swift": "SBININBB",
+    "bank_name": "State Bank of India"
+   }
+  },
+  "truth": {
+   "subtotal": 3862.0,
+   "tax_amount": 193.1,
+   "total": 4055.1,
+   "vendor_id": "V03",
+   "po_id": "PO-80144",
+   "invoice_number": "CN-673"
+  },
+  "preconditions": [],
+  "damage": {},
+  "note": "credit note against a paid invoice -> recorded as vendor credit, no payment",
+  "extra": {},
+  "original": {
+   "invoice_no": "SPI/26-27/1329",
+   "payment_ref": "UTR202641253810",
+   "paid_date": "2026-12-12",
+   "amount": 61898.55,
+   "vendor_id": "V03"
+  }
+ },
+ "ok": true,
+ "decision": "APPROVED",
+ "reason": "Credit note CN-673 against SPI/26-27/1329 verified; recorded as vendor credit INR 4,055.10 (no payment).",
+ "kind": "CREDIT_NOTE",
+ "rules": [],
+ "ext": {
+  "document_type": "credit_note",
+  "vendor_name": "SP Sharavati Packaging Industries",
+  "vendor_tax_id": "29SRACM9287U1ZP",
+  "vendor_address": "217, Mancheswar Industrial Estate, Bengaluru 379788, Karnataka",
+  "invoice_number": "CN-673",
+  "invoice_date": "2026-12-20",
+  "due_date": "2027-01-19",
+  "payment_terms": "Net 30",
+  "po_number": "PO-80144",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "SPI-BW01",
+    "description": "Return: Bubble wrap roll 1 m x 100 m",
+    "quantity": 2.0,
+    "unit_price": 1931.0,
+    "amount": 3862.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 3862.0,
+  "tax_rate": 5.0,
+  "tax_amount": 193.1,
+  "tax_breakdown": [
+   {
+    "rate": 2.5,
+    "taxable": 3862.0,
+    "tax": 96.55
+   },
+   {
+    "rate": 2.5,
+    "taxable": 3862.0,
+    "tax": 96.55
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 4055.1,
+  "amount_in_words": "Rupees Four Thousand Fifty-Five and Ten Paise Only",
+  "original_invoice_ref": "SPI/26-27/1329",
+  "irn": null,
+  "bank": {
+   "account_holder": "Sharavati Packaging Industries",
+   "account_number": "52799275316098",
+   "ifsc": "SBIN0710811",
+   "swift": "SBININBB",
+   "bank_name": "State Bank of India"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "ext_read": {
+  "document_type": "credit_note",
+  "vendor_name": "SP Sharavati Packaging Industries",
+  "vendor_tax_id": "29SRACM9287U1ZP",
+  "vendor_address": "217, Mancheswar Industrial Estate, Bengaluru 379788, Karnataka",
+  "invoice_number": "CN-673",
+  "invoice_date": "2026-12-20",
+  "due_date": null,
+  "payment_terms": "Net 30",
+  "po_number": "PO-80144",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "SPI-BW01",
+    "description": "Return: Bubble wrap roll 1 m x 100 m",
+    "quantity": 2.0,
+    "unit_price": 1931.0,
+    "amount": 3862.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 3862.0,
+  "tax_rate": 5.0,
+  "tax_amount": 193.1,
+  "tax_breakdown": [
+   {
+    "rate": 2.5,
+    "taxable": 3862.0,
+    "tax": 96.55
+   },
+   {
+    "rate": 2.5,
+    "taxable": 3862.0,
+    "tax": 96.55
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 4055.1,
+  "amount_in_words": "Rupees Four Thousand Fifty-Five and Ten Paise Only",
+  "original_invoice_ref": "SPI/26-27/1329",
+  "irn": null,
+  "bank": {
+   "account_holder": null,
+   "account_number": null,
+   "ifsc": null,
+   "swift": null,
+   "bank_name": null
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "fills": [
+  {
+   "field": "bank.account_number",
+   "value": "52799275316098",
+   "source": "vendor_master",
+   "how": "no bank details printed; verified master account"
+  },
+  {
+   "field": "due_date",
+   "value": "2027-01-19",
+   "source": "terms",
+   "how": "invoice date + 'Net 30'"
+  }
+ ],
+ "corrections": [],
+ "missing": [],
+ "timings": {
+  "intake": 0.9,
+  "read": 13.8,
+  "extract": 50047.3,
+  "verify": 26.7,
+  "match": 10.5,
+  "D0": 1.2,
+  "D1": 7.6,
+  "D2": 2.0,
+  "D3": 1.0,
+  "D4": 1.0,
+  "decide": 1.0,
+  "resolve": 6.3,
+  "total": 50170.8,
+  "complete": 50170.8
+ },
+ "cost_usd": 0.00043567499999999995,
+ "cached": false,
+ "readers": {
+  "text": {
+   "ok": true,
+   "model": "groq:openai/gpt-oss-20b",
+   "ms": 1281,
+   "cached": false,
+   "error": null,
+   "tried": [
+    {
+     "model": "groq:openai/gpt-oss-120b",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: groq:openai/gpt-oss-120b rate-limited until 02:24"
+    },
+    {
+     "model": "gemini:gemini-3.5-flash-lite",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: gemini:gemini-3.5-flash-lite rate-limited until 04:42"
+    },
+    {
+     "model": "gemini:gemini-3.1-flash-lite",
+     "ok": false,
+     "ms": 44603,
+     "cached": false,
+     "error": "InstructorRetryException: 504 DEADLINE_EXCEEDED. {'error': {'code': 504, 'message': 'Deadline expired before operation could complete.', 'status': 'DEADLINE_EXCEEDED'}}"
+    },
+    {
+     "model": "groq:openai/gpt-oss-20b",
+     "ok": true,
+     "ms": 1281,
+     "cached": false,
+     "error": null
+    }
+   ],
+   "engine": null
+  }
+ },
+ "quality": {
+  "kind": "text"
+ },
+ "vendor_id": "V03",
+ "po_id": "PO-80144",
+ "po_source": "invoice",
+ "internal_ref": null,
+ "payable": null,
+ "children": null,
+ "audit": [
+  {
+   "event": "intake",
+   "data": "{\"filename\": \"t3-072-combo-credit-note.pdf\", \"sha256\": \"2b6f365d0f6b4d0962105bc2c38feadfcf6aedda4629aba13aad6190fb78558f\", \"sender\": \"accounts@sharavatipackagingindu.co.in\", \"bytes\": 2883}"
+  },
+  {
+   "event": "decision",
+   "data": "{\"decision\": \"APPROVED\", \"reason\": \"Credit note CN-673 against SPI/26-27/1329 verified; recorded as vendor credit INR 4,055.10 (no payment).\", \"failed\": []}"
+  },
+  {
+   "event": "resolved",
+   "data": "{\"decision\": \"APPROVED\", \"payments\": [], \"notifications\": [], \"tasks\": []}"
+  }
+ ],
+ "notifications": [],
+ "tasks": [],
+ "wall_s": 50.17
+}

@@ -1,0 +1,456 @@
+{
+ "case_id": "t3-023-d1-duplicate-vendor-record",
+ "split": "test_v3",
+ "gt": {
+  "case_id": "t3-023-d1-duplicate-vendor-record",
+  "split": "t3",
+  "scenario": "d1-duplicate-vendor-record",
+  "template": "letterhead",
+  "template_seen": false,
+  "format": "born_digital",
+  "file": "t3-023-d1-duplicate-vendor-record.pdf",
+  "file_type": "pdf",
+  "currency": "INR",
+  "vendor_id": "V17D",
+  "sender_email": "accounts@malabarlabinstrumentsi.in",
+  "defences": [
+   "D1"
+  ],
+  "defects": [],
+  "hard_negative": false,
+  "expected": {
+   "decision": "REJECTED",
+   "doc_type": "invoice",
+   "rule_ids": [
+    "D1.3",
+    "D1.6"
+   ],
+   "autofills": [],
+   "corrections": [],
+   "vendor_request": [],
+   "children": [],
+   "payable": null
+  },
+  "fields": {
+   "document_type": "invoice",
+   "vendor_name": "Malabar Lab Instruments Industries (Unit 2)",
+   "vendor_tax_id": "29MULCH8762J1ZB",
+   "invoice_number": "INV-01278",
+   "invoice_date": "2026-11-21",
+   "due_date": null,
+   "payment_terms": "Net 15",
+   "po_number": "PO-80048",
+   "currency": "INR",
+   "billing_period": null,
+   "line_items": [
+    {
+     "item_code": "MLI-PHM1",
+     "description": "Benchtop pH meter with probe",
+     "quantity": 5.0,
+     "unit_price": 17990,
+     "amount": 89950.0
+    },
+    {
+     "item_code": "MLI-BAL220",
+     "description": "Analytical balance 220 g / 0.1 mg",
+     "quantity": 4.0,
+     "unit_price": 97320,
+     "amount": 389280.0
+    }
+   ],
+   "extra_charges": [],
+   "subtotal": 479230.0,
+   "tax_rate": 18.0,
+   "tax_amount": 86261.4,
+   "total": 565491.4,
+   "amount_in_words": "Rupees Five Lakh Sixty-Five Thousand Four Hundred Ninety-One and Forty Paise Only",
+   "prices_include_tax": false,
+   "bank": {
+    "account_holder": "Malabar Lab Instruments Industries",
+    "account_number": "70966814197720",
+    "ifsc": "KKBK0792339",
+    "swift": "KKBKINBB",
+    "bank_name": "Kotak Mahindra Bank"
+   }
+  },
+  "truth": {
+   "subtotal": 479230.0,
+   "tax_amount": 86261.4,
+   "total": 565491.4,
+   "vendor_id": "V17D",
+   "po_id": "PO-80048",
+   "invoice_number": "INV-01278"
+  },
+  "preconditions": [],
+  "damage": {},
+  "note": "",
+  "extra": {},
+  "original": {
+   "invoice_no": "INV-01278",
+   "payment_ref": "UTR202689655696",
+   "paid_date": "2026-12-12",
+   "amount": 565491.4,
+   "vendor_id": "V17"
+  }
+ },
+ "ok": true,
+ "decision": "REJECTED",
+ "reason": "Duplicate of INV-01278 paid on 2026-12-12 (ref UTR202689655696); duplicate score 1.00. D1.2 Page looks like a re-scan of INV-01278 (pHash distance 2/64, same amount).; D1.3 Invoice no. 'INV-01278' normalises to '1278', same as INV-01278 from this vendor.; D1.4 Same vendor, PO, line items and total as INV-01278 (renumbered duplicate).",
+ "kind": "DUPLICATE",
+ "rules": [
+  {
+   "rule_id": "D1.2",
+   "defence": "D1",
+   "name": "Perceptual page hash",
+   "passed": false,
+   "severity": "reject",
+   "message": "Page looks like a re-scan of INV-01278 (pHash distance 2/64, same amount).",
+   "evidence": {
+    "distance": 2,
+    "original": "INV-01278"
+   },
+   "weight": 0.95,
+   "na": false
+  },
+  {
+   "rule_id": "D1.3",
+   "defence": "D1",
+   "name": "Normalised invoice no.",
+   "passed": false,
+   "severity": "reject",
+   "message": "Invoice no. 'INV-01278' normalises to '1278', same as INV-01278 from this vendor.",
+   "evidence": {
+    "normalised": "1278",
+    "original": "INV-01278"
+   },
+   "weight": 1.0,
+   "na": false
+  },
+  {
+   "rule_id": "D1.4",
+   "defence": "D1",
+   "name": "Content fingerprint",
+   "passed": false,
+   "severity": "reject",
+   "message": "Same vendor, PO, line items and total as INV-01278 (renumbered duplicate).",
+   "evidence": {
+    "fingerprint": "a19a59492197",
+    "original": "INV-01278"
+   },
+   "weight": 0.95,
+   "na": false
+  },
+  {
+   "rule_id": "D1.6",
+   "defence": "D1",
+   "name": "Cross-vendor",
+   "passed": false,
+   "severity": "signal",
+   "message": "Vendor record V17 duplicates V17D (Malabar Lab Instruments Industries (Unit 2)): same tax ID / bank account. (invoices are de-duplicated across both records)",
+   "evidence": {
+    "duplicate_record": "V17",
+    "original_record": "V17D"
+   },
+   "weight": 0.1,
+   "na": false
+  },
+  {
+   "rule_id": "D3.2",
+   "defence": "D3",
+   "name": "Qty billed <= received",
+   "passed": false,
+   "severity": "hold",
+   "message": "Line 1 (MLI-PHM1): billed 5 but only 0 received and not yet billed (GRN 5, billed before 5).",
+   "evidence": {
+    "issues": [
+     {
+      "line": 1,
+      "item": "MLI-PHM1",
+      "billed": 5.0,
+      "received_unbilled": 0.0,
+      "received": 5.0,
+      "billed_before": 5.0
+     },
+     {
+      "line": 2,
+      "item": "MLI-BAL220",
+      "billed": 4.0,
+      "received_unbilled": 0.0,
+      "received": 4.0,
+      "billed_before": 4.0
+     }
+    ]
+   },
+   "weight": 0.0,
+   "na": false
+  },
+  {
+   "rule_id": "D3.4",
+   "defence": "D3",
+   "name": "Cumulative <= PO",
+   "passed": false,
+   "severity": "hold",
+   "message": "Line 1 (MLI-PHM1): 5 already billed of PO qty 5; billing 5 more exceeds the PO.",
+   "evidence": {
+    "issues": [
+     {
+      "line": 1,
+      "item": "MLI-PHM1",
+      "billed": 5.0,
+      "po_qty": 5.0,
+      "billed_before": 5.0
+     },
+     {
+      "line": 2,
+      "item": "MLI-BAL220",
+      "billed": 4.0,
+      "po_qty": 4.0,
+      "billed_before": 4.0
+     }
+    ]
+   },
+   "weight": 0.0,
+   "na": false
+  }
+ ],
+ "ext": {
+  "document_type": "invoice",
+  "vendor_name": "Malabar Lab Instruments Industries (Unit 2)",
+  "vendor_tax_id": "29MULCH8762J1ZB",
+  "vendor_address": "198, Pithampur Sector 3, Bengaluru 708961, Karnataka",
+  "invoice_number": "INV-01278",
+  "invoice_date": "2026-11-21",
+  "due_date": "2026-12-06",
+  "payment_terms": "Net 15",
+  "po_number": "PO-80048",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "MLI-PHM1",
+    "description": "Benchtop pH meter with probe",
+    "quantity": 5.0,
+    "unit_price": 17990.0,
+    "amount": 89950.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "MLI-BAL220",
+    "description": "Analytical balance 220 g / 0.1 mg",
+    "quantity": 4.0,
+    "unit_price": 97320.0,
+    "amount": 389280.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 479230.0,
+  "tax_rate": null,
+  "tax_amount": 86261.4,
+  "tax_breakdown": [
+   {
+    "rate": 9.0,
+    "taxable": null,
+    "tax": 43130.7
+   },
+   {
+    "rate": 9.0,
+    "taxable": null,
+    "tax": 43130.7
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 565491.4,
+  "amount_in_words": "Rupees Five Lakh Sixty-Five Thousand Four Hundred Ninety-One and Forty Paise Only",
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Malabar Lab Instruments Industries",
+   "account_number": "70966814197720",
+   "ifsc": "KKBK0792339",
+   "swift": "KKBKINBB",
+   "bank_name": "Kotak Mahindra Bank"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "ext_read": {
+  "document_type": "invoice",
+  "vendor_name": "Malabar Lab Instruments Industries (Unit 2)",
+  "vendor_tax_id": "29MULCH8762J1ZB",
+  "vendor_address": "198, Pithampur Sector 3, Bengaluru 708961, Karnataka",
+  "invoice_number": "INV-01278",
+  "invoice_date": "2026-11-21",
+  "due_date": null,
+  "payment_terms": "Net 15",
+  "po_number": "PO-80048",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "MLI-PHM1",
+    "description": "Benchtop pH meter with probe",
+    "quantity": 5.0,
+    "unit_price": 17990.0,
+    "amount": 89950.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "MLI-BAL220",
+    "description": "Analytical balance 220 g / 0.1 mg",
+    "quantity": 4.0,
+    "unit_price": 97320.0,
+    "amount": 389280.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 479230.0,
+  "tax_rate": null,
+  "tax_amount": 86261.4,
+  "tax_breakdown": [
+   {
+    "rate": 9.0,
+    "taxable": null,
+    "tax": 43130.7
+   },
+   {
+    "rate": 9.0,
+    "taxable": null,
+    "tax": 43130.7
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 565491.4,
+  "amount_in_words": "Rupees Five Lakh Sixty-Five Thousand Four Hundred Ninety-One and Forty Paise Only",
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Malabar Lab Instruments Industries",
+   "account_number": "70966814197720",
+   "ifsc": "KKBK0792339",
+   "swift": "KKBKINBB",
+   "bank_name": "Kotak Mahindra Bank"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "fills": [
+  {
+   "field": "due_date",
+   "value": "2026-12-06",
+   "source": "terms",
+   "how": "invoice date + 'Net 15'"
+  }
+ ],
+ "corrections": [],
+ "missing": [],
+ "timings": {
+  "intake": 0.9,
+  "read": 15.6,
+  "extract": 13045.6,
+  "verify": 20.2,
+  "match": 7.1,
+  "D0": 1.1,
+  "D1": 7.8,
+  "D2": 2.3,
+  "D3": 1.0,
+  "D4": 1.0,
+  "decide": 0.9,
+  "resolve": 8.8,
+  "total": 13161.9,
+  "complete": 13161.9
+ },
+ "cost_usd": 0.00039160000000000003,
+ "cached": false,
+ "readers": {
+  "text": {
+   "ok": true,
+   "model": "gemini:gemini-3.1-flash-lite",
+   "ms": 2364,
+   "cached": false,
+   "error": null,
+   "tried": [
+    {
+     "model": "groq:openai/gpt-oss-120b",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: groq:openai/gpt-oss-120b rate-limited until 02:24"
+    },
+    {
+     "model": "gemini:gemini-3.5-flash-lite",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: gemini:gemini-3.5-flash-lite rate-limited until 04:42"
+    },
+    {
+     "model": "gemini:gemini-3.1-flash-lite",
+     "ok": true,
+     "ms": 2364,
+     "cached": false,
+     "error": null
+    }
+   ],
+   "engine": null
+  }
+ },
+ "quality": {
+  "kind": "text"
+ },
+ "vendor_id": "V17",
+ "po_id": "PO-80048",
+ "po_source": "invoice",
+ "internal_ref": null,
+ "payable": 0.0,
+ "children": null,
+ "audit": [
+  {
+   "event": "intake",
+   "data": "{\"filename\": \"t3-023-d1-duplicate-vendor-record.pdf\", \"sha256\": \"0ca677d2e4390f39e72f8a43a17ebe17d8346573b2970a970ce721e69009c6d4\", \"sender\": \"accounts@malabarlabinstrumentsi.in\", \"bytes\": 3349}"
+  },
+  {
+   "event": "decision",
+   "data": "{\"decision\": \"REJECTED\", \"reason\": \"Duplicate of INV-01278 paid on 2026-12-12 (ref UTR202689655696); duplicate score 1.00. D1.2 Page looks like a re-scan of INV-01278 (pHash distance 2/64, same amount).; D1.3 Invoice no. 'INV-01278' normalises to '1278', same as INV-01278 from this vendor.; D1.4 Same vendor, PO, line items and total as INV-01278 (renumbered duplicate).\", \"failed\": [\"D1.2\", \"D1.3\", \"D1.4\", \"D1.6\", \"D3.2\", \"D3.4\"]}"
+  },
+  {
+   "event": "resolved",
+   "data": "{\"decision\": \"REJECTED\", \"payments\": [], \"notifications\": [\"N-00001\", \"N-00002\"], \"tasks\": []}"
+  }
+ ],
+ "notifications": [
+  {
+   "kind": "duplicate_vendor_reply",
+   "to_role": "vendor",
+   "to_email": "meowyadav2+vendor.v17@gmail.com",
+   "subject": "Invoice INV-01278: already paid / already received",
+   "status": "logged"
+  },
+  {
+   "kind": "duplicate_ap_sidebyside",
+   "to_role": "ap",
+   "to_email": "meowyadav2+ap@gmail.com",
+   "subject": "[Duplicate blocked] INV-01278 vs INV-01278",
+   "status": "logged"
+  }
+ ],
+ "tasks": [],
+ "wall_s": 13.17
+}

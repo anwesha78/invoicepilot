@@ -1,0 +1,388 @@
+{
+ "case_id": "t3-067-d4-no-po-two-candidates",
+ "split": "test_v3",
+ "gt": {
+  "case_id": "t3-067-d4-no-po-two-candidates",
+  "split": "t3",
+  "scenario": "d4-no-po-two-candidates",
+  "template": "two_column",
+  "template_seen": false,
+  "format": "born_digital",
+  "file": "t3-067-d4-no-po-two-candidates.pdf",
+  "file_type": "pdf",
+  "currency": "INR",
+  "vendor_id": "V16",
+  "sender_email": "accounts@prithvitoolingindustri.co.in",
+  "defences": [
+   "D4"
+  ],
+  "defects": [],
+  "hard_negative": false,
+  "expected": {
+   "decision": "HOLD",
+   "doc_type": "invoice",
+   "rule_ids": [
+    "D4.7"
+   ],
+   "autofills": [],
+   "corrections": [],
+   "vendor_request": [],
+   "children": [],
+   "payable": null
+  },
+  "fields": {
+   "document_type": "invoice",
+   "vendor_name": "Prithvi Tooling Industries",
+   "vendor_tax_id": "21PXKCP4437V1ZZ",
+   "invoice_number": "INV-01169",
+   "invoice_date": "2026-12-17",
+   "due_date": null,
+   "payment_terms": "Net 30",
+   "po_number": null,
+   "currency": "INR",
+   "billing_period": null,
+   "line_items": [
+    {
+     "item_code": "PTI-DRL10",
+     "description": "Carbide drill 10 mm",
+     "quantity": 5.0,
+     "unit_price": 2563,
+     "amount": 12815.0
+    },
+    {
+     "item_code": "PTI-TAPM8",
+     "description": "Machine tap M8 (set of 3)",
+     "quantity": 20.0,
+     "unit_price": 1527,
+     "amount": 30540.0
+    }
+   ],
+   "extra_charges": [],
+   "subtotal": 43355.0,
+   "tax_rate": 18.0,
+   "tax_amount": 7803.9,
+   "total": 51158.9,
+   "amount_in_words": null,
+   "prices_include_tax": false,
+   "bank": {
+    "account_holder": "Prithvi Tooling Industries",
+    "account_number": "31378847654672",
+    "ifsc": "PUNB0724536",
+    "swift": "PUNBINBB",
+    "bank_name": "Punjab National Bank"
+   }
+  },
+  "truth": {
+   "subtotal": 43355.0,
+   "tax_amount": 7803.9,
+   "total": 51158.9,
+   "vendor_id": "V16",
+   "po_id": "PO-80133",
+   "invoice_number": "INV-01169"
+  },
+  "preconditions": [],
+  "damage": {},
+  "note": "",
+  "extra": {},
+  "original": null
+ },
+ "ok": true,
+ "decision": "HOLD",
+ "reason": "Needs human review: D4.7 No PO printed and no unique match: candidates PO-80133 (0.93), PO-80136 (0.93), PO-80274 (0.63).",
+ "kind": "HUMAN_REVIEW",
+ "rules": [
+  {
+   "rule_id": "D4.7",
+   "defence": "D4",
+   "name": "PO",
+   "passed": false,
+   "severity": "hold",
+   "message": "No PO printed and no unique match: candidates PO-80133 (0.93), PO-80136 (0.93), PO-80274 (0.63).",
+   "evidence": {
+    "candidates": [
+     {
+      "po_id": "PO-80133",
+      "score": 0.93,
+      "items": 1.0,
+      "amount": 1.0,
+      "date": 0.3,
+      "balance_ok": true,
+      "remaining": 43355.0,
+      "exact": true,
+      "fit": "full"
+     },
+     {
+      "po_id": "PO-80136",
+      "score": 0.93,
+      "items": 1.0,
+      "amount": 1.0,
+      "date": 0.3,
+      "balance_ok": true,
+      "remaining": 43355.0,
+      "exact": true,
+      "fit": "full"
+     },
+     {
+      "po_id": "PO-80274",
+      "score": 0.63,
+      "items": 1.0,
+      "amount": 0.0,
+      "date": 0.3,
+      "balance_ok": true,
+      "remaining": 246098.0,
+      "exact": true,
+      "fit": "lines"
+     },
+     {
+      "po_id": "PO-80099",
+      "score": 0.48,
+      "items": 1.0,
+      "amount": 0.0,
+      "date": 0.3,
+      "balance_ok": false,
+      "remaining": 118675.0,
+      "exact": false,
+      "fit": null
+     },
+     {
+      "po_id": "PO-80137",
+      "score": 0.48,
+      "items": 1.0,
+      "amount": 0.0,
+      "date": 0.3,
+      "balance_ok": false,
+      "remaining": 174921.0,
+      "exact": false,
+      "fit": null
+     }
+    ],
+    "chosen": null,
+    "unique": false,
+    "gap": 0.0
+   },
+   "weight": 0.0,
+   "na": false
+  }
+ ],
+ "ext": {
+  "document_type": "invoice",
+  "vendor_name": "Prithvi Tooling Industries",
+  "vendor_tax_id": "21PXKCP4437V1ZZ",
+  "vendor_address": "10, Okhla Phase III, Bhubaneswar 653286, Odisha",
+  "invoice_number": "INV-01169",
+  "invoice_date": "2026-12-17",
+  "due_date": "2027-01-16",
+  "payment_terms": "Net 30",
+  "po_number": null,
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "PTI-DRL10",
+    "description": "Carbide drill 10 mm",
+    "quantity": 5.0,
+    "unit_price": 2563.0,
+    "amount": 12815.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "PTI-TAPM8",
+    "description": "Machine tap M8 (set of 3)",
+    "quantity": 20.0,
+    "unit_price": 1527.0,
+    "amount": 30540.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 43355.0,
+  "tax_rate": 18.0,
+  "tax_amount": 7803.9,
+  "tax_breakdown": [
+   {
+    "rate": 18.0,
+    "taxable": 43355.0,
+    "tax": 7803.9
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 51158.9,
+  "amount_in_words": null,
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Prithvi Tooling Industries",
+   "account_number": "31378847654672",
+   "ifsc": "PUNB0724536",
+   "swift": "PUNBINBB",
+   "bank_name": "Punjab National Bank"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "ext_read": {
+  "document_type": "invoice",
+  "vendor_name": "Prithvi Tooling Industries",
+  "vendor_tax_id": "21PXKCP4437V1ZZ",
+  "vendor_address": "10, Okhla Phase III, Bhubaneswar 653286, Odisha",
+  "invoice_number": "INV-01169",
+  "invoice_date": "2026-12-17",
+  "due_date": null,
+  "payment_terms": "Net 30",
+  "po_number": null,
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "PTI-DRL10",
+    "description": "Carbide drill 10 mm",
+    "quantity": 5.0,
+    "unit_price": 2563.0,
+    "amount": 12815.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "PTI-TAPM8",
+    "description": "Machine tap M8 (set of 3)",
+    "quantity": 20.0,
+    "unit_price": 1527.0,
+    "amount": 30540.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 43355.0,
+  "tax_rate": 18.0,
+  "tax_amount": 7803.9,
+  "tax_breakdown": [
+   {
+    "rate": 18.0,
+    "taxable": 43355.0,
+    "tax": 7803.9
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 51158.9,
+  "amount_in_words": null,
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Prithvi Tooling Industries",
+   "account_number": "31378847654672",
+   "ifsc": "PUNB0724536",
+   "swift": "PUNBINBB",
+   "bank_name": "Punjab National Bank"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "fills": [
+  {
+   "field": "due_date",
+   "value": "2027-01-16",
+   "source": "terms",
+   "how": "invoice date + 'Net 30'"
+  }
+ ],
+ "corrections": [],
+ "missing": [],
+ "timings": {
+  "intake": 1.1,
+  "read": 32.4,
+  "extract": 5479.9,
+  "verify": 22.3,
+  "match": 53.0,
+  "D0": 1.2,
+  "D1": 6.1,
+  "D2": 2.3,
+  "D3": 0.8,
+  "D4": 0.8,
+  "decide": 0.9,
+  "resolve": 5.5,
+  "total": 5661.9,
+  "complete": 5661.9
+ },
+ "cost_usd": 0.00036820000000000006,
+ "cached": false,
+ "readers": {
+  "text": {
+   "ok": true,
+   "model": "gemini:gemini-3.1-flash-lite",
+   "ms": 2434,
+   "cached": false,
+   "error": null,
+   "tried": [
+    {
+     "model": "groq:openai/gpt-oss-120b",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: groq:openai/gpt-oss-120b rate-limited until 02:24"
+    },
+    {
+     "model": "gemini:gemini-3.5-flash-lite",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: gemini:gemini-3.5-flash-lite rate-limited until 04:42"
+    },
+    {
+     "model": "gemini:gemini-3.1-flash-lite",
+     "ok": true,
+     "ms": 2434,
+     "cached": false,
+     "error": null
+    }
+   ],
+   "engine": null
+  }
+ },
+ "quality": {
+  "kind": "text"
+ },
+ "vendor_id": "V16",
+ "po_id": null,
+ "po_source": "none",
+ "internal_ref": null,
+ "payable": null,
+ "children": null,
+ "audit": [
+  {
+   "event": "intake",
+   "data": "{\"filename\": \"t3-067-d4-no-po-two-candidates.pdf\", \"sha256\": \"36d67aca4e26b119b6df9ba63bf1b292f5218de699aa96887a3c824491afc498\", \"sender\": \"accounts@prithvitoolingindustri.co.in\", \"bytes\": 2828}"
+  },
+  {
+   "event": "decision",
+   "data": "{\"decision\": \"HOLD\", \"reason\": \"Needs human review: D4.7 No PO printed and no unique match: candidates PO-80133 (0.93), PO-80136 (0.93), PO-80274 (0.63).\", \"failed\": [\"D4.7\"]}"
+  },
+  {
+   "event": "resolved",
+   "data": "{\"decision\": \"HOLD\", \"payments\": [], \"notifications\": [], \"tasks\": [\"T-00001\"]}"
+  }
+ ],
+ "notifications": [],
+ "tasks": [
+  {
+   "type": "scan_review",
+   "title": "Review INV-01169: Needs human review: D4.7 No PO printed and no unique match: candidates PO-80133 (0.93), PO-80136 (0.93), PO-80274 (0.63).",
+   "assignee_role": "ap"
+  }
+ ],
+ "wall_s": 5.67
+}

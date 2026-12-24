@@ -1,0 +1,477 @@
+{
+ "case_id": "t3-066-d4-no-po-two-candidates",
+ "split": "test_v3",
+ "gt": {
+  "case_id": "t3-066-d4-no-po-two-candidates",
+  "split": "t3",
+  "scenario": "d4-no-po-two-candidates",
+  "template": "letterhead",
+  "template_seen": false,
+  "format": "scan150",
+  "file": "t3-066-d4-no-po-two-candidates.jpg",
+  "file_type": "jpg",
+  "currency": "INR",
+  "vendor_id": "V05",
+  "sender_email": "accounts@shivalikfurnitureindus.in",
+  "defences": [
+   "D4"
+  ],
+  "defects": [],
+  "hard_negative": false,
+  "expected": {
+   "decision": "HOLD",
+   "doc_type": "invoice",
+   "rule_ids": [
+    "D4.7"
+   ],
+   "autofills": [],
+   "corrections": [],
+   "vendor_request": [],
+   "children": [],
+   "payable": null
+  },
+  "fields": {
+   "document_type": "invoice",
+   "vendor_name": "Shivalik Furniture Industries",
+   "vendor_tax_id": "08SGDCB6766F1ZP",
+   "invoice_number": "INV-01188",
+   "invoice_date": "2026-12-17",
+   "due_date": null,
+   "payment_terms": "Net 15",
+   "po_number": null,
+   "currency": "INR",
+   "billing_period": null,
+   "line_items": [
+    {
+     "item_code": "SFI-CHR1",
+     "description": "Ergonomic task chair mesh back",
+     "quantity": 20.0,
+     "unit_price": 9373,
+     "amount": 187460.0
+    },
+    {
+     "item_code": "SFI-CAB3",
+     "description": "Steel filing cabinet 3-drawer",
+     "quantity": 5.0,
+     "unit_price": 11101,
+     "amount": 55505.0
+    }
+   ],
+   "extra_charges": [],
+   "subtotal": 242965.0,
+   "tax_rate": 18.0,
+   "tax_amount": 43733.7,
+   "total": 286698.7,
+   "amount_in_words": "Rupees Two Lakh Eighty-Six Thousand Six Hundred Ninety-Eight and Seventy Paise Only",
+   "prices_include_tax": false,
+   "bank": {
+    "account_holder": "Shivalik Furniture Industries",
+    "account_number": "54237519706422",
+    "ifsc": "SBIN0217573",
+    "swift": "SBININBB",
+    "bank_name": "State Bank of India"
+   }
+  },
+  "truth": {
+   "subtotal": 242965.0,
+   "tax_amount": 43733.7,
+   "total": 286698.7,
+   "vendor_id": "V05",
+   "po_id": "PO-80128",
+   "invoice_number": "INV-01188"
+  },
+  "preconditions": [],
+  "damage": {},
+  "note": "",
+  "extra": {},
+  "original": null
+ },
+ "ok": true,
+ "decision": "HOLD",
+ "reason": "Needs human review: D4.3 6 value(s) not found on the page: line_items.0.quantity, line_items.0.unit_price, line_items.0.amount, line_items.1.quantity, line_items.1.unit_price, line_items.1.amount.; D4.7 No PO printed and no unique match: candidates PO-80128 (0.47), PO-80130 (0.47), PO-80114 (0.44).; D4.8 1 amount(s) on the page not accounted for by the reading: 5.00. It may be a handwritten correction or a charge the reader missed; a person checks.",
+ "kind": "HUMAN_REVIEW",
+ "rules": [
+  {
+   "rule_id": "D4.3",
+   "defence": "D4",
+   "name": "Grounding",
+   "passed": false,
+   "severity": "hold",
+   "message": "6 value(s) not found on the page: line_items.0.quantity, line_items.0.unit_price, line_items.0.amount, line_items.1.quantity, line_items.1.unit_price, line_items.1.amount.",
+   "evidence": {
+    "ungrounded": [
+     "line_items.0.quantity",
+     "line_items.0.unit_price",
+     "line_items.0.amount",
+     "line_items.1.quantity",
+     "line_items.1.unit_price",
+     "line_items.1.amount"
+    ]
+   },
+   "weight": 0.0,
+   "na": false
+  },
+  {
+   "rule_id": "D4.8",
+   "defence": "D4",
+   "name": "Amounts on the page",
+   "passed": false,
+   "severity": "hold",
+   "message": "1 amount(s) on the page not accounted for by the reading: 5.00. It may be a handwritten correction or a charge the reader missed; a person checks.",
+   "evidence": {
+    "amounts": [
+     {
+      "text": "5.00",
+      "page": 1,
+      "bbox": [
+       0.9023671313846768,
+       0.345703125,
+       0.9270859312649641,
+       0.3544921875
+      ]
+     }
+    ]
+   },
+   "weight": 0.0,
+   "na": false
+  },
+  {
+   "rule_id": "D4.7",
+   "defence": "D4",
+   "name": "PO",
+   "passed": false,
+   "severity": "hold",
+   "message": "No PO printed and no unique match: candidates PO-80128 (0.47), PO-80130 (0.47), PO-80114 (0.44).",
+   "evidence": {
+    "candidates": [
+     {
+      "po_id": "PO-80128",
+      "score": 0.465,
+      "items": 0.3,
+      "amount": 1.0,
+      "date": 0.3,
+      "balance_ok": false,
+      "remaining": 242965.0,
+      "exact": false,
+      "fit": null
+     },
+     {
+      "po_id": "PO-80130",
+      "score": 0.465,
+      "items": 0.3,
+      "amount": 1.0,
+      "date": 0.3,
+      "balance_ok": false,
+      "remaining": 242965.0,
+      "exact": false,
+      "fit": null
+     },
+     {
+      "po_id": "PO-80114",
+      "score": 0.442,
+      "items": 0.3,
+      "amount": 0.92,
+      "date": 0.3,
+      "balance_ok": false,
+      "remaining": 224740.0,
+      "exact": false,
+      "fit": null
+     },
+     {
+      "po_id": "PO-80101",
+      "score": 0.431,
+      "items": 0.3,
+      "amount": 0.89,
+      "date": 0.3,
+      "balance_ok": false,
+      "remaining": 215314.0,
+      "exact": false,
+      "fit": null
+     },
+     {
+      "po_id": "PO-80031",
+      "score": 0.33,
+      "items": 0.3,
+      "amount": 0.55,
+      "date": 0.3,
+      "balance_ok": false,
+      "remaining": 352509.0,
+      "exact": false,
+      "fit": null
+     }
+    ],
+    "chosen": null,
+    "unique": false,
+    "gap": 0.0
+   },
+   "weight": 0.0,
+   "na": false
+  }
+ ],
+ "ext": {
+  "document_type": "invoice",
+  "vendor_name": "Shivalik Furniture Industries",
+  "vendor_tax_id": "08SGDCB6766F1ZP",
+  "vendor_address": "1.1 Bommasandral Industrial Area. Jaipur 798181. Rajasthan",
+  "invoice_number": "INV-01188",
+  "invoice_date": "2026-12-17",
+  "due_date": "2027-01-01",
+  "payment_terms": "Net 15",
+  "po_number": null,
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "SFCHR1",
+    "description": "Ergonomic task chair mesh back",
+    "quantity": 20.0,
+    "unit_price": 9180.75,
+    "amount": 183615.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "SFCAB2",
+    "description": "Storage cabinet drawer",
+    "quantity": 10.0,
+    "unit_price": 5935.0,
+    "amount": 59350.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 242965.0,
+  "tax_rate": 18.0,
+  "tax_amount": 43733.7,
+  "tax_breakdown": [
+   {
+    "rate": 18.0,
+    "taxable": 242965.0,
+    "tax": 43733.7
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 286698.7,
+  "amount_in_words": "Rupees Two Lakh Eighty-Six Thousand Six Hundred Ninety-Eight and Seventy Paise Only",
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Shivalik Furniture Industries",
+   "account_number": "54237519706422",
+   "ifsc": "SBIN0217573",
+   "swift": "SBININBB",
+   "bank_name": "State Bank of India"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 0.9,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "ext_read": {
+  "document_type": "invoice",
+  "vendor_name": "Shivalik Furniture Industries",
+  "vendor_tax_id": null,
+  "vendor_address": "1.1 Bommasandral Industrial Area. Jaipur 798181. Rajasthan",
+  "invoice_number": "INV-01188",
+  "invoice_date": "2026-12-17",
+  "due_date": null,
+  "payment_terms": "Net 15",
+  "po_number": null,
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "SFCHR1",
+    "description": "Ergonomic task chair mesh back",
+    "quantity": 20.0,
+    "unit_price": 9180.75,
+    "amount": 183615.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "SFCAB2",
+    "description": "Storage cabinet drawer",
+    "quantity": 10.0,
+    "unit_price": 5935.0,
+    "amount": 59350.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 242965.0,
+  "tax_rate": 18.0,
+  "tax_amount": 43733.7,
+  "tax_breakdown": [
+   {
+    "rate": 18.0,
+    "taxable": 242965.0,
+    "tax": 43733.7
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 286698.7,
+  "amount_in_words": "Rupees Two Lakh Eighty-Six Thousand Six Hundred Ninety-Eight and Seventy Paise Only",
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Shivalik Furniture Industries",
+   "account_number": "54237519706422",
+   "ifsc": "SBIN0217573",
+   "swift": "SBININBB",
+   "bank_name": "State Bank of India"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 0.9,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "fills": [
+  {
+   "field": "vendor_tax_id",
+   "value": "08SGDCB6766F1ZP",
+   "source": "vendor_master",
+   "how": "vendor master record"
+  },
+  {
+   "field": "due_date",
+   "value": "2027-01-01",
+   "source": "terms",
+   "how": "invoice date + 'Net 15'"
+  }
+ ],
+ "corrections": [],
+ "missing": [],
+ "timings": {
+  "intake": 0.8,
+  "read": 6740.2,
+  "extract": 16887.0,
+  "verify": 77.3,
+  "match": 64.7,
+  "D0": 1.3,
+  "D1": 6.6,
+  "D2": 3.0,
+  "D3": 0.8,
+  "D4": 1.0,
+  "decide": 1.0,
+  "resolve": 5.4,
+  "total": 23837.9,
+  "complete": 23837.9
+ },
+ "cost_usd": 0.0006954000000000001,
+ "cached": false,
+ "readers": {
+  "ocr": {
+   "ok": true,
+   "model": "gemini:gemini-3.1-flash-lite",
+   "ms": 2064,
+   "cached": false,
+   "error": null,
+   "tried": [
+    {
+     "model": "groq:openai/gpt-oss-120b",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: groq:openai/gpt-oss-120b rate-limited until 02:24"
+    },
+    {
+     "model": "gemini:gemini-3.5-flash-lite",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: gemini:gemini-3.5-flash-lite rate-limited until 04:42"
+    },
+    {
+     "model": "gemini:gemini-3.1-flash-lite",
+     "ok": true,
+     "ms": 2064,
+     "cached": false,
+     "error": null
+    }
+   ],
+   "engine": "doctr"
+  },
+  "vision": {
+   "ok": true,
+   "model": "gemini:gemini-3.1-flash-lite",
+   "ms": 2853,
+   "cached": false,
+   "error": null,
+   "tried": [
+    {
+     "model": "gemini:gemini-3.5-flash",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: gemini:gemini-3.5-flash rate-limited until 02:24"
+    },
+    {
+     "model": "gemini:gemini-3.5-flash-lite",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: gemini:gemini-3.5-flash-lite rate-limited until 04:42"
+    },
+    {
+     "model": "gemini:gemini-3.1-flash-lite",
+     "ok": true,
+     "ms": 2853,
+     "cached": false,
+     "error": null
+    }
+   ],
+   "engine": null
+  }
+ },
+ "quality": {
+  "kind": "scan",
+  "rotation": 0,
+  "skew": 0.4,
+  "perspective": false,
+  "blur": 292.4,
+  "usable": true,
+  "pages": 1,
+  "ocr_engine": "doctr",
+  "ocr_conf": 0.857
+ },
+ "vendor_id": "V05",
+ "po_id": null,
+ "po_source": "none",
+ "internal_ref": null,
+ "payable": null,
+ "children": null,
+ "audit": [
+  {
+   "event": "intake",
+   "data": "{\"filename\": \"t3-066-d4-no-po-two-candidates.jpg\", \"sha256\": \"fbab4e5c244ec4da76d7fff258c86dd3f71c032a4cf53c9025e98f82b55e3cc8\", \"sender\": \"accounts@shivalikfurnitureindus.in\", \"bytes\": 184062}"
+  },
+  {
+   "event": "decision",
+   "data": "{\"decision\": \"HOLD\", \"reason\": \"Needs human review: D4.3 6 value(s) not found on the page: line_items.0.quantity, line_items.0.unit_price, line_items.0.amount, line_items.1.quantity, line_items.1.unit_price, line_items.1.amount.; D4.7 No PO printed and no unique match: candidates PO-80128 (0.47), PO-80130 (0.47), PO-80114 (0.44).; D4.8 1 amount(s) on the page not accounted for by the reading: 5.00. It may be a handwritten correction or a charge the reader missed; a person checks.\", \"failed\": [\"D4.3\", \"D4.8\", \"D4.7\"]}"
+  },
+  {
+   "event": "resolved",
+   "data": "{\"decision\": \"HOLD\", \"payments\": [], \"notifications\": [], \"tasks\": [\"T-00001\"]}"
+  }
+ ],
+ "notifications": [],
+ "tasks": [
+  {
+   "type": "scan_review",
+   "title": "Review INV-01188: Needs human review: D4.3 6 value(s) not found on the page: line 1 quantity, line 1 unit price, line 1 amount, line 2 quantity, line 2 unit price, line 2 amount,",
+   "assignee_role": "ap"
+  }
+ ],
+ "wall_s": 23.84
+}

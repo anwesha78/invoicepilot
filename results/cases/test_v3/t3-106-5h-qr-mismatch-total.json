@@ -1,0 +1,356 @@
+{
+ "case_id": "t3-106-5h-qr-mismatch-total",
+ "split": "test_v3",
+ "gt": {
+  "case_id": "t3-106-5h-qr-mismatch-total",
+  "split": "t3",
+  "scenario": "5h-qr-mismatch-total",
+  "template": "gst_einvoice",
+  "template_seen": true,
+  "format": "born_digital",
+  "file": "t3-106-5h-qr-mismatch-total.pdf",
+  "file_type": "pdf",
+  "currency": "INR",
+  "vendor_id": "V02",
+  "sender_email": "accounts@kaveriprintingenterpri.co.in",
+  "defences": [
+   "D4"
+  ],
+  "defects": [
+   "5h"
+  ],
+  "hard_negative": false,
+  "expected": {
+   "decision": "HOLD",
+   "doc_type": "invoice",
+   "rule_ids": [
+    "D0.7"
+   ],
+   "autofills": [],
+   "corrections": [],
+   "vendor_request": [],
+   "children": [],
+   "payable": null
+  },
+  "fields": {
+   "document_type": "invoice",
+   "vendor_name": "Kaveri Printing Enterprises",
+   "vendor_tax_id": "29KGHCH4285M1ZA",
+   "invoice_number": "KPE/26-27/1514",
+   "invoice_date": "2026-12-19",
+   "due_date": null,
+   "payment_terms": "Net 15",
+   "po_number": "PO-80205",
+   "currency": "INR",
+   "billing_period": null,
+   "line_items": [
+    {
+     "item_code": "KPE-VCRD",
+     "description": "Visiting cards 350 gsm (box of 100)",
+     "quantity": 100.0,
+     "unit_price": 337,
+     "amount": 33700.0
+    },
+    {
+     "item_code": "KPE-BRO8",
+     "description": "Product brochure A4 8-page (per 100)",
+     "quantity": 12.0,
+     "unit_price": 3352,
+     "amount": 40224.0
+    }
+   ],
+   "extra_charges": [],
+   "subtotal": 73924.0,
+   "tax_rate": 5.0,
+   "tax_amount": 3696.2,
+   "total": 77620.2,
+   "amount_in_words": "Rupees Seventy-Seven Thousand Six Hundred Twenty and Twenty Paise Only",
+   "prices_include_tax": false,
+   "bank": {
+    "account_holder": "Kaveri Printing Enterprises",
+    "account_number": "2559096217098",
+    "ifsc": "HDFC0474146",
+    "swift": "HDFCINBB",
+    "bank_name": "HDFC Bank"
+   }
+  },
+  "truth": {
+   "subtotal": 73924.0,
+   "tax_amount": 3696.2,
+   "total": 77620.2,
+   "vendor_id": "V02",
+   "po_id": "PO-80205",
+   "invoice_number": "KPE/26-27/1514"
+  },
+  "preconditions": [],
+  "damage": {},
+  "note": "",
+  "extra": {},
+  "original": null
+ },
+ "ok": true,
+ "decision": "HOLD",
+ "reason": "Needs human review: D0.7 QR total 65977.17 != printed 77620.2. Possible alteration.",
+ "kind": "HUMAN_REVIEW",
+ "rules": [
+  {
+   "rule_id": "D0.7",
+   "defence": "D0",
+   "name": "E-invoice QR",
+   "passed": false,
+   "severity": "hold",
+   "message": "QR total 65977.17 != printed 77620.2. Possible alteration.",
+   "evidence": {
+    "signature": "signature valid",
+    "diffs": [
+     "QR total 65977.17 != printed 77620.2"
+    ],
+    "qr": {
+     "SellerGstin": "29KGHCH4285M1ZA",
+     "BuyerGstin": "29AAPCA4821K1Z9",
+     "DocNo": "KPE/26-27/1514",
+     "DocTyp": "INV",
+     "DocDt": "19/12/2026",
+     "TotInvVal": 65977.17,
+     "ItemCnt": 2,
+     "MainHsnCode": "4911",
+     "Irn": "5024e28480d54bc2d3c6830c63ede77e893c227c54bb3bf68b3260d1063f76a9",
+     "IrnDt": "2026-12-19 10:12:00"
+    }
+   },
+   "weight": 0.0,
+   "na": false
+  }
+ ],
+ "ext": {
+  "document_type": "invoice",
+  "vendor_name": "Kaveri Printing Enterprises",
+  "vendor_tax_id": "29KGHCH4285M1ZA",
+  "vendor_address": "122, Kalamassery Development Plot, Tumakuru 648171, Karnataka",
+  "invoice_number": "KPE/26-27/1514",
+  "invoice_date": "2026-12-19",
+  "due_date": "2027-01-03",
+  "payment_terms": "Net 15",
+  "po_number": "PO-80205",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "KPE-VCRD",
+    "description": "Visiting cards 350 gsm (box of 100)",
+    "quantity": 100.0,
+    "unit_price": 337.0,
+    "amount": 33700.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "KPE-BRO8",
+    "description": "Product brochure A4 8-page (per 100)",
+    "quantity": 12.0,
+    "unit_price": 3352.0,
+    "amount": 40224.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 73924.0,
+  "tax_rate": null,
+  "tax_amount": 3696.2,
+  "tax_breakdown": [
+   {
+    "rate": 2.5,
+    "taxable": null,
+    "tax": 1848.1
+   },
+   {
+    "rate": 2.5,
+    "taxable": null,
+    "tax": 1848.1
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 77620.2,
+  "amount_in_words": "Rupees Seventy-Seven Thousand Six Hundred Twenty and Twenty Paise Only",
+  "original_invoice_ref": null,
+  "irn": "5024e28480d54bc2d3c6830c63ede77e893c227c54bb3bf68b3260d1063f76a9",
+  "bank": {
+   "account_holder": "Kaveri Printing Enterprises",
+   "account_number": "2559096217098",
+   "ifsc": "HDFC0474146",
+   "swift": "HDFCINBB",
+   "bank_name": "HDFC Bank"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "ext_read": {
+  "document_type": "invoice",
+  "vendor_name": "Kaveri Printing Enterprises",
+  "vendor_tax_id": "29KGHCH4285M1ZA",
+  "vendor_address": "122, Kalamassery Development Plot, Tumakuru 648171, Karnataka",
+  "invoice_number": "KPE/26-27/1514",
+  "invoice_date": "2026-12-19",
+  "due_date": null,
+  "payment_terms": "Net 15",
+  "po_number": "PO-80205",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "KPE-VCRD",
+    "description": "Visiting cards 350 gsm (box of 100)",
+    "quantity": 100.0,
+    "unit_price": 337.0,
+    "amount": 33700.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "KPE-BRO8",
+    "description": "Product brochure A4 8-page (per 100)",
+    "quantity": 12.0,
+    "unit_price": 3352.0,
+    "amount": 40224.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 73924.0,
+  "tax_rate": null,
+  "tax_amount": 3696.2,
+  "tax_breakdown": [
+   {
+    "rate": 2.5,
+    "taxable": null,
+    "tax": 1848.1
+   },
+   {
+    "rate": 2.5,
+    "taxable": null,
+    "tax": 1848.1
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 77620.2,
+  "amount_in_words": "Rupees Seventy-Seven Thousand Six Hundred Twenty and Twenty Paise Only",
+  "original_invoice_ref": null,
+  "irn": "5024e28480d54bc2d3c6830c63ede77e893c227c54bb3bf68b3260d1063f76a9",
+  "bank": {
+   "account_holder": "Kaveri Printing Enterprises",
+   "account_number": "2559096217098",
+   "ifsc": "HDFC0474146",
+   "swift": "HDFCINBB",
+   "bank_name": "HDFC Bank"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "fills": [
+  {
+   "field": "due_date",
+   "value": "2027-01-03",
+   "source": "terms",
+   "how": "invoice date + 'Net 15'"
+  }
+ ],
+ "corrections": [],
+ "missing": [],
+ "timings": {
+  "intake": 0.7,
+  "read": 77.7,
+  "extract": 6667.0,
+  "verify": 32.0,
+  "match": 27.7,
+  "D0": 2.3,
+  "D1": 7.7,
+  "D2": 2.8,
+  "D3": 1.5,
+  "D4": 1.1,
+  "decide": 1.0,
+  "resolve": 5.6,
+  "total": 6884.4,
+  "complete": 6884.4
+ },
+ "cost_usd": 0.00042669999999999996,
+ "cached": false,
+ "readers": {
+  "text": {
+   "ok": true,
+   "model": "gemini:gemini-3.1-flash-lite",
+   "ms": 2399,
+   "cached": false,
+   "error": null,
+   "tried": [
+    {
+     "model": "groq:openai/gpt-oss-120b",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: groq:openai/gpt-oss-120b rate-limited until 02:24"
+    },
+    {
+     "model": "gemini:gemini-3.5-flash-lite",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: gemini:gemini-3.5-flash-lite rate-limited until 04:42"
+    },
+    {
+     "model": "gemini:gemini-3.1-flash-lite",
+     "ok": true,
+     "ms": 2399,
+     "cached": false,
+     "error": null
+    }
+   ],
+   "engine": null
+  }
+ },
+ "quality": {
+  "kind": "text"
+ },
+ "vendor_id": "V02",
+ "po_id": "PO-80205",
+ "po_source": "invoice",
+ "internal_ref": null,
+ "payable": 77620.2,
+ "children": null,
+ "audit": [
+  {
+   "event": "intake",
+   "data": "{\"filename\": \"t3-106-5h-qr-mismatch-total.pdf\", \"sha256\": \"3de9cc1b11e560cb9b7f66125df1d06efcb84fc72fe0e546f7e025334164b19c\", \"sender\": \"accounts@kaveriprintingenterpri.co.in\", \"bytes\": 37557}"
+  },
+  {
+   "event": "decision",
+   "data": "{\"decision\": \"HOLD\", \"reason\": \"Needs human review: D0.7 QR total 65977.17 != printed 77620.2. Possible alteration.\", \"failed\": [\"D0.7\"]}"
+  },
+  {
+   "event": "resolved",
+   "data": "{\"decision\": \"HOLD\", \"payments\": [], \"notifications\": [], \"tasks\": [\"T-00001\"]}"
+  }
+ ],
+ "notifications": [],
+ "tasks": [
+  {
+   "type": "scan_review",
+   "title": "Review KPE/26-27/1514: Needs human review: D0.7 QR total 65,977.17 != printed 77620.2. Possible alteration.",
+   "assignee_role": "ap"
+  }
+ ],
+ "wall_s": 6.89
+}

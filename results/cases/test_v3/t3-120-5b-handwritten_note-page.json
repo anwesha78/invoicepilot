@@ -1,0 +1,344 @@
+{
+ "case_id": "t3-120-5b-handwritten_note-page",
+ "split": "test_v3",
+ "gt": {
+  "case_id": "t3-120-5b-handwritten_note-page",
+  "split": "t3",
+  "scenario": "5b-handwritten_note-page",
+  "template": "eu_vat",
+  "template_seen": true,
+  "format": "scan300",
+  "file": "t3-120-5b-handwritten_note-page.pdf",
+  "file_type": "pdf",
+  "currency": "EUR",
+  "vendor_id": "VX2",
+  "sender_email": "accounts@aubracelectronicssas.fr",
+  "defences": [
+   "D4"
+  ],
+  "defects": [
+   "5b"
+  ],
+  "hard_negative": false,
+  "expected": {
+   "decision": "APPROVED",
+   "doc_type": "invoice",
+   "rule_ids": [],
+   "autofills": [],
+   "corrections": [],
+   "vendor_request": [],
+   "children": [],
+   "payable": null
+  },
+  "fields": {
+   "document_type": "invoice",
+   "vendor_name": "Aubrac Electronics SAS",
+   "vendor_tax_id": "FR10457223318",
+   "invoice_number": "AE-1655",
+   "invoice_date": "2026-12-16",
+   "due_date": null,
+   "payment_terms": "Net 45",
+   "po_number": "PO-80239",
+   "currency": "EUR",
+   "billing_period": null,
+   "line_items": [
+    {
+     "item_code": "AE-SNT3",
+     "description": "Temperature sensor T3 (PT100)",
+     "quantity": 10.0,
+     "unit_price": 67.81,
+     "amount": 678.1
+    },
+    {
+     "item_code": "AE-PCB7A",
+     "description": "Controller PCB assembly rev 7A",
+     "quantity": 4.0,
+     "unit_price": 260.33,
+     "amount": 1041.32
+    }
+   ],
+   "extra_charges": [],
+   "subtotal": 1719.42,
+   "tax_rate": 0.0,
+   "tax_amount": 0.0,
+   "total": 1719.42,
+   "amount_in_words": null,
+   "prices_include_tax": false,
+   "bank": {
+    "account_holder": "Aubrac Electronics SAS",
+    "account_number": "FR8055286877620486323411011",
+    "ifsc": null,
+    "swift": "SOGEFRPPXXX",
+    "bank_name": "Societe Generale"
+   }
+  },
+  "truth": {
+   "subtotal": 1719.42,
+   "tax_amount": 0.0,
+   "total": 1719.42,
+   "vendor_id": "VX2",
+   "po_id": "PO-80239",
+   "invoice_number": "AE-1655"
+  },
+  "preconditions": [],
+  "damage": {
+   "kind": "handwritten_note",
+   "field": null
+  },
+  "note": "",
+  "extra": {},
+  "original": null
+ },
+ "ok": true,
+ "decision": "APPROVED",
+ "reason": "All checks passed: duplicates (D1), bank (D2), 3-way match (D3) and data quality (D4). Work completed automatically: D4.6.",
+ "kind": "STRAIGHT_THROUGH",
+ "rules": [],
+ "ext": {
+  "document_type": "invoice",
+  "vendor_name": "Aubrac Electronics SAS",
+  "vendor_tax_id": "FR10457223318",
+  "vendor_address": "103 Mill Lane, Toulouse",
+  "invoice_number": "AE-1655",
+  "invoice_date": "2026-12-16",
+  "due_date": "2027-01-30",
+  "payment_terms": "Net 45",
+  "po_number": "PO-80239",
+  "currency": "EUR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "AE-SNT3",
+    "description": "Temperature sensor T3 (PT100)",
+    "quantity": 10.0,
+    "unit_price": 67.81,
+    "amount": 678.1,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "AE-PCB7A",
+    "description": "Controller PCB assembly rev 7A",
+    "quantity": 4.0,
+    "unit_price": 260.33,
+    "amount": 1041.32,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 1719.42,
+  "tax_rate": 0.0,
+  "tax_amount": 0.0,
+  "tax_breakdown": [
+   {
+    "rate": 0.0,
+    "taxable": 1719.42,
+    "tax": 0.0
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 1719.42,
+  "amount_in_words": null,
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Aubrac Electronics SAS",
+   "account_number": "FR8055286877620486323411011",
+   "ifsc": null,
+   "swift": "SOGEFRPPXXX",
+   "bank_name": "Societe Generale"
+  },
+  "confidence": {
+   "vendor_name": 0.99,
+   "invoice_number": 0.99,
+   "invoice_date": 0.99,
+   "po_number": 0.99,
+   "line_items": 0.98,
+   "total": 0.99,
+   "bank": 0.99
+  }
+ },
+ "ext_read": {
+  "document_type": "invoice",
+  "vendor_name": "Aubrac Electronics SAS",
+  "vendor_tax_id": "FR10457223318",
+  "vendor_address": "103 Mill Lane, Toulouse",
+  "invoice_number": "AE-1655",
+  "invoice_date": "2026-12-16",
+  "due_date": null,
+  "payment_terms": "Net 45",
+  "po_number": "PO-80239",
+  "currency": "EUR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "AE-SNT3",
+    "description": "Temperature sensor T3 (PT100)",
+    "quantity": 10.0,
+    "unit_price": 67.81,
+    "amount": 678.1,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "AE-PCB7A",
+    "description": "Controller PCB assembly rev 7A",
+    "quantity": 4.0,
+    "unit_price": 260.33,
+    "amount": 1041.32,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 1719.42,
+  "tax_rate": 0.0,
+  "tax_amount": 0.0,
+  "tax_breakdown": [
+   {
+    "rate": 0.0,
+    "taxable": 1719.42,
+    "tax": 0.0
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 1719.42,
+  "amount_in_words": null,
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Aubrac Electronics SAS",
+   "account_number": "FR8055286877620486323411011",
+   "ifsc": null,
+   "swift": "SOGEFRPPXXX",
+   "bank_name": "Societe Generale"
+  },
+  "confidence": {
+   "vendor_name": 0.99,
+   "invoice_number": 0.99,
+   "invoice_date": 0.99,
+   "po_number": 0.99,
+   "line_items": 0.98,
+   "total": 0.99,
+   "bank": 0.99
+  }
+ },
+ "fills": [
+  {
+   "field": "due_date",
+   "value": "2027-01-30",
+   "source": "terms",
+   "how": "invoice date + 'Net 45'"
+  }
+ ],
+ "corrections": [],
+ "missing": [],
+ "timings": {
+  "intake": 0.7,
+  "read": 68.9,
+  "extract": 7819.6,
+  "verify": 22.7,
+  "match": 8.0,
+  "D0": 1.0,
+  "D1": 5.9,
+  "D2": 2.5,
+  "D3": 0.9,
+  "D4": 0.9,
+  "decide": 0.8,
+  "resolve": 12.3,
+  "total": 7993.5,
+  "complete": 7993.5
+ },
+ "cost_usd": 0.00312769,
+ "cached": false,
+ "readers": {
+  "ocr": {
+   "ok": true,
+   "model": "groq:openai/gpt-oss-120b",
+   "ms": 1693,
+   "cached": false,
+   "error": null,
+   "tried": [
+    {
+     "model": "groq:openai/gpt-oss-120b",
+     "ok": true,
+     "ms": 1693,
+     "cached": false,
+     "error": null
+    }
+   ],
+   "engine": "doctr"
+  },
+  "vision": {
+   "ok": true,
+   "model": "groq:qwen/qwen3.8-27b",
+   "ms": 3015,
+   "cached": false,
+   "error": null,
+   "tried": [
+    {
+     "model": "gemini:gemini-3.5-flash",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: gemini:gemini-3.5-flash rate-limited until 05:43"
+    },
+    {
+     "model": "gemini:gemini-3.5-flash-lite",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: gemini:gemini-3.5-flash-lite rate-limited until 04:42"
+    },
+    {
+     "model": "gemini:gemini-3.1-flash-lite",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: gemini:gemini-3.1-flash-lite rate-limited until 05:02"
+    },
+    {
+     "model": "groq:qwen/qwen3.8-27b",
+     "ok": true,
+     "ms": 3015,
+     "cached": false,
+     "error": null
+    }
+   ],
+   "engine": null
+  }
+ },
+ "quality": {
+  "kind": "scan",
+  "rotation": 0,
+  "skew": -0.2,
+  "perspective": false,
+  "blur": 1007.8,
+  "usable": true,
+  "pages": 1,
+  "ocr_engine": "doctr",
+  "ocr_conf": 0.989
+ },
+ "vendor_id": "VX2",
+ "po_id": "PO-80239",
+ "po_source": "invoice",
+ "internal_ref": null,
+ "payable": 1719.42,
+ "children": null,
+ "audit": [
+  {
+   "event": "intake",
+   "data": "{\"filename\": \"t3-120-5b-handwritten_note-page.pdf\", \"sha256\": \"c0bd4938e1302f6c79744905fad54c4dbf6ae411d427f5e4777d42d2ebe6c4d3\", \"sender\": \"accounts@aubracelectronicssas.fr\", \"bytes\": 594912}"
+  },
+  {
+   "event": "decision",
+   "data": "{\"decision\": \"APPROVED\", \"reason\": \"All checks passed: duplicates (D1), bank (D2), 3-way match (D3) and data quality (D4). Work completed automatically: D4.6.\", \"failed\": []}"
+  },
+  {
+   "event": "resolved",
+   "data": "{\"decision\": \"APPROVED\", \"payments\": [\"PAY-00001\"], \"notifications\": [], \"tasks\": []}"
+  }
+ ],
+ "notifications": [],
+ "tasks": [],
+ "wall_s": 8.0
+}

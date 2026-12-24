@@ -1,0 +1,360 @@
+{
+ "case_id": "t3-004-happy-blankpage",
+ "split": "test_v3",
+ "gt": {
+  "case_id": "t3-004-happy-blankpage",
+  "split": "t3",
+  "scenario": "happy-blankpage",
+  "template": "gst_bilingual",
+  "template_seen": true,
+  "format": "blankpage",
+  "file": "t3-004-happy-blankpage.pdf",
+  "file_type": "pdf",
+  "currency": "INR",
+  "vendor_id": "V04",
+  "sender_email": "accounts@navkarvalvestraders.com",
+  "defences": [],
+  "defects": [],
+  "hard_negative": false,
+  "expected": {
+   "decision": "APPROVED",
+   "doc_type": "invoice",
+   "rule_ids": [],
+   "autofills": [],
+   "corrections": [],
+   "vendor_request": [],
+   "children": [],
+   "payable": null
+  },
+  "fields": {
+   "document_type": "invoice",
+   "vendor_name": "Navkar Valves Traders",
+   "vendor_tax_id": "23NJGCS7724Y1ZG",
+   "invoice_number": "NVT/26-27/1735",
+   "invoice_date": "2026-12-17",
+   "due_date": "2027-01-31",
+   "payment_terms": "Net 45",
+   "po_number": "PO-80006",
+   "currency": "INR",
+   "billing_period": null,
+   "line_items": [
+    {
+     "item_code": "NVT-CHK40",
+     "description": "Check valve DN40 PN16",
+     "quantity": 25.0,
+     "unit_price": 7856,
+     "amount": 196400.0
+    },
+    {
+     "item_code": "NVT-FLG50",
+     "description": "Weld-neck flange DN50 PN16",
+     "quantity": 10.0,
+     "unit_price": 5213,
+     "amount": 52130.0
+    },
+    {
+     "item_code": "NVT-VLV25",
+     "description": "Stainless ball valve DN25",
+     "quantity": 8.0,
+     "unit_price": 7306,
+     "amount": 58448.0
+    }
+   ],
+   "extra_charges": [],
+   "subtotal": 306978.0,
+   "tax_rate": 18.0,
+   "tax_amount": 55256.04,
+   "total": 362234.04,
+   "amount_in_words": "Rupees Three Lakh Sixty-Two Thousand Two Hundred Thirty-Four and Four Paise Only",
+   "prices_include_tax": false,
+   "bank": {
+    "account_holder": "Navkar Valves Traders",
+    "account_number": "38994878036012",
+    "ifsc": "SBIN0976878",
+    "swift": "SBININBB",
+    "bank_name": "State Bank of India"
+   }
+  },
+  "truth": {
+   "subtotal": 306978.0,
+   "tax_amount": 55256.04,
+   "total": 362234.04,
+   "vendor_id": "V04",
+   "po_id": "PO-80006",
+   "invoice_number": "NVT/26-27/1735"
+  },
+  "preconditions": [],
+  "damage": {},
+  "note": "blankpage",
+  "extra": {},
+  "original": null
+ },
+ "ok": true,
+ "decision": "APPROVED",
+ "reason": "All checks passed: duplicates (D1), bank (D2), 3-way match (D3) and data quality (D4).",
+ "kind": "STRAIGHT_THROUGH",
+ "rules": [],
+ "ext": {
+  "document_type": "invoice",
+  "vendor_name": "Navkar Valves Traders",
+  "vendor_tax_id": "23NJGCS7724Y1ZG",
+  "vendor_address": "108, Okhla Phase III, Indore 331307, Madhya Pradesh",
+  "invoice_number": "NVT/26-27/1735",
+  "invoice_date": "2026-12-17",
+  "due_date": "2027-01-31",
+  "payment_terms": "Net 45",
+  "po_number": "PO-80006",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "NVT-CHK40",
+    "description": "Check valve DN40 PN16",
+    "quantity": 25.0,
+    "unit_price": 7856.0,
+    "amount": 196400.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "NVT-FLG50",
+    "description": "Weld-neck flange DN50 PN16",
+    "quantity": 10.0,
+    "unit_price": 5213.0,
+    "amount": 52130.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "NVT-VLV25",
+    "description": "Stainless ball valve DN25",
+    "quantity": 8.0,
+    "unit_price": 7306.0,
+    "amount": 58448.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 306978.0,
+  "tax_rate": 18.0,
+  "tax_amount": 55256.04,
+  "tax_breakdown": [
+   {
+    "rate": 18.0,
+    "taxable": 306978.0,
+    "tax": 55256.04
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 362234.04,
+  "amount_in_words": "Rupees Three Lakh Sixty-Two Thousand Two Hundred Thirty-Four and Four Paise Only",
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Navkar Valves Traders",
+   "account_number": "38994878036012",
+   "ifsc": "SBIN0976878",
+   "swift": "SBININBB",
+   "bank_name": "State Bank of India"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "ext_read": {
+  "document_type": "invoice",
+  "vendor_name": "Navkar Valves Traders",
+  "vendor_tax_id": "23NJGCS7724Y1ZG",
+  "vendor_address": "108, Okhla Phase III, Indore 331307, Madhya Pradesh",
+  "invoice_number": "NVT/26-27/1735",
+  "invoice_date": "2026-12-17",
+  "due_date": "2027-01-31",
+  "payment_terms": "Net 45",
+  "po_number": "PO-80006",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "NVT-CHK40",
+    "description": "Check valve DN40 PN16",
+    "quantity": 25.0,
+    "unit_price": 7856.0,
+    "amount": 196400.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "NVT-FLG50",
+    "description": "Weld-neck flange DN50 PN16",
+    "quantity": 10.0,
+    "unit_price": 5213.0,
+    "amount": 52130.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "NVT-VLV25",
+    "description": "Stainless ball valve DN25",
+    "quantity": 8.0,
+    "unit_price": 7306.0,
+    "amount": 58448.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 306978.0,
+  "tax_rate": 18.0,
+  "tax_amount": 55256.04,
+  "tax_breakdown": [
+   {
+    "rate": 18.0,
+    "taxable": 306978.0,
+    "tax": 55256.04
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 362234.04,
+  "amount_in_words": "Rupees Three Lakh Sixty-Two Thousand Two Hundred Thirty-Four and Four Paise Only",
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Navkar Valves Traders",
+   "account_number": "38994878036012",
+   "ifsc": "SBIN0976878",
+   "swift": "SBININBB",
+   "bank_name": "State Bank of India"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "fills": [],
+ "corrections": [],
+ "missing": [],
+ "timings": {
+  "intake": 1.1,
+  "read": 14895.5,
+  "extract": 10141.2,
+  "verify": 38.5,
+  "match": 11.9,
+  "D0": 2.1,
+  "D1": 11.0,
+  "D2": 4.2,
+  "D3": 1.6,
+  "D4": 1.5,
+  "decide": 2.2,
+  "resolve": 23.5,
+  "total": 25255.0,
+  "complete": 25255.0
+ },
+ "cost_usd": 0.0008756,
+ "cached": false,
+ "readers": {
+  "ocr": {
+   "ok": true,
+   "model": "gemini:gemini-3.1-flash-lite",
+   "ms": 3267,
+   "cached": false,
+   "error": null,
+   "tried": [
+    {
+     "model": "groq:openai/gpt-oss-120b",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: groq:openai/gpt-oss-120b rate-limited until 02:24"
+    },
+    {
+     "model": "gemini:gemini-3.5-flash-lite",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: gemini:gemini-3.5-flash-lite rate-limited until 04:42"
+    },
+    {
+     "model": "gemini:gemini-3.1-flash-lite",
+     "ok": true,
+     "ms": 3267,
+     "cached": false,
+     "error": null
+    }
+   ],
+   "engine": "doctr"
+  },
+  "vision": {
+   "ok": true,
+   "model": "gemini:gemini-3.1-flash-lite",
+   "ms": 3608,
+   "cached": false,
+   "error": null,
+   "tried": [
+    {
+     "model": "gemini:gemini-3.5-flash",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: gemini:gemini-3.5-flash rate-limited until 02:24"
+    },
+    {
+     "model": "gemini:gemini-3.5-flash-lite",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: gemini:gemini-3.5-flash-lite rate-limited until 04:42"
+    },
+    {
+     "model": "gemini:gemini-3.1-flash-lite",
+     "ok": true,
+     "ms": 3608,
+     "cached": false,
+     "error": null
+    }
+   ],
+   "engine": null
+  }
+ },
+ "quality": {
+  "kind": "scan",
+  "rotation": 0,
+  "skew": 0.0,
+  "perspective": false,
+  "blur": 1092.8,
+  "usable": true,
+  "pages": 1,
+  "ocr_engine": "doctr",
+  "ocr_conf": 0.946
+ },
+ "vendor_id": "V04",
+ "po_id": "PO-80006",
+ "po_source": "invoice",
+ "internal_ref": null,
+ "payable": 362234.04,
+ "children": null,
+ "audit": [
+  {
+   "event": "intake",
+   "data": "{\"filename\": \"t3-004-happy-blankpage.pdf\", \"sha256\": \"494bb485c203d03b03ad3dc5bc767e470165d63a86fd54ec1cc7a0ee3aee86e2\", \"sender\": \"accounts@navkarvalvestraders.com\", \"bytes\": 342895}"
+  },
+  {
+   "event": "decision",
+   "data": "{\"decision\": \"APPROVED\", \"reason\": \"All checks passed: duplicates (D1), bank (D2), 3-way match (D3) and data quality (D4).\", \"failed\": []}"
+  },
+  {
+   "event": "resolved",
+   "data": "{\"decision\": \"APPROVED\", \"payments\": [\"PAY-00001\"], \"notifications\": [], \"tasks\": []}"
+  }
+ ],
+ "notifications": [],
+ "tasks": [],
+ "wall_s": 25.26
+}

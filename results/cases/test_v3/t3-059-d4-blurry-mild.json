@@ -1,0 +1,371 @@
+{
+ "case_id": "t3-059-d4-blurry-mild",
+ "split": "test_v3",
+ "gt": {
+  "case_id": "t3-059-d4-blurry-mild",
+  "split": "t3",
+  "scenario": "d4-blurry-mild",
+  "template": "gst_bilingual",
+  "template_seen": true,
+  "format": "blur_mild",
+  "file": "t3-059-d4-blurry-mild.jpg",
+  "file_type": "jpg",
+  "currency": "INR",
+  "vendor_id": "V16",
+  "sender_email": "accounts@prithvitoolingindustri.co.in",
+  "defences": [
+   "D4"
+  ],
+  "defects": [],
+  "hard_negative": false,
+  "expected": {
+   "decision": "APPROVED",
+   "doc_type": "invoice",
+   "rule_ids": [
+    "D4.1"
+   ],
+   "autofills": [],
+   "corrections": [],
+   "vendor_request": [],
+   "children": [],
+   "payable": null
+  },
+  "fields": {
+   "document_type": "invoice",
+   "vendor_name": "Prithvi Tooling Industries",
+   "vendor_tax_id": "21PXKCP4437V1ZZ",
+   "invoice_number": "PTI1166",
+   "invoice_date": "2026-12-19",
+   "due_date": null,
+   "payment_terms": "Net 30",
+   "po_number": "PO-80116",
+   "currency": "INR",
+   "billing_period": null,
+   "line_items": [
+    {
+     "item_code": "PTI-INS4",
+     "description": "Turning insert CNMG (box of 10)",
+     "quantity": 8.0,
+     "unit_price": 5271,
+     "amount": 42168.0
+    },
+    {
+     "item_code": "PTI-EMIL",
+     "description": "End mill 12 mm 4-flute",
+     "quantity": 12.0,
+     "unit_price": 3111,
+     "amount": 37332.0
+    },
+    {
+     "item_code": "PTI-DRL10",
+     "description": "Carbide drill 10 mm",
+     "quantity": 10.0,
+     "unit_price": 2563,
+     "amount": 25630.0
+    }
+   ],
+   "extra_charges": [],
+   "subtotal": 105130.0,
+   "tax_rate": 18.0,
+   "tax_amount": 18923.4,
+   "total": 124053.4,
+   "amount_in_words": "Rupees One Lakh Twenty-Four Thousand Fifty-Three and Forty Paise Only",
+   "prices_include_tax": false,
+   "bank": {
+    "account_holder": "Prithvi Tooling Industries",
+    "account_number": "31378847654672",
+    "ifsc": "PUNB0724536",
+    "swift": "PUNBINBB",
+    "bank_name": "Punjab National Bank"
+   }
+  },
+  "truth": {
+   "subtotal": 105130.0,
+   "tax_amount": 18923.4,
+   "total": 124053.4,
+   "vendor_id": "V16",
+   "po_id": "PO-80116",
+   "invoice_number": "PTI1166"
+  },
+  "preconditions": [],
+  "damage": {},
+  "note": "",
+  "extra": {},
+  "original": null
+ },
+ "ok": true,
+ "decision": "APPROVED",
+ "reason": "All checks passed: duplicates (D1), bank (D2), 3-way match (D3) and data quality (D4). Work completed automatically: D4.6.",
+ "kind": "STRAIGHT_THROUGH",
+ "rules": [],
+ "ext": {
+  "document_type": "invoice",
+  "vendor_name": "Prithvi Tooling Industries",
+  "vendor_tax_id": "21PXKCP4437V1ZZ",
+  "vendor_address": "10, Okhla Phase I, Bhubaneswar 653286, Odisha",
+  "invoice_number": "PTI1166",
+  "invoice_date": "2026-12-19",
+  "due_date": "2027-01-18",
+  "payment_terms": "Net 30",
+  "po_number": "PO-80116",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "PTI-INS4",
+    "description": "Turning insertCNMG (box of 10)",
+    "quantity": 8.0,
+    "unit_price": 5271.0,
+    "amount": 42168.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "PTI-EMIL",
+    "description": "End mill 12mm 4-flute",
+    "quantity": 12.0,
+    "unit_price": 3111.0,
+    "amount": 37332.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "PTI-DRL10",
+    "description": "Carbide drill 10 mm",
+    "quantity": 10.0,
+    "unit_price": 2563.0,
+    "amount": 25630.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 105130.0,
+  "tax_rate": 18.0,
+  "tax_amount": 18923.4,
+  "tax_breakdown": [
+   {
+    "rate": 18.0,
+    "taxable": 105130.0,
+    "tax": 18923.4
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 124053.4,
+  "amount_in_words": "Rupees One Lakh Twenty-Four Thousand Fifty-Three and Forty Paise Only",
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Prithvi Tooling Industries",
+   "account_number": "31378847654672",
+   "ifsc": "PUNB0724536",
+   "swift": "PUNBINBB",
+   "bank_name": "Punjab National Bank"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "ext_read": {
+  "document_type": "invoice",
+  "vendor_name": "Prithvi Tooling Industries",
+  "vendor_tax_id": "21PXKCP4437V1ZZ",
+  "vendor_address": "10, Okhla Phase I, Bhubaneswar 653286, Odisha",
+  "invoice_number": "PTI1166",
+  "invoice_date": "2026-12-19",
+  "due_date": null,
+  "payment_terms": "Net 30",
+  "po_number": "PO-80116",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "PTI-INS4",
+    "description": "Turning insertCNMG (box of 10)",
+    "quantity": 8.0,
+    "unit_price": 5271.0,
+    "amount": 42168.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "PTI-EMIL",
+    "description": "End mill 12mm 4-flute",
+    "quantity": 12.0,
+    "unit_price": 3111.0,
+    "amount": 37332.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "PTI-DRL10",
+    "description": "Carbide drill 10 mm",
+    "quantity": 10.0,
+    "unit_price": 2563.0,
+    "amount": 25630.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 105130.0,
+  "tax_rate": 18.0,
+  "tax_amount": 18923.4,
+  "tax_breakdown": [
+   {
+    "rate": 18.0,
+    "taxable": 105130.0,
+    "tax": 18923.4
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 124053.4,
+  "amount_in_words": "Rupees One Lakh Twenty-Four Thousand Fifty-Three and Forty Paise Only",
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Prithvi Tooling Industries",
+   "account_number": "31378847654672",
+   "ifsc": "PUNB0724536",
+   "swift": "PUNBINBB",
+   "bank_name": "Punjab National Bank"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "fills": [
+  {
+   "field": "due_date",
+   "value": "2027-01-18",
+   "source": "terms",
+   "how": "invoice date + 'Net 30'"
+  }
+ ],
+ "corrections": [],
+ "missing": [],
+ "timings": {
+  "intake": 0.9,
+  "read": 8324.9,
+  "extract": 17911.0,
+  "verify": 18.0,
+  "match": 7.9,
+  "D0": 1.1,
+  "D1": 6.4,
+  "D2": 2.4,
+  "D3": 1.0,
+  "D4": 1.0,
+  "decide": 1.0,
+  "resolve": 13.8,
+  "total": 26338.5,
+  "complete": 26338.5
+ },
+ "cost_usd": 0.0008512,
+ "cached": false,
+ "readers": {
+  "ocr": {
+   "ok": true,
+   "model": "gemini:gemini-3.1-flash-lite",
+   "ms": 4094,
+   "cached": false,
+   "error": null,
+   "tried": [
+    {
+     "model": "groq:openai/gpt-oss-120b",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: groq:openai/gpt-oss-120b rate-limited until 02:24"
+    },
+    {
+     "model": "gemini:gemini-3.5-flash-lite",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: gemini:gemini-3.5-flash-lite rate-limited until 04:42"
+    },
+    {
+     "model": "gemini:gemini-3.1-flash-lite",
+     "ok": true,
+     "ms": 4094,
+     "cached": false,
+     "error": null
+    }
+   ],
+   "engine": "doctr"
+  },
+  "vision": {
+   "ok": true,
+   "model": "gemini:gemini-3.1-flash-lite",
+   "ms": 3110,
+   "cached": false,
+   "error": null,
+   "tried": [
+    {
+     "model": "gemini:gemini-3.5-flash",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: gemini:gemini-3.5-flash rate-limited until 02:24"
+    },
+    {
+     "model": "gemini:gemini-3.5-flash-lite",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: gemini:gemini-3.5-flash-lite rate-limited until 04:42"
+    },
+    {
+     "model": "gemini:gemini-3.1-flash-lite",
+     "ok": true,
+     "ms": 3110,
+     "cached": false,
+     "error": null
+    }
+   ],
+   "engine": null
+  }
+ },
+ "quality": {
+  "kind": "scan",
+  "rotation": 0,
+  "skew": 0.0,
+  "perspective": false,
+  "blur": 36.2,
+  "usable": true,
+  "pages": 1,
+  "ocr_engine": "doctr",
+  "ocr_conf": 0.916
+ },
+ "vendor_id": "V16",
+ "po_id": "PO-80116",
+ "po_source": "invoice",
+ "internal_ref": null,
+ "payable": 124053.4,
+ "children": null,
+ "audit": [
+  {
+   "event": "intake",
+   "data": "{\"filename\": \"t3-059-d4-blurry-mild.jpg\", \"sha256\": \"4af40693905a2e56c1e5b47076f61a144d918bf3888656459088cb6f12c9877b\", \"sender\": \"accounts@prithvitoolingindustri.co.in\", \"bytes\": 241775}"
+  },
+  {
+   "event": "decision",
+   "data": "{\"decision\": \"APPROVED\", \"reason\": \"All checks passed: duplicates (D1), bank (D2), 3-way match (D3) and data quality (D4). Work completed automatically: D4.6.\", \"failed\": []}"
+  },
+  {
+   "event": "resolved",
+   "data": "{\"decision\": \"APPROVED\", \"payments\": [\"PAY-00001\"], \"notifications\": [], \"tasks\": []}"
+  }
+ ],
+ "notifications": [],
+ "tasks": [],
+ "wall_s": 26.34
+}

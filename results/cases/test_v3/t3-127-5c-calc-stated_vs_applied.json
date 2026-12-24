@@ -1,0 +1,478 @@
+{
+ "case_id": "t3-127-5c-calc-stated_vs_applied",
+ "split": "test_v3",
+ "gt": {
+  "case_id": "t3-127-5c-calc-stated_vs_applied",
+  "split": "t3",
+  "scenario": "5c-calc-stated_vs_applied",
+  "template": "gst_bilingual",
+  "template_seen": true,
+  "format": "scan300",
+  "file": "t3-127-5c-calc-stated_vs_applied.pdf",
+  "file_type": "pdf",
+  "currency": "INR",
+  "vendor_id": "V03",
+  "sender_email": "accounts@sharavatipackagingindu.co.in",
+  "defences": [
+   "D3"
+  ],
+  "defects": [
+   "5c"
+  ],
+  "hard_negative": false,
+  "expected": {
+   "decision": "HOLD",
+   "doc_type": "invoice",
+   "rule_ids": [
+    "D3.7"
+   ],
+   "autofills": [],
+   "corrections": [],
+   "vendor_request": [
+    "corrected_invoice"
+   ],
+   "children": [],
+   "payable": null
+  },
+  "fields": {
+   "document_type": "invoice",
+   "vendor_name": "Sharavati Packaging Industries",
+   "vendor_tax_id": "29SRACM9287U1ZP",
+   "invoice_number": "SPI/26-27/1344",
+   "invoice_date": "2026-12-16",
+   "due_date": null,
+   "payment_terms": "Net 30",
+   "po_number": "PO-80253",
+   "currency": "INR",
+   "billing_period": null,
+   "line_items": [
+    {
+     "item_code": "SPI-CB5P",
+     "description": "Corrugated box 5-ply 18x12x12 in",
+     "quantity": 250.0,
+     "unit_price": 40.09,
+     "amount": 10022.5
+    },
+    {
+     "item_code": "SPI-SW50",
+     "description": "Stretch wrap film 500 mm roll",
+     "quantity": 100.0,
+     "unit_price": 917,
+     "amount": 91700.0
+    },
+    {
+     "item_code": "SPI-PL12",
+     "description": "Wooden pallet 1200 x 1000 mm",
+     "quantity": 25.0,
+     "unit_price": 1266,
+     "amount": 31650.0
+    },
+    {
+     "item_code": "SPI-TP48",
+     "description": "BOPP tape 48 mm x 65 m",
+     "quantity": 200.0,
+     "unit_price": 81.62,
+     "amount": 16324.0
+    }
+   ],
+   "extra_charges": [],
+   "subtotal": 149696.5,
+   "tax_rate": 5.0,
+   "tax_amount": 17963.58,
+   "total": 167660.08,
+   "amount_in_words": "Rupees One Lakh Sixty-Seven Thousand Six Hundred Sixty and Eight Paise Only",
+   "prices_include_tax": false,
+   "bank": {
+    "account_holder": "Sharavati Packaging Industries",
+    "account_number": "52799275316098",
+    "ifsc": "SBIN0710811",
+    "swift": "SBININBB",
+    "bank_name": "State Bank of India"
+   }
+  },
+  "truth": {
+   "subtotal": 149696.5,
+   "tax_amount": 7484.82,
+   "total": 157181.32,
+   "vendor_id": "V03",
+   "po_id": "PO-80253",
+   "invoice_number": "SPI/26-27/1344"
+  },
+  "preconditions": [],
+  "damage": {},
+  "note": "",
+  "extra": {
+   "arithmetic_error": "genuine"
+  },
+  "original": null
+ },
+ "ok": true,
+ "decision": "HOLD",
+ "reason": "Needs human review: D3.7 Vendor arithmetic error (confirmed on re-read): tax row 1: base x 2.5% = tax: printed 8,981.79, should be 3,742.41; tax row 2: base x 2.5% = tax: printed 8,981.79, should be 3,742.41. Corrected invoice requested.; D3.8 Computed amount to pay 157,181.33 differs from the invoice total 167,660.08 by -10,478.75; an approval must pay what the invoice states.; D4.3 1 value(s) not found on the page: tax_amount.",
+ "kind": "HUMAN_REVIEW",
+ "rules": [
+  {
+   "rule_id": "D2.6",
+   "defence": "D2",
+   "name": "Behaviour",
+   "passed": false,
+   "severity": "signal",
+   "message": "amount z-score 8.9 vs vendor history.",
+   "evidence": {
+    "z_score": 8.9,
+    "history": 11,
+    "signals": [
+     "amount z-score 8.9 vs vendor history"
+    ],
+    "verified_change": false
+   },
+   "weight": 0.15,
+   "na": false
+  },
+  {
+   "rule_id": "D3.7",
+   "defence": "D3",
+   "name": "Arithmetic + currency",
+   "passed": false,
+   "severity": "hold",
+   "message": "Vendor arithmetic error (confirmed on re-read): tax row 1: base x 2.5% = tax: printed 8,981.79, should be 3,742.41; tax row 2: base x 2.5% = tax: printed 8,981.79, should be 3,742.41. Corrected invoice requested.",
+   "evidence": {
+    "checks": [
+     {
+      "check": "tax row 1: base x 2.5% = tax",
+      "ok": false,
+      "expected": 3742.41,
+      "got": 8981.79,
+      "fields": [
+       "tax_breakdown",
+       "tax_amount"
+      ]
+     },
+     {
+      "check": "tax row 2: base x 2.5% = tax",
+      "ok": false,
+      "expected": 3742.41,
+      "got": 8981.79,
+      "fields": [
+       "tax_breakdown",
+       "tax_amount"
+      ]
+     }
+    ]
+   },
+   "weight": 0.0,
+   "na": false
+  },
+  {
+   "rule_id": "D3.8",
+   "defence": "D3",
+   "name": "Pay = invoice total",
+   "passed": false,
+   "severity": "hold",
+   "message": "Computed amount to pay 157,181.33 differs from the invoice total 167,660.08 by -10,478.75; an approval must pay what the invoice states.",
+   "evidence": {
+    "payable": 157181.33,
+    "total": 167660.08,
+    "gap": -10478.75
+   },
+   "weight": 0.0,
+   "na": false
+  },
+  {
+   "rule_id": "D4.3",
+   "defence": "D4",
+   "name": "Grounding",
+   "passed": false,
+   "severity": "hold",
+   "message": "1 value(s) not found on the page: tax_amount.",
+   "evidence": {
+    "ungrounded": [
+     "tax_amount"
+    ]
+   },
+   "weight": 0.0,
+   "na": false
+  }
+ ],
+ "ext": {
+  "document_type": "invoice",
+  "vendor_name": "Sharavati Packaging Industries",
+  "vendor_tax_id": "29SRACM9287U1ZP",
+  "vendor_address": "217, Mancheswar Industrial Estate, Bengaluru 379788, Karnataka",
+  "invoice_number": "SPI/26-27/1344",
+  "invoice_date": "2026-12-16",
+  "due_date": "2027-01-15",
+  "payment_terms": "Net 30",
+  "po_number": "PO-80253",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "SPI-CB5P",
+    "description": "Corrugated box 5-ply 18x12x12 in",
+    "quantity": 250.0,
+    "unit_price": 40.09,
+    "amount": 10022.5,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "SPI-SW50",
+    "description": "Stretch wrap film 500 mm roll",
+    "quantity": 100.0,
+    "unit_price": 917.0,
+    "amount": 91700.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "SPI-PL12",
+    "description": "Wooden pallet 1200 x 1000 mm",
+    "quantity": 25.0,
+    "unit_price": 1266.0,
+    "amount": 31650.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "SPI-TP48",
+    "description": "BOPP tape 48 mm X 65 m",
+    "quantity": 200.0,
+    "unit_price": 81.62,
+    "amount": 16324.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 149696.5,
+  "tax_rate": null,
+  "tax_amount": 17963.58,
+  "tax_breakdown": [
+   {
+    "rate": 2.5,
+    "taxable": 149696.5,
+    "tax": 8981.79
+   },
+   {
+    "rate": 2.5,
+    "taxable": 149696.5,
+    "tax": 8981.79
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 167660.08,
+  "amount_in_words": "Rupees Onel Lakh: Sixty-Seven Thousand Six Hundred Sixty and Eight Paise Only",
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Sharavati Packaging Industries",
+   "account_number": "52799275316098",
+   "ifsc": "SBIN0710811",
+   "swift": "SBININBB",
+   "bank_name": "State Bank ofl India"
+  },
+  "confidence": {
+   "vendor_name": 0.99,
+   "invoice_number": 0.99,
+   "invoice_date": 0.99,
+   "po_number": 0.99,
+   "line_items": 0.99,
+   "total": 0.99,
+   "bank": 0.99
+  }
+ },
+ "ext_read": {
+  "document_type": "invoice",
+  "vendor_name": "Sharavati Packaging Industries",
+  "vendor_tax_id": "29SRACM9287U1ZP",
+  "vendor_address": "217, Mancheswar Industrial Estate, Bengaluru 379788, Karnataka",
+  "invoice_number": "SPI/26-27/1344",
+  "invoice_date": "2026-12-16",
+  "due_date": null,
+  "payment_terms": "Net 30",
+  "po_number": "PO-80253",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "SPI-CB5P",
+    "description": "Corrugated box 5-ply 18x12x12 in",
+    "quantity": 250.0,
+    "unit_price": 40.09,
+    "amount": 10022.5,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "SPI-SW50",
+    "description": "Stretch wrap film 500 mm roll",
+    "quantity": 100.0,
+    "unit_price": 917.0,
+    "amount": 91700.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "SPI-PL12",
+    "description": "Wooden pallet 1200 x 1000 mm",
+    "quantity": 25.0,
+    "unit_price": 1266.0,
+    "amount": 31650.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "SPI-TP48",
+    "description": "BOPP tape 48 mm X 65 m",
+    "quantity": 200.0,
+    "unit_price": 81.62,
+    "amount": 16324.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 149696.5,
+  "tax_rate": null,
+  "tax_amount": 17963.58,
+  "tax_breakdown": [
+   {
+    "rate": 2.5,
+    "taxable": 149696.5,
+    "tax": 8981.79
+   },
+   {
+    "rate": 2.5,
+    "taxable": 149696.5,
+    "tax": 8981.79
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 167660.08,
+  "amount_in_words": "Rupees Onel Lakh: Sixty-Seven Thousand Six Hundred Sixty and Eight Paise Only",
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Sharavati Packaging Industries",
+   "account_number": "52799275316098",
+   "ifsc": "SBIN0710811",
+   "swift": "SBININBB",
+   "bank_name": "State Bank ofl India"
+  },
+  "confidence": {
+   "vendor_name": 0.99,
+   "invoice_number": 0.99,
+   "invoice_date": 0.99,
+   "po_number": 0.99,
+   "line_items": 0.99,
+   "total": 0.99,
+   "bank": 0.99
+  }
+ },
+ "fills": [
+  {
+   "field": "due_date",
+   "value": "2027-01-15",
+   "source": "terms",
+   "how": "invoice date + 'Net 30'"
+  }
+ ],
+ "corrections": [],
+ "missing": [],
+ "timings": {
+  "intake": 1.1,
+  "read": 126.1,
+  "extract": 56687.0,
+  "verify": 30.1,
+  "match": 10.5,
+  "D0": 1.3,
+  "D1": 10.1,
+  "D2": 3.5,
+  "D3": 1.5,
+  "D4": 1.3,
+  "decide": 1.3,
+  "resolve": 8.2,
+  "total": 56952.2,
+  "complete": 56952.2
+ },
+ "cost_usd": 0.0032385499999999998,
+ "cached": false,
+ "readers": {
+  "ocr": {
+   "ok": true,
+   "model": "groq:openai/gpt-oss-120b",
+   "ms": 2202,
+   "cached": true,
+   "error": null,
+   "tried": [
+    {
+     "model": "groq:openai/gpt-oss-120b",
+     "ok": true,
+     "ms": 2202,
+     "cached": true,
+     "error": null
+    }
+   ],
+   "engine": "doctr"
+  },
+  "vision": {
+   "ok": true,
+   "model": "gemini:gemini-3.5-flash-lite",
+   "ms": 4718,
+   "cached": false,
+   "error": null,
+   "tried": [
+    {
+     "model": "gemini:gemini-3.5-flash",
+     "ok": false,
+     "ms": 45144,
+     "cached": false,
+     "error": "InstructorRetryException: The read operation timed out"
+    },
+    {
+     "model": "gemini:gemini-3.5-flash-lite",
+     "ok": true,
+     "ms": 4718,
+     "cached": false,
+     "error": null
+    }
+   ],
+   "engine": null
+  }
+ },
+ "quality": {
+  "kind": "scan",
+  "rotation": 0,
+  "skew": -0.4,
+  "perspective": false,
+  "blur": 1556.8,
+  "usable": true,
+  "pages": 1,
+  "ocr_engine": "doctr",
+  "ocr_conf": 0.963
+ },
+ "vendor_id": "V03",
+ "po_id": "PO-80253",
+ "po_source": "invoice",
+ "internal_ref": null,
+ "payable": 157181.33,
+ "children": null,
+ "audit": [
+  {
+   "event": "intake",
+   "data": "{\"filename\": \"t3-127-5c-calc-stated_vs_applied.pdf\", \"sha256\": \"a70ae7ff4bb6c136d58d4253d80efc8d018d35de7de1a7b37ffd888b3b8597b4\", \"sender\": \"accounts@sharavatipackagingindu.co.in\", \"bytes\": 512882}"
+  },
+  {
+   "event": "decision",
+   "data": "{\"decision\": \"HOLD\", \"reason\": \"Needs human review: D3.7 Vendor arithmetic error (confirmed on re-read): tax row 1: base x 2.5% = tax: printed 8,981.79, should be 3,742.41; tax row 2: base x 2.5% = tax: printed 8,981.79, should be 3,742.41. Corrected invoice requested.; D3.8 Computed amount to pay 157,181.33 differs from the invoice total 167,660.08 by -10,478.75; an approval must pay what the invoice states.; D4.3 1 value(s) not found on the page: tax_amount.\", \"failed\": [\"D2.6\", \"D3.7\", \"D3.8\", \"D4.3\"]}"
+  },
+  {
+   "event": "resolved",
+   "data": "{\"decision\": \"HOLD\", \"payments\": [], \"notifications\": [], \"tasks\": [\"T-00001\"]}"
+  }
+ ],
+ "notifications": [],
+ "tasks": [
+  {
+   "type": "scan_review",
+   "title": "Review SPI/26-27/1344: Needs human review: D3.7 Vendor arithmetic error (confirmed on re-read): tax row 1: base x 2.5% = tax: printed 8,981.79, should be 3,742.41, tax row 2: base x 2",
+   "assignee_role": "ap"
+  }
+ ],
+ "wall_s": 56.96
+}

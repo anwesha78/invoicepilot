@@ -1,0 +1,382 @@
+{
+ "case_id": "t3-098-5d-typo-item_code",
+ "split": "test_v3",
+ "gt": {
+  "case_id": "t3-098-5d-typo-item_code",
+  "split": "t3",
+  "scenario": "5d-typo-item_code",
+  "template": "utility",
+  "template_seen": true,
+  "format": "scan300",
+  "file": "t3-098-5d-typo-item_code.pdf",
+  "file_type": "pdf",
+  "currency": "INR",
+  "vendor_id": "V18",
+  "sender_email": "accounts@malabarlogisticsindust.in",
+  "defences": [
+   "D4"
+  ],
+  "defects": [
+   "5d"
+  ],
+  "hard_negative": false,
+  "expected": {
+   "decision": "APPROVED",
+   "doc_type": "invoice",
+   "rule_ids": [
+    "D4.6"
+   ],
+   "autofills": [],
+   "corrections": [
+    {
+     "field": "line_items.0.item_code",
+     "from": "MLI-FTL23",
+     "to": "MLI-FTL32"
+    }
+   ],
+   "vendor_request": [],
+   "children": [],
+   "payable": null
+  },
+  "fields": {
+   "document_type": "invoice",
+   "vendor_name": "Malabar Logistics Industries",
+   "vendor_tax_id": "32MDGCA1843M1Z9",
+   "invoice_number": "INV-01680",
+   "invoice_date": "2026-12-15",
+   "due_date": null,
+   "payment_terms": "Net 45",
+   "po_number": "PO-80190",
+   "currency": "INR",
+   "billing_period": "Nov 2026",
+   "line_items": [
+    {
+     "item_code": "MLI-FTL23",
+     "description": "FTL trip 32 ft container",
+     "quantity": 5.0,
+     "unit_price": 45976,
+     "amount": 229880.0
+    },
+    {
+     "item_code": "MLI-WHS1",
+     "description": "Warehousing per pallet-month",
+     "quantity": 20.0,
+     "unit_price": 562,
+     "amount": 11240.0
+    }
+   ],
+   "extra_charges": [],
+   "subtotal": 241120.0,
+   "tax_rate": 18.0,
+   "tax_amount": 43401.6,
+   "total": 284521.6,
+   "amount_in_words": null,
+   "prices_include_tax": false,
+   "bank": {
+    "account_holder": "Malabar Logistics Industries",
+    "account_number": "22004574335752",
+    "ifsc": "ICIC0845992",
+    "swift": "ICICINBB",
+    "bank_name": "ICICI Bank"
+   }
+  },
+  "truth": {
+   "subtotal": 241120.0,
+   "tax_amount": 43401.6,
+   "total": 284521.6,
+   "vendor_id": "V18",
+   "po_id": "PO-80190",
+   "invoice_number": "INV-01680"
+  },
+  "preconditions": [],
+  "damage": {},
+  "note": "",
+  "extra": {},
+  "original": null
+ },
+ "ok": true,
+ "decision": "APPROVED",
+ "reason": "All checks passed: duplicates (D1), bank (D2), 3-way match (D3) and data quality (D4). Work completed automatically: D4.1, D4.6. Signals noted (not blocking): D2.6 amount z-score 4.3 vs vendor history.",
+ "kind": "STRAIGHT_THROUGH",
+ "rules": [
+  {
+   "rule_id": "D2.6",
+   "defence": "D2",
+   "name": "Behaviour",
+   "passed": false,
+   "severity": "signal",
+   "message": "amount z-score 4.3 vs vendor history.",
+   "evidence": {
+    "z_score": 4.34,
+    "history": 7,
+    "signals": [
+     "amount z-score 4.3 vs vendor history"
+    ],
+    "verified_change": false
+   },
+   "weight": 0.15,
+   "na": false
+  }
+ ],
+ "ext": {
+  "document_type": "invoice",
+  "vendor_name": "Malabar Logistics Industries",
+  "vendor_tax_id": "32MDGCA1843M1Z9",
+  "vendor_address": null,
+  "invoice_number": "INV-01680",
+  "invoice_date": "2026-12-15",
+  "due_date": "2027-01-29",
+  "payment_terms": "Net 45",
+  "po_number": "PO-80190",
+  "currency": "INR",
+  "billing_period": "Nov 2026",
+  "line_items": [
+   {
+    "item_code": "MLI-FTL32",
+    "description": "FTL trip 32 ft container",
+    "quantity": 5.0,
+    "unit_price": 45976.0,
+    "amount": 229880.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "MLI-WHS1",
+    "description": "Warehousing per pallet-month",
+    "quantity": 20.0,
+    "unit_price": 562.0,
+    "amount": 11240.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 241120.0,
+  "tax_rate": 18.0,
+  "tax_amount": 43401.6,
+  "tax_breakdown": [
+   {
+    "rate": 18.0,
+    "taxable": 241120.0,
+    "tax": 43401.6
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 284521.6,
+  "amount_in_words": null,
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Malabar Logistics Industries",
+   "account_number": "22004574335752",
+   "ifsc": "ICIC0845992",
+   "swift": "ICICINBB",
+   "bank_name": "ICICI Bank"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "ext_read": {
+  "document_type": "invoice",
+  "vendor_name": "Malabar Logistics Industries",
+  "vendor_tax_id": "32MDGCA1843M1Z9",
+  "vendor_address": null,
+  "invoice_number": "INV-01680",
+  "invoice_date": "2026-12-15",
+  "due_date": null,
+  "payment_terms": "Net 45",
+  "po_number": "PO-80190",
+  "currency": "INR",
+  "billing_period": "Nov 2026",
+  "line_items": [
+   {
+    "item_code": "MLI-FTL23",
+    "description": "FTL trip 32 ft container",
+    "quantity": 5.0,
+    "unit_price": 45976.0,
+    "amount": 229880.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "MLI-WHS1",
+    "description": "Warehousing per pallet-month",
+    "quantity": 20.0,
+    "unit_price": 562.0,
+    "amount": 11240.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 241120.0,
+  "tax_rate": 18.0,
+  "tax_amount": 43401.6,
+  "tax_breakdown": [
+   {
+    "rate": 18.0,
+    "taxable": 241120.0,
+    "tax": 43401.6
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 284521.6,
+  "amount_in_words": null,
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Malabar Logistics Industries",
+   "account_number": "22004574335752",
+   "ifsc": "ICIC0845992",
+   "swift": "ICICINBB",
+   "bank_name": "ICICI Bank"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "fills": [
+  {
+   "field": "due_date",
+   "value": "2027-01-29",
+   "source": "terms",
+   "how": "invoice date + 'Net 45'"
+  }
+ ],
+ "corrections": [
+  {
+   "field": "line_items.0.item_code",
+   "from": "MLI-FTL23",
+   "to": "MLI-FTL32",
+   "why": "description + price match PO line"
+  }
+ ],
+ "missing": [],
+ "timings": {
+  "intake": 0.8,
+  "read": 8505.7,
+  "extract": 13617.9,
+  "verify": 10.7,
+  "match": 9.6,
+  "D0": 1.2,
+  "D1": 9.8,
+  "D2": 2.8,
+  "D3": 1.0,
+  "D4": 1.4,
+  "decide": 1.4,
+  "resolve": 12.8,
+  "total": 22230.5,
+  "complete": 22230.5
+ },
+ "cost_usd": 0.0007716000000000001,
+ "cached": false,
+ "readers": {
+  "ocr": {
+   "ok": true,
+   "model": "gemini:gemini-3.1-flash-lite",
+   "ms": 4582,
+   "cached": false,
+   "error": null,
+   "tried": [
+    {
+     "model": "groq:openai/gpt-oss-120b",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: groq:openai/gpt-oss-120b rate-limited until 02:24"
+    },
+    {
+     "model": "gemini:gemini-3.5-flash-lite",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: gemini:gemini-3.5-flash-lite rate-limited until 04:42"
+    },
+    {
+     "model": "gemini:gemini-3.1-flash-lite",
+     "ok": true,
+     "ms": 4582,
+     "cached": false,
+     "error": null
+    }
+   ],
+   "engine": "doctr"
+  },
+  "vision": {
+   "ok": true,
+   "model": "gemini:gemini-3.1-flash-lite",
+   "ms": 4709,
+   "cached": false,
+   "error": null,
+   "tried": [
+    {
+     "model": "gemini:gemini-3.5-flash",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: gemini:gemini-3.5-flash rate-limited until 02:24"
+    },
+    {
+     "model": "gemini:gemini-3.5-flash-lite",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: gemini:gemini-3.5-flash-lite rate-limited until 04:42"
+    },
+    {
+     "model": "gemini:gemini-3.1-flash-lite",
+     "ok": true,
+     "ms": 4709,
+     "cached": false,
+     "error": null
+    }
+   ],
+   "engine": null
+  }
+ },
+ "quality": {
+  "kind": "scan",
+  "rotation": 0,
+  "skew": 0.0,
+  "perspective": true,
+  "blur": 1292.3,
+  "usable": true,
+  "pages": 1,
+  "ocr_engine": "doctr",
+  "ocr_conf": 0.993
+ },
+ "vendor_id": "V18",
+ "po_id": "PO-80190",
+ "po_source": "invoice",
+ "internal_ref": null,
+ "payable": 284521.6,
+ "children": null,
+ "audit": [
+  {
+   "event": "intake",
+   "data": "{\"filename\": \"t3-098-5d-typo-item_code.pdf\", \"sha256\": \"ee39a930ed9c485042d121c989d923c9054058580e9822571d7451beeef1276d\", \"sender\": \"accounts@malabarlogisticsindust.in\", \"bytes\": 526248}"
+  },
+  {
+   "event": "decision",
+   "data": "{\"decision\": \"APPROVED\", \"reason\": \"All checks passed: duplicates (D1), bank (D2), 3-way match (D3) and data quality (D4). Work completed automatically: D4.1, D4.6. Signals noted (not blocking): D2.6 amount z-score 4.3 vs vendor history.\", \"failed\": [\"D2.6\"]}"
+  },
+  {
+   "event": "resolved",
+   "data": "{\"decision\": \"APPROVED\", \"payments\": [\"PAY-00001\"], \"notifications\": [], \"tasks\": []}"
+  }
+ ],
+ "notifications": [],
+ "tasks": [],
+ "wall_s": 22.23
+}

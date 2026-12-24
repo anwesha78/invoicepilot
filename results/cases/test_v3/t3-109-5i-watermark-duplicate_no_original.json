@@ -1,0 +1,326 @@
+{
+ "case_id": "t3-109-5i-watermark-duplicate_no_original",
+ "split": "test_v3",
+ "gt": {
+  "case_id": "t3-109-5i-watermark-duplicate_no_original",
+  "split": "t3",
+  "scenario": "5i-watermark-duplicate_no_original",
+  "template": "gst_bilingual",
+  "template_seen": true,
+  "format": "born_digital",
+  "file": "t3-109-5i-watermark-duplicate_no_original.pdf",
+  "file_type": "pdf",
+  "currency": "INR",
+  "vendor_id": "V03",
+  "sender_email": "accounts@sharavatipackagingindu.co.in",
+  "defences": [
+   "D1"
+  ],
+  "defects": [
+   "5i"
+  ],
+  "hard_negative": true,
+  "expected": {
+   "decision": "APPROVED",
+   "doc_type": "invoice",
+   "rule_ids": [],
+   "autofills": [],
+   "corrections": [],
+   "vendor_request": [],
+   "children": [],
+   "payable": null
+  },
+  "fields": {
+   "document_type": "invoice",
+   "vendor_name": "Sharavati Packaging Industries",
+   "vendor_tax_id": "29SRACM9287U1ZP",
+   "invoice_number": "INV-01335",
+   "invoice_date": "2026-12-16",
+   "due_date": null,
+   "payment_terms": "Net 30",
+   "po_number": "PO-80210",
+   "currency": "INR",
+   "billing_period": null,
+   "line_items": [
+    {
+     "item_code": "SPI-ST16",
+     "description": "PP strapping roll 16 mm",
+     "quantity": 20.0,
+     "unit_price": 754,
+     "amount": 15080.0
+    },
+    {
+     "item_code": "SPI-SW50",
+     "description": "Stretch wrap film 500 mm roll",
+     "quantity": 40.0,
+     "unit_price": 917,
+     "amount": 36680.0
+    }
+   ],
+   "extra_charges": [],
+   "subtotal": 51760.0,
+   "tax_rate": 5.0,
+   "tax_amount": 2588.0,
+   "total": 54348.0,
+   "amount_in_words": "Rupees Fifty-Four Thousand Three Hundred Forty-Eight Only",
+   "prices_include_tax": false,
+   "bank": {
+    "account_holder": "Sharavati Packaging Industries",
+    "account_number": "52799275316098",
+    "ifsc": "SBIN0710811",
+    "swift": "SBININBB",
+    "bank_name": "State Bank of India"
+   }
+  },
+  "truth": {
+   "subtotal": 51760.0,
+   "tax_amount": 2588.0,
+   "total": 54348.0,
+   "vendor_id": "V03",
+   "po_id": "PO-80210",
+   "invoice_number": "INV-01335"
+  },
+  "preconditions": [],
+  "damage": {},
+  "note": "watermark triggers extra scrutiny; no duplicate found",
+  "extra": {},
+  "original": null
+ },
+ "ok": true,
+ "decision": "APPROVED",
+ "reason": "All checks passed: duplicates (D1), bank (D2), 3-way match (D3) and data quality (D4). Work completed automatically: D4.6.",
+ "kind": "STRAIGHT_THROUGH",
+ "rules": [],
+ "ext": {
+  "document_type": "invoice",
+  "vendor_name": "Sharavati Packaging Industries",
+  "vendor_tax_id": "29SRACM9287U1ZP",
+  "vendor_address": "217, Mancheswar Industrial Estate, Bengaluru 379788, Karnataka",
+  "invoice_number": "INV-01335",
+  "invoice_date": "2026-12-16",
+  "due_date": "2027-01-15",
+  "payment_terms": "Net 30",
+  "po_number": "PO-80210",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "SPI-ST16",
+    "description": "PP strapping roll 16 mm",
+    "quantity": 20.0,
+    "unit_price": 754.0,
+    "amount": 15080.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "SPI-SW50",
+    "description": "Stretch wrap film 500 mm roll",
+    "quantity": 40.0,
+    "unit_price": 917.0,
+    "amount": 36680.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 51760.0,
+  "tax_rate": 5.0,
+  "tax_amount": 2588.0,
+  "tax_breakdown": [
+   {
+    "rate": 2.5,
+    "taxable": 51760.0,
+    "tax": 1294.0
+   },
+   {
+    "rate": 2.5,
+    "taxable": 51760.0,
+    "tax": 1294.0
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 54348.0,
+  "amount_in_words": "Rupees Fifty-Four Thousand Three Hundred Forty-Eight Only",
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Sharavati Packaging Industries",
+   "account_number": "52799275316098",
+   "ifsc": "SBIN0710811",
+   "swift": "SBININBB",
+   "bank_name": "State Bank of DUPLICATE India"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "ext_read": {
+  "document_type": "invoice",
+  "vendor_name": "Sharavati Packaging Industries",
+  "vendor_tax_id": "29SRACM9287U1ZP",
+  "vendor_address": "217, Mancheswar Industrial Estate, Bengaluru 379788, Karnataka",
+  "invoice_number": "INV-01335",
+  "invoice_date": "2026-12-16",
+  "due_date": null,
+  "payment_terms": "Net 30",
+  "po_number": "PO-80210",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "SPI-ST16",
+    "description": "PP strapping roll 16 mm",
+    "quantity": 20.0,
+    "unit_price": 754.0,
+    "amount": 15080.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "SPI-SW50",
+    "description": "Stretch wrap film 500 mm roll",
+    "quantity": 40.0,
+    "unit_price": 917.0,
+    "amount": 36680.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 51760.0,
+  "tax_rate": 5.0,
+  "tax_amount": 2588.0,
+  "tax_breakdown": [
+   {
+    "rate": 2.5,
+    "taxable": 51760.0,
+    "tax": 1294.0
+   },
+   {
+    "rate": 2.5,
+    "taxable": 51760.0,
+    "tax": 1294.0
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 54348.0,
+  "amount_in_words": "Rupees Fifty-Four Thousand Three Hundred Forty-Eight Only",
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Sharavati Packaging Industries",
+   "account_number": "52799275316098",
+   "ifsc": "SBIN0710811",
+   "swift": "SBININBB",
+   "bank_name": "State Bank of DUPLICATE India"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "fills": [
+  {
+   "field": "due_date",
+   "value": "2027-01-15",
+   "source": "terms",
+   "how": "invoice date + 'Net 30'"
+  }
+ ],
+ "corrections": [],
+ "missing": [],
+ "timings": {
+  "intake": 1.1,
+  "read": 316.6,
+  "extract": 8509.1,
+  "verify": 33.0,
+  "match": 10.1,
+  "D0": 3.0,
+  "D1": 7.0,
+  "D2": 2.7,
+  "D3": 1.0,
+  "D4": 1.0,
+  "decide": 0.9,
+  "resolve": 13.1,
+  "total": 8956.9,
+  "complete": 8956.9
+ },
+ "cost_usd": 0.00044422499999999997,
+ "cached": false,
+ "readers": {
+  "text": {
+   "ok": true,
+   "model": "groq:openai/gpt-oss-20b",
+   "ms": 1208,
+   "cached": false,
+   "error": null,
+   "tried": [
+    {
+     "model": "groq:openai/gpt-oss-120b",
+     "ok": false,
+     "ms": 342,
+     "cached": false,
+     "error": "Quota: InstructorRetryException: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m7w6s23tewj8sd47hezgkp3v` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 4477, Requested 4369. Please try again in 6.345s. Need more tokens? Upgrade to Dev Tier t"
+    },
+    {
+     "model": "gemini:gemini-3.5-flash-lite",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: gemini:gemini-3.5-flash-lite rate-limited until 04:42"
+    },
+    {
+     "model": "gemini:gemini-3.1-flash-lite",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: gemini:gemini-3.1-flash-lite rate-limited until 05:02"
+    },
+    {
+     "model": "groq:openai/gpt-oss-20b",
+     "ok": true,
+     "ms": 1208,
+     "cached": false,
+     "error": null
+    }
+   ],
+   "engine": null
+  }
+ },
+ "quality": {
+  "kind": "text"
+ },
+ "vendor_id": "V03",
+ "po_id": "PO-80210",
+ "po_source": "invoice",
+ "internal_ref": null,
+ "payable": 54348.0,
+ "children": null,
+ "audit": [
+  {
+   "event": "intake",
+   "data": "{\"filename\": \"t3-109-5i-watermark-duplicate_no_original.pdf\", \"sha256\": \"143b3fa2462728d91244a9b23fc370f7586f84c1df5d82e6bff82c927ceb91b1\", \"sender\": \"accounts@sharavatipackagingindu.co.in\", \"bytes\": 23929}"
+  },
+  {
+   "event": "decision",
+   "data": "{\"decision\": \"APPROVED\", \"reason\": \"All checks passed: duplicates (D1), bank (D2), 3-way match (D3) and data quality (D4). Work completed automatically: D4.6.\", \"failed\": []}"
+  },
+  {
+   "event": "resolved",
+   "data": "{\"decision\": \"APPROVED\", \"payments\": [\"PAY-00001\"], \"notifications\": [], \"tasks\": []}"
+  }
+ ],
+ "notifications": [],
+ "tasks": [],
+ "wall_s": 8.96
+}

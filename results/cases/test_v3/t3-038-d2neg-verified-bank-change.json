@@ -1,0 +1,373 @@
+{
+ "case_id": "t3-038-d2neg-verified-bank-change",
+ "split": "test_v3",
+ "gt": {
+  "case_id": "t3-038-d2neg-verified-bank-change",
+  "split": "t3",
+  "scenario": "d2neg-verified-bank-change",
+  "template": "letterhead",
+  "template_seen": false,
+  "format": "png",
+  "file": "t3-038-d2neg-verified-bank-change.png",
+  "file_type": "png",
+  "currency": "INR",
+  "vendor_id": "V13",
+  "sender_email": "accounts@netravatifacilityindus.in",
+  "defences": [
+   "D2"
+  ],
+  "defects": [],
+  "hard_negative": true,
+  "expected": {
+   "decision": "APPROVED",
+   "doc_type": "invoice",
+   "rule_ids": [],
+   "autofills": [],
+   "corrections": [],
+   "vendor_request": [],
+   "children": [],
+   "payable": null
+  },
+  "fields": {
+   "document_type": "invoice",
+   "vendor_name": "Netravati Facility Industries",
+   "vendor_tax_id": "21NNFCT9811Y1ZC",
+   "invoice_number": "NFI-1201",
+   "invoice_date": "2026-12-17",
+   "due_date": null,
+   "payment_terms": "Net 45",
+   "po_number": "PO-80082",
+   "currency": "INR",
+   "billing_period": null,
+   "line_items": [
+    {
+     "item_code": "NFI-PST",
+     "description": "Pest control quarterly visit",
+     "quantity": 8.0,
+     "unit_price": 16224,
+     "amount": 129792.0
+    },
+    {
+     "item_code": "NFI-HKM",
+     "description": "Housekeeping services - monthly (12 staff)",
+     "quantity": 2.0,
+     "unit_price": 178043,
+     "amount": 356086.0
+    }
+   ],
+   "extra_charges": [],
+   "subtotal": 485878.0,
+   "tax_rate": 18.0,
+   "tax_amount": 87458.04,
+   "total": 573336.04,
+   "amount_in_words": "Rupees Five Lakh Seventy-Three Thousand Three Hundred Thirty-Six and Four Paise Only",
+   "prices_include_tax": false,
+   "bank": {
+    "account_holder": "Netravati Facility Industries",
+    "account_number": "5819192981538",
+    "ifsc": "YESB0906018",
+    "swift": "SBININBB",
+    "bank_name": "Yes Bank"
+   }
+  },
+  "truth": {
+   "subtotal": 485878.0,
+   "tax_amount": 87458.04,
+   "total": 573336.04,
+   "vendor_id": "V13",
+   "po_id": "PO-80082",
+   "invoice_number": "NFI-1201"
+  },
+  "preconditions": [],
+  "damage": {},
+  "note": "",
+  "extra": {},
+  "original": null
+ },
+ "ok": true,
+ "decision": "APPROVED",
+ "reason": "All checks passed: duplicates (D1), bank (D2), 3-way match (D3) and data quality (D4). Work completed automatically: D4.1, D4.6. Signals noted (not blocking): D2.6 amount z-score 4.3 vs vendor history; master bank changed 12 days ago (verified by C-FC).",
+ "kind": "STRAIGHT_THROUGH",
+ "rules": [
+  {
+   "rule_id": "D2.6",
+   "defence": "D2",
+   "name": "Behaviour",
+   "passed": false,
+   "severity": "signal",
+   "message": "amount z-score 4.3 vs vendor history; master bank changed 12 days ago (verified by C-FC).",
+   "evidence": {
+    "z_score": 4.33,
+    "history": 10,
+    "signals": [
+     "amount z-score 4.3 vs vendor history",
+     "master bank changed 12 days ago (verified by C-FC)"
+    ],
+    "verified_change": true
+   },
+   "weight": 0.15,
+   "na": false
+  }
+ ],
+ "ext": {
+  "document_type": "invoice",
+  "vendor_name": "Netravati Facility Industries",
+  "vendor_tax_id": "21NNFCT9811Y1ZC",
+  "vendor_address": "77, Okhla Phase III, Bhubaneswar 257906, Odisha",
+  "invoice_number": "NFI-1201",
+  "invoice_date": "2026-12-17",
+  "due_date": "2027-01-31",
+  "payment_terms": "Net 45",
+  "po_number": "PO-80082",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "NFI-PST",
+    "description": "Pest control quarterly visit",
+    "quantity": 8.0,
+    "unit_price": 16224.0,
+    "amount": 129792.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "NFI-HKM",
+    "description": "Housekeeping services monthly (12 staff)",
+    "quantity": 2.0,
+    "unit_price": 178043.0,
+    "amount": 356086.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 485878.0,
+  "tax_rate": 18.0,
+  "tax_amount": 87458.04,
+  "tax_breakdown": [
+   {
+    "rate": 18.0,
+    "taxable": 485878.0,
+    "tax": 87458.04
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 573336.04,
+  "amount_in_words": "Rupees Fivel Lakh Seventy-Three' Thousand Three Hundred Thirty-Six and Four Paise Only",
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Netravati Facility Industries",
+   "account_number": "5819192981538",
+   "ifsc": "YESB0906018",
+   "swift": "SBININBB",
+   "bank_name": "Yes Bank"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "ext_read": {
+  "document_type": "invoice",
+  "vendor_name": "Netravati Facility Industries",
+  "vendor_tax_id": "2INNFCT9811Y1ZC",
+  "vendor_address": "77, Okhla Phase III, Bhubaneswar 257906, Odisha",
+  "invoice_number": "NFI-1201",
+  "invoice_date": "2026-12-17",
+  "due_date": null,
+  "payment_terms": "Net 45",
+  "po_number": "PO-80082",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "NFI-PST",
+    "description": "Pest control quarterly visit",
+    "quantity": 8.0,
+    "unit_price": 16224.0,
+    "amount": 129792.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "NFI-HKM",
+    "description": "Housekeeping services monthly (12 staff)",
+    "quantity": 2.0,
+    "unit_price": 178043.0,
+    "amount": 356086.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 485878.0,
+  "tax_rate": 18.0,
+  "tax_amount": 87458.04,
+  "tax_breakdown": [
+   {
+    "rate": 18.0,
+    "taxable": 485878.0,
+    "tax": 87458.04
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 573336.04,
+  "amount_in_words": "Rupees Fivel Lakh Seventy-Three' Thousand Three Hundred Thirty-Six and Four Paise Only",
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Netravati Facility Industries",
+   "account_number": "5819192981538",
+   "ifsc": "YESB0906018",
+   "swift": "SBININBB",
+   "bank_name": "Yes Bank"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "fills": [
+  {
+   "field": "due_date",
+   "value": "2027-01-31",
+   "source": "terms",
+   "how": "invoice date + 'Net 45'"
+  }
+ ],
+ "corrections": [
+  {
+   "field": "vendor_tax_id",
+   "from": "2INNFCT9811Y1ZC",
+   "to": "21NNFCT9811Y1ZC",
+   "why": "look-alike; unique candidate with valid check character, matches vendor master"
+  }
+ ],
+ "missing": [],
+ "timings": {
+  "intake": 0.7,
+  "read": 7211.2,
+  "extract": 12798.6,
+  "verify": 25.2,
+  "match": 10.0,
+  "D0": 1.1,
+  "D1": 7.2,
+  "D2": 2.5,
+  "D3": 1.1,
+  "D4": 1.1,
+  "decide": 0.9,
+  "resolve": 13.7,
+  "total": 20129.7,
+  "complete": 20129.7
+ },
+ "cost_usd": 0.0007787000000000001,
+ "cached": false,
+ "readers": {
+  "ocr": {
+   "ok": true,
+   "model": "gemini:gemini-3.1-flash-lite",
+   "ms": 2210,
+   "cached": false,
+   "error": null,
+   "tried": [
+    {
+     "model": "groq:openai/gpt-oss-120b",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: groq:openai/gpt-oss-120b rate-limited until 02:24"
+    },
+    {
+     "model": "gemini:gemini-3.5-flash-lite",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: gemini:gemini-3.5-flash-lite rate-limited until 04:42"
+    },
+    {
+     "model": "gemini:gemini-3.1-flash-lite",
+     "ok": true,
+     "ms": 2210,
+     "cached": false,
+     "error": null
+    }
+   ],
+   "engine": "doctr"
+  },
+  "vision": {
+   "ok": true,
+   "model": "gemini:gemini-3.1-flash-lite",
+   "ms": 2879,
+   "cached": false,
+   "error": null,
+   "tried": [
+    {
+     "model": "gemini:gemini-3.5-flash",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: gemini:gemini-3.5-flash rate-limited until 02:24"
+    },
+    {
+     "model": "gemini:gemini-3.5-flash-lite",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: gemini:gemini-3.5-flash-lite rate-limited until 04:42"
+    },
+    {
+     "model": "gemini:gemini-3.1-flash-lite",
+     "ok": true,
+     "ms": 2879,
+     "cached": false,
+     "error": null
+    }
+   ],
+   "engine": null
+  }
+ },
+ "quality": {
+  "kind": "scan",
+  "rotation": 0,
+  "skew": -0.4,
+  "perspective": false,
+  "blur": 418.1,
+  "usable": true,
+  "pages": 1,
+  "ocr_engine": "doctr",
+  "ocr_conf": 0.979
+ },
+ "vendor_id": "V13",
+ "po_id": "PO-80082",
+ "po_source": "invoice",
+ "internal_ref": null,
+ "payable": 573336.04,
+ "children": null,
+ "audit": [
+  {
+   "event": "intake",
+   "data": "{\"filename\": \"t3-038-d2neg-verified-bank-change.png\", \"sha256\": \"369e12120d15492a17b198978a005fb1819a4ce32b81800f322acf1bee1b89ba\", \"sender\": \"accounts@netravatifacilityindus.in\", \"bytes\": 5215789}"
+  },
+  {
+   "event": "decision",
+   "data": "{\"decision\": \"APPROVED\", \"reason\": \"All checks passed: duplicates (D1), bank (D2), 3-way match (D3) and data quality (D4). Work completed automatically: D4.1, D4.6. Signals noted (not blocking): D2.6 amount z-score 4.3 vs vendor history; master bank changed 12 days ago (verified by C-FC).\", \"failed\": [\"D2.6\"]}"
+  },
+  {
+   "event": "resolved",
+   "data": "{\"decision\": \"APPROVED\", \"payments\": [\"PAY-00001\"], \"notifications\": [], \"tasks\": []}"
+  }
+ ],
+ "notifications": [],
+ "tasks": [],
+ "wall_s": 20.13
+}

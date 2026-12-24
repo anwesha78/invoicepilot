@@ -1,0 +1,411 @@
+{
+ "case_id": "t3-049-d3-wrong-tax-rate",
+ "split": "test_v3",
+ "gt": {
+  "case_id": "t3-049-d3-wrong-tax-rate",
+  "split": "t3",
+  "scenario": "d3-wrong-tax-rate",
+  "template": "letterhead",
+  "template_seen": false,
+  "format": "jpg",
+  "file": "t3-049-d3-wrong-tax-rate.jpg",
+  "file_type": "jpg",
+  "currency": "INR",
+  "vendor_id": "V04",
+  "sender_email": "accounts@navkarvalvestraders.com",
+  "defences": [
+   "D3"
+  ],
+  "defects": [],
+  "hard_negative": false,
+  "expected": {
+   "decision": "HOLD",
+   "doc_type": "invoice",
+   "rule_ids": [
+    "D3.6"
+   ],
+   "autofills": [],
+   "corrections": [],
+   "vendor_request": [],
+   "children": [],
+   "payable": null
+  },
+  "fields": {
+   "document_type": "invoice",
+   "vendor_name": "Navkar Valves Traders",
+   "vendor_tax_id": "23NJGCS7724Y1ZG",
+   "invoice_number": "INV-01758",
+   "invoice_date": "2026-12-18",
+   "due_date": null,
+   "payment_terms": "Net 45",
+   "po_number": "PO-80097",
+   "currency": "INR",
+   "billing_period": null,
+   "line_items": [
+    {
+     "item_code": "NVT-CHK40",
+     "description": "Check valve DN40 PN16",
+     "quantity": 8.0,
+     "unit_price": 7856,
+     "amount": 62848.0
+    },
+    {
+     "item_code": "NVT-FLG50",
+     "description": "Weld-neck flange DN50 PN16",
+     "quantity": 10.0,
+     "unit_price": 5213,
+     "amount": 52130.0
+    },
+    {
+     "item_code": "NVT-VLV25",
+     "description": "Stainless ball valve DN25",
+     "quantity": 10.0,
+     "unit_price": 7306,
+     "amount": 73060.0
+    }
+   ],
+   "extra_charges": [],
+   "subtotal": 188038.0,
+   "tax_rate": 28.0,
+   "tax_amount": 52650.64,
+   "total": 240688.64,
+   "amount_in_words": "Rupees Two Lakh Forty Thousand Six Hundred Eighty-Eight and Sixty-Four Paise Only",
+   "prices_include_tax": false,
+   "bank": {
+    "account_holder": "Navkar Valves Traders",
+    "account_number": "38994878036012",
+    "ifsc": "SBIN0976878",
+    "swift": "SBININBB",
+    "bank_name": "State Bank of India"
+   }
+  },
+  "truth": {
+   "subtotal": 188038.0,
+   "tax_amount": 52650.64,
+   "total": 240688.64,
+   "vendor_id": "V04",
+   "po_id": "PO-80097",
+   "invoice_number": "INV-01758"
+  },
+  "preconditions": [],
+  "damage": {},
+  "note": "",
+  "extra": {},
+  "original": null
+ },
+ "ok": true,
+ "decision": "HOLD",
+ "reason": "Needs human review: D3.6 Tax rate [28.0]% differs from the rate expected on the PO (18%).; D3.8 Computed amount to pay 221,884.84 differs from the invoice total 240,688.64 by -18,803.80; an approval must pay what the invoice states.",
+ "kind": "HUMAN_REVIEW",
+ "rules": [
+  {
+   "rule_id": "D3.6",
+   "defence": "D3",
+   "name": "Tax rate",
+   "passed": false,
+   "severity": "hold",
+   "message": "Tax rate [28.0]% differs from the rate expected on the PO (18%).",
+   "evidence": {
+    "invoice": [
+     28.0
+    ],
+    "expected": [
+     18.0
+    ]
+   },
+   "weight": 0.0,
+   "na": false
+  },
+  {
+   "rule_id": "D3.8",
+   "defence": "D3",
+   "name": "Pay = invoice total",
+   "passed": false,
+   "severity": "hold",
+   "message": "Computed amount to pay 221,884.84 differs from the invoice total 240,688.64 by -18,803.80; an approval must pay what the invoice states.",
+   "evidence": {
+    "payable": 221884.84,
+    "total": 240688.64,
+    "gap": -18803.8
+   },
+   "weight": 0.0,
+   "na": false
+  }
+ ],
+ "ext": {
+  "document_type": "invoice",
+  "vendor_name": "Navkar Valves Traders",
+  "vendor_tax_id": "23NJGCS7724Y1ZG",
+  "vendor_address": "108, Okhla Phase III, Indore 331307, Madhya Pradesh",
+  "invoice_number": "INV-01758",
+  "invoice_date": "2026-12-18",
+  "due_date": "2027-02-01",
+  "payment_terms": "Net 45",
+  "po_number": "PO-80097",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "NVT-CHK40",
+    "description": "Check valve DN40 PN16",
+    "quantity": 8.0,
+    "unit_price": 7856.0,
+    "amount": 62848.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "NVT-FLG50",
+    "description": "Weld-neck flange DN501 PN16",
+    "quantity": 10.0,
+    "unit_price": 5213.0,
+    "amount": 52130.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "NVT-VLV25",
+    "description": "Stainless ball valve DN25",
+    "quantity": 10.0,
+    "unit_price": 7306.0,
+    "amount": 73060.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 188038.0,
+  "tax_rate": null,
+  "tax_amount": 52650.64,
+  "tax_breakdown": [
+   {
+    "rate": 28.0,
+    "taxable": 188038.0,
+    "tax": 52650.64
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 240688.64,
+  "amount_in_words": "Rupees Two Lakh Forty Thousand Six Hundred Eighty-Eight and Sixty-Four Paise Only",
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Navkar Valves Traders",
+   "account_number": "38994878036012",
+   "ifsc": "SBIN0976878",
+   "swift": "SBININBB",
+   "bank_name": "State Bank of India"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "ext_read": {
+  "document_type": "invoice",
+  "vendor_name": "Navkar Valves Traders",
+  "vendor_tax_id": "23NJGCS7724Y1ZG",
+  "vendor_address": "108, Okhla Phase III, Indore 331307, Madhya Pradesh",
+  "invoice_number": "INV-01758",
+  "invoice_date": "2026-12-18",
+  "due_date": null,
+  "payment_terms": "Net 45",
+  "po_number": "PO-80097",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "NVT-CHK40",
+    "description": "Check valve DN40 PN16",
+    "quantity": 8.0,
+    "unit_price": 7856.0,
+    "amount": 62848.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "NVT-FLG50",
+    "description": "Weld-neck flange DN501 PN16",
+    "quantity": 10.0,
+    "unit_price": 5213.0,
+    "amount": 52130.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "NVT-VLV25",
+    "description": "Stainless ball valve DN25",
+    "quantity": 10.0,
+    "unit_price": 7306.0,
+    "amount": 73060.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 188038.0,
+  "tax_rate": null,
+  "tax_amount": 52650.64,
+  "tax_breakdown": [
+   {
+    "rate": 28.0,
+    "taxable": 188038.0,
+    "tax": 52650.64
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 240688.64,
+  "amount_in_words": "Rupees Two Lakh Forty Thousand Six Hundred Eighty-Eight and Sixty-Four Paise Only",
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Navkar Valves Traders",
+   "account_number": "38994878036012",
+   "ifsc": "SBIN0976878",
+   "swift": "SBININBB",
+   "bank_name": "State Bank of India"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "fills": [
+  {
+   "field": "due_date",
+   "value": "2027-02-01",
+   "source": "terms",
+   "how": "invoice date + 'Net 45'"
+  }
+ ],
+ "corrections": [],
+ "missing": [],
+ "timings": {
+  "intake": 0.8,
+  "read": 7552.5,
+  "extract": 10214.2,
+  "verify": 29.2,
+  "match": 9.5,
+  "D0": 1.2,
+  "D1": 7.5,
+  "D2": 2.5,
+  "D3": 1.1,
+  "D4": 1.1,
+  "decide": 1.1,
+  "resolve": 5.9,
+  "total": 17882.5,
+  "complete": 17882.5
+ },
+ "cost_usd": 0.0008688000000000001,
+ "cached": false,
+ "readers": {
+  "ocr": {
+   "ok": true,
+   "model": "gemini:gemini-3.1-flash-lite",
+   "ms": 1927,
+   "cached": false,
+   "error": null,
+   "tried": [
+    {
+     "model": "groq:openai/gpt-oss-120b",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: groq:openai/gpt-oss-120b rate-limited until 02:24"
+    },
+    {
+     "model": "gemini:gemini-3.5-flash-lite",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: gemini:gemini-3.5-flash-lite rate-limited until 04:42"
+    },
+    {
+     "model": "gemini:gemini-3.1-flash-lite",
+     "ok": true,
+     "ms": 1927,
+     "cached": false,
+     "error": null
+    }
+   ],
+   "engine": "doctr"
+  },
+  "vision": {
+   "ok": true,
+   "model": "gemini:gemini-3.1-flash-lite",
+   "ms": 2883,
+   "cached": false,
+   "error": null,
+   "tried": [
+    {
+     "model": "gemini:gemini-3.5-flash",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: gemini:gemini-3.5-flash rate-limited until 02:24"
+    },
+    {
+     "model": "gemini:gemini-3.5-flash-lite",
+     "ok": false,
+     "ms": 0,
+     "cached": false,
+     "error": "QuotaSkip: gemini:gemini-3.5-flash-lite rate-limited until 04:42"
+    },
+    {
+     "model": "gemini:gemini-3.1-flash-lite",
+     "ok": true,
+     "ms": 2883,
+     "cached": false,
+     "error": null
+    }
+   ],
+   "engine": null
+  }
+ },
+ "quality": {
+  "kind": "scan",
+  "rotation": 0,
+  "skew": 0.0,
+  "perspective": false,
+  "blur": 753.0,
+  "usable": true,
+  "pages": 1,
+  "ocr_engine": "doctr",
+  "ocr_conf": 0.988
+ },
+ "vendor_id": "V04",
+ "po_id": "PO-80097",
+ "po_source": "invoice",
+ "internal_ref": null,
+ "payable": 221884.84,
+ "children": null,
+ "audit": [
+  {
+   "event": "intake",
+   "data": "{\"filename\": \"t3-049-d3-wrong-tax-rate.jpg\", \"sha256\": \"9d2ac2d146cc65d6dae9c737424851d7499ceec4197fad799c81331b6e24ec17\", \"sender\": \"accounts@navkarvalvestraders.com\", \"bytes\": 201660}"
+  },
+  {
+   "event": "decision",
+   "data": "{\"decision\": \"HOLD\", \"reason\": \"Needs human review: D3.6 Tax rate [28.0]% differs from the rate expected on the PO (18%).; D3.8 Computed amount to pay 221,884.84 differs from the invoice total 240,688.64 by -18,803.80; an approval must pay what the invoice states.\", \"failed\": [\"D3.6\", \"D3.8\"]}"
+  },
+  {
+   "event": "resolved",
+   "data": "{\"decision\": \"HOLD\", \"payments\": [], \"notifications\": [], \"tasks\": [\"T-00001\"]}"
+  }
+ ],
+ "notifications": [],
+ "tasks": [
+  {
+   "type": "scan_review",
+   "title": "Review INV-01758: Needs human review: D3.6 Tax rate [28.0]% differs from the rate expected on the PO (18%), D3.8 Computed amount to pay 2,21,884.84 differs from the invoice total",
+   "assignee_role": "ap"
+  }
+ ],
+ "wall_s": 17.89
+}
