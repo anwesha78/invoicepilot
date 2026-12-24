@@ -19,6 +19,9 @@ export default function RunPage({ runId, onDone }) {
   const [sender, setSender] = useState('')
   const [fileErr, setFileErr] = useState(null)
   const up = useAction()
+  const cfg = useApi('/api/config')
+  const lim = cfg.data?.public_mode ? cfg.data.upload_limits : null
+  const maxMb = cfg.data?.upload_limits?.max_mb || 25
   const demo = useAction()
   const [pending, setPending] = useState(null)
   const runRef = useRef(null)
@@ -36,7 +39,7 @@ export default function RunPage({ runId, onDone }) {
     setFileErr(null); setFile(null)
     if (!f) return
     if (!ACCEPT.some((x) => f.name.toLowerCase().endsWith(x))) return setFileErr('Choose a PDF, PNG or JPG file.')
-    if (f.size > 25 * 1024 * 1024) return setFileErr('File is larger than 25 MB.')
+    if (f.size > maxMb * 1024 * 1024) return setFileErr(`File is larger than ${maxMb} MB.${lim ? ' The demo invoices on the left still run.' : ''}`)
     setFile(f)
   }
   async function upload() {
@@ -92,7 +95,7 @@ export default function RunPage({ runId, onDone }) {
         </section>
         <section aria-labelledby="up-h" className="card self-start p-5">
           <h2 id="up-h" className="flex items-center gap-2 text-lg"><FileUp size={18} strokeWidth={1.5} aria-hidden /> Your own invoice</h2>
-          <label className="mt-3 block text-[13px] text-ink-70">PDF, PNG or JPG, up to 25 MB
+          <label className="mt-3 block text-[13px] text-ink-70">PDF, PNG or JPG, up to {maxMb} MB
             <input type="file" accept={ACCEPT.join(',')} onChange={(e) => pick(e.target.files[0])} className="mt-1.5 block w-full text-[13px] file:mr-3 file:rounded-[6px] file:border file:border-ink file:bg-transparent file:px-3 file:py-1.5 file:text-[13px] file:text-ink hover:file:bg-ink hover:file:text-ivory" />
           </label>
           {fileErr && <div role="alert" className="mt-1 text-[13px] text-oxblood">{fileErr}</div>}
@@ -100,7 +103,8 @@ export default function RunPage({ runId, onDone }) {
             <input type="email" value={sender} onChange={(e) => setSender(e.target.value)} placeholder="accounts@vendor.com" className="mt-1.5 w-full rounded-[6px] border border-ink-20 bg-paper px-2.5 py-1.5 text-[13px] placeholder:text-ink-60" />
           </label>
           <button onClick={upload} disabled={!file || up.busy} className="btn btn-primary mt-4 w-full justify-center">{up.busy ? 'Uploading…' : 'Read and decide'}</button>
-          {up.error && <div className="mt-3"><ErrorBox error={up.error} title="Upload failed" /></div>}
+          {up.error && <div className="mt-3"><ErrorBox error={up.error} title={/limit/i.test(up.error.message || '') ? 'Upload limit reached' : 'Upload failed'} /></div>}
+          {lim && <p className="mt-3 text-xs text-ink-60">Public demo: up to {lim.per_ip_per_hour} live uploads per visitor per hour and {lim.per_day} per day in all, because they use free-tier model quota. The demo invoices replay recorded answers and are not limited.</p>}
           <p className="mt-3 text-xs text-ink-60">Uploads are read by live models (free tier), so a run takes from about 10 s for a text PDF to a minute or more for a scan.</p>
         </section>
       </header>

@@ -11,12 +11,12 @@ import threading
 from datetime import date
 from pathlib import Path
 
-from fastapi import FastAPI, File, Form, HTTPException, UploadFile
+from fastapi import FastAPI, File, Form, HTTPException, Request, UploadFile
 from fastapi.responses import FileResponse, HTMLResponse, JSONResponse, StreamingResponse
 from fastapi.staticfiles import StaticFiles
 from sse_starlette.sse import EventSourceResponse
 
-from . import config, mailer, pipeline, resolve
+from . import config, limits, mailer, pipeline, resolve
 from .explain import explain
 from .db import DB
 
@@ -78,10 +78,14 @@ def _start(data: bytes, filename: str, sender: str | None, demo_case: str | None
 
 # ------------------------------------------------------------------------------------------ processing
 @app.post("/api/process")
-async def process(file: UploadFile = File(...), sender_email: str | None = Form(None)):
-    data = await file.read()
-    if len(data) > 25 * 1024 * 1024:
-        raise HTTPException(413, "file too large (25 MB max)")
+async def process(request: Request, file: UploadFile = File(...), sender_email: str | None = Form(None)):
+    data = await file.read(limits.max_bytes() + 1)        # never buffer more than the cap
+    try:
+        limits.check_size(len(data))
+        if config.PUBLIC_MODE:                            # size first, so an oversized file does not use up an upload
+            limits.limiter.take(limits.client_ip(request.headers, request.client.host if request.client else None))
+    except limits.LimitError as e:
+        raise HTTPException(e.status, e.message)
     return dict(run_id=_start(data, file.filename or "upload.pdf", sender_email))
 
 
@@ -386,7 +390,8 @@ def metrics_report():
 @app.get("/api/config")
 def cfg():
     return dict(text_llm=config.TEXT_LLM, vision_llm=config.VISION_LLM, ocr=config.OCR_ENGINE, email_mode=mailer.transport(),
-                inbox_configured=bool(config.GMAIL_ADDRESS), tolerance=config.TOLERANCE, today=str(DEMO_TODAY))
+                inbox_configured=bool(config.GMAIL_ADDRESS), tolerance=config.TOLERANCE, today=str(DEMO_TODAY),
+                public_mode=config.PUBLIC_MODE, upload_limits=limits.limiter.status())
 
 
 # ------------------------------------------------------------------------------------------ human actions

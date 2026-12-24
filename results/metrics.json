@@ -615,9 +615,7 @@
    },
    "cost": {
     "free_tier_usd": 0.0,
-    "list_price_usd_total": 0.2112,
-    "list_price_usd_per_invoice": 0.00083,
-    "note": "Groq + Gemini free tiers; list price = public per-token prices x tokens used (live calls only; cached calls cost 0)"
+    "note": "Groq + Gemini free tiers. No paid-tier equivalent is reported: token counts are not logged per case, so it could not be checked from results/."
    },
    "cache": {
     "cases_fully_cached": 2,
@@ -1484,8 +1482,8 @@
    "payment_terms": 4,
    "total": 4,
    "currency": 3,
-   "tax_amount": 3,
    "vendor_name": 3,
+   "tax_amount": 3,
    "line.quantity": 2,
    "due_date": 1,
    "document_type": 1
@@ -1633,9 +1631,7 @@
    },
    "cost": {
     "free_tier_usd": 0.0,
-    "list_price_usd_total": 0.0902,
-    "list_price_usd_per_invoice": 0.00072,
-    "note": "Groq + Gemini free tiers; list price = public per-token prices x tokens used (live calls only; cached calls cost 0)"
+    "note": "Groq + Gemini free tiers. No paid-tier equivalent is reported: token counts are not logged per case, so it could not be checked from results/."
    },
    "cache": {
     "cases_fully_cached": 0,
@@ -2333,17 +2329,17 @@
    "invoice_date": 6,
    "invoice_number": 5,
    "bank.ifsc": 4,
-   "total": 4,
    "tax_amount": 4,
+   "total": 4,
    "line.quantity": 4,
-   "po_number": 3,
-   "payment_terms": 3,
    "vendor_tax_id": 3,
+   "payment_terms": 3,
+   "po_number": 3,
    "bank.account_number": 3,
    "bank.swift": 3,
    "document_type": 1,
-   "currency": 1,
    "vendor_name": 1,
+   "currency": 1,
    "due_date": 1
   },
   "coverage": {
@@ -2484,9 +2480,7 @@
    },
    "cost": {
     "free_tier_usd": 0.0,
-    "list_price_usd_total": 0.1469,
-    "list_price_usd_per_invoice": 0.0011,
-    "note": "Groq + Gemini free tiers; list price = public per-token prices x tokens used (live calls only; cached calls cost 0)"
+    "note": "Groq + Gemini free tiers. No paid-tier equivalent is reported: token counts are not logged per case, so it could not be checked from results/."
    },
    "cache": {
     "cases_fully_cached": 0,
@@ -3173,13 +3167,13 @@
    "line.quantity": 7,
    "invoice_number": 6,
    "subtotal": 5,
-   "total": 5,
    "tax_amount": 5,
+   "total": 5,
    "invoice_date": 5,
    "bank.swift": 5,
    "po_number": 4,
-   "payment_terms": 3,
    "currency": 3,
+   "payment_terms": 3,
    "vendor_name": 3,
    "bank.ifsc": 3,
    "line_count": 2,

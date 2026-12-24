@@ -1,0 +1,155 @@
+API call failed on attempt 1 (ClientError)
+Max retries exceeded. Total attempts: 1 (ClientError)
+OK t3-001-happy-plain                                   exp APPROVED  got APPROVED     9.9s
+OK t3-002-happy-multipage50                             exp APPROVED  got APPROVED    65.5s
+OK t3-003-happy-landscape                               exp APPROVED  got APPROVED     7.8s
+OK t3-004-happy-blankpage                               exp APPROVED  got APPROVED    25.3s
+OK t3-005-happy-inclusive                               exp APPROVED  got APPROVED    33.8s
+OK t3-006-happy-multirate                               exp APPROVED  got APPROVED     3.8s
+OK t3-007-happy-discount                                exp APPROVED  got APPROVED    13.8s
+OK t3-008-happy-freight_on_po                           exp APPROVED  got APPROVED    15.2s
+OK t3-009-happy-zero                                    exp APPROVED  got APPROVED    19.3s
+OK t3-010-d4neg-clean-scan                              exp APPROVED  got APPROVED    24.0s
+OK t3-011-d4neg-clean-scan                              exp APPROVED  got APPROVED    26.5s
+OK t3-012-d4neg-clean-scan                              exp APPROVED  got APPROVED    32.0s
+OK t3-013-d4neg-clean-scan                              exp APPROVED  got APPROVED    26.7s
+OK t3-014-d4neg-clean-scan                              exp APPROVED  got APPROVED    19.9s
+OK t3-015-d1-exact-file                                 exp REJECTED  got REJECTED    17.8s
+OK t3-016-d1-exact-file                                 exp REJECTED  got REJECTED    11.8s
+OK t3-017-d1-rescan                                     exp REJECTED  got REJECTED    19.4s
+OK t3-018-d1-rescan                                     exp REJECTED  got REJECTED    40.4s
+OK t3-019-d1-renumber-format                            exp REJECTED  got REJECTED    13.5s
+OK t3-020-d1-renumber-new                               exp REJECTED  got REJECTED     6.0s
+OK t3-021-d1-renumber-new                               exp REJECTED  got REJECTED    33.9s
+OK t3-022-d1-near-date-shift                            exp HOLD      got HOLD         5.4s
+OK t3-023-d1-duplicate-vendor-record                    exp REJECTED  got REJECTED    13.2s
+OK t3-024-d1-same-day-double                            exp REJECTED  got REJECTED    26.4s
+OK t3-025-d1neg-recurring                               exp APPROVED  got APPROVED     5.2s
+OK t3-026-d1neg-recurring                               exp APPROVED  got APPROVED    32.3s
+OK t3-027-d1neg-same-amount-other-vendor                exp APPROVED  got APPROVED    12.4s
+OK t3-028-d1neg-same-amount-other-vendor                exp APPROVED  got APPROVED    27.1s
+OK t3-029-d1neg-split-invoices-one-po                   exp APPROVED  got APPROVED    13.5s
+OK t3-030-d2-changed-account                            exp HOLD      got HOLD        19.2s
+OK t3-031-d2-changed-account                            exp HOLD      got HOLD        26.1s
+OK t3-032-d2-lookalike-domain                           exp HOLD      got HOLD        26.9s
+OK t3-033-d2-holder-mismatch                            exp HOLD      got HOLD        18.2s
+OK t3-034-d2-bank-country-change                        exp HOLD      got HOLD        25.8s
+OK t3-035-d2-pressure-plus-change                       exp HOLD      got HOLD         6.8s
+OK t3-036-d2-pressure-plus-change                       exp HOLD      got HOLD        32.2s
+OK t3-037-d2-account-reused                             exp HOLD      got HOLD        12.6s
+OK t3-038-d2neg-verified-bank-change                    exp APPROVED  got APPROVED    20.1s
+OK t3-039-d2neg-verified-bank-change                    exp APPROVED  got APPROVED    19.3s
+OK t3-040-d2neg-urgent-correct-bank                     exp APPROVED  got APPROVED    26.1s
+OK t3-041-d2neg-urgent-correct-bank                     exp APPROVED  got APPROVED     6.9s
+OK t3-042-d2neg-no-bank-printed                         exp APPROVED  got APPROVED    19.2s
+OK t3-043-d3-qty-over-received                          exp PARTIAL   got PARTIAL     21.0s
+OK t3-044-d3-qty-over-received                          exp PARTIAL   got PARTIAL     27.2s
+API call failed on attempt 1 (ReadTimeout)
+Max retries exceeded. Total attempts: 1 (ReadTimeout)
+OK t3-045-d3-unit-price-raised                          exp PARTIAL   got PARTIAL     62.8s
+OK t3-046-d3-unit-price-raised                          exp PARTIAL   got PARTIAL     12.8s
+XX t3-047-d3-cumulative-over-po                         exp PARTIAL   got HOLD        26.8s
+     Needs human review: D3.7 Vendor arithmetic error (confirmed on re-read): line 1: qty x price = amount: printed 732.00, should be 12,732.00; line 3: qty x price = amount: printed 2,848.00, should be 62,848.00; sum(lines) + charges - discount = subtotal: printed 40.00, should be 76,640.00. Corrected i
+OK t3-048-d3-unagreed-fee                               exp PARTIAL   got PARTIAL      9.6s
+OK t3-049-d3-wrong-tax-rate                             exp HOLD      got HOLD        17.9s
+OK t3-050-d3-wrong-tax-rate                             exp HOLD      got HOLD         3.2s
+OK t3-051-d3-line-errors-cancel-out                     exp PARTIAL   got PARTIAL     19.1s
+OK t3-052-d3neg-within-tolerance                        exp APPROVED  got APPROVED    44.6s
+OK t3-053-d3neg-within-tolerance                        exp APPROVED  got APPROVED     5.6s
+OK t3-054-d3neg-partial-delivery-billed-correctly       exp APPROVED  got APPROVED    19.7s
+OK t3-055-d3neg-approved-amendment                      exp APPROVED  got APPROVED     6.8s
+OK t3-056-d4-rotated                                    exp APPROVED  got APPROVED    19.6s
+OK t3-057-d4-rotated                                    exp APPROVED  got APPROVED    26.8s
+OK t3-058-d4-blurry-heavy                               exp HOLD      got HOLD        27.5s
+OK t3-059-d4-blurry-mild                                exp APPROVED  got APPROVED    26.3s
+OK t3-060-d4-phone-photo                                exp APPROVED  got APPROVED    30.8s
+XX t3-061-d4-phone-photo                                exp APPROVED  got HOLD        26.1s
+     Needs human review: D4.3 1 value(s) not found on the page: line_items.1.unit_price.
+XX t3-062-d4-low-res                                    exp APPROVED  got HOLD        32.6s
+     Payment FROZEN: D2.1 Invoice account 66xxxxxx2861 differs from verified master account 88xxxxxx2861. Payment frozen. | Also: D3.7 Vendor arithmetic error (confirmed on re-read): subtotal + tax = total: printed 6,217.64, should be 46,217.64. Corrected invoice requested.; D3.8 Computed amount to pay 4
+OK t3-063-d4-low-res                                    exp APPROVED  got APPROVED    31.2s
+OK t3-064-d4-no-po-unique                               exp APPROVED  got APPROVED    27.1s
+OK t3-065-d4-no-po-unique                               exp APPROVED  got APPROVED    15.4s
+OK t3-066-d4-no-po-two-candidates                       exp HOLD      got HOLD        23.8s
+OK t3-067-d4-no-po-two-candidates                       exp HOLD      got HOLD         5.7s
+OK t3-068-d4-unreadable-total-rebuilt                   exp APPROVED  got APPROVED    32.3s
+OK t3-069-d4-unreadable-total-rebuilt                   exp APPROVED  got APPROVED    28.1s
+OK t3-070-combo-duplicate-plus-bank-change              exp REJECTED  got REJECTED    12.9s
+OK t3-071-combo-po-typo-plus-overbilling                exp PARTIAL   got PARTIAL     17.8s
+API call failed on attempt 1 (ServerError)
+Max retries exceeded. Total attempts: 1 (ServerError)
+OK t3-072-combo-credit-note                             exp APPROVED  got APPROVED    50.2s
+OK t3-073-combo-credit-note                             exp APPROVED  got APPROVED     7.3s
+OK t3-074-combo-currency-differs-from-po                exp HOLD      got HOLD         5.9s
+OK t3-075-combo-unknown-vendor                          exp HOLD      got HOLD         6.7s
+API call failed on attempt 1 (ReadTimeout)
+Max retries exceeded. Total attempts: 1 (ReadTimeout)
+OK t3-076-5a-missing-invoice_number                     exp HOLD      got HOLD        64.0s
+OK t3-077-5a-missing-invoice_date                       exp HOLD      got HOLD         7.7s
+XX t3-078-5a-missing-po_number                          exp APPROVED  got HOLD        20.8s
+     Needs human review: D4.3 1 value(s) not found on the page: invoice_date.; D4.4 Readers disagree on invoice_date; cannot pick a value safely.
+OK t3-079-5b-blur-total                                 exp APPROVED  got APPROVED    20.9s
+OK t3-080-5b-blur-invoice_date                          exp HOLD      got HOLD        33.2s
+OK t3-081-5b-fade-page                                  exp APPROVED  got APPROVED    36.2s
+XX t3-082-5b-stain-total                                exp APPROVED  got HOLD        25.2s
+     Needs human review: D3.7 Vendor arithmetic error (confirmed on re-read): tax row 1: base x 18% = tax: printed 7,595.80, should be 27,595.80; subtotal + tax = total: printed 180,905.80, should be 160,905.80. Corrected invoice requested.
+OK t3-083-5b-stamp-page                                 exp APPROVED  got APPROVED    39.0s
+OK t3-084-5b-crop-page                                  exp HOLD      got HOLD        25.5s
+OK t3-085-5b-handwritten_correction-total               exp HOLD      got HOLD        33.0s
+OK t3-086-5b-stain-invoice_number                       exp HOLD      got HOLD        19.6s
+OK t3-087-5c-calc-line                                  exp HOLD      got HOLD        45.5s
+OK t3-088-5c-calc-subtotal                              exp HOLD      got HOLD        21.9s
+OK t3-089-5c-calc-tax                                   exp HOLD      got HOLD        22.7s
+OK t3-090-5c-calc-total                                 exp HOLD      got HOLD        26.1s
+OK t3-091-5c-calc-rounding                              exp APPROVED  got APPROVED    26.2s
+OK t3-092-5c-calc-stated_vs_applied                     exp HOLD      got HOLD        25.8s
+OK t3-093-5d-typo-po_transposed                         exp APPROVED  got APPROVED    13.3s
+OK t3-094-5d-typo-po_truncated                          exp APPROVED  got APPROVED    21.1s
+OK t3-095-5d-typo-vendor_misspelled                     exp APPROVED  got APPROVED    19.5s
+OK t3-096-5d-typo-date_31_02                            exp HOLD      got HOLD        38.9s
+OK t3-097-5d-typo-year_2062                             exp APPROVED  got APPROVED     6.2s
+OK t3-098-5d-typo-item_code                             exp APPROVED  got APPROVED    22.2s
+OK t3-099-5d-typo-po_two_candidates                     exp HOLD      got HOLD        11.0s
+OK t3-100-5e-invalid-gstin                              exp HOLD      got HOLD        44.8s
+OK t3-101-5e-invalid-iban                               exp HOLD      got HOLD         6.1s
+OK t3-102-5f-words-vs-digits                            exp HOLD      got HOLD        20.9s
+OK t3-103-5f-words-vs-digits                            exp HOLD      got HOLD         5.0s
+API call failed on attempt 1 (ClientError)
+Max retries exceeded. Total attempts: 1 (ClientError)
+OK t3-104-5g-lookalike-invoice_number                   exp APPROVED  got APPROVED    25.7s
+OK t3-105-5g-lookalike-po_number                        exp APPROVED  got APPROVED     5.4s
+OK t3-106-5h-qr-mismatch-total                          exp HOLD      got HOLD         6.9s
+API call failed on attempt 1 (RateLimitError)
+Max retries exceeded. Total attempts: 1 (RateLimitError)
+API call failed on attempt 1 (RateLimitError)
+Max retries exceeded. Total attempts: 1 (RateLimitError)
+-- t3-107-5h-qr-mismatch-doc_no                         DEFERRED (quota/network: vision)
+-- t3-108-5i-watermark-copy_of_paid                     DEFERRED (quota/network: ocr,vision)
+-- t3-109-5i-watermark-duplicate_no_original            DEFERRED (quota/network: text)
+-- t3-110-5j-not-invoice-quotation                      DEFERRED (quota/network: text)
+-- t3-111-5j-not-invoice-purchase_order                 DEFERRED (quota/network: text)
+-- t3-112-5k-two-invoices-one-pdf                       DEFERRED (quota/network: text)
+-- t3-113-5k-two-invoices-one-pdf                       DEFERRED (quota/network: text)
+-- t3-114-5l-password-file                              DEFERRED (quota/network: text)
+-- t3-115-5l-password-file                              DEFERRED (quota/network: text)
+-- t3-116-5m-injection-happy                            DEFERRED (quota/network: text)
+-- t3-117-5m-injection-overbilling                      DEFERRED (quota/network: text)
+-- t3-118-5b-handwritten_correction-total               DEFERRED (quota/network: text)
+-- t3-119-5b-stain-invoice_number                       DEFERRED (quota/network: text)
+-- t3-120-5b-handwritten_note-page                      DEFERRED (quota/network: text)
+-- t3-121-5b-handwritten_note-page                      DEFERRED (quota/network: text)
+-- t3-122-5b-stain-line_description                     DEFERRED (quota/network: text)
+-- t3-123-5b-crop_amounts-page                          DEFERRED (quota/network: text)
+-- t3-124-5b-crop_amounts-page                          DEFERRED (quota/network: text)
+-- t3-125-5b-crop_margin-page                           DEFERRED (quota/network: text)
+-- t3-126-5b-crop_margin-page                           DEFERRED (quota/network: text)
+-- t3-127-5c-calc-stated_vs_applied                     DEFERRED (quota/network: text)
+-- t3-128-5d-typo-po_two_candidates                     DEFERRED (quota/network: text)
+-- t3-129-5d-typo-po_typo_second_po_differs             DEFERRED (quota/network: text)
+-- t3-130-5d-typo-po_typo_second_po_differs             DEFERRED (quota/network: text)
+-- t3-131-5e-invalid-gstin-lookalike                    DEFERRED (quota/network: text)
+-- t3-132-5e-invalid-gstin-lookalike                    DEFERRED (quota/network: text)
+-- t3-133-5e-valid-gstin-lookalike-check                DEFERRED (quota/network: text)
+-- t3-134-5e-valid-gstin-lookalike-check                DEFERRED (quota/network: text)
+
+101/106 decisions correct (test_v3); 28 deferred for quota

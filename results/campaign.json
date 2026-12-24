@@ -96,7 +96,33 @@
    "started": "2026-12-24T19:39:53",
    "ended": "2026-12-24T19:43:37",
    "complete": false
+  },
+  {
+   "stage": "fatura",
+   "started": "2026-12-24T19:43:37",
+   "ended": "2026-12-24T19:58:19",
+   "complete": true
+  },
+  {
+   "stage": "bench",
+   "started": "2026-12-24T20:28:20",
+   "ended": "2026-12-24T20:28:37",
+   "complete": false
+  },
+  {
+   "stage": "bench",
+   "started": "2026-12-24T20:58:37",
+   "ended": "2026-12-24T20:58:53",
+   "complete": false
+  },
+  {
+   "stage": "bench",
+   "started": "2026-12-24T21:28:54",
+   "ended": "2026-12-24T21:29:11",
+   "complete": false
   }
  ],
- "complete_stages": []
+ "complete_stages": [
+  "fatura"
+ ]
 }

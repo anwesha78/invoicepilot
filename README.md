@@ -153,7 +153,8 @@ model that read it, and the report breaks accuracy down by reading model (Table 
 **0 false approvals on the final pre-registered test v3 (0/58; 95% upper bound 6.2%).** Every interval on a false-approval count
 below is a 95% Wilson score interval. Decision and field accuracy use a 1,000-resample case bootstrap. Full tables:
 [`results/report.md`](results/report.md) (v1), [`results/report_test_v2.md`](results/report_test_v2.md),
-[`results/report_test_v3.md`](results/report_test_v3.md), and the in-app Metrics page.
+[`results/report_test_v3.md`](results/report_test_v3.md), and the in-app Metrics page. `scripts/verify_claims.py` recomputes the
+v3 per-format and deferred-case figures quoted below from `results/` (case files plus the two v3 run logs in `results/logs/`).
 
 **How the three test sets relate.** Each set was generated and frozen (its own seed, vendors and SHA-256 manifest) before any code it
 measures existed, and was run once. Test v1 found 4 false approvals. The fixes were developed and checked on dev only, and measured on
@@ -173,7 +174,7 @@ unchanged, never re-scored, and shown here because they are what drove the fixes
 | Missing-field recovery | 14/17 (82.4%) [59.0–93.8] | 7/8 (87.5%) [52.9–97.8] | **8/8 (100%) [67.6–100]** |
 | Latency, text PDF p50 / p95 (live) | 8.7 / 51.9 s (n=110) | 12.6 / 63.4 s (n=54) | **9.95 / 25.8 s (n=54)** |
 | Latency, scan p50 / p95 (live) | 36.6 / 409.6 s (n=132) | 31.7 / 66.7 s (n=68) | **26.5 / 64.0 s (n=76)** |
-| Cost | free tier, $0 | free tier, $0 | **free tier, $0 (list-price equivalent $0.0011/invoice)** |
+| Cost | free tier, $0 | free tier, $0 | **free tier, $0** |
 
 v1 ran before the 60 s cap on each LLM call (all retries included) and before Groq's SDK retries were turned off; the 409.6 s scan p95
 comes from retries sleeping on daily-quota errors. Latency is measured during throttled evaluation runs. A separate sample of 20 fresh
@@ -304,6 +305,9 @@ make run                      # http://localhost:8000  (UI: cd frontend && npm i
 make reset-demo               # clean demo DB before a demo
 make eval                     # frozen test set -> results/report.md
 ```
+
+On the public Space, `PUBLIC_MODE=1` caps live uploads, because they spend free-tier quota: 10 MB, 5 per visitor per hour and
+50 per day in all. Over a limit, the page says so and the demo invoices still run. Locally the flag is off.
 
 The 16 demo cases ship with **recorded fixtures** (`data/demo/fixtures/`: LLM answers plus scan reads, keyed by content hash), so the
 demo replays exactly and without spending quota. Any other upload is read live.

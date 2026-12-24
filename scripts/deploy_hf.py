@@ -72,6 +72,7 @@ def main():
     user, name = a.space.split("/")
     url = a.public_url or f"https://{user.lower()}-{name.lower().replace('_', '-')}.hf.space"
     api.add_space_variable(a.space, "PUBLIC_BASE_URL", url)
+    api.add_space_variable(a.space, "PUBLIC_MODE", "1")      # upload limits on the Space (app/limits.py); off locally
     if a.secrets_from_env:
         from dotenv import dotenv_values
         env = dotenv_values(ROOT / ".env")

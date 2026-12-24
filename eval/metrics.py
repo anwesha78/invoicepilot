@@ -237,7 +237,6 @@ def compute(cases: list[dict]) -> dict:
     text_lat_all = [c["timings"]["total"] / 1000 for c in cases if (c.get("timings") or {}).get("total") and (c.get("quality") or {}).get("kind") in (None, "digital", "text")]
     scan_lat_all = [c["timings"]["total"] / 1000 for c in cases if (c.get("timings") or {}).get("total") and (c.get("quality") or {}).get("kind") not in (None, "digital", "text")]
     stp = [c for c in cases if c["decision"] == "APPROVED"]
-    cost = sum(c.get("cost_usd") or 0 for c in cases)
 
     def facc(sub):
         k = sum(ok for _, fs in sub for _, ok in fs)
@@ -274,8 +273,8 @@ def compute(cases: list[dict]) -> dict:
                        all_runs=dict(text_p50=pct(text_lat_all, .5), text_p95=pct(text_lat_all, .95), scan_p50=pct(scan_lat_all, .5),
                                      scan_p95=pct(scan_lat_all, .95)),
                        by_format=latency_by_format(cases)),
-        cost=dict(free_tier_usd=0.0, list_price_usd_total=round(cost, 4), list_price_usd_per_invoice=round(cost / n, 5) if n else None,
-                  note="Groq + Gemini free tiers; list price = public per-token prices x tokens used (live calls only; cached calls cost 0)"),
+        cost=dict(free_tier_usd=0.0, note="Groq + Gemini free tiers. No paid-tier equivalent is reported: token counts are not logged per "
+                  "case, so it could not be checked from results/."),
         cache=dict(cases_fully_cached=sum(1 for c in cases if c.get("cached")), cases_live=sum(1 for c in cases if not c.get("cached"))),
     )
     # Table 2 per defence
@@ -395,7 +394,7 @@ def report(m: dict, split: str, extra: dict | None = None) -> str:
          f"{fmt(t['straight_through']['of_expected_approved'])}) | - | {t['straight_through']['n']} | - |",
          f"| Latency text p50 / p95 (live) | {t['latency_s']['text_p50']} s / {t['latency_s']['text_p95']} s | - | {t['latency_s']['n_text_live']} | - |",
          f"| Latency scan p50 / p95 (live) | {t['latency_s']['scan_p50']} s / {t['latency_s']['scan_p95']} s | - | {t['latency_s']['n_scan_live']} | - |",
-         f"| Cost | free tier $0; list-price equivalent ${t['cost']['list_price_usd_total']} total, ${t['cost']['list_price_usd_per_invoice']} / invoice | - | - | - |",
+         "| Cost | free tier $0 (no paid-tier equivalent: token counts are not logged per case) | - | - | - |",
          "", f"Cache: {t['cache']['cases_live']} cases ran with at least one live LLM call; {t['cache']['cases_fully_cached']} were fully served from the cache "
              "(latency percentiles above use live cases only; all-run percentiles in metrics.json).", "",
          "## Table 2 - Per defence", "", "| Defence | Positives | Precision | Recall | F1 | Decision acc (positives) | Hard negatives | HN pass |",

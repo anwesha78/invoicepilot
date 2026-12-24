@@ -34,6 +34,8 @@ OCR_ENGINE = os.getenv("OCR_ENGINE", "doctr")                   # set after benc
 OCR_UPSCALE = os.getenv("OCR_UPSCALE", "0") == "1"
 PROMPT_VERSION = "v4"
 LLM_CACHE = os.getenv("LLM_CACHE", "1") == "1"
+# public Space: cap live uploads (size, per visitor per hour, per day); off locally. See app/limits.py.
+PUBLIC_MODE = os.getenv("PUBLIC_MODE", "0") == "1"
 # Replay: prefer any cached answer in the fallback chain before calling a model live (used for the recorded demo fixtures)
 LLM_CACHE_FIRST = os.getenv("LLM_CACHE_FIRST", "0") == "1"
 # Record: copy every cache entry that a run uses into this folder (builds data/demo/fixtures)

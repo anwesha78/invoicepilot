@@ -104,7 +104,7 @@ Only `make eval` computes them, from per-case result files. They cover:
 CIs come from a 1,000-resample case bootstrap; proportions use Wilson intervals.
 
 **16. Latency and cost?**
-Born-digital PDFs skip OCR and go through one text-LLM call. Scans run OCR and a vision call in parallel. Every call is cached on disk by (model, prompt version, input hash), so evaluation is reproducible and fits free tiers. Latency is reported on live (uncached) calls only. Cost is $0 on free tiers; I also report a list-price equivalent from the tokens actually used.
+Born-digital PDFs skip OCR and go through one text-LLM call. Scans run OCR and a vision call in parallel. Every call is cached on disk by (model, prompt version, input hash), so evaluation is reproducible and fits free tiers. Latency is reported on live (uncached) calls only. Cost is $0 on free tiers. I do not quote a paid-tier equivalent: token counts are not logged per case in the results, so it could not be checked.
 
 **17. What breaks it today?**
 - Free-tier rate limits. Groq gpt-oss-120b allows about 200K tokens/day, so eval has to be spread across providers and days.

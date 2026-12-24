@@ -17,7 +17,7 @@ Successful reads by model: gemini:gemini-3.1-flash-lite 299, gemini:gemini-3.5-f
 | Straight-through | 44.5% (113 approved; should-pay approved 93.2%) | - | 254 | - |
 | Latency text p50 / p95 (live) | 8.7 s / 51.87 s | - | 110 | - |
 | Latency scan p50 / p95 (live) | 36.61 s / 409.64 s | - | 132 | - |
-| Cost | free tier $0; list-price equivalent $0.2112 total, $0.00083 / invoice | - | - | - |
+| Cost | free tier $0 (no paid-tier equivalent: token counts are not logged per case) | - | - | - |
 
 Cache: 252 cases ran with at least one live LLM call; 2 were fully served from the cache (latency percentiles above use live cases only; all-run percentiles in metrics.json).
 
@@ -152,16 +152,27 @@ A flag is a blocking rule (hold, reject, freeze, partial). FP = blocking flags o
 
 | Reader | Cases | Field accuracy | CER (IDs, names, dates, account) | Latency p50 (live) | OCR p50 | Failures |
 |---|---|---|---|---|---|---|
+| Vision gemini-3.5-flash | 13 | 99.8% | 0.2% | cached | - s | 0 |
 | Vision gemini-3.1-flash-lite | 24 | 99.4% | 1.9% | cached | - s | 0 |
-| Vision qwen/qwen3.8-27b | 23 | 97.8% | 2.7% | 2.29 s | - s | 0 |
+| Vision qwen/qwen3.8-27b | 23 | 97.8% | 2.7% | cached | - s | 0 |
 | OCR paddleocr + openai/gpt-oss-120b | 11 | 96.9% | 4.4% | cached | 25.64 s | 0 |
-| OCR rapidocr + openai/gpt-oss-120b | 13 | 95.7% | 1.8% | 2.64 s | 1.24 s | 0 |
-| Vision gemini-3.5-flash | 14 | 94.9% | 7.6% | 25.79 s | - s | 1 |
 | OCR doctr + openai/gpt-oss-120b | 12 | 91.8% | 3.2% | cached | 2.29 s | 0 |
+| OCR rapidocr + openai/gpt-oss-120b | 14 | 61.1% | 8.0% | 10.29 s | 1.24 s | 1 |
 
 Dev scans only (n = 24: 300/150 dpi, photo, rotated, JPG/PNG, blur/fade/stain). Each OCR engine feeds the same text LLM (groq:openai/gpt-oss-120b); vision models read the page image alone. The production pipeline runs the best OCR reader AND a vision reader and reconciles them (Table 1). Latency counts live calls only.
 
 **PARTIAL: 47 reader calls deferred for free-tier quota. The Cases column gives the exact n each reader was scored on; the run stopped at the 25 Dec 2026 23:59 IST reporting deadline and was not extended.**
+
+
+## Table 5c - FATURA (external; field accuracy only)
+
+| Condition | Invoices | Fields | Field accuracy | due_date | invoice_date | invoice_number | po_number | subtotal | total | vendor_name | vendor_tax_id |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| clean | 50 | 242 | 97.5% | 100% | 100% | 98% | 100% | 100% | 100% | 94% | 40% |
+| degraded | 50 | 242 | 95.0% | 97% | 94% | 93% | 100% | 100% | 100% | 91% | 60% |
+
+FATURA (Limam et al., 2023; CC BY 4.0): 1 invoice(s) from each of its 50 templates (its own test split; 50 invoices, each read clean and degraded = 100 readings planned), read by the production OCR + text-LLM reader. Degraded = the same images through our Augraphy scan/low-res/fade/photocopy pipelines. FATURA has no POs, GRNs or vendor master, so **decisions are evaluated only on our synthetic set**; this table is field reading only. Ground-truth values are parsed from FATURA's annotated text (labels stripped).
+Degraded copies: fade 12, lowres 13, photocopy 12, scan 13.
 
 
 ## Confusion matrix (rows = expected, columns = got)

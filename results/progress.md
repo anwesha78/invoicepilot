@@ -73,3 +73,15 @@ Next: resume benchmark after the quota resets.
 ### 2026-12-24 19:43
 (b) reader benchmark: 24 dev scans, 47 reader calls deferred for quota.
 
+### 2026-12-24 19:58
+(c) FATURA (50 invoices x clean + degraded): 0 readings deferred for quota, 0 not run.
+
+### 2026-12-24 20:28
+(b) reader benchmark: 24 dev scans, 47 reader calls deferred for quota.
+
+### 2026-12-24 20:58
+(b) reader benchmark: 24 dev scans, 47 reader calls deferred for quota.
+
+### 2026-12-24 21:29
+(b) reader benchmark: 24 dev scans, 47 reader calls deferred for quota.
+
