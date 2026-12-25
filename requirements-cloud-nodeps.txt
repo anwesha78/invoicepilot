@@ -1,0 +1,2 @@
+# installed with pip --no-deps (see requirements-cloud.txt)
+pymupdf==2.3

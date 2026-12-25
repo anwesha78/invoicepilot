@@ -333,7 +333,7 @@ On the hosted demo, `PUBLIC_MODE=1` caps live uploads, because they spend free-t
 50 per day in all. Over a limit, the page says so and the demo invoices still run. Locally the flag is off.
 
 **Hosted demo (Render free tier, 512 MB): `READER_MODE=cloud`.** The image (`Dockerfile.render`, `requirements-cloud.txt`) has no
-local OCR engine (no docTR, torch, RapidOCR or onnxruntime). Text PDFs are read exactly as in the evaluation (text layer + text LLM).
+local OCR engine (no docTR, torch, RapidOCR or onnxruntime; PyMuPDF is installed without its layout add-ons, which pull in onnxruntime). Text PDFs are read exactly as in the evaluation (text layer + text LLM).
 Scans and photos are read by two vision models, Gemini (primary) and Groq qwen (second), reconciled by the same merge as OCR + vision,
 and grounded on a Gemini line-by-line transcription of the page, which stands in for OCR words; arithmetic and all rules are unchanged.
 If either reader or the transcription is unavailable, the scan is held (D4.2), never approved. To fit 512 MB, scanned pages are worked

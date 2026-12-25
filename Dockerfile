@@ -24,10 +24,11 @@ COPY --chown=user data/demo ./data/demo
 COPY --chown=user results ./results
 COPY --chown=user docs ./docs
 COPY --from=ui --chown=user /ui/dist ./frontend/dist
-USER user
 # recorded demo fixtures (LLM answers + scan reads) -> the 16 demo cases replay without spending free-tier quota;
-# any other upload is read live with the Space's own API keys
-RUN mkdir -p .cache && cp -r data/demo/fixtures/llm .cache/llm && cp -r data/demo/fixtures/scan .cache/scan
+# any other upload is read live. Created as root, then the app dir (incl. the runtime + cache dirs it writes to) goes to the user.
+RUN mkdir -p .cache data/runtime/uploads && cp -r data/demo/fixtures/llm .cache/llm && cp -r data/demo/fixtures/scan .cache/scan && \
+    chown -R user:user /home/user/app
+USER user
 # pre-download OCR weights so the first request is not slow
 RUN python -c "from doctr.models import ocr_predictor; ocr_predictor(pretrained=True)" && \
     python -c "from rapidocr_onnxruntime import RapidOCR; RapidOCR()"

@@ -18,17 +18,21 @@ ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 PIP_NO_CACHE_DIR=1 \
 RUN apt-get update && apt-get install -y --no-install-recommends libglib2.0-0 && rm -rf /var/lib/apt/lists/*
 RUN useradd -m -u 1000 user
 WORKDIR /home/user/app
-COPY requirements-cloud.txt .
-RUN pip install -r requirements-cloud.txt
-COPY --chown=user app ./app
-COPY --chown=user data/master ./data/master
-COPY --chown=user data/demo ./data/demo
-COPY --chown=user results ./results
-COPY --chown=user docs ./docs
-COPY --from=ui --chown=user /ui/dist ./frontend/dist
+COPY requirements-cloud.txt requirements-cloud-nodeps.txt ./
+# pymupdf without its layout add-ons (they pull in onnxruntime, networkx, ...; the app never imports them)
+RUN pip install -r requirements-cloud.txt && pip install --no-deps -r requirements-cloud-nodeps.txt
+COPY app ./app
+COPY data/master ./data/master
+COPY data/demo ./data/demo
+COPY results ./results
+COPY docs ./docs
+COPY --from=ui /ui/dist ./frontend/dist
+# Still as root: recorded demo fixtures (LLM answers + scan reads) so the 16 demo cases replay without spending free-tier quota, and the
+# two directories the app writes to at runtime (RUNTIME_DIR: uploads + SQLite DBs; CACHE_DIR: model answers, scan reads, quota file).
+# Then hand the whole app directory to the unprivileged user.
+RUN mkdir -p .cache data/runtime/uploads && cp -r data/demo/fixtures/llm .cache/llm && cp -r data/demo/fixtures/scan .cache/scan && \
+    chown -R user:user /home/user/app
 USER user
-# recorded demo fixtures (LLM answers + scan reads): the 16 demo cases replay as recorded without spending free-tier quota
-RUN mkdir -p .cache && cp -r data/demo/fixtures/llm .cache/llm && cp -r data/demo/fixtures/scan .cache/scan
 # Render sets PORT (10000 by default)
 EXPOSE 10000
 CMD ["sh", "-c", "exec python -m uvicorn app.api:app --host 0.0.0.0 --port ${PORT:-10000} --workers 1 --timeout-keep-alive 75"]
