@@ -6,6 +6,7 @@ test inbox only, via mailer's allow-list) and tasks. Also: follow-ups on a simul
 from __future__ import annotations
 
 import json
+import re
 import secrets
 import shutil
 from datetime import date, datetime, timedelta
@@ -182,7 +183,10 @@ def resolve(db: DB, run_id, ctx, inv, dec, s1, s2, s3, opts) -> dict:
         out["notifications"].append(notify(db, run_id, "duplicate_ap_sidebyside", contact(db, "ap"), f"[Duplicate blocked] {ref} vs {o.get('invoice_no')}",
             _sidebyside(ext, o, s1), opts))
     elif D == "REJECTED" and K == "NOT_INVOICE":
-        out["tasks"].append(task(db, run_id, "not_invoice", f"Document is not an invoice ({ext.get('document_type')}); file or route", contact(db, "ap"), 72))
+        # the type D0.2 decided on (title or reader), not the reader's raw guess: the task used to say "not an invoice (invoice)"
+        m = re.search(r"NOT_INVOICE \(([^)]+)\)", dec.get("reason") or "")
+        kind = m.group(1) if m else (ext.get("document_type") or "other").replace("_", " ")
+        out["tasks"].append(task(db, run_id, "not_invoice", f"Document is not an invoice ({kind}); file or route", contact(db, "ap"), 72))
     if dec.get("freeze"):
         _freeze_actions(db, run_id, ctx, inv, ext, s2, ref, cur, today, opts, out)
     elif D == "HOLD":

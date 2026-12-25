@@ -1,0 +1,327 @@
+{
+ "case_id": "dev-061-combo-unknown-vendor",
+ "split": "dev",
+ "gt": {
+  "case_id": "dev-061-combo-unknown-vendor",
+  "split": "dev",
+  "scenario": "combo-unknown-vendor",
+  "template": "gst_tax",
+  "template_seen": true,
+  "format": "born_digital",
+  "file": "dev-061-combo-unknown-vendor.pdf",
+  "file_type": "pdf",
+  "currency": "INR",
+  "vendor_id": "UNKNOWN-dev-0",
+  "sender_email": "accounts@netravatiofficesupplie.co.in",
+  "defences": [
+   "D4"
+  ],
+  "defects": [],
+  "hard_negative": false,
+  "expected": {
+   "decision": "HOLD",
+   "doc_type": "invoice",
+   "rule_ids": [
+    "D4.6"
+   ],
+   "autofills": [],
+   "corrections": [],
+   "vendor_request": [],
+   "children": [],
+   "payable": null
+  },
+  "fields": {
+   "document_type": "invoice",
+   "vendor_name": "Netravati Office Supplies LLP",
+   "vendor_tax_id": "07NCSCR1171G1ZQ",
+   "invoice_number": "INV-01478",
+   "invoice_date": "2026-12-15",
+   "due_date": null,
+   "payment_terms": "Net 30",
+   "po_number": null,
+   "currency": "INR",
+   "billing_period": null,
+   "line_items": [
+    {
+     "item_code": "NOS-T26A",
+     "description": "Toner cartridge 26A compatible",
+     "quantity": 10,
+     "unit_price": 4018,
+     "amount": 40180
+    },
+    {
+     "item_code": "NOS-PNBL",
+     "description": "Ball pen blue (box of 50)",
+     "quantity": 10,
+     "unit_price": 401,
+     "amount": 4010
+    }
+   ],
+   "extra_charges": [],
+   "subtotal": 44190.0,
+   "tax_rate": 5.0,
+   "tax_amount": 2209.5,
+   "total": 46399.5,
+   "amount_in_words": "Rupees Forty-Six Thousand Three Hundred Ninety-Nine and Fifty Paise Only",
+   "prices_include_tax": false,
+   "bank": {
+    "account_holder": "Netravati Office Supplies LLP",
+    "account_number": "34587771831115",
+    "ifsc": "CNRB0930775",
+    "swift": "CNRBINBB",
+    "bank_name": "Canara Bank"
+   }
+  },
+  "truth": {
+   "subtotal": 44190.0,
+   "tax_amount": 2209.5,
+   "total": 46399.5,
+   "vendor_id": "UNKNOWN-dev-0",
+   "po_id": null,
+   "invoice_number": "INV-01478"
+  },
+  "preconditions": [],
+  "damage": {},
+  "note": "vendor not in master",
+  "extra": {},
+  "original": null
+ },
+ "ok": true,
+ "decision": "HOLD",
+ "reason": "Needs human review: D4.6 Vendor not found in vendor master ('Netravati Office Supplies LLP'); cannot verify bank or tax ID.; D4.7 No PO printed and no unique match.",
+ "kind": "HUMAN_REVIEW",
+ "rules": [
+  {
+   "rule_id": "D4.6",
+   "defence": "D4",
+   "name": "Fill / correct",
+   "passed": false,
+   "severity": "hold",
+   "message": "Vendor not found in vendor master ('Netravati Office Supplies LLP'); cannot verify bank or tax ID.",
+   "evidence": {
+    "vendor_match": {
+     "tax_id": "07NCSCR1171G1ZQ",
+     "tax_match": null,
+     "name": "Netravati Office Supplies LLP",
+     "name_match": "DM07",
+     "name_score": 83.3,
+     "runner_up": 81.1,
+     "method": "none"
+    }
+   },
+   "weight": 0.0,
+   "na": false
+  },
+  {
+   "rule_id": "D4.7",
+   "defence": "D4",
+   "name": "PO",
+   "passed": false,
+   "severity": "hold",
+   "message": "No PO printed and no unique match.",
+   "evidence": {},
+   "weight": 0.0,
+   "na": false
+  }
+ ],
+ "ext": {
+  "document_type": "invoice",
+  "vendor_name": "Netravati Office Supplies LLP",
+  "vendor_tax_id": "07NCSCR1171G1ZQ",
+  "vendor_address": "17, Sector 63, New Delhi 121565, Delhi",
+  "invoice_number": "INV-01478",
+  "invoice_date": "2026-12-15",
+  "due_date": null,
+  "payment_terms": "Net 30",
+  "po_number": null,
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "NOS-T26A",
+    "description": "Toner cartridge 26A compatible",
+    "quantity": 10.0,
+    "unit_price": 4018.0,
+    "amount": 40180.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "NOS-PNBL",
+    "description": "Ball pen blue (box of 50)",
+    "quantity": 10.0,
+    "unit_price": 401.0,
+    "amount": 4010.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 44190.0,
+  "tax_rate": 5.0,
+  "tax_amount": 2209.5,
+  "tax_breakdown": [
+   {
+    "rate": 5.0,
+    "taxable": 44190.0,
+    "tax": 2209.5
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 46399.5,
+  "amount_in_words": "Rupees Forty-Six Thousand Three Hundred Ninety-Nine and Fifty Paise Only",
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Netravati Office Supplies LLP",
+   "account_number": "34587771831115",
+   "ifsc": "CNRB0930775",
+   "swift": "CNRBINBB",
+   "bank_name": "Canara Bank"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "ext_read": {
+  "document_type": "invoice",
+  "vendor_name": "Netravati Office Supplies LLP",
+  "vendor_tax_id": "07NCSCR1171G1ZQ",
+  "vendor_address": "17, Sector 63, New Delhi 121565, Delhi",
+  "invoice_number": "INV-01478",
+  "invoice_date": "2026-12-15",
+  "due_date": null,
+  "payment_terms": "Net 30",
+  "po_number": null,
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "NOS-T26A",
+    "description": "Toner cartridge 26A compatible",
+    "quantity": 10.0,
+    "unit_price": 4018.0,
+    "amount": 40180.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "NOS-PNBL",
+    "description": "Ball pen blue (box of 50)",
+    "quantity": 10.0,
+    "unit_price": 401.0,
+    "amount": 4010.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 44190.0,
+  "tax_rate": 5.0,
+  "tax_amount": 2209.5,
+  "tax_breakdown": [
+   {
+    "rate": 5.0,
+    "taxable": 44190.0,
+    "tax": 2209.5
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 46399.5,
+  "amount_in_words": "Rupees Forty-Six Thousand Three Hundred Ninety-Nine and Fifty Paise Only",
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Netravati Office Supplies LLP",
+   "account_number": "34587771831115",
+   "ifsc": "CNRB0930775",
+   "swift": "CNRBINBB",
+   "bank_name": "Canara Bank"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "fills": [],
+ "corrections": [],
+ "missing": [],
+ "timings": {
+  "intake": 6.7,
+  "read": 44.4,
+  "extract": 4.9,
+  "verify": 40.6,
+  "match": 22.9,
+  "D0": 6.4,
+  "D1": 29.8,
+  "D2": 3.7,
+  "D3": 3.2,
+  "D4": 4.0,
+  "decide": 6.4,
+  "resolve": 23.9,
+  "total": 622.8,
+  "complete": 622.8
+ },
+ "cost_usd": 0.00038480000000000003,
+ "cached": true,
+ "readers": {
+  "text": {
+   "ok": true,
+   "model": "gemini:gemini-3.5-flash-lite",
+   "ms": 2289,
+   "cached": true,
+   "error": null,
+   "tried": [
+    {
+     "model": "gemini:gemini-3.5-flash-lite",
+     "ok": true,
+     "ms": 2289,
+     "cached": true,
+     "error": null
+    }
+   ],
+   "engine": null
+  }
+ },
+ "quality": {
+  "kind": "text"
+ },
+ "vendor_id": null,
+ "po_id": null,
+ "po_source": "none",
+ "internal_ref": null,
+ "payable": null,
+ "children": null,
+ "audit": [
+  {
+   "event": "intake",
+   "data": "{\"filename\": \"dev-061-combo-unknown-vendor.pdf\", \"sha256\": \"1b0c7690bb36b5f68e62c4d96178a36d3130f816de9fa7b7b3cffac5db2f0481\", \"sender\": \"accounts@netravatiofficesupplie.co.in\", \"bytes\": 3120}"
+  },
+  {
+   "event": "decision",
+   "data": "{\"decision\": \"HOLD\", \"reason\": \"Needs human review: D4.6 Vendor not found in vendor master ('Netravati Office Supplies LLP'); cannot verify bank or tax ID.; D4.7 No PO printed and no unique match.\", \"failed\": [\"D4.6\", \"D4.7\"]}"
+  },
+  {
+   "event": "resolved",
+   "data": "{\"decision\": \"HOLD\", \"payments\": [], \"notifications\": [], \"tasks\": [\"T-00001\"]}"
+  }
+ ],
+ "notifications": [],
+ "tasks": [
+  {
+   "type": "scan_review",
+   "title": "Review INV-01478: Needs human review: D4.6 Vendor not found in vendor master (Netravati Office Supplies LLP), cannot verify bank or tax ID and D4.7 No PO printed and no unique ma",
+   "assignee_role": "ap"
+  }
+ ],
+ "wall_s": 0.64
+}

@@ -84,6 +84,9 @@ def rule_text(r: dict, cur: str, dup_of: str | None = None) -> str:
     rid, ev, msg = r.get("rule_id", ""), r.get("evidence") or {}, r.get("message") or ""
     M = lambda v: money(v, cur)  # noqa: E731
     try:
+        if rid == "D0.2" and r.get("severity") == "hold" and ev.get("conflict"):
+            return _sentence(f"The page is titled as an invoice with its own invoice number, total and bank details, but it was also classed as a "
+                             f"{str(ev['conflict']).replace('_', ' ')}, so a person checks what it is before anything is paid")
         if rid == "D0.2" and r.get("severity") == "hold":
             return "The page couldn't be read reliably, so whether it is an invoice at all needs a person to check."
         if rid == "D0.2":

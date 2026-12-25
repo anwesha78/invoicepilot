@@ -1,0 +1,391 @@
+{
+ "case_id": "dev-068-5c-calc-line",
+ "split": "dev",
+ "gt": {
+  "case_id": "dev-068-5c-calc-line",
+  "split": "dev",
+  "scenario": "5c-calc-line",
+  "template": "corporate",
+  "template_seen": true,
+  "format": "scan300",
+  "file": "dev-068-5c-calc-line.pdf",
+  "file_type": "pdf",
+  "currency": "INR",
+  "vendor_id": "D05",
+  "sender_email": "accounts@krishnapackagingltd.co.in",
+  "defences": [
+   "D3"
+  ],
+  "defects": [
+   "5c"
+  ],
+  "hard_negative": false,
+  "expected": {
+   "decision": "HOLD",
+   "doc_type": "invoice",
+   "rule_ids": [
+    "D3.7"
+   ],
+   "autofills": [],
+   "corrections": [],
+   "vendor_request": [
+    "corrected_invoice"
+   ],
+   "children": [],
+   "payable": null
+  },
+  "fields": {
+   "document_type": "invoice",
+   "vendor_name": "Krishna Packaging Ltd",
+   "vendor_tax_id": "19KHVCH4109F1ZN",
+   "invoice_number": "KPL1548",
+   "invoice_date": "2026-12-19",
+   "due_date": null,
+   "payment_terms": "Net 30",
+   "po_number": "PO-30130",
+   "currency": "INR",
+   "billing_period": null,
+   "line_items": [
+    {
+     "item_code": "KPL-CB5P",
+     "description": "Corrugated box 5-ply 18x12x12 in",
+     "quantity": 250.0,
+     "unit_price": 42.94,
+     "amount": 10835.0
+    },
+    {
+     "item_code": "KPL-SW50",
+     "description": "Stretch wrap film 500 mm roll",
+     "quantity": 50.0,
+     "unit_price": 837,
+     "amount": 41850.0
+    }
+   ],
+   "extra_charges": [],
+   "subtotal": 52685.0,
+   "tax_rate": 5.0,
+   "tax_amount": 2634.25,
+   "total": 55319.25,
+   "amount_in_words": "Rupees Fifty-Five Thousand Three Hundred Nineteen and Twenty-Five Paise Only",
+   "prices_include_tax": false,
+   "bank": {
+    "account_holder": "Krishna Packaging Ltd",
+    "account_number": "68011516893199",
+    "ifsc": "SBIN0732851",
+    "swift": "SBININBB",
+    "bank_name": "State Bank of India"
+   }
+  },
+  "truth": {
+   "subtotal": 52585.0,
+   "tax_amount": 2629.25,
+   "total": 55214.25,
+   "vendor_id": "D05",
+   "po_id": "PO-30130",
+   "invoice_number": "KPL1548"
+  },
+  "preconditions": [],
+  "damage": {},
+  "note": "",
+  "extra": {
+   "arithmetic_error": "genuine"
+  },
+  "original": null
+ },
+ "ok": true,
+ "decision": "HOLD",
+ "reason": "Needs human review: D3.7 Vendor arithmetic error (confirmed on re-read): line 1: qty x price = amount: printed 10,835.00, should be 10,735.00. Corrected invoice requested.; D3.8 Computed amount to pay 55,214.25 differs from the invoice total 55,319.25 by -105.00; an approval must pay what the invoice states.",
+ "kind": "HUMAN_REVIEW",
+ "rules": [
+  {
+   "rule_id": "D2.6",
+   "defence": "D2",
+   "name": "Behaviour",
+   "passed": false,
+   "severity": "signal",
+   "message": "amount z-score 26.7 vs vendor history.",
+   "evidence": {
+    "z_score": 26.66,
+    "history": 9,
+    "signals": [
+     "amount z-score 26.7 vs vendor history"
+    ],
+    "verified_change": false
+   },
+   "weight": 0.15,
+   "na": false
+  },
+  {
+   "rule_id": "D3.7",
+   "defence": "D3",
+   "name": "Arithmetic + currency",
+   "passed": false,
+   "severity": "hold",
+   "message": "Vendor arithmetic error (confirmed on re-read): line 1: qty x price = amount: printed 10,835.00, should be 10,735.00. Corrected invoice requested.",
+   "evidence": {
+    "checks": [
+     {
+      "check": "line 1: qty x price = amount",
+      "ok": false,
+      "expected": 10735.0,
+      "got": 10835.0,
+      "fields": [
+       "line_items.0.quantity",
+       "line_items.0.unit_price",
+       "line_items.0.amount"
+      ]
+     }
+    ]
+   },
+   "weight": 0.0,
+   "na": false
+  },
+  {
+   "rule_id": "D3.8",
+   "defence": "D3",
+   "name": "Pay = invoice total",
+   "passed": false,
+   "severity": "hold",
+   "message": "Computed amount to pay 55,214.25 differs from the invoice total 55,319.25 by -105.00; an approval must pay what the invoice states.",
+   "evidence": {
+    "payable": 55214.25,
+    "total": 55319.25,
+    "gap": -105.0
+   },
+   "weight": 0.0,
+   "na": false
+  }
+ ],
+ "ext": {
+  "document_type": "invoice",
+  "vendor_name": "Krishna Packaging Ltd",
+  "vendor_tax_id": "19KHVCH4109F1ZN",
+  "vendor_address": "190, Pithampur Sector 3, Kolkata 690839, West Bengal",
+  "invoice_number": "KPL1548",
+  "invoice_date": "2026-12-19",
+  "due_date": "2027-01-18",
+  "payment_terms": "Net 30",
+  "po_number": "PO-30130",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "KPL-CB5P",
+    "description": "Corrugated box 5-ply 18x12x12 in",
+    "quantity": 250.0,
+    "unit_price": 42.94,
+    "amount": 10835.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "KPL-SW50",
+    "description": "Stretch wrap film 500 mm roll",
+    "quantity": 50.0,
+    "unit_price": 837.0,
+    "amount": 41850.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 52685.0,
+  "tax_rate": null,
+  "tax_amount": 2634.25,
+  "tax_breakdown": [
+   {
+    "rate": 5.0,
+    "taxable": 52685.0,
+    "tax": 2634.25
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 55319.25,
+  "amount_in_words": "Rupees Fifty-Five Thousand Three Hundred Nineteen and Twenty-Five Paise Only",
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Krishna Packaging Ltd",
+   "account_number": "68011516893199",
+   "ifsc": "SBIN0732851",
+   "swift": "SBININBB",
+   "bank_name": "State Bank of India"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "ext_read": {
+  "document_type": "invoice",
+  "vendor_name": "Krishna Packaging Ltd",
+  "vendor_tax_id": "19KHVCH4109F1ZN",
+  "vendor_address": "190, Pithampur Sector 3, Kolkata 690839, West Bengal",
+  "invoice_number": "KPL1548",
+  "invoice_date": "2026-12-19",
+  "due_date": null,
+  "payment_terms": "Net 30",
+  "po_number": "PO-30130",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "KPL-CB5P",
+    "description": "Corrugated box 5-ply 18x12x12 in",
+    "quantity": 250.0,
+    "unit_price": 42.94,
+    "amount": 10835.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "KPL-SW50",
+    "description": "Stretch wrap film 500 mm roll",
+    "quantity": 50.0,
+    "unit_price": 837.0,
+    "amount": 41850.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 52685.0,
+  "tax_rate": null,
+  "tax_amount": 2634.25,
+  "tax_breakdown": [
+   {
+    "rate": 5.0,
+    "taxable": 52685.0,
+    "tax": 2634.25
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 55319.25,
+  "amount_in_words": "Rupees Fifty-Five Thousand Three Hundred Nineteen and Twenty-Five Paise Only",
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Krishna Packaging Ltd",
+   "account_number": "68011516893199",
+   "ifsc": "SBIN0732851",
+   "swift": "SBININBB",
+   "bank_name": "State Bank of India"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "fills": [
+  {
+   "field": "due_date",
+   "value": "2027-01-18",
+   "source": "terms",
+   "how": "invoice date + 'Net 30'"
+  }
+ ],
+ "corrections": [],
+ "missing": [],
+ "timings": {
+  "intake": 4.0,
+  "read": 184.4,
+  "extract": 11.2,
+  "verify": 35.3,
+  "match": 30.8,
+  "D0": 7.1,
+  "D1": 24.5,
+  "D2": 9.3,
+  "D3": 6.8,
+  "D4": 5.9,
+  "decide": 16.8,
+  "resolve": 74.8,
+  "total": 936.7,
+  "complete": 936.7
+ },
+ "cost_usd": 0.0012174,
+ "cached": true,
+ "readers": {
+  "ocr": {
+   "ok": true,
+   "model": "gemini:gemini-3.5-flash-lite",
+   "ms": 2418,
+   "cached": true,
+   "error": null,
+   "tried": [
+    {
+     "model": "gemini:gemini-3.5-flash-lite",
+     "ok": true,
+     "ms": 2418,
+     "cached": true,
+     "error": null
+    }
+   ],
+   "engine": "doctr"
+  },
+  "vision": {
+   "ok": true,
+   "model": "gemini:gemini-3.5-flash-lite",
+   "ms": 15908,
+   "cached": true,
+   "error": null,
+   "tried": [
+    {
+     "model": "gemini:gemini-3.5-flash-lite",
+     "ok": true,
+     "ms": 15908,
+     "cached": true,
+     "error": null
+    }
+   ],
+   "engine": null
+  }
+ },
+ "quality": {
+  "kind": "scan",
+  "rotation": 0,
+  "skew": 0.0,
+  "perspective": false,
+  "blur": 1499.3,
+  "usable": true,
+  "pages": 1,
+  "ocr_engine": "doctr",
+  "ocr_conf": 0.997
+ },
+ "vendor_id": "D05",
+ "po_id": "PO-30130",
+ "po_source": "invoice",
+ "internal_ref": null,
+ "payable": 55214.25,
+ "children": null,
+ "audit": [
+  {
+   "event": "intake",
+   "data": "{\"filename\": \"dev-068-5c-calc-line.pdf\", \"sha256\": \"468308cc76ac5d5b70593eda3530c09edb1504a7724f3d1d5f83b7cab5ba869b\", \"sender\": \"accounts@krishnapackagingltd.co.in\", \"bytes\": 633491}"
+  },
+  {
+   "event": "decision",
+   "data": "{\"decision\": \"HOLD\", \"reason\": \"Needs human review: D3.7 Vendor arithmetic error (confirmed on re-read): line 1: qty x price = amount: printed 10,835.00, should be 10,735.00. Corrected invoice requested.; D3.8 Computed amount to pay 55,214.25 differs from the invoice total 55,319.25 by -105.00; an approval must pay what the invoice states.\", \"failed\": [\"D2.6\", \"D3.7\", \"D3.8\"]}"
+  },
+  {
+   "event": "resolved",
+   "data": "{\"decision\": \"HOLD\", \"payments\": [], \"notifications\": [], \"tasks\": [\"T-00001\"]}"
+  }
+ ],
+ "notifications": [],
+ "tasks": [
+  {
+   "type": "scan_review",
+   "title": "Review KPL1548: Needs human review: D3.7 Vendor arithmetic error (confirmed on re-read): line 1: qty x price = amount: printed 10,835.00, should be 10,735.00. Corrected invoice",
+   "assignee_role": "ap"
+  }
+ ],
+ "wall_s": 0.96
+}

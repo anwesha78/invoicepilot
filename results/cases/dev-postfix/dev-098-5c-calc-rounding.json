@@ -1,0 +1,405 @@
+{
+ "case_id": "dev-098-5c-calc-rounding",
+ "split": "dev",
+ "gt": {
+  "case_id": "dev-098-5c-calc-rounding",
+  "split": "dev",
+  "scenario": "5c-calc-rounding",
+  "template": "gst_einvoice",
+  "template_seen": true,
+  "format": "scan300",
+  "file": "dev-098-5c-calc-rounding.pdf",
+  "file_type": "pdf",
+  "currency": "INR",
+  "vendor_id": "DN02",
+  "sender_email": "accounts@agastyafastenersltd.com",
+  "defences": [
+   "D3"
+  ],
+  "defects": [
+   "5c"
+  ],
+  "hard_negative": false,
+  "expected": {
+   "decision": "APPROVED",
+   "doc_type": "invoice",
+   "rule_ids": [
+    "D3.7"
+   ],
+   "autofills": [],
+   "corrections": [
+    {
+     "field": "total",
+     "from": 83297.2,
+     "to": 83296.2
+    }
+   ],
+   "vendor_request": [],
+   "children": [],
+   "payable": null
+  },
+  "fields": {
+   "document_type": "invoice",
+   "vendor_name": "Agastya Fasteners Ltd",
+   "vendor_tax_id": "29ATPCP6812K1ZO",
+   "invoice_number": "AFL-1785",
+   "invoice_date": "2026-12-15",
+   "due_date": null,
+   "payment_terms": "2/10 Net 30",
+   "po_number": "PO-38024",
+   "currency": "INR",
+   "billing_period": null,
+   "line_items": [
+    {
+     "item_code": "AFL-NT12",
+     "description": "Hex nut M12 grade 8 (box of 100)",
+     "quantity": 50.0,
+     "unit_price": 643,
+     "amount": 32150.0
+    },
+    {
+     "item_code": "AFL-HB12",
+     "description": "Hex bolt M12 x 50 zinc plated (box of 100)",
+     "quantity": 5.0,
+     "unit_price": 1380,
+     "amount": 6900.0
+    },
+    {
+     "item_code": "AFL-TR10",
+     "description": "Threaded rod M10 x 1 m",
+     "quantity": 60.0,
+     "unit_price": 239,
+     "amount": 14340.0
+    },
+    {
+     "item_code": "AFL-WS12",
+     "description": "Flat washer 12 mm (box of 200)",
+     "quantity": 50.0,
+     "unit_price": 344,
+     "amount": 17200.0
+    }
+   ],
+   "extra_charges": [],
+   "subtotal": 70590.0,
+   "tax_rate": 18.0,
+   "tax_amount": 12706.2,
+   "total": 83297.2,
+   "amount_in_words": "Rupees Eighty-Three Thousand Two Hundred Ninety-Seven and Twenty Paise Only",
+   "prices_include_tax": false,
+   "bank": {
+    "account_holder": "Agastya Fasteners Ltd",
+    "account_number": "96950102856453",
+    "ifsc": "CNRB0297043",
+    "swift": "CNRBINBB",
+    "bank_name": "Canara Bank"
+   }
+  },
+  "truth": {
+   "subtotal": 70590.0,
+   "tax_amount": 12706.2,
+   "total": 83296.2,
+   "vendor_id": "DN02",
+   "po_id": "PO-38024",
+   "invoice_number": "AFL-1785"
+  },
+  "preconditions": [],
+  "damage": {},
+  "note": "",
+  "extra": {
+   "arithmetic_error": "genuine"
+  },
+  "original": null
+ },
+ "ok": true,
+ "decision": "APPROVED",
+ "reason": "All checks passed: duplicates (D1), bank (D2), 3-way match (D3) and data quality (D4). Work completed automatically: D4.1, D4.6. Signals noted (not blocking): D2.6 amount z-score 9.3 vs vendor history.",
+ "kind": "STRAIGHT_THROUGH",
+ "rules": [
+  {
+   "rule_id": "D2.6",
+   "defence": "D2",
+   "name": "Behaviour",
+   "passed": false,
+   "severity": "signal",
+   "message": "amount z-score 9.3 vs vendor history.",
+   "evidence": {
+    "z_score": 9.3,
+    "history": 7,
+    "signals": [
+     "amount z-score 9.3 vs vendor history"
+    ],
+    "verified_change": false
+   },
+   "weight": 0.15,
+   "na": false
+  }
+ ],
+ "ext": {
+  "document_type": "invoice",
+  "vendor_name": "Agastya Fasteners Ltd",
+  "vendor_tax_id": "29ATPCP6812K1ZO",
+  "vendor_address": "213, GIDC Estate, Mysuru 194019, Karnataka",
+  "invoice_number": "AFL-1785",
+  "invoice_date": "2026-12-15",
+  "due_date": "2027-01-14",
+  "payment_terms": "2/10 Net 30",
+  "po_number": "PO-38024",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "AFL-NT12",
+    "description": "Hex nut M12 grade 8 (box of 100)",
+    "quantity": 50.0,
+    "unit_price": 643.0,
+    "amount": 32150.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "AFL-HB12",
+    "description": "Hex bolt M12 x 50 zinc plated (box of 100)",
+    "quantity": 5.0,
+    "unit_price": 1380.0,
+    "amount": 6900.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "AFL-TR10",
+    "description": "Threaded rod M10, x1 m",
+    "quantity": 60.0,
+    "unit_price": 239.0,
+    "amount": 14340.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "AFL-WS12",
+    "description": "Flat washer 12 mm (box of 200)",
+    "quantity": 50.0,
+    "unit_price": 344.0,
+    "amount": 17200.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 70590.0,
+  "tax_rate": 18.0,
+  "tax_amount": 12706.2,
+  "tax_breakdown": [
+   {
+    "rate": 9.0,
+    "taxable": null,
+    "tax": 6353.1
+   },
+   {
+    "rate": 9.0,
+    "taxable": null,
+    "tax": 6353.1
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 83297.2,
+  "amount_in_words": "Rupees Eighty-Three Thousand Two Hundred Ninety-Seven and Twenty Paise Only",
+  "original_invoice_ref": null,
+  "irn": "aa6dide(3a4853697ib5e15aa50760556490e4a0efd3cb731d0c47c7e1cd82d4",
+  "bank": {
+   "account_holder": "Agastya Fasteners Ltd",
+   "account_number": "96950102856453",
+   "ifsc": "CNRB0297043",
+   "swift": "CNRBINBB",
+   "bank_name": "Canaral Bank"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "ext_read": {
+  "document_type": "invoice",
+  "vendor_name": "Agastya Fasteners Ltd",
+  "vendor_tax_id": "29ATPCP6812K1ZO",
+  "vendor_address": "213, GIDC Estate, Mysuru 194019, Karnataka",
+  "invoice_number": "AFL-1785",
+  "invoice_date": "2026-12-15",
+  "due_date": null,
+  "payment_terms": "2/10 Net 30",
+  "po_number": "PO-38024",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "AFL-NT12",
+    "description": "Hex nut M12 grade 8 (box of 100)",
+    "quantity": 50.0,
+    "unit_price": 643.0,
+    "amount": 32150.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "AFL-HB12",
+    "description": "Hex bolt M12 x 50 zinc plated (box of 100)",
+    "quantity": 5.0,
+    "unit_price": 1380.0,
+    "amount": 6900.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "AFL-TR10",
+    "description": "Threaded rod M10, x1 m",
+    "quantity": 60.0,
+    "unit_price": 239.0,
+    "amount": 14340.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "AFL-WS12",
+    "description": "Flat washer 12 mm (box of 200)",
+    "quantity": 50.0,
+    "unit_price": 344.0,
+    "amount": 17200.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 70590.0,
+  "tax_rate": 18.0,
+  "tax_amount": 12706.2,
+  "tax_breakdown": [
+   {
+    "rate": 9.0,
+    "taxable": null,
+    "tax": 6353.1
+   },
+   {
+    "rate": 9.0,
+    "taxable": null,
+    "tax": 6353.1
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 83297.2,
+  "amount_in_words": "Rupees Eighty-Three Thousand Two Hundred Ninety-Seven and Twenty Paise Only",
+  "original_invoice_ref": null,
+  "irn": "aa6dide(3a4853697ib5e15aa50760556490e4a0efd3cb731d0c47c7e1cd82d4",
+  "bank": {
+   "account_holder": "Agastya Fasteners Ltd",
+   "account_number": "96950102856453",
+   "ifsc": "CNRB0297043",
+   "swift": "CNRBINBB",
+   "bank_name": "Canaral Bank"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "fills": [
+  {
+   "field": "due_date",
+   "value": "2027-01-14",
+   "source": "terms",
+   "how": "invoice date + '2/10 Net 30'"
+  }
+ ],
+ "corrections": [],
+ "missing": [],
+ "timings": {
+  "intake": 3.3,
+  "read": 175.3,
+  "extract": 7.8,
+  "verify": 45.7,
+  "match": 79.4,
+  "D0": 5.7,
+  "D1": 22.2,
+  "D2": 13.9,
+  "D3": 5.5,
+  "D4": 5.0,
+  "decide": 4.2,
+  "resolve": 143.4,
+  "total": 964.9,
+  "complete": 964.9
+ },
+ "cost_usd": 0.0010934999999999999,
+ "cached": true,
+ "readers": {
+  "ocr": {
+   "ok": true,
+   "model": "gemini:gemini-3.5-flash-lite",
+   "ms": 2549,
+   "cached": true,
+   "error": null,
+   "tried": [
+    {
+     "model": "gemini:gemini-3.5-flash-lite",
+     "ok": true,
+     "ms": 2549,
+     "cached": true,
+     "error": null
+    }
+   ],
+   "engine": "doctr"
+  },
+  "vision": {
+   "ok": true,
+   "model": "gemini:gemini-3.5-flash-lite",
+   "ms": 4932,
+   "cached": true,
+   "error": null,
+   "tried": [
+    {
+     "model": "gemini:gemini-3.5-flash-lite",
+     "ok": true,
+     "ms": 4932,
+     "cached": true,
+     "error": null
+    }
+   ],
+   "engine": null
+  }
+ },
+ "quality": {
+  "kind": "scan",
+  "rotation": 0,
+  "skew": 0.4,
+  "perspective": false,
+  "blur": 2150.1,
+  "usable": true,
+  "pages": 1,
+  "ocr_engine": "doctr",
+  "ocr_conf": 0.988
+ },
+ "vendor_id": "DN02",
+ "po_id": "PO-38024",
+ "po_source": "invoice",
+ "internal_ref": null,
+ "payable": 83296.2,
+ "children": null,
+ "audit": [
+  {
+   "event": "intake",
+   "data": "{\"filename\": \"dev-098-5c-calc-rounding.pdf\", \"sha256\": \"762d3e920a7498a97796e13e133b4baeb99768395e7d991a99446680d671ba13\", \"sender\": \"accounts@agastyafastenersltd.com\", \"bytes\": 753941}"
+  },
+  {
+   "event": "decision",
+   "data": "{\"decision\": \"APPROVED\", \"reason\": \"All checks passed: duplicates (D1), bank (D2), 3-way match (D3) and data quality (D4). Work completed automatically: D4.1, D4.6. Signals noted (not blocking): D2.6 amount z-score 9.3 vs vendor history.\", \"failed\": [\"D2.6\"]}"
+  },
+  {
+   "event": "resolved",
+   "data": "{\"decision\": \"APPROVED\", \"payments\": [\"PAY-00001\"], \"notifications\": [], \"tasks\": []}"
+  }
+ ],
+ "notifications": [],
+ "tasks": [],
+ "wall_s": 0.99
+}

@@ -1,0 +1,316 @@
+{
+ "case_id": "dev-009-happy-zero",
+ "split": "dev",
+ "gt": {
+  "case_id": "dev-009-happy-zero",
+  "split": "dev",
+  "scenario": "happy-zero",
+  "template": "corporate",
+  "template_seen": true,
+  "format": "scan300",
+  "file": "dev-009-happy-zero.pdf",
+  "file_type": "pdf",
+  "currency": "GBP",
+  "vendor_id": "DX4",
+  "sender_email": "accounts@ashbycranevalvesltd.co.uk",
+  "defences": [],
+  "defects": [],
+  "hard_negative": false,
+  "expected": {
+   "decision": "APPROVED",
+   "doc_type": "invoice",
+   "rule_ids": [],
+   "autofills": [],
+   "corrections": [],
+   "vendor_request": [],
+   "children": [],
+   "payable": null
+  },
+  "fields": {
+   "document_type": "invoice",
+   "vendor_name": "Ashby Crane Valves Ltd",
+   "vendor_tax_id": "GB745243460",
+   "invoice_number": "AC/26-27/1705",
+   "invoice_date": "2026-12-20",
+   "due_date": null,
+   "payment_terms": "Net 30",
+   "po_number": "PO-30015",
+   "currency": "GBP",
+   "billing_period": null,
+   "line_items": [
+    {
+     "item_code": "AC-FLG50",
+     "description": "Weld-neck flange DN50 PN16",
+     "quantity": 12.0,
+     "unit_price": 37.14,
+     "amount": 445.68
+    },
+    {
+     "item_code": "AC-VLV25",
+     "description": "Stainless ball valve DN25",
+     "quantity": 25.0,
+     "unit_price": 72.7,
+     "amount": 1817.5
+    }
+   ],
+   "extra_charges": [],
+   "subtotal": 2263.18,
+   "tax_rate": 0.0,
+   "tax_amount": 0.0,
+   "total": 2263.18,
+   "amount_in_words": null,
+   "prices_include_tax": false,
+   "bank": {
+    "account_holder": "Ashby Crane Valves Ltd",
+    "account_number": "GB96BARC22419027115676",
+    "ifsc": null,
+    "swift": "BARCGB22XXX",
+    "bank_name": "Barclays Bank UK"
+   }
+  },
+  "truth": {
+   "subtotal": 2263.18,
+   "tax_amount": 0.0,
+   "total": 2263.18,
+   "vendor_id": "DX4",
+   "po_id": "PO-30015",
+   "invoice_number": "AC/26-27/1705"
+  },
+  "preconditions": [],
+  "damage": {},
+  "note": "zero",
+  "extra": {},
+  "original": null
+ },
+ "ok": true,
+ "decision": "APPROVED",
+ "reason": "All checks passed: duplicates (D1), bank (D2), 3-way match (D3) and data quality (D4). Work completed automatically: D4.6.",
+ "kind": "STRAIGHT_THROUGH",
+ "rules": [],
+ "ext": {
+  "document_type": "invoice",
+  "vendor_name": "Ashby Crane Valves Ltd",
+  "vendor_tax_id": "GB745243460",
+  "vendor_address": "97 Hafenstrasse, Leeds",
+  "invoice_number": "AC/26-27/1705",
+  "invoice_date": "2026-12-20",
+  "due_date": "2027-01-19",
+  "payment_terms": "Net 30",
+  "po_number": "PO-30015",
+  "currency": "GBP",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "AC-FLG50",
+    "description": "Weld-neck flange DN50 PN16",
+    "quantity": 12.0,
+    "unit_price": 37.14,
+    "amount": 445.68,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "AC-VLV25",
+    "description": "Stainless ball valve DN25",
+    "quantity": 25.0,
+    "unit_price": 72.7,
+    "amount": 1817.5,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 2263.18,
+  "tax_rate": 0.0,
+  "tax_amount": 0.0,
+  "tax_breakdown": [
+   {
+    "rate": 0.0,
+    "taxable": 2263.18,
+    "tax": 0.0
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 2263.18,
+  "amount_in_words": null,
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Ashby Crane Valves Ltd",
+   "account_number": "GB96BARC22419027115676",
+   "ifsc": null,
+   "swift": "BARCGB22XXX",
+   "bank_name": "Barclays Bank UK"
+  },
+  "confidence": {
+   "vendor_name": 0.99,
+   "invoice_number": 0.99,
+   "invoice_date": 0.99,
+   "po_number": 0.99,
+   "line_items": 0.99,
+   "total": 0.99,
+   "bank": 0.99
+  }
+ },
+ "ext_read": {
+  "document_type": "invoice",
+  "vendor_name": "Ashby Crane Valves Ltd",
+  "vendor_tax_id": "GB745243460",
+  "vendor_address": "97 Hafenstrasse, Leeds",
+  "invoice_number": "AC/26-27/1705",
+  "invoice_date": "2026-12-20",
+  "due_date": null,
+  "payment_terms": "Net 30",
+  "po_number": "PO-30015",
+  "currency": "GBP",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "AC-FLG50",
+    "description": "Weld-neck flange DN50 PN16",
+    "quantity": 12.0,
+    "unit_price": 37.14,
+    "amount": 445.68,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "AC-VLV25",
+    "description": "Stainless ball valve DN25",
+    "quantity": 25.0,
+    "unit_price": 72.7,
+    "amount": 1817.5,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 2263.18,
+  "tax_rate": 0.0,
+  "tax_amount": 0.0,
+  "tax_breakdown": [
+   {
+    "rate": 0.0,
+    "taxable": 2263.18,
+    "tax": 0.0
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 2263.18,
+  "amount_in_words": null,
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Ashby Crane Valves Ltd",
+   "account_number": "GB96BARC22419027115676",
+   "ifsc": null,
+   "swift": "BARCGB22XXX",
+   "bank_name": "Barclays Bank UK"
+  },
+  "confidence": {
+   "vendor_name": 0.99,
+   "invoice_number": 0.99,
+   "invoice_date": 0.99,
+   "po_number": 0.99,
+   "line_items": 0.99,
+   "total": 0.99,
+   "bank": 0.99
+  }
+ },
+ "fills": [
+  {
+   "field": "due_date",
+   "value": "2027-01-19",
+   "source": "terms",
+   "how": "invoice date + 'Net 30'"
+  }
+ ],
+ "corrections": [],
+ "missing": [],
+ "timings": {
+  "intake": 1.9,
+  "read": 277.3,
+  "extract": 128.2,
+  "verify": 19.6,
+  "match": 9.3,
+  "D0": 1.7,
+  "D1": 9.0,
+  "D2": 3.4,
+  "D3": 1.4,
+  "D4": 1.5,
+  "decide": 1.3,
+  "resolve": 42.2,
+  "total": 662.0,
+  "complete": 662.0
+ },
+ "cost_usd": 0.005081199999999999,
+ "cached": true,
+ "readers": {
+  "ocr": {
+   "ok": true,
+   "model": "groq:openai/gpt-oss-120b",
+   "ms": 1572,
+   "cached": true,
+   "error": null,
+   "tried": [
+    {
+     "model": "groq:openai/gpt-oss-120b",
+     "ok": true,
+     "ms": 1572,
+     "cached": true,
+     "error": null
+    }
+   ],
+   "engine": "doctr"
+  },
+  "vision": {
+   "ok": true,
+   "model": "gemini:gemini-3.5-flash",
+   "ms": 28850,
+   "cached": true,
+   "error": null,
+   "tried": [
+    {
+     "model": "gemini:gemini-3.5-flash",
+     "ok": true,
+     "ms": 28850,
+     "cached": true,
+     "error": null
+    }
+   ],
+   "engine": null
+  }
+ },
+ "quality": {
+  "kind": "scan",
+  "rotation": 0,
+  "skew": 0.0,
+  "perspective": false,
+  "blur": 1255.5,
+  "usable": true,
+  "pages": 1,
+  "ocr_engine": "doctr",
+  "ocr_conf": 0.994
+ },
+ "vendor_id": "DX4",
+ "po_id": "PO-30015",
+ "po_source": "invoice",
+ "internal_ref": null,
+ "payable": 2263.18,
+ "children": null,
+ "audit": [
+  {
+   "event": "intake",
+   "data": "{\"filename\": \"dev-009-happy-zero.pdf\", \"sha256\": \"0ba0aacb71cdbb12a3d7946a9e42a3b52a553cc573d3aa9e5b7901c031d4dfab\", \"sender\": \"accounts@ashbycranevalvesltd.co.uk\", \"bytes\": 477588}"
+  },
+  {
+   "event": "decision",
+   "data": "{\"decision\": \"APPROVED\", \"reason\": \"All checks passed: duplicates (D1), bank (D2), 3-way match (D3) and data quality (D4). Work completed automatically: D4.6.\", \"failed\": []}"
+  },
+  {
+   "event": "resolved",
+   "data": "{\"decision\": \"APPROVED\", \"payments\": [\"PAY-00001\"], \"notifications\": [], \"tasks\": []}"
+  }
+ ],
+ "notifications": [],
+ "tasks": [],
+ "wall_s": 0.68
+}

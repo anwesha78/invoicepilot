@@ -1,0 +1,320 @@
+{
+ "case_id": "dev-070-5d-typo-po_transposed",
+ "split": "dev",
+ "gt": {
+  "case_id": "dev-070-5d-typo-po_transposed",
+  "split": "dev",
+  "scenario": "5d-typo-po_transposed",
+  "template": "gst_einvoice",
+  "template_seen": true,
+  "format": "born_digital",
+  "file": "dev-070-5d-typo-po_transposed.pdf",
+  "file_type": "pdf",
+  "currency": "INR",
+  "vendor_id": "D02",
+  "sender_email": "accounts@tirupatihvacltd.co.in",
+  "defences": [
+   "D4"
+  ],
+  "defects": [
+   "5d"
+  ],
+  "hard_negative": false,
+  "expected": {
+   "decision": "APPROVED",
+   "doc_type": "invoice",
+   "rule_ids": [
+    "D4.6"
+   ],
+   "autofills": [],
+   "corrections": [
+    {
+     "field": "po_number",
+     "from": "PO-30134",
+     "to": "PO-30133"
+    }
+   ],
+   "vendor_request": [],
+   "children": [],
+   "payable": null
+  },
+  "fields": {
+   "document_type": "invoice",
+   "vendor_name": "Tirupati HVAC Ltd",
+   "vendor_tax_id": "29THSCK1487C1Z8",
+   "invoice_number": "THL1480",
+   "invoice_date": "2026-12-20",
+   "due_date": null,
+   "payment_terms": "Net 30",
+   "po_number": "PO-30134",
+   "currency": "INR",
+   "billing_period": null,
+   "line_items": [
+    {
+     "item_code": "THL-GASR",
+     "description": "Refrigerant top-up R32 (per kg)",
+     "quantity": 10.0,
+     "unit_price": 1263,
+     "amount": 12630.0
+    },
+    {
+     "item_code": "THL-AMCH",
+     "description": "HVAC preventive maintenance - monthly",
+     "quantity": 2.0,
+     "unit_price": 41219,
+     "amount": 82438.0
+    }
+   ],
+   "extra_charges": [],
+   "subtotal": 95068.0,
+   "tax_rate": 18.0,
+   "tax_amount": 17112.24,
+   "total": 112180.24,
+   "amount_in_words": "Rupees One Lakh Twelve Thousand One Hundred Eighty and Twenty-Four Paise Only",
+   "prices_include_tax": false,
+   "bank": {
+    "account_holder": "Tirupati HVAC Ltd",
+    "account_number": "9503343473946",
+    "ifsc": "KKBK0117710",
+    "swift": "KKBKINBB",
+    "bank_name": "Kotak Mahindra Bank"
+   }
+  },
+  "truth": {
+   "subtotal": 95068.0,
+   "tax_amount": 17112.24,
+   "total": 112180.24,
+   "vendor_id": "D02",
+   "po_id": "PO-30133",
+   "invoice_number": "THL1480"
+  },
+  "preconditions": [],
+  "damage": {},
+  "note": "",
+  "extra": {},
+  "original": null
+ },
+ "ok": true,
+ "decision": "APPROVED",
+ "reason": "All checks passed: duplicates (D1), bank (D2), 3-way match (D3) and data quality (D4). Work completed automatically: D4.6, D4.7.",
+ "kind": "STRAIGHT_THROUGH",
+ "rules": [],
+ "ext": {
+  "document_type": "invoice",
+  "vendor_name": "Tirupati HVAC Ltd",
+  "vendor_tax_id": "29THSCK1487C1Z8",
+  "vendor_address": "145, Mancheswar Industrial Estate, Bengaluru 223170, Karnataka",
+  "invoice_number": "THL1480",
+  "invoice_date": "2026-12-20",
+  "due_date": "2027-01-19",
+  "payment_terms": "Net 30",
+  "po_number": "PO-30134",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "THL-GASR",
+    "description": "Refrigerant top-up R32 (per kg)",
+    "quantity": 10.0,
+    "unit_price": 1263.0,
+    "amount": 12630.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "THL-AMCH",
+    "description": "HVAC preventive maintenance - monthly",
+    "quantity": 2.0,
+    "unit_price": 41219.0,
+    "amount": 82438.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 95068.0,
+  "tax_rate": 18.0,
+  "tax_amount": 17112.24,
+  "tax_breakdown": [
+   {
+    "rate": 9.0,
+    "taxable": null,
+    "tax": 8556.12
+   },
+   {
+    "rate": 9.0,
+    "taxable": null,
+    "tax": 8556.12
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 112180.24,
+  "amount_in_words": "Rupees One Lakh Twelve Thousand One Hundred Eighty and Twenty-Four Paise Only",
+  "original_invoice_ref": null,
+  "irn": "179c6b13944b55bb43925d7f6ec95381aed00b5c5f3a4fd65cf06026c5556afe",
+  "bank": {
+   "account_holder": "Tirupati HVAC Ltd",
+   "account_number": "9503343473946",
+   "ifsc": "KKBK0117710",
+   "swift": "KKBKINBB",
+   "bank_name": "Kotak Mahindra Bank"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "ext_read": {
+  "document_type": "invoice",
+  "vendor_name": "Tirupati HVAC Ltd",
+  "vendor_tax_id": "29THSCK1487C1Z8",
+  "vendor_address": "145, Mancheswar Industrial Estate, Bengaluru 223170, Karnataka",
+  "invoice_number": "THL1480",
+  "invoice_date": "2026-12-20",
+  "due_date": null,
+  "payment_terms": "Net 30",
+  "po_number": "PO-30134",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "THL-GASR",
+    "description": "Refrigerant top-up R32 (per kg)",
+    "quantity": 10.0,
+    "unit_price": 1263.0,
+    "amount": 12630.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "THL-AMCH",
+    "description": "HVAC preventive maintenance - monthly",
+    "quantity": 2.0,
+    "unit_price": 41219.0,
+    "amount": 82438.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 95068.0,
+  "tax_rate": 18.0,
+  "tax_amount": 17112.24,
+  "tax_breakdown": [
+   {
+    "rate": 9.0,
+    "taxable": null,
+    "tax": 8556.12
+   },
+   {
+    "rate": 9.0,
+    "taxable": null,
+    "tax": 8556.12
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 112180.24,
+  "amount_in_words": "Rupees One Lakh Twelve Thousand One Hundred Eighty and Twenty-Four Paise Only",
+  "original_invoice_ref": null,
+  "irn": "179c6b13944b55bb43925d7f6ec95381aed00b5c5f3a4fd65cf06026c5556afe",
+  "bank": {
+   "account_holder": "Tirupati HVAC Ltd",
+   "account_number": "9503343473946",
+   "ifsc": "KKBK0117710",
+   "swift": "KKBKINBB",
+   "bank_name": "Kotak Mahindra Bank"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "fills": [
+  {
+   "field": "due_date",
+   "value": "2027-01-19",
+   "source": "terms",
+   "how": "invoice date + 'Net 30'"
+  }
+ ],
+ "corrections": [
+  {
+   "field": "po_number",
+   "from": "PO-30134",
+   "to": "PO-30133",
+   "why": "typo; unique candidate, lines match"
+  }
+ ],
+ "missing": [],
+ "timings": {
+  "intake": 7.0,
+  "read": 176.1,
+  "extract": 4.8,
+  "verify": 45.4,
+  "match": 241.8,
+  "D0": 4.8,
+  "D1": 58.0,
+  "D2": 8.9,
+  "D3": 5.5,
+  "D4": 4.9,
+  "decide": 6.4,
+  "resolve": 79.5,
+  "total": 965.2,
+  "complete": 965.2
+ },
+ "cost_usd": 0.00043940000000000006,
+ "cached": true,
+ "readers": {
+  "text": {
+   "ok": true,
+   "model": "gemini:gemini-3.5-flash-lite",
+   "ms": 2462,
+   "cached": true,
+   "error": null,
+   "tried": [
+    {
+     "model": "gemini:gemini-3.5-flash-lite",
+     "ok": true,
+     "ms": 2462,
+     "cached": true,
+     "error": null
+    }
+   ],
+   "engine": null
+  }
+ },
+ "quality": {
+  "kind": "text"
+ },
+ "vendor_id": "D02",
+ "po_id": "PO-30133",
+ "po_source": "corrected",
+ "internal_ref": null,
+ "payable": 112180.24,
+ "children": null,
+ "audit": [
+  {
+   "event": "intake",
+   "data": "{\"filename\": \"dev-070-5d-typo-po_transposed.pdf\", \"sha256\": \"02adc600d9697b166fc7120805bf1cb6b25e31e2e87e66407673d6a6b3117675\", \"sender\": \"accounts@tirupatihvacltd.co.in\", \"bytes\": 34784}"
+  },
+  {
+   "event": "decision",
+   "data": "{\"decision\": \"APPROVED\", \"reason\": \"All checks passed: duplicates (D1), bank (D2), 3-way match (D3) and data quality (D4). Work completed automatically: D4.6, D4.7.\", \"failed\": []}"
+  },
+  {
+   "event": "resolved",
+   "data": "{\"decision\": \"APPROVED\", \"payments\": [\"PAY-00001\"], \"notifications\": [], \"tasks\": []}"
+  }
+ ],
+ "notifications": [],
+ "tasks": [],
+ "wall_s": 0.99
+}

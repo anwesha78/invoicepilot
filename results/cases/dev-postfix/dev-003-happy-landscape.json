@@ -1,0 +1,291 @@
+{
+ "case_id": "dev-003-happy-landscape",
+ "split": "dev",
+ "gt": {
+  "case_id": "dev-003-happy-landscape",
+  "split": "dev",
+  "scenario": "happy-landscape",
+  "template": "gst_einvoice",
+  "template_seen": true,
+  "format": "landscape",
+  "file": "dev-003-happy-landscape.pdf",
+  "file_type": "pdf",
+  "currency": "INR",
+  "vendor_id": "D03",
+  "sender_email": "accounts@vaigaisafetytraders.in",
+  "defences": [],
+  "defects": [],
+  "hard_negative": false,
+  "expected": {
+   "decision": "APPROVED",
+   "doc_type": "invoice",
+   "rule_ids": [],
+   "autofills": [],
+   "corrections": [],
+   "vendor_request": [],
+   "children": [],
+   "payable": null
+  },
+  "fields": {
+   "document_type": "invoice",
+   "vendor_name": "Vaigai Safety Traders",
+   "vendor_tax_id": "36VKLCA7718D1ZH",
+   "invoice_number": "VST/26-27/1345",
+   "invoice_date": "2026-12-16",
+   "due_date": null,
+   "payment_terms": "Net 30",
+   "po_number": "PO-30005",
+   "currency": "INR",
+   "billing_period": null,
+   "line_items": [
+    {
+     "item_code": "VST-VSTR",
+     "description": "Reflective vest class 2",
+     "quantity": 100.0,
+     "unit_price": 233,
+     "amount": 23300.0
+    },
+    {
+     "item_code": "VST-GLV5",
+     "description": "Cut-resistant gloves level 5 (pair)",
+     "quantity": 50.0,
+     "unit_price": 264,
+     "amount": 13200.0
+    }
+   ],
+   "extra_charges": [],
+   "subtotal": 36500.0,
+   "tax_rate": 18.0,
+   "tax_amount": 6570.0,
+   "total": 43070.0,
+   "amount_in_words": "Rupees Forty-Three Thousand Seventy Only",
+   "prices_include_tax": false,
+   "bank": {
+    "account_holder": "Vaigai Safety Traders",
+    "account_number": "68616741487134",
+    "ifsc": "YESB0286309",
+    "swift": "YESBINBB",
+    "bank_name": "Yes Bank"
+   }
+  },
+  "truth": {
+   "subtotal": 36500.0,
+   "tax_amount": 6570.0,
+   "total": 43070.0,
+   "vendor_id": "D03",
+   "po_id": "PO-30005",
+   "invoice_number": "VST/26-27/1345"
+  },
+  "preconditions": [],
+  "damage": {},
+  "note": "landscape",
+  "extra": {},
+  "original": null
+ },
+ "ok": true,
+ "decision": "APPROVED",
+ "reason": "All checks passed: duplicates (D1), bank (D2), 3-way match (D3) and data quality (D4). Work completed automatically: D4.6.",
+ "kind": "STRAIGHT_THROUGH",
+ "rules": [],
+ "ext": {
+  "document_type": "invoice",
+  "vendor_name": "Vaigai Safety Traders",
+  "vendor_tax_id": "36VKLCA7718D1ZH",
+  "vendor_address": "35, Peenya Industrial Area, Warangal 215955, Telangana",
+  "invoice_number": "VST/26-27/1345",
+  "invoice_date": "2026-12-16",
+  "due_date": "2027-01-15",
+  "payment_terms": "Net 30",
+  "po_number": "PO-30005",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "VST-VSTR",
+    "description": "Reflective vest class 2",
+    "quantity": 100.0,
+    "unit_price": 233.0,
+    "amount": 23300.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "VST-GLV5",
+    "description": "Cut-resistant gloves level 5 (pair)",
+    "quantity": 50.0,
+    "unit_price": 264.0,
+    "amount": 13200.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 36500.0,
+  "tax_rate": 18.0,
+  "tax_amount": 6570.0,
+  "tax_breakdown": [
+   {
+    "rate": 18.0,
+    "taxable": 36500.0,
+    "tax": 6570.0
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 43070.0,
+  "amount_in_words": "Rupees Forty-Three Thousand Seventy Only",
+  "original_invoice_ref": null,
+  "irn": "632a058f65d5e00c18fe3f9a422d47a78edca6cf250d80d04da81c89d322e697",
+  "bank": {
+   "account_holder": "Vaigai Safety Traders",
+   "account_number": "68616741487134",
+   "ifsc": "YESB0286309",
+   "swift": "YESBINBB",
+   "bank_name": "Yes Bank"
+  },
+  "confidence": {
+   "vendor_name": 0.99,
+   "invoice_number": 0.99,
+   "invoice_date": 0.99,
+   "po_number": 0.99,
+   "line_items": 0.99,
+   "total": 0.99,
+   "bank": 0.99
+  }
+ },
+ "ext_read": {
+  "document_type": "invoice",
+  "vendor_name": "Vaigai Safety Traders",
+  "vendor_tax_id": "36VKLCA7718D1ZH",
+  "vendor_address": "35, Peenya Industrial Area, Warangal 215955, Telangana",
+  "invoice_number": "VST/26-27/1345",
+  "invoice_date": "2026-12-16",
+  "due_date": null,
+  "payment_terms": "Net 30",
+  "po_number": "PO-30005",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "VST-VSTR",
+    "description": "Reflective vest class 2",
+    "quantity": 100.0,
+    "unit_price": 233.0,
+    "amount": 23300.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "VST-GLV5",
+    "description": "Cut-resistant gloves level 5 (pair)",
+    "quantity": 50.0,
+    "unit_price": 264.0,
+    "amount": 13200.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 36500.0,
+  "tax_rate": 18.0,
+  "tax_amount": 6570.0,
+  "tax_breakdown": [
+   {
+    "rate": 18.0,
+    "taxable": 36500.0,
+    "tax": 6570.0
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 43070.0,
+  "amount_in_words": "Rupees Forty-Three Thousand Seventy Only",
+  "original_invoice_ref": null,
+  "irn": "632a058f65d5e00c18fe3f9a422d47a78edca6cf250d80d04da81c89d322e697",
+  "bank": {
+   "account_holder": "Vaigai Safety Traders",
+   "account_number": "68616741487134",
+   "ifsc": "YESB0286309",
+   "swift": "YESBINBB",
+   "bank_name": "Yes Bank"
+  },
+  "confidence": {
+   "vendor_name": 0.99,
+   "invoice_number": 0.99,
+   "invoice_date": 0.99,
+   "po_number": 0.99,
+   "line_items": 0.99,
+   "total": 0.99,
+   "bank": 0.99
+  }
+ },
+ "fills": [
+  {
+   "field": "due_date",
+   "value": "2027-01-15",
+   "source": "terms",
+   "how": "invoice date + 'Net 30'"
+  }
+ ],
+ "corrections": [],
+ "missing": [],
+ "timings": {
+  "intake": 3.5,
+  "read": 680.9,
+  "extract": 2.5,
+  "verify": 30.6,
+  "match": 25.0,
+  "D0": 119.1,
+  "D1": 32.0,
+  "D2": 15.4,
+  "D3": 2.6,
+  "D4": 29.3,
+  "decide": 1.8,
+  "resolve": 35.7,
+  "total": 1369.6,
+  "complete": 1369.6
+ },
+ "cost_usd": 0.0012375,
+ "cached": true,
+ "readers": {
+  "text": {
+   "ok": true,
+   "model": "groq:openai/gpt-oss-120b",
+   "ms": 3446,
+   "cached": true,
+   "error": null,
+   "tried": [
+    {
+     "model": "groq:openai/gpt-oss-120b",
+     "ok": true,
+     "ms": 3446,
+     "cached": true,
+     "error": null
+    }
+   ],
+   "engine": null
+  }
+ },
+ "quality": {
+  "kind": "text"
+ },
+ "vendor_id": "D03",
+ "po_id": "PO-30005",
+ "po_source": "invoice",
+ "internal_ref": null,
+ "payable": 43070.0,
+ "children": null,
+ "audit": [
+  {
+   "event": "intake",
+   "data": "{\"filename\": \"dev-003-happy-landscape.pdf\", \"sha256\": \"9bac3dc0e9a80a55bd8ff25c10489b0f9df8ae1a38779f1373c6d00024f6f6b9\", \"sender\": \"accounts@vaigaisafetytraders.in\", \"bytes\": 37520}"
+  },
+  {
+   "event": "decision",
+   "data": "{\"decision\": \"APPROVED\", \"reason\": \"All checks passed: duplicates (D1), bank (D2), 3-way match (D3) and data quality (D4). Work completed automatically: D4.6.\", \"failed\": []}"
+  },
+  {
+   "event": "resolved",
+   "data": "{\"decision\": \"APPROVED\", \"payments\": [\"PAY-00001\"], \"notifications\": [], \"tasks\": []}"
+  }
+ ],
+ "notifications": [],
+ "tasks": [],
+ "wall_s": 1.38
+}

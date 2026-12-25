@@ -1,0 +1,318 @@
+{
+ "case_id": "dev-012-d4neg-clean-scan",
+ "split": "dev",
+ "gt": {
+  "case_id": "dev-012-d4neg-clean-scan",
+  "split": "dev",
+  "scenario": "d4neg-clean-scan",
+  "template": "eu_vat",
+  "template_seen": true,
+  "format": "png",
+  "file": "dev-012-d4neg-clean-scan.png",
+  "file_type": "png",
+  "currency": "EUR",
+  "vendor_id": "DX2",
+  "sender_email": "accounts@bellecourelectronicssa.fr",
+  "defences": [
+   "D4"
+  ],
+  "defects": [],
+  "hard_negative": true,
+  "expected": {
+   "decision": "APPROVED",
+   "doc_type": "invoice",
+   "rule_ids": [],
+   "autofills": [],
+   "corrections": [],
+   "vendor_request": [],
+   "children": [],
+   "payable": null
+  },
+  "fields": {
+   "document_type": "invoice",
+   "vendor_name": "Bellecour Electronics SAS",
+   "vendor_tax_id": "FR34334230670",
+   "invoice_number": "1659",
+   "invoice_date": "2026-12-15",
+   "due_date": null,
+   "payment_terms": "Net 30",
+   "po_number": "PO-30023",
+   "currency": "EUR",
+   "billing_period": null,
+   "line_items": [
+    {
+     "item_code": "BE-HAR12",
+     "description": "Wiring harness 12-pin 1.5 m",
+     "quantity": 20.0,
+     "unit_price": 38.37,
+     "amount": 767.4
+    },
+    {
+     "item_code": "BE-PCB7A",
+     "description": "Controller PCB assembly rev 7A",
+     "quantity": 2.0,
+     "unit_price": 277.49,
+     "amount": 554.98
+    }
+   ],
+   "extra_charges": [],
+   "subtotal": 1322.38,
+   "tax_rate": 0.0,
+   "tax_amount": 0.0,
+   "total": 1322.38,
+   "amount_in_words": null,
+   "prices_include_tax": false,
+   "bank": {
+    "account_holder": "Bellecour Electronics SAS",
+    "account_number": "FR4786066892838383899235259",
+    "ifsc": null,
+    "swift": "BNPAFRPPXXX",
+    "bank_name": "BNP Paribas"
+   }
+  },
+  "truth": {
+   "subtotal": 1322.38,
+   "tax_amount": 0.0,
+   "total": 1322.38,
+   "vendor_id": "DX2",
+   "po_id": "PO-30023",
+   "invoice_number": "1659"
+  },
+  "preconditions": [],
+  "damage": {},
+  "note": "",
+  "extra": {},
+  "original": null
+ },
+ "ok": true,
+ "decision": "APPROVED",
+ "reason": "All checks passed: duplicates (D1), bank (D2), 3-way match (D3) and data quality (D4). Work completed automatically: D4.1, D4.6.",
+ "kind": "STRAIGHT_THROUGH",
+ "rules": [],
+ "ext": {
+  "document_type": "invoice",
+  "vendor_name": "Bellecour Electronics SAS",
+  "vendor_tax_id": "FR34334230670",
+  "vendor_address": "26 Rue de la Gare, Lille",
+  "invoice_number": "1659",
+  "invoice_date": "2026-12-15",
+  "due_date": "2027-01-14",
+  "payment_terms": "Net 30",
+  "po_number": "PO-30023",
+  "currency": "EUR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "BE-HAR12",
+    "description": "Wiring harness 12-pin 1.5 m",
+    "quantity": 20.0,
+    "unit_price": 38.37,
+    "amount": 767.4,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "BE-PCB7A",
+    "description": "Controller PCB assembly rev 7A",
+    "quantity": 2.0,
+    "unit_price": 277.49,
+    "amount": 554.98,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 1322.38,
+  "tax_rate": 0.0,
+  "tax_amount": 0.0,
+  "tax_breakdown": [
+   {
+    "rate": 0.0,
+    "taxable": 1322.38,
+    "tax": 0.0
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 1322.38,
+  "amount_in_words": null,
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Bellecour Electronics SAS",
+   "account_number": "FR4786066892838383899235259",
+   "ifsc": null,
+   "swift": "BNPAFRPPXXX",
+   "bank_name": "BNP Paribas"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "ext_read": {
+  "document_type": "invoice",
+  "vendor_name": "Bellecour Electronics SAS",
+  "vendor_tax_id": "FR34334230670",
+  "vendor_address": "26 Rue de la Gare, Lille",
+  "invoice_number": "1659",
+  "invoice_date": "2026-12-15",
+  "due_date": null,
+  "payment_terms": "Net 30",
+  "po_number": "PO-30023",
+  "currency": "EUR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "BE-HAR12",
+    "description": "Wiring harness 12-pin 1.5 m",
+    "quantity": 20.0,
+    "unit_price": 38.37,
+    "amount": 767.4,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "BE-PCB7A",
+    "description": "Controller PCB assembly rev 7A",
+    "quantity": 2.0,
+    "unit_price": 277.49,
+    "amount": 554.98,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 1322.38,
+  "tax_rate": 0.0,
+  "tax_amount": 0.0,
+  "tax_breakdown": [
+   {
+    "rate": 0.0,
+    "taxable": 1322.38,
+    "tax": 0.0
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 1322.38,
+  "amount_in_words": null,
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Bellecour Electronics SAS",
+   "account_number": "FR4786066892838383899235259",
+   "ifsc": null,
+   "swift": "BNPAFRPPXXX",
+   "bank_name": "BNP Paribas"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "fills": [
+  {
+   "field": "due_date",
+   "value": "2027-01-14",
+   "source": "terms",
+   "how": "invoice date + 'Net 30'"
+  }
+ ],
+ "corrections": [],
+ "missing": [],
+ "timings": {
+  "intake": 1.4,
+  "read": 121.4,
+  "extract": 142.5,
+  "verify": 25.1,
+  "match": 14.6,
+  "D0": 2.6,
+  "D1": 16.8,
+  "D2": 6.8,
+  "D3": 2.7,
+  "D4": 2.3,
+  "decide": 2.1,
+  "resolve": 169.0,
+  "total": 895.8,
+  "complete": 895.8
+ },
+ "cost_usd": 0.0014411,
+ "cached": true,
+ "readers": {
+  "ocr": {
+   "ok": true,
+   "model": "groq:openai/gpt-oss-120b",
+   "ms": 1456,
+   "cached": true,
+   "error": null,
+   "tried": [
+    {
+     "model": "groq:openai/gpt-oss-120b",
+     "ok": true,
+     "ms": 1456,
+     "cached": true,
+     "error": null
+    }
+   ],
+   "engine": "doctr"
+  },
+  "vision": {
+   "ok": true,
+   "model": "gemini:gemini-3.1-flash-lite",
+   "ms": 3210,
+   "cached": true,
+   "error": null,
+   "tried": [
+    {
+     "model": "gemini:gemini-3.1-flash-lite",
+     "ok": true,
+     "ms": 3210,
+     "cached": true,
+     "error": null
+    }
+   ],
+   "engine": null
+  }
+ },
+ "quality": {
+  "kind": "scan",
+  "rotation": 0,
+  "skew": -0.4,
+  "perspective": false,
+  "blur": 566.6,
+  "usable": true,
+  "pages": 1,
+  "ocr_engine": "doctr",
+  "ocr_conf": 0.984
+ },
+ "vendor_id": "DX2",
+ "po_id": "PO-30023",
+ "po_source": "invoice",
+ "internal_ref": null,
+ "payable": 1322.38,
+ "children": null,
+ "audit": [
+  {
+   "event": "intake",
+   "data": "{\"filename\": \"dev-012-d4neg-clean-scan.png\", \"sha256\": \"00538f80ad65ded309f447fa41c6673d760b53a47d61432846d44d12b8330391\", \"sender\": \"accounts@bellecourelectronicssa.fr\", \"bytes\": 367416}"
+  },
+  {
+   "event": "decision",
+   "data": "{\"decision\": \"APPROVED\", \"reason\": \"All checks passed: duplicates (D1), bank (D2), 3-way match (D3) and data quality (D4). Work completed automatically: D4.1, D4.6.\", \"failed\": []}"
+  },
+  {
+   "event": "resolved",
+   "data": "{\"decision\": \"APPROVED\", \"payments\": [\"PAY-00001\"], \"notifications\": [], \"tasks\": []}"
+  }
+ ],
+ "notifications": [],
+ "tasks": [],
+ "wall_s": 0.95
+}

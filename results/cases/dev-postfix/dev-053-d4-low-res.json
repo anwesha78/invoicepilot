@@ -1,0 +1,374 @@
+{
+ "case_id": "dev-053-d4-low-res",
+ "split": "dev",
+ "gt": {
+  "case_id": "dev-053-d4-low-res",
+  "split": "dev",
+  "scenario": "d4-low-res",
+  "template": "gst_bilingual",
+  "template_seen": true,
+  "format": "scan150",
+  "file": "dev-053-d4-low-res.jpg",
+  "file_type": "jpg",
+  "currency": "INR",
+  "vendor_id": "D04",
+  "sender_email": "accounts@pambafastenersllp.co.in",
+  "defences": [
+   "D4"
+  ],
+  "defects": [],
+  "hard_negative": false,
+  "expected": {
+   "decision": "APPROVED",
+   "doc_type": "invoice",
+   "rule_ids": [],
+   "autofills": [],
+   "corrections": [],
+   "vendor_request": [],
+   "children": [],
+   "payable": null
+  },
+  "fields": {
+   "document_type": "invoice",
+   "vendor_name": "Pamba Fasteners LLP",
+   "vendor_tax_id": "27PVWCV2643B1ZI",
+   "invoice_number": "INV-01202",
+   "invoice_date": "2026-12-18",
+   "due_date": null,
+   "payment_terms": "Net 45",
+   "po_number": "PO-30094",
+   "currency": "INR",
+   "billing_period": null,
+   "line_items": [
+    {
+     "item_code": "PFL-SS08",
+     "description": "Socket head cap screw M8 x 30 (box of 100)",
+     "quantity": 120.0,
+     "unit_price": 877,
+     "amount": 105240.0
+    },
+    {
+     "item_code": "PFL-WS12",
+     "description": "Flat washer 12 mm (box of 200)",
+     "quantity": 40.0,
+     "unit_price": 401,
+     "amount": 16040.0
+    },
+    {
+     "item_code": "PFL-NT12",
+     "description": "Hex nut M12 grade 8 (box of 100)",
+     "quantity": 40.0,
+     "unit_price": 708,
+     "amount": 28320.0
+    }
+   ],
+   "extra_charges": [],
+   "subtotal": 149600.0,
+   "tax_rate": 18.0,
+   "tax_amount": 26928.0,
+   "total": 176528.0,
+   "amount_in_words": "Rupees One Lakh Seventy-Six Thousand Five Hundred Twenty-Eight Only",
+   "prices_include_tax": false,
+   "bank": {
+    "account_holder": "Pamba Fasteners LLP",
+    "account_number": "54449788868752",
+    "ifsc": "SBIN0176963",
+    "swift": "SBININBB",
+    "bank_name": "State Bank of India"
+   }
+  },
+  "truth": {
+   "subtotal": 149600.0,
+   "tax_amount": 26928.0,
+   "total": 176528.0,
+   "vendor_id": "D04",
+   "po_id": "PO-30094",
+   "invoice_number": "INV-01202"
+  },
+  "preconditions": [],
+  "damage": {},
+  "note": "",
+  "extra": {},
+  "original": null
+ },
+ "ok": true,
+ "decision": "APPROVED",
+ "reason": "All checks passed: duplicates (D1), bank (D2), 3-way match (D3) and data quality (D4). Work completed automatically: D4.1, D4.6. Signals noted (not blocking): D1.6 Vendor record D04 duplicates D04D (Pamba Fasteners LLP (Unit 2)): same tax ID / bank account. (invoices are de-duplicated across both records); D2.6 amount z-score 3.3 vs vendor history.",
+ "kind": "STRAIGHT_THROUGH",
+ "rules": [
+  {
+   "rule_id": "D1.6",
+   "defence": "D1",
+   "name": "Cross-vendor",
+   "passed": false,
+   "severity": "signal",
+   "message": "Vendor record D04 duplicates D04D (Pamba Fasteners LLP (Unit 2)): same tax ID / bank account. (invoices are de-duplicated across both records)",
+   "evidence": {
+    "duplicate_record": "D04",
+    "original_record": "D04D"
+   },
+   "weight": 0.1,
+   "na": false
+  },
+  {
+   "rule_id": "D2.6",
+   "defence": "D2",
+   "name": "Behaviour",
+   "passed": false,
+   "severity": "signal",
+   "message": "amount z-score 3.3 vs vendor history.",
+   "evidence": {
+    "z_score": 3.32,
+    "history": 12,
+    "signals": [
+     "amount z-score 3.3 vs vendor history"
+    ],
+    "verified_change": false
+   },
+   "weight": 0.15,
+   "na": false
+  }
+ ],
+ "ext": {
+  "document_type": "invoice",
+  "vendor_name": "Pamba Fasteners LLP",
+  "vendor_tax_id": "27PVWCV2643B1ZI",
+  "vendor_address": "38, Peenya Industrial Area, Pune 572991, Maharashtra",
+  "invoice_number": "INV-01202",
+  "invoice_date": "2026-12-18",
+  "due_date": "2027-02-01",
+  "payment_terms": "Net 45",
+  "po_number": "PO-30094",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "PFL-SS08",
+    "description": "Socket head cap screw M8 x 30 (box of 100)",
+    "quantity": 120.0,
+    "unit_price": 877.0,
+    "amount": 105240.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "PFL-WS12",
+    "description": "Flat washer 12 mm (box of 200)",
+    "quantity": 40.0,
+    "unit_price": 401.0,
+    "amount": 16040.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "PFL-NT12",
+    "description": "Hex nut M12 grade 8 (box of 100)",
+    "quantity": 40.0,
+    "unit_price": 708.0,
+    "amount": 28320.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 149600.0,
+  "tax_rate": 18.0,
+  "tax_amount": 26928.0,
+  "tax_breakdown": [
+   {
+    "rate": 18.0,
+    "taxable": 149600.0,
+    "tax": 26928.0
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 176528.0,
+  "amount_in_words": "Rupees One Lakh Seventy-Six Thousand Five Hundred Twenty-Eight Only",
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Pamba Fasteners LLP",
+   "account_number": "54449788868752",
+   "ifsc": "SBIN0176963",
+   "swift": "SBININBB",
+   "bank_name": "State Bank of India"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "ext_read": {
+  "document_type": "invoice",
+  "vendor_name": "Pamba Fasteners LLP",
+  "vendor_tax_id": "27PVWCV2643B1ZI",
+  "vendor_address": "38, Peenya Industrial Area, Pune 572991, Maharashtra",
+  "invoice_number": "INV-01202",
+  "invoice_date": "2026-12-18",
+  "due_date": null,
+  "payment_terms": "Net 45",
+  "po_number": "PO-30094",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "PFL-SS08",
+    "description": "Socket head cap screw M8 x 30 (box of 100)",
+    "quantity": 120.0,
+    "unit_price": 877.0,
+    "amount": 105240.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "PFL-WS12",
+    "description": "Flat washer 12 mm (box of 200)",
+    "quantity": 40.0,
+    "unit_price": 401.0,
+    "amount": 16040.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "PFL-NT12",
+    "description": "Hex nut M12 grade 8 (box of 100)",
+    "quantity": 40.0,
+    "unit_price": 708.0,
+    "amount": 28320.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 149600.0,
+  "tax_rate": 18.0,
+  "tax_amount": 26928.0,
+  "tax_breakdown": [
+   {
+    "rate": 18.0,
+    "taxable": 149600.0,
+    "tax": 26928.0
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 176528.0,
+  "amount_in_words": "Rupees One Lakh Seventy-Six Thousand Five Hundred Twenty-Eight Only",
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Pamba Fasteners LLP",
+   "account_number": "54449788868752",
+   "ifsc": "SBIN0176963",
+   "swift": "SBININBB",
+   "bank_name": "State Bank of India"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "fills": [
+  {
+   "field": "due_date",
+   "value": "2027-02-01",
+   "source": "terms",
+   "how": "invoice date + 'Net 45'"
+  }
+ ],
+ "corrections": [],
+ "missing": [],
+ "timings": {
+  "intake": 5.0,
+  "read": 48.0,
+  "extract": 48.3,
+  "verify": 37.9,
+  "match": 58.2,
+  "D0": 80.0,
+  "D1": 25.1,
+  "D2": 9.1,
+  "D3": 2.5,
+  "D4": 3.6,
+  "decide": 3.6,
+  "resolve": 93.4,
+  "total": 1015.4,
+  "complete": 1015.4
+ },
+ "cost_usd": 0.0009205000000000001,
+ "cached": true,
+ "readers": {
+  "ocr": {
+   "ok": true,
+   "model": "gemini:gemini-3.1-flash-lite",
+   "ms": 29652,
+   "cached": true,
+   "error": null,
+   "tried": [
+    {
+     "model": "gemini:gemini-3.1-flash-lite",
+     "ok": true,
+     "ms": 29652,
+     "cached": true,
+     "error": null
+    }
+   ],
+   "engine": "doctr"
+  },
+  "vision": {
+   "ok": true,
+   "model": "gemini:gemini-3.5-flash-lite",
+   "ms": 5841,
+   "cached": true,
+   "error": null,
+   "tried": [
+    {
+     "model": "gemini:gemini-3.5-flash-lite",
+     "ok": true,
+     "ms": 5841,
+     "cached": true,
+     "error": null
+    }
+   ],
+   "engine": null
+  }
+ },
+ "quality": {
+  "kind": "scan",
+  "rotation": 0,
+  "skew": -0.7,
+  "perspective": false,
+  "blur": 304.8,
+  "usable": true,
+  "pages": 1,
+  "ocr_engine": "doctr",
+  "ocr_conf": 0.939
+ },
+ "vendor_id": "D04",
+ "po_id": "PO-30094",
+ "po_source": "invoice",
+ "internal_ref": null,
+ "payable": 176528.0,
+ "children": null,
+ "audit": [
+  {
+   "event": "intake",
+   "data": "{\"filename\": \"dev-053-d4-low-res.jpg\", \"sha256\": \"18a5513f6781d339ccfa4e89ca0218230e62ded4a00797129a3f9dfd47e70ad1\", \"sender\": \"accounts@pambafastenersllp.co.in\", \"bytes\": 158749}"
+  },
+  {
+   "event": "decision",
+   "data": "{\"decision\": \"APPROVED\", \"reason\": \"All checks passed: duplicates (D1), bank (D2), 3-way match (D3) and data quality (D4). Work completed automatically: D4.1, D4.6. Signals noted (not blocking): D1.6 Vendor record D04 duplicates D04D (Pamba Fasteners LLP (Unit 2)): same tax ID / bank account. (invoices are de-duplicated across both records); D2.6 amount z-score 3.3 vs vendor history.\", \"failed\": [\"D1.6\", \"D2.6\"]}"
+  },
+  {
+   "event": "resolved",
+   "data": "{\"decision\": \"APPROVED\", \"payments\": [\"PAY-00001\"], \"notifications\": [], \"tasks\": []}"
+  }
+ ],
+ "notifications": [],
+ "tasks": [],
+ "wall_s": 1.04
+}

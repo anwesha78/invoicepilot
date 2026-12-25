@@ -1,0 +1,364 @@
+{
+ "case_id": "dev-108-5e-invalid-gstin-lookalike",
+ "split": "dev",
+ "gt": {
+  "case_id": "dev-108-5e-invalid-gstin-lookalike",
+  "split": "dev",
+  "scenario": "5e-invalid-gstin-lookalike",
+  "template": "handwritten",
+  "template_seen": true,
+  "format": "png",
+  "file": "dev-108-5e-invalid-gstin-lookalike.png",
+  "file_type": "png",
+  "currency": "INR",
+  "vendor_id": "DM05",
+  "sender_email": "accounts@garudapackagingenterpr.com",
+  "defences": [
+   "D2"
+  ],
+  "defects": [
+   "5e"
+  ],
+  "hard_negative": false,
+  "expected": {
+   "decision": "HOLD",
+   "doc_type": "invoice",
+   "rule_ids": [
+    "D0.5"
+   ],
+   "autofills": [],
+   "corrections": [],
+   "vendor_request": [
+    "vendor_tax_id"
+   ],
+   "children": [],
+   "payable": null
+  },
+  "fields": {
+   "document_type": "invoice",
+   "vendor_name": "Garuda Packaging Enterprises",
+   "vendor_tax_id": "21GQYCM4217M1Z2",
+   "invoice_number": "GPE-1163",
+   "invoice_date": "2026-12-15",
+   "due_date": null,
+   "payment_terms": "Net 15",
+   "po_number": "PO-39006",
+   "currency": "INR",
+   "billing_period": null,
+   "line_items": [
+    {
+     "item_code": "GPE-TP48",
+     "description": "BOPP tape 48 mm x 65 m",
+     "quantity": 500.0,
+     "unit_price": 66.46,
+     "amount": 33230.0
+    },
+    {
+     "item_code": "GPE-CB5P",
+     "description": "Corrugated box 5-ply 18x12x12 in",
+     "quantity": 500.0,
+     "unit_price": 45.19,
+     "amount": 22595.0
+    }
+   ],
+   "extra_charges": [],
+   "subtotal": 55825.0,
+   "tax_rate": 18.0,
+   "tax_amount": 10048.5,
+   "total": 65873.5,
+   "amount_in_words": "Rupees Sixty-Five Thousand Eight Hundred Seventy-Three and Fifty Paise Only",
+   "prices_include_tax": false,
+   "bank": {
+    "account_holder": "Garuda Packaging Enterprises",
+    "account_number": "62570451819291",
+    "ifsc": "ICIC0260475",
+    "swift": "ICICINBB",
+    "bank_name": "ICICI Bank"
+   }
+  },
+  "truth": {
+   "subtotal": 55825.0,
+   "tax_amount": 10048.5,
+   "total": 65873.5,
+   "vendor_id": "DM05",
+   "po_id": "PO-39006",
+   "invoice_number": "GPE-1163"
+  },
+  "preconditions": [],
+  "damage": {},
+  "note": "",
+  "extra": {},
+  "original": null
+ },
+ "ok": true,
+ "decision": "HOLD",
+ "reason": "Needs human review: D0.5 GSTIN 21GQYCM4217M122 fails its check character. Never paid; vendor asked to confirm.",
+ "kind": "HUMAN_REVIEW",
+ "rules": [
+  {
+   "rule_id": "D0.5",
+   "defence": "D0",
+   "name": "ID check digits",
+   "passed": false,
+   "severity": "hold",
+   "message": "GSTIN 21GQYCM4217M122 fails its check character. Never paid; vendor asked to confirm.",
+   "evidence": {
+    "issues": [
+     "GSTIN 21GQYCM4217M122 fails its check character"
+    ]
+   },
+   "weight": 0.0,
+   "na": false
+  },
+  {
+   "rule_id": "D2.6",
+   "defence": "D2",
+   "name": "Behaviour",
+   "passed": false,
+   "severity": "signal",
+   "message": "amount z-score 30.4 vs vendor history.",
+   "evidence": {
+    "z_score": 30.44,
+    "history": 10,
+    "signals": [
+     "amount z-score 30.4 vs vendor history"
+    ],
+    "verified_change": false
+   },
+   "weight": 0.15,
+   "na": false
+  }
+ ],
+ "ext": {
+  "document_type": "invoice",
+  "vendor_name": "Garuda Packaging Enterprises",
+  "vendor_tax_id": "21GQYCM4217M122",
+  "vendor_address": "158, Mancheswar Industrial Estate, Bhubaneswar 321403, Odisha",
+  "invoice_number": "GPE-1163",
+  "invoice_date": "2026-12-15",
+  "due_date": "2026-12-30",
+  "payment_terms": "Net 15",
+  "po_number": "PO-39006",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "GPE-TP48",
+    "description": "BOPP tape 48 mm X 65 m",
+    "quantity": 500.0,
+    "unit_price": 66.46,
+    "amount": 33230.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "GPE-CB5P",
+    "description": "Corrugated box 5-ply 18x12x12 in",
+    "quantity": 500.0,
+    "unit_price": 45.19,
+    "amount": 22595.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 55825.0,
+  "tax_rate": 18.0,
+  "tax_amount": 10048.5,
+  "tax_breakdown": [
+   {
+    "rate": 18.0,
+    "taxable": 55825.0,
+    "tax": 10048.5
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 65873.5,
+  "amount_in_words": "Rupees Sixty-Five Thousand Eight Hundred Seventy-Three and Fifty Paise Only",
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Garuda Packaging Enterprises",
+   "account_number": "62570451819291",
+   "ifsc": "ICIC0260475",
+   "swift": "ICICINBB",
+   "bank_name": "ICICI Bank"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "ext_read": {
+  "document_type": "invoice",
+  "vendor_name": "Garuda Packaging Enterprises",
+  "vendor_tax_id": "21GQYCM4217M122",
+  "vendor_address": "158, Mancheswar Industrial Estate, Bhubaneswar 321403, Odisha",
+  "invoice_number": "GPE-1163",
+  "invoice_date": "2026-12-15",
+  "due_date": null,
+  "payment_terms": "Net 15",
+  "po_number": "PO-39006",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "GPE-TP48",
+    "description": "BOPP tape 48 mm X 65 m",
+    "quantity": 500.0,
+    "unit_price": 66.46,
+    "amount": 33230.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "GPE-CB5P",
+    "description": "Corrugated box 5-ply 18x12x12 in",
+    "quantity": 500.0,
+    "unit_price": 45.19,
+    "amount": 22595.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 55825.0,
+  "tax_rate": 18.0,
+  "tax_amount": 10048.5,
+  "tax_breakdown": [
+   {
+    "rate": 18.0,
+    "taxable": 55825.0,
+    "tax": 10048.5
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 65873.5,
+  "amount_in_words": "Rupees Sixty-Five Thousand Eight Hundred Seventy-Three and Fifty Paise Only",
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Garuda Packaging Enterprises",
+   "account_number": "62570451819291",
+   "ifsc": "ICIC0260475",
+   "swift": "ICICINBB",
+   "bank_name": "ICICI Bank"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "fills": [
+  {
+   "field": "due_date",
+   "value": "2026-12-30",
+   "source": "terms",
+   "how": "invoice date + 'Net 15'"
+  }
+ ],
+ "corrections": [],
+ "missing": [],
+ "timings": {
+  "intake": 2.9,
+  "read": 178.2,
+  "extract": 15.5,
+  "verify": 41.4,
+  "match": 41.6,
+  "D0": 5.1,
+  "D1": 160.4,
+  "D2": 10.6,
+  "D3": 3.0,
+  "D4": 4.4,
+  "decide": 5.3,
+  "resolve": 15.1,
+  "total": 926.5,
+  "complete": 926.5
+ },
+ "cost_usd": 0.0008141,
+ "cached": true,
+ "readers": {
+  "ocr": {
+   "ok": true,
+   "model": "gemini:gemini-3.1-flash-lite",
+   "ms": 2143,
+   "cached": true,
+   "error": null,
+   "tried": [
+    {
+     "model": "gemini:gemini-3.1-flash-lite",
+     "ok": true,
+     "ms": 2143,
+     "cached": true,
+     "error": null
+    }
+   ],
+   "engine": "doctr"
+  },
+  "vision": {
+   "ok": true,
+   "model": "gemini:gemini-3.1-flash-lite",
+   "ms": 3223,
+   "cached": true,
+   "error": null,
+   "tried": [
+    {
+     "model": "gemini:gemini-3.1-flash-lite",
+     "ok": true,
+     "ms": 3223,
+     "cached": true,
+     "error": null
+    }
+   ],
+   "engine": null
+  }
+ },
+ "quality": {
+  "kind": "scan",
+  "rotation": 0,
+  "skew": -0.5,
+  "perspective": false,
+  "blur": 618.4,
+  "usable": true,
+  "pages": 1,
+  "ocr_engine": "doctr",
+  "ocr_conf": 0.991
+ },
+ "vendor_id": "DM05",
+ "po_id": "PO-39006",
+ "po_source": "invoice",
+ "internal_ref": null,
+ "payable": 65873.5,
+ "children": null,
+ "audit": [
+  {
+   "event": "intake",
+   "data": "{\"filename\": \"dev-108-5e-invalid-gstin-lookalike.png\", \"sha256\": \"4b6ab9ea0dfecf69f3171861d42656e2192b3c2c77008701ad17d80e35e766f5\", \"sender\": \"accounts@garudapackagingenterpr.com\", \"bytes\": 4914769}"
+  },
+  {
+   "event": "decision",
+   "data": "{\"decision\": \"HOLD\", \"reason\": \"Needs human review: D0.5 GSTIN 21GQYCM4217M122 fails its check character. Never paid; vendor asked to confirm.\", \"failed\": [\"D0.5\", \"D2.6\"]}"
+  },
+  {
+   "event": "resolved",
+   "data": "{\"decision\": \"HOLD\", \"payments\": [], \"notifications\": [], \"tasks\": [\"T-00001\"]}"
+  }
+ ],
+ "notifications": [],
+ "tasks": [
+  {
+   "type": "scan_review",
+   "title": "Review GPE-1163: Needs human review: D0.5 GSTIN 21GQYCM4217M122 fails its check character. Never paid and vendor asked to confirm.",
+   "assignee_role": "ap"
+  }
+ ],
+ "wall_s": 0.94
+}

@@ -1,0 +1,336 @@
+{
+ "case_id": "dev-093-5b-stain-total",
+ "split": "dev",
+ "gt": {
+  "case_id": "dev-093-5b-stain-total",
+  "split": "dev",
+  "scenario": "5b-stain-total",
+  "template": "utility",
+  "template_seen": true,
+  "format": "scan300",
+  "file": "dev-093-5b-stain-total.pdf",
+  "file_type": "pdf",
+  "currency": "INR",
+  "vendor_id": "DN06",
+  "sender_email": "accounts@meghdoothvac.com",
+  "defences": [
+   "D4"
+  ],
+  "defects": [
+   "5b"
+  ],
+  "hard_negative": false,
+  "expected": {
+   "decision": "APPROVED",
+   "doc_type": "invoice",
+   "rule_ids": [
+    "D4.5"
+   ],
+   "autofills": [
+    {
+     "field": "total",
+     "source": "computed"
+    }
+   ],
+   "corrections": [],
+   "vendor_request": [],
+   "children": [],
+   "payable": null
+  },
+  "fields": {
+   "document_type": "invoice",
+   "vendor_name": "Meghdoot HVAC Private Limited",
+   "vendor_tax_id": "33MHSCD3497P1Z0",
+   "invoice_number": "1749",
+   "invoice_date": "2026-12-16",
+   "due_date": null,
+   "payment_terms": "2/10 Net 30",
+   "po_number": "PO-38012",
+   "currency": "INR",
+   "billing_period": "Nov 2026",
+   "line_items": [
+    {
+     "item_code": "MHP-FLTR",
+     "description": "AHU filter replacement (per unit)",
+     "quantity": 25.0,
+     "unit_price": 2514,
+     "amount": 62850.0
+    },
+    {
+     "item_code": "MHP-GASR",
+     "description": "Refrigerant top-up R32 (per kg)",
+     "quantity": 8.0,
+     "unit_price": 1212,
+     "amount": 9696.0
+    }
+   ],
+   "extra_charges": [],
+   "subtotal": 72546.0,
+   "tax_rate": 18.0,
+   "tax_amount": 13058.28,
+   "total": 85604.28,
+   "amount_in_words": null,
+   "prices_include_tax": false,
+   "bank": {
+    "account_holder": "Meghdoot HVAC Private Limited",
+    "account_number": "70819823063793",
+    "ifsc": "CNRB0509947",
+    "swift": "CNRBINBB",
+    "bank_name": "Canara Bank"
+   }
+  },
+  "truth": {
+   "subtotal": 72546.0,
+   "tax_amount": 13058.28,
+   "total": 85604.28,
+   "vendor_id": "DN06",
+   "po_id": "PO-38012",
+   "invoice_number": "1749"
+  },
+  "preconditions": [],
+  "damage": {
+   "kind": "stain",
+   "field": "total",
+   "box_px": [
+    2119,
+    1349,
+    2313,
+    1409
+   ]
+  },
+  "note": "",
+  "extra": {},
+  "original": null
+ },
+ "ok": true,
+ "decision": "APPROVED",
+ "reason": "All checks passed: duplicates (D1), bank (D2), 3-way match (D3) and data quality (D4). Work completed automatically: D4.1, D4.6.",
+ "kind": "STRAIGHT_THROUGH",
+ "rules": [],
+ "ext": {
+  "document_type": "invoice",
+  "vendor_name": "Meghdoot HVAC Private Limited",
+  "vendor_tax_id": "33MHSCD3497P1Z0",
+  "vendor_address": "7, Taratala Industrial Area, Coimbatore 479798, Tamil Nadu",
+  "invoice_number": "1749",
+  "invoice_date": "2026-12-16",
+  "due_date": "2027-01-15",
+  "payment_terms": "2/10 Net 30",
+  "po_number": "PO-38012",
+  "currency": "INR",
+  "billing_period": "Nov 2026",
+  "line_items": [
+   {
+    "item_code": "MHP-FLTR",
+    "description": "AHU filter replacement (per unit)",
+    "quantity": 25.0,
+    "unit_price": 2514.0,
+    "amount": 62850.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "MHP-GASR",
+    "description": "Refrigerant top-up R32 (per kg)",
+    "quantity": 8.0,
+    "unit_price": 1212.0,
+    "amount": 9696.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 72546.0,
+  "tax_rate": 18.0,
+  "tax_amount": 13058.28,
+  "tax_breakdown": [
+   {
+    "rate": 18.0,
+    "taxable": 72546.0,
+    "tax": 13058.28
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 85604.28,
+  "amount_in_words": null,
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Meghdoot HVAC Private Limited",
+   "account_number": "70819823063793",
+   "ifsc": "CNRB0509947",
+   "swift": "CNRBINBB",
+   "bank_name": "Canara Bank"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "ext_read": {
+  "document_type": "invoice",
+  "vendor_name": "Meghdoot HVAC Private Limited",
+  "vendor_tax_id": "33MHSCD3497P1Z0",
+  "vendor_address": "7, Taratala Industrial Area, Coimbatore 479798, Tamil Nadu",
+  "invoice_number": "1749",
+  "invoice_date": "2026-12-16",
+  "due_date": null,
+  "payment_terms": "2/10 Net 30",
+  "po_number": "PO-38012",
+  "currency": "INR",
+  "billing_period": "Nov 2026",
+  "line_items": [
+   {
+    "item_code": "MHP-FLTR",
+    "description": "AHU filter replacement (per unit)",
+    "quantity": 25.0,
+    "unit_price": 2514.0,
+    "amount": 62850.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "MHP-GASR",
+    "description": "Refrigerant top-up R32 (per kg)",
+    "quantity": 8.0,
+    "unit_price": 1212.0,
+    "amount": 9696.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 72546.0,
+  "tax_rate": 18.0,
+  "tax_amount": 13058.28,
+  "tax_breakdown": [
+   {
+    "rate": 18.0,
+    "taxable": 72546.0,
+    "tax": 13058.28
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 85604.28,
+  "amount_in_words": null,
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Meghdoot HVAC Private Limited",
+   "account_number": "70819823063793",
+   "ifsc": "CNRB0509947",
+   "swift": "CNRBINBB",
+   "bank_name": "Canara Bank"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "fills": [
+  {
+   "field": "due_date",
+   "value": "2027-01-15",
+   "source": "terms",
+   "how": "invoice date + '2/10 Net 30'"
+  }
+ ],
+ "corrections": [],
+ "missing": [],
+ "timings": {
+  "intake": 10.1,
+  "read": 167.8,
+  "extract": 6.6,
+  "verify": 30.4,
+  "match": 144.2,
+  "D0": 3.3,
+  "D1": 21.3,
+  "D2": 36.1,
+  "D3": 4.0,
+  "D4": 3.6,
+  "decide": 2.6,
+  "resolve": 141.1,
+  "total": 1051.1,
+  "complete": 1051.1
+ },
+ "cost_usd": 0.0008339,
+ "cached": true,
+ "readers": {
+  "ocr": {
+   "ok": true,
+   "model": "gemini:gemini-3.5-flash-lite",
+   "ms": 2243,
+   "cached": true,
+   "error": null,
+   "tried": [
+    {
+     "model": "gemini:gemini-3.5-flash-lite",
+     "ok": true,
+     "ms": 2243,
+     "cached": true,
+     "error": null
+    }
+   ],
+   "engine": "doctr"
+  },
+  "vision": {
+   "ok": true,
+   "model": "gemini:gemini-3.5-flash-lite",
+   "ms": 5967,
+   "cached": true,
+   "error": null,
+   "tried": [
+    {
+     "model": "gemini:gemini-3.5-flash-lite",
+     "ok": true,
+     "ms": 5967,
+     "cached": true,
+     "error": null
+    }
+   ],
+   "engine": null
+  }
+ },
+ "quality": {
+  "kind": "scan",
+  "rotation": 0,
+  "skew": 0.5,
+  "perspective": false,
+  "blur": 933.9,
+  "usable": true,
+  "pages": 1,
+  "ocr_engine": "doctr",
+  "ocr_conf": 0.994
+ },
+ "vendor_id": "DN06",
+ "po_id": "PO-38012",
+ "po_source": "invoice",
+ "internal_ref": null,
+ "payable": 85604.28,
+ "children": null,
+ "audit": [
+  {
+   "event": "intake",
+   "data": "{\"filename\": \"dev-093-5b-stain-total.pdf\", \"sha256\": \"ec7a23b9054afa54843fe2010255c5bbe19d3e3526bc84917f8bf28b12745a41\", \"sender\": \"accounts@meghdoothvac.com\", \"bytes\": 457447}"
+  },
+  {
+   "event": "decision",
+   "data": "{\"decision\": \"APPROVED\", \"reason\": \"All checks passed: duplicates (D1), bank (D2), 3-way match (D3) and data quality (D4). Work completed automatically: D4.1, D4.6.\", \"failed\": []}"
+  },
+  {
+   "event": "resolved",
+   "data": "{\"decision\": \"APPROVED\", \"payments\": [\"PAY-00001\"], \"notifications\": [], \"tasks\": []}"
+  }
+ ],
+ "notifications": [],
+ "tasks": [],
+ "wall_s": 1.08
+}

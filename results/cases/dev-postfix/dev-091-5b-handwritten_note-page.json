@@ -1,0 +1,342 @@
+{
+ "case_id": "dev-091-5b-handwritten_note-page",
+ "split": "dev",
+ "gt": {
+  "case_id": "dev-091-5b-handwritten_note-page",
+  "split": "dev",
+  "scenario": "5b-handwritten_note-page",
+  "template": "eu_vat",
+  "template_seen": true,
+  "format": "scan300",
+  "file": "dev-091-5b-handwritten_note-page.pdf",
+  "file_type": "pdf",
+  "currency": "EUR",
+  "vendor_id": "DNX1",
+  "sender_email": "accounts@moselhofmaschinenbaugm.de",
+  "defences": [
+   "D4"
+  ],
+  "defects": [
+   "5b"
+  ],
+  "hard_negative": false,
+  "expected": {
+   "decision": "APPROVED",
+   "doc_type": "invoice",
+   "rule_ids": [],
+   "autofills": [],
+   "corrections": [],
+   "vendor_request": [],
+   "children": [],
+   "payable": null
+  },
+  "fields": {
+   "document_type": "invoice",
+   "vendor_name": "Moselhof Maschinenbau GmbH",
+   "vendor_tax_id": "DE301512862",
+   "invoice_number": "MM1118",
+   "invoice_date": "2026-12-16",
+   "due_date": null,
+   "payment_terms": "Net 30",
+   "po_number": "PO-38010",
+   "currency": "EUR",
+   "billing_period": null,
+   "line_items": [
+    {
+     "item_code": "MM-CPL3",
+     "description": "Flexible coupling size 3",
+     "quantity": 12.0,
+     "unit_price": 90.93,
+     "amount": 1091.16
+    },
+    {
+     "item_code": "MM-LG40",
+     "description": "Linear guide rail 40 mm x 1 m",
+     "quantity": 25.0,
+     "unit_price": 418.5,
+     "amount": 10462.5
+    }
+   ],
+   "extra_charges": [],
+   "subtotal": 11553.66,
+   "tax_rate": 19.0,
+   "tax_amount": 2195.2,
+   "total": 13748.86,
+   "amount_in_words": null,
+   "prices_include_tax": false,
+   "bank": {
+    "account_holder": "Moselhof Maschinenbau GmbH",
+    "account_number": "DE76641795771791572299",
+    "ifsc": null,
+    "swift": "DEUTDEFFXXX",
+    "bank_name": "Deutsche Bank AG"
+   }
+  },
+  "truth": {
+   "subtotal": 11553.66,
+   "tax_amount": 2195.2,
+   "total": 13748.86,
+   "vendor_id": "DNX1",
+   "po_id": "PO-38010",
+   "invoice_number": "MM1118"
+  },
+  "preconditions": [],
+  "damage": {
+   "kind": "handwritten_note",
+   "field": null
+  },
+  "note": "",
+  "extra": {},
+  "original": null
+ },
+ "ok": true,
+ "decision": "APPROVED",
+ "reason": "All checks passed: duplicates (D1), bank (D2), 3-way match (D3) and data quality (D4). Work completed automatically: D4.1, D4.6. Signals noted (not blocking): D2.6 amount z-score 3.1 vs vendor history.",
+ "kind": "STRAIGHT_THROUGH",
+ "rules": [
+  {
+   "rule_id": "D2.6",
+   "defence": "D2",
+   "name": "Behaviour",
+   "passed": false,
+   "severity": "signal",
+   "message": "amount z-score 3.1 vs vendor history.",
+   "evidence": {
+    "z_score": 3.13,
+    "history": 8,
+    "signals": [
+     "amount z-score 3.1 vs vendor history"
+    ],
+    "verified_change": false
+   },
+   "weight": 0.15,
+   "na": false
+  }
+ ],
+ "ext": {
+  "document_type": "invoice",
+  "vendor_name": "Moselhof Maschinenbau GmbH",
+  "vendor_tax_id": "DE301512862",
+  "vendor_address": "35 Rue de la Gare, Hamburg",
+  "invoice_number": "MM1118",
+  "invoice_date": "2026-12-16",
+  "due_date": "2027-01-15",
+  "payment_terms": "Net 30",
+  "po_number": "PO-38010",
+  "currency": "EUR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "MM-CPL3",
+    "description": "Flexible coupling size 3",
+    "quantity": 12.0,
+    "unit_price": 90.93,
+    "amount": 1091.16,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "MM-LG40",
+    "description": "Linear guide rail 40 mm x 1 m",
+    "quantity": 25.0,
+    "unit_price": 418.5,
+    "amount": 10462.5,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 11553.66,
+  "tax_rate": 19.0,
+  "tax_amount": 2195.2,
+  "tax_breakdown": [
+   {
+    "rate": 19.0,
+    "taxable": 11553.66,
+    "tax": 2195.2
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 13748.86,
+  "amount_in_words": null,
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Moselhof Maschinenbau GmbH",
+   "account_number": "DE76641795771791572299",
+   "ifsc": null,
+   "swift": "DEUTDEFFXXX",
+   "bank_name": "Deutsche Bank AG"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "ext_read": {
+  "document_type": "invoice",
+  "vendor_name": "Moselhof Maschinenbau GmbH",
+  "vendor_tax_id": "DE301512862",
+  "vendor_address": "35 Rue de la Gare, Hamburg",
+  "invoice_number": "MM1118",
+  "invoice_date": "2026-12-16",
+  "due_date": null,
+  "payment_terms": "Net 30",
+  "po_number": "PO-38010",
+  "currency": "EUR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "MM-CPL3",
+    "description": "Flexible coupling size 3",
+    "quantity": 12.0,
+    "unit_price": 90.93,
+    "amount": 1091.16,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "MM-LG40",
+    "description": "Linear guide rail 40 mm x 1 m",
+    "quantity": 25.0,
+    "unit_price": 418.5,
+    "amount": 10462.5,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 11553.66,
+  "tax_rate": 19.0,
+  "tax_amount": 2195.2,
+  "tax_breakdown": [
+   {
+    "rate": 19.0,
+    "taxable": 11553.66,
+    "tax": 2195.2
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 13748.86,
+  "amount_in_words": null,
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Moselhof Maschinenbau GmbH",
+   "account_number": "DE76641795771791572299",
+   "ifsc": null,
+   "swift": "DEUTDEFFXXX",
+   "bank_name": "Deutsche Bank AG"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "fills": [
+  {
+   "field": "due_date",
+   "value": "2027-01-15",
+   "source": "terms",
+   "how": "invoice date + 'Net 30'"
+  }
+ ],
+ "corrections": [],
+ "missing": [],
+ "timings": {
+  "intake": 3.3,
+  "read": 137.0,
+  "extract": 6.8,
+  "verify": 27.3,
+  "match": 25.8,
+  "D0": 6.3,
+  "D1": 19.5,
+  "D2": 9.7,
+  "D3": 4.9,
+  "D4": 5.6,
+  "decide": 6.7,
+  "resolve": 199.9,
+  "total": 1092.5,
+  "complete": 1092.5
+ },
+ "cost_usd": 0.0007827000000000001,
+ "cached": true,
+ "readers": {
+  "ocr": {
+   "ok": true,
+   "model": "gemini:gemini-3.1-flash-lite",
+   "ms": 3169,
+   "cached": true,
+   "error": null,
+   "tried": [
+    {
+     "model": "gemini:gemini-3.1-flash-lite",
+     "ok": true,
+     "ms": 3169,
+     "cached": true,
+     "error": null
+    }
+   ],
+   "engine": "doctr"
+  },
+  "vision": {
+   "ok": true,
+   "model": "gemini:gemini-3.5-flash-lite",
+   "ms": 10983,
+   "cached": true,
+   "error": null,
+   "tried": [
+    {
+     "model": "gemini:gemini-3.5-flash-lite",
+     "ok": true,
+     "ms": 10983,
+     "cached": true,
+     "error": null
+    }
+   ],
+   "engine": null
+  }
+ },
+ "quality": {
+  "kind": "scan",
+  "rotation": 0,
+  "skew": -0.3,
+  "perspective": false,
+  "blur": 969.0,
+  "usable": true,
+  "pages": 1,
+  "ocr_engine": "doctr",
+  "ocr_conf": 0.977
+ },
+ "vendor_id": "DNX1",
+ "po_id": "PO-38010",
+ "po_source": "invoice",
+ "internal_ref": null,
+ "payable": 13748.86,
+ "children": null,
+ "audit": [
+  {
+   "event": "intake",
+   "data": "{\"filename\": \"dev-091-5b-handwritten_note-page.pdf\", \"sha256\": \"3b7220ce470962defdcbeba2597bb4138058b86f0db19570212e334b4c1a84b2\", \"sender\": \"accounts@moselhofmaschinenbaugm.de\", \"bytes\": 647043}"
+  },
+  {
+   "event": "decision",
+   "data": "{\"decision\": \"APPROVED\", \"reason\": \"All checks passed: duplicates (D1), bank (D2), 3-way match (D3) and data quality (D4). Work completed automatically: D4.1, D4.6. Signals noted (not blocking): D2.6 amount z-score 3.1 vs vendor history.\", \"failed\": [\"D2.6\"]}"
+  },
+  {
+   "event": "resolved",
+   "data": "{\"decision\": \"APPROVED\", \"payments\": [\"PAY-00001\"], \"notifications\": [], \"tasks\": []}"
+  }
+ ],
+ "notifications": [],
+ "tasks": [],
+ "wall_s": 1.11
+}

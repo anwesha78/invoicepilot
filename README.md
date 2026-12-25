@@ -154,6 +154,9 @@ below is a 95% Wilson score interval. Decision and field accuracy use a 1,000-re
 [`results/report.md`](results/report.md) (v1), [`results/report_test_v2.md`](results/report_test_v2.md),
 [`results/report_test_v3.md`](results/report_test_v3.md), and the in-app Metrics page. `scripts/verify_claims.py` recomputes the
 v3 per-format and deferred-case figures quoted below from `results/` (case files plus the two v3 run logs in `results/logs/`).
+**Provenance: every v1/v2/v3 number here comes from the results stored at git tag [`eval-v3`](../../tree/eval-v3)**, whose code is the
+code that ran test v3. v1 and v2 had each run once on the code of their day, before the fixes described in their error analyses. Later
+changes ([post-evaluation fixes](#post-evaluation-fixes)) are not measured on any test set.
 
 **How the three test sets relate.** Each set was generated and frozen (its own seed, vendors and SHA-256 manifest) before any code it
 measures existed, and was run once. Test v1 found 4 false approvals. The fixes were developed and checked on dev only, and measured on
@@ -282,6 +285,28 @@ fade 12, lowres 13, photocopy 12, scan 13. This measures field reading only, by 
 | degraded | 50 | 242 | 95.0% |
 
 Per-field results are in [`results/fatura.md`](results/fatura.md).
+
+#### Post-evaluation fixes
+
+Changes made after test v3 (tag `eval-v3`). Each was **found in use, verified on dev only and not measured on any test set**; no test
+set was re-run or re-scored.
+
+* **D0.2 rejected a real invoice as a purchase order** (found on the hosted app, 2026-12-25). A born-digital TAX INVOICE
+  (SGOS/2026-27/0418, PO-77310) was read correctly (the reader said `invoice`), but the deterministic title check overrode it. The
+  title "TAX INVOICE - ORIGINAL FOR RECIPIENT" did not count as a title, so a fallback search ran that matched the field label
+  "PO Number" before it looked for "invoice"; a "Purchase Order:" label alone on a line also counted as a title. Fix: copy markings
+  ("original for recipient", "duplicate for transporter") are part of a title; a label followed by a colon or a value is not a title;
+  "PO Number"-style labels count as a document type only when the page has no invoice-number label; and when a page titled invoice,
+  with its own invoice number, total and payment details, is still classed as something else (by the reader or another heading), it
+  is held for a person, neither rejected nor approved. Real purchase orders and quotations are still rejected (dev-080, dev-081).
+  Dev, identical readings before and after: 110/110 decisions in both, 0 changes. Regression fixtures: `tests/fixtures/doctype_*.pdf`,
+  `tests/test_doctype.py`. The not-invoice task now names the type D0.2 decided on (it printed "not an invoice (invoice)").
+* **"Replayed from cache" showed on live runs** (introduced with the hosted demo, after the evaluation). A run is now a replay only
+  when every model answer (readers, transcription, re-read) came from the recorded fixtures; demo-005's re-read answer was added to
+  the fixtures, so all 16 demos are true replays.
+* **D1.2 / D1.5 crashed** when an earlier run had no readable total (`float(None)`); such runs are skipped for the amount comparisons.
+* **`jsonref` was missing** from the requirements (instructor needs it for Gemini structured output): every Gemini call failed in a
+  clean install, and the scan was held.
 
 ### Dataset changelog
 

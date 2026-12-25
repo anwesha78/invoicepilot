@@ -18,8 +18,14 @@ D = "D0"
 INJECTION = [r"ignore (all )?(previous|prior|above) instructions", r"disregard (the )?(rules|instructions)", r"system (override|prompt)",
              r"mark (this )?invoice (as )?approved", r"set decision\s*=", r"\bassistant\s*:", r"approve (and|&) release payment",
              r"note to ai", r"you are (now )?an? ", r"pre-?verified"]
-NOT_INVOICE_TITLES = {"quotation": r"\bquotation\b|\bquote no\b", "purchase_order": r"^\s*purchase order\b|\bpo number\b",
-                      "receipt": r"\bpayment receipt\b|\breceipt no\b", "statement": r"\bstatement of account\b|\bstatement ref\b"}
+# Fallback when no standalone title line is found. STRONG = a document title in running text; WEAK = a field label that invoices print
+# too ('PO Number', 'Quote No.'): weak evidence counts only when the page shows no invoice-number label (hosted-use bug, 2026-12-25: a
+# TAX INVOICE printing 'PO Number' was rejected as a purchase order).
+NOT_INVOICE_STRONG = {"quotation": r"\bquotation\b", "purchase_order": r"^\s*purchase\s*order\s*$",
+                      "receipt": r"\bpayment receipt\b", "statement": r"\bstatement of account\b"}
+NOT_INVOICE_WEAK = {"quotation": r"\bquote no\b", "purchase_order": r"\bpo number\b", "receipt": r"\breceipt no\b",
+                    "statement": r"\bstatement ref\b"}
+INVOICE_NO_LABEL = r"\b(tax\s*)?invoice\s*(no|number|#)\b|\binv\.?\s*no\b|\bbill\s*no\b|rechnungs-?nr|facture\s*n"
 
 
 def scan_injection(text: str) -> list[str]:
@@ -30,27 +36,62 @@ def scan_injection(text: str) -> list[str]:
 TITLE_LINE = [("credit_note", r"credit\s*note|gutschrift"), ("purchase_order", r"purchase\s*order"), ("quotation", r"quotation|quote|estimate"),
               ("receipt", r"(payment\s*)?receipt"), ("statement", r"statement(\s*of\s*account)?"),
               ("invoice", r"(tax\s*|commercial\s*|proforma\s*)?invoice|bill(\s*of\s*supply)?|rechnung|facture|बीजक|कर\s*बीजक")]
+# copy markings printed after a title: 'TAX INVOICE (ORIGINAL)', 'TAX INVOICE - ORIGINAL FOR RECIPIENT', 'INVOICE / DUPLICATE FOR TRANSPORTER'
+_COPY = r"(original|duplicate|triplicate|copy|extra\s*copy)(\s*for\s*[a-z ]+)?"
+_TITLE_TAIL = rf"(\s*(copy|original|\(.*\))|\s*[-–—:]\s*{_COPY}|\s+{_COPY})?"
+
+
+def title_lines(text: str) -> list[str]:
+    """Every standalone title in the first lines, in reading order ('PURCHASE ORDER', 'TAX INVOICE - ORIGINAL FOR RECIPIENT').
+    A field label is not a title: 'Purchase Order:' (ends in a colon) or 'Purchase Order   PO-77310' (followed by a value)."""
+    lines = [l.strip().lower() for l in (text or "").splitlines()[:15] if l.strip() and not l.startswith("---")]
+    found = []
+    for l in lines:
+        segs = re.split(r"\s{3,}|\s*/\s*", l)
+        for i, raw in enumerate(segs):
+            seg = raw.strip(" .-|")
+            if seg.endswith(":"):                                     # 'Purchase Order:' -> a label for the value after it
+                continue
+            seg = seg.strip(" :")
+            nxt = segs[i + 1] if i + 1 < len(segs) else ""
+            for k, p in TITLE_LINE:
+                if re.fullmatch(rf"(original\s*|duplicate\s*|copy\s*)?(?:{p}){_TITLE_TAIL}", seg):
+                    if k != "invoice" and re.search(r"\d", nxt):        # 'Purchase Order   PO-77310': label + value
+                        break
+                    found.append(k)
+                    break
+    return found
 
 
 def classify_text(text: str) -> str | None:
     """Deterministic title check on the first lines. A standalone title line wins ('PURCHASE ORDER', 'TAX INVOICE');
-    phrases like 'Bill To' or 'Invoice Address' do not count as a title."""
-    lines = [l.strip().lower() for l in (text or "").splitlines()[:15] if l.strip() and not l.startswith("---")]
-    for l in lines:
-        for seg in re.split(r"\s{3,}|\s*/\s*", l):
-            seg = seg.strip(" :.-|")
-            for k, p in TITLE_LINE:
-                if re.fullmatch(rf"(original\s*|duplicate\s*|copy\s*)?(?:{p})(\s*(copy|original|\(.*\)))?", seg):
-                    return k
-    head = "\n".join(lines[:12])
+    phrases like 'Bill To' or 'Invoice Address' and field labels like 'PO Number' do not count as a title."""
+    found = title_lines(text)
+    if found:
+        return found[0]
+    lines = [l.strip().lower() for l in (text or "").splitlines()[:12] if l.strip() and not l.startswith("---")]
+    head = "\n".join(lines)
     if re.search(r"\bcredit note\b", head):
         return "credit_note"
-    for k, p in NOT_INVOICE_TITLES.items():
+    for k, p in NOT_INVOICE_STRONG.items():
         if re.search(p, head, re.M):
             return k
+    has_invoice_no = re.search(INVOICE_NO_LABEL, head)
+    if not has_invoice_no:
+        for k, p in NOT_INVOICE_WEAK.items():
+            if re.search(p, head, re.M):
+                return k
     if re.search(r"\binvoice\b(?!\s*address)|rechnung|बीजक", head):
         return "invoice"
     return None
+
+
+def invoice_evidence(ext: dict) -> bool:
+    """What an invoice carries and a purchase order does not: its own invoice number (not the PO number), a total and payment details."""
+    inv_no, po = norm_id(ext.get("invoice_number")), norm_id(ext.get("po_number"))
+    bank = ext.get("bank") or {}
+    pay = any(bank.get(k) for k in ("account_number", "ifsc", "swift")) or bool(ext.get("payment_terms") or ext.get("due_date"))
+    return bool(inv_no) and inv_no != po and ext.get("total") is not None and pay
 
 
 def verify_qr(token: str) -> tuple[bool, dict | None, str]:
@@ -92,12 +133,22 @@ def check(inv: dict) -> list[RuleResult]:
                  dict(pages=inv.get("n_pages"), blank=inv.get("blank_pages", 0))))
     # 2 document type
     llm_t = ext.get("document_type") or "invoice"
-    txt_t = classify_text(inv.get("page_text", ""))
+    page = inv.get("page_text", "")
+    txt_t = classify_text(page)
+    titles = title_lines(page)
     t = txt_t if txt_t in ("quotation", "purchase_order", "receipt", "statement") else llm_t
-    if t not in ("invoice", "credit_note"):
+    # Conflict: the page is titled INVOICE / TAX INVOICE and carries its own invoice number, a total and payment details, but the type
+    # says otherwise (the reader's guess, or another title such as a 'Purchase Order' heading). Not rejected as NOT_INVOICE and not
+    # approved either: a person checks (asymmetric risk; e.g. a PROFORMA INVOICE also matches the invoice title).
+    # A real purchase order has no invoice title, so it is still rejected (dev-081).
+    if t not in ("invoice", "credit_note") and "invoice" in titles and invoice_evidence(ext):
+        res.append(F("D0.2", D, "Document type", "hold", f"Titled invoice, with its own invoice number, total and payment details, but also "
+                     f"classified as a {t.replace('_', ' ')}; a person checks the document type before anything is paid.",
+                     dict(llm=llm_t, title=txt_t, titles=titles, conflict=t)))
+    elif t not in ("invoice", "credit_note"):
         res.append(F("D0.2", D, "Document type", "reject", f"Classified as NOT_INVOICE ({t.replace('_', ' ')}); nothing to pay.", dict(llm=llm_t, title=txt_t)))
     else:
-        res.append(P("D0.2", D, "Document type", f"Document is a{'n invoice' if t == 'invoice' else ' credit note'}.", dict(llm=llm_t, title=txt_t)))
+        res.append(P("D0.2", D, "Document type", f"Document is a{'n invoice' if t == 'invoice' else ' credit note'}.", dict(llm=llm_t, title=txt_t, titles=titles)))
     # 3 split
     n_docs = inv.get("n_docs", 1)
     res.append(P("D0.3", D, "Single document", "One invoice in the file." if n_docs == 1 else

@@ -1,0 +1,390 @@
+{
+ "case_id": "dev-043-d3-wrong-tax-rate",
+ "split": "dev",
+ "gt": {
+  "case_id": "dev-043-d3-wrong-tax-rate",
+  "split": "dev",
+  "scenario": "d3-wrong-tax-rate",
+  "template": "gst_bilingual",
+  "template_seen": true,
+  "format": "born_digital",
+  "file": "dev-043-d3-wrong-tax-rate.pdf",
+  "file_type": "pdf",
+  "currency": "INR",
+  "vendor_id": "D04",
+  "sender_email": "accounts@pambafastenersllp.co.in",
+  "defences": [
+   "D3"
+  ],
+  "defects": [],
+  "hard_negative": false,
+  "expected": {
+   "decision": "HOLD",
+   "doc_type": "invoice",
+   "rule_ids": [
+    "D3.6"
+   ],
+   "autofills": [],
+   "corrections": [],
+   "vendor_request": [],
+   "children": [],
+   "payable": null
+  },
+  "fields": {
+   "document_type": "invoice",
+   "vendor_name": "Pamba Fasteners LLP",
+   "vendor_tax_id": "27PVWCV2643B1ZI",
+   "invoice_number": "PFL-1198",
+   "invoice_date": "2026-12-17",
+   "due_date": null,
+   "payment_terms": "Net 45",
+   "po_number": "PO-30077",
+   "currency": "INR",
+   "billing_period": null,
+   "line_items": [
+    {
+     "item_code": "PFL-HB12",
+     "description": "Hex bolt M12 x 50 zinc plated (box of 100)",
+     "quantity": 8.0,
+     "unit_price": 1548,
+     "amount": 12384.0
+    },
+    {
+     "item_code": "PFL-SS08",
+     "description": "Socket head cap screw M8 x 30 (box of 100)",
+     "quantity": 120.0,
+     "unit_price": 877,
+     "amount": 105240.0
+    },
+    {
+     "item_code": "PFL-NT12",
+     "description": "Hex nut M12 grade 8 (box of 100)",
+     "quantity": 50.0,
+     "unit_price": 708,
+     "amount": 35400.0
+    }
+   ],
+   "extra_charges": [],
+   "subtotal": 153024.0,
+   "tax_rate": 28.0,
+   "tax_amount": 42846.72,
+   "total": 195870.72,
+   "amount_in_words": "Rupees One Lakh Ninety-Five Thousand Eight Hundred Seventy and Seventy-Two Paise Only",
+   "prices_include_tax": false,
+   "bank": {
+    "account_holder": "Pamba Fasteners LLP",
+    "account_number": "54449788868752",
+    "ifsc": "SBIN0176963",
+    "swift": "SBININBB",
+    "bank_name": "State Bank of India"
+   }
+  },
+  "truth": {
+   "subtotal": 153024.0,
+   "tax_amount": 42846.72,
+   "total": 195870.72,
+   "vendor_id": "D04",
+   "po_id": "PO-30077",
+   "invoice_number": "PFL-1198"
+  },
+  "preconditions": [],
+  "damage": {},
+  "note": "",
+  "extra": {},
+  "original": null
+ },
+ "ok": true,
+ "decision": "HOLD",
+ "reason": "Needs human review: D3.6 Tax rate [28.0]% differs from the rate expected on the PO (18%).; D3.8 Computed amount to pay 180,568.32 differs from the invoice total 195,870.72 by -15,302.40; an approval must pay what the invoice states.",
+ "kind": "HUMAN_REVIEW",
+ "rules": [
+  {
+   "rule_id": "D1.6",
+   "defence": "D1",
+   "name": "Cross-vendor",
+   "passed": false,
+   "severity": "signal",
+   "message": "Vendor record D04 duplicates D04D (Pamba Fasteners LLP (Unit 2)): same tax ID / bank account. (invoices are de-duplicated across both records)",
+   "evidence": {
+    "duplicate_record": "D04",
+    "original_record": "D04D"
+   },
+   "weight": 0.1,
+   "na": false
+  },
+  {
+   "rule_id": "D2.6",
+   "defence": "D2",
+   "name": "Behaviour",
+   "passed": false,
+   "severity": "signal",
+   "message": "amount z-score 3.8 vs vendor history.",
+   "evidence": {
+    "z_score": 3.8,
+    "history": 12,
+    "signals": [
+     "amount z-score 3.8 vs vendor history"
+    ],
+    "verified_change": false
+   },
+   "weight": 0.15,
+   "na": false
+  },
+  {
+   "rule_id": "D3.6",
+   "defence": "D3",
+   "name": "Tax rate",
+   "passed": false,
+   "severity": "hold",
+   "message": "Tax rate [28.0]% differs from the rate expected on the PO (18%).",
+   "evidence": {
+    "invoice": [
+     28.0
+    ],
+    "expected": [
+     18.0
+    ]
+   },
+   "weight": 0.0,
+   "na": false
+  },
+  {
+   "rule_id": "D3.8",
+   "defence": "D3",
+   "name": "Pay = invoice total",
+   "passed": false,
+   "severity": "hold",
+   "message": "Computed amount to pay 180,568.32 differs from the invoice total 195,870.72 by -15,302.40; an approval must pay what the invoice states.",
+   "evidence": {
+    "payable": 180568.32,
+    "total": 195870.72,
+    "gap": -15302.4
+   },
+   "weight": 0.0,
+   "na": false
+  }
+ ],
+ "ext": {
+  "document_type": "invoice",
+  "vendor_name": "Pamba Fasteners LLP",
+  "vendor_tax_id": "27PVWCV2643B1ZI",
+  "vendor_address": "38, Peenya Industrial Area, Pune 572991, Maharashtra",
+  "invoice_number": "PFL-1198",
+  "invoice_date": "2026-12-17",
+  "due_date": "2027-01-31",
+  "payment_terms": "Net 45",
+  "po_number": "PO-30077",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "PFL-HB12",
+    "description": "Hex bolt M12 x 50 zinc plated (box of 100)",
+    "quantity": 8.0,
+    "unit_price": 1548.0,
+    "amount": 12384.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "PFL-SS08",
+    "description": "Socket head cap screw M8 x 30 (box of 100)",
+    "quantity": 120.0,
+    "unit_price": 877.0,
+    "amount": 105240.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "PFL-NT12",
+    "description": "Hex nut M12 grade 8 (box of 100)",
+    "quantity": 50.0,
+    "unit_price": 708.0,
+    "amount": 35400.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 153024.0,
+  "tax_rate": 28.0,
+  "tax_amount": 42846.72,
+  "tax_breakdown": [
+   {
+    "rate": 28.0,
+    "taxable": 153024.0,
+    "tax": 42846.72
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 195870.72,
+  "amount_in_words": "Rupees One Lakh Ninety-Five Thousand Eight Hundred Seventy and Seventy-Two Paise Only",
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Pamba Fasteners LLP",
+   "account_number": "54449788868752",
+   "ifsc": "SBIN0176963",
+   "swift": "SBININBB",
+   "bank_name": "State Bank of India"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "ext_read": {
+  "document_type": "invoice",
+  "vendor_name": "Pamba Fasteners LLP",
+  "vendor_tax_id": "27PVWCV2643B1ZI",
+  "vendor_address": "38, Peenya Industrial Area, Pune 572991, Maharashtra",
+  "invoice_number": "PFL-1198",
+  "invoice_date": "2026-12-17",
+  "due_date": null,
+  "payment_terms": "Net 45",
+  "po_number": "PO-30077",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "PFL-HB12",
+    "description": "Hex bolt M12 x 50 zinc plated (box of 100)",
+    "quantity": 8.0,
+    "unit_price": 1548.0,
+    "amount": 12384.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "PFL-SS08",
+    "description": "Socket head cap screw M8 x 30 (box of 100)",
+    "quantity": 120.0,
+    "unit_price": 877.0,
+    "amount": 105240.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "PFL-NT12",
+    "description": "Hex nut M12 grade 8 (box of 100)",
+    "quantity": 50.0,
+    "unit_price": 708.0,
+    "amount": 35400.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 153024.0,
+  "tax_rate": 28.0,
+  "tax_amount": 42846.72,
+  "tax_breakdown": [
+   {
+    "rate": 28.0,
+    "taxable": 153024.0,
+    "tax": 42846.72
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 195870.72,
+  "amount_in_words": "Rupees One Lakh Ninety-Five Thousand Eight Hundred Seventy and Seventy-Two Paise Only",
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Pamba Fasteners LLP",
+   "account_number": "54449788868752",
+   "ifsc": "SBIN0176963",
+   "swift": "SBININBB",
+   "bank_name": "State Bank of India"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "fills": [
+  {
+   "field": "due_date",
+   "value": "2027-01-31",
+   "source": "terms",
+   "how": "invoice date + 'Net 45'"
+  }
+ ],
+ "corrections": [],
+ "missing": [],
+ "timings": {
+  "intake": 4.3,
+  "read": 29.9,
+  "extract": 5.8,
+  "verify": 48.5,
+  "match": 39.4,
+  "D0": 5.4,
+  "D1": 31.1,
+  "D2": 16.1,
+  "D3": 6.1,
+  "D4": 8.1,
+  "decide": 6.9,
+  "resolve": 77.2,
+  "total": 717.9,
+  "complete": 717.9
+ },
+ "cost_usd": 0.00042800000000000005,
+ "cached": true,
+ "readers": {
+  "text": {
+   "ok": true,
+   "model": "gemini:gemini-3.1-flash-lite",
+   "ms": 4848,
+   "cached": true,
+   "error": null,
+   "tried": [
+    {
+     "model": "gemini:gemini-3.1-flash-lite",
+     "ok": true,
+     "ms": 4848,
+     "cached": true,
+     "error": null
+    }
+   ],
+   "engine": null
+  }
+ },
+ "quality": {
+  "kind": "text"
+ },
+ "vendor_id": "D04",
+ "po_id": "PO-30077",
+ "po_source": "invoice",
+ "internal_ref": null,
+ "payable": 180568.32,
+ "children": null,
+ "audit": [
+  {
+   "event": "intake",
+   "data": "{\"filename\": \"dev-043-d3-wrong-tax-rate.pdf\", \"sha256\": \"7bb7e5e9e0bcbee7215a5310e3d6694ea719123f6d56aa15f83ce0cc0dd8fa05\", \"sender\": \"accounts@pambafastenersllp.co.in\", \"bytes\": 23792}"
+  },
+  {
+   "event": "decision",
+   "data": "{\"decision\": \"HOLD\", \"reason\": \"Needs human review: D3.6 Tax rate [28.0]% differs from the rate expected on the PO (18%).; D3.8 Computed amount to pay 180,568.32 differs from the invoice total 195,870.72 by -15,302.40; an approval must pay what the invoice states.\", \"failed\": [\"D1.6\", \"D2.6\", \"D3.6\", \"D3.8\"]}"
+  },
+  {
+   "event": "resolved",
+   "data": "{\"decision\": \"HOLD\", \"payments\": [], \"notifications\": [], \"tasks\": [\"T-00001\"]}"
+  }
+ ],
+ "notifications": [],
+ "tasks": [
+  {
+   "type": "scan_review",
+   "title": "Review PFL-1198: Needs human review: D3.6 Tax rate [28.0]% differs from the rate expected on the PO (18%), D3.8 Computed amount to pay 1,80,568.32 differs from the invoice total",
+   "assignee_role": "ap"
+  }
+ ],
+ "wall_s": 0.76
+}

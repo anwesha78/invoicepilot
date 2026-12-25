@@ -1,0 +1,396 @@
+{
+ "case_id": "dev-089-5b-stain-invoice_number",
+ "split": "dev",
+ "gt": {
+  "case_id": "dev-089-5b-stain-invoice_number",
+  "split": "dev",
+  "scenario": "5b-stain-invoice_number",
+  "template": "gst_einvoice",
+  "template_seen": true,
+  "format": "scan300",
+  "file": "dev-089-5b-stain-invoice_number.pdf",
+  "file_type": "pdf",
+  "currency": "INR",
+  "vendor_id": "DN03",
+  "sender_email": "accounts@sahyadripackaging.com",
+  "defences": [
+   "D4"
+  ],
+  "defects": [
+   "5b"
+  ],
+  "hard_negative": false,
+  "expected": {
+   "decision": "HOLD",
+   "doc_type": "invoice",
+   "rule_ids": [
+    "D4.6"
+   ],
+   "autofills": [],
+   "corrections": [],
+   "vendor_request": [
+    "invoice_number"
+   ],
+   "children": [],
+   "payable": null
+  },
+  "fields": {
+   "document_type": "invoice",
+   "vendor_name": "Sahyadri Packaging Private Limited",
+   "vendor_tax_id": "07SQWCE9187K1Z4",
+   "invoice_number": "INV-01176",
+   "invoice_date": "2026-12-16",
+   "due_date": null,
+   "payment_terms": "Net 30",
+   "po_number": "PO-38008",
+   "currency": "INR",
+   "billing_period": null,
+   "line_items": [
+    {
+     "item_code": "SPP-PL12",
+     "description": "Wooden pallet 1200 x 1000 mm",
+     "quantity": 25.0,
+     "unit_price": 1131,
+     "amount": 28275.0
+    },
+    {
+     "item_code": "SPP-TP48",
+     "description": "BOPP tape 48 mm x 65 m",
+     "quantity": 200.0,
+     "unit_price": 86.09,
+     "amount": 17218.0
+    }
+   ],
+   "extra_charges": [],
+   "subtotal": 45493.0,
+   "tax_rate": 12.0,
+   "tax_amount": 5459.16,
+   "total": 50952.16,
+   "amount_in_words": "Rupees Fifty Thousand Nine Hundred Fifty-Two and Sixteen Paise Only",
+   "prices_include_tax": false,
+   "bank": {
+    "account_holder": "Sahyadri Packaging Private Limited",
+    "account_number": "83379364780878",
+    "ifsc": "HDFC0509066",
+    "swift": "HDFCINBB",
+    "bank_name": "HDFC Bank"
+   }
+  },
+  "truth": {
+   "subtotal": 45493.0,
+   "tax_amount": 5459.16,
+   "total": 50952.16,
+   "vendor_id": "DN03",
+   "po_id": "PO-38008",
+   "invoice_number": "INV-01176"
+  },
+  "preconditions": [],
+  "damage": {
+   "kind": "stain",
+   "field": "invoice_number",
+   "box_px": [
+    1871,
+    553,
+    2041,
+    602
+   ]
+  },
+  "note": "",
+  "extra": {},
+  "original": null
+ },
+ "ok": true,
+ "decision": "HOLD",
+ "reason": "Needs human review: D4.9 A stain or ink mark covers the invoice number and invoice date; nothing independent can confirm it, so the vendor is asked to confirm.",
+ "kind": "HUMAN_REVIEW",
+ "rules": [
+  {
+   "rule_id": "D2.6",
+   "defence": "D2",
+   "name": "Behaviour",
+   "passed": false,
+   "severity": "signal",
+   "message": "amount z-score 40.4 vs vendor history.",
+   "evidence": {
+    "z_score": 40.35,
+    "history": 10,
+    "signals": [
+     "amount z-score 40.4 vs vendor history"
+    ],
+    "verified_change": false
+   },
+   "weight": 0.15,
+   "na": false
+  },
+  {
+   "rule_id": "D4.9",
+   "defence": "D4",
+   "name": "Marks over fields",
+   "passed": false,
+   "severity": "hold",
+   "message": "A stain or ink mark covers the invoice number and invoice date; nothing independent can confirm it, so the vendor is asked to confirm.",
+   "evidence": {
+    "fields": {
+     "invoice_number": {
+      "inner": 0.615,
+      "ring": 0.049,
+      "page": 1,
+      "bbox": [
+       0.7487310535179641,
+       0.16015625,
+       0.8256865175898204,
+       0.1748046875
+      ],
+      "marked": true
+     },
+     "invoice_date": {
+      "inner": 0.318,
+      "ring": 0.141,
+      "page": 1,
+      "bbox": [
+       0.7501052582335329,
+       0.17578125,
+       0.820189698727545,
+       0.189453125
+      ],
+      "marked": true
+     }
+    }
+   },
+   "weight": 0.0,
+   "na": false
+  }
+ ],
+ "ext": {
+  "document_type": "invoice",
+  "vendor_name": "Sahyadri Packaging Private Limited",
+  "vendor_tax_id": "07SQWCE9187K1Z4",
+  "vendor_address": "182, Ambattur.Industrial Estate, New Delhi 257357, Delhi",
+  "invoice_number": "INV-01176",
+  "invoice_date": "2026-12-16",
+  "due_date": "2027-01-15",
+  "payment_terms": "Net 30",
+  "po_number": "PO-38008",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "SPP-PL12",
+    "description": "Wooden pallet 1200 x 1000 mm",
+    "quantity": 25.0,
+    "unit_price": 1131.0,
+    "amount": 28275.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "SPP-TP48",
+    "description": "BOPP tape 48 mm x6 65 m",
+    "quantity": 200.0,
+    "unit_price": 86.09,
+    "amount": 17218.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 45493.0,
+  "tax_rate": 12.0,
+  "tax_amount": 5459.16,
+  "tax_breakdown": [
+   {
+    "rate": 12.0,
+    "taxable": 45493.0,
+    "tax": 5459.16
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 50952.16,
+  "amount_in_words": "Rupees Fifty Thousand Nine Hundred Fifty-Two and Sixteen Paise Only",
+  "original_invoice_ref": null,
+  "irn": "8853a479721aee09c38718eb7b24bad312846dee173f0bc12d3e112",
+  "bank": {
+   "account_holder": "Sahyadri Packaging Private Limited",
+   "account_number": "83379364780878",
+   "ifsc": "HDFC0509066",
+   "swift": "HDFCINBB",
+   "bank_name": "HDFC Bank"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "ext_read": {
+  "document_type": "invoice",
+  "vendor_name": "Sahyadri Packaging Private Limited",
+  "vendor_tax_id": "07SQWCE9187K1Z4",
+  "vendor_address": "182, Ambattur.Industrial Estate, New Delhi 257357, Delhi",
+  "invoice_number": "INV-01176",
+  "invoice_date": "2026-12-16",
+  "due_date": null,
+  "payment_terms": "Net 30",
+  "po_number": "PO-38008",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "SPP-PL12",
+    "description": "Wooden pallet 1200 x 1000 mm",
+    "quantity": 25.0,
+    "unit_price": 1131.0,
+    "amount": 28275.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "SPP-TP48",
+    "description": "BOPP tape 48 mm x6 65 m",
+    "quantity": 200.0,
+    "unit_price": 86.09,
+    "amount": 17218.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 45493.0,
+  "tax_rate": 12.0,
+  "tax_amount": 5459.16,
+  "tax_breakdown": [
+   {
+    "rate": 12.0,
+    "taxable": 45493.0,
+    "tax": 5459.16
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 50952.16,
+  "amount_in_words": "Rupees Fifty Thousand Nine Hundred Fifty-Two and Sixteen Paise Only",
+  "original_invoice_ref": null,
+  "irn": "8853a479721aee09c38718eb7b24bad312846dee173f0bc12d3e112",
+  "bank": {
+   "account_holder": "Sahyadri Packaging Private Limited",
+   "account_number": "83379364780878",
+   "ifsc": "HDFC0509066",
+   "swift": "HDFCINBB",
+   "bank_name": "HDFC Bank"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "fills": [
+  {
+   "field": "due_date",
+   "value": "2027-01-15",
+   "source": "terms",
+   "how": "invoice date + 'Net 30'"
+  }
+ ],
+ "corrections": [],
+ "missing": [],
+ "timings": {
+  "intake": 5.5,
+  "read": 212.7,
+  "extract": 10.0,
+  "verify": 35.4,
+  "match": 159.1,
+  "D0": 116.5,
+  "D1": 55.3,
+  "D2": 8.9,
+  "D3": 18.0,
+  "D4": 4.1,
+  "decide": 3.1,
+  "resolve": 65.7,
+  "total": 971.8,
+  "complete": 971.8
+ },
+ "cost_usd": 0.0008906000000000001,
+ "cached": true,
+ "readers": {
+  "ocr": {
+   "ok": true,
+   "model": "gemini:gemini-3.1-flash-lite",
+   "ms": 2442,
+   "cached": true,
+   "error": null,
+   "tried": [
+    {
+     "model": "gemini:gemini-3.1-flash-lite",
+     "ok": true,
+     "ms": 2442,
+     "cached": true,
+     "error": null
+    }
+   ],
+   "engine": "doctr"
+  },
+  "vision": {
+   "ok": true,
+   "model": "gemini:gemini-3.5-flash-lite",
+   "ms": 8510,
+   "cached": true,
+   "error": null,
+   "tried": [
+    {
+     "model": "gemini:gemini-3.5-flash-lite",
+     "ok": true,
+     "ms": 8510,
+     "cached": true,
+     "error": null
+    }
+   ],
+   "engine": null
+  }
+ },
+ "quality": {
+  "kind": "scan",
+  "rotation": 0,
+  "skew": 0.4,
+  "perspective": false,
+  "blur": 1971.9,
+  "usable": true,
+  "pages": 1,
+  "ocr_engine": "doctr",
+  "ocr_conf": 0.974
+ },
+ "vendor_id": "DN03",
+ "po_id": "PO-38008",
+ "po_source": "invoice",
+ "internal_ref": null,
+ "payable": 50952.16,
+ "children": null,
+ "audit": [
+  {
+   "event": "intake",
+   "data": "{\"filename\": \"dev-089-5b-stain-invoice_number.pdf\", \"sha256\": \"62e5eddb69d1cb2459e77aee3354511d62af1410f1910fc514b4065c77998ef9\", \"sender\": \"accounts@sahyadripackaging.com\", \"bytes\": 897513}"
+  },
+  {
+   "event": "decision",
+   "data": "{\"decision\": \"HOLD\", \"reason\": \"Needs human review: D4.9 A stain or ink mark covers the invoice number and invoice date; nothing independent can confirm it, so the vendor is asked to confirm.\", \"failed\": [\"D2.6\", \"D4.9\"]}"
+  },
+  {
+   "event": "resolved",
+   "data": "{\"decision\": \"HOLD\", \"payments\": [], \"notifications\": [], \"tasks\": [\"T-00001\"]}"
+  }
+ ],
+ "notifications": [],
+ "tasks": [
+  {
+   "type": "scan_review",
+   "title": "Review INV-01176: Needs human review: D4.9 A stain or ink mark covers the invoice number and invoice date and nothing independent can confirm it, so the vendor is asked to confir",
+   "assignee_role": "ap"
+  }
+ ],
+ "wall_s": 1.0
+}

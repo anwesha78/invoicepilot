@@ -1,0 +1,411 @@
+{
+ "case_id": "dev-031-d2-bank-country-change",
+ "split": "dev",
+ "gt": {
+  "case_id": "dev-031-d2-bank-country-change",
+  "split": "dev",
+  "scenario": "d2-bank-country-change",
+  "template": "handwritten",
+  "template_seen": true,
+  "format": "jpg",
+  "file": "dev-031-d2-bank-country-change.jpg",
+  "file_type": "jpg",
+  "currency": "EUR",
+  "vendor_id": "DX1",
+  "sender_email": "accounts@nordhafenmaschinenbaug.de",
+  "defences": [
+   "D2"
+  ],
+  "defects": [],
+  "hard_negative": false,
+  "expected": {
+   "decision": "HOLD",
+   "doc_type": "invoice",
+   "rule_ids": [
+    "D2.1",
+    "D2.2"
+   ],
+   "autofills": [],
+   "corrections": [],
+   "vendor_request": [],
+   "children": [],
+   "payable": null
+  },
+  "fields": {
+   "document_type": "invoice",
+   "vendor_name": "Nordhafen Maschinenbau GmbH",
+   "vendor_tax_id": "DE550476837",
+   "invoice_number": "NM/26-27/1541",
+   "invoice_date": "2026-12-18",
+   "due_date": null,
+   "payment_terms": "Net 45",
+   "po_number": "PO-30057",
+   "currency": "EUR",
+   "billing_period": null,
+   "line_items": [
+    {
+     "item_code": "NM-GR118",
+     "description": "Helical gear module 2.5, 118 T",
+     "quantity": 4.0,
+     "unit_price": 673.1,
+     "amount": 2692.4
+    },
+    {
+     "item_code": "NM-CPL3",
+     "description": "Flexible coupling size 3",
+     "quantity": 5.0,
+     "unit_price": 94.45,
+     "amount": 472.25
+    },
+    {
+     "item_code": "NM-LG40",
+     "description": "Linear guide rail 40 mm x 1 m",
+     "quantity": 2.0,
+     "unit_price": 412.85,
+     "amount": 825.7
+    }
+   ],
+   "extra_charges": [],
+   "subtotal": 3990.35,
+   "tax_rate": 19.0,
+   "tax_amount": 758.17,
+   "total": 4748.52,
+   "amount_in_words": null,
+   "prices_include_tax": false,
+   "bank": {
+    "account_holder": "Nordhafen Maschinenbau GmbH",
+    "account_number": "LT122838330145462576",
+    "ifsc": null,
+    "swift": "REVOLT21XXX",
+    "bank_name": "Revolut Bank UAB"
+   }
+  },
+  "truth": {
+   "subtotal": 3990.35,
+   "tax_amount": 758.17,
+   "total": 4748.52,
+   "vendor_id": "DX1",
+   "po_id": "PO-30057",
+   "invoice_number": "NM/26-27/1541"
+  },
+  "preconditions": [],
+  "damage": {},
+  "note": "",
+  "extra": {},
+  "original": null
+ },
+ "ok": true,
+ "decision": "HOLD",
+ "reason": "Payment FROZEN: D2.1 Invoice account xxxxxxxxxxxxxxxx2576 differs from verified master account xxxxxxxxxxxxxxxxxx8513. Payment frozen.; D2.2 SWIFT REVOLT21XXX != master HYVEDEMMXXX; IBAN country LT != master bank country DE; bank 'Revolut Bank UAB' != master 'UniCredit Bank GmbH'.",
+ "kind": "FREEZE",
+ "rules": [
+  {
+   "rule_id": "D2.1",
+   "defence": "D2",
+   "name": "Account vs master",
+   "passed": false,
+   "severity": "freeze",
+   "message": "Invoice account xxxxxxxxxxxxxxxx2576 differs from verified master account xxxxxxxxxxxxxxxxxx8513. Payment frozen.",
+   "evidence": {
+    "invoice": "xxxxxxxxxxxxxxxx2576",
+    "master": "xxxxxxxxxxxxxxxxxx8513",
+    "invoice_full": "LT122838330145462576"
+   },
+   "weight": 0.0,
+   "na": false
+  },
+  {
+   "rule_id": "D2.2",
+   "defence": "D2",
+   "name": "Routing / bank / country",
+   "passed": false,
+   "severity": "freeze",
+   "message": "SWIFT REVOLT21XXX != master HYVEDEMMXXX; IBAN country LT != master bank country DE; bank 'Revolut Bank UAB' != master 'UniCredit Bank GmbH'.",
+   "evidence": {
+    "issues": [
+     "SWIFT REVOLT21XXX != master HYVEDEMMXXX",
+     "IBAN country LT != master bank country DE",
+     "bank 'Revolut Bank UAB' != master 'UniCredit Bank GmbH'"
+    ]
+   },
+   "weight": 0.0,
+   "na": false
+  },
+  {
+   "rule_id": "D2.6",
+   "defence": "D2",
+   "name": "Behaviour",
+   "passed": false,
+   "severity": "signal",
+   "message": "first payment to this account.",
+   "evidence": {
+    "z_score": -5.29,
+    "history": 11,
+    "signals": [
+     "first payment to this account"
+    ],
+    "verified_change": false
+   },
+   "weight": 0.3,
+   "na": false
+  }
+ ],
+ "ext": {
+  "document_type": "invoice",
+  "vendor_name": "Nordhafen Maschinenbau GmbH",
+  "vendor_tax_id": "DE550476837",
+  "vendor_address": "71 Hafenstrasse, Bremen",
+  "invoice_number": "NM/26-27/1541",
+  "invoice_date": "2026-12-18",
+  "due_date": "2027-02-01",
+  "payment_terms": "Net 45",
+  "po_number": "PO-30057",
+  "currency": "EUR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "NM-GR118",
+    "description": "Helical gear module 2.5, 118 T",
+    "quantity": 4.0,
+    "unit_price": 673.1,
+    "amount": 2692.4,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "NM-CPL3",
+    "description": "Flexible coupling size 3",
+    "quantity": 5.0,
+    "unit_price": 94.45,
+    "amount": 472.25,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "NM-LG40",
+    "description": "Linear guide rail 40 mm x 1 m",
+    "quantity": 2.0,
+    "unit_price": 412.85,
+    "amount": 825.7,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 3990.35,
+  "tax_rate": 19.0,
+  "tax_amount": 758.17,
+  "tax_breakdown": [],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 4748.52,
+  "amount_in_words": null,
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Nordhafen Maschinenbau GmbH",
+   "account_number": "LT122838330145462576",
+   "ifsc": null,
+   "swift": "REVOLT21XXX",
+   "bank_name": "Revolut Bank UAB"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "ext_read": {
+  "document_type": "invoice",
+  "vendor_name": "Nordhafen Maschinenbau GmbH",
+  "vendor_tax_id": "DE550476837",
+  "vendor_address": "71 Hafenstrasse, Bremen",
+  "invoice_number": "NM/26-27/1541",
+  "invoice_date": "2026-12-18",
+  "due_date": null,
+  "payment_terms": "Net 45",
+  "po_number": "PO-30057",
+  "currency": "EUR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "NM-GR118",
+    "description": "Helical gear module 2.5, 118 T",
+    "quantity": 4.0,
+    "unit_price": 673.1,
+    "amount": 2692.4,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "NM-CPL3",
+    "description": "Flexible coupling size 3",
+    "quantity": 5.0,
+    "unit_price": 94.45,
+    "amount": 472.25,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "NM-LG40",
+    "description": "Linear guide rail 40 mm x 1 m",
+    "quantity": 2.0,
+    "unit_price": 412.85,
+    "amount": 825.7,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 3990.35,
+  "tax_rate": 19.0,
+  "tax_amount": 758.17,
+  "tax_breakdown": [],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 4748.52,
+  "amount_in_words": null,
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Nordhafen Maschinenbau GmbH",
+   "account_number": "LT122838330145462576",
+   "ifsc": null,
+   "swift": "REVOLT21XXX",
+   "bank_name": "Revolut Bank UAB"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "fills": [
+  {
+   "field": "due_date",
+   "value": "2027-02-01",
+   "source": "terms",
+   "how": "invoice date + 'Net 45'"
+  }
+ ],
+ "corrections": [],
+ "missing": [],
+ "timings": {
+  "intake": 3.1,
+  "read": 117.7,
+  "extract": 30.6,
+  "verify": 28.4,
+  "match": 125.9,
+  "D0": 3.6,
+  "D1": 16.6,
+  "D2": 7.2,
+  "D3": 3.0,
+  "D4": 2.9,
+  "decide": 2.5,
+  "resolve": 83.4,
+  "total": 702.1,
+  "complete": 702.1
+ },
+ "cost_usd": 0.0007930999999999999,
+ "cached": true,
+ "readers": {
+  "ocr": {
+   "ok": true,
+   "model": "gemini:gemini-3.1-flash-lite",
+   "ms": 2161,
+   "cached": true,
+   "error": null,
+   "tried": [
+    {
+     "model": "gemini:gemini-3.1-flash-lite",
+     "ok": true,
+     "ms": 2161,
+     "cached": true,
+     "error": null
+    }
+   ],
+   "engine": "doctr"
+  },
+  "vision": {
+   "ok": true,
+   "model": "gemini:gemini-3.1-flash-lite",
+   "ms": 4121,
+   "cached": true,
+   "error": null,
+   "tried": [
+    {
+     "model": "gemini:gemini-3.1-flash-lite",
+     "ok": true,
+     "ms": 4121,
+     "cached": true,
+     "error": null
+    }
+   ],
+   "engine": null
+  }
+ },
+ "quality": {
+  "kind": "scan",
+  "rotation": 0,
+  "skew": -0.4,
+  "perspective": false,
+  "blur": 520.7,
+  "usable": true,
+  "pages": 1,
+  "ocr_engine": "doctr",
+  "ocr_conf": 0.991
+ },
+ "vendor_id": "DX1",
+ "po_id": "PO-30057",
+ "po_source": "invoice",
+ "internal_ref": null,
+ "payable": 4748.5199999999995,
+ "children": null,
+ "audit": [
+  {
+   "event": "intake",
+   "data": "{\"filename\": \"dev-031-d2-bank-country-change.jpg\", \"sha256\": \"3bf1e90566e1f4015cd58b936223083ccb732ae59ac0679211a2e4fcc903dd85\", \"sender\": \"accounts@nordhafenmaschinenbaug.de\", \"bytes\": 183925}"
+  },
+  {
+   "event": "decision",
+   "data": "{\"decision\": \"HOLD\", \"reason\": \"Payment FROZEN: D2.1 Invoice account xxxxxxxxxxxxxxxx2576 differs from verified master account xxxxxxxxxxxxxxxxxx8513. Payment frozen.; D2.2 SWIFT REVOLT21XXX != master HYVEDEMMXXX; IBAN country LT != master bank country DE; bank 'Revolut Bank UAB' != master 'UniCredit Bank GmbH'.\", \"failed\": [\"D2.1\", \"D2.2\", \"D2.6\"]}"
+  },
+  {
+   "event": "resolved",
+   "data": "{\"decision\": \"HOLD\", \"payments\": [\"PAY-00001\"], \"notifications\": [\"N-00001\", \"N-00002\", \"N-00003\"], \"tasks\": [\"T-00001\"]}"
+  }
+ ],
+ "notifications": [
+  {
+   "kind": "fraud_alert",
+   "to_role": "finance_controller",
+   "to_email": "meowyadav2+controller@gmail.com",
+   "subject": "URGENT: payment frozen, bank details mismatch - Nordhafen Maschinenbau GmbH NM/26-27/1541",
+   "status": "logged"
+  },
+  {
+   "kind": "vendor_bank_verification",
+   "to_role": "vendor",
+   "to_email": "meowyadav2+vendor.dx1@gmail.com",
+   "subject": "Please confirm your bank details - invoice NM/26-27/1541",
+   "status": "logged"
+  },
+  {
+   "kind": "po_owner_fraud_notice",
+   "to_role": "po_owner",
+   "to_email": "meowyadav2+po.arjun@gmail.com",
+   "subject": "FYI: payment on PO PO-30057 frozen",
+   "status": "logged"
+  }
+ ],
+ "tasks": [
+  {
+   "type": "callback",
+   "title": "Call Nordhafen Maschinenbau GmbH on the registered number to verify bank details",
+   "assignee_role": "finance_controller"
+  }
+ ],
+ "wall_s": 0.72
+}

@@ -1,0 +1,354 @@
+{
+ "case_id": "dev-102-5d-typo-po_typo_second_po_differs",
+ "split": "dev",
+ "gt": {
+  "case_id": "dev-102-5d-typo-po_typo_second_po_differs",
+  "split": "dev",
+  "scenario": "5d-typo-po_typo_second_po_differs",
+  "template": "utility",
+  "template_seen": true,
+  "format": "scan300",
+  "file": "dev-102-5d-typo-po_typo_second_po_differs.pdf",
+  "file_type": "pdf",
+  "currency": "INR",
+  "vendor_id": "DN06",
+  "sender_email": "accounts@meghdoothvac.com",
+  "defences": [
+   "D4"
+  ],
+  "defects": [
+   "5d"
+  ],
+  "hard_negative": true,
+  "expected": {
+   "decision": "APPROVED",
+   "doc_type": "invoice",
+   "rule_ids": [
+    "D4.6"
+   ],
+   "autofills": [],
+   "corrections": [
+    {
+     "field": "po_number",
+     "from": "PO-3803X",
+     "to": "PO-38035"
+    }
+   ],
+   "vendor_request": [],
+   "children": [],
+   "payable": null
+  },
+  "fields": {
+   "document_type": "invoice",
+   "vendor_name": "Meghdoot HVAC Private Limited",
+   "vendor_tax_id": "33MHSCD3497P1Z0",
+   "invoice_number": "INV-01750",
+   "invoice_date": "2026-12-19",
+   "due_date": null,
+   "payment_terms": "2/10 Net 30",
+   "po_number": "PO-3803X",
+   "currency": "INR",
+   "billing_period": "Nov 2026",
+   "line_items": [
+    {
+     "item_code": "MHP-AMCH",
+     "description": "HVAC preventive maintenance - monthly",
+     "quantity": 3.0,
+     "unit_price": 36562,
+     "amount": 109686.0
+    },
+    {
+     "item_code": "MHP-GASR",
+     "description": "Refrigerant top-up R32 (per kg)",
+     "quantity": 8.0,
+     "unit_price": 1212,
+     "amount": 9696.0
+    }
+   ],
+   "extra_charges": [],
+   "subtotal": 119382.0,
+   "tax_rate": 18.0,
+   "tax_amount": 21488.76,
+   "total": 140870.76,
+   "amount_in_words": null,
+   "prices_include_tax": false,
+   "bank": {
+    "account_holder": "Meghdoot HVAC Private Limited",
+    "account_number": "70819823063793",
+    "ifsc": "CNRB0509947",
+    "swift": "CNRBINBB",
+    "bank_name": "Canara Bank"
+   }
+  },
+  "truth": {
+   "subtotal": 119382.0,
+   "tax_amount": 21488.76,
+   "total": 140870.76,
+   "vendor_id": "DN06",
+   "po_id": "PO-38035",
+   "invoice_number": "INV-01750"
+  },
+  "preconditions": [],
+  "damage": {},
+  "note": "",
+  "extra": {},
+  "original": null
+ },
+ "ok": true,
+ "decision": "APPROVED",
+ "reason": "All checks passed: duplicates (D1), bank (D2), 3-way match (D3) and data quality (D4). Work completed automatically: D4.1, D4.6, D4.7. Signals noted (not blocking): D2.6 amount z-score 7.5 vs vendor history.",
+ "kind": "STRAIGHT_THROUGH",
+ "rules": [
+  {
+   "rule_id": "D2.6",
+   "defence": "D2",
+   "name": "Behaviour",
+   "passed": false,
+   "severity": "signal",
+   "message": "amount z-score 7.5 vs vendor history.",
+   "evidence": {
+    "z_score": 7.47,
+    "history": 9,
+    "signals": [
+     "amount z-score 7.5 vs vendor history"
+    ],
+    "verified_change": false
+   },
+   "weight": 0.15,
+   "na": false
+  }
+ ],
+ "ext": {
+  "document_type": "invoice",
+  "vendor_name": "Meghdoot HVAC Private Limited",
+  "vendor_tax_id": "33MHSCD3497P1Z0",
+  "vendor_address": "7, Taratala Industrial Area, Coimbatore 479798, Tamil Nadu",
+  "invoice_number": "INV-01750",
+  "invoice_date": "2026-12-19",
+  "due_date": "2027-01-18",
+  "payment_terms": "2/10 Net 30",
+  "po_number": "PO-3803X",
+  "currency": "INR",
+  "billing_period": "Nov 2026",
+  "line_items": [
+   {
+    "item_code": "MHP-AMCH",
+    "description": "HVAC preventive maintenance monthly",
+    "quantity": 3.0,
+    "unit_price": 36562.0,
+    "amount": 109686.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "MHP-GASR",
+    "description": "Refrigerant top-up R32 (per kg)",
+    "quantity": 8.0,
+    "unit_price": 1212.0,
+    "amount": 9696.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 119382.0,
+  "tax_rate": 18.0,
+  "tax_amount": 21488.76,
+  "tax_breakdown": [
+   {
+    "rate": 18.0,
+    "taxable": 119382.0,
+    "tax": 21488.76
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 140870.76,
+  "amount_in_words": null,
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Meghdoot HVAC Private Limited",
+   "account_number": "70819823063793",
+   "ifsc": "CNRB0509947",
+   "swift": "CNRBINBB",
+   "bank_name": "Canaral Bank"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "ext_read": {
+  "document_type": "invoice",
+  "vendor_name": "Meghdoot HVAC Private Limited",
+  "vendor_tax_id": "33MHSCD3497P1Z0",
+  "vendor_address": "7, Taratala Industrial Area, Coimbatore 479798, Tamil Nadu",
+  "invoice_number": "INV-01750",
+  "invoice_date": "2026-12-19",
+  "due_date": null,
+  "payment_terms": "2/10 Net 30",
+  "po_number": "PO-3803X",
+  "currency": "INR",
+  "billing_period": "Nov 2026",
+  "line_items": [
+   {
+    "item_code": "MHP-AMCH",
+    "description": "HVAC preventive maintenance monthly",
+    "quantity": 3.0,
+    "unit_price": 36562.0,
+    "amount": 109686.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "MHP-GASR",
+    "description": "Refrigerant top-up R32 (per kg)",
+    "quantity": 8.0,
+    "unit_price": 1212.0,
+    "amount": 9696.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 119382.0,
+  "tax_rate": 18.0,
+  "tax_amount": 21488.76,
+  "tax_breakdown": [
+   {
+    "rate": 18.0,
+    "taxable": 119382.0,
+    "tax": 21488.76
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 140870.76,
+  "amount_in_words": null,
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Meghdoot HVAC Private Limited",
+   "account_number": "70819823063793",
+   "ifsc": "CNRB0509947",
+   "swift": "CNRBINBB",
+   "bank_name": "Canaral Bank"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "fills": [
+  {
+   "field": "due_date",
+   "value": "2027-01-18",
+   "source": "terms",
+   "how": "invoice date + '2/10 Net 30'"
+  }
+ ],
+ "corrections": [
+  {
+   "field": "po_number",
+   "from": "PO-3803X",
+   "to": "PO-38035",
+   "why": "typo; unique candidate, lines match"
+  }
+ ],
+ "missing": [],
+ "timings": {
+  "intake": 3.9,
+  "read": 285.8,
+  "extract": 12.3,
+  "verify": 31.3,
+  "match": 91.3,
+  "D0": 9.1,
+  "D1": 142.4,
+  "D2": 10.3,
+  "D3": 5.1,
+  "D4": 3.7,
+  "decide": 7.2,
+  "resolve": 219.5,
+  "total": 1264.7,
+  "complete": 1264.7
+ },
+ "cost_usd": 0.0008496,
+ "cached": true,
+ "readers": {
+  "ocr": {
+   "ok": true,
+   "model": "gemini:gemini-3.5-flash-lite",
+   "ms": 5286,
+   "cached": true,
+   "error": null,
+   "tried": [
+    {
+     "model": "gemini:gemini-3.5-flash-lite",
+     "ok": true,
+     "ms": 5286,
+     "cached": true,
+     "error": null
+    }
+   ],
+   "engine": "doctr"
+  },
+  "vision": {
+   "ok": true,
+   "model": "gemini:gemini-3.5-flash-lite",
+   "ms": 4518,
+   "cached": true,
+   "error": null,
+   "tried": [
+    {
+     "model": "gemini:gemini-3.5-flash-lite",
+     "ok": true,
+     "ms": 4518,
+     "cached": true,
+     "error": null
+    }
+   ],
+   "engine": null
+  }
+ },
+ "quality": {
+  "kind": "scan",
+  "rotation": 0,
+  "skew": 0.4,
+  "perspective": false,
+  "blur": 976.3,
+  "usable": true,
+  "pages": 1,
+  "ocr_engine": "doctr",
+  "ocr_conf": 0.994
+ },
+ "vendor_id": "DN06",
+ "po_id": "PO-38035",
+ "po_source": "corrected",
+ "internal_ref": null,
+ "payable": 140870.76,
+ "children": null,
+ "audit": [
+  {
+   "event": "intake",
+   "data": "{\"filename\": \"dev-102-5d-typo-po_typo_second_po_differs.pdf\", \"sha256\": \"7d37e97056fcc8c5056c0ba0d5bcbd57b3deaeb6145a90f6c00cc56c392cf6b2\", \"sender\": \"accounts@meghdoothvac.com\", \"bytes\": 604267}"
+  },
+  {
+   "event": "decision",
+   "data": "{\"decision\": \"APPROVED\", \"reason\": \"All checks passed: duplicates (D1), bank (D2), 3-way match (D3) and data quality (D4). Work completed automatically: D4.1, D4.6, D4.7. Signals noted (not blocking): D2.6 amount z-score 7.5 vs vendor history.\", \"failed\": [\"D2.6\"]}"
+  },
+  {
+   "event": "resolved",
+   "data": "{\"decision\": \"APPROVED\", \"payments\": [\"PAY-00001\"], \"notifications\": [], \"tasks\": []}"
+  }
+ ],
+ "notifications": [],
+ "tasks": [],
+ "wall_s": 1.28
+}

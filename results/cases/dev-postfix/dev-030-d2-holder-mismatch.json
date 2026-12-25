@@ -1,0 +1,358 @@
+{
+ "case_id": "dev-030-d2-holder-mismatch",
+ "split": "dev",
+ "gt": {
+  "case_id": "dev-030-d2-holder-mismatch",
+  "split": "dev",
+  "scenario": "d2-holder-mismatch",
+  "template": "handwritten",
+  "template_seen": true,
+  "format": "born_digital",
+  "file": "dev-030-d2-holder-mismatch.pdf",
+  "file_type": "pdf",
+  "currency": "INR",
+  "vendor_id": "D05",
+  "sender_email": "accounts@krishnapackagingltd.co.in",
+  "defences": [
+   "D2"
+  ],
+  "defects": [],
+  "hard_negative": false,
+  "expected": {
+   "decision": "HOLD",
+   "doc_type": "invoice",
+   "rule_ids": [
+    "D2.3"
+   ],
+   "autofills": [],
+   "corrections": [],
+   "vendor_request": [],
+   "children": [],
+   "payable": null
+  },
+  "fields": {
+   "document_type": "invoice",
+   "vendor_name": "Krishna Packaging Ltd",
+   "vendor_tax_id": "19KHVCH4109F1ZN",
+   "invoice_number": "KPL-1546",
+   "invoice_date": "2026-12-18",
+   "due_date": null,
+   "payment_terms": "Net 30",
+   "po_number": "PO-30056",
+   "currency": "INR",
+   "billing_period": null,
+   "line_items": [
+    {
+     "item_code": "KPL-CB5P",
+     "description": "Corrugated box 5-ply 18x12x12 in",
+     "quantity": 250.0,
+     "unit_price": 42.94,
+     "amount": 10735.0
+    },
+    {
+     "item_code": "KPL-ST16",
+     "description": "PP strapping roll 16 mm",
+     "quantity": 40.0,
+     "unit_price": 702,
+     "amount": 28080.0
+    },
+    {
+     "item_code": "KPL-SW50",
+     "description": "Stretch wrap film 500 mm roll",
+     "quantity": 20.0,
+     "unit_price": 837,
+     "amount": 16740.0
+    }
+   ],
+   "extra_charges": [],
+   "subtotal": 55555.0,
+   "tax_rate": 5.0,
+   "tax_amount": 2777.75,
+   "total": 58332.75,
+   "amount_in_words": "Rupees Fifty-Eight Thousand Three Hundred Thirty-Two and Seventy-Five Paise Only",
+   "prices_include_tax": false,
+   "bank": {
+    "account_holder": "R K Enterprises",
+    "account_number": "68011516893199",
+    "ifsc": "SBIN0732851",
+    "swift": "SBININBB",
+    "bank_name": "State Bank of India"
+   }
+  },
+  "truth": {
+   "subtotal": 55555.0,
+   "tax_amount": 2777.75,
+   "total": 58332.75,
+   "vendor_id": "D05",
+   "po_id": "PO-30056",
+   "invoice_number": "KPL-1546"
+  },
+  "preconditions": [],
+  "damage": {},
+  "note": "",
+  "extra": {},
+  "original": null
+ },
+ "ok": true,
+ "decision": "HOLD",
+ "reason": "Needs human review: D2.3 Holder 'R K Enterprises' does not match legal name 'Krishna Packaging Ltd' (similarity 31).",
+ "kind": "HUMAN_REVIEW",
+ "rules": [
+  {
+   "rule_id": "D2.3",
+   "defence": "D2",
+   "name": "Account holder",
+   "passed": false,
+   "severity": "hold",
+   "message": "Holder 'R K Enterprises' does not match legal name 'Krishna Packaging Ltd' (similarity 31).",
+   "evidence": {
+    "holder": "R K Enterprises",
+    "legal": "Krishna Packaging Ltd",
+    "score": 31.25
+   },
+   "weight": 0.4,
+   "na": false
+  },
+  {
+   "rule_id": "D2.6",
+   "defence": "D2",
+   "name": "Behaviour",
+   "passed": false,
+   "severity": "signal",
+   "message": "amount z-score 28.5 vs vendor history.",
+   "evidence": {
+    "z_score": 28.53,
+    "history": 9,
+    "signals": [
+     "amount z-score 28.5 vs vendor history"
+    ],
+    "verified_change": false
+   },
+   "weight": 0.15,
+   "na": false
+  }
+ ],
+ "ext": {
+  "document_type": "invoice",
+  "vendor_name": "KP Krishna Packaging Ltd",
+  "vendor_tax_id": "19KHVCH4109F1ZN",
+  "vendor_address": "190, Pithampur Sector 3, Kolkata 690839, West Bengal",
+  "invoice_number": "KPL-1546",
+  "invoice_date": "2026-12-18",
+  "due_date": "2027-01-17",
+  "payment_terms": "Net 30",
+  "po_number": "PO-30056",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "KPL-CB5P",
+    "description": "Corrugated box 5-ply 18x12x12 in",
+    "quantity": 250.0,
+    "unit_price": 42.94,
+    "amount": 10735.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "KPL-ST16",
+    "description": "PP strapping roll 16 mm",
+    "quantity": 40.0,
+    "unit_price": 702.0,
+    "amount": 28080.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "KPL-SW50",
+    "description": "Stretch wrap film 500 mm roll",
+    "quantity": 20.0,
+    "unit_price": 837.0,
+    "amount": 16740.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 55555.0,
+  "tax_rate": null,
+  "tax_amount": 2777.75,
+  "tax_breakdown": [
+   {
+    "rate": 5.0,
+    "taxable": 55555.0,
+    "tax": 2777.75
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 58332.75,
+  "amount_in_words": "Rupees Fifty-Eight Thousand Three Hundred Thirty-Two and Seventy-Five Paise Only",
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "R K Enterprises",
+   "account_number": "68011516893199",
+   "ifsc": "SBIN0732851",
+   "swift": "SBININBB",
+   "bank_name": "State Bank of India"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "ext_read": {
+  "document_type": "invoice",
+  "vendor_name": "KP Krishna Packaging Ltd",
+  "vendor_tax_id": "19KHVCH4109F1ZN",
+  "vendor_address": "190, Pithampur Sector 3, Kolkata 690839, West Bengal",
+  "invoice_number": "KPL-1546",
+  "invoice_date": "2026-12-18",
+  "due_date": null,
+  "payment_terms": "Net 30",
+  "po_number": "PO-30056",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "KPL-CB5P",
+    "description": "Corrugated box 5-ply 18x12x12 in",
+    "quantity": 250.0,
+    "unit_price": 42.94,
+    "amount": 10735.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "KPL-ST16",
+    "description": "PP strapping roll 16 mm",
+    "quantity": 40.0,
+    "unit_price": 702.0,
+    "amount": 28080.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "KPL-SW50",
+    "description": "Stretch wrap film 500 mm roll",
+    "quantity": 20.0,
+    "unit_price": 837.0,
+    "amount": 16740.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 55555.0,
+  "tax_rate": null,
+  "tax_amount": 2777.75,
+  "tax_breakdown": [
+   {
+    "rate": 5.0,
+    "taxable": 55555.0,
+    "tax": 2777.75
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 58332.75,
+  "amount_in_words": "Rupees Fifty-Eight Thousand Three Hundred Thirty-Two and Seventy-Five Paise Only",
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "R K Enterprises",
+   "account_number": "68011516893199",
+   "ifsc": "SBIN0732851",
+   "swift": "SBININBB",
+   "bank_name": "State Bank of India"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "fills": [
+  {
+   "field": "due_date",
+   "value": "2027-01-17",
+   "source": "terms",
+   "how": "invoice date + 'Net 30'"
+  }
+ ],
+ "corrections": [],
+ "missing": [],
+ "timings": {
+  "intake": 4.3,
+  "read": 37.5,
+  "extract": 4.0,
+  "verify": 32.8,
+  "match": 24.2,
+  "D0": 5.3,
+  "D1": 23.6,
+  "D2": 19.0,
+  "D3": 5.2,
+  "D4": 6.0,
+  "decide": 30.5,
+  "resolve": 64.5,
+  "total": 498.8,
+  "complete": 498.8
+ },
+ "cost_usd": 0.00040720000000000003,
+ "cached": true,
+ "readers": {
+  "text": {
+   "ok": true,
+   "model": "gemini:gemini-3.1-flash-lite",
+   "ms": 4007,
+   "cached": true,
+   "error": null,
+   "tried": [
+    {
+     "model": "gemini:gemini-3.1-flash-lite",
+     "ok": true,
+     "ms": 4007,
+     "cached": true,
+     "error": null
+    }
+   ],
+   "engine": null
+  }
+ },
+ "quality": {
+  "kind": "text"
+ },
+ "vendor_id": "D05",
+ "po_id": "PO-30056",
+ "po_source": "invoice",
+ "internal_ref": null,
+ "payable": 58332.75,
+ "children": null,
+ "audit": [
+  {
+   "event": "intake",
+   "data": "{\"filename\": \"dev-030-d2-holder-mismatch.pdf\", \"sha256\": \"a711a01f50dbd46c3fc4debfeca809e0ae6d67bd172c2070cc18f185a47e8cd2\", \"sender\": \"accounts@krishnapackagingltd.co.in\", \"bytes\": 3179}"
+  },
+  {
+   "event": "decision",
+   "data": "{\"decision\": \"HOLD\", \"reason\": \"Needs human review: D2.3 Holder 'R K Enterprises' does not match legal name 'Krishna Packaging Ltd' (similarity 31).\", \"failed\": [\"D2.3\", \"D2.6\"]}"
+  },
+  {
+   "event": "resolved",
+   "data": "{\"decision\": \"HOLD\", \"payments\": [], \"notifications\": [], \"tasks\": [\"T-00001\"]}"
+  }
+ ],
+ "notifications": [],
+ "tasks": [
+  {
+   "type": "scan_review",
+   "title": "Review KPL-1546: Needs human review: D2.3 Holder R K Enterprises does not match legal name Krishna Packaging Ltd (similarity 31).",
+   "assignee_role": "ap"
+  }
+ ],
+ "wall_s": 0.52
+}

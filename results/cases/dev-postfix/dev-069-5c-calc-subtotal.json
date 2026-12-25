@@ -1,0 +1,357 @@
+{
+ "case_id": "dev-069-5c-calc-subtotal",
+ "split": "dev",
+ "gt": {
+  "case_id": "dev-069-5c-calc-subtotal",
+  "split": "dev",
+  "scenario": "5c-calc-subtotal",
+  "template": "gst_tax",
+  "template_seen": true,
+  "format": "born_digital",
+  "file": "dev-069-5c-calc-subtotal.pdf",
+  "file_type": "pdf",
+  "currency": "INR",
+  "vendor_id": "D03",
+  "sender_email": "accounts@vaigaisafetytraders.in",
+  "defences": [
+   "D3"
+  ],
+  "defects": [
+   "5c"
+  ],
+  "hard_negative": false,
+  "expected": {
+   "decision": "HOLD",
+   "doc_type": "invoice",
+   "rule_ids": [
+    "D3.7"
+   ],
+   "autofills": [],
+   "corrections": [],
+   "vendor_request": [
+    "corrected_invoice"
+   ],
+   "children": [],
+   "payable": null
+  },
+  "fields": {
+   "document_type": "invoice",
+   "vendor_name": "Vaigai Safety Traders",
+   "vendor_tax_id": "36VKLCA7718D1ZH",
+   "invoice_number": "VST/26-27/1356",
+   "invoice_date": "2026-12-18",
+   "due_date": null,
+   "payment_terms": "Net 30",
+   "po_number": "PO-30131",
+   "currency": "INR",
+   "billing_period": null,
+   "line_items": [
+    {
+     "item_code": "VST-GOGL",
+     "description": "Safety goggles anti-fog",
+     "quantity": 60.0,
+     "unit_price": 236,
+     "amount": 14160.0
+    },
+    {
+     "item_code": "VST-VSTR",
+     "description": "Reflective vest class 2",
+     "quantity": 60.0,
+     "unit_price": 233,
+     "amount": 13980.0
+    }
+   ],
+   "extra_charges": [],
+   "subtotal": 29140.0,
+   "tax_rate": 18.0,
+   "tax_amount": 5065.2,
+   "total": 34205.2,
+   "amount_in_words": "Rupees Thirty-Four Thousand Two Hundred Five and Twenty Paise Only",
+   "prices_include_tax": false,
+   "bank": {
+    "account_holder": "Vaigai Safety Traders",
+    "account_number": "68616741487134",
+    "ifsc": "YESB0286309",
+    "swift": "YESBINBB",
+    "bank_name": "Yes Bank"
+   }
+  },
+  "truth": {
+   "subtotal": 28140.0,
+   "tax_amount": 5065.2,
+   "total": 33205.2,
+   "vendor_id": "D03",
+   "po_id": "PO-30131",
+   "invoice_number": "VST/26-27/1356"
+  },
+  "preconditions": [],
+  "damage": {},
+  "note": "",
+  "extra": {
+   "arithmetic_error": "genuine"
+  },
+  "original": null
+ },
+ "ok": true,
+ "decision": "HOLD",
+ "reason": "Needs human review: D3.7 Vendor arithmetic error (confirmed on re-read): sum(lines) + charges - discount = subtotal: printed 29,140.00, should be 28,140.00; tax row 1: base x 18% = tax: printed 5,065.20, should be 5,245.20. Corrected invoice requested.; D3.8 Computed amount to pay 33,205.20 differs from the invoice total 34,205.20 by -1,000.00; an approval must pay what the invoice states.",
+ "kind": "HUMAN_REVIEW",
+ "rules": [
+  {
+   "rule_id": "D3.7",
+   "defence": "D3",
+   "name": "Arithmetic + currency",
+   "passed": false,
+   "severity": "hold",
+   "message": "Vendor arithmetic error (confirmed on re-read): sum(lines) + charges - discount = subtotal: printed 29,140.00, should be 28,140.00; tax row 1: base x 18% = tax: printed 5,065.20, should be 5,245.20. Corrected invoice requested.",
+   "evidence": {
+    "checks": [
+     {
+      "check": "sum(lines) + charges - discount = subtotal",
+      "ok": false,
+      "expected": 28140.0,
+      "got": 29140.0,
+      "fields": [
+       "subtotal",
+       "line_items"
+      ]
+     },
+     {
+      "check": "tax row 1: base x 18% = tax",
+      "ok": false,
+      "expected": 5245.2,
+      "got": 5065.2,
+      "fields": [
+       "tax_breakdown",
+       "tax_amount"
+      ]
+     }
+    ]
+   },
+   "weight": 0.0,
+   "na": false
+  },
+  {
+   "rule_id": "D3.8",
+   "defence": "D3",
+   "name": "Pay = invoice total",
+   "passed": false,
+   "severity": "hold",
+   "message": "Computed amount to pay 33,205.20 differs from the invoice total 34,205.20 by -1,000.00; an approval must pay what the invoice states.",
+   "evidence": {
+    "payable": 33205.2,
+    "total": 34205.2,
+    "gap": -1000.0
+   },
+   "weight": 0.0,
+   "na": false
+  }
+ ],
+ "ext": {
+  "document_type": "invoice",
+  "vendor_name": "Vaigai Safety Traders",
+  "vendor_tax_id": "36VKLCA7718D1ZH",
+  "vendor_address": "35, Peenya Industrial Area, Warangal 215955, Telangana",
+  "invoice_number": "VST/26-27/1356",
+  "invoice_date": "2026-12-18",
+  "due_date": "2027-01-17",
+  "payment_terms": "Net 30",
+  "po_number": "PO-30131",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "VST-GOGL",
+    "description": "Safety goggles anti-fog",
+    "quantity": 60.0,
+    "unit_price": 236.0,
+    "amount": 14160.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "VST-VSTR",
+    "description": "Reflective vest class 2",
+    "quantity": 60.0,
+    "unit_price": 233.0,
+    "amount": 13980.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 29140.0,
+  "tax_rate": null,
+  "tax_amount": 5065.2,
+  "tax_breakdown": [
+   {
+    "rate": 18.0,
+    "taxable": null,
+    "tax": 5065.2
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 34205.2,
+  "amount_in_words": "Rupees Thirty-Four Thousand Two Hundred Five and Twenty Paise Only",
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Vaigai Safety Traders",
+   "account_number": "68616741487134",
+   "ifsc": "YESB0286309",
+   "swift": "YESBINBB",
+   "bank_name": "Yes Bank"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "ext_read": {
+  "document_type": "invoice",
+  "vendor_name": "Vaigai Safety Traders",
+  "vendor_tax_id": "36VKLCA7718D1ZH",
+  "vendor_address": "35, Peenya Industrial Area, Warangal 215955, Telangana",
+  "invoice_number": "VST/26-27/1356",
+  "invoice_date": "2026-12-18",
+  "due_date": null,
+  "payment_terms": "Net 30",
+  "po_number": "PO-30131",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "VST-GOGL",
+    "description": "Safety goggles anti-fog",
+    "quantity": 60.0,
+    "unit_price": 236.0,
+    "amount": 14160.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "VST-VSTR",
+    "description": "Reflective vest class 2",
+    "quantity": 60.0,
+    "unit_price": 233.0,
+    "amount": 13980.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 29140.0,
+  "tax_rate": null,
+  "tax_amount": 5065.2,
+  "tax_breakdown": [
+   {
+    "rate": 18.0,
+    "taxable": null,
+    "tax": 5065.2
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 34205.2,
+  "amount_in_words": "Rupees Thirty-Four Thousand Two Hundred Five and Twenty Paise Only",
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Vaigai Safety Traders",
+   "account_number": "68616741487134",
+   "ifsc": "YESB0286309",
+   "swift": "YESBINBB",
+   "bank_name": "Yes Bank"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "fills": [
+  {
+   "field": "due_date",
+   "value": "2027-01-17",
+   "source": "terms",
+   "how": "invoice date + 'Net 30'"
+  }
+ ],
+ "corrections": [],
+ "missing": [],
+ "timings": {
+  "intake": 6.3,
+  "read": 45.3,
+  "extract": 5.8,
+  "verify": 40.8,
+  "match": 37.1,
+  "D0": 5.8,
+  "D1": 74.1,
+  "D2": 8.9,
+  "D3": 4.1,
+  "D4": 4.5,
+  "decide": 3.1,
+  "resolve": 29.6,
+  "total": 715.1,
+  "complete": 715.1
+ },
+ "cost_usd": 0.0007719,
+ "cached": true,
+ "readers": {
+  "text": {
+   "ok": true,
+   "model": "gemini:gemini-3.5-flash-lite",
+   "ms": 2874,
+   "cached": true,
+   "error": null,
+   "tried": [
+    {
+     "model": "gemini:gemini-3.5-flash-lite",
+     "ok": true,
+     "ms": 2874,
+     "cached": true,
+     "error": null
+    }
+   ],
+   "engine": null
+  }
+ },
+ "quality": {
+  "kind": "text"
+ },
+ "vendor_id": "D03",
+ "po_id": "PO-30131",
+ "po_source": "invoice",
+ "internal_ref": null,
+ "payable": 33205.2,
+ "children": null,
+ "audit": [
+  {
+   "event": "intake",
+   "data": "{\"filename\": \"dev-069-5c-calc-subtotal.pdf\", \"sha256\": \"17c6c2722bf9e26805c369e156d2bc3c992c57ef276c15a1f48fb7596cf9854c\", \"sender\": \"accounts@vaigaisafetytraders.in\", \"bytes\": 3142}"
+  },
+  {
+   "event": "decision",
+   "data": "{\"decision\": \"HOLD\", \"reason\": \"Needs human review: D3.7 Vendor arithmetic error (confirmed on re-read): sum(lines) + charges - discount = subtotal: printed 29,140.00, should be 28,140.00; tax row 1: base x 18% = tax: printed 5,065.20, should be 5,245.20. Corrected invoice requested.; D3.8 Computed amount to pay 33,205.20 differs from the invoice total 34,205.20 by -1,000.00; an approval must pay what the invoice states.\", \"failed\": [\"D3.7\", \"D3.8\"]}"
+  },
+  {
+   "event": "resolved",
+   "data": "{\"decision\": \"HOLD\", \"payments\": [], \"notifications\": [], \"tasks\": [\"T-00001\"]}"
+  }
+ ],
+ "notifications": [],
+ "tasks": [
+  {
+   "type": "scan_review",
+   "title": "Review VST/26-27/1356: Needs human review: D3.7 Vendor arithmetic error (confirmed on re-read): sum(lines) + charges - discount = subtotal: printed 29,140.00, should be 28,140.00, tax",
+   "assignee_role": "ap"
+  }
+ ],
+ "wall_s": 0.77
+}

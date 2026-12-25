@@ -1,0 +1,350 @@
+{
+ "case_id": "dev-109-5e-valid-gstin-lookalike-check",
+ "split": "dev",
+ "gt": {
+  "case_id": "dev-109-5e-valid-gstin-lookalike-check",
+  "split": "dev",
+  "scenario": "5e-valid-gstin-lookalike-check",
+  "template": "corporate",
+  "template_seen": true,
+  "format": "scan300",
+  "file": "dev-109-5e-valid-gstin-lookalike-check.pdf",
+  "file_type": "pdf",
+  "currency": "INR",
+  "vendor_id": "DM05",
+  "sender_email": "accounts@garudapackagingenterpr.com",
+  "defences": [
+   "D2"
+  ],
+  "defects": [
+   "5e"
+  ],
+  "hard_negative": true,
+  "expected": {
+   "decision": "APPROVED",
+   "doc_type": "invoice",
+   "rule_ids": [],
+   "autofills": [],
+   "corrections": [],
+   "vendor_request": [],
+   "children": [],
+   "payable": null
+  },
+  "fields": {
+   "document_type": "invoice",
+   "vendor_name": "Garuda Packaging Enterprises",
+   "vendor_tax_id": "21GQYCM4217M1ZZ",
+   "invoice_number": "1166",
+   "invoice_date": "2026-12-17",
+   "due_date": null,
+   "payment_terms": "Net 15",
+   "po_number": "PO-39008",
+   "currency": "INR",
+   "billing_period": null,
+   "line_items": [
+    {
+     "item_code": "GPE-TP48",
+     "description": "BOPP tape 48 mm x 65 m",
+     "quantity": 250.0,
+     "unit_price": 66.46,
+     "amount": 16615.0
+    },
+    {
+     "item_code": "GPE-CB5P",
+     "description": "Corrugated box 5-ply 18x12x12 in",
+     "quantity": 250.0,
+     "unit_price": 45.19,
+     "amount": 11297.5
+    },
+    {
+     "item_code": "GPE-BW01",
+     "description": "Bubble wrap roll 1 m x 100 m",
+     "quantity": 12.0,
+     "unit_price": 1663,
+     "amount": 19956.0
+    }
+   ],
+   "extra_charges": [],
+   "subtotal": 47868.5,
+   "tax_rate": 18.0,
+   "tax_amount": 8616.33,
+   "total": 56484.83,
+   "amount_in_words": "Rupees Fifty-Six Thousand Four Hundred Eighty-Four and Eighty-Three Paise Only",
+   "prices_include_tax": false,
+   "bank": {
+    "account_holder": "Garuda Packaging Enterprises",
+    "account_number": "62570451819291",
+    "ifsc": "ICIC0260475",
+    "swift": "ICICINBB",
+    "bank_name": "ICICI Bank"
+   }
+  },
+  "truth": {
+   "subtotal": 47868.5,
+   "tax_amount": 8616.33,
+   "total": 56484.83,
+   "vendor_id": "DM05",
+   "po_id": "PO-39008",
+   "invoice_number": "1166"
+  },
+  "preconditions": [],
+  "damage": {},
+  "note": "",
+  "extra": {},
+  "original": null
+ },
+ "ok": true,
+ "decision": "APPROVED",
+ "reason": "All checks passed: duplicates (D1), bank (D2), 3-way match (D3) and data quality (D4). Work completed automatically: D4.1, D4.6. Signals noted (not blocking): D2.6 amount z-score 24.9 vs vendor history.",
+ "kind": "STRAIGHT_THROUGH",
+ "rules": [
+  {
+   "rule_id": "D2.6",
+   "defence": "D2",
+   "name": "Behaviour",
+   "passed": false,
+   "severity": "signal",
+   "message": "amount z-score 24.9 vs vendor history.",
+   "evidence": {
+    "z_score": 24.91,
+    "history": 10,
+    "signals": [
+     "amount z-score 24.9 vs vendor history"
+    ],
+    "verified_change": false
+   },
+   "weight": 0.15,
+   "na": false
+  }
+ ],
+ "ext": {
+  "document_type": "invoice",
+  "vendor_name": "Garuda Packaging Enterprises",
+  "vendor_tax_id": "21GQYCM4217M1ZZ",
+  "vendor_address": "158, Mancheswar Industrial Estate, Bhubaneswar 321403, Odisha",
+  "invoice_number": "1166",
+  "invoice_date": "2026-12-17",
+  "due_date": "2027-01-01",
+  "payment_terms": "Net 15",
+  "po_number": "PO-39008",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "GPE-TP48",
+    "description": "BOPP tape 48 mm x 65 m",
+    "quantity": 250.0,
+    "unit_price": 66.46,
+    "amount": 16615.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "GPE-CB5P",
+    "description": "Corrugated box 5-ply 18x12x12 in",
+    "quantity": 250.0,
+    "unit_price": 45.19,
+    "amount": 11297.5,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "GPE-BW01",
+    "description": "Bubble wrap roll 1 m x 100 m",
+    "quantity": 12.0,
+    "unit_price": 1663.0,
+    "amount": 19956.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 47868.5,
+  "tax_rate": 18.0,
+  "tax_amount": 8616.33,
+  "tax_breakdown": [],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 56484.83,
+  "amount_in_words": "Rupees Fifty-Six Thousand Four Hundred Eighty-Four and Eighty-Three Paise Only",
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Garuda Packaging Enterprises",
+   "account_number": "62570451819291",
+   "ifsc": "ICIC0260475",
+   "swift": "ICICINBB",
+   "bank_name": "ICICI Bank"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "ext_read": {
+  "document_type": "invoice",
+  "vendor_name": "Garuda Packaging Enterprises",
+  "vendor_tax_id": "21GQYCM4217M1ZZ",
+  "vendor_address": "158, Mancheswar Industrial Estate, Bhubaneswar 321403, Odisha",
+  "invoice_number": "1166",
+  "invoice_date": "2026-12-17",
+  "due_date": null,
+  "payment_terms": "Net 15",
+  "po_number": "PO-39008",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "GPE-TP48",
+    "description": "BOPP tape 48 mm x 65 m",
+    "quantity": 250.0,
+    "unit_price": 66.46,
+    "amount": 16615.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "GPE-CB5P",
+    "description": "Corrugated box 5-ply 18x12x12 in",
+    "quantity": 250.0,
+    "unit_price": 45.19,
+    "amount": 11297.5,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "GPE-BW01",
+    "description": "Bubble wrap roll 1 m x 100 m",
+    "quantity": 12.0,
+    "unit_price": 1663.0,
+    "amount": 19956.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 47868.5,
+  "tax_rate": 18.0,
+  "tax_amount": 8616.33,
+  "tax_breakdown": [],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 56484.83,
+  "amount_in_words": "Rupees Fifty-Six Thousand Four Hundred Eighty-Four and Eighty-Three Paise Only",
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Garuda Packaging Enterprises",
+   "account_number": "62570451819291",
+   "ifsc": "ICIC0260475",
+   "swift": "ICICINBB",
+   "bank_name": "ICICI Bank"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "fills": [
+  {
+   "field": "due_date",
+   "value": "2027-01-01",
+   "source": "terms",
+   "how": "invoice date + 'Net 15'"
+  }
+ ],
+ "corrections": [],
+ "missing": [],
+ "timings": {
+  "intake": 3.7,
+  "read": 164.2,
+  "extract": 7.8,
+  "verify": 31.9,
+  "match": 28.2,
+  "D0": 5.7,
+  "D1": 21.1,
+  "D2": 10.5,
+  "D3": 3.2,
+  "D4": 4.0,
+  "decide": 7.3,
+  "resolve": 33.3,
+  "total": 673.6,
+  "complete": 673.6
+ },
+ "cost_usd": 0.0008576,
+ "cached": true,
+ "readers": {
+  "ocr": {
+   "ok": true,
+   "model": "gemini:gemini-3.1-flash-lite",
+   "ms": 2451,
+   "cached": true,
+   "error": null,
+   "tried": [
+    {
+     "model": "gemini:gemini-3.1-flash-lite",
+     "ok": true,
+     "ms": 2451,
+     "cached": true,
+     "error": null
+    }
+   ],
+   "engine": "doctr"
+  },
+  "vision": {
+   "ok": true,
+   "model": "gemini:gemini-3.1-flash-lite",
+   "ms": 3279,
+   "cached": true,
+   "error": null,
+   "tried": [
+    {
+     "model": "gemini:gemini-3.1-flash-lite",
+     "ok": true,
+     "ms": 3279,
+     "cached": true,
+     "error": null
+    }
+   ],
+   "engine": null
+  }
+ },
+ "quality": {
+  "kind": "scan",
+  "rotation": 0,
+  "skew": -0.4,
+  "perspective": false,
+  "blur": 1161.9,
+  "usable": true,
+  "pages": 1,
+  "ocr_engine": "doctr",
+  "ocr_conf": 0.99
+ },
+ "vendor_id": "DM05",
+ "po_id": "PO-39008",
+ "po_source": "invoice",
+ "internal_ref": null,
+ "payable": 56484.83,
+ "children": null,
+ "audit": [
+  {
+   "event": "intake",
+   "data": "{\"filename\": \"dev-109-5e-valid-gstin-lookalike-check.pdf\", \"sha256\": \"89a7bb1398f861223a96c0199837a40d656c20983a3d0a0d5b935245a5b3f1ad\", \"sender\": \"accounts@garudapackagingenterpr.com\", \"bytes\": 463395}"
+  },
+  {
+   "event": "decision",
+   "data": "{\"decision\": \"APPROVED\", \"reason\": \"All checks passed: duplicates (D1), bank (D2), 3-way match (D3) and data quality (D4). Work completed automatically: D4.1, D4.6. Signals noted (not blocking): D2.6 amount z-score 24.9 vs vendor history.\", \"failed\": [\"D2.6\"]}"
+  },
+  {
+   "event": "resolved",
+   "data": "{\"decision\": \"APPROVED\", \"payments\": [\"PAY-00001\"], \"notifications\": [], \"tasks\": []}"
+  }
+ ],
+ "notifications": [],
+ "tasks": [],
+ "wall_s": 0.68
+}

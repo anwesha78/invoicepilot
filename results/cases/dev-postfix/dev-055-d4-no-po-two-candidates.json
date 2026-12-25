@@ -1,0 +1,488 @@
+{
+ "case_id": "dev-055-d4-no-po-two-candidates",
+ "split": "dev",
+ "gt": {
+  "case_id": "dev-055-d4-no-po-two-candidates",
+  "split": "dev",
+  "scenario": "d4-no-po-two-candidates",
+  "template": "us_sales_tax",
+  "template_seen": true,
+  "format": "scan150",
+  "file": "dev-055-d4-no-po-two-candidates.jpg",
+  "file_type": "jpg",
+  "currency": "USD",
+  "vendor_id": "DX3",
+  "sender_email": "accounts@harborpointanalyticsin.com",
+  "defences": [
+   "D4"
+  ],
+  "defects": [],
+  "hard_negative": false,
+  "expected": {
+   "decision": "HOLD",
+   "doc_type": "invoice",
+   "rule_ids": [
+    "D4.7"
+   ],
+   "autofills": [],
+   "corrections": [],
+   "vendor_request": [],
+   "children": [],
+   "payable": null
+  },
+  "fields": {
+   "document_type": "invoice",
+   "vendor_name": "Harbor Point Analytics Inc.",
+   "vendor_tax_id": "55-7062000",
+   "invoice_number": "INV-01329",
+   "invoice_date": "2026-12-15",
+   "due_date": null,
+   "payment_terms": "Net 30",
+   "po_number": null,
+   "currency": "USD",
+   "billing_period": null,
+   "line_items": [
+    {
+     "item_code": "HP-DSHM",
+     "description": "Analytics dashboard subscription - monthly",
+     "quantity": 25.0,
+     "unit_price": 3596.26,
+     "amount": 89906.5
+    },
+    {
+     "item_code": "HP-CONH",
+     "description": "Data consulting (per hour)",
+     "quantity": 25.0,
+     "unit_price": 191.23,
+     "amount": 4780.75
+    }
+   ],
+   "extra_charges": [],
+   "subtotal": 94687.25,
+   "tax_rate": 8.25,
+   "tax_amount": 7811.7,
+   "total": 102498.95,
+   "amount_in_words": null,
+   "prices_include_tax": false,
+   "bank": {
+    "account_holder": "Harbor Point Analytics Inc.",
+    "account_number": "750772011572",
+    "ifsc": null,
+    "swift": "CHASUS33XXX",
+    "bank_name": "JPMorgan Chase Bank"
+   }
+  },
+  "truth": {
+   "subtotal": 94687.25,
+   "tax_amount": 7811.7,
+   "total": 102498.95,
+   "vendor_id": "DX3",
+   "po_id": "PO-30099",
+   "invoice_number": "INV-01329"
+  },
+  "preconditions": [],
+  "damage": {},
+  "note": "",
+  "extra": {},
+  "original": null
+ },
+ "ok": true,
+ "decision": "HOLD",
+ "reason": "Payment FROZEN: D2.1 Invoice account xxxxx1572 differs from verified master account xxxxxxxx1572. Payment frozen. | Also: D4.3 1 value(s) not found on the page: invoice_date.; D4.4 Readers disagree on invoice_date; cannot pick a value safely.",
+ "kind": "FREEZE",
+ "rules": [
+  {
+   "rule_id": "D2.1",
+   "defence": "D2",
+   "name": "Account vs master",
+   "passed": false,
+   "severity": "freeze",
+   "message": "Invoice account xxxxx1572 differs from verified master account xxxxxxxx1572. Payment frozen.",
+   "evidence": {
+    "invoice": "xxxxx1572",
+    "master": "xxxxxxxx1572",
+    "invoice_full": "772011572"
+   },
+   "weight": 0.0,
+   "na": false
+  },
+  {
+   "rule_id": "D2.6",
+   "defence": "D2",
+   "name": "Behaviour",
+   "passed": false,
+   "severity": "signal",
+   "message": "first payment to this account; amount z-score 11.3 vs vendor history.",
+   "evidence": {
+    "z_score": 11.35,
+    "history": 18,
+    "signals": [
+     "first payment to this account",
+     "amount z-score 11.3 vs vendor history"
+    ],
+    "verified_change": false
+   },
+   "weight": 0.44999999999999996,
+   "na": false
+  },
+  {
+   "rule_id": "D4.3",
+   "defence": "D4",
+   "name": "Grounding",
+   "passed": false,
+   "severity": "hold",
+   "message": "1 value(s) not found on the page: invoice_date.",
+   "evidence": {
+    "ungrounded": [
+     "invoice_date"
+    ]
+   },
+   "weight": 0.0,
+   "na": false
+  },
+  {
+   "rule_id": "D4.4",
+   "defence": "D4",
+   "name": "Reader agreement",
+   "passed": false,
+   "severity": "hold",
+   "message": "Readers disagree on invoice_date; cannot pick a value safely.",
+   "evidence": {
+    "disagree": [
+     "invoice_date"
+    ],
+    "alternatives": {
+     "invoice_date": "2026-12-15"
+    }
+   },
+   "weight": 0.0,
+   "na": false
+  },
+  {
+   "rule_id": "D4.7",
+   "defence": "D4",
+   "name": "PO",
+   "passed": false,
+   "severity": "hold",
+   "message": "No PO printed and no unique match: candidates PO-30099 (0.84), PO-30101 (0.84), PO-30052 (0.53).",
+   "evidence": {
+    "candidates": [
+     {
+      "po_id": "PO-30099",
+      "score": 0.84,
+      "items": 0.8,
+      "amount": 1.0,
+      "date": 0.3,
+      "balance_ok": true,
+      "remaining": 94687.25,
+      "exact": false,
+      "fit": null
+     },
+     {
+      "po_id": "PO-30101",
+      "score": 0.84,
+      "items": 0.8,
+      "amount": 1.0,
+      "date": 0.3,
+      "balance_ok": true,
+      "remaining": 94687.25,
+      "exact": false,
+      "fit": null
+     },
+     {
+      "po_id": "PO-30052",
+      "score": 0.53,
+      "items": 0.8,
+      "amount": 0.47,
+      "date": 0.3,
+      "balance_ok": false,
+      "remaining": 44111.27,
+      "exact": false,
+      "fit": null
+     },
+     {
+      "po_id": "PO-30082",
+      "score": 0.454,
+      "items": 0.8,
+      "amount": 0.21,
+      "date": 0.3,
+      "balance_ok": false,
+      "remaining": 20276.06,
+      "exact": false,
+      "fit": null
+     },
+     {
+      "po_id": "PO-30119",
+      "score": 0.453,
+      "items": 0.8,
+      "amount": 0.21,
+      "date": 0.3,
+      "balance_ok": false,
+      "remaining": 19893.6,
+      "exact": false,
+      "fit": null
+     }
+    ],
+    "chosen": null,
+    "unique": false,
+    "gap": 0.0
+   },
+   "weight": 0.0,
+   "na": false
+  }
+ ],
+ "ext": {
+  "document_type": "invoice",
+  "vendor_name": "Harbor Ppint Analytics Inc",
+  "vendor_tax_id": "55",
+  "vendor_address": "31 Mill abet Columbus, OH",
+  "invoice_number": "329",
+  "invoice_date": "2026-12-18",
+  "due_date": "2027-01-17",
+  "payment_terms": "Net",
+  "po_number": null,
+  "currency": "USD",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "HP -DSHM",
+    "description": "Analytics dashboard subser A on monthly;",
+    "quantity": 25.0,
+    "unit_price": 596.26,
+    "amount": 89906.5,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "HP -CONH",
+    "description": "Data consulting (per hour)",
+    "quantity": 25.0,
+    "unit_price": 191.23,
+    "amount": 4780.75,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 94687.25,
+  "tax_rate": 8.25,
+  "tax_amount": 7811.7,
+  "tax_breakdown": [
+   {
+    "rate": 8.25,
+    "taxable": null,
+    "tax": 7811.7
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 102498.95,
+  "amount_in_words": null,
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Harkor Point Analytics Inc",
+   "account_number": "772011572",
+   "ifsc": null,
+   "swift": "CHASUS33XXX",
+   "bank_name": "JPMO chase Bank"
+  },
+  "confidence": {
+   "vendor_name": 0.9,
+   "invoice_number": 0.9,
+   "invoice_date": 0.9,
+   "po_number": 1.0,
+   "line_items": 0.95,
+   "total": 0.95,
+   "bank": 0.9
+  }
+ },
+ "ext_read": {
+  "document_type": "invoice",
+  "vendor_name": "Harbor Ppint Analytics Inc",
+  "vendor_tax_id": "55",
+  "vendor_address": "31 Mill abet Columbus, OH",
+  "invoice_number": "329",
+  "invoice_date": "2026-12-18",
+  "due_date": null,
+  "payment_terms": "Net",
+  "po_number": null,
+  "currency": "USD",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "HP -DSHM",
+    "description": "Analytics dashboard subser A on monthly;",
+    "quantity": 25.0,
+    "unit_price": 596.26,
+    "amount": 89906.5,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "HP -CONH",
+    "description": "Data consulting (per hour)",
+    "quantity": 25.0,
+    "unit_price": 191.23,
+    "amount": 4780.75,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 94687.25,
+  "tax_rate": 8.25,
+  "tax_amount": 7811.7,
+  "tax_breakdown": [
+   {
+    "rate": 8.25,
+    "taxable": null,
+    "tax": 7811.7
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 102498.95,
+  "amount_in_words": null,
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Harkor Point Analytics Inc",
+   "account_number": "772011572",
+   "ifsc": null,
+   "swift": "CHASUS33XXX",
+   "bank_name": "JPMO chase Bank"
+  },
+  "confidence": {
+   "vendor_name": 0.9,
+   "invoice_number": 0.9,
+   "invoice_date": 0.9,
+   "po_number": 1.0,
+   "line_items": 0.95,
+   "total": 0.95,
+   "bank": 0.9
+  }
+ },
+ "fills": [
+  {
+   "field": "due_date",
+   "value": "2027-01-17",
+   "source": "terms",
+   "how": "invoice date + 'Net'"
+  }
+ ],
+ "corrections": [
+  {
+   "field": "vendor_name",
+   "from": "Harbor Ppint Analytics Inc",
+   "to": "Harbor Point Analytics Inc.",
+   "why": "matched by name_fuzzy"
+  }
+ ],
+ "missing": [],
+ "timings": {
+  "intake": 18.6,
+  "read": 210.5,
+  "extract": 7.3,
+  "verify": 265.5,
+  "match": 357.2,
+  "D0": 4.8,
+  "D1": 30.0,
+  "D2": 15.0,
+  "D3": 3.5,
+  "D4": 5.1,
+  "decide": 7.5,
+  "resolve": 150.4,
+  "total": 1661.7,
+  "complete": 1661.7
+ },
+ "cost_usd": 0.0011235000000000001,
+ "cached": true,
+ "readers": {
+  "ocr": {
+   "ok": true,
+   "model": "gemini:gemini-3.1-flash-lite",
+   "ms": 2262,
+   "cached": true,
+   "error": null,
+   "tried": [
+    {
+     "model": "gemini:gemini-3.1-flash-lite",
+     "ok": true,
+     "ms": 2262,
+     "cached": true,
+     "error": null
+    }
+   ],
+   "engine": "doctr"
+  },
+  "vision": {
+   "ok": true,
+   "model": "gemini:gemini-3.5-flash-lite",
+   "ms": 6545,
+   "cached": true,
+   "error": null,
+   "tried": [
+    {
+     "model": "gemini:gemini-3.5-flash-lite",
+     "ok": true,
+     "ms": 6545,
+     "cached": true,
+     "error": null
+    }
+   ],
+   "engine": null
+  }
+ },
+ "quality": {
+  "kind": "scan",
+  "rotation": 0,
+  "skew": -0.4,
+  "perspective": false,
+  "blur": 273.3,
+  "usable": true,
+  "pages": 1,
+  "ocr_engine": "doctr",
+  "ocr_conf": 0.933
+ },
+ "vendor_id": "DX3",
+ "po_id": null,
+ "po_source": "none",
+ "internal_ref": null,
+ "payable": null,
+ "children": null,
+ "audit": [
+  {
+   "event": "intake",
+   "data": "{\"filename\": \"dev-055-d4-no-po-two-candidates.jpg\", \"sha256\": \"c99407010dc406b889cad31bd5c1454064340698e30444556fee6f683024b0a0\", \"sender\": \"accounts@harborpointanalyticsin.com\", \"bytes\": 197076}"
+  },
+  {
+   "event": "decision",
+   "data": "{\"decision\": \"HOLD\", \"reason\": \"Payment FROZEN: D2.1 Invoice account xxxxx1572 differs from verified master account xxxxxxxx1572. Payment frozen. | Also: D4.3 1 value(s) not found on the page: invoice_date.; D4.4 Readers disagree on invoice_date; cannot pick a value safely.\", \"failed\": [\"D2.1\", \"D2.6\", \"D4.3\", \"D4.4\", \"D4.7\"]}"
+  },
+  {
+   "event": "resolved",
+   "data": "{\"decision\": \"HOLD\", \"payments\": [\"PAY-00001\"], \"notifications\": [\"N-00001\", \"N-00002\"], \"tasks\": [\"T-00001\"]}"
+  }
+ ],
+ "notifications": [
+  {
+   "kind": "fraud_alert",
+   "to_role": "finance_controller",
+   "to_email": "meowyadav2+controller@gmail.com",
+   "subject": "URGENT: payment frozen, bank details mismatch - Harbor Point Analytics Inc. 329",
+   "status": "logged"
+  },
+  {
+   "kind": "vendor_bank_verification",
+   "to_role": "vendor",
+   "to_email": "meowyadav2+vendor.dx3@gmail.com",
+   "subject": "Please confirm your bank details - invoice 329",
+   "status": "logged"
+  }
+ ],
+ "tasks": [
+  {
+   "type": "callback",
+   "title": "Call Harbor Point Analytics Inc. on the registered number to verify bank details",
+   "assignee_role": "finance_controller"
+  }
+ ],
+ "wall_s": 1.68
+}

@@ -1,0 +1,326 @@
+{
+ "case_id": "dev-054-d4-no-po-unique",
+ "split": "dev",
+ "gt": {
+  "case_id": "dev-054-d4-no-po-unique",
+  "split": "dev",
+  "scenario": "d4-no-po-unique",
+  "template": "eu_vat",
+  "template_seen": true,
+  "format": "scan300",
+  "file": "dev-054-d4-no-po-unique.pdf",
+  "file_type": "pdf",
+  "currency": "EUR",
+  "vendor_id": "DX1",
+  "sender_email": "accounts@nordhafenmaschinenbaug.de",
+  "defences": [
+   "D4"
+  ],
+  "defects": [],
+  "hard_negative": false,
+  "expected": {
+   "decision": "APPROVED",
+   "doc_type": "invoice",
+   "rule_ids": [
+    "D4.7"
+   ],
+   "autofills": [
+    {
+     "field": "po_number",
+     "source": "po_finder",
+     "value": "PO-30097"
+    }
+   ],
+   "corrections": [],
+   "vendor_request": [],
+   "children": [],
+   "payable": null
+  },
+  "fields": {
+   "document_type": "invoice",
+   "vendor_name": "Nordhafen Maschinenbau GmbH",
+   "vendor_tax_id": "DE550476837",
+   "invoice_number": "NM-1549",
+   "invoice_date": "2026-12-17",
+   "due_date": null,
+   "payment_terms": "Net 45",
+   "po_number": null,
+   "currency": "EUR",
+   "billing_period": null,
+   "line_items": [
+    {
+     "item_code": "NM-CPL3",
+     "description": "Flexible coupling size 3",
+     "quantity": 20.0,
+     "unit_price": 94.45,
+     "amount": 1889.0
+    },
+    {
+     "item_code": "NM-SB2210",
+     "description": "Spindle bearing assembly SB-2210",
+     "quantity": 12.0,
+     "unit_price": 1630.65,
+     "amount": 19567.8
+    }
+   ],
+   "extra_charges": [],
+   "subtotal": 21456.8,
+   "tax_rate": 19.0,
+   "tax_amount": 4076.79,
+   "total": 25533.59,
+   "amount_in_words": null,
+   "prices_include_tax": false,
+   "bank": {
+    "account_holder": "Nordhafen Maschinenbau GmbH",
+    "account_number": "DE04218766437725678513",
+    "ifsc": null,
+    "swift": "HYVEDEMMXXX",
+    "bank_name": "UniCredit Bank GmbH"
+   }
+  },
+  "truth": {
+   "subtotal": 21456.8,
+   "tax_amount": 4076.79,
+   "total": 25533.59,
+   "vendor_id": "DX1",
+   "po_id": "PO-30097",
+   "invoice_number": "NM-1549"
+  },
+  "preconditions": [],
+  "damage": {},
+  "note": "",
+  "extra": {},
+  "original": null
+ },
+ "ok": true,
+ "decision": "APPROVED",
+ "reason": "All checks passed: duplicates (D1), bank (D2), 3-way match (D3) and data quality (D4). Work completed automatically: D4.1, D4.6, D4.7.",
+ "kind": "STRAIGHT_THROUGH",
+ "rules": [],
+ "ext": {
+  "document_type": "invoice",
+  "vendor_name": "Nordhafen Maschinenbau GmbH",
+  "vendor_tax_id": "DE550476837",
+  "vendor_address": "7 Hafenstrasse, Bremen",
+  "invoice_number": "NM-1549",
+  "invoice_date": "2026-12-17",
+  "due_date": "2027-01-31",
+  "payment_terms": "Net 45",
+  "po_number": null,
+  "currency": "EUR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "NM-CPL3",
+    "description": "Flexible coupling size 3",
+    "quantity": 20.0,
+    "unit_price": 94.45,
+    "amount": 1889.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "NM-SB2210",
+    "description": "Spindle bearing assembly SB-2210",
+    "quantity": 12.0,
+    "unit_price": 1630.65,
+    "amount": 19567.8,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 21456.8,
+  "tax_rate": 19.0,
+  "tax_amount": 4076.79,
+  "tax_breakdown": [
+   {
+    "rate": 19.0,
+    "taxable": 21456.8,
+    "tax": 4076.79
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 25533.59,
+  "amount_in_words": null,
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Nordhafen Maschinenbau GmbH",
+   "account_number": "DE04218766437725678513",
+   "ifsc": null,
+   "swift": "HYVEDEMMXXX",
+   "bank_name": "UniCredit Bank GmbH"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "ext_read": {
+  "document_type": "invoice",
+  "vendor_name": "Nordhafen Maschinenbau GmbH",
+  "vendor_tax_id": "DE550476837",
+  "vendor_address": "7 Hafenstrasse, Bremen",
+  "invoice_number": "NM-1549",
+  "invoice_date": "2026-12-17",
+  "due_date": null,
+  "payment_terms": "Net 45",
+  "po_number": null,
+  "currency": "EUR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "NM-CPL3",
+    "description": "Flexible coupling size 3",
+    "quantity": 20.0,
+    "unit_price": 94.45,
+    "amount": 1889.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "NM-SB2210",
+    "description": "Spindle bearing assembly SB-2210",
+    "quantity": 12.0,
+    "unit_price": 1630.65,
+    "amount": 19567.8,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 21456.8,
+  "tax_rate": 19.0,
+  "tax_amount": 4076.79,
+  "tax_breakdown": [
+   {
+    "rate": 19.0,
+    "taxable": 21456.8,
+    "tax": 4076.79
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 25533.59,
+  "amount_in_words": null,
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Nordhafen Maschinenbau GmbH",
+   "account_number": "DE04218766437725678513",
+   "ifsc": null,
+   "swift": "HYVEDEMMXXX",
+   "bank_name": "UniCredit Bank GmbH"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "fills": [
+  {
+   "field": "due_date",
+   "value": "2027-01-31",
+   "source": "terms",
+   "how": "invoice date + 'Net 45'"
+  }
+ ],
+ "corrections": [],
+ "missing": [],
+ "timings": {
+  "intake": 42.7,
+  "read": 203.4,
+  "extract": 8.7,
+  "verify": 33.0,
+  "match": 446.0,
+  "D0": 24.1,
+  "D1": 37.6,
+  "D2": 24.4,
+  "D3": 5.7,
+  "D4": 7.5,
+  "decide": 4.9,
+  "resolve": 91.8,
+  "total": 1460.3,
+  "complete": 1460.3
+ },
+ "cost_usd": 0.0008073000000000002,
+ "cached": true,
+ "readers": {
+  "ocr": {
+   "ok": true,
+   "model": "gemini:gemini-3.5-flash-lite",
+   "ms": 1978,
+   "cached": true,
+   "error": null,
+   "tried": [
+    {
+     "model": "gemini:gemini-3.5-flash-lite",
+     "ok": true,
+     "ms": 1978,
+     "cached": true,
+     "error": null
+    }
+   ],
+   "engine": "doctr"
+  },
+  "vision": {
+   "ok": true,
+   "model": "gemini:gemini-3.5-flash-lite",
+   "ms": 4954,
+   "cached": true,
+   "error": null,
+   "tried": [
+    {
+     "model": "gemini:gemini-3.5-flash-lite",
+     "ok": true,
+     "ms": 4954,
+     "cached": true,
+     "error": null
+    }
+   ],
+   "engine": null
+  }
+ },
+ "quality": {
+  "kind": "scan",
+  "rotation": 0,
+  "skew": 0.5,
+  "perspective": false,
+  "blur": 1006.7,
+  "usable": true,
+  "pages": 1,
+  "ocr_engine": "doctr",
+  "ocr_conf": 0.986
+ },
+ "vendor_id": "DX1",
+ "po_id": "PO-30097",
+ "po_source": "inferred",
+ "internal_ref": null,
+ "payable": 25533.59,
+ "children": null,
+ "audit": [
+  {
+   "event": "intake",
+   "data": "{\"filename\": \"dev-054-d4-no-po-unique.pdf\", \"sha256\": \"f2547f4a30f5a1f1a5fc0d9d5223476af0582e746a1e7ed58d2eb9883ce1e52c\", \"sender\": \"accounts@nordhafenmaschinenbaug.de\", \"bytes\": 527865}"
+  },
+  {
+   "event": "decision",
+   "data": "{\"decision\": \"APPROVED\", \"reason\": \"All checks passed: duplicates (D1), bank (D2), 3-way match (D3) and data quality (D4). Work completed automatically: D4.1, D4.6, D4.7.\", \"failed\": []}"
+  },
+  {
+   "event": "resolved",
+   "data": "{\"decision\": \"APPROVED\", \"payments\": [\"PAY-00001\"], \"notifications\": [], \"tasks\": []}"
+  }
+ ],
+ "notifications": [],
+ "tasks": [],
+ "wall_s": 1.48
+}

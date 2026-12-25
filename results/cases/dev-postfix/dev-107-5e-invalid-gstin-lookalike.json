@@ -1,0 +1,356 @@
+{
+ "case_id": "dev-107-5e-invalid-gstin-lookalike",
+ "split": "dev",
+ "gt": {
+  "case_id": "dev-107-5e-invalid-gstin-lookalike",
+  "split": "dev",
+  "scenario": "5e-invalid-gstin-lookalike",
+  "template": "minimal",
+  "template_seen": true,
+  "format": "scan300",
+  "file": "dev-107-5e-invalid-gstin-lookalike.pdf",
+  "file_type": "pdf",
+  "currency": "INR",
+  "vendor_id": "DM02",
+  "sender_email": "accounts@garudalabinstrumentsin.in",
+  "defences": [
+   "D2"
+  ],
+  "defects": [
+   "5e"
+  ],
+  "hard_negative": false,
+  "expected": {
+   "decision": "HOLD",
+   "doc_type": "invoice",
+   "rule_ids": [
+    "D0.5"
+   ],
+   "autofills": [],
+   "corrections": [],
+   "vendor_request": [
+    "vendor_tax_id"
+   ],
+   "children": [],
+   "payable": null
+  },
+  "fields": {
+   "document_type": "invoice",
+   "vendor_name": "Garuda Lab Instruments Industries",
+   "vendor_tax_id": "29GWTCU1821G1Z1",
+   "invoice_number": "GLI-1789",
+   "invoice_date": "2026-12-18",
+   "due_date": null,
+   "payment_terms": "Net 30",
+   "po_number": "PO-39005",
+   "currency": "INR",
+   "billing_period": null,
+   "line_items": [
+    {
+     "item_code": "GLI-BAL220",
+     "description": "Analytical balance 220 g / 0.1 mg",
+     "quantity": 2.0,
+     "unit_price": 82484,
+     "amount": 164968.0
+    },
+    {
+     "item_code": "GLI-PHM1",
+     "description": "Benchtop pH meter with probe",
+     "quantity": 6.0,
+     "unit_price": 21932,
+     "amount": 131592.0
+    }
+   ],
+   "extra_charges": [],
+   "subtotal": 296560.0,
+   "tax_rate": 5.0,
+   "tax_amount": 14828.0,
+   "total": 311388.0,
+   "amount_in_words": null,
+   "prices_include_tax": false,
+   "bank": {
+    "account_holder": "Garuda Lab Instruments Industries",
+    "account_number": "6699125374862",
+    "ifsc": "SBIN0539395",
+    "swift": "SBININBB",
+    "bank_name": "State Bank of India"
+   }
+  },
+  "truth": {
+   "subtotal": 296560.0,
+   "tax_amount": 14828.0,
+   "total": 311388.0,
+   "vendor_id": "DM02",
+   "po_id": "PO-39005",
+   "invoice_number": "GLI-1789"
+  },
+  "preconditions": [],
+  "damage": {},
+  "note": "",
+  "extra": {},
+  "original": null
+ },
+ "ok": true,
+ "decision": "HOLD",
+ "reason": "Needs human review: D0.5 GSTIN 29GWTCU1821G121 fails its check character. Never paid; vendor asked to confirm.",
+ "kind": "HUMAN_REVIEW",
+ "rules": [
+  {
+   "rule_id": "D0.5",
+   "defence": "D0",
+   "name": "ID check digits",
+   "passed": false,
+   "severity": "hold",
+   "message": "GSTIN 29GWTCU1821G121 fails its check character. Never paid; vendor asked to confirm.",
+   "evidence": {
+    "issues": [
+     "GSTIN 29GWTCU1821G121 fails its check character"
+    ]
+   },
+   "weight": 0.0,
+   "na": false
+  }
+ ],
+ "ext": {
+  "document_type": "invoice",
+  "vendor_name": "GARUDA LAB INSTRUMENTS INDUSTRIES",
+  "vendor_tax_id": "29GWTCU1821G121",
+  "vendor_address": "77, Peenya Industrial Area, Hubballi 136305, Karnataka",
+  "invoice_number": "GLI-1789",
+  "invoice_date": "2026-12-18",
+  "due_date": "2027-01-17",
+  "payment_terms": "Net 30",
+  "po_number": "PO-39005",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "GLI-BAL220",
+    "description": "Analytical balance 220 g / 0.1 mg",
+    "quantity": 2.0,
+    "unit_price": 82484.0,
+    "amount": 164968.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "GLI-PHM1",
+    "description": "Benchtop pH meter with probe",
+    "quantity": 6.0,
+    "unit_price": 21932.0,
+    "amount": 131592.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 296560.0,
+  "tax_rate": 5.0,
+  "tax_amount": 14828.0,
+  "tax_breakdown": [
+   {
+    "rate": 2.5,
+    "taxable": null,
+    "tax": 7414.0
+   },
+   {
+    "rate": 2.5,
+    "taxable": null,
+    "tax": 7414.0
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 311388.0,
+  "amount_in_words": null,
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Garuda Lab Instruments Industries",
+   "account_number": "6699125374862",
+   "ifsc": "SBIN0539395",
+   "swift": "SBININBB",
+   "bank_name": "State Bank of India"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "ext_read": {
+  "document_type": "invoice",
+  "vendor_name": "GARUDA LAB INSTRUMENTS INDUSTRIES",
+  "vendor_tax_id": "29GWTCU1821G121",
+  "vendor_address": "77, Peenya Industrial Area, Hubballi 136305, Karnataka",
+  "invoice_number": "GLI-1789",
+  "invoice_date": "2026-12-18",
+  "due_date": null,
+  "payment_terms": "Net 30",
+  "po_number": "PO-39005",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "GLI-BAL220",
+    "description": "Analytical balance 220 g / 0.1 mg",
+    "quantity": 2.0,
+    "unit_price": 82484.0,
+    "amount": 164968.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "GLI-PHM1",
+    "description": "Benchtop pH meter with probe",
+    "quantity": 6.0,
+    "unit_price": 21932.0,
+    "amount": 131592.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 296560.0,
+  "tax_rate": 5.0,
+  "tax_amount": 14828.0,
+  "tax_breakdown": [
+   {
+    "rate": 2.5,
+    "taxable": null,
+    "tax": 7414.0
+   },
+   {
+    "rate": 2.5,
+    "taxable": null,
+    "tax": 7414.0
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 311388.0,
+  "amount_in_words": null,
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Garuda Lab Instruments Industries",
+   "account_number": "6699125374862",
+   "ifsc": "SBIN0539395",
+   "swift": "SBININBB",
+   "bank_name": "State Bank of India"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "fills": [
+  {
+   "field": "due_date",
+   "value": "2027-01-17",
+   "source": "terms",
+   "how": "invoice date + 'Net 30'"
+  }
+ ],
+ "corrections": [],
+ "missing": [],
+ "timings": {
+  "intake": 3.5,
+  "read": 125.1,
+  "extract": 6.6,
+  "verify": 33.9,
+  "match": 28.6,
+  "D0": 5.5,
+  "D1": 32.5,
+  "D2": 11.9,
+  "D3": 4.6,
+  "D4": 3.4,
+  "decide": 4.7,
+  "resolve": 57.7,
+  "total": 762.3,
+  "complete": 762.3
+ },
+ "cost_usd": 0.001256275,
+ "cached": true,
+ "readers": {
+  "ocr": {
+   "ok": true,
+   "model": "groq:openai/gpt-oss-20b",
+   "ms": 1622,
+   "cached": true,
+   "error": null,
+   "tried": [
+    {
+     "model": "groq:openai/gpt-oss-20b",
+     "ok": true,
+     "ms": 1622,
+     "cached": true,
+     "error": null
+    }
+   ],
+   "engine": "doctr"
+  },
+  "vision": {
+   "ok": true,
+   "model": "gemini:gemini-3.1-flash-lite",
+   "ms": 4311,
+   "cached": true,
+   "error": null,
+   "tried": [
+    {
+     "model": "gemini:gemini-3.1-flash-lite",
+     "ok": true,
+     "ms": 4311,
+     "cached": true,
+     "error": null
+    }
+   ],
+   "engine": null
+  }
+ },
+ "quality": {
+  "kind": "scan",
+  "rotation": 0,
+  "skew": 0.2,
+  "perspective": false,
+  "blur": 814.3,
+  "usable": true,
+  "pages": 1,
+  "ocr_engine": "doctr",
+  "ocr_conf": 0.986
+ },
+ "vendor_id": "DM02",
+ "po_id": "PO-39005",
+ "po_source": "invoice",
+ "internal_ref": null,
+ "payable": 311388.0,
+ "children": null,
+ "audit": [
+  {
+   "event": "intake",
+   "data": "{\"filename\": \"dev-107-5e-invalid-gstin-lookalike.pdf\", \"sha256\": \"c041ae4cb42ee265c8b6639a30187e78745bf448c2dddd459c2470e94ec9f34d\", \"sender\": \"accounts@garudalabinstrumentsin.in\", \"bytes\": 436156}"
+  },
+  {
+   "event": "decision",
+   "data": "{\"decision\": \"HOLD\", \"reason\": \"Needs human review: D0.5 GSTIN 29GWTCU1821G121 fails its check character. Never paid; vendor asked to confirm.\", \"failed\": [\"D0.5\"]}"
+  },
+  {
+   "event": "resolved",
+   "data": "{\"decision\": \"HOLD\", \"payments\": [], \"notifications\": [], \"tasks\": [\"T-00001\"]}"
+  }
+ ],
+ "notifications": [],
+ "tasks": [
+  {
+   "type": "scan_review",
+   "title": "Review GLI-1789: Needs human review: D0.5 GSTIN 29GWTCU1821G121 fails its check character. Never paid and vendor asked to confirm.",
+   "assignee_role": "ap"
+  }
+ ],
+ "wall_s": 0.78
+}

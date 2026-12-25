@@ -1,0 +1,337 @@
+{
+ "case_id": "dev-044-d3-line-errors-cancel-out",
+ "split": "dev",
+ "gt": {
+  "case_id": "dev-044-d3-line-errors-cancel-out",
+  "split": "dev",
+  "scenario": "d3-line-errors-cancel-out",
+  "template": "gst_bilingual",
+  "template_seen": true,
+  "format": "born_digital",
+  "file": "dev-044-d3-line-errors-cancel-out.pdf",
+  "file_type": "pdf",
+  "currency": "INR",
+  "vendor_id": "D14",
+  "sender_email": "accounts@deccanfastenersindustr.com",
+  "defences": [
+   "D3"
+  ],
+  "defects": [],
+  "hard_negative": false,
+  "expected": {
+   "decision": "PARTIAL",
+   "doc_type": "invoice",
+   "rule_ids": [
+    "D3.3"
+   ],
+   "autofills": [],
+   "corrections": [],
+   "vendor_request": [],
+   "children": [],
+   "payable": null
+  },
+  "fields": {
+   "document_type": "invoice",
+   "vendor_name": "Deccan Fasteners Industries",
+   "vendor_tax_id": "32DFSCT5202K1ZU",
+   "invoice_number": "DFI-1626",
+   "invoice_date": "2026-12-19",
+   "due_date": null,
+   "payment_terms": "Net 45",
+   "po_number": "PO-30079",
+   "currency": "INR",
+   "billing_period": null,
+   "line_items": [
+    {
+     "item_code": "DFI-TR10",
+     "description": "Threaded rod M10 x 1 m",
+     "quantity": 100,
+     "unit_price": 270.6,
+     "amount": 27060.0
+    },
+    {
+     "item_code": "DFI-WS12",
+     "description": "Flat washer 12 mm (box of 200)",
+     "quantity": 40,
+     "unit_price": 333.5,
+     "amount": 13340.0
+    }
+   ],
+   "extra_charges": [],
+   "subtotal": 40400.0,
+   "tax_rate": 5.0,
+   "tax_amount": 2020.0,
+   "total": 42420.0,
+   "amount_in_words": "Rupees Forty-Two Thousand Four Hundred Twenty Only",
+   "prices_include_tax": false,
+   "bank": {
+    "account_holder": "Deccan Fasteners Industries",
+    "account_number": "76765030685984",
+    "ifsc": "CNRB0649690",
+    "swift": "CNRBINBB",
+    "bank_name": "Canara Bank"
+   }
+  },
+  "truth": {
+   "subtotal": 40400.0,
+   "tax_amount": 2020.0,
+   "total": 42420.0,
+   "vendor_id": "D14",
+   "po_id": "PO-30079",
+   "invoice_number": "DFI-1626"
+  },
+  "preconditions": [],
+  "damage": {},
+  "note": "total matches PO but line 1 is +10%, line 2 under-priced",
+  "extra": {},
+  "original": null
+ },
+ "ok": true,
+ "decision": "PARTIAL",
+ "reason": "Pay INR 39,837.00 for received, correctly priced lines; hold INR 2,583.00: D3.3 Line 1 (DFI-TR10): unit price 270.60 vs PO 246.00 (+2,460.00 > tolerance 492.00). Paying PO price.",
+ "kind": "PARTIAL",
+ "rules": [
+  {
+   "rule_id": "D3.3",
+   "defence": "D3",
+   "name": "Unit price vs PO",
+   "passed": false,
+   "severity": "partial",
+   "message": "Line 1 (DFI-TR10): unit price 270.60 vs PO 246.00 (+2,460.00 > tolerance 492.00). Paying PO price.",
+   "evidence": {
+    "issues": [
+     {
+      "line": 1,
+      "item": "DFI-TR10",
+      "invoice_price": 270.6,
+      "po_price": 246.0,
+      "delta": 2460.0,
+      "allowed": 492.0
+     }
+    ],
+    "tolerance": {
+     "pct": 0.02,
+     "abs": 500.0
+    }
+   },
+   "weight": 0.0,
+   "na": false
+  }
+ ],
+ "ext": {
+  "document_type": "invoice",
+  "vendor_name": "Deccan Fasteners Industries",
+  "vendor_tax_id": "32DFSCT5202K1ZU",
+  "vendor_address": "172, Bommasandra Industrial Area, Thrissur 749039, Kerala",
+  "invoice_number": "DFI-1626",
+  "invoice_date": "2026-12-19",
+  "due_date": "2027-02-02",
+  "payment_terms": "Net 45",
+  "po_number": "PO-30079",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "DFI-TR10",
+    "description": "Threaded rod M10 x 1 m",
+    "quantity": 100.0,
+    "unit_price": 270.6,
+    "amount": 27060.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "DFI-WS12",
+    "description": "Flat washer 12 mm (box of 200)",
+    "quantity": 40.0,
+    "unit_price": 333.5,
+    "amount": 13340.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 40400.0,
+  "tax_rate": null,
+  "tax_amount": 2020.0,
+  "tax_breakdown": [
+   {
+    "rate": 5.0,
+    "taxable": 40400.0,
+    "tax": 2020.0
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 42420.0,
+  "amount_in_words": "Rupees Forty-Two Thousand Four Hundred Twenty Only",
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Deccan Fasteners Industries",
+   "account_number": "76765030685984",
+   "ifsc": "CNRB0649690",
+   "swift": "CNRBINBB",
+   "bank_name": "Canara Bank"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "ext_read": {
+  "document_type": "invoice",
+  "vendor_name": "Deccan Fasteners Industries",
+  "vendor_tax_id": "32DFSCT5202K1ZU",
+  "vendor_address": "172, Bommasandra Industrial Area, Thrissur 749039, Kerala",
+  "invoice_number": "DFI-1626",
+  "invoice_date": "2026-12-19",
+  "due_date": null,
+  "payment_terms": "Net 45",
+  "po_number": "PO-30079",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "DFI-TR10",
+    "description": "Threaded rod M10 x 1 m",
+    "quantity": 100.0,
+    "unit_price": 270.6,
+    "amount": 27060.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "DFI-WS12",
+    "description": "Flat washer 12 mm (box of 200)",
+    "quantity": 40.0,
+    "unit_price": 333.5,
+    "amount": 13340.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 40400.0,
+  "tax_rate": null,
+  "tax_amount": 2020.0,
+  "tax_breakdown": [
+   {
+    "rate": 5.0,
+    "taxable": 40400.0,
+    "tax": 2020.0
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 42420.0,
+  "amount_in_words": "Rupees Forty-Two Thousand Four Hundred Twenty Only",
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Deccan Fasteners Industries",
+   "account_number": "76765030685984",
+   "ifsc": "CNRB0649690",
+   "swift": "CNRBINBB",
+   "bank_name": "Canara Bank"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "fills": [
+  {
+   "field": "due_date",
+   "value": "2027-02-02",
+   "source": "terms",
+   "how": "invoice date + 'Net 45'"
+  }
+ ],
+ "corrections": [],
+ "missing": [],
+ "timings": {
+  "intake": 7.1,
+  "read": 40.9,
+  "extract": 6.9,
+  "verify": 58.2,
+  "match": 29.9,
+  "D0": 4.3,
+  "D1": 45.5,
+  "D2": 20.8,
+  "D3": 7.9,
+  "D4": 5.2,
+  "decide": 9.8,
+  "resolve": 136.1,
+  "total": 735.5,
+  "complete": 735.5
+ },
+ "cost_usd": 0.000369,
+ "cached": true,
+ "readers": {
+  "text": {
+   "ok": true,
+   "model": "gemini:gemini-3.1-flash-lite",
+   "ms": 1984,
+   "cached": true,
+   "error": null,
+   "tried": [
+    {
+     "model": "gemini:gemini-3.1-flash-lite",
+     "ok": true,
+     "ms": 1984,
+     "cached": true,
+     "error": null
+    }
+   ],
+   "engine": null
+  }
+ },
+ "quality": {
+  "kind": "text"
+ },
+ "vendor_id": "D14",
+ "po_id": "PO-30079",
+ "po_source": "invoice",
+ "internal_ref": null,
+ "payable": 39837.0,
+ "children": null,
+ "audit": [
+  {
+   "event": "intake",
+   "data": "{\"filename\": \"dev-044-d3-line-errors-cancel-out.pdf\", \"sha256\": \"3638f04be88513360da099a1dbd17a32a23ee40b00eec10572e35ae9eb184c9a\", \"sender\": \"accounts@deccanfastenersindustr.com\", \"bytes\": 23625}"
+  },
+  {
+   "event": "decision",
+   "data": "{\"decision\": \"PARTIAL\", \"reason\": \"Pay INR 39,837.00 for received, correctly priced lines; hold INR 2,583.00: D3.3 Line 1 (DFI-TR10): unit price 270.60 vs PO 246.00 (+2,460.00 > tolerance 492.00). Paying PO price.\", \"failed\": [\"D3.3\"]}"
+  },
+  {
+   "event": "resolved",
+   "data": "{\"decision\": \"PARTIAL\", \"payments\": [\"PAY-00001\"], \"notifications\": [\"N-00001\", \"N-00002\"], \"tasks\": []}"
+  }
+ ],
+ "notifications": [
+  {
+   "kind": "credit_note_request",
+   "to_role": "vendor",
+   "to_email": "meowyadav2+vendor.d14@gmail.com",
+   "subject": "Credit note request: invoice DFI-1626",
+   "status": "logged"
+  },
+  {
+   "kind": "po_owner_note",
+   "to_role": "po_owner",
+   "to_email": "meowyadav2+po.neha@gmail.com",
+   "subject": "PO PO-30079 is 94% consumed",
+   "status": "logged"
+  }
+ ],
+ "tasks": [],
+ "wall_s": 0.76
+}

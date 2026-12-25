@@ -88,7 +88,8 @@ def test_d0_1_unreadable():
 
 
 def test_d0_2_not_invoice(db):
-    rs, dec, _ = run(db, ext_ok(document_type="purchase_order"))
+    # page with no document title: the reader's type decides (a page titled INVOICE would be a conflict -> HOLD, tests/test_doctype.py)
+    rs, dec, _ = run(db, ext_ok(document_type="purchase_order"), page_text="Unit Test Steel Pvt Ltd")
     assert dec["decision"] == "REJECTED" and dec["kind"] == "NOT_INVOICE"
 
 

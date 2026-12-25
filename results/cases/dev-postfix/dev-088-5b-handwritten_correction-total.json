@@ -1,0 +1,382 @@
+{
+ "case_id": "dev-088-5b-handwritten_correction-total",
+ "split": "dev",
+ "gt": {
+  "case_id": "dev-088-5b-handwritten_correction-total",
+  "split": "dev",
+  "scenario": "5b-handwritten_correction-total",
+  "template": "gst_tax",
+  "template_seen": true,
+  "format": "born_digital",
+  "file": "dev-088-5b-handwritten_correction-total.pdf",
+  "file_type": "pdf",
+  "currency": "INR",
+  "vendor_id": "DN02",
+  "sender_email": "accounts@agastyafastenersltd.com",
+  "defences": [
+   "D4"
+  ],
+  "defects": [
+   "5b"
+  ],
+  "hard_negative": false,
+  "expected": {
+   "decision": "HOLD",
+   "doc_type": "invoice",
+   "rule_ids": [
+    "D4.3"
+   ],
+   "autofills": [],
+   "corrections": [],
+   "vendor_request": [],
+   "children": [],
+   "payable": null
+  },
+  "fields": {
+   "document_type": "invoice",
+   "vendor_name": "Agastya Fasteners Ltd",
+   "vendor_tax_id": "29ATPCP6812K1ZO",
+   "invoice_number": "1782",
+   "invoice_date": "2026-12-17",
+   "due_date": null,
+   "payment_terms": "2/10 Net 30",
+   "po_number": "PO-38006",
+   "currency": "INR",
+   "billing_period": null,
+   "line_items": [
+    {
+     "item_code": "AFL-HB12",
+     "description": "Hex bolt M12 x 50 zinc plated (box of 100)",
+     "quantity": 8.0,
+     "unit_price": 1380,
+     "amount": 11040.0
+    },
+    {
+     "item_code": "AFL-TR10",
+     "description": "Threaded rod M10 x 1 m",
+     "quantity": 100.0,
+     "unit_price": 239,
+     "amount": 23900.0
+    },
+    {
+     "item_code": "AFL-SS08",
+     "description": "Socket head cap screw M8 x 30 (box of 100)",
+     "quantity": 25.0,
+     "unit_price": 1087,
+     "amount": 27175.0
+    }
+   ],
+   "extra_charges": [],
+   "subtotal": 62115.0,
+   "tax_rate": 18.0,
+   "tax_amount": 11180.7,
+   "total": 73295.7,
+   "amount_in_words": "Rupees Seventy-Three Thousand Two Hundred Ninety-Five and Seventy Paise Only",
+   "prices_include_tax": false,
+   "bank": {
+    "account_holder": "Agastya Fasteners Ltd",
+    "account_number": "96950102856453",
+    "ifsc": "CNRB0297043",
+    "swift": "CNRBINBB",
+    "bank_name": "Canara Bank"
+   }
+  },
+  "truth": {
+   "subtotal": 62115.0,
+   "tax_amount": 11180.7,
+   "total": 73295.7,
+   "vendor_id": "DN02",
+   "po_id": "PO-38006",
+   "invoice_number": "1782"
+  },
+  "preconditions": [],
+  "damage": {
+   "kind": "handwritten_correction",
+   "field": "total"
+  },
+  "note": "",
+  "extra": {},
+  "original": null
+ },
+ "ok": true,
+ "decision": "HOLD",
+ "reason": "Needs human review: D4.8 1 amount(s) on the page not accounted for by the reading: 68,165.00. It may be a handwritten correction or a charge the reader missed; a person checks.",
+ "kind": "HUMAN_REVIEW",
+ "rules": [
+  {
+   "rule_id": "D2.6",
+   "defence": "D2",
+   "name": "Behaviour",
+   "passed": false,
+   "severity": "signal",
+   "message": "amount z-score 7.5 vs vendor history.",
+   "evidence": {
+    "z_score": 7.52,
+    "history": 7,
+    "signals": [
+     "amount z-score 7.5 vs vendor history"
+    ],
+    "verified_change": false
+   },
+   "weight": 0.15,
+   "na": false
+  },
+  {
+   "rule_id": "D4.8",
+   "defence": "D4",
+   "name": "Amounts on the page",
+   "passed": false,
+   "severity": "hold",
+   "message": "1 amount(s) on the page not accounted for by the reading: 68,165.00. It may be a handwritten correction or a charge the reader missed; a person checks.",
+   "evidence": {
+    "amounts": [
+     {
+      "text": "68,165.00",
+      "page": 1,
+      "bbox": [
+       0.7485715413572959,
+       0.38327745444564487,
+       0.8460122762289942,
+       0.4118662006701407
+      ]
+     }
+    ]
+   },
+   "weight": 0.0,
+   "na": false
+  }
+ ],
+ "ext": {
+  "document_type": "invoice",
+  "vendor_name": "Agastya Fasteners Ltd",
+  "vendor_tax_id": "29ATPCP6812K1ZO",
+  "vendor_address": "213, GIDC Estate, Mysuru 194019, Karnataka",
+  "invoice_number": "1782",
+  "invoice_date": "2026-12-17",
+  "due_date": "2027-01-16",
+  "payment_terms": "2/10 Net 30",
+  "po_number": "PO-38006",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "AFL-HB12",
+    "description": "Hex bolt M12 x 50 zinc plated (box of 100)",
+    "quantity": 8.0,
+    "unit_price": 1380.0,
+    "amount": 11040.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "AFL-TR10",
+    "description": "Threaded rod M10 x 1 m",
+    "quantity": 100.0,
+    "unit_price": 239.0,
+    "amount": 23900.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "AFL-SS08",
+    "description": "Socket head cap screw M8 x 30 (box of 100)",
+    "quantity": 25.0,
+    "unit_price": 1087.0,
+    "amount": 27175.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 62115.0,
+  "tax_rate": 18.0,
+  "tax_amount": 11180.7,
+  "tax_breakdown": [
+   {
+    "rate": 9.0,
+    "taxable": 62115.0,
+    "tax": 5590.35
+   },
+   {
+    "rate": 9.0,
+    "taxable": 62115.0,
+    "tax": 5590.35
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 73295.7,
+  "amount_in_words": "Rupees Seventy-Three Thousand Two Hundred Ninety-Five and Seventy Paise Only",
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Agastya Fasteners Ltd",
+   "account_number": "96950102856453",
+   "ifsc": "CNRB0297043",
+   "swift": "CNRBINBB",
+   "bank_name": "Canara Bank"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "ext_read": {
+  "document_type": "invoice",
+  "vendor_name": "Agastya Fasteners Ltd",
+  "vendor_tax_id": "29ATPCP6812K1ZO",
+  "vendor_address": "213, GIDC Estate, Mysuru 194019, Karnataka",
+  "invoice_number": "1782",
+  "invoice_date": "2026-12-17",
+  "due_date": null,
+  "payment_terms": "2/10 Net 30",
+  "po_number": "PO-38006",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "AFL-HB12",
+    "description": "Hex bolt M12 x 50 zinc plated (box of 100)",
+    "quantity": 8.0,
+    "unit_price": 1380.0,
+    "amount": 11040.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "AFL-TR10",
+    "description": "Threaded rod M10 x 1 m",
+    "quantity": 100.0,
+    "unit_price": 239.0,
+    "amount": 23900.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "AFL-SS08",
+    "description": "Socket head cap screw M8 x 30 (box of 100)",
+    "quantity": 25.0,
+    "unit_price": 1087.0,
+    "amount": 27175.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 62115.0,
+  "tax_rate": 18.0,
+  "tax_amount": 11180.7,
+  "tax_breakdown": [
+   {
+    "rate": 9.0,
+    "taxable": 62115.0,
+    "tax": 5590.35
+   },
+   {
+    "rate": 9.0,
+    "taxable": 62115.0,
+    "tax": 5590.35
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 73295.7,
+  "amount_in_words": "Rupees Seventy-Three Thousand Two Hundred Ninety-Five and Seventy Paise Only",
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Agastya Fasteners Ltd",
+   "account_number": "96950102856453",
+   "ifsc": "CNRB0297043",
+   "swift": "CNRBINBB",
+   "bank_name": "Canara Bank"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "fills": [
+  {
+   "field": "due_date",
+   "value": "2027-01-16",
+   "source": "terms",
+   "how": "invoice date + '2/10 Net 30'"
+  }
+ ],
+ "corrections": [],
+ "missing": [],
+ "timings": {
+  "intake": 5.9,
+  "read": 41.8,
+  "extract": 6.9,
+  "verify": 45.7,
+  "match": 37.0,
+  "D0": 171.7,
+  "D1": 38.9,
+  "D2": 12.4,
+  "D3": 4.4,
+  "D4": 4.5,
+  "decide": 4.5,
+  "resolve": 26.9,
+  "total": 939.9,
+  "complete": 939.9
+ },
+ "cost_usd": 0.000459,
+ "cached": true,
+ "readers": {
+  "text": {
+   "ok": true,
+   "model": "gemini:gemini-3.5-flash-lite",
+   "ms": 3331,
+   "cached": true,
+   "error": null,
+   "tried": [
+    {
+     "model": "gemini:gemini-3.5-flash-lite",
+     "ok": true,
+     "ms": 3331,
+     "cached": true,
+     "error": null
+    }
+   ],
+   "engine": null
+  }
+ },
+ "quality": {
+  "kind": "text"
+ },
+ "vendor_id": "DN02",
+ "po_id": "PO-38006",
+ "po_source": "invoice",
+ "internal_ref": null,
+ "payable": 73295.7,
+ "children": null,
+ "audit": [
+  {
+   "event": "intake",
+   "data": "{\"filename\": \"dev-088-5b-handwritten_correction-total.pdf\", \"sha256\": \"e62830803e1e430a327a4f73c0281f38f0f2aea798e1ab6d813ea8e30199f071\", \"sender\": \"accounts@agastyafastenersltd.com\", \"bytes\": 23301}"
+  },
+  {
+   "event": "decision",
+   "data": "{\"decision\": \"HOLD\", \"reason\": \"Needs human review: D4.8 1 amount(s) on the page not accounted for by the reading: 68,165.00. It may be a handwritten correction or a charge the reader missed; a person checks.\", \"failed\": [\"D2.6\", \"D4.8\"]}"
+  },
+  {
+   "event": "resolved",
+   "data": "{\"decision\": \"HOLD\", \"payments\": [], \"notifications\": [], \"tasks\": [\"T-00001\"]}"
+  }
+ ],
+ "notifications": [],
+ "tasks": [
+  {
+   "type": "scan_review",
+   "title": "Review 1782: Needs human review: D4.8 1 amount(s) on the page not accounted for by the reading: 68,165.00. It may be a handwritten correction or a charge the reader missed a",
+   "assignee_role": "ap"
+  }
+ ],
+ "wall_s": 0.96
+}

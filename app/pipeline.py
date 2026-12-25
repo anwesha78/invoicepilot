@@ -570,10 +570,11 @@ def _process_doc(db: DB, em: Emitter, run_id: str, doc: dict, sender_email, opts
                 continue
             readers[name] = dict(ok=r.data is not None, model=r.model, ms=round(r.ms), cached=r.cached, error=r.error, tried=r.extra.get("tried"),
                                  engine=doc["quality"].get("ocr_engine") if name == "ocr" else None)
+            cost += r.cost_usd
+            cached = cached and r.cached        # a replay only if EVERY answer came from the recorded cache (a failed reader is not cached)
         if tr:
             readers["transcribe"] = dict(ok=tr["ok"], model=tr["model"], error=tr["error"], tried=tr["tried"], role="grounding text")
-            cost += r.cost_usd
-            cached = cached and r.cached
+            cached = cached and bool(tr["tried"]) and all(t.get("cached") for t in tr["tried"] if t.get("ok"))
         st.data = dict(readers=readers)
     a = ra.data.model_dump() if ra and ra.data else None
     b = rb.data.model_dump() if rb and rb.data else None
@@ -604,6 +605,7 @@ def _process_doc(db: DB, em: Emitter, run_id: str, doc: dict, sender_email, opts
             bad = failing_fields(checks)
             rr = _llm_chain(llm.reextract, text_chain, text, bad)      # same fallback chain as the first read
             cost += rr.cost_usd
+            cached = cached and rr.data is not None and rr.cached
             if rr.data is None and any(llm.is_transient_error(t.get("error")) for t in rr.extra.get("tried", [])):
                 readers["reextract"] = dict(ok=False, model=rr.model, error=rr.error, tried=rr.extra.get("tried"))
             if rr.data is not None:

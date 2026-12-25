@@ -1,0 +1,430 @@
+{
+ "case_id": "dev-090-5b-stain-invoice_number",
+ "split": "dev",
+ "gt": {
+  "case_id": "dev-090-5b-stain-invoice_number",
+  "split": "dev",
+  "scenario": "5b-stain-invoice_number",
+  "template": "gst_bilingual",
+  "template_seen": true,
+  "format": "scan300",
+  "file": "dev-090-5b-stain-invoice_number.pdf",
+  "file_type": "pdf",
+  "currency": "INR",
+  "vendor_id": "DN04",
+  "sender_email": "accounts@gomtielectricals.co.in",
+  "defences": [
+   "D4"
+  ],
+  "defects": [
+   "5b"
+  ],
+  "hard_negative": false,
+  "expected": {
+   "decision": "HOLD",
+   "doc_type": "invoice",
+   "rule_ids": [
+    "D4.6"
+   ],
+   "autofills": [],
+   "corrections": [],
+   "vendor_request": [
+    "invoice_number"
+   ],
+   "children": [],
+   "payable": null
+  },
+  "fields": {
+   "document_type": "invoice",
+   "vendor_name": "Gomti Electricals Pvt Ltd",
+   "vendor_tax_id": "27GRSCR1798N1Z4",
+   "invoice_number": "1604",
+   "invoice_date": "2026-12-19",
+   "due_date": null,
+   "payment_terms": "Net 15",
+   "po_number": "PO-38009",
+   "currency": "INR",
+   "billing_period": null,
+   "line_items": [
+    {
+     "item_code": "GEP-RCD63",
+     "description": "RCCB 63A 4-pole 30 mA",
+     "quantity": 20.0,
+     "unit_price": 3821,
+     "amount": 76420.0
+    },
+    {
+     "item_code": "GEP-LED40",
+     "description": "LED panel light 40W 2x2",
+     "quantity": 8.0,
+     "unit_price": 1180,
+     "amount": 9440.0
+    },
+    {
+     "item_code": "GEP-MCB32",
+     "description": "MCB 32A 3-pole C-curve",
+     "quantity": 10.0,
+     "unit_price": 1878,
+     "amount": 18780.0
+    },
+    {
+     "item_code": "GEP-CBL4",
+     "description": "Armoured cable 4 sq mm 4-core (per m)",
+     "quantity": 50.0,
+     "unit_price": 371,
+     "amount": 18550.0
+    }
+   ],
+   "extra_charges": [],
+   "subtotal": 123190.0,
+   "tax_rate": 18.0,
+   "tax_amount": 22174.2,
+   "total": 145364.2,
+   "amount_in_words": "Rupees One Lakh Forty-Five Thousand Three Hundred Sixty-Four and Twenty Paise Only",
+   "prices_include_tax": false,
+   "bank": {
+    "account_holder": "Gomti Electricals Pvt Ltd",
+    "account_number": "31034172521353",
+    "ifsc": "ICIC0138255",
+    "swift": "ICICINBB",
+    "bank_name": "ICICI Bank"
+   }
+  },
+  "truth": {
+   "subtotal": 123190.0,
+   "tax_amount": 22174.2,
+   "total": 145364.2,
+   "vendor_id": "DN04",
+   "po_id": "PO-38009",
+   "invoice_number": "1604"
+  },
+  "preconditions": [],
+  "damage": {
+   "kind": "stain",
+   "field": "invoice_number",
+   "box_px": [
+    1871,
+    553,
+    1953,
+    602
+   ]
+  },
+  "note": "",
+  "extra": {},
+  "original": null
+ },
+ "ok": true,
+ "decision": "HOLD",
+ "reason": "Needs human review: D4.9 A stain or ink mark covers the invoice number; nothing independent can confirm it, so the vendor is asked to confirm.",
+ "kind": "HUMAN_REVIEW",
+ "rules": [
+  {
+   "rule_id": "D2.6",
+   "defence": "D2",
+   "name": "Behaviour",
+   "passed": false,
+   "severity": "signal",
+   "message": "amount z-score 8.8 vs vendor history.",
+   "evidence": {
+    "z_score": 8.8,
+    "history": 9,
+    "signals": [
+     "amount z-score 8.8 vs vendor history"
+    ],
+    "verified_change": false
+   },
+   "weight": 0.15,
+   "na": false
+  },
+  {
+   "rule_id": "D4.9",
+   "defence": "D4",
+   "name": "Marks over fields",
+   "passed": false,
+   "severity": "hold",
+   "message": "A stain or ink mark covers the invoice number; nothing independent can confirm it, so the vendor is asked to confirm.",
+   "evidence": {
+    "fields": {
+     "invoice_number": {
+      "inner": 0.793,
+      "ring": 0.014,
+      "page": 1,
+      "bbox": [
+       0.7526876133615478,
+       0.1591796875,
+       0.792731005642886,
+       0.173828125
+      ],
+      "marked": true
+     }
+    }
+   },
+   "weight": 0.0,
+   "na": false
+  }
+ ],
+ "ext": {
+  "document_type": "invoice",
+  "vendor_name": "Gomti Electricals Pvt Ltd",
+  "vendor_tax_id": "27GRSCR1 798N1Z4",
+  "vendor_address": "73, Sitapura Industrial Area, Thane 244674, Maharashtra",
+  "invoice_number": "1604",
+  "invoice_date": "2026-12-19",
+  "due_date": "2027-01-03",
+  "payment_terms": "Net 15",
+  "po_number": "PO-38009",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "GEP-RCD63",
+    "description": "RCCB 63A 4-pole 30 mA",
+    "quantity": 20.0,
+    "unit_price": 3821.0,
+    "amount": 76420.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "GEP-LED40",
+    "description": "LED panel light 40W 2x2",
+    "quantity": 8.0,
+    "unit_price": 1180.0,
+    "amount": 9440.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "GEP-MCB32",
+    "description": "MCB 32A 3-pole C-curve",
+    "quantity": 10.0,
+    "unit_price": 1878.0,
+    "amount": 18780.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "GEP-CBL4",
+    "description": "Armoured cable 4 sq mm 4-core (per m)",
+    "quantity": 50.0,
+    "unit_price": 371.0,
+    "amount": 18550.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 123190.0,
+  "tax_rate": 18.0,
+  "tax_amount": 22174.2,
+  "tax_breakdown": [
+   {
+    "rate": 18.0,
+    "taxable": 123190.0,
+    "tax": 22174.2
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 145364.2,
+  "amount_in_words": "Rupees One Lakh Forty-Five Thousand Three Hundred Sixty-Four and Twenty Paise Only",
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Gomti Electricals Pvt Ltd",
+   "account_number": "31034172521353",
+   "ifsc": "ICIC0138255",
+   "swift": "ICICINBB",
+   "bank_name": "ICICI Bank"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "ext_read": {
+  "document_type": "invoice",
+  "vendor_name": "Gomti Electricals Pvt Ltd",
+  "vendor_tax_id": "27GRSCR1 798N1Z4",
+  "vendor_address": "73, Sitapura Industrial Area, Thane 244674, Maharashtra",
+  "invoice_number": "1604",
+  "invoice_date": "2026-12-19",
+  "due_date": null,
+  "payment_terms": "Net 15",
+  "po_number": "PO-38009",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "GEP-RCD63",
+    "description": "RCCB 63A 4-pole 30 mA",
+    "quantity": 20.0,
+    "unit_price": 3821.0,
+    "amount": 76420.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "GEP-LED40",
+    "description": "LED panel light 40W 2x2",
+    "quantity": 8.0,
+    "unit_price": 1180.0,
+    "amount": 9440.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "GEP-MCB32",
+    "description": "MCB 32A 3-pole C-curve",
+    "quantity": 10.0,
+    "unit_price": 1878.0,
+    "amount": 18780.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "GEP-CBL4",
+    "description": "Armoured cable 4 sq mm 4-core (per m)",
+    "quantity": 50.0,
+    "unit_price": 371.0,
+    "amount": 18550.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 123190.0,
+  "tax_rate": 18.0,
+  "tax_amount": 22174.2,
+  "tax_breakdown": [
+   {
+    "rate": 18.0,
+    "taxable": 123190.0,
+    "tax": 22174.2
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 145364.2,
+  "amount_in_words": "Rupees One Lakh Forty-Five Thousand Three Hundred Sixty-Four and Twenty Paise Only",
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Gomti Electricals Pvt Ltd",
+   "account_number": "31034172521353",
+   "ifsc": "ICIC0138255",
+   "swift": "ICICINBB",
+   "bank_name": "ICICI Bank"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "fills": [
+  {
+   "field": "due_date",
+   "value": "2027-01-03",
+   "source": "terms",
+   "how": "invoice date + 'Net 15'"
+  }
+ ],
+ "corrections": [],
+ "missing": [],
+ "timings": {
+  "intake": 5.0,
+  "read": 256.8,
+  "extract": 8.3,
+  "verify": 35.9,
+  "match": 50.7,
+  "D0": 5.7,
+  "D1": 18.9,
+  "D2": 11.4,
+  "D3": 5.8,
+  "D4": 4.3,
+  "decide": 2.7,
+  "resolve": 168.0,
+  "total": 904.5,
+  "complete": 904.5
+ },
+ "cost_usd": 0.0009537,
+ "cached": true,
+ "readers": {
+  "ocr": {
+   "ok": true,
+   "model": "gemini:gemini-3.1-flash-lite",
+   "ms": 3473,
+   "cached": true,
+   "error": null,
+   "tried": [
+    {
+     "model": "gemini:gemini-3.1-flash-lite",
+     "ok": true,
+     "ms": 3473,
+     "cached": true,
+     "error": null
+    }
+   ],
+   "engine": "doctr"
+  },
+  "vision": {
+   "ok": true,
+   "model": "gemini:gemini-3.1-flash-lite",
+   "ms": 3405,
+   "cached": true,
+   "error": null,
+   "tried": [
+    {
+     "model": "gemini:gemini-3.1-flash-lite",
+     "ok": true,
+     "ms": 3405,
+     "cached": true,
+     "error": null
+    }
+   ],
+   "engine": null
+  }
+ },
+ "quality": {
+  "kind": "scan",
+  "rotation": 0,
+  "skew": 0.0,
+  "perspective": false,
+  "blur": 1650.7,
+  "usable": true,
+  "pages": 1,
+  "ocr_engine": "doctr",
+  "ocr_conf": 0.959
+ },
+ "vendor_id": "DN04",
+ "po_id": "PO-38009",
+ "po_source": "invoice",
+ "internal_ref": null,
+ "payable": 145364.2,
+ "children": null,
+ "audit": [
+  {
+   "event": "intake",
+   "data": "{\"filename\": \"dev-090-5b-stain-invoice_number.pdf\", \"sha256\": \"50795a47944c161dc826d14d7acd5db5683e3a58624d3ca0478718102862b97a\", \"sender\": \"accounts@gomtielectricals.co.in\", \"bytes\": 610489}"
+  },
+  {
+   "event": "decision",
+   "data": "{\"decision\": \"HOLD\", \"reason\": \"Needs human review: D4.9 A stain or ink mark covers the invoice number; nothing independent can confirm it, so the vendor is asked to confirm.\", \"failed\": [\"D2.6\", \"D4.9\"]}"
+  },
+  {
+   "event": "resolved",
+   "data": "{\"decision\": \"HOLD\", \"payments\": [], \"notifications\": [], \"tasks\": [\"T-00001\"]}"
+  }
+ ],
+ "notifications": [],
+ "tasks": [
+  {
+   "type": "scan_review",
+   "title": "Review 1604: Needs human review: D4.9 A stain or ink mark covers the invoice number and nothing independent can confirm it, so the vendor is asked to confirm.",
+   "assignee_role": "ap"
+  }
+ ],
+ "wall_s": 0.92
+}

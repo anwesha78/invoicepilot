@@ -1,0 +1,348 @@
+{
+ "case_id": "dev-008-happy-freight_on_po",
+ "split": "dev",
+ "gt": {
+  "case_id": "dev-008-happy-freight_on_po",
+  "split": "dev",
+  "scenario": "happy-freight_on_po",
+  "template": "corporate",
+  "template_seen": true,
+  "format": "born_digital",
+  "file": "dev-008-happy-freight_on_po.pdf",
+  "file_type": "pdf",
+  "currency": "INR",
+  "vendor_id": "D06",
+  "sender_email": "accounts@kanchanfasteners.in",
+  "defences": [],
+  "defects": [],
+  "hard_negative": false,
+  "expected": {
+   "decision": "APPROVED",
+   "doc_type": "invoice",
+   "rule_ids": [],
+   "autofills": [],
+   "corrections": [],
+   "vendor_request": [],
+   "children": [],
+   "payable": null
+  },
+  "fields": {
+   "document_type": "invoice",
+   "vendor_name": "Kanchan Fasteners Private Limited",
+   "vendor_tax_id": "23KRTCX2214J1ZW",
+   "invoice_number": "1326",
+   "invoice_date": "2026-12-19",
+   "due_date": null,
+   "payment_terms": "2/10 Net 30",
+   "po_number": "PO-30014",
+   "currency": "INR",
+   "billing_period": null,
+   "line_items": [
+    {
+     "item_code": "KFP-SS08",
+     "description": "Socket head cap screw M8 x 30 (box of 100)",
+     "quantity": 60.0,
+     "unit_price": 880,
+     "amount": 52800.0
+    },
+    {
+     "item_code": "KFP-NT12",
+     "description": "Hex nut M12 grade 8 (box of 100)",
+     "quantity": 100.0,
+     "unit_price": 599,
+     "amount": 59900.0
+    },
+    {
+     "item_code": "KFP-HB12",
+     "description": "Hex bolt M12 x 50 zinc plated (box of 100)",
+     "quantity": 20.0,
+     "unit_price": 1604,
+     "amount": 32080.0
+    }
+   ],
+   "extra_charges": [
+    {
+     "description": "Freight charges",
+     "amount": 1800.0
+    }
+   ],
+   "subtotal": 146580.0,
+   "tax_rate": 18.0,
+   "tax_amount": 26384.4,
+   "total": 172964.4,
+   "amount_in_words": "Rupees One Lakh Seventy-Two Thousand Nine Hundred Sixty-Four and Forty Paise Only",
+   "prices_include_tax": false,
+   "bank": {
+    "account_holder": "Kanchan Fasteners Private Limited",
+    "account_number": "35153142393306",
+    "ifsc": "SBIN0163392",
+    "swift": "SBININBB",
+    "bank_name": "State Bank of India"
+   }
+  },
+  "truth": {
+   "subtotal": 146580.0,
+   "tax_amount": 26384.4,
+   "total": 172964.4,
+   "vendor_id": "D06",
+   "po_id": "PO-30014",
+   "invoice_number": "1326"
+  },
+  "preconditions": [],
+  "damage": {},
+  "note": "freight_on_po",
+  "extra": {},
+  "original": null
+ },
+ "ok": true,
+ "decision": "APPROVED",
+ "reason": "All checks passed: duplicates (D1), bank (D2), 3-way match (D3) and data quality (D4). Work completed automatically: D4.6. Signals noted (not blocking): D2.6 amount z-score 14.9 vs vendor history.",
+ "kind": "STRAIGHT_THROUGH",
+ "rules": [
+  {
+   "rule_id": "D2.6",
+   "defence": "D2",
+   "name": "Behaviour",
+   "passed": false,
+   "severity": "signal",
+   "message": "amount z-score 14.9 vs vendor history.",
+   "evidence": {
+    "z_score": 14.89,
+    "history": 8,
+    "signals": [
+     "amount z-score 14.9 vs vendor history"
+    ],
+    "verified_change": false
+   },
+   "weight": 0.15,
+   "na": false
+  }
+ ],
+ "ext": {
+  "document_type": "invoice",
+  "vendor_name": "Kanchan Fasteners Private Limited",
+  "vendor_tax_id": "23KRTCX2214J1ZW",
+  "vendor_address": "55, Peenya Industrial Area, Indore 127380, Madhya Pradesh",
+  "invoice_number": "1326",
+  "invoice_date": "2026-12-19",
+  "due_date": "2027-01-18",
+  "payment_terms": "2/10 Net 30",
+  "po_number": "PO-30014",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "KFP-SS08",
+    "description": "Socket head cap screw M8 x 30 (box of 100)",
+    "quantity": 60.0,
+    "unit_price": 880.0,
+    "amount": 52800.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "KFP-NT12",
+    "description": "Hex nut M12 grade 8 (box of 100)",
+    "quantity": 100.0,
+    "unit_price": 599.0,
+    "amount": 59900.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "KFP-HB12",
+    "description": "Hex bolt M12 x 50 zinc plated (box of 100)",
+    "quantity": 20.0,
+    "unit_price": 1604.0,
+    "amount": 32080.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [
+   {
+    "description": "Freight charges",
+    "amount": 1800.0
+   }
+  ],
+  "subtotal": 146580.0,
+  "tax_rate": 18.0,
+  "tax_amount": 26384.4,
+  "tax_breakdown": [
+   {
+    "rate": 18.0,
+    "taxable": 146580.0,
+    "tax": 26384.4
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 172964.4,
+  "amount_in_words": "Rupees One Lakh Seventy-Two Thousand Nine Hundred Sixty-Four and Forty Paise Only",
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Kanchan Fasteners Private Limited",
+   "account_number": "35153142393306",
+   "ifsc": "SBIN0163392",
+   "swift": "SBININBB",
+   "bank_name": "State Bank of India"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "ext_read": {
+  "document_type": "invoice",
+  "vendor_name": "Kanchan Fasteners Private Limited",
+  "vendor_tax_id": "23KRTCX2214J1ZW",
+  "vendor_address": "55, Peenya Industrial Area, Indore 127380, Madhya Pradesh",
+  "invoice_number": "1326",
+  "invoice_date": "2026-12-19",
+  "due_date": null,
+  "payment_terms": "2/10 Net 30",
+  "po_number": "PO-30014",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "KFP-SS08",
+    "description": "Socket head cap screw M8 x 30 (box of 100)",
+    "quantity": 60.0,
+    "unit_price": 880.0,
+    "amount": 52800.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "KFP-NT12",
+    "description": "Hex nut M12 grade 8 (box of 100)",
+    "quantity": 100.0,
+    "unit_price": 599.0,
+    "amount": 59900.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "KFP-HB12",
+    "description": "Hex bolt M12 x 50 zinc plated (box of 100)",
+    "quantity": 20.0,
+    "unit_price": 1604.0,
+    "amount": 32080.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [
+   {
+    "description": "Freight charges",
+    "amount": 1800.0
+   }
+  ],
+  "subtotal": 146580.0,
+  "tax_rate": 18.0,
+  "tax_amount": 26384.4,
+  "tax_breakdown": [
+   {
+    "rate": 18.0,
+    "taxable": 146580.0,
+    "tax": 26384.4
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 172964.4,
+  "amount_in_words": "Rupees One Lakh Seventy-Two Thousand Nine Hundred Sixty-Four and Forty Paise Only",
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Kanchan Fasteners Private Limited",
+   "account_number": "35153142393306",
+   "ifsc": "SBIN0163392",
+   "swift": "SBININBB",
+   "bank_name": "State Bank of India"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "fills": [
+  {
+   "field": "due_date",
+   "value": "2027-01-18",
+   "source": "terms",
+   "how": "invoice date + '2/10 Net 30'"
+  }
+ ],
+ "corrections": [],
+ "missing": [],
+ "timings": {
+  "intake": 2.8,
+  "read": 26.7,
+  "extract": 2.6,
+  "verify": 26.0,
+  "match": 34.4,
+  "D0": 2.7,
+  "D1": 17.0,
+  "D2": 6.5,
+  "D3": 3.0,
+  "D4": 2.2,
+  "decide": 2.3,
+  "resolve": 61.2,
+  "total": 412.9,
+  "complete": 412.9
+ },
+ "cost_usd": 0.0004397,
+ "cached": true,
+ "readers": {
+  "text": {
+   "ok": true,
+   "model": "gemini:gemini-3.1-flash-lite",
+   "ms": 3040,
+   "cached": true,
+   "error": null,
+   "tried": [
+    {
+     "model": "gemini:gemini-3.1-flash-lite",
+     "ok": true,
+     "ms": 3040,
+     "cached": true,
+     "error": null
+    }
+   ],
+   "engine": null
+  }
+ },
+ "quality": {
+  "kind": "text"
+ },
+ "vendor_id": "D06",
+ "po_id": "PO-30014",
+ "po_source": "invoice",
+ "internal_ref": null,
+ "payable": 172964.4,
+ "children": null,
+ "audit": [
+  {
+   "event": "intake",
+   "data": "{\"filename\": \"dev-008-happy-freight_on_po.pdf\", \"sha256\": \"46816ab2bbea155a5d0272bb8f42f40c19a76dc684e2aa8836d055c6e2d9da5c\", \"sender\": \"accounts@kanchanfasteners.in\", \"bytes\": 3238}"
+  },
+  {
+   "event": "decision",
+   "data": "{\"decision\": \"APPROVED\", \"reason\": \"All checks passed: duplicates (D1), bank (D2), 3-way match (D3) and data quality (D4). Work completed automatically: D4.6. Signals noted (not blocking): D2.6 amount z-score 14.9 vs vendor history.\", \"failed\": [\"D2.6\"]}"
+  },
+  {
+   "event": "resolved",
+   "data": "{\"decision\": \"APPROVED\", \"payments\": [\"PAY-00001\"], \"notifications\": [], \"tasks\": []}"
+  }
+ ],
+ "notifications": [],
+ "tasks": [],
+ "wall_s": 0.42
+}

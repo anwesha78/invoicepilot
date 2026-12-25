@@ -1,0 +1,353 @@
+{
+ "case_id": "dev-006-happy-multirate",
+ "split": "dev",
+ "gt": {
+  "case_id": "dev-006-happy-multirate",
+  "split": "dev",
+  "scenario": "happy-multirate",
+  "template": "corporate",
+  "template_seen": true,
+  "format": "landscape",
+  "file": "dev-006-happy-multirate.pdf",
+  "file_type": "pdf",
+  "currency": "INR",
+  "vendor_id": "D05",
+  "sender_email": "accounts@krishnapackagingltd.co.in",
+  "defences": [],
+  "defects": [],
+  "hard_negative": false,
+  "expected": {
+   "decision": "APPROVED",
+   "doc_type": "invoice",
+   "rule_ids": [],
+   "autofills": [],
+   "corrections": [],
+   "vendor_request": [],
+   "children": [],
+   "payable": null
+  },
+  "fields": {
+   "document_type": "invoice",
+   "vendor_name": "Krishna Packaging Ltd",
+   "vendor_tax_id": "19KHVCH4109F1ZN",
+   "invoice_number": "KPL1542",
+   "invoice_date": "2026-12-18",
+   "due_date": null,
+   "payment_terms": "Net 30",
+   "po_number": "PO-30010",
+   "currency": "INR",
+   "billing_period": null,
+   "line_items": [
+    {
+     "item_code": "KPL-SW50",
+     "description": "Stretch wrap film 500 mm roll",
+     "quantity": 120.0,
+     "unit_price": 837,
+     "amount": 100440.0
+    },
+    {
+     "item_code": "KPL-CB5P",
+     "description": "Corrugated box 5-ply 18x12x12 in",
+     "quantity": 250.0,
+     "unit_price": 42.94,
+     "amount": 10735.0
+    },
+    {
+     "item_code": "KPL-ST16",
+     "description": "PP strapping roll 16 mm",
+     "quantity": 100.0,
+     "unit_price": 702,
+     "amount": 70200.0
+    }
+   ],
+   "extra_charges": [],
+   "subtotal": 181375.0,
+   "tax_rate": null,
+   "tax_amount": 15378.3,
+   "total": 196753.3,
+   "amount_in_words": "Rupees One Lakh Ninety-Six Thousand Seven Hundred Fifty-Three and Thirty Paise Only",
+   "prices_include_tax": false,
+   "bank": {
+    "account_holder": "Krishna Packaging Ltd",
+    "account_number": "68011516893199",
+    "ifsc": "SBIN0732851",
+    "swift": "SBININBB",
+    "bank_name": "State Bank of India"
+   }
+  },
+  "truth": {
+   "subtotal": 181375.0,
+   "tax_amount": 15378.3,
+   "total": 196753.3,
+   "vendor_id": "D05",
+   "po_id": "PO-30010",
+   "invoice_number": "KPL1542"
+  },
+  "preconditions": [],
+  "damage": {},
+  "note": "multirate",
+  "extra": {},
+  "original": null
+ },
+ "ok": true,
+ "decision": "APPROVED",
+ "reason": "All checks passed: duplicates (D1), bank (D2), 3-way match (D3) and data quality (D4). Work completed automatically: D4.6. Signals noted (not blocking): D2.6 amount z-score 114.7 vs vendor history.",
+ "kind": "STRAIGHT_THROUGH",
+ "rules": [
+  {
+   "rule_id": "D2.6",
+   "defence": "D2",
+   "name": "Behaviour",
+   "passed": false,
+   "severity": "signal",
+   "message": "amount z-score 114.7 vs vendor history.",
+   "evidence": {
+    "z_score": 114.68,
+    "history": 9,
+    "signals": [
+     "amount z-score 114.7 vs vendor history"
+    ],
+    "verified_change": false
+   },
+   "weight": 0.15,
+   "na": false
+  }
+ ],
+ "ext": {
+  "document_type": "invoice",
+  "vendor_name": "Krishna Packaging Ltd",
+  "vendor_tax_id": "19KHVCH4109F1ZN",
+  "vendor_address": "190, Pithampur Sector 3, Kolkata 690839, West Bengal",
+  "invoice_number": "KPL1542",
+  "invoice_date": "2026-12-18",
+  "due_date": "2027-01-17",
+  "payment_terms": "Net 30",
+  "po_number": "PO-30010",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "KPL-SW50",
+    "description": "Stretch wrap film 500 mm roll",
+    "quantity": 120.0,
+    "unit_price": 837.0,
+    "amount": 100440.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "KPL-CB5P",
+    "description": "Corrugated box 5-ply 18x12x12 in",
+    "quantity": 250.0,
+    "unit_price": 42.94,
+    "amount": 10735.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "KPL-ST16",
+    "description": "PP strapping roll 16 mm",
+    "quantity": 100.0,
+    "unit_price": 702.0,
+    "amount": 70200.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 181375.0,
+  "tax_rate": null,
+  "tax_amount": 15378.3,
+  "tax_breakdown": [
+   {
+    "rate": 5.0,
+    "taxable": 100440.0,
+    "tax": 5022.0
+   },
+   {
+    "rate": 12.0,
+    "taxable": 70200.0,
+    "tax": 8424.0
+   },
+   {
+    "rate": 18.0,
+    "taxable": 10735.0,
+    "tax": 1932.3
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 196753.3,
+  "amount_in_words": "Rupees One Lakh Ninety-Six Thousand Seven Hundred Fifty-Three and Thirty Paise Only",
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Krishna Packaging Ltd",
+   "account_number": "68011516893199",
+   "ifsc": "SBIN0732851",
+   "swift": "SBININBB",
+   "bank_name": "State Bank of India"
+  },
+  "confidence": {
+   "vendor_name": 0.99,
+   "invoice_number": 0.99,
+   "invoice_date": 0.99,
+   "po_number": 0.99,
+   "line_items": 0.98,
+   "total": 0.99,
+   "bank": 0.99
+  }
+ },
+ "ext_read": {
+  "document_type": "invoice",
+  "vendor_name": "Krishna Packaging Ltd",
+  "vendor_tax_id": "19KHVCH4109F1ZN",
+  "vendor_address": "190, Pithampur Sector 3, Kolkata 690839, West Bengal",
+  "invoice_number": "KPL1542",
+  "invoice_date": "2026-12-18",
+  "due_date": null,
+  "payment_terms": "Net 30",
+  "po_number": "PO-30010",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "KPL-SW50",
+    "description": "Stretch wrap film 500 mm roll",
+    "quantity": 120.0,
+    "unit_price": 837.0,
+    "amount": 100440.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "KPL-CB5P",
+    "description": "Corrugated box 5-ply 18x12x12 in",
+    "quantity": 250.0,
+    "unit_price": 42.94,
+    "amount": 10735.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "KPL-ST16",
+    "description": "PP strapping roll 16 mm",
+    "quantity": 100.0,
+    "unit_price": 702.0,
+    "amount": 70200.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 181375.0,
+  "tax_rate": null,
+  "tax_amount": 15378.3,
+  "tax_breakdown": [
+   {
+    "rate": 5.0,
+    "taxable": 100440.0,
+    "tax": 5022.0
+   },
+   {
+    "rate": 12.0,
+    "taxable": 70200.0,
+    "tax": 8424.0
+   },
+   {
+    "rate": 18.0,
+    "taxable": 10735.0,
+    "tax": 1932.3
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 196753.3,
+  "amount_in_words": "Rupees One Lakh Ninety-Six Thousand Seven Hundred Fifty-Three and Thirty Paise Only",
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Krishna Packaging Ltd",
+   "account_number": "68011516893199",
+   "ifsc": "SBIN0732851",
+   "swift": "SBININBB",
+   "bank_name": "State Bank of India"
+  },
+  "confidence": {
+   "vendor_name": 0.99,
+   "invoice_number": 0.99,
+   "invoice_date": 0.99,
+   "po_number": 0.99,
+   "line_items": 0.98,
+   "total": 0.99,
+   "bank": 0.99
+  }
+ },
+ "fills": [
+  {
+   "field": "due_date",
+   "value": "2027-01-17",
+   "source": "terms",
+   "how": "invoice date + 'Net 30'"
+  }
+ ],
+ "corrections": [],
+ "missing": [],
+ "timings": {
+  "intake": 3.6,
+  "read": 21.8,
+  "extract": 2.2,
+  "verify": 23.4,
+  "match": 16.6,
+  "D0": 1.7,
+  "D1": 27.8,
+  "D2": 5.6,
+  "D3": 17.1,
+  "D4": 2.1,
+  "decide": 1.7,
+  "resolve": 50.7,
+  "total": 595.2,
+  "complete": 595.2
+ },
+ "cost_usd": 0.00129105,
+ "cached": true,
+ "readers": {
+  "text": {
+   "ok": true,
+   "model": "groq:openai/gpt-oss-120b",
+   "ms": 2742,
+   "cached": true,
+   "error": null,
+   "tried": [
+    {
+     "model": "groq:openai/gpt-oss-120b",
+     "ok": true,
+     "ms": 2742,
+     "cached": true,
+     "error": null
+    }
+   ],
+   "engine": null
+  }
+ },
+ "quality": {
+  "kind": "text"
+ },
+ "vendor_id": "D05",
+ "po_id": "PO-30010",
+ "po_source": "invoice",
+ "internal_ref": null,
+ "payable": 196753.3,
+ "children": null,
+ "audit": [
+  {
+   "event": "intake",
+   "data": "{\"filename\": \"dev-006-happy-multirate.pdf\", \"sha256\": \"0519e8d32e58af305b0f65decd1bffcd43c72adaebeaac879fee638b7e387fdc\", \"sender\": \"accounts@krishnapackagingltd.co.in\", \"bytes\": 3143}"
+  },
+  {
+   "event": "decision",
+   "data": "{\"decision\": \"APPROVED\", \"reason\": \"All checks passed: duplicates (D1), bank (D2), 3-way match (D3) and data quality (D4). Work completed automatically: D4.6. Signals noted (not blocking): D2.6 amount z-score 114.7 vs vendor history.\", \"failed\": [\"D2.6\"]}"
+  },
+  {
+   "event": "resolved",
+   "data": "{\"decision\": \"APPROVED\", \"payments\": [\"PAY-00001\"], \"notifications\": [], \"tasks\": []}"
+  }
+ ],
+ "notifications": [],
+ "tasks": [],
+ "wall_s": 0.61
+}

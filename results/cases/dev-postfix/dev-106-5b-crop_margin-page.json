@@ -1,0 +1,373 @@
+{
+ "case_id": "dev-106-5b-crop_margin-page",
+ "split": "dev",
+ "gt": {
+  "case_id": "dev-106-5b-crop_margin-page",
+  "split": "dev",
+  "scenario": "5b-crop_margin-page",
+  "template": "gst_bilingual",
+  "template_seen": true,
+  "format": "scan300",
+  "file": "dev-106-5b-crop_margin-page.pdf",
+  "file_type": "pdf",
+  "currency": "INR",
+  "vendor_id": "DM04",
+  "sender_email": "accounts@lohitutilitiesindustri.co.in",
+  "defences": [
+   "D4"
+  ],
+  "defects": [
+   "5b"
+  ],
+  "hard_negative": false,
+  "expected": {
+   "decision": "APPROVED",
+   "doc_type": "invoice",
+   "rule_ids": [],
+   "autofills": [],
+   "corrections": [],
+   "vendor_request": [],
+   "children": [],
+   "payable": null
+  },
+  "fields": {
+   "document_type": "invoice",
+   "vendor_name": "Lohit Utilities Industries",
+   "vendor_tax_id": "08LKCCJ3143U1Z4",
+   "invoice_number": "INV-01660",
+   "invoice_date": "2026-12-15",
+   "due_date": null,
+   "payment_terms": "Net 15",
+   "po_number": "PO-39004",
+   "currency": "INR",
+   "billing_period": null,
+   "line_items": [
+    {
+     "item_code": "LUI-BBND",
+     "description": "Leased line 200 Mbps - monthly rental",
+     "quantity": 5.0,
+     "unit_price": 35606,
+     "amount": 178030.0
+    },
+    {
+     "item_code": "LUI-WTR",
+     "description": "Treated water supply (per kL)",
+     "quantity": 250.0,
+     "unit_price": 60.32,
+     "amount": 15080.0
+    },
+    {
+     "item_code": "LUI-PWR",
+     "description": "Electricity supply - HT connection (per kWh)",
+     "quantity": 200.0,
+     "unit_price": 9.02,
+     "amount": 1804.0
+    }
+   ],
+   "extra_charges": [],
+   "subtotal": 194914.0,
+   "tax_rate": 18.0,
+   "tax_amount": 35084.52,
+   "total": 229998.52,
+   "amount_in_words": "Rupees Two Lakh Twenty-Nine Thousand Nine Hundred Ninety-Eight and Fifty-Two Paise Only",
+   "prices_include_tax": false,
+   "bank": {
+    "account_holder": "Lohit Utilities Industries",
+    "account_number": "44746090341474",
+    "ifsc": "HDFC0882389",
+    "swift": "HDFCINBB",
+    "bank_name": "HDFC Bank"
+   }
+  },
+  "truth": {
+   "subtotal": 194914.0,
+   "tax_amount": 35084.52,
+   "total": 229998.52,
+   "vendor_id": "DM04",
+   "po_id": "PO-39004",
+   "invoice_number": "INV-01660"
+  },
+  "preconditions": [],
+  "damage": {
+   "kind": "crop_margin",
+   "field": null,
+   "crop_frac": 0.0272
+  },
+  "note": "",
+  "extra": {},
+  "original": null
+ },
+ "ok": true,
+ "decision": "APPROVED",
+ "reason": "All checks passed: duplicates (D1), bank (D2), 3-way match (D3) and data quality (D4). Work completed automatically: D4.1, D4.6. Signals noted (not blocking): D2.6 amount z-score 26.9 vs vendor history.",
+ "kind": "STRAIGHT_THROUGH",
+ "rules": [
+  {
+   "rule_id": "D2.6",
+   "defence": "D2",
+   "name": "Behaviour",
+   "passed": false,
+   "severity": "signal",
+   "message": "amount z-score 26.9 vs vendor history.",
+   "evidence": {
+    "z_score": 26.92,
+    "history": 10,
+    "signals": [
+     "amount z-score 26.9 vs vendor history"
+    ],
+    "verified_change": false
+   },
+   "weight": 0.15,
+   "na": false
+  }
+ ],
+ "ext": {
+  "document_type": "invoice",
+  "vendor_name": "Lohit Utilities Industries",
+  "vendor_tax_id": "08LKCCJ3143U1Z4",
+  "vendor_address": "55, Bommasandra Industrial Area, Jaipur 514983, Rajasthan",
+  "invoice_number": "INV-01660",
+  "invoice_date": "2026-12-15",
+  "due_date": "2026-12-30",
+  "payment_terms": "Net 15",
+  "po_number": "PO-39004",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "LUI-BBND",
+    "description": "Leased line 200 Mbps monthly rental",
+    "quantity": 5.0,
+    "unit_price": 35606.0,
+    "amount": 178030.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "LUI-WTR",
+    "description": "Treated water supply (per KL)",
+    "quantity": 250.0,
+    "unit_price": 60.32,
+    "amount": 15080.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "LUI-PWR",
+    "description": "Electricity supply HT connection (per kWh)",
+    "quantity": 200.0,
+    "unit_price": 9.02,
+    "amount": 1804.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 194914.0,
+  "tax_rate": 18.0,
+  "tax_amount": 35084.52,
+  "tax_breakdown": [
+   {
+    "rate": 18.0,
+    "taxable": 194914.0,
+    "tax": 35084.52
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 229998.52,
+  "amount_in_words": "Rupees Two Lakh Twenty-Nine Thousand Nine Hundred Ninety-Eight and Fifty-Two Paise Only",
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Lohit Utilities Industries",
+   "account_number": "44746090341474",
+   "ifsc": "HDFC0882389",
+   "swift": "HDFCINBB",
+   "bank_name": "HDFC Bank"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "ext_read": {
+  "document_type": "invoice",
+  "vendor_name": "Lohit Utilities Industries",
+  "vendor_tax_id": "08LKCCJ3143U124",
+  "vendor_address": "55, Bommasandra Industrial Area, Jaipur 514983, Rajasthan",
+  "invoice_number": "INV-01660",
+  "invoice_date": "2026-12-15",
+  "due_date": null,
+  "payment_terms": "Net 15",
+  "po_number": "PO-39004",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "LUI-BBND",
+    "description": "Leased line 200 Mbps monthly rental",
+    "quantity": 5.0,
+    "unit_price": 35606.0,
+    "amount": 178030.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "LUI-WTR",
+    "description": "Treated water supply (per KL)",
+    "quantity": 250.0,
+    "unit_price": 60.32,
+    "amount": 15080.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "LUI-PWR",
+    "description": "Electricity supply HT connection (per kWh)",
+    "quantity": 200.0,
+    "unit_price": 9.02,
+    "amount": 1804.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 194914.0,
+  "tax_rate": 18.0,
+  "tax_amount": 35084.52,
+  "tax_breakdown": [
+   {
+    "rate": 18.0,
+    "taxable": 194914.0,
+    "tax": 35084.52
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 229998.52,
+  "amount_in_words": "Rupees Two Lakh Twenty-Nine Thousand Nine Hundred Ninety-Eight and Fifty-Two Paise Only",
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Lohit Utilities Industries",
+   "account_number": "44746090341474",
+   "ifsc": "HDFC0882389",
+   "swift": "HDFCINBB",
+   "bank_name": "HDFC Bank"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "fills": [
+  {
+   "field": "due_date",
+   "value": "2026-12-30",
+   "source": "terms",
+   "how": "invoice date + 'Net 15'"
+  }
+ ],
+ "corrections": [
+  {
+   "field": "vendor_tax_id",
+   "from": "08LKCCJ3143U124",
+   "to": "08LKCCJ3143U1Z4",
+   "why": "look-alike; unique candidate with valid check character, matches vendor master"
+  }
+ ],
+ "missing": [],
+ "timings": {
+  "intake": 2.4,
+  "read": 128.7,
+  "extract": 33.1,
+  "verify": 34.1,
+  "match": 22.4,
+  "D0": 4.5,
+  "D1": 116.1,
+  "D2": 7.8,
+  "D3": 4.3,
+  "D4": 3.5,
+  "decide": 3.2,
+  "resolve": 142.2,
+  "total": 747.9,
+  "complete": 747.9
+ },
+ "cost_usd": 0.0025337199999999997,
+ "cached": true,
+ "readers": {
+  "ocr": {
+   "ok": true,
+   "model": "gemini:gemini-3.1-flash-lite",
+   "ms": 5133,
+   "cached": true,
+   "error": null,
+   "tried": [
+    {
+     "model": "gemini:gemini-3.1-flash-lite",
+     "ok": true,
+     "ms": 5133,
+     "cached": true,
+     "error": null
+    }
+   ],
+   "engine": "doctr"
+  },
+  "vision": {
+   "ok": true,
+   "model": "groq:qwen/qwen3.8-27b",
+   "ms": 8269,
+   "cached": true,
+   "error": null,
+   "tried": [
+    {
+     "model": "groq:qwen/qwen3.8-27b",
+     "ok": true,
+     "ms": 8269,
+     "cached": true,
+     "error": null
+    }
+   ],
+   "engine": null
+  }
+ },
+ "quality": {
+  "kind": "scan",
+  "rotation": 0,
+  "skew": 0.4,
+  "perspective": false,
+  "blur": 1330.2,
+  "usable": true,
+  "pages": 1,
+  "ocr_engine": "doctr",
+  "ocr_conf": 0.962
+ },
+ "vendor_id": "DM04",
+ "po_id": "PO-39004",
+ "po_source": "invoice",
+ "internal_ref": null,
+ "payable": 229998.52,
+ "children": null,
+ "audit": [
+  {
+   "event": "intake",
+   "data": "{\"filename\": \"dev-106-5b-crop_margin-page.pdf\", \"sha256\": \"7b57a94231140b5859ba5d60000c9c2531f56252d0468b82d8d0e3337f065c9a\", \"sender\": \"accounts@lohitutilitiesindustri.co.in\", \"bytes\": 485471}"
+  },
+  {
+   "event": "decision",
+   "data": "{\"decision\": \"APPROVED\", \"reason\": \"All checks passed: duplicates (D1), bank (D2), 3-way match (D3) and data quality (D4). Work completed automatically: D4.1, D4.6. Signals noted (not blocking): D2.6 amount z-score 26.9 vs vendor history.\", \"failed\": [\"D2.6\"]}"
+  },
+  {
+   "event": "resolved",
+   "data": "{\"decision\": \"APPROVED\", \"payments\": [\"PAY-00001\"], \"notifications\": [], \"tasks\": []}"
+  }
+ ],
+ "notifications": [],
+ "tasks": [],
+ "wall_s": 0.77
+}
