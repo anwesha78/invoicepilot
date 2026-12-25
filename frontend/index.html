@@ -9,7 +9,12 @@
     <title>InvoicePilot · every invoice read, checked and decided</title>
   </head>
   <body>
-    <div id="root"></div>
+    <div id="root">
+      <div role="status" aria-live="polite" style="font-family:system-ui,sans-serif;max-width:34rem;margin:18vh auto;padding:0 1.5rem;color:#1E1C19;text-align:center">
+        <p style="font-size:1.1rem;font-weight:600;margin:0 0 .5rem">Loading InvoicePilot…</p>
+        <p style="font-size:.9rem;color:#6b665e;margin:0">First load may take up to a minute: the free host sleeps when idle and wakes on the first visit.</p>
+      </div>
+    </div>
     <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>

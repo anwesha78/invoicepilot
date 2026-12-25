@@ -1,4 +1,5 @@
-"""Deploy InvoicePilot to a Hugging Face Space (Docker SDK).
+"""Deploy InvoicePilot to a Hugging Face Space (Docker SDK). Superseded: Docker Spaces now need HF PRO; the hosted demo runs on
+Render instead (render.yaml + Dockerfile.render). Kept for anyone with PRO.
 
 Uploads only what the app needs (code, UI source, master data, demo files + recorded fixtures, results, docs) with
 huggingface_hub, which stores binary files the way the Hub requires. Uses the token saved by `hf auth login`; it never reads

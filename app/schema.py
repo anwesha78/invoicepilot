@@ -156,3 +156,14 @@ class WireInvoice(InvoiceExtraction):
     tax_breakdown: list[WTaxRow] = Field(default_factory=list)
     bank: WBankDetails = Field(default_factory=WBankDetails)
     confidence: WFieldConfidence
+
+
+# ---------------------------------------------------------------- cloud reader mode: page transcription by a vision model (in place of OCR)
+class TranscriptLine(BaseModel):
+    text: str
+    box_2d: Optional[list[float]] = None     # [ymin, xmin, ymax, xmax] in 0-1000 page coordinates, if the model gives one
+
+
+class PageTranscript(BaseModel):
+    lines: list[TranscriptLine] = Field(default_factory=list)
+    upside_down: bool = False

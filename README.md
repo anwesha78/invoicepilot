@@ -11,7 +11,7 @@ GL entry, vendor and controller emails, review tasks, watches that release held 
 interval, the one method used for every false-approval figure here. It is a measurement on 58 synthetic should-not-pay invoices, not
 a guarantee: the earlier test sets v1 and v2 each had a 3.7% false-approval rate (see [Results](#results)).
 
-* Live app: _Hugging Face Space URL (added at deploy)_
+* Live app: _Render URL (added at deploy)_. The hosted demo reads scans with two vision models instead of OCR + vision; all evaluated numbers below are from the OCR + vision configuration.
 * Evaluation report (generated, never hand-typed): [`results/report.md`](results/report.md) · method: [`docs/dataset.md`](docs/dataset.md)
 * Demo walkthrough: [`docs/demo_script.md`](docs/demo_script.md) · Q&A: [`docs/interview_notes.md`](docs/interview_notes.md)
 
@@ -313,7 +313,7 @@ so a real company can never receive mail. Every message, including refused and l
 **Tasks / Outbox** page, which is the always-on fallback.
 
 Transports, picked by `EMAIL_MODE=auto` in this order:
-1. **Brevo** (HTTPS API, `BREVO_API_KEY`). Works on Hugging Face Spaces, where SMTP ports are blocked.
+1. **Brevo** (HTTPS API, `BREVO_API_KEY`). Works on hosts where outbound SMTP ports are blocked.
 2. **Resend** (HTTPS API, `RESEND_API_KEY`). Without your own domain it delivers only to the address you signed up with.
 3. Gmail SMTP (`GMAIL_APP_PASSWORD`), for local use.
 4. log: outbox only.
@@ -329,8 +329,20 @@ make reset-demo               # clean demo DB before a demo
 make eval                     # frozen test set -> results/report.md
 ```
 
-On the public Space, `PUBLIC_MODE=1` caps live uploads, because they spend free-tier quota: 10 MB, 5 per visitor per hour and
+On the hosted demo, `PUBLIC_MODE=1` caps live uploads, because they spend free-tier quota: 10 MB, 5 per visitor per hour and
 50 per day in all. Over a limit, the page says so and the demo invoices still run. Locally the flag is off.
+
+**Hosted demo (Render free tier, 512 MB): `READER_MODE=cloud`.** The image (`Dockerfile.render`, `requirements-cloud.txt`) has no
+local OCR engine (no docTR, torch, RapidOCR or onnxruntime). Text PDFs are read exactly as in the evaluation (text layer + text LLM).
+Scans and photos are read by two vision models, Gemini (primary) and Groq qwen (second), reconciled by the same merge as OCR + vision,
+and grounded on a Gemini line-by-line transcription of the page, which stands in for OCR words; arithmetic and all rules are unchanged.
+If either reader or the transcription is unavailable, the scan is held (D4.2), never approved. To fit 512 MB, scanned pages are worked
+on at most 1800 px on the long side (the vision models get 1600 px images in both modes), scans past 4 pages are held, and one live
+run is processed at a time. **Known limit:** Groq's free tier gives qwen ~7,000 input and 1,000 output tokens a minute, which fits a short
+one-page invoice (a 2-line phone photo took 774 output tokens) but not a 3-page scan (10,158 input tokens, refused). Scans that do
+not fit get no second read and are therefore held (D4.2), not decided.
+Free-tier limits make this slower than local: Groq allows qwen about one page a minute, so a scan can wait up to 90 s for its window.
+Deploy: `render.yaml` (Blueprint). Secrets are entered in the Render dashboard, never committed.
 
 The 16 demo cases ship with **recorded fixtures** (`data/demo/fixtures/`: LLM answers plus scan reads, keyed by content hash), so the
 demo replays exactly and without spending quota. Any other upload is read live.

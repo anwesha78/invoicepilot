@@ -11,7 +11,7 @@ export const DEMO_GROUPS = [
   ['D3 · Over-billing', 'More billed than was ordered or received.', (c) => c.scenario.startsWith('d3')],
   ['D4 · Messy data', 'Hard-to-read files and missing values.', (c) => c.scenario.startsWith('d4')],
 ]
-const ACCEPT = ['.pdf', '.png', '.jpg', '.jpeg']
+const ACCEPT = ['.pdf', '.png', '.jpg', '.jpeg', '.heic', '.heif', '.webp', '.tif', '.tiff']
 
 export default function RunPage({ runId, onDone }) {
   const cases = useApi('/api/demo/cases')
@@ -38,7 +38,7 @@ export default function RunPage({ runId, onDone }) {
   function pick(f) {
     setFileErr(null); setFile(null)
     if (!f) return
-    if (!ACCEPT.some((x) => f.name.toLowerCase().endsWith(x))) return setFileErr('Choose a PDF, PNG or JPG file.')
+    if (!ACCEPT.some((x) => f.name.toLowerCase().endsWith(x))) return setFileErr('Choose a PDF or an image (PNG, JPG, HEIC, WebP or TIFF).')
     if (f.size > maxMb * 1024 * 1024) return setFileErr(`File is larger than ${maxMb} MB.${lim ? ' The demo invoices on the left still run.' : ''}`)
     setFile(f)
   }
@@ -95,7 +95,7 @@ export default function RunPage({ runId, onDone }) {
         </section>
         <section aria-labelledby="up-h" className="card self-start p-5">
           <h2 id="up-h" className="flex items-center gap-2 text-lg"><FileUp size={18} strokeWidth={1.5} aria-hidden /> Your own invoice</h2>
-          <label className="mt-3 block text-[13px] text-ink-70">PDF, PNG or JPG, up to {maxMb} MB
+          <label className="mt-3 block text-[13px] text-ink-70">PDF, scan or phone photo (PNG, JPG, HEIC), up to {maxMb} MB
             <input type="file" accept={ACCEPT.join(',')} onChange={(e) => pick(e.target.files[0])} className="mt-1.5 block w-full text-[13px] file:mr-3 file:rounded-[6px] file:border file:border-ink file:bg-transparent file:px-3 file:py-1.5 file:text-[13px] file:text-ink hover:file:bg-ink hover:file:text-ivory" />
           </label>
           {fileErr && <div role="alert" className="mt-1 text-[13px] text-oxblood">{fileErr}</div>}
@@ -105,6 +105,7 @@ export default function RunPage({ runId, onDone }) {
           <button onClick={upload} disabled={!file || up.busy} className="btn btn-primary mt-4 w-full justify-center">{up.busy ? 'Uploading…' : 'Read and decide'}</button>
           {up.error && <div className="mt-3"><ErrorBox error={up.error} title={/limit/i.test(up.error.message || '') ? 'Upload limit reached' : 'Upload failed'} /></div>}
           {lim && <p className="mt-3 text-xs text-ink-60">Public demo: up to {lim.per_ip_per_hour} live uploads per visitor per hour and {lim.per_day} per day in all, because they use free-tier model quota. The demo invoices replay recorded answers and are not limited.</p>}
+          {cfg.data?.reader_mode === 'cloud' && <p className="mt-3 text-xs text-ink-60">Hosted demo: scans and photos are read by two vision models (Gemini and Groq qwen) instead of OCR plus vision; the evaluated numbers come from the OCR plus vision configuration. If either reader is unavailable, the invoice is held, never approved.</p>}
           <p className="mt-3 text-xs text-ink-60">Uploads are read by live models (free tier), so a run takes from about 10 s for a text PDF to a minute or more for a scan.</p>
         </section>
       </header>

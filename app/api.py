@@ -25,6 +25,30 @@ DEMO_TODAY = date(2026, 12, 21)        # the synthetic world's "today" (POs, GRN
 _started: set = set()
 _live: dict[str, list[queue.Queue]] = {}
 _lock = threading.Lock()
+# cloud mode (512 MB host): at most CLOUD_CONCURRENT_RUNS pipelines at once, so two visitors cannot double the peak RAM
+_slots = threading.BoundedSemaphore(config.CLOUD_CONCURRENT_RUNS) if config.READER_MODE == "cloud" and config.CLOUD_CONCURRENT_RUNS > 0 else None
+
+
+class _Slot:
+    """Cloud mode: one pipeline at a time; afterwards hand the freed memory back to the OS (glibc keeps it otherwise)."""
+    def __enter__(self):
+        _slots.acquire()
+
+    def __exit__(self, *a):
+        try:
+            import ctypes
+            import gc
+            gc.collect()
+            ctypes.CDLL("libc.so.6").malloc_trim(0)
+        except Exception:  # noqa: BLE001 - not Linux/glibc: nothing to trim
+            pass
+        finally:
+            _slots.release()
+
+
+def _run_slot():
+    import contextlib
+    return _Slot() if _slots is not None else contextlib.nullcontext()
 
 
 @app.on_event("startup")
@@ -66,7 +90,8 @@ def _start(data: bytes, filename: str, sender: str | None, demo_case: str | None
 
     def work():
         try:
-            pipeline.process(d, data, filename, sender, demo_case=demo_case, cb=cb, opts=_opts(), run_id=run_id)
+            with _run_slot():
+                pipeline.process(d, data, filename, sender, demo_case=demo_case, cb=cb, opts=_opts(), run_id=run_id)
         except Exception as e:  # noqa: BLE001  - the error is stored on the run and streamed
             _publish(run_id, dict(run_id=run_id, stage="error", status="error", data=dict(error=str(e))))
         finally:
@@ -390,6 +415,7 @@ def metrics_report():
 @app.get("/api/config")
 def cfg():
     return dict(text_llm=config.TEXT_LLM, vision_llm=config.VISION_LLM, ocr=config.OCR_ENGINE, email_mode=mailer.transport(),
+                reader_mode=config.READER_MODE, second_reader=config.CLOUD_SECOND_READER if config.READER_MODE == "cloud" else None,
                 inbox_configured=bool(config.GMAIL_ADDRESS), tolerance=config.TOLERANCE, today=str(DEMO_TODAY),
                 public_mode=config.PUBLIC_MODE, upload_limits=limits.limiter.status())
 
@@ -440,7 +466,8 @@ def _start_with_overrides(data, filename, sender, overrides: dict, parent: str) 
         try:
             o = _opts()
             o.overrides = overrides
-            pipeline.process(d, data, filename, sender, cb=lambda ev: _publish(run_id, ev), opts=o, run_id=run_id)
+            with _run_slot():
+                pipeline.process(d, data, filename, sender, cb=lambda ev: _publish(run_id, ev), opts=o, run_id=run_id)
             d.x("UPDATE runs SET human_decision='edited_from:' || ? WHERE run_id=?", (parent, run_id))
         finally:
             _publish(run_id, dict(run_id=run_id, stage="__end__", status="done"))

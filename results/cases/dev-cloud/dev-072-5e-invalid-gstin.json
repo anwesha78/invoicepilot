@@ -1,0 +1,387 @@
+{
+ "case_id": "dev-072-5e-invalid-gstin",
+ "split": "dev",
+ "gt": {
+  "case_id": "dev-072-5e-invalid-gstin",
+  "split": "dev",
+  "scenario": "5e-invalid-gstin",
+  "template": "minimal",
+  "template_seen": true,
+  "format": "png",
+  "file": "dev-072-5e-invalid-gstin.png",
+  "file_type": "png",
+  "currency": "INR",
+  "vendor_id": "D08",
+  "sender_email": "accounts@godavaripackagingenter.in",
+  "defences": [
+   "D2"
+  ],
+  "defects": [
+   "5e"
+  ],
+  "hard_negative": false,
+  "expected": {
+   "decision": "HOLD",
+   "doc_type": "invoice",
+   "rule_ids": [
+    "D0.5"
+   ],
+   "autofills": [],
+   "corrections": [],
+   "vendor_request": [
+    "vendor_tax_id"
+   ],
+   "children": [],
+   "payable": null
+  },
+  "fields": {
+   "document_type": "invoice",
+   "vendor_name": "Godavari Packaging Enterprises",
+   "vendor_tax_id": "27GCWCD5214P1Z0",
+   "invoice_number": "INV-01422",
+   "invoice_date": "2026-12-17",
+   "due_date": null,
+   "payment_terms": "Net 15",
+   "po_number": "PO-30137",
+   "currency": "INR",
+   "billing_period": null,
+   "line_items": [
+    {
+     "item_code": "GPE-PL12",
+     "description": "Wooden pallet 1200 x 1000 mm",
+     "quantity": 20.0,
+     "unit_price": 1070,
+     "amount": 21400.0
+    },
+    {
+     "item_code": "GPE-CB5P",
+     "description": "Corrugated box 5-ply 18x12x12 in",
+     "quantity": 250.0,
+     "unit_price": 50.34,
+     "amount": 12585.0
+    }
+   ],
+   "extra_charges": [],
+   "subtotal": 33985.0,
+   "tax_rate": 18.0,
+   "tax_amount": 6117.3,
+   "total": 40102.3,
+   "amount_in_words": null,
+   "prices_include_tax": false,
+   "bank": {
+    "account_holder": "Godavari Packaging Enterprises",
+    "account_number": "62099818963929",
+    "ifsc": "ICIC0585094",
+    "swift": "ICICINBB",
+    "bank_name": "ICICI Bank"
+   }
+  },
+  "truth": {
+   "subtotal": 33985.0,
+   "tax_amount": 6117.3,
+   "total": 40102.3,
+   "vendor_id": "D08",
+   "po_id": "PO-30137",
+   "invoice_number": "INV-01422"
+  },
+  "preconditions": [],
+  "damage": {},
+  "note": "",
+  "extra": {},
+  "original": null
+ },
+ "ok": true,
+ "decision": "HOLD",
+ "reason": "Needs human review: D0.5 GSTIN 27GCWCD5214P120 fails its check character. Never paid; vendor asked to confirm.",
+ "kind": "HUMAN_REVIEW",
+ "rules": [
+  {
+   "rule_id": "D0.5",
+   "defence": "D0",
+   "name": "ID check digits",
+   "passed": false,
+   "severity": "hold",
+   "message": "GSTIN 27GCWCD5214P120 fails its check character. Never paid; vendor asked to confirm.",
+   "evidence": {
+    "issues": [
+     "GSTIN 27GCWCD5214P120 fails its check character"
+    ]
+   },
+   "weight": 0.0,
+   "na": false
+  },
+  {
+   "rule_id": "D2.6",
+   "defence": "D2",
+   "name": "Behaviour",
+   "passed": false,
+   "severity": "signal",
+   "message": "amount z-score 18.8 vs vendor history.",
+   "evidence": {
+    "z_score": 18.84,
+    "history": 6,
+    "signals": [
+     "amount z-score 18.8 vs vendor history"
+    ],
+    "verified_change": false
+   },
+   "weight": 0.15,
+   "na": false
+  }
+ ],
+ "ext": {
+  "document_type": "invoice",
+  "vendor_name": "GODAVARI PACKAGING ENTERPRISES",
+  "vendor_tax_id": "27GCWCD5214P120",
+  "vendor_address": "187, Sector 63, Thane 517306, Maharashtra",
+  "invoice_number": "INV-01422",
+  "invoice_date": "2026-12-17",
+  "due_date": "2027-01-01",
+  "payment_terms": "Net 15",
+  "po_number": "PO-30137",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "GPE-PL12",
+    "description": "Wooden pallet 1200 x 1000 mm",
+    "quantity": 20.0,
+    "unit_price": 1070.0,
+    "amount": 21400.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "GPE-CB5P",
+    "description": "Corrugated box 5-ply 18x12x12 in",
+    "quantity": 250.0,
+    "unit_price": 50.34,
+    "amount": 12585.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 33985.0,
+  "tax_rate": 18.0,
+  "tax_amount": 6117.3,
+  "tax_breakdown": [
+   {
+    "rate": 18.0,
+    "taxable": 33985.0,
+    "tax": 6117.3
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 40102.3,
+  "amount_in_words": null,
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Godavari Packaging Enterprises",
+   "account_number": "62099818963929",
+   "ifsc": "ICIC0585094",
+   "swift": "ICICINBB",
+   "bank_name": "ICICI Bank"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "ext_read": {
+  "document_type": "invoice",
+  "vendor_name": "GODAVARI PACKAGING ENTERPRISES",
+  "vendor_tax_id": "27GCWCD5214P120",
+  "vendor_address": "187, Sector 63, Thane 517306, Maharashtra",
+  "invoice_number": "INV-01422",
+  "invoice_date": "2026-12-17",
+  "due_date": null,
+  "payment_terms": "Net 15",
+  "po_number": "PO-30137",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "GPE-PL12",
+    "description": "Wooden pallet 1200 x 1000 mm",
+    "quantity": 20.0,
+    "unit_price": 1070.0,
+    "amount": 21400.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "GPE-CB5P",
+    "description": "Corrugated box 5-ply 18x12x12 in",
+    "quantity": 250.0,
+    "unit_price": 50.34,
+    "amount": 12585.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 33985.0,
+  "tax_rate": 18.0,
+  "tax_amount": 6117.3,
+  "tax_breakdown": [
+   {
+    "rate": 18.0,
+    "taxable": 33985.0,
+    "tax": 6117.3
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 40102.3,
+  "amount_in_words": null,
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Godavari Packaging Enterprises",
+   "account_number": "62099818963929",
+   "ifsc": "ICIC0585094",
+   "swift": "ICICINBB",
+   "bank_name": "ICICI Bank"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "fills": [
+  {
+   "field": "due_date",
+   "value": "2027-01-01",
+   "source": "terms",
+   "how": "invoice date + 'Net 15'"
+  }
+ ],
+ "corrections": [],
+ "missing": [],
+ "timings": {
+  "intake": 1.1,
+  "read": 7800.6,
+  "extract": 93028.8,
+  "verify": 24.0,
+  "match": 10.6,
+  "D0": 3.1,
+  "D1": 8.7,
+  "D2": 3.5,
+  "D3": 1.4,
+  "D4": 1.4,
+  "decide": 1.1,
+  "resolve": 8.4,
+  "total": 100969.9,
+  "complete": 100969.9
+ },
+ "cost_usd": 0.0050874,
+ "cached": false,
+ "readers": {
+  "vision2": {
+   "ok": true,
+   "model": "groq:qwen/qwen3.8-27b",
+   "ms": 2299,
+   "cached": false,
+   "error": null,
+   "tried": [
+    {
+     "model": "groq:qwen/qwen3.8-27b",
+     "ok": false,
+     "ms": 693,
+     "cached": false,
+     "error": "Quota: InstructorRetryException: Error code: 429 - {'error': {'message': 'Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m7w6s23tewj8sd47hezgkp3v` service tier `on_demand` on input tokens per minute (ITPM): Limit 7000, Used 5914, Requested 6058. Please try again in 42.617142857s. Need more tokens? Upgrade to"
+    },
+    {
+     "model": "groq:qwen/qwen3.8-27b",
+     "ok": true,
+     "ms": 2299,
+     "cached": false,
+     "error": null
+    }
+   ],
+   "engine": null
+  },
+  "vision": {
+   "ok": true,
+   "model": "gemini:gemini-3.5-flash",
+   "ms": 37880,
+   "cached": false,
+   "error": null,
+   "tried": [
+    {
+     "model": "gemini:gemini-3.5-flash",
+     "ok": true,
+     "ms": 37880,
+     "cached": false,
+     "error": null
+    }
+   ],
+   "engine": null
+  },
+  "transcribe": {
+   "ok": true,
+   "model": "gemini:gemini-3.5-flash-lite",
+   "error": null,
+   "tried": [
+    {
+     "model": "gemini:gemini-3.5-flash-lite",
+     "ok": true,
+     "ms": 5740,
+     "cached": false,
+     "error": null
+    }
+   ],
+   "role": "grounding text"
+  }
+ },
+ "quality": {
+  "kind": "scan",
+  "rotation": 0,
+  "skew": 0.2,
+  "perspective": false,
+  "blur": 191.1,
+  "usable": true,
+  "pages": 1,
+  "ocr_engine": "none (cloud mode)",
+  "reader_mode": "cloud",
+  "pages_not_read": 0
+ },
+ "vendor_id": "D08",
+ "po_id": "PO-30137",
+ "po_source": "invoice",
+ "internal_ref": null,
+ "payable": 40102.3,
+ "children": null,
+ "audit": [
+  {
+   "event": "intake",
+   "data": "{\"filename\": \"dev-072-5e-invalid-gstin.png\", \"sha256\": \"f1fe3dd6d5265448330bdaa58a642830f2019ba3f89e404b9f6b913d45f27648\", \"sender\": \"accounts@godavaripackagingenter.in\", \"bytes\": 5479963}"
+  },
+  {
+   "event": "decision",
+   "data": "{\"decision\": \"HOLD\", \"reason\": \"Needs human review: D0.5 GSTIN 27GCWCD5214P120 fails its check character. Never paid; vendor asked to confirm.\", \"failed\": [\"D0.5\", \"D2.6\"]}"
+  },
+  {
+   "event": "resolved",
+   "data": "{\"decision\": \"HOLD\", \"payments\": [], \"notifications\": [], \"tasks\": [\"T-00001\"]}"
+  }
+ ],
+ "notifications": [],
+ "tasks": [
+  {
+   "type": "scan_review",
+   "title": "Review INV-01422: Needs human review: D0.5 GSTIN 27GCWCD5214P120 fails its check character. Never paid and vendor asked to confirm.",
+   "assignee_role": "ap"
+  }
+ ],
+ "wall_s": 100.98
+}

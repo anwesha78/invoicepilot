@@ -17,6 +17,9 @@ def check(ctx: Ctx, inv: dict) -> list[RuleResult]:
         res.append(P("D4.1", D, "Image quality", "Born-digital PDF: text layer used, no image processing needed.", na=True))
     elif not q.get("usable", True):
         res.append(F("D4.1", D, "Image quality", "hold", f"Image too degraded to read reliably (sharpness {q.get('blur', 0):.0f}).", q))
+    elif q.get("pages_not_read"):       # cloud reader mode only: scanned pages beyond the hosted page limit are not read
+        res.append(F("D4.1", D, "Image quality", "hold", f"Only the first {q.get('pages')} scanned pages were read; {q['pages_not_read']} more "
+                     f"were not (hosted demo page limit). A person checks the rest.", q))
     else:
         acts = []
         if q.get("rotation"):
@@ -32,8 +35,21 @@ def check(ctx: Ctx, inv: dict) -> list[RuleResult]:
     if q.get("kind") != "scan":
         res.append(P("D4.2", D, "Dual readers", "Text layer + LLM extraction (single reader is exact for born-digital).", rd, na=True))
     else:
-        ok = [k for k, v in rd.items() if v.get("ok")]
-        if len(ok) >= 2:
+        ok = [k for k, v in rd.items() if v.get("ok") and k in ("ocr", "vision", "vision2")]
+        cloud = q.get("reader_mode") == "cloud"
+        tr_ok = (rd.get("transcribe") or {}).get("ok", True)
+        if cloud and (len(ok) < 2 or not tr_ok):     # hosted demo: both vision readers AND the grounding transcription are required
+            miss = [n for n, k in (("second vision reader (qwen)", "vision2"), ("primary vision reader (Gemini)", "vision")) if k not in ok]
+            if not tr_ok:
+                miss.append("page transcription")
+            if "vision2" not in ok and "request too large" in str((rd.get("vision2") or {}).get("error") or "").lower():
+                miss[0] += " - this scan is too large for its free-tier limit (Groq allows ~7,000 input / 1,000 output tokens a minute)"
+            res.append(F("D4.2", D, "Dual readers", "hold", f"Unavailable: {', '.join(miss)}. The values cannot be cross-checked, so a person "
+                         f"checks (the hosted demo never decides a scan on one reader).", rd))
+        elif len(ok) >= 2 and cloud:
+            res.append(P("D4.2", D, "Dual readers", f"Two vision readers ({rd['vision2'].get('model')} and {rd['vision'].get('model')}) both read "
+                         f"the page; grounding text transcribed by {rd['transcribe'].get('model')}.", rd))
+        elif len(ok) >= 2:
             res.append(P("D4.2", D, "Dual readers", f"OCR ({rd.get('ocr', {}).get('engine')}) and vision ({rd.get('vision', {}).get('model')}) both read the page.", rd))
         elif ok:
             res.append(F("D4.2", D, "Dual readers", "signal", f"Only one reader succeeded ({ok[0]}); values must be grounded.", rd))

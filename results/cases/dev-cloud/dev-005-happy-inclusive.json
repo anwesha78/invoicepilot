@@ -1,0 +1,368 @@
+{
+ "case_id": "dev-005-happy-inclusive",
+ "split": "dev",
+ "gt": {
+  "case_id": "dev-005-happy-inclusive",
+  "split": "dev",
+  "scenario": "happy-inclusive",
+  "template": "eu_vat",
+  "template_seen": true,
+  "format": "jpg",
+  "file": "dev-005-happy-inclusive.jpg",
+  "file_type": "jpg",
+  "currency": "EUR",
+  "vendor_id": "DX1",
+  "sender_email": "accounts@nordhafenmaschinenbaug.de",
+  "defences": [],
+  "defects": [],
+  "hard_negative": false,
+  "expected": {
+   "decision": "APPROVED",
+   "doc_type": "invoice",
+   "rule_ids": [],
+   "autofills": [],
+   "corrections": [],
+   "vendor_request": [],
+   "children": [],
+   "payable": null
+  },
+  "fields": {
+   "document_type": "invoice",
+   "vendor_name": "Nordhafen Maschinenbau GmbH",
+   "vendor_tax_id": "DE550476837",
+   "invoice_number": "NM1534",
+   "invoice_date": "2026-12-19",
+   "due_date": null,
+   "payment_terms": "Net 45",
+   "po_number": "PO-30009",
+   "currency": "EUR",
+   "billing_period": null,
+   "line_items": [
+    {
+     "item_code": "NM-SB2210",
+     "description": "Spindle bearing assembly SB-2210",
+     "quantity": 5.0,
+     "unit_price": 1940.47,
+     "amount": 9702.35
+    },
+    {
+     "item_code": "NM-CPL3",
+     "description": "Flexible coupling size 3",
+     "quantity": 20.0,
+     "unit_price": 112.4,
+     "amount": 2248.0
+    },
+    {
+     "item_code": "NM-LG40",
+     "description": "Linear guide rail 40 mm x 1 m",
+     "quantity": 25.0,
+     "unit_price": 491.29,
+     "amount": 12282.25
+    }
+   ],
+   "extra_charges": [],
+   "subtotal": null,
+   "tax_rate": 19.0,
+   "tax_amount": 3869.07,
+   "total": 24232.6,
+   "amount_in_words": null,
+   "prices_include_tax": true,
+   "bank": {
+    "account_holder": "Nordhafen Maschinenbau GmbH",
+    "account_number": "DE04218766437725678513",
+    "ifsc": null,
+    "swift": "HYVEDEMMXXX",
+    "bank_name": "UniCredit Bank GmbH"
+   }
+  },
+  "truth": {
+   "subtotal": 20363.53,
+   "tax_amount": 3869.07,
+   "total": 24232.6,
+   "vendor_id": "DX1",
+   "po_id": "PO-30009",
+   "invoice_number": "NM1534"
+  },
+  "preconditions": [],
+  "damage": {},
+  "note": "inclusive",
+  "extra": {},
+  "original": null
+ },
+ "ok": true,
+ "decision": "APPROVED",
+ "reason": "All checks passed: duplicates (D1), bank (D2), 3-way match (D3) and data quality (D4). Work completed automatically: D4.1, D4.5, D4.6.",
+ "kind": "STRAIGHT_THROUGH",
+ "rules": [],
+ "ext": {
+  "document_type": "invoice",
+  "vendor_name": "Nordhafen Maschinenbau GmbH",
+  "vendor_tax_id": "DE550476837",
+  "vendor_address": "7 Hafenstrasse, Bremen",
+  "invoice_number": "NM1534",
+  "invoice_date": "2026-12-19",
+  "due_date": "2027-02-02",
+  "payment_terms": "Net 45",
+  "po_number": "PO-30009",
+  "currency": "EUR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "NM-SB2210",
+    "description": "Spindle bearing assembly SB-2210",
+    "quantity": 5.0,
+    "unit_price": 1940.47,
+    "amount": 9702.35,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "NM-CPL3",
+    "description": "Flexible coupling size 3",
+    "quantity": 20.0,
+    "unit_price": 112.4,
+    "amount": 2248.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "NM-LG40",
+    "description": "Linear guide rail 40 mm x 1 m",
+    "quantity": 25.0,
+    "unit_price": 491.29,
+    "amount": 12282.25,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 24232.6,
+  "tax_rate": 19.0,
+  "tax_amount": 3869.07,
+  "tax_breakdown": [
+   {
+    "rate": 19.0,
+    "taxable": 20353.53,
+    "tax": 3869.07
+   }
+  ],
+  "prices_include_tax": true,
+  "discount": null,
+  "total": 24232.6,
+  "amount_in_words": null,
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Nordhafen Maschinenbau GmbH",
+   "account_number": "DE04218766437725678513",
+   "ifsc": null,
+   "swift": "HYVEDEMMXXX",
+   "bank_name": "UniCredit Bank GmbH"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "ext_read": {
+  "document_type": "invoice",
+  "vendor_name": "Nordhafen Maschinenbau GmbH",
+  "vendor_tax_id": "DE550476837",
+  "vendor_address": "7 Hafenstrasse, Bremen",
+  "invoice_number": "NM1534",
+  "invoice_date": "2026-12-19",
+  "due_date": null,
+  "payment_terms": "Net 45",
+  "po_number": "PO-30009",
+  "currency": "EUR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "NM-SB2210",
+    "description": "Spindle bearing assembly SB-2210",
+    "quantity": 5.0,
+    "unit_price": 1940.47,
+    "amount": 9702.35,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "NM-CPL3",
+    "description": "Flexible coupling size 3",
+    "quantity": 20.0,
+    "unit_price": 112.4,
+    "amount": 2248.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "NM-LG40",
+    "description": "Linear guide rail 40 mm x 1 m",
+    "quantity": 25.0,
+    "unit_price": 491.29,
+    "amount": 12282.25,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 24232.6,
+  "tax_rate": 19.0,
+  "tax_amount": 3869.07,
+  "tax_breakdown": [
+   {
+    "rate": 19.0,
+    "taxable": 20353.53,
+    "tax": 3869.07
+   }
+  ],
+  "prices_include_tax": true,
+  "discount": null,
+  "total": 24232.6,
+  "amount_in_words": null,
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Nordhafen Maschinenbau GmbH",
+   "account_number": "DE04218766437725678513",
+   "ifsc": null,
+   "swift": "HYVEDEMMXXX",
+   "bank_name": "UniCredit Bank GmbH"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "fills": [
+  {
+   "field": "subtotal",
+   "value": 24232.6,
+   "source": "computed",
+   "how": "sum of line amounts + charges"
+  },
+  {
+   "field": "due_date",
+   "value": "2027-02-02",
+   "source": "terms",
+   "how": "invoice date + 'Net 45'"
+  }
+ ],
+ "corrections": [],
+ "missing": [],
+ "timings": {
+  "intake": 1.2,
+  "read": 7132.5,
+  "extract": 9755.6,
+  "verify": 28.0,
+  "match": 9.5,
+  "D0": 2.6,
+  "D1": 8.7,
+  "D2": 3.3,
+  "D3": 1.3,
+  "D4": 1.3,
+  "decide": 1.2,
+  "resolve": 19.6,
+  "total": 17034.2,
+  "complete": 17034.2
+ },
+ "cost_usd": 0.0004745,
+ "cached": false,
+ "readers": {
+  "vision2": {
+   "ok": true,
+   "model": "groq:qwen/qwen3.8-27b",
+   "ms": 2535,
+   "cached": false,
+   "error": null,
+   "tried": [
+    {
+     "model": "groq:qwen/qwen3.8-27b",
+     "ok": true,
+     "ms": 2535,
+     "cached": false,
+     "error": null
+    }
+   ],
+   "engine": null
+  },
+  "vision": {
+   "ok": true,
+   "model": "gemini:gemini-3.5-flash-lite",
+   "ms": 3143,
+   "cached": false,
+   "error": null,
+   "tried": [
+    {
+     "model": "gemini:gemini-3.5-flash",
+     "ok": false,
+     "ms": 1486,
+     "cached": false,
+     "error": "InstructorRetryException: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}"
+    },
+    {
+     "model": "gemini:gemini-3.5-flash-lite",
+     "ok": true,
+     "ms": 3143,
+     "cached": false,
+     "error": null
+    }
+   ],
+   "engine": null
+  },
+  "transcribe": {
+   "ok": true,
+   "model": "gemini:gemini-3.5-flash-lite",
+   "error": null,
+   "tried": [
+    {
+     "model": "gemini:gemini-3.5-flash-lite",
+     "ok": true,
+     "ms": 5433,
+     "cached": false,
+     "error": null
+    }
+   ],
+   "role": "grounding text"
+  }
+ },
+ "quality": {
+  "kind": "scan",
+  "rotation": 0,
+  "skew": -0.4,
+  "perspective": false,
+  "blur": 309.4,
+  "usable": true,
+  "pages": 1,
+  "ocr_engine": "none (cloud mode)",
+  "reader_mode": "cloud",
+  "pages_not_read": 0
+ },
+ "vendor_id": "DX1",
+ "po_id": "PO-30009",
+ "po_source": "invoice",
+ "internal_ref": null,
+ "payable": 24232.61,
+ "children": null,
+ "audit": [
+  {
+   "event": "intake",
+   "data": "{\"filename\": \"dev-005-happy-inclusive.jpg\", \"sha256\": \"3268c3f3a57b4724341826148b03dc4927455d2589172b0b57a5763245fc092a\", \"sender\": \"accounts@nordhafenmaschinenbaug.de\", \"bytes\": 251861}"
+  },
+  {
+   "event": "decision",
+   "data": "{\"decision\": \"APPROVED\", \"reason\": \"All checks passed: duplicates (D1), bank (D2), 3-way match (D3) and data quality (D4). Work completed automatically: D4.1, D4.5, D4.6.\", \"failed\": []}"
+  },
+  {
+   "event": "resolved",
+   "data": "{\"decision\": \"APPROVED\", \"payments\": [\"PAY-00001\"], \"notifications\": [], \"tasks\": []}"
+  }
+ ],
+ "notifications": [],
+ "tasks": [],
+ "wall_s": 17.04
+}

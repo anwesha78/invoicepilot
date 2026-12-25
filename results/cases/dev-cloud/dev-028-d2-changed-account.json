@@ -1,0 +1,438 @@
+{
+ "case_id": "dev-028-d2-changed-account",
+ "split": "dev",
+ "gt": {
+  "case_id": "dev-028-d2-changed-account",
+  "split": "dev",
+  "scenario": "d2-changed-account",
+  "template": "us_sales_tax",
+  "template_seen": true,
+  "format": "jpg",
+  "file": "dev-028-d2-changed-account.jpg",
+  "file_type": "jpg",
+  "currency": "USD",
+  "vendor_id": "DX3",
+  "sender_email": "accounts@harborpointanalyticsin.com",
+  "defences": [
+   "D2"
+  ],
+  "defects": [],
+  "hard_negative": false,
+  "expected": {
+   "decision": "HOLD",
+   "doc_type": "invoice",
+   "rule_ids": [
+    "D2.1"
+   ],
+   "autofills": [],
+   "corrections": [],
+   "vendor_request": [],
+   "children": [],
+   "payable": null
+  },
+  "fields": {
+   "document_type": "invoice",
+   "vendor_name": "Harbor Point Analytics Inc.",
+   "vendor_tax_id": "55-7062000",
+   "invoice_number": "HP1322",
+   "invoice_date": "2026-12-15",
+   "due_date": null,
+   "payment_terms": "Net 30",
+   "po_number": "PO-30052",
+   "currency": "USD",
+   "billing_period": null,
+   "line_items": [
+    {
+     "item_code": "HP-CONH",
+     "description": "Data consulting (per hour)",
+     "quantity": 5.0,
+     "unit_price": 191.23,
+     "amount": 956.15
+    },
+    {
+     "item_code": "HP-DSHM",
+     "description": "Analytics dashboard subscription - monthly",
+     "quantity": 12.0,
+     "unit_price": 3596.26,
+     "amount": 43155.12
+    }
+   ],
+   "extra_charges": [],
+   "subtotal": 44111.27,
+   "tax_rate": 8.25,
+   "tax_amount": 3639.18,
+   "total": 47750.45,
+   "amount_in_words": null,
+   "prices_include_tax": false,
+   "bank": {
+    "account_holder": "Harbor Point Analytics Inc.",
+    "account_number": "70760348859",
+    "ifsc": null,
+    "swift": "CITIUS33XXX",
+    "bank_name": "Citibank N.A."
+   }
+  },
+  "truth": {
+   "subtotal": 44111.27,
+   "tax_amount": 3639.18,
+   "total": 47750.45,
+   "vendor_id": "DX3",
+   "po_id": "PO-30052",
+   "invoice_number": "HP1322"
+  },
+  "preconditions": [],
+  "damage": {},
+  "note": "",
+  "extra": {},
+  "original": null
+ },
+ "ok": true,
+ "decision": "HOLD",
+ "reason": "Payment FROZEN: D2.1 Invoice account xxxxxxx8859 differs from verified master account xxxxxxxx1572. Payment frozen.; D2.2 SWIFT CITIUS33XXX != master CHASUS33XXX; bank 'Citibank N.A.' != master 'JPMorgan Chase Bank'.",
+ "kind": "FREEZE",
+ "rules": [
+  {
+   "rule_id": "D2.1",
+   "defence": "D2",
+   "name": "Account vs master",
+   "passed": false,
+   "severity": "freeze",
+   "message": "Invoice account xxxxxxx8859 differs from verified master account xxxxxxxx1572. Payment frozen.",
+   "evidence": {
+    "invoice": "xxxxxxx8859",
+    "master": "xxxxxxxx1572",
+    "invoice_full": "70760348859"
+   },
+   "weight": 0.0,
+   "na": false
+  },
+  {
+   "rule_id": "D2.2",
+   "defence": "D2",
+   "name": "Routing / bank / country",
+   "passed": false,
+   "severity": "freeze",
+   "message": "SWIFT CITIUS33XXX != master CHASUS33XXX; bank 'Citibank N.A.' != master 'JPMorgan Chase Bank'.",
+   "evidence": {
+    "issues": [
+     "SWIFT CITIUS33XXX != master CHASUS33XXX",
+     "bank 'Citibank N.A.' != master 'JPMorgan Chase Bank'"
+    ]
+   },
+   "weight": 0.0,
+   "na": false
+  },
+  {
+   "rule_id": "D2.5",
+   "defence": "D2",
+   "name": "Pressure language",
+   "passed": false,
+   "severity": "signal",
+   "message": "Pressure wording found: bank details have changed, kindly update (signal only).",
+   "evidence": {
+    "phrases": [
+     "bank details have changed",
+     "kindly update"
+    ]
+   },
+   "weight": 0.2,
+   "na": false
+  },
+  {
+   "rule_id": "D2.6",
+   "defence": "D2",
+   "name": "Behaviour",
+   "passed": false,
+   "severity": "signal",
+   "message": "first payment to this account; amount z-score 4.8 vs vendor history.",
+   "evidence": {
+    "z_score": 4.84,
+    "history": 18,
+    "signals": [
+     "first payment to this account",
+     "amount z-score 4.8 vs vendor history"
+    ],
+    "verified_change": false
+   },
+   "weight": 0.44999999999999996,
+   "na": false
+  }
+ ],
+ "ext": {
+  "document_type": "invoice",
+  "vendor_name": "Harbor Point Analytics Inc.",
+  "vendor_tax_id": "55-7062000",
+  "vendor_address": "31 Mill Lane, Columbus, OH",
+  "invoice_number": "HP1322",
+  "invoice_date": "2026-12-15",
+  "due_date": "2027-01-14",
+  "payment_terms": "Net 30",
+  "po_number": "PO-30052",
+  "currency": "USD",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "HP-CONH",
+    "description": "Data consulting (per hour)",
+    "quantity": 5.0,
+    "unit_price": 191.23,
+    "amount": 956.15,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "HP-DSHM",
+    "description": "Analytics dashboard subscription - monthly",
+    "quantity": 12.0,
+    "unit_price": 3596.26,
+    "amount": 43155.12,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 44111.27,
+  "tax_rate": 8.25,
+  "tax_amount": 3639.18,
+  "tax_breakdown": [
+   {
+    "rate": 8.25,
+    "taxable": 44111.27,
+    "tax": 3639.18
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 47750.45,
+  "amount_in_words": null,
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Harbor Point Analytics Inc.",
+   "account_number": "70760348859",
+   "ifsc": null,
+   "swift": "CITIUS33XXX",
+   "bank_name": "Citibank N.A."
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "ext_read": {
+  "document_type": "invoice",
+  "vendor_name": "Harbor Point Analytics Inc.",
+  "vendor_tax_id": "55-7062000",
+  "vendor_address": "31 Mill Lane, Columbus, OH",
+  "invoice_number": "HP1322",
+  "invoice_date": "2026-12-15",
+  "due_date": null,
+  "payment_terms": "Net 30",
+  "po_number": "PO-30052",
+  "currency": "USD",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "HP-CONH",
+    "description": "Data consulting (per hour)",
+    "quantity": 5.0,
+    "unit_price": 191.23,
+    "amount": 956.15,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "HP-DSHM",
+    "description": "Analytics dashboard subscription - monthly",
+    "quantity": 12.0,
+    "unit_price": 3596.26,
+    "amount": 43155.12,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 44111.27,
+  "tax_rate": 8.25,
+  "tax_amount": 3639.18,
+  "tax_breakdown": [
+   {
+    "rate": 8.25,
+    "taxable": 44111.27,
+    "tax": 3639.18
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 47750.45,
+  "amount_in_words": null,
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Harbor Point Analytics Inc.",
+   "account_number": "70760348859",
+   "ifsc": null,
+   "swift": "CITIUS33XXX",
+   "bank_name": "Citibank N.A."
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "fills": [
+  {
+   "field": "due_date",
+   "value": "2027-01-14",
+   "source": "terms",
+   "how": "invoice date + 'Net 30'"
+  }
+ ],
+ "corrections": [],
+ "missing": [],
+ "timings": {
+  "intake": 1.3,
+  "read": 7508.4,
+  "extract": 92424.2,
+  "verify": 21.9,
+  "match": 10.4,
+  "D0": 3.0,
+  "D1": 8.8,
+  "D2": 3.9,
+  "D3": 1.5,
+  "D4": 1.3,
+  "decide": 1.2,
+  "resolve": 24.4,
+  "total": 100081.3,
+  "complete": 100081.3
+ },
+ "cost_usd": 0.0038029,
+ "cached": false,
+ "readers": {
+  "vision2": {
+   "ok": true,
+   "model": "groq:qwen/qwen3.8-27b",
+   "ms": 1978,
+   "cached": false,
+   "error": null,
+   "tried": [
+    {
+     "model": "groq:qwen/qwen3.8-27b",
+     "ok": false,
+     "ms": 407,
+     "cached": false,
+     "error": "Quota: InstructorRetryException: Error code: 429 - {'error': {'message': 'Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m7w6s23tewj8sd47hezgkp3v` service tier `on_demand` on input tokens per minute (ITPM): Limit 7000, Used 5990, Requested 6058. Please try again in 43.268571428s. Need more tokens? Upgrade to"
+    },
+    {
+     "model": "groq:qwen/qwen3.8-27b",
+     "ok": true,
+     "ms": 1978,
+     "cached": false,
+     "error": null
+    }
+   ],
+   "engine": null
+  },
+  "vision": {
+   "ok": true,
+   "model": "gemini:gemini-3.5-flash",
+   "ms": 9489,
+   "cached": false,
+   "error": null,
+   "tried": [
+    {
+     "model": "gemini:gemini-3.5-flash",
+     "ok": true,
+     "ms": 9489,
+     "cached": false,
+     "error": null
+    }
+   ],
+   "engine": null
+  },
+  "transcribe": {
+   "ok": true,
+   "model": "gemini:gemini-3.5-flash-lite",
+   "error": null,
+   "tried": [
+    {
+     "model": "gemini:gemini-3.5-flash-lite",
+     "ok": true,
+     "ms": 5965,
+     "cached": false,
+     "error": null
+    }
+   ],
+   "role": "grounding text"
+  }
+ },
+ "quality": {
+  "kind": "scan",
+  "rotation": 0,
+  "skew": 0.2,
+  "perspective": false,
+  "blur": 147.9,
+  "usable": true,
+  "pages": 1,
+  "ocr_engine": "none (cloud mode)",
+  "reader_mode": "cloud",
+  "pages_not_read": 0
+ },
+ "vendor_id": "DX3",
+ "po_id": "PO-30052",
+ "po_source": "invoice",
+ "internal_ref": null,
+ "payable": 47750.45,
+ "children": null,
+ "audit": [
+  {
+   "event": "intake",
+   "data": "{\"filename\": \"dev-028-d2-changed-account.jpg\", \"sha256\": \"cada50a6a759580b8d3d82ac3d311294d896713ede38ca1b68912a25d160503f\", \"sender\": \"accounts@harborpointanalyticsin.com\", \"bytes\": 163124}"
+  },
+  {
+   "event": "decision",
+   "data": "{\"decision\": \"HOLD\", \"reason\": \"Payment FROZEN: D2.1 Invoice account xxxxxxx8859 differs from verified master account xxxxxxxx1572. Payment frozen.; D2.2 SWIFT CITIUS33XXX != master CHASUS33XXX; bank 'Citibank N.A.' != master 'JPMorgan Chase Bank'.\", \"failed\": [\"D2.1\", \"D2.2\", \"D2.5\", \"D2.6\"]}"
+  },
+  {
+   "event": "resolved",
+   "data": "{\"decision\": \"HOLD\", \"payments\": [\"PAY-00001\"], \"notifications\": [\"N-00001\", \"N-00002\", \"N-00003\"], \"tasks\": [\"T-00001\"]}"
+  }
+ ],
+ "notifications": [
+  {
+   "kind": "fraud_alert",
+   "to_role": "finance_controller",
+   "to_email": "meowyadav2+controller@gmail.com",
+   "subject": "URGENT: payment frozen, bank details mismatch - Harbor Point Analytics Inc. HP1322",
+   "status": "logged"
+  },
+  {
+   "kind": "vendor_bank_verification",
+   "to_role": "vendor",
+   "to_email": "meowyadav2+vendor.dx3@gmail.com",
+   "subject": "Please confirm your bank details - invoice HP1322",
+   "status": "logged"
+  },
+  {
+   "kind": "po_owner_fraud_notice",
+   "to_role": "po_owner",
+   "to_email": "meowyadav2+po.neha@gmail.com",
+   "subject": "FYI: payment on PO PO-30052 frozen",
+   "status": "logged"
+  }
+ ],
+ "tasks": [
+  {
+   "type": "callback",
+   "title": "Call Harbor Point Analytics Inc. on the registered number to verify bank details",
+   "assignee_role": "finance_controller"
+  }
+ ],
+ "wall_s": 100.09
+}

@@ -81,7 +81,8 @@ def check(ctx: Ctx, inv: dict) -> tuple[list[RuleResult], dict]:
     # 2 perceptual hash (re-scans): close pHash AND same amount (template look-alikes have different amounts)
     best, bd = None, 64
     for p in pool:
-        if p.get("phash"):
+        # a past run held with no readable total has no amount, so it cannot be a same-amount original (and float(None) would crash)
+        if p.get("phash") and p.get("amount") is not None:
             dist = phash_distance(inv["phash"], p["phash"])
             if dist < bd:
                 best, bd = p, dist
@@ -129,7 +130,7 @@ def check(ctx: Ctx, inv: dict) -> tuple[list[RuleResult], dict]:
             continue
         if ctx.po_id and p.get("po_id") and p["po_id"] != ctx.po_id:
             continue
-        if not p.get("po_id") or not total:
+        if not p.get("po_id") or not total or p.get("amount") is None:
             continue
         if abs(float(p["amount"]) - total) > config.NEAR_AMOUNT_PCT * total:
             continue

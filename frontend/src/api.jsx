@@ -114,10 +114,16 @@ export function Badge({ d, freeze, small }) {
 }
 
 export function Loading({ label = 'Loading…', className = '' }) {
+  // after 4 s, explain the likely cause: the free host sleeps when idle and the first request wakes it
+  const [slow, setSlow] = useState(false)
+  useEffect(() => { const t = setTimeout(() => setSlow(true), 4000); return () => clearTimeout(t) }, [])
   return (
-    <div role="status" aria-live="polite" className={`flex items-center gap-2 p-4 text-sm text-ink-60 ${className}`}>
-      <span className="h-3 w-3 animate-spin rounded-full border-2 border-ink-20 border-t-terracotta" aria-hidden />
-      {label}
+    <div role="status" aria-live="polite" className={`p-4 text-sm text-ink-60 ${className}`}>
+      <div className="flex items-center gap-2">
+        <span className="h-3 w-3 animate-spin rounded-full border-2 border-ink-20 border-t-terracotta" aria-hidden />
+        {label}
+      </div>
+      {slow && <p className="mt-1 pl-5 text-xs">First load may take up to a minute: the free host sleeps when idle and wakes on the first visit.</p>}
     </div>
   )
 }

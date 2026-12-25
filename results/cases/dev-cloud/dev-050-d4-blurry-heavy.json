@@ -1,0 +1,639 @@
+{
+ "case_id": "dev-050-d4-blurry-heavy",
+ "split": "dev",
+ "gt": {
+  "case_id": "dev-050-d4-blurry-heavy",
+  "split": "dev",
+  "scenario": "d4-blurry-heavy",
+  "template": "corporate",
+  "template_seen": true,
+  "format": "blur_heavy",
+  "file": "dev-050-d4-blurry-heavy.jpg",
+  "file_type": "jpg",
+  "currency": "INR",
+  "vendor_id": "D03",
+  "sender_email": "accounts@vaigaisafetytraders.in",
+  "defences": [
+   "D4"
+  ],
+  "defects": [],
+  "hard_negative": false,
+  "expected": {
+   "decision": "HOLD",
+   "doc_type": "invoice",
+   "rule_ids": [
+    "D4.1",
+    "D4.3"
+   ],
+   "autofills": [],
+   "corrections": [],
+   "vendor_request": [],
+   "children": [],
+   "payable": null
+  },
+  "fields": {
+   "document_type": "invoice",
+   "vendor_name": "Vaigai Safety Traders",
+   "vendor_tax_id": "36VKLCA7718D1ZH",
+   "invoice_number": "1350",
+   "invoice_date": "2026-12-17",
+   "due_date": null,
+   "payment_terms": "Net 30",
+   "po_number": "PO-30090",
+   "currency": "INR",
+   "billing_period": null,
+   "line_items": [
+    {
+     "item_code": "VST-SHS3",
+     "description": "Safety shoes S3 steel toe",
+     "quantity": 12.0,
+     "unit_price": 1225,
+     "amount": 14700.0
+    },
+    {
+     "item_code": "VST-VSTR",
+     "description": "Reflective vest class 2",
+     "quantity": 100.0,
+     "unit_price": 233,
+     "amount": 23300.0
+    },
+    {
+     "item_code": "VST-GLV5",
+     "description": "Cut-resistant gloves level 5 (pair)",
+     "quantity": 50.0,
+     "unit_price": 264,
+     "amount": 13200.0
+    }
+   ],
+   "extra_charges": [],
+   "subtotal": 51200.0,
+   "tax_rate": 18.0,
+   "tax_amount": 9216.0,
+   "total": 60416.0,
+   "amount_in_words": "Rupees Sixty Thousand Four Hundred Sixteen Only",
+   "prices_include_tax": false,
+   "bank": {
+    "account_holder": "Vaigai Safety Traders",
+    "account_number": "68616741487134",
+    "ifsc": "YESB0286309",
+    "swift": "YESBINBB",
+    "bank_name": "Yes Bank"
+   }
+  },
+  "truth": {
+   "subtotal": 51200.0,
+   "tax_amount": 9216.0,
+   "total": 60416.0,
+   "vendor_id": "D03",
+   "po_id": "PO-30090",
+   "invoice_number": "1350"
+  },
+  "preconditions": [],
+  "damage": {},
+  "note": "",
+  "extra": {},
+  "original": null
+ },
+ "ok": true,
+ "decision": "HOLD",
+ "reason": "Payment FROZEN: D2.1 Invoice account xxxxxxxxxxxx3456 differs from verified master account xxxxxxxxxx7134. Payment frozen.; D2.2 IFSC HDFC0000000 != master YESB0286309; bank 'HDFC Bank' != master 'Yes Bank'. | Also: D4.1 Image too degraded to read reliably (sharpness 2).; D4.3 13 value(s) not found on the page: invoice_number, invoice_date, total, bank.account_number, line_items.0.quantity, line_items.0.unit_price.",
+ "kind": "FREEZE",
+ "rules": [
+  {
+   "rule_id": "D2.1",
+   "defence": "D2",
+   "name": "Account vs master",
+   "passed": false,
+   "severity": "freeze",
+   "message": "Invoice account xxxxxxxxxxxx3456 differs from verified master account xxxxxxxxxx7134. Payment frozen.",
+   "evidence": {
+    "invoice": "xxxxxxxxxxxx3456",
+    "master": "xxxxxxxxxx7134",
+    "invoice_full": "1234567890123456"
+   },
+   "weight": 0.0,
+   "na": false
+  },
+  {
+   "rule_id": "D2.2",
+   "defence": "D2",
+   "name": "Routing / bank / country",
+   "passed": false,
+   "severity": "freeze",
+   "message": "IFSC HDFC0000000 != master YESB0286309; bank 'HDFC Bank' != master 'Yes Bank'.",
+   "evidence": {
+    "issues": [
+     "IFSC HDFC0000000 != master YESB0286309",
+     "bank 'HDFC Bank' != master 'Yes Bank'"
+    ]
+   },
+   "weight": 0.0,
+   "na": false
+  },
+  {
+   "rule_id": "D2.6",
+   "defence": "D2",
+   "name": "Behaviour",
+   "passed": false,
+   "severity": "signal",
+   "message": "first payment to this account; amount z-score 4.6 vs vendor history.",
+   "evidence": {
+    "z_score": 4.59,
+    "history": 10,
+    "signals": [
+     "first payment to this account",
+     "amount z-score 4.6 vs vendor history"
+    ],
+    "verified_change": false
+   },
+   "weight": 0.44999999999999996,
+   "na": false
+  },
+  {
+   "rule_id": "D4.1",
+   "defence": "D4",
+   "name": "Image quality",
+   "passed": false,
+   "severity": "hold",
+   "message": "Image too degraded to read reliably (sharpness 2).",
+   "evidence": {
+    "kind": "scan",
+    "rotation": 0,
+    "skew": 0.0,
+    "perspective": false,
+    "blur": 1.6,
+    "usable": false,
+    "pages": 1,
+    "ocr_engine": "none (cloud mode)",
+    "reader_mode": "cloud",
+    "pages_not_read": 0
+   },
+   "weight": 0.0,
+   "na": false
+  },
+  {
+   "rule_id": "D4.3",
+   "defence": "D4",
+   "name": "Grounding",
+   "passed": false,
+   "severity": "hold",
+   "message": "13 value(s) not found on the page: invoice_number, invoice_date, total, bank.account_number, line_items.0.quantity, line_items.0.unit_price.",
+   "evidence": {
+    "ungrounded": [
+     "invoice_number",
+     "invoice_date",
+     "total",
+     "bank.account_number",
+     "line_items.0.quantity",
+     "line_items.0.unit_price",
+     "line_items.0.amount",
+     "line_items.1.unit_price",
+     "line_items.1.amount",
+     "line_items.2.unit_price",
+     "line_items.2.amount",
+     "subtotal",
+     "tax_amount"
+    ]
+   },
+   "weight": 0.0,
+   "na": false
+  },
+  {
+   "rule_id": "D4.4",
+   "defence": "D4",
+   "name": "Reader agreement",
+   "passed": false,
+   "severity": "hold",
+   "message": "Readers disagree on invoice_number, invoice_date, po_number, bank.account_number; cannot pick a value safely.",
+   "evidence": {
+    "disagree": [
+     "invoice_number",
+     "invoice_date",
+     "po_number",
+     "bank.account_number"
+    ],
+    "alternatives": {
+     "invoice_number": "1350",
+     "invoice_date": "2023-09-18",
+     "po_number": "PO-24589",
+     "bank.account_number": "10014111197135"
+    }
+   },
+   "weight": 0.0,
+   "na": false
+  },
+  {
+   "rule_id": "D4.8",
+   "defence": "D4",
+   "name": "Amounts on the page",
+   "passed": false,
+   "severity": "hold",
+   "message": "4 amount(s) on the page not accounted for by the reading: 1,225.00, 49,900.00, 8,982.00, 58,882.00. It may be a handwritten correction or a charge the reader missed; a person checks.",
+   "evidence": {
+    "amounts": [
+     {
+      "text": "1,225.00",
+      "page": 1,
+      "bbox": [
+       0.6888378378378377,
+       0.238,
+       0.7837567567567567,
+       0.251
+      ]
+     },
+     {
+      "text": "49,900.00",
+      "page": 1,
+      "bbox": [
+       0.79,
+       0.293,
+       0.934,
+       0.308
+      ]
+     },
+     {
+      "text": "8,982.00",
+      "page": 1,
+      "bbox": [
+       0.7827272727272727,
+       0.311,
+       0.934,
+       0.322
+      ]
+     },
+     {
+      "text": "58,882.00",
+      "page": 1,
+      "bbox": [
+       0.778,
+       0.328,
+       0.9340000000000002,
+       0.342
+      ]
+     }
+    ]
+   },
+   "weight": 0.0,
+   "na": false
+  },
+  {
+   "rule_id": "D4.7",
+   "defence": "D4",
+   "name": "PO",
+   "passed": false,
+   "severity": "hold",
+   "message": "No PO printed and no unique match: candidates PO-30090 (0.41), PO-30059 (0.35), PO-30005 (0.33).",
+   "evidence": {
+    "candidates": [
+     {
+      "po_id": "PO-30090",
+      "score": 0.415,
+      "items": 0.2,
+      "amount": 0.98,
+      "date": 0.3,
+      "balance_ok": false,
+      "remaining": 51200.0,
+      "exact": false,
+      "fit": null
+     },
+     {
+      "po_id": "PO-30059",
+      "score": 0.349,
+      "items": 0.2,
+      "amount": 0.76,
+      "date": 0.3,
+      "balance_ok": false,
+      "remaining": 64260.0,
+      "exact": false,
+      "fit": null
+     },
+     {
+      "po_id": "PO-30005",
+      "score": 0.331,
+      "items": 0.2,
+      "amount": 0.7,
+      "date": 0.3,
+      "balance_ok": false,
+      "remaining": 36500.0,
+      "exact": false,
+      "fit": null
+     },
+     {
+      "po_id": "PO-30047",
+      "score": 0.324,
+      "items": 0.0,
+      "amount": 0.98,
+      "date": 0.3,
+      "balance_ok": false,
+      "remaining": 50920.0,
+      "exact": false,
+      "fit": null
+     },
+     {
+      "po_id": "PO-30131",
+      "score": 0.282,
+      "items": 0.2,
+      "amount": 0.54,
+      "date": 0.3,
+      "balance_ok": false,
+      "remaining": 28140.0,
+      "exact": false,
+      "fit": null
+     }
+    ],
+    "chosen": null,
+    "unique": false,
+    "gap": 0.066
+   },
+   "weight": 0.0,
+   "na": false
+  }
+ ],
+ "ext": {
+  "document_type": "invoice",
+  "vendor_name": "Vaigai Safety Traders",
+  "vendor_tax_id": "36VKLCA7718D1ZH",
+  "vendor_address": "1st Floor, Industrial Area, Chennai - 600001, Tamil Nadu",
+  "invoice_number": "1000",
+  "invoice_date": "2024-01-15",
+  "due_date": "2024-02-14",
+  "payment_terms": null,
+  "po_number": null,
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "VST-001/42",
+    "description": "Safety Shoes - SF-Size 42",
+    "quantity": 10.0,
+    "unit_price": 1200.0,
+    "amount": 12000.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "VST-002/L",
+    "description": "Reflective Vest - Size L",
+    "quantity": 100.0,
+    "unit_price": 250.0,
+    "amount": 25000.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "VST-003/00",
+    "description": "Ear muffs - general (set of 2 pair)",
+    "quantity": 50.0,
+    "unit_price": 300.0,
+    "amount": 15000.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 52000.0,
+  "tax_rate": 18.0,
+  "tax_amount": 9360.0,
+  "tax_breakdown": [],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 61360.0,
+  "amount_in_words": "Rupees Sixty One Thousand Three Hundred Sixty Only",
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Vaigai Safety Traders",
+   "account_number": "1234 5678 9012 3456",
+   "ifsc": "HDFC0000000",
+   "swift": null,
+   "bank_name": "HDFC Bank"
+  },
+  "confidence": {
+   "vendor_name": 0.95,
+   "invoice_number": 0.95,
+   "invoice_date": 0.95,
+   "po_number": 0.9,
+   "line_items": 0.9,
+   "total": 0.95,
+   "bank": 0.85
+  }
+ },
+ "ext_read": {
+  "document_type": "invoice",
+  "vendor_name": "Vaigai Safety Traders",
+  "vendor_tax_id": null,
+  "vendor_address": "1st Floor, Industrial Area, Chennai - 600001, Tamil Nadu",
+  "invoice_number": "1000",
+  "invoice_date": "2024-01-15",
+  "due_date": null,
+  "payment_terms": null,
+  "po_number": null,
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "VST-001/42",
+    "description": "Safety Shoes - SF-Size 42",
+    "quantity": 10.0,
+    "unit_price": 1200.0,
+    "amount": 12000.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "VST-002/L",
+    "description": "Reflective Vest - Size L",
+    "quantity": 100.0,
+    "unit_price": 250.0,
+    "amount": 25000.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "VST-003/00",
+    "description": "Ear muffs - general (set of 2 pair)",
+    "quantity": 50.0,
+    "unit_price": 300.0,
+    "amount": 15000.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 52000.0,
+  "tax_rate": 18.0,
+  "tax_amount": 9360.0,
+  "tax_breakdown": [],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 61360.0,
+  "amount_in_words": "Rupees Sixty One Thousand Three Hundred Sixty Only",
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Vaigai Safety Traders",
+   "account_number": "1234 5678 9012 3456",
+   "ifsc": "HDFC0000000",
+   "swift": null,
+   "bank_name": "HDFC Bank"
+  },
+  "confidence": {
+   "vendor_name": 0.95,
+   "invoice_number": 0.95,
+   "invoice_date": 0.95,
+   "po_number": 0.9,
+   "line_items": 0.9,
+   "total": 0.95,
+   "bank": 0.85
+  }
+ },
+ "fills": [
+  {
+   "field": "vendor_tax_id",
+   "value": "36VKLCA7718D1ZH",
+   "source": "vendor_master",
+   "how": "vendor master record"
+  },
+  {
+   "field": "due_date",
+   "value": "2024-02-14",
+   "source": "terms",
+   "how": "invoice date + 'Net 30'"
+  }
+ ],
+ "corrections": [],
+ "missing": [],
+ "timings": {
+  "intake": 1.2,
+  "read": 6876.2,
+  "extract": 93069.4,
+  "verify": 161.4,
+  "match": 57.4,
+  "D0": 3.4,
+  "D1": 9.9,
+  "D2": 3.4,
+  "D3": 1.2,
+  "D4": 1.4,
+  "decide": 1.2,
+  "resolve": 19.1,
+  "total": 100281.1,
+  "complete": 100281.1
+ },
+ "cost_usd": 0.00048450000000000007,
+ "cached": false,
+ "readers": {
+  "vision2": {
+   "ok": true,
+   "model": "groq:qwen/qwen3.8-27b",
+   "ms": 2757,
+   "cached": false,
+   "error": null,
+   "tried": [
+    {
+     "model": "groq:qwen/qwen3.8-27b",
+     "ok": false,
+     "ms": 285,
+     "cached": false,
+     "error": "Quota: InstructorRetryException: Error code: 429 - {'error': {'message': 'Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m7w6s23tewj8sd47hezgkp3v` service tier `on_demand` on input tokens per minute (ITPM): Limit 7000, Used 6066, Requested 6058. Please try again in 43.92s. Need more tokens? Upgrade to Dev Ti"
+    },
+    {
+     "model": "groq:qwen/qwen3.8-27b",
+     "ok": true,
+     "ms": 2757,
+     "cached": false,
+     "error": null
+    }
+   ],
+   "engine": null
+  },
+  "vision": {
+   "ok": true,
+   "model": "gemini:gemini-3.5-flash-lite",
+   "ms": 2717,
+   "cached": false,
+   "error": null,
+   "tried": [
+    {
+     "model": "gemini:gemini-3.5-flash",
+     "ok": false,
+     "ms": 44296,
+     "cached": false,
+     "error": "InstructorRetryException: 504 DEADLINE_EXCEEDED. {'error': {'code': 504, 'message': 'Deadline expired before operation could complete.', 'status': 'DEADLINE_EXCEEDED'}}"
+    },
+    {
+     "model": "gemini:gemini-3.5-flash-lite",
+     "ok": true,
+     "ms": 2717,
+     "cached": false,
+     "error": null
+    }
+   ],
+   "engine": null
+  },
+  "transcribe": {
+   "ok": true,
+   "model": "gemini:gemini-3.5-flash-lite",
+   "error": null,
+   "tried": [
+    {
+     "model": "gemini:gemini-3.5-flash-lite",
+     "ok": true,
+     "ms": 5230,
+     "cached": false,
+     "error": null
+    }
+   ],
+   "role": "grounding text"
+  }
+ },
+ "quality": {
+  "kind": "scan",
+  "rotation": 0,
+  "skew": 0.0,
+  "perspective": false,
+  "blur": 1.6,
+  "usable": false,
+  "pages": 1,
+  "ocr_engine": "none (cloud mode)",
+  "reader_mode": "cloud",
+  "pages_not_read": 0
+ },
+ "vendor_id": "D03",
+ "po_id": null,
+ "po_source": "none",
+ "internal_ref": null,
+ "payable": null,
+ "children": null,
+ "audit": [
+  {
+   "event": "intake",
+   "data": "{\"filename\": \"dev-050-d4-blurry-heavy.jpg\", \"sha256\": \"5710c8f79bfa4ba50ed26ab032affc4a61e90d0813a3bc862fa50f6f39843ff2\", \"sender\": \"accounts@vaigaisafetytraders.in\", \"bytes\": 119208}"
+  },
+  {
+   "event": "decision",
+   "data": "{\"decision\": \"HOLD\", \"reason\": \"Payment FROZEN: D2.1 Invoice account xxxxxxxxxxxx3456 differs from verified master account xxxxxxxxxx7134. Payment frozen.; D2.2 IFSC HDFC0000000 != master YESB0286309; bank 'HDFC Bank' != master 'Yes Bank'. | Also: D4.1 Image too degraded to read reliably (sharpness 2).; D4.3 13 value(s) not found on the page: invoice_number, invoice_date, total, bank.account_number, line_items.0.quantity, line_items.0.unit_price.\", \"failed\": [\"D2.1\", \"D2.2\", \"D2.6\", \"D4.1\", \"D4.3\", \"D4.4\", \"D4.8\", \"D4.7\"]}"
+  },
+  {
+   "event": "resolved",
+   "data": "{\"decision\": \"HOLD\", \"payments\": [\"PAY-00001\"], \"notifications\": [\"N-00001\", \"N-00002\"], \"tasks\": [\"T-00001\"]}"
+  }
+ ],
+ "notifications": [
+  {
+   "kind": "fraud_alert",
+   "to_role": "finance_controller",
+   "to_email": "meowyadav2+controller@gmail.com",
+   "subject": "URGENT: payment frozen, bank details mismatch - Vaigai Safety Traders 1000",
+   "status": "logged"
+  },
+  {
+   "kind": "vendor_bank_verification",
+   "to_role": "vendor",
+   "to_email": "meowyadav2+vendor.d03@gmail.com",
+   "subject": "Please confirm your bank details - invoice 1000",
+   "status": "logged"
+  }
+ ],
+ "tasks": [
+  {
+   "type": "callback",
+   "title": "Call Vaigai Safety Traders on the registered number to verify bank details",
+   "assignee_role": "finance_controller"
+  }
+ ],
+ "wall_s": 100.29
+}

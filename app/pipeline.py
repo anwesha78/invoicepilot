@@ -29,6 +29,7 @@ from .verify import prove_quantities
 from .hashing import phash_gray
 from .match import build_ctx, grn_received, match_line, po_rows, runtime_billed
 from .normalize import fingerprint, levenshtein, money, norm_account, norm_id, norm_invoice_no, sha256_bytes
+from .readers import cloud as CLOUD
 from .readers import ocr as OCR
 from .readers.quality import is_blank, prepare
 from .readers.text import has_text_layer, layout_text, pdf_words
@@ -111,6 +112,25 @@ def _llm_chain(fn, chain, *args):
     return r
 
 
+def _llm_chain_wait(fn, chain, *args, max_wait=90.0):
+    """Cloud mode: the free tiers allow ~1 qwen vision read a minute (Groq: 7,000 input / 1,000 output tokens per minute). A call refused
+    only by a PER-MINUTE limit waits for the window (at most max_wait s) and is tried once more; a daily limit is not waited for."""
+    r = _llm_chain(fn, chain, *args)
+    tried = r.extra.get("tried") or []
+    if r.data is not None or not tried or not all(llm.is_quota_error(t.get("error")) or str(t.get("error") or "").startswith("QuotaSkip")
+                                                  for t in tried):
+        return r
+    if any(llm.exhausted_daily(t["model"]) for t in tried):
+        return r
+    wait = min(max_wait, max(5.0, min(llm.exhausted_until(t["model"]) for t in tried) - time.time() + 1))
+    time.sleep(wait)
+    llm.clear_exhausted([t["model"] for t in tried])
+    r2 = _llm_chain(fn, chain, *args)
+    r2.extra["tried"] = tried + (r2.extra.get("tried") or [])
+    r2.extra["waited_s"] = round(wait)
+    return r2
+
+
 def _jpeg(img, max_side=1600) -> bytes:
     s = min(1.0, max_side / max(img.shape[:2]))
     if s < 1:
@@ -127,17 +147,34 @@ def _imgs_to_pdf(imgs: list[np.ndarray]) -> bytes:
     return doc.tobytes(deflate=True)
 
 
+def _cap_side(img, side):
+    s = side / max(img.shape[:2])
+    return cv2.resize(img, None, fx=s, fy=s, interpolation=cv2.INTER_AREA) if s < 1 else img
+
+
 def _render(doc, i, dpi=200) -> np.ndarray:
+    if config.READER_MODE == "cloud" and dpi <= 200:      # cloud: cap the long side (large-format pages would need GBs)
+        r = doc[i].rect
+        dpi = max(72, min(dpi, int(config.CLOUD_MAX_SIDE * 72 / max(r.width, r.height, 1))))
     pix = doc[i].get_pixmap(dpi=dpi)
     a = np.frombuffer(pix.samples, dtype=np.uint8).reshape(pix.h, pix.w, pix.n)
-    return cv2.cvtColor(a[:, :, :3], cv2.COLOR_RGB2BGR)
+    out = cv2.cvtColor(a[:, :, :3], cv2.COLOR_RGB2BGR)
+    if config.READER_MODE == "cloud":
+        del a, pix
+        fitz.TOOLS.store_shrink(100)      # empty MuPDF's resource store (up to 256 MB by default) on the 512 MB host
+    return out
 
 
 _QR: dict = {}
 
 
 def _decode_qr(img) -> str | None:
-    """Decode a (dense) e-invoice QR from a page image; tries several clean-ups because scans add texture and blur."""
+    """Decode a (dense) e-invoice QR from a page image; tries several clean-ups because scans add texture and blur.
+    Cloud mode (512 MB host): the page is capped at CLOUD_MAX_SIDE first (WeChat needs ~50 MB at 1800 px but GBs on a 3500 px page)
+    and the fallback detector skips its large upscales."""
+    cloud = config.READER_MODE == "cloud"
+    if cloud:
+        img = _cap_side(img, config.CLOUD_MAX_SIDE)
     if hasattr(cv2, "wechat_qrcode_WeChatQRCode"):
         try:
             if "wechat" not in _QR:
@@ -156,7 +193,7 @@ def _decode_qr(img) -> str | None:
     variants.append(cv2.threshold(med, 0, 255, cv2.THRESH_BINARY + cv2.THRESH_OTSU)[1])
     variants.append(cv2.adaptiveThreshold(med, 255, cv2.ADAPTIVE_THRESH_GAUSSIAN_C, cv2.THRESH_BINARY, 31, 10))
     for v in variants:
-        for scale in (1.0, 1.5, 0.6, 2.0):
+        for scale in ((1.0, 0.6) if cloud else (1.0, 1.5, 0.6, 2.0)):
             im = v if scale == 1.0 else cv2.resize(v, None, fx=scale, fy=scale, interpolation=cv2.INTER_CUBIC)
             try:
                 val, pts, _ = det.detectAndDecode(im)
@@ -186,7 +223,8 @@ def read_document(data: bytes, filename: str, opts: Options) -> dict:
     """-> {mode: text|scan, pages:[{page,words}], images:[...], view_pdf, blank_pages, quality, error, ocr_ms}"""
     out = dict(mode=None, pages=[], images=[], view_pdf=None, blank_pages=0, quality={}, error=None, ocr_ms=0.0, qr=None)
     is_pdf = data[:5] == b"%PDF-" or filename.lower().endswith(".pdf")
-    engine = opts.ocr_engine or config.OCR_ENGINE
+    cloud = config.READER_MODE == "cloud"
+    engine = "cloud-transcribe" if cloud else (opts.ocr_engine or config.OCR_ENGINE)
     if is_pdf:
         try:
             doc = fitz.open(stream=data, filetype="pdf")
@@ -216,19 +254,25 @@ def read_document(data: bytes, filename: str, opts: Options) -> dict:
             out["qr"] = _decode_qr(_render(doc, keep[0]["page"] - 1, 300)) if doc[keep[0]["page"] - 1].get_images() else None
             out["phash"] = phash_gray(cv2.cvtColor(_render(doc, keep[0]["page"] - 1, 100), cv2.COLOR_BGR2GRAY))
             return out
-        raw_imgs = [_render(doc, i, 200) for i in range(n)]
+        skipped = max(0, n - config.CLOUD_MAX_PAGES) if cloud else 0
+        raw_imgs = [_render(doc, i, 200) for i in range(n - skipped)]
     else:
-        img = cv2.imdecode(np.frombuffer(data, np.uint8), cv2.IMREAD_COLOR)
+        skipped = 0
+        img = _decode_image(data)
         if img is None:
             out["error"] = "Image file could not be decoded."
             return out
-        raw_imgs = [img]
-    hit = _scan_cache_get(data, engine)
+        raw_imgs = [_cap_side(img, config.CLOUD_MAX_SIDE) if cloud else img]
+        del img
+    # cloud mode: a recorded demo read (made with OCR) replays as recorded; any other file is transcribed by the vision model
+    hit = _scan_cache_get(data, engine) or (_scan_cache_get(data, config.OCR_ENGINE) if cloud and config.LLM_CACHE_FIRST else None)
     if hit:
         out.update(hit)
         out["view_pdf"] = _imgs_to_pdf(out["images"])
         return out
     out["mode"] = "scan"
+    if cloud:
+        return _read_scan_cloud(data, raw_imgs, out, engine, skipped)
     conf = (lambda im: OCR.mean_conf(im, engine))
     fixed, qinfo = [], []
     for img in raw_imgs:
@@ -258,9 +302,80 @@ def read_document(data: bytes, filename: str, opts: Options) -> dict:
     return out
 
 
+def _decode_image(data: bytes):
+    img = cv2.imdecode(np.frombuffer(data, np.uint8), cv2.IMREAD_COLOR)
+    if img is not None:
+        return img
+    try:                                   # HEIC/HEIF phone photos (iPhone) and anything else Pillow can open
+        import io
+        from PIL import Image, ImageOps
+        try:
+            from pillow_heif import register_heif_opener
+            register_heif_opener()
+        except ImportError:
+            pass
+        im = ImageOps.exif_transpose(Image.open(io.BytesIO(data))).convert("RGB")
+        return cv2.cvtColor(np.asarray(im), cv2.COLOR_RGB2BGR)
+    except Exception:  # noqa: BLE001
+        return None
+
+
+def _read_scan_cloud(data, raw_imgs, out, engine, skipped):
+    """READER_MODE=cloud: same page preparation as OCR mode (perspective, 90 deg, deskew, sharpness, contrast), then a Gemini model
+    transcribes each page into the words OCR would give (the grounding text). 180 deg turns are detected by the transcriber."""
+    fixed, qinfo = [], []
+    while raw_imgs:                    # free each raw page as soon as it is prepared
+        img = raw_imgs.pop(0)
+        if is_blank(img):
+            out["blank_pages"] += 1
+            continue
+        im, q = prepare(img, None)
+        fixed.append(im)
+        qinfo.append(q)
+        del img
+    if not fixed:
+        out["error"] = "Every page is blank."
+        return out
+    t = time.perf_counter()
+    errors, tried, models = [], [], []
+    for i, im in enumerate(fixed):
+        r = _transcribe(im)
+        if r.data is not None and r.data.upside_down:
+            im2 = cv2.rotate(im, cv2.ROTATE_180)
+            r2 = _transcribe(im2)
+            if r2.data is not None and not r2.data.upside_down:
+                fixed[i], r = im2, r2
+                qinfo[i]["rotation"] = (qinfo[i]["rotation"] + 180) % 360
+        tried += r.extra.get("tried") or []
+        models.append(r.model)
+        words = CLOUD.to_words([ln.model_dump() for ln in r.data.lines]) if r.data is not None else []
+        if r.data is None:
+            errors.append(f"page {i + 1}: {r.error}")
+        out["pages"].append(dict(page=i + 1, width=fixed[i].shape[1], height=fixed[i].shape[0], words=words))
+    out["ocr_ms"] = (time.perf_counter() - t) * 1000
+    out["images"] = fixed
+    out["view_pdf"] = _imgs_to_pdf(fixed)
+    worst = min(qinfo, key=lambda q: q["blur"])
+    out["quality"] = dict(kind="scan", rotation=qinfo[0]["rotation"], skew=qinfo[0]["skew"], perspective=qinfo[0]["perspective"],
+                          blur=worst["blur"], usable=all(q["usable"] for q in qinfo), pages=len(fixed), ocr_engine="none (cloud mode)",
+                          reader_mode="cloud", pages_not_read=skipped)
+    # the grounding text: if any page could not be transcribed, D4.2 holds in cloud mode (and nothing on it can be grounded anyway)
+    model = ", ".join(dict.fromkeys(m for m in models if m))
+    out["transcribe"] = dict(ok=not errors, model=model, error="; ".join(errors)[:600] or None, tried=tried)
+    out["qr"] = next((q for q in (_decode_qr(im) for im in fixed[:1]) if q), None)
+    out["phash"] = phash_gray(cv2.cvtColor(fixed[0], cv2.COLOR_BGR2GRAY))
+    if not errors:
+        _scan_cache_put(data, engine, out)
+    return out
+
+
+def _transcribe(im):
+    return _llm_chain_wait(llm.transcribe_page, config.CLOUD_TRANSCRIBE_CHAIN, _jpeg(im))
+
+
 # Scan reads are cached by (file SHA-256, OCR engine): the words AND the exact JPEGs sent to the vision reader, so a recorded
 # demo replays the exact same text and vision input on another machine (the LLM fixtures are keyed on them).
-_SCAN_KEYS = ("mode", "pages", "blank_pages", "quality", "error", "ocr_ms", "qr", "phash")
+_SCAN_KEYS = ("mode", "pages", "blank_pages", "quality", "error", "ocr_ms", "qr", "phash", "transcribe")
 
 
 def _ocr_input(im):
@@ -276,7 +391,7 @@ def _ocr_input(im):
 
 
 def _scan_dirs(data, engine):
-    key = f"{sha256_bytes(data)[:32]}_{engine}" + ("_up" if config.OCR_UPSCALE else "")
+    key = f"{sha256_bytes(data)[:32]}_{engine.replace(':', '_')}" + ("_up" if config.OCR_UPSCALE else "")
     return key, [config.CACHE_DIR / "scan"] + ([Path(config.LLM_RECORD_DIR).parent / "scan"] if config.LLM_RECORD_DIR else [])
 
 
@@ -434,18 +549,29 @@ def _process_doc(db: DB, em: Emitter, run_id: str, doc: dict, sender_email, opts
     with Stage(em, "extract") as st:
         text_chain = [opts.text_model] + TEXT_FALLBACKS if opts.text_model else TEXT_FALLBACKS
         vis_chain = [opts.vision_model] + VISION_FALLBACKS if opts.vision_model else VISION_FALLBACKS
-        if doc["mode"] == "scan" and opts.use_vision:
+        tr = doc.get("transcribe")       # cloud mode (scans): two vision readers; the Gemini transcription is only the grounding text
+        jpegs = (doc.get("vision_jpegs") or [_jpeg(im) for im in doc["images"]])[:4] if doc["mode"] == "scan" else None
+        if tr and opts.use_vision:
+            # reader 1 = Groq qwen vision, reader 2 = Gemini vision (primary). Independent by construction: each chain holds one provider.
+            gem_chain = [m for m in vis_chain if m and m.startswith("gemini:")]
+            with ThreadPoolExecutor(2) as ex:
+                fa = ex.submit(_llm_chain_wait, llm.extract_vision, [config.CLOUD_SECOND_READER], jpegs)
+                fb = ex.submit(_llm_chain_wait, llm.extract_vision, gem_chain, jpegs)
+                ra, rb = fa.result(), fb.result()
+        elif doc["mode"] == "scan" and opts.use_vision:
             with ThreadPoolExecutor(2) as ex:
                 fa = ex.submit(_llm_chain, llm.extract_text, text_chain, text)
-                fb = ex.submit(_llm_chain, llm.extract_vision, vis_chain, (doc.get("vision_jpegs") or [_jpeg(im) for im in doc["images"]])[:4])
+                fb = ex.submit(_llm_chain, llm.extract_vision, vis_chain, jpegs)
                 ra, rb = fa.result(), fb.result()
         else:
             ra, rb = _llm_chain(llm.extract_text, text_chain, text), None
-        for name, r in (("ocr" if doc["mode"] == "scan" else "text", ra), ("vision", rb)):
+        for name, r in (("vision2" if tr else "ocr" if doc["mode"] == "scan" else "text", ra), ("vision", rb)):
             if r is None:
                 continue
             readers[name] = dict(ok=r.data is not None, model=r.model, ms=round(r.ms), cached=r.cached, error=r.error, tried=r.extra.get("tried"),
                                  engine=doc["quality"].get("ocr_engine") if name == "ocr" else None)
+        if tr:
+            readers["transcribe"] = dict(ok=tr["ok"], model=tr["model"], error=tr["error"], tried=tr["tried"], role="grounding text")
             cost += r.cost_usd
             cached = cached and r.cached
         st.data = dict(readers=readers)

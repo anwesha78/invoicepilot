@@ -29,6 +29,19 @@ GEMINI_API_KEY = os.getenv("GEMINI_API_KEY", "")
 TEXT_LLM = os.getenv("TEXT_LLM", "groq:openai/gpt-oss-120b")       # set after benchmark
 VISION_LLM = os.getenv("VISION_LLM", "gemini:gemini-3.5-flash")    # set after benchmark
 OCR_ENGINE = os.getenv("OCR_ENGINE", "doctr")                   # set after benchmark
+# ocr   = local OCR engine (docTR) + vision LLM: the evaluated configuration (all test numbers).
+# cloud = the hosted demo (512 MB, no OCR engine installed): scans are read by two vision models (primary Gemini, second Groq qwen),
+#         reconciled like OCR + vision; a Gemini page transcription replaces OCR words as the grounding text (app/readers/cloud.py).
+READER_MODE = os.getenv("READER_MODE", "ocr").strip().lower()
+CLOUD_SECOND_READER = os.getenv("CLOUD_SECOND_READER", "groq:qwen/qwen3.8-27b")
+CLOUD_TRANSCRIBE_CHAIN = [m for m in os.getenv("CLOUD_TRANSCRIBE_CHAIN", "gemini:gemini-3.5-flash-lite,gemini:gemini-3.1-flash-lite,gemini:gemini-3.5-flash").split(",") if m]
+# scanned pages read per file in cloud mode (RAM; the vision readers get at most 4 pages in either mode); more -> HOLD (D4.1)
+CLOUD_MAX_PAGES = int(os.getenv("CLOUD_MAX_PAGES", "4"))
+# cloud mode: scanned pages / photos are worked on at most this many pixels on the long side (A4 at ~150 dpi; the vision readers get
+# 1600 px JPEGs anyway). Keeps a large-format scan from needing GBs of RAM.
+CLOUD_MAX_SIDE = int(os.getenv("CLOUD_MAX_SIDE", "1800"))
+# runs processed at the same time in cloud mode (RAM on a 512 MB host); others wait their turn. 0 = no limit.
+CLOUD_CONCURRENT_RUNS = int(os.getenv("CLOUD_CONCURRENT_RUNS", "1"))
 # Upscale low-resolution scans (< 180 dpi on the page's short side) to ~300 dpi before OCR only (the vision reader still gets the original).
 # Experiment from the test-v1 error analysis (150 dpi scans misread); kept only if dev improves with no new false approval.
 OCR_UPSCALE = os.getenv("OCR_UPSCALE", "0") == "1"
@@ -49,7 +62,8 @@ RESEND_API_KEY = os.getenv("RESEND_API_KEY", "")
 RESEND_FROM = os.getenv("RESEND_FROM", "InvoicePilot <onboarding@resend.dev>")
 # auto | brevo | resend | smtp | log.  auto = first configured of brevo -> resend -> smtp, else log (outbox only)
 EMAIL_MODE = os.getenv("EMAIL_MODE", "auto").strip().lower()
-PUBLIC_BASE_URL = os.getenv("PUBLIC_BASE_URL", "http://localhost:8000")
+# Render sets RENDER_EXTERNAL_URL to the service's public URL (used for the acknowledge links in alert emails)
+PUBLIC_BASE_URL = os.getenv("PUBLIC_BASE_URL") or os.getenv("RENDER_EXTERNAL_URL") or "http://localhost:8000"
 
 # --- business rules --------------------------------------------------------------
 # Per-line price tolerance: the LOWER of pct and abs (conservative, asymmetric risk).

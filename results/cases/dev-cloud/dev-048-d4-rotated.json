@@ -1,0 +1,380 @@
+{
+ "case_id": "dev-048-d4-rotated",
+ "split": "dev",
+ "gt": {
+  "case_id": "dev-048-d4-rotated",
+  "split": "dev",
+  "scenario": "d4-rotated",
+  "template": "handwritten",
+  "template_seen": true,
+  "format": "rot90",
+  "file": "dev-048-d4-rotated.jpg",
+  "file_type": "jpg",
+  "currency": "INR",
+  "vendor_id": "D14",
+  "sender_email": "accounts@deccanfastenersindustr.com",
+  "defences": [
+   "D4"
+  ],
+  "defects": [],
+  "hard_negative": false,
+  "expected": {
+   "decision": "APPROVED",
+   "doc_type": "invoice",
+   "rule_ids": [
+    "D4.1"
+   ],
+   "autofills": [],
+   "corrections": [],
+   "vendor_request": [],
+   "children": [],
+   "payable": null
+  },
+  "fields": {
+   "document_type": "invoice",
+   "vendor_name": "Deccan Fasteners Industries",
+   "vendor_tax_id": "32DFSCT5202K1ZU",
+   "invoice_number": "INV-01628",
+   "invoice_date": "2026-12-17",
+   "due_date": null,
+   "payment_terms": "Net 45",
+   "po_number": "PO-30086",
+   "currency": "INR",
+   "billing_period": null,
+   "line_items": [
+    {
+     "item_code": "DFI-TR10",
+     "description": "Threaded rod M10 x 1 m",
+     "quantity": 40.0,
+     "unit_price": 246,
+     "amount": 9840.0
+    },
+    {
+     "item_code": "DFI-WS12",
+     "description": "Flat washer 12 mm (box of 200)",
+     "quantity": 40.0,
+     "unit_price": 395,
+     "amount": 15800.0
+    },
+    {
+     "item_code": "DFI-AN10",
+     "description": "Anchor fastener 10 mm (pack of 50)",
+     "quantity": 12.0,
+     "unit_price": 1919,
+     "amount": 23028.0
+    }
+   ],
+   "extra_charges": [],
+   "subtotal": 48668.0,
+   "tax_rate": 5.0,
+   "tax_amount": 2433.4,
+   "total": 51101.4,
+   "amount_in_words": "Rupees Fifty-One Thousand One Hundred One and Forty Paise Only",
+   "prices_include_tax": false,
+   "bank": {
+    "account_holder": "Deccan Fasteners Industries",
+    "account_number": "76765030685984",
+    "ifsc": "CNRB0649690",
+    "swift": "CNRBINBB",
+    "bank_name": "Canara Bank"
+   }
+  },
+  "truth": {
+   "subtotal": 48668.0,
+   "tax_amount": 2433.4,
+   "total": 51101.4,
+   "vendor_id": "D14",
+   "po_id": "PO-30086",
+   "invoice_number": "INV-01628"
+  },
+  "preconditions": [],
+  "damage": {},
+  "note": "",
+  "extra": {},
+  "original": null
+ },
+ "ok": true,
+ "decision": "APPROVED",
+ "reason": "All checks passed: duplicates (D1), bank (D2), 3-way match (D3) and data quality (D4). Work completed automatically: D4.1, D4.6.",
+ "kind": "STRAIGHT_THROUGH",
+ "rules": [],
+ "ext": {
+  "document_type": "invoice",
+  "vendor_name": "Deccan Fasteners Industries",
+  "vendor_tax_id": "32DFSCT5202K1ZU",
+  "vendor_address": "172, Bommassandra Industrial Area, Thrissur 749039, Kerala",
+  "invoice_number": "INV-01628",
+  "invoice_date": "2026-12-17",
+  "due_date": "2027-01-31",
+  "payment_terms": "Net 45",
+  "po_number": "PO-30086",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "DFI-TR10",
+    "description": "Threaded rod M10 x 1 m",
+    "quantity": 40.0,
+    "unit_price": 246.0,
+    "amount": 9840.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "DFI-WS12",
+    "description": "Flat washer 12 mm (box of 200)",
+    "quantity": 40.0,
+    "unit_price": 395.0,
+    "amount": 15800.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "DFI-AN10",
+    "description": "Anchor fastener 10 mm (pack of 50)",
+    "quantity": 12.0,
+    "unit_price": 1919.0,
+    "amount": 23028.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 48668.0,
+  "tax_rate": 5.0,
+  "tax_amount": 2433.4,
+  "tax_breakdown": [
+   {
+    "rate": 5.0,
+    "taxable": 48668.0,
+    "tax": 2433.4
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 51101.4,
+  "amount_in_words": "Rupees Fifty-One Thousand One Hundred One and Forty Paise Only",
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Deccan Fasteners Industries",
+   "account_number": "76765030685984",
+   "ifsc": "CNRB0649690",
+   "swift": "CNRBINBB",
+   "bank_name": "Canara Bank"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 0.95,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "ext_read": {
+  "document_type": "invoice",
+  "vendor_name": "Deccan Fasteners Industries",
+  "vendor_tax_id": "32DFSCT5202K1ZU",
+  "vendor_address": "172, Bommassandra Industrial Area, Thrissur 749039, Kerala",
+  "invoice_number": "INV-01628",
+  "invoice_date": "2026-12-17",
+  "due_date": null,
+  "payment_terms": "Net 45",
+  "po_number": "PO-30086",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "DFI-TR10",
+    "description": "Threaded rod M10 x 1 m",
+    "quantity": 40.0,
+    "unit_price": 246.0,
+    "amount": 9840.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "DFI-WS12",
+    "description": "Flat washer 12 mm (box of 200)",
+    "quantity": 40.0,
+    "unit_price": 395.0,
+    "amount": 15800.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "DFI-AN10",
+    "description": "Anchor fastener 10 mm (pack of 50)",
+    "quantity": 12.0,
+    "unit_price": 1919.0,
+    "amount": 23028.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 48668.0,
+  "tax_rate": 5.0,
+  "tax_amount": 2433.4,
+  "tax_breakdown": [
+   {
+    "rate": 5.0,
+    "taxable": 48668.0,
+    "tax": 2433.4
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 51101.4,
+  "amount_in_words": "Rupees Fifty-One Thousand One Hundred One and Forty Paise Only",
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Deccan Fasteners Industries",
+   "account_number": "76765030685984",
+   "ifsc": "CNRB0649690",
+   "swift": "CNRBINBB",
+   "bank_name": "Canara Bank"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 0.95,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "fills": [
+  {
+   "field": "due_date",
+   "value": "2027-01-31",
+   "source": "terms",
+   "how": "invoice date + 'Net 45'"
+  }
+ ],
+ "corrections": [],
+ "missing": [],
+ "timings": {
+  "intake": 1.2,
+  "read": 15425.8,
+  "extract": 93612.0,
+  "verify": 74.0,
+  "match": 10.5,
+  "D0": 3.5,
+  "D1": 10.1,
+  "D2": 3.5,
+  "D3": 1.4,
+  "D4": 1.5,
+  "decide": 1.3,
+  "resolve": 20.3,
+  "total": 109237.1,
+  "complete": 109237.1
+ },
+ "cost_usd": 0.0004901,
+ "cached": false,
+ "readers": {
+  "vision2": {
+   "ok": true,
+   "model": "groq:qwen/qwen3.8-27b",
+   "ms": 2848,
+   "cached": false,
+   "error": null,
+   "tried": [
+    {
+     "model": "groq:qwen/qwen3.8-27b",
+     "ok": false,
+     "ms": 732,
+     "cached": false,
+     "error": "Quota: InstructorRetryException: Error code: 429 - {'error': {'message': 'Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m7w6s23tewj8sd47hezgkp3v` service tier `on_demand` on input tokens per minute (ITPM): Limit 7000, Used 5011, Requested 6058. Please try again in 34.877142857s. Need more tokens? Upgrade to"
+    },
+    {
+     "model": "groq:qwen/qwen3.8-27b",
+     "ok": true,
+     "ms": 2848,
+     "cached": false,
+     "error": null
+    }
+   ],
+   "engine": null
+  },
+  "vision": {
+   "ok": true,
+   "model": "gemini:gemini-3.5-flash-lite",
+   "ms": 2911,
+   "cached": false,
+   "error": null,
+   "tried": [
+    {
+     "model": "gemini:gemini-3.5-flash",
+     "ok": false,
+     "ms": 45211,
+     "cached": false,
+     "error": "InstructorRetryException: The read operation timed out"
+    },
+    {
+     "model": "gemini:gemini-3.5-flash-lite",
+     "ok": true,
+     "ms": 2911,
+     "cached": false,
+     "error": null
+    }
+   ],
+   "engine": null
+  },
+  "transcribe": {
+   "ok": true,
+   "model": "gemini:gemini-3.1-flash-lite",
+   "error": null,
+   "tried": [
+    {
+     "model": "gemini:gemini-3.5-flash-lite",
+     "ok": false,
+     "ms": 4102,
+     "cached": false,
+     "error": "InstructorRetryException: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}"
+    },
+    {
+     "model": "gemini:gemini-3.1-flash-lite",
+     "ok": true,
+     "ms": 6965,
+     "cached": false,
+     "error": null
+    }
+   ],
+   "role": "grounding text"
+  }
+ },
+ "quality": {
+  "kind": "scan",
+  "rotation": 90,
+  "skew": -1.5,
+  "perspective": false,
+  "blur": 339.9,
+  "usable": true,
+  "pages": 1,
+  "ocr_engine": "none (cloud mode)",
+  "reader_mode": "cloud",
+  "pages_not_read": 0
+ },
+ "vendor_id": "D14",
+ "po_id": "PO-30086",
+ "po_source": "invoice",
+ "internal_ref": null,
+ "payable": 51101.4,
+ "children": null,
+ "audit": [
+  {
+   "event": "intake",
+   "data": "{\"filename\": \"dev-048-d4-rotated.jpg\", \"sha256\": \"113be1cae1113e23a8c8df42e1f1a6aac2026dedfd2598366f1502a2c3cda6b7\", \"sender\": \"accounts@deccanfastenersindustr.com\", \"bytes\": 329254}"
+  },
+  {
+   "event": "decision",
+   "data": "{\"decision\": \"APPROVED\", \"reason\": \"All checks passed: duplicates (D1), bank (D2), 3-way match (D3) and data quality (D4). Work completed automatically: D4.1, D4.6.\", \"failed\": []}"
+  },
+  {
+   "event": "resolved",
+   "data": "{\"decision\": \"APPROVED\", \"payments\": [\"PAY-00001\"], \"notifications\": [], \"tasks\": []}"
+  }
+ ],
+ "notifications": [],
+ "tasks": [],
+ "wall_s": 109.24
+}

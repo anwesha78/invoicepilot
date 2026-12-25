@@ -125,7 +125,7 @@ Born-digital PDFs skip OCR and go through one text-LLM call. Scans run OCR and a
 - a paid LLM tier with an SLA, keeping the deterministic rule layer unchanged
 
 **19. Why FastAPI + SSE + React?**
-SSE streams each stage as it finishes, so a reviewer sees *where* time goes and *which* rule fired. PDF.js draws the page, and clicking a field jumps to its box on the page, which makes "traceable to the page" visible rather than just claimed. SQLite keeps it to a single deployable container on Hugging Face Spaces.
+SSE streams each stage as it finishes, so a reviewer sees *where* time goes and *which* rule fired. PDF.js draws the page, and clicking a field jumps to its box on the page, which makes "traceable to the page" visible rather than just claimed. SQLite keeps it to a single deployable container (hosted on Render's free tier).
 
 **20. What would you measure first with real customers?**
 The false-approval rate on audited samples, the straight-through rate per vendor, reviewer minutes per held invoice, and how often reviewers overturn a HOLD. A high overturn rate means a rule is too strict and costs time. A rising straight-through rate with zero false approvals is the success curve.
