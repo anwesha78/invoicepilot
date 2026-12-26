@@ -1,0 +1,75 @@
+{
+ "file": "T03_Quotation.pdf",
+ "mode": "ocr",
+ "decision": "REJECTED",
+ "reason": "D0.2 Classified as NOT_INVOICE (quotation); nothing to pay. The page is titled QUOTATION, has no invoice title or invoice number, and the reader agrees.",
+ "children": null,
+ "docs": [
+  {
+   "run_id": "H-T03_Quotation",
+   "decision": "REJECTED",
+   "reason": "D0.2 Classified as NOT_INVOICE (quotation); nothing to pay. The page is titled QUOTATION, has no invoice title or invoice number, and the reader agrees.",
+   "failed": [
+    "D0.2:reject",
+    "D4.6:hold",
+    "D4.7:hold"
+   ],
+   "d02": {
+    "rule_id": "D0.2",
+    "passed": 0,
+    "severity": "reject",
+    "message": "Classified as NOT_INVOICE (quotation); nothing to pay. The page is titled QUOTATION, has no invoice title or invoice number, and the reader agrees.",
+    "evidence": {
+     "llm": "quotation",
+     "title": "quotation",
+     "titles": [
+      "quotation"
+     ],
+     "invoice_label": false
+    }
+   },
+   "ext": {
+    "document_type": "quotation",
+    "vendor_name": "Kaveri Tech Traders",
+    "vendor_tax_id": "29ABKFK3391Q1ZD",
+    "invoice_number": null,
+    "invoice_date": "2026-12-10",
+    "due_date": null,
+    "po_number": null,
+    "currency": "INR",
+    "subtotal": 58020.0,
+    "tax_amount": 10443.6,
+    "total": 68463.6
+   },
+   "lines": [
+    [
+     12.0,
+     1890.0,
+     22680.0
+    ],
+    [
+     3.0,
+     7450.0,
+     22350.0
+    ],
+    [
+     10.0,
+     1299.0,
+     12990.0
+    ]
+   ],
+   "bank": {
+    "account_holder": null,
+    "account_number": null,
+    "ifsc": null,
+    "swift": null,
+    "bank_name": null
+   },
+   "cached": true,
+   "readers": {
+    "text": true
+   }
+  }
+ ],
+ "wall_s": 0.1
+}

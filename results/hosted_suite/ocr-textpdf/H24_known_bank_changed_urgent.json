@@ -1,0 +1,75 @@
+{
+ "file": "H24_known_bank_changed_urgent.pdf",
+ "mode": "ocr",
+ "decision": "HOLD",
+ "reason": "Payment FROZEN: D2.1 Invoice account xxxxxxxxxx1304 differs from verified master account xxxxxxxxxx0199. Payment frozen.; D2.2 IFSC HDFC0004412 != master CNRB0398257; bank 'HDFC Bank' != master 'Canara Bank'.",
+ "children": null,
+ "docs": [
+  {
+   "run_id": "H-H24_known_bank_changed_u",
+   "decision": "HOLD",
+   "reason": "Payment FROZEN: D2.1 Invoice account xxxxxxxxxx1304 differs from verified master account xxxxxxxxxx0199. Payment frozen.; D2.2 IFSC HDFC0004412 != master CNRB0398257; bank 'HDFC Bank' != master 'Canara Bank'.",
+   "failed": [
+    "D2.1:freeze",
+    "D2.2:freeze",
+    "D2.6:signal"
+   ],
+   "d02": {
+    "rule_id": "D0.2",
+    "passed": 1,
+    "severity": "info",
+    "message": "Document is an invoice (titled invoice on the page).",
+    "evidence": {
+     "llm": "invoice",
+     "title": "invoice",
+     "titles": [
+      "invoice"
+     ],
+     "invoice_label": true
+    }
+   },
+   "ext": {
+    "document_type": "invoice",
+    "vendor_name": "Aravalli Electronics Industries",
+    "vendor_tax_id": "29ABZCW7981J1ZU",
+    "invoice_number": "AEI/26-27/512",
+    "invoice_date": "2026-12-22",
+    "due_date": "2027-01-21",
+    "po_number": "PO-90024",
+    "currency": "INR",
+    "subtotal": 131148.0,
+    "tax_amount": 23606.64,
+    "total": 154754.64
+   },
+   "lines": [
+    [
+     10.0,
+     5147.0,
+     51470.0
+    ],
+    [
+     2.0,
+     22009.0,
+     44018.0
+    ],
+    [
+     10.0,
+     3566.0,
+     35660.0
+    ]
+   ],
+   "bank": {
+    "account_holder": null,
+    "account_number": "50100877221304",
+    "ifsc": "HDFC0004412",
+    "swift": null,
+    "bank_name": "HDFC Bank"
+   },
+   "cached": false,
+   "readers": {
+    "text": true
+   }
+  }
+ ],
+ "wall_s": 6.6
+}

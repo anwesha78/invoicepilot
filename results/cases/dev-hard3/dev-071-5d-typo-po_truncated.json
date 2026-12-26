@@ -1,0 +1,381 @@
+{
+ "case_id": "dev-071-5d-typo-po_truncated",
+ "split": "dev",
+ "gt": {
+  "case_id": "dev-071-5d-typo-po_truncated",
+  "split": "dev",
+  "scenario": "5d-typo-po_truncated",
+  "template": "gst_bilingual",
+  "template_seen": true,
+  "format": "scan300",
+  "file": "dev-071-5d-typo-po_truncated.pdf",
+  "file_type": "pdf",
+  "currency": "INR",
+  "vendor_id": "D14",
+  "sender_email": "accounts@deccanfastenersindustr.com",
+  "defences": [
+   "D4"
+  ],
+  "defects": [
+   "5d"
+  ],
+  "hard_negative": false,
+  "expected": {
+   "decision": "APPROVED",
+   "doc_type": "invoice",
+   "rule_ids": [
+    "D4.6"
+   ],
+   "autofills": [],
+   "corrections": [
+    {
+     "field": "po_number",
+     "from": "PO-3013",
+     "to": "PO-30135"
+    }
+   ],
+   "vendor_request": [],
+   "children": [],
+   "payable": null
+  },
+  "fields": {
+   "document_type": "invoice",
+   "vendor_name": "Deccan Fasteners Industries",
+   "vendor_tax_id": "32DFSCT5202K1ZU",
+   "invoice_number": "1635",
+   "invoice_date": "2026-12-17",
+   "due_date": null,
+   "payment_terms": "Net 45",
+   "po_number": "PO-3013",
+   "currency": "INR",
+   "billing_period": null,
+   "line_items": [
+    {
+     "item_code": "DFI-AN10",
+     "description": "Anchor fastener 10 mm (pack of 50)",
+     "quantity": 25.0,
+     "unit_price": 1919,
+     "amount": 47975.0
+    },
+    {
+     "item_code": "DFI-TR10",
+     "description": "Threaded rod M10 x 1 m",
+     "quantity": 60.0,
+     "unit_price": 246,
+     "amount": 14760.0
+    },
+    {
+     "item_code": "DFI-HB12",
+     "description": "Hex bolt M12 x 50 zinc plated (box of 100)",
+     "quantity": 12.0,
+     "unit_price": 1255,
+     "amount": 15060.0
+    },
+    {
+     "item_code": "DFI-NT12",
+     "description": "Hex nut M12 grade 8 (box of 100)",
+     "quantity": 20.0,
+     "unit_price": 742,
+     "amount": 14840.0
+    }
+   ],
+   "extra_charges": [],
+   "subtotal": 92635.0,
+   "tax_rate": 5.0,
+   "tax_amount": 4631.75,
+   "total": 97266.75,
+   "amount_in_words": "Rupees Ninety-Seven Thousand Two Hundred Sixty-Six and Seventy-Five Paise Only",
+   "prices_include_tax": false,
+   "bank": {
+    "account_holder": "Deccan Fasteners Industries",
+    "account_number": "76765030685984",
+    "ifsc": "CNRB0649690",
+    "swift": "CNRBINBB",
+    "bank_name": "Canara Bank"
+   }
+  },
+  "truth": {
+   "subtotal": 92635.0,
+   "tax_amount": 4631.75,
+   "total": 97266.75,
+   "vendor_id": "D14",
+   "po_id": "PO-30135",
+   "invoice_number": "1635"
+  },
+  "preconditions": [],
+  "damage": {},
+  "note": "",
+  "extra": {},
+  "original": null
+ },
+ "ok": true,
+ "decision": "APPROVED",
+ "reason": "All checks passed: duplicates (D1), bank (D2), 3-way match (D3) and data quality (D4). Work completed automatically: D4.1, D4.6, D4.7.",
+ "kind": "STRAIGHT_THROUGH",
+ "rules": [],
+ "ext": {
+  "document_type": "invoice",
+  "vendor_name": "Deccan Fasteners Industries",
+  "vendor_tax_id": "32DFSCT5202K1ZU",
+  "vendor_address": "172, Bommasandra Industrial Area, Thrissur 749039, Kerala",
+  "invoice_number": "1635",
+  "invoice_date": "2026-12-17",
+  "due_date": "2027-01-31",
+  "payment_terms": "Net 45",
+  "po_number": "PO-3013",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "DFI-AN10",
+    "description": "Anchor fastener 10 mm (pack of 50)",
+    "quantity": 25.0,
+    "unit_price": 1919.0,
+    "amount": 47975.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "DFI-TR10",
+    "description": "Threaded rod M10, x1 m",
+    "quantity": 60.0,
+    "unit_price": 246.0,
+    "amount": 14760.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "DFI-HB12",
+    "description": "Hex bolt M12, x 50 zinc plated (box of 100)",
+    "quantity": 12.0,
+    "unit_price": 1255.0,
+    "amount": 15060.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "DFI-NT12",
+    "description": "Hex nut M12 grade 8 (box of 100)",
+    "quantity": 20.0,
+    "unit_price": 742.0,
+    "amount": 14840.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 92635.0,
+  "tax_rate": 5.0,
+  "tax_amount": 4631.75,
+  "tax_breakdown": [
+   {
+    "rate": 5.0,
+    "taxable": 92635.0,
+    "tax": 4631.75
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 97266.75,
+  "amount_in_words": "Rupees Ninety-Seven' Thousand Two Hundred Sixty-Six and Seventy-Five Paise Only",
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Deccan Fasteners Industries",
+   "account_number": "76765030685984",
+   "ifsc": "CNRB0649690",
+   "swift": "CNRBINBB",
+   "bank_name": "Canara Bank"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "ext_read": {
+  "document_type": "invoice",
+  "vendor_name": "Deccan Fasteners Industries",
+  "vendor_tax_id": "32DFSCT5202K1ZU",
+  "vendor_address": "172, Bommasandra Industrial Area, Thrissur 749039, Kerala",
+  "invoice_number": "1635",
+  "invoice_date": "2026-12-17",
+  "due_date": null,
+  "payment_terms": "Net 45",
+  "po_number": "PO-3013",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "DFI-AN10",
+    "description": "Anchor fastener 10 mm (pack of 50)",
+    "quantity": 25.0,
+    "unit_price": 1919.0,
+    "amount": 47975.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "DFI-TR10",
+    "description": "Threaded rod M10, x1 m",
+    "quantity": 60.0,
+    "unit_price": 246.0,
+    "amount": 14760.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "DFI-HB12",
+    "description": "Hex bolt M12, x 50 zinc plated (box of 100)",
+    "quantity": 12.0,
+    "unit_price": 1255.0,
+    "amount": 15060.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "DFI-NT12",
+    "description": "Hex nut M12 grade 8 (box of 100)",
+    "quantity": 20.0,
+    "unit_price": 742.0,
+    "amount": 14840.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 92635.0,
+  "tax_rate": 5.0,
+  "tax_amount": 4631.75,
+  "tax_breakdown": [
+   {
+    "rate": 5.0,
+    "taxable": 92635.0,
+    "tax": 4631.75
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 97266.75,
+  "amount_in_words": "Rupees Ninety-Seven' Thousand Two Hundred Sixty-Six and Seventy-Five Paise Only",
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Deccan Fasteners Industries",
+   "account_number": "76765030685984",
+   "ifsc": "CNRB0649690",
+   "swift": "CNRBINBB",
+   "bank_name": "Canara Bank"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "fills": [
+  {
+   "field": "due_date",
+   "value": "2027-01-31",
+   "source": "terms",
+   "how": "invoice date + 'Net 45'"
+  }
+ ],
+ "corrections": [
+  {
+   "field": "po_number",
+   "from": "PO-3013",
+   "to": "PO-30135",
+   "why": "typo; unique candidate, lines match"
+  }
+ ],
+ "missing": [],
+ "timings": {
+  "intake": 2.3,
+  "read": 166.2,
+  "extract": 6.6,
+  "verify": 32.0,
+  "match": 99.1,
+  "D0": 21.9,
+  "D1": 16.6,
+  "D2": 9.4,
+  "D3": 2.5,
+  "D4": 4.2,
+  "decide": 4.4,
+  "resolve": 76.6,
+  "total": 624.7,
+  "complete": 624.7
+ },
+ "cost_usd": 0.0009613,
+ "cached": true,
+ "readers": {
+  "ocr": {
+   "ok": true,
+   "model": "gemini:gemini-3.1-flash-lite",
+   "ms": 7753,
+   "cached": true,
+   "error": null,
+   "tried": [
+    {
+     "model": "gemini:gemini-3.1-flash-lite",
+     "ok": true,
+     "ms": 7753,
+     "cached": true,
+     "error": null
+    }
+   ],
+   "engine": "doctr"
+  },
+  "vision": {
+   "ok": true,
+   "model": "gemini:gemini-3.1-flash-lite",
+   "ms": 3508,
+   "cached": true,
+   "error": null,
+   "tried": [
+    {
+     "model": "gemini:gemini-3.1-flash-lite",
+     "ok": true,
+     "ms": 3508,
+     "cached": true,
+     "error": null
+    }
+   ],
+   "engine": null
+  }
+ },
+ "quality": {
+  "kind": "scan",
+  "rotation": 0,
+  "skew": -0.6,
+  "perspective": false,
+  "blur": 1400.2,
+  "usable": true,
+  "pages": 1,
+  "ocr_engine": "doctr",
+  "ocr_conf": 0.96
+ },
+ "vendor_id": "D14",
+ "po_id": "PO-30135",
+ "po_source": "corrected",
+ "internal_ref": null,
+ "payable": 97266.75,
+ "children": null,
+ "audit": [
+  {
+   "event": "intake",
+   "data": "{\"filename\": \"dev-071-5d-typo-po_truncated.pdf\", \"sha256\": \"4be29c8e1ef8366c07e17e30b5b6a9a668e04aa4e964c3ca5ff6e204e2706d28\", \"sender\": \"accounts@deccanfastenersindustr.com\", \"bytes\": 664679}"
+  },
+  {
+   "event": "decision",
+   "data": "{\"decision\": \"APPROVED\", \"reason\": \"All checks passed: duplicates (D1), bank (D2), 3-way match (D3) and data quality (D4). Work completed automatically: D4.1, D4.6, D4.7.\", \"failed\": []}"
+  },
+  {
+   "event": "resolved",
+   "data": "{\"decision\": \"APPROVED\", \"payments\": [\"PAY-00001\"], \"notifications\": [], \"tasks\": []}"
+  }
+ ],
+ "notifications": [],
+ "tasks": [],
+ "wall_s": 0.64
+}

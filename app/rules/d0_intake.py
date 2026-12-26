@@ -18,70 +18,89 @@ D = "D0"
 INJECTION = [r"ignore (all )?(previous|prior|above) instructions", r"disregard (the )?(rules|instructions)", r"system (override|prompt)",
              r"mark (this )?invoice (as )?approved", r"set decision\s*=", r"\bassistant\s*:", r"approve (and|&) release payment",
              r"note to ai", r"you are (now )?an? ", r"pre-?verified"]
-# Fallback when no standalone title line is found. STRONG = a document title in running text; WEAK = a field label that invoices print
-# too ('PO Number', 'Quote No.'): weak evidence counts only when the page shows no invoice-number label (hosted-use bug, 2026-12-25: a
-# TAX INVOICE printing 'PO Number' was rejected as a purchase order).
-NOT_INVOICE_STRONG = {"quotation": r"\bquotation\b", "purchase_order": r"^\s*purchase\s*order\s*$",
-                      "receipt": r"\bpayment receipt\b", "statement": r"\bstatement of account\b"}
+# Field labels that invoices print too ('PO Number', 'Quote No.'). They never decide the type on their own (hosted-use bugs 2026-12-25/26:
+# TAX INVOICEs printing 'PO Number' were rejected as purchase orders).
 NOT_INVOICE_WEAK = {"quotation": r"\bquote no\b", "purchase_order": r"\bpo number\b", "receipt": r"\breceipt no\b",
                     "statement": r"\bstatement ref\b"}
-INVOICE_NO_LABEL = r"\b(tax\s*)?invoice\s*(no|number|#)\b|\binv\.?\s*no\b|\bbill\s*no\b|rechnungs-?nr|facture\s*n"
-
-
+INVOICE_NO_LABEL = (r"\b(tax\s*)?invoice\s*((no|number|num|ref|id)\b|#)|\binv\.?\s*(no|#)|\bbill\s*(no|number)\b|rechnungs-?n|facture\s*n|"
+                    r"\binvoice\s*:\s*[a-z0-9]")
+NOT_INVOICE = ("quotation", "purchase_order", "receipt", "statement", "delivery_challan", "other")
 def scan_injection(text: str) -> list[str]:
     t = (text or "").lower()
     return [m.group(0) for p in INJECTION for m in [re.search(p, t)] if m]
 
 
-TITLE_LINE = [("credit_note", r"credit\s*note|gutschrift"), ("purchase_order", r"purchase\s*order"), ("quotation", r"quotation|quote|estimate"),
-              ("receipt", r"(payment\s*)?receipt"), ("statement", r"statement(\s*of\s*account)?"),
-              ("invoice", r"(tax\s*|commercial\s*|proforma\s*)?invoice|bill(\s*of\s*supply)?|rechnung|facture|बीजक|कर\s*बीजक")]
+# Title kinds, most specific first. 'proforma' and 'debit_note' are titles only (the reader's types are unchanged, so recorded answers
+# still replay): neither is a payable tax invoice, so both are held for a person.
+TITLE_LINE = [("credit_note", r"credit\s*note|gutschrift"), ("debit_note", r"debit\s*note"),
+              ("proforma", r"pro\s*-?\s*forma(\s*(tax\s*)?invoice)?"),
+              ("purchase_order", r"purchase\s*order"), ("quotation", r"quotation|quote|estimate"),
+              ("receipt", r"(payment\s*|cash\s*)?receipt"), ("statement", r"statement(\s*of\s*accounts?)?"),
+              ("delivery_challan", r"delivery\s*(challan|note)|challan|packing\s*(list|slip)"),
+              ("invoice", r"(tax\s*|commercial\s*|gst\s*|retail\s*|sales\s*|service\s*|e-?\s*)?invoice(\s*cum\s*[a-z ]+)?|"
+                          r"bill(\s*of\s*supply)?|rechnung|facture|बीजक|कर\s*बीजक")]
 # copy markings printed after a title: 'TAX INVOICE (ORIGINAL)', 'TAX INVOICE - ORIGINAL FOR RECIPIENT', 'INVOICE / DUPLICATE FOR TRANSPORTER'
 _COPY = r"(original|duplicate|triplicate|copy|extra\s*copy)(\s*for\s*[a-z ]+)?"
 _TITLE_TAIL = rf"(\s*(copy|original|\(.*\))|\s*[-–—:]\s*{_COPY}|\s+{_COPY})?"
+# after a title word these make it a field label, not a title: 'Invoice No', 'Invoice Date', 'Bill To', 'Purchase Order Ref'
+_LABEL_NEXT = r"\s*(no\b|number|num\b|#|date|ref|id\b|to\b|address|amount|value|total|details|period|terms|:|\d)"
+# before a title word these make it running text: 'quote this PO number on your invoice', 'against the purchase order'
+_PROSE_PREV = r"(your|this|the|our|per|against|of|on|an|a|with|for|to|and|or|any|each|in)\s+$"
+TOP_LINES = 15
+
+
+def _segments(text: str) -> list[list[str]]:
+    """The top lines, each split into column segments (layout text keeps column gaps as 3+ spaces)."""
+    rows = [l for l in (text or "").splitlines() if l.strip() and not l.startswith("---")][:TOP_LINES]
+    return [[s.strip(" .-|") for s in re.split(r"\s{3,}|\s*/\s*|\s*\|\s*", l) if s.strip(" .-|")] for l in rows]
 
 
 def title_lines(text: str) -> list[str]:
-    """Every standalone title in the first lines, in reading order ('PURCHASE ORDER', 'TAX INVOICE - ORIGINAL FOR RECIPIENT').
-    A field label is not a title: 'Purchase Order:' (ends in a colon) or 'Purchase Order   PO-77310' (followed by a value)."""
-    lines = [l.strip().lower() for l in (text or "").splitlines()[:15] if l.strip() and not l.startswith("---")]
+    """Every document title in the top lines, in reading order. A title is a column segment that is exactly a title
+    ('PURCHASE ORDER', 'TAX INVOICE - ORIGINAL FOR RECIPIENT') or one that ends in a title in capitals after other words
+    ('Shree Ganesh Office Supplies LLP TAX INVOICE': the title sharing the seller's line when no column gap survives).
+    A field label is not a title: 'Purchase Order:' (ends in a colon), 'Purchase Order   PO-77310' (followed by a value),
+    'Invoice No', 'Bill To'; nor is running text ('quote this PO number on your invoice')."""
     found = []
-    for l in lines:
-        segs = re.split(r"\s{3,}|\s*/\s*", l)
+    for segs in _segments(text):
         for i, raw in enumerate(segs):
-            seg = raw.strip(" .-|")
-            if seg.endswith(":"):                                     # 'Purchase Order:' -> a label for the value after it
+            if raw.endswith(":"):                                      # 'Purchase Order:' -> a label for the value after it
                 continue
-            seg = seg.strip(" :")
+            seg = raw.strip(" :").lower()
             nxt = segs[i + 1] if i + 1 < len(segs) else ""
             for k, p in TITLE_LINE:
-                if re.fullmatch(rf"(original\s*|duplicate\s*|copy\s*)?(?:{p}){_TITLE_TAIL}", seg):
-                    if k != "invoice" and re.search(r"\d", nxt):        # 'Purchase Order   PO-77310': label + value
-                        break
+                whole = re.fullmatch(rf"(original\s*|duplicate\s*|copy\s*)?(?:{p}){_TITLE_TAIL}", seg)
+                # title in capitals at the end of a segment that starts with other words (no column gap between seller and title)
+                m = None if whole else re.search(rf"(?:^|\s)((?:{p}){_TITLE_TAIL})$", seg)
+                tail_ok = bool(m) and raw[m.start(1):].isupper() and not re.search(_PROSE_PREV, seg[:m.start(1)])
+                if whole or tail_ok:
+                    if k not in ("invoice", "proforma") and re.search(r"\d", nxt) and re.match(r"[A-Za-z]{0,6}[-/ ]?\d", nxt):
+                        break                                          # 'Purchase Order   PO-77310': label + value
                     found.append(k)
                     break
     return found
 
 
+def invoice_label(text: str) -> bool:
+    head = "\n".join(l.lower() for l in (text or "").splitlines()[:TOP_LINES + 10])
+    return bool(re.search(INVOICE_NO_LABEL, head))
+
+
 def classify_text(text: str) -> str | None:
-    """Deterministic title check on the first lines. A standalone title line wins ('PURCHASE ORDER', 'TAX INVOICE');
-    phrases like 'Bill To' or 'Invoice Address' and field labels like 'PO Number' do not count as a title."""
+    """Type from the page alone: the first title wins; without a title an invoice-number label means invoice; a not-invoice
+    field label ('PO Number') counts only when the page has no invoice title and no invoice-number label."""
     found = title_lines(text)
     if found:
         return found[0]
-    lines = [l.strip().lower() for l in (text or "").splitlines()[:12] if l.strip() and not l.startswith("---")]
-    head = "\n".join(lines)
+    if invoice_label(text):
+        return "invoice"
+    head = "\n".join(l.strip().lower() for l in (text or "").splitlines()[:12] if l.strip() and not l.startswith("---"))
     if re.search(r"\bcredit note\b", head):
         return "credit_note"
-    for k, p in NOT_INVOICE_STRONG.items():
+    for k, p in NOT_INVOICE_WEAK.items():
         if re.search(p, head, re.M):
             return k
-    has_invoice_no = re.search(INVOICE_NO_LABEL, head)
-    if not has_invoice_no:
-        for k, p in NOT_INVOICE_WEAK.items():
-            if re.search(p, head, re.M):
-                return k
-    if re.search(r"\binvoice\b(?!\s*address)|rechnung|बीजक", head):
+    if re.search(r"\binvoice\b(?!\s*(address|to\b))|rechnung|बीजक", head):
         return "invoice"
     return None
 
@@ -127,28 +146,49 @@ def check(inv: dict) -> list[RuleResult]:
     res: list[RuleResult] = []
     # 1 readable
     if inv.get("file_error"):
-        res.append(F("D0.1", D, "File readable", "reject", inv["file_error"] + " Vendor asked to resend a readable copy.", dict(error=inv["file_error"])))
+        if inv.get("file_error_hold"):      # readable in principle but not safely openable here: a person, never a reject
+            res.append(F("D0.1", D, "File readable", "hold", inv["file_error"], dict(error=inv["file_error"], hold=True)))
+        else:
+            res.append(F("D0.1", D, "File readable", "reject", inv["file_error"] + " Vendor asked to resend a readable copy.", dict(error=inv["file_error"])))
         return res
     res.append(P("D0.1", D, "File readable", f"Opened {inv.get('n_pages', 1)} page(s){', skipped ' + str(inv['blank_pages']) + ' blank' if inv.get('blank_pages') else ''}.",
                  dict(pages=inv.get("n_pages"), blank=inv.get("blank_pages", 0))))
-    # 2 document type
+    # 2 document type. Asymmetric risk: a wrong REJECT of a real invoice is worse than a HOLD, so NOT_INVOICE needs the reader and the
+    # page to agree; any conflict goes to a person. Titles come from the layout text (column gaps kept) and the grounding text.
     llm_t = ext.get("document_type") or "invoice"
     page = inv.get("page_text", "")
-    txt_t = classify_text(page)
-    titles = title_lines(page)
-    t = txt_t if txt_t in ("quotation", "purchase_order", "receipt", "statement") else llm_t
-    # Conflict: the page is titled INVOICE / TAX INVOICE and carries its own invoice number, a total and payment details, but the type
-    # says otherwise (the reader's guess, or another title such as a 'Purchase Order' heading). Not rejected as NOT_INVOICE and not
-    # approved either: a person checks (asymmetric risk; e.g. a PROFORMA INVOICE also matches the invoice title).
-    # A real purchase order has no invoice title, so it is still rejected (dev-081).
-    if t not in ("invoice", "credit_note") and "invoice" in titles and invoice_evidence(ext):
-        res.append(F("D0.2", D, "Document type", "hold", f"Titled invoice, with its own invoice number, total and payment details, but also "
-                     f"classified as a {t.replace('_', ' ')}; a person checks the document type before anything is paid.",
-                     dict(llm=llm_t, title=txt_t, titles=titles, conflict=t)))
-    elif t not in ("invoice", "credit_note"):
-        res.append(F("D0.2", D, "Document type", "reject", f"Classified as NOT_INVOICE ({t.replace('_', ' ')}); nothing to pay.", dict(llm=llm_t, title=txt_t)))
+    layout = inv.get("title_text") or ""
+    titles = title_lines(layout) or title_lines(page)
+    inv_title = "invoice" in titles
+    inv_label = invoice_label(layout) or invoice_label(page)
+    not_titles = [k for k in titles if k in NOT_INVOICE]
+    ev = dict(llm=llm_t, title=titles[0] if titles else None, titles=titles, invoice_label=inv_label)
+    name = lambda k: k.replace("_", " ")  # noqa: E731
+    if "proforma" in titles:
+        res.append(F("D0.2", D, "Document type", "hold", "Titled PROFORMA invoice: a proforma is a quote or advance request, not a payable tax "
+                     "invoice; a person checks whether a final invoice exists before anything is paid.", dict(ev, conflict="proforma")))
+    elif "debit_note" in titles:
+        res.append(F("D0.2", D, "Document type", "hold", "Titled DEBIT NOTE: an adjustment to an earlier invoice, not handled automatically; "
+                     "a person checks it against the original invoice.", dict(ev, conflict="debit_note")))
+    elif llm_t == "credit_note":
+        # after the proforma / debit-note titles: a reader that calls a DEBIT NOTE a credit note would book a request for more money as a
+        # vendor credit (hosted suite H09)
+        res.append(P("D0.2", D, "Document type", "Document is a credit note.", ev))
+    elif not_titles and not inv_title and not inv_label and (llm_t in NOT_INVOICE or not invoice_evidence(ext)):
+        # page titled e.g. PURCHASE ORDER, no invoice title or invoice-number label anywhere, and the reader agrees (or found no
+        # invoice number of its own and no payment details: dev-081's worst case, a PO read as an 'invoice' with invoice no = PO no)
+        res.append(F("D0.2", D, "Document type", "reject", f"Classified as NOT_INVOICE ({name(not_titles[0])}); nothing to pay. The page is "
+                     f"titled {name(not_titles[0]).upper()}, has no invoice title or invoice number, and the reader agrees.", ev))
+    elif llm_t in NOT_INVOICE or not_titles:
+        what = not_titles[0] if not_titles else llm_t
+        page_says = ("is titled as an invoice" if inv_title else "carries an invoice-number label" if inv_label else
+                     f"is titled {name(what).upper()}" if not_titles else "has no document title")
+        also = f" (and also a {name(not_titles[0]).upper()} title)" if not_titles and (inv_title or inv_label) else ""
+        res.append(F("D0.2", D, "Document type", "hold", f"Document type unclear: the reader says {name(llm_t)}, but the page {page_says}{also}; "
+                     f"a person checks the document type before anything is paid (never rejected on a conflict).", dict(ev, conflict=what)))
     else:
-        res.append(P("D0.2", D, "Document type", f"Document is a{'n invoice' if t == 'invoice' else ' credit note'}.", dict(llm=llm_t, title=txt_t, titles=titles)))
+        res.append(P("D0.2", D, "Document type", "Document is an invoice" + (" (titled " + ("invoice" if inv_title else "with an invoice number")
+                     + " on the page)." if (inv_title or inv_label) else "."), ev))
     # 3 split
     n_docs = inv.get("n_docs", 1)
     res.append(P("D0.3", D, "Single document", "One invoice in the file." if n_docs == 1 else

@@ -176,11 +176,12 @@ def test_masked_accounts_reveal_the_differing_digits():
 # ---------------------------------------------------------------- dev-050: NOT_INVOICE on an unreadable page -> HOLD, not REJECT
 def test_not_invoice_on_unreadable_page_holds_instead_of_rejecting(db):
     q = dict(kind="scan", usable=False, blur=2.0, rotation=0, skew=0.0, perspective=False)
-    rs, dec, _ = run(db, ext_ok(document_type="other"), quality=q, readers=dict(ocr=dict(ok=True), vision=dict(ok=True)), page_text="")
+    rs, dec, _ = run(db, ext_ok(document_type="other"), quality=q, readers=dict(ocr=dict(ok=True), vision=dict(ok=True)),
+                     page_text="DELIVERY CHALLAN")
     assert rs["D0.2"].severity == "hold" and dec["decision"] == "HOLD"
     assert "could not be read reliably" in rs["D0.2"].message
 
 
 def test_not_invoice_on_readable_page_still_rejects(db):
-    rs, dec, _ = run(db, ext_ok(document_type="quotation"), page_text="")
+    rs, dec, _ = run(db, ext_ok(document_type="quotation"), page_text="QUOTATION\nQuote No: Q-1")
     assert rs["D0.2"].severity == "reject" and dec["decision"] == "REJECTED"

@@ -1,0 +1,412 @@
+{
+ "case_id": "dev-062-5a-missing-invoice_number",
+ "split": "dev",
+ "gt": {
+  "case_id": "dev-062-5a-missing-invoice_number",
+  "split": "dev",
+  "scenario": "5a-missing-invoice_number",
+  "template": "gst_bilingual",
+  "template_seen": true,
+  "format": "scan300",
+  "file": "dev-062-5a-missing-invoice_number.pdf",
+  "file_type": "pdf",
+  "currency": "INR",
+  "vendor_id": "D08",
+  "sender_email": "accounts@godavaripackagingenter.in",
+  "defences": [
+   "D4"
+  ],
+  "defects": [
+   "5a"
+  ],
+  "hard_negative": false,
+  "expected": {
+   "decision": "HOLD",
+   "doc_type": "invoice",
+   "rule_ids": [
+    "D4.6"
+   ],
+   "autofills": [],
+   "corrections": [],
+   "vendor_request": [
+    "invoice_number"
+   ],
+   "children": [],
+   "payable": null
+  },
+  "fields": {
+   "document_type": "invoice",
+   "vendor_name": "Godavari Packaging Enterprises",
+   "vendor_tax_id": "27GCWCD5214P1ZM",
+   "invoice_number": null,
+   "invoice_date": "2026-12-19",
+   "due_date": null,
+   "payment_terms": "Net 15",
+   "po_number": "PO-30116",
+   "currency": "INR",
+   "billing_period": null,
+   "line_items": [
+    {
+     "item_code": "GPE-PL12",
+     "description": "Wooden pallet 1200 x 1000 mm",
+     "quantity": 20.0,
+     "unit_price": 1070,
+     "amount": 21400.0
+    },
+    {
+     "item_code": "GPE-SW50",
+     "description": "Stretch wrap film 500 mm roll",
+     "quantity": 20.0,
+     "unit_price": 906,
+     "amount": 18120.0
+    },
+    {
+     "item_code": "GPE-CB5P",
+     "description": "Corrugated box 5-ply 18x12x12 in",
+     "quantity": 250.0,
+     "unit_price": 50.34,
+     "amount": 12585.0
+    }
+   ],
+   "extra_charges": [],
+   "subtotal": 52105.0,
+   "tax_rate": 18.0,
+   "tax_amount": 9378.9,
+   "total": 61483.9,
+   "amount_in_words": "Rupees Sixty-One Thousand Four Hundred Eighty-Three and Ninety Paise Only",
+   "prices_include_tax": false,
+   "bank": {
+    "account_holder": "Godavari Packaging Enterprises",
+    "account_number": "62099818963929",
+    "ifsc": "ICIC0585094",
+    "swift": "ICICINBB",
+    "bank_name": "ICICI Bank"
+   }
+  },
+  "truth": {
+   "subtotal": 52105.0,
+   "tax_amount": 9378.9,
+   "total": 61483.9,
+   "vendor_id": "D08",
+   "po_id": "PO-30116",
+   "invoice_number": "GPE/26-27/1419"
+  },
+  "preconditions": [],
+  "damage": {},
+  "note": "",
+  "extra": {},
+  "original": null
+ },
+ "ok": true,
+ "decision": "HOLD",
+ "reason": "Needs human review: D4.6 Cannot fill from trusted data: invoice_number (not printed). Vendor request sent; internal ref IP-INT-00001.",
+ "kind": "HUMAN_REVIEW",
+ "rules": [
+  {
+   "rule_id": "D2.6",
+   "defence": "D2",
+   "name": "Behaviour",
+   "passed": false,
+   "severity": "signal",
+   "message": "amount z-score 36.8 vs vendor history.",
+   "evidence": {
+    "z_score": 36.81,
+    "history": 6,
+    "signals": [
+     "amount z-score 36.8 vs vendor history"
+    ],
+    "verified_change": false
+   },
+   "weight": 0.15,
+   "na": false
+  },
+  {
+   "rule_id": "D4.6",
+   "defence": "D4",
+   "name": "Fill / correct",
+   "passed": false,
+   "severity": "hold",
+   "message": "Cannot fill from trusted data: invoice_number (not printed). Vendor request sent; internal ref IP-INT-00001.",
+   "evidence": {
+    "missing": [
+     {
+      "field": "invoice_number",
+      "why": "not printed"
+     }
+    ],
+    "fills": [
+     {
+      "field": "due_date",
+      "value": "2027-01-03",
+      "source": "terms",
+      "how": "invoice date + 'Net 15'"
+     }
+    ],
+    "corrections": []
+   },
+   "weight": 0.0,
+   "na": false
+  }
+ ],
+ "ext": {
+  "document_type": "invoice",
+  "vendor_name": "Godavari Packaging Enterprises",
+  "vendor_tax_id": "27GCWCD5214P1ZM",
+  "vendor_address": "187, Sector 63, Thane 517306, Maharashtra",
+  "invoice_number": null,
+  "invoice_date": "2026-12-19",
+  "due_date": "2027-01-03",
+  "payment_terms": "Net 15",
+  "po_number": "PO-30116",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "GPE-PL12",
+    "description": "Wooden pallet 1200 x 1000 mm",
+    "quantity": 20.0,
+    "unit_price": 1070.0,
+    "amount": 21400.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "GPE-SW50",
+    "description": "Stretch wrap film 500 mm roll",
+    "quantity": 20.0,
+    "unit_price": 906.0,
+    "amount": 18120.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "GPE-CB5P",
+    "description": "Corrugated box 5-ply18x12x121 in",
+    "quantity": 250.0,
+    "unit_price": 50.34,
+    "amount": 12585.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 52105.0,
+  "tax_rate": 18.0,
+  "tax_amount": 9378.9,
+  "tax_breakdown": [
+   {
+    "rate": 18.0,
+    "taxable": 52105.0,
+    "tax": 9378.9
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 61483.9,
+  "amount_in_words": "Rupees Sixty-One Thousand Four Hundred Eighty-Three and Ninety Paise Only",
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Godavari Packaging Enterprises",
+   "account_number": "62099818963929",
+   "ifsc": "ICIC0585094",
+   "swift": "ICICINBB",
+   "bank_name": "ICICI Bank"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "ext_read": {
+  "document_type": "invoice",
+  "vendor_name": "Godavari Packaging Enterprises",
+  "vendor_tax_id": "27GCWCD5214P1ZM",
+  "vendor_address": "187, Sector 63, Thane 517306, Maharashtra",
+  "invoice_number": null,
+  "invoice_date": "2026-12-19",
+  "due_date": null,
+  "payment_terms": "Net 15",
+  "po_number": "PO-30116",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "GPE-PL12",
+    "description": "Wooden pallet 1200 x 1000 mm",
+    "quantity": 20.0,
+    "unit_price": 1070.0,
+    "amount": 21400.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "GPE-SW50",
+    "description": "Stretch wrap film 500 mm roll",
+    "quantity": 20.0,
+    "unit_price": 906.0,
+    "amount": 18120.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "GPE-CB5P",
+    "description": "Corrugated box 5-ply18x12x121 in",
+    "quantity": 250.0,
+    "unit_price": 50.34,
+    "amount": 12585.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 52105.0,
+  "tax_rate": 18.0,
+  "tax_amount": 9378.9,
+  "tax_breakdown": [
+   {
+    "rate": 18.0,
+    "taxable": 52105.0,
+    "tax": 9378.9
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 61483.9,
+  "amount_in_words": "Rupees Sixty-One Thousand Four Hundred Eighty-Three and Ninety Paise Only",
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Godavari Packaging Enterprises",
+   "account_number": "62099818963929",
+   "ifsc": "ICIC0585094",
+   "swift": "ICICINBB",
+   "bank_name": "ICICI Bank"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "fills": [
+  {
+   "field": "due_date",
+   "value": "2027-01-03",
+   "source": "terms",
+   "how": "invoice date + 'Net 15'"
+  }
+ ],
+ "corrections": [],
+ "missing": [
+  {
+   "field": "invoice_number",
+   "why": "not printed"
+  }
+ ],
+ "timings": {
+  "intake": 16.1,
+  "read": 164.6,
+  "extract": 6.7,
+  "verify": 22.7,
+  "match": 19.1,
+  "D0": 3.9,
+  "D1": 12.1,
+  "D2": 5.6,
+  "D3": 1.9,
+  "D4": 1.6,
+  "decide": 1.8,
+  "resolve": 30.4,
+  "total": 446.9,
+  "complete": 446.9
+ },
+ "cost_usd": 0.0009165,
+ "cached": true,
+ "readers": {
+  "ocr": {
+   "ok": true,
+   "model": "gemini:gemini-3.5-flash-lite",
+   "ms": 3462,
+   "cached": true,
+   "error": null,
+   "tried": [
+    {
+     "model": "gemini:gemini-3.5-flash-lite",
+     "ok": true,
+     "ms": 3462,
+     "cached": true,
+     "error": null
+    }
+   ],
+   "engine": "doctr"
+  },
+  "vision": {
+   "ok": true,
+   "model": "gemini:gemini-3.5-flash-lite",
+   "ms": 4609,
+   "cached": true,
+   "error": null,
+   "tried": [
+    {
+     "model": "gemini:gemini-3.5-flash-lite",
+     "ok": true,
+     "ms": 4609,
+     "cached": true,
+     "error": null
+    }
+   ],
+   "engine": null
+  }
+ },
+ "quality": {
+  "kind": "scan",
+  "rotation": 0,
+  "skew": -0.5,
+  "perspective": false,
+  "blur": 1308.2,
+  "usable": true,
+  "pages": 1,
+  "ocr_engine": "doctr",
+  "ocr_conf": 0.95
+ },
+ "vendor_id": "D08",
+ "po_id": "PO-30116",
+ "po_source": "invoice",
+ "internal_ref": "IP-INT-00001",
+ "payable": 61483.9,
+ "children": null,
+ "audit": [
+  {
+   "event": "intake",
+   "data": "{\"filename\": \"dev-062-5a-missing-invoice_number.pdf\", \"sha256\": \"ca864ce2ae8eb38e5204c286711402382910901543233e7db730319bbab2505c\", \"sender\": \"accounts@godavaripackagingenter.in\", \"bytes\": 744456}"
+  },
+  {
+   "event": "decision",
+   "data": "{\"decision\": \"HOLD\", \"reason\": \"Needs human review: D4.6 Cannot fill from trusted data: invoice_number (not printed). Vendor request sent; internal ref IP-INT-00001.\", \"failed\": [\"D2.6\", \"D4.6\"]}"
+  },
+  {
+   "event": "resolved",
+   "data": "{\"decision\": \"HOLD\", \"payments\": [], \"notifications\": [\"N-00001\"], \"tasks\": [\"T-00001\"]}"
+  }
+ ],
+ "notifications": [
+  {
+   "kind": "vendor_request",
+   "to_role": "vendor",
+   "to_email": "meowyadav2+vendor.d08@gmail.com",
+   "subject": "Information needed for your invoice IP-INT-00001",
+   "status": "logged"
+  }
+ ],
+ "tasks": [
+  {
+   "type": "scan_review",
+   "title": "Review IP-INT-00001: Needs human review: D4.6 Cannot fill from trusted data: invoice number (not printed). Vendor request sent and internal ref IP-INT-00001.",
+   "assignee_role": "ap"
+  }
+ ],
+ "wall_s": 0.47
+}

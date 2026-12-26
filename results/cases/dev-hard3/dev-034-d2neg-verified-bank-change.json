@@ -1,0 +1,316 @@
+{
+ "case_id": "dev-034-d2neg-verified-bank-change",
+ "split": "dev",
+ "gt": {
+  "case_id": "dev-034-d2neg-verified-bank-change",
+  "split": "dev",
+  "scenario": "d2neg-verified-bank-change",
+  "template": "handwritten",
+  "template_seen": true,
+  "format": "born_digital",
+  "file": "dev-034-d2neg-verified-bank-change.pdf",
+  "file_type": "pdf",
+  "currency": "INR",
+  "vendor_id": "D10",
+  "sender_email": "accounts@trivikramlabinstrument.in",
+  "defences": [
+   "D2"
+  ],
+  "defects": [],
+  "hard_negative": true,
+  "expected": {
+   "decision": "APPROVED",
+   "doc_type": "invoice",
+   "rule_ids": [],
+   "autofills": [],
+   "corrections": [],
+   "vendor_request": [],
+   "children": [],
+   "payable": null
+  },
+  "fields": {
+   "document_type": "invoice",
+   "vendor_name": "Trivikram Lab Instruments Traders",
+   "vendor_tax_id": "24TQRCJ4507P1ZJ",
+   "invoice_number": "1749",
+   "invoice_date": "2026-12-19",
+   "due_date": null,
+   "payment_terms": "2/10 Net 30",
+   "po_number": "PO-30061",
+   "currency": "INR",
+   "billing_period": null,
+   "line_items": [
+    {
+     "item_code": "TLI-BAL220",
+     "description": "Analytical balance 220 g / 0.1 mg",
+     "quantity": 5.0,
+     "unit_price": 82242,
+     "amount": 411210.0
+    },
+    {
+     "item_code": "TLI-BKR5",
+     "description": "Borosilicate beaker set (5 pcs)",
+     "quantity": 5.0,
+     "unit_price": 1521,
+     "amount": 7605.0
+    },
+    {
+     "item_code": "TLI-PIP3",
+     "description": "Micropipette set (3 pcs)",
+     "quantity": 8.0,
+     "unit_price": 13606,
+     "amount": 108848.0
+    }
+   ],
+   "extra_charges": [],
+   "subtotal": 527663.0,
+   "tax_rate": 18.0,
+   "tax_amount": 94979.34,
+   "total": 622642.34,
+   "amount_in_words": "Rupees Six Lakh Twenty-Two Thousand Six Hundred Forty-Two and Thirty-Four Paise Only",
+   "prices_include_tax": false,
+   "bank": {
+    "account_holder": "Trivikram Lab Instruments Traders",
+    "account_number": "5226115344446",
+    "ifsc": "YESB0630190",
+    "swift": "SBININBB",
+    "bank_name": "Yes Bank"
+   }
+  },
+  "truth": {
+   "subtotal": 527663.0,
+   "tax_amount": 94979.34,
+   "total": 622642.34,
+   "vendor_id": "D10",
+   "po_id": "PO-30061",
+   "invoice_number": "1749"
+  },
+  "preconditions": [],
+  "damage": {},
+  "note": "",
+  "extra": {},
+  "original": null
+ },
+ "ok": true,
+ "decision": "APPROVED",
+ "reason": "All checks passed: duplicates (D1), bank (D2), 3-way match (D3) and data quality (D4). Work completed automatically: D4.6.",
+ "kind": "STRAIGHT_THROUGH",
+ "rules": [],
+ "ext": {
+  "document_type": "invoice",
+  "vendor_name": "TL Trivikram Lab Instruments Traders",
+  "vendor_tax_id": "24TQRCJ4507P1ZJ",
+  "vendor_address": "98, Pithampur Sector 3, Vadodara 655234, Gujarat",
+  "invoice_number": "1749",
+  "invoice_date": "2026-12-19",
+  "due_date": "2027-01-18",
+  "payment_terms": "2/10 Net 30",
+  "po_number": "PO-30061",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "TLI-BAL220",
+    "description": "Analytical balance 220 g / 0.1 mg",
+    "quantity": 5.0,
+    "unit_price": 82242.0,
+    "amount": 411210.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "TLI-BKR5",
+    "description": "Borosilicate beaker set (5 pcs)",
+    "quantity": 5.0,
+    "unit_price": 1521.0,
+    "amount": 7605.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "TLI-PIP3",
+    "description": "Micropipette set (3 pcs)",
+    "quantity": 8.0,
+    "unit_price": 13606.0,
+    "amount": 108848.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 527663.0,
+  "tax_rate": 18.0,
+  "tax_amount": 94979.34,
+  "tax_breakdown": [
+   {
+    "rate": 18.0,
+    "taxable": 527663.0,
+    "tax": 94979.34
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 622642.34,
+  "amount_in_words": "Rupees Six Lakh Twenty-Two Thousand Six Hundred Forty-Two and Thirty-Four Paise Only",
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Trivikram Lab Instruments Traders",
+   "account_number": "5226115344446",
+   "ifsc": "YESB0630190",
+   "swift": "SBININBB",
+   "bank_name": "Yes Bank"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "ext_read": {
+  "document_type": "invoice",
+  "vendor_name": "TL Trivikram Lab Instruments Traders",
+  "vendor_tax_id": "24TQRCJ4507P1ZJ",
+  "vendor_address": "98, Pithampur Sector 3, Vadodara 655234, Gujarat",
+  "invoice_number": "1749",
+  "invoice_date": "2026-12-19",
+  "due_date": null,
+  "payment_terms": "2/10 Net 30",
+  "po_number": "PO-30061",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "TLI-BAL220",
+    "description": "Analytical balance 220 g / 0.1 mg",
+    "quantity": 5.0,
+    "unit_price": 82242.0,
+    "amount": 411210.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "TLI-BKR5",
+    "description": "Borosilicate beaker set (5 pcs)",
+    "quantity": 5.0,
+    "unit_price": 1521.0,
+    "amount": 7605.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "TLI-PIP3",
+    "description": "Micropipette set (3 pcs)",
+    "quantity": 8.0,
+    "unit_price": 13606.0,
+    "amount": 108848.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 527663.0,
+  "tax_rate": 18.0,
+  "tax_amount": 94979.34,
+  "tax_breakdown": [
+   {
+    "rate": 18.0,
+    "taxable": 527663.0,
+    "tax": 94979.34
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 622642.34,
+  "amount_in_words": "Rupees Six Lakh Twenty-Two Thousand Six Hundred Forty-Two and Thirty-Four Paise Only",
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Trivikram Lab Instruments Traders",
+   "account_number": "5226115344446",
+   "ifsc": "YESB0630190",
+   "swift": "SBININBB",
+   "bank_name": "Yes Bank"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "fills": [
+  {
+   "field": "due_date",
+   "value": "2027-01-18",
+   "source": "terms",
+   "how": "invoice date + '2/10 Net 30'"
+  }
+ ],
+ "corrections": [],
+ "missing": [],
+ "timings": {
+  "intake": 2.8,
+  "read": 40.9,
+  "extract": 5.9,
+  "verify": 43.5,
+  "match": 34.3,
+  "D0": 6.8,
+  "D1": 35.5,
+  "D2": 13.3,
+  "D3": 4.5,
+  "D4": 5.8,
+  "decide": 2.6,
+  "resolve": 111.0,
+  "total": 624.1,
+  "complete": 624.1
+ },
+ "cost_usd": 0.000437,
+ "cached": true,
+ "readers": {
+  "text": {
+   "ok": true,
+   "model": "gemini:gemini-3.5-flash-lite",
+   "ms": 3068,
+   "cached": true,
+   "error": null,
+   "tried": [
+    {
+     "model": "gemini:gemini-3.5-flash-lite",
+     "ok": true,
+     "ms": 3068,
+     "cached": true,
+     "error": null
+    }
+   ],
+   "engine": null
+  }
+ },
+ "quality": {
+  "kind": "text"
+ },
+ "vendor_id": "D10",
+ "po_id": "PO-30061",
+ "po_source": "invoice",
+ "internal_ref": null,
+ "payable": 622642.34,
+ "children": null,
+ "audit": [
+  {
+   "event": "intake",
+   "data": "{\"filename\": \"dev-034-d2neg-verified-bank-change.pdf\", \"sha256\": \"6ac519b079f9115746dc7cc00c6dba7df58bae092ac93236139e2db48fad70a4\", \"sender\": \"accounts@trivikramlabinstrument.in\", \"bytes\": 3172}"
+  },
+  {
+   "event": "decision",
+   "data": "{\"decision\": \"APPROVED\", \"reason\": \"All checks passed: duplicates (D1), bank (D2), 3-way match (D3) and data quality (D4). Work completed automatically: D4.6.\", \"failed\": []}"
+  },
+  {
+   "event": "resolved",
+   "data": "{\"decision\": \"APPROVED\", \"payments\": [\"PAY-00001\"], \"notifications\": [], \"tasks\": []}"
+  }
+ ],
+ "notifications": [],
+ "tasks": [],
+ "wall_s": 0.64
+}

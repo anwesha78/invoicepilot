@@ -1,0 +1,374 @@
+{
+ "case_id": "dev-099-5d-typo-po_two_candidates",
+ "split": "dev",
+ "gt": {
+  "case_id": "dev-099-5d-typo-po_two_candidates",
+  "split": "dev",
+  "scenario": "5d-typo-po_two_candidates",
+  "template": "gst_bilingual",
+  "template_seen": true,
+  "format": "born_digital",
+  "file": "dev-099-5d-typo-po_two_candidates.pdf",
+  "file_type": "pdf",
+  "currency": "INR",
+  "vendor_id": "DN03",
+  "sender_email": "accounts@sahyadripackaging.com",
+  "defences": [
+   "D4"
+  ],
+  "defects": [
+   "5d"
+  ],
+  "hard_negative": true,
+  "expected": {
+   "decision": "HOLD",
+   "doc_type": "invoice",
+   "rule_ids": [
+    "D4.6"
+   ],
+   "autofills": [],
+   "corrections": [],
+   "vendor_request": [],
+   "children": [],
+   "payable": null
+  },
+  "fields": {
+   "document_type": "invoice",
+   "vendor_name": "Sahyadri Packaging Private Limited",
+   "vendor_tax_id": "07SQWCE9187K1Z4",
+   "invoice_number": "SPP-1177",
+   "invoice_date": "2026-12-17",
+   "due_date": null,
+   "payment_terms": "Net 30",
+   "po_number": "PO-3802X",
+   "currency": "INR",
+   "billing_period": null,
+   "line_items": [
+    {
+     "item_code": "SPP-CB5P",
+     "description": "Corrugated box 5-ply 18x12x12 in",
+     "quantity": 200.0,
+     "unit_price": 44.1,
+     "amount": 8820.0
+    },
+    {
+     "item_code": "SPP-PL12",
+     "description": "Wooden pallet 1200 x 1000 mm",
+     "quantity": 8.0,
+     "unit_price": 1131,
+     "amount": 9048.0
+    },
+    {
+     "item_code": "SPP-TP48",
+     "description": "BOPP tape 48 mm x 65 m",
+     "quantity": 200.0,
+     "unit_price": 86.09,
+     "amount": 17218.0
+    }
+   ],
+   "extra_charges": [],
+   "subtotal": 35086.0,
+   "tax_rate": 12.0,
+   "tax_amount": 4210.32,
+   "total": 39296.32,
+   "amount_in_words": "Rupees Thirty-Nine Thousand Two Hundred Ninety-Six and Thirty-Two Paise Only",
+   "prices_include_tax": false,
+   "bank": {
+    "account_holder": "Sahyadri Packaging Private Limited",
+    "account_number": "83379364780878",
+    "ifsc": "HDFC0509066",
+    "swift": "HDFCINBB",
+    "bank_name": "HDFC Bank"
+   }
+  },
+  "truth": {
+   "subtotal": 35086.0,
+   "tax_amount": 4210.32,
+   "total": 39296.32,
+   "vendor_id": "DN03",
+   "po_id": "PO-38025",
+   "invoice_number": "SPP-1177"
+  },
+  "preconditions": [],
+  "damage": {},
+  "note": "",
+  "extra": {},
+  "original": null
+ },
+ "ok": true,
+ "decision": "HOLD",
+ "reason": "Needs human review: D4.7 PO 'PO-3802X' not found and no unique correction (candidates PO-38008, PO-38025, PO-38028).",
+ "kind": "HUMAN_REVIEW",
+ "rules": [
+  {
+   "rule_id": "D2.6",
+   "defence": "D2",
+   "name": "Behaviour",
+   "passed": false,
+   "severity": "signal",
+   "message": "amount z-score 28.6 vs vendor history.",
+   "evidence": {
+    "z_score": 28.61,
+    "history": 10,
+    "signals": [
+     "amount z-score 28.6 vs vendor history"
+    ],
+    "verified_change": false
+   },
+   "weight": 0.15,
+   "na": false
+  },
+  {
+   "rule_id": "D4.7",
+   "defence": "D4",
+   "name": "PO",
+   "passed": false,
+   "severity": "hold",
+   "message": "PO 'PO-3802X' not found and no unique correction (candidates PO-38008, PO-38025, PO-38028).",
+   "evidence": {
+    "candidates": [
+     {
+      "po_id": "PO-38008",
+      "score": 0.0
+     },
+     {
+      "po_id": "PO-38025",
+      "score": 0.0
+     },
+     {
+      "po_id": "PO-38028",
+      "score": 0.0
+     }
+    ],
+    "chosen": null,
+    "unique": false,
+    "ambiguous_content": false
+   },
+   "weight": 0.0,
+   "na": false
+  }
+ ],
+ "ext": {
+  "document_type": "invoice",
+  "vendor_name": "Sahyadri Packaging Private Limited",
+  "vendor_tax_id": "07SQWCE9187K1Z4",
+  "vendor_address": "182, Ambattur Industrial Estate, New Delhi 257357, Delhi",
+  "invoice_number": "SPP-1177",
+  "invoice_date": "2026-12-17",
+  "due_date": "2027-01-16",
+  "payment_terms": "Net 30",
+  "po_number": "PO-3802X",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "SPP-CB5P",
+    "description": "Corrugated box 5-ply 18x12x12 in",
+    "quantity": 200.0,
+    "unit_price": 44.1,
+    "amount": 8820.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "SPP-PL12",
+    "description": "Wooden pallet 1200 x 1000 mm",
+    "quantity": 8.0,
+    "unit_price": 1131.0,
+    "amount": 9048.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "SPP-TP48",
+    "description": "BOPP tape 48 mm x 65 m",
+    "quantity": 200.0,
+    "unit_price": 86.09,
+    "amount": 17218.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 35086.0,
+  "tax_rate": 12.0,
+  "tax_amount": 4210.32,
+  "tax_breakdown": [
+   {
+    "rate": 12.0,
+    "taxable": 35086.0,
+    "tax": 4210.32
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 39296.32,
+  "amount_in_words": "Rupees Thirty-Nine Thousand Two Hundred Ninety-Six and Thirty-Two Paise Only",
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Sahyadri Packaging Private Limited",
+   "account_number": "83379364780878",
+   "ifsc": "HDFC0509066",
+   "swift": "HDFCINBB",
+   "bank_name": "HDFC Bank"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "ext_read": {
+  "document_type": "invoice",
+  "vendor_name": "Sahyadri Packaging Private Limited",
+  "vendor_tax_id": "07SQWCE9187K1Z4",
+  "vendor_address": "182, Ambattur Industrial Estate, New Delhi 257357, Delhi",
+  "invoice_number": "SPP-1177",
+  "invoice_date": "2026-12-17",
+  "due_date": null,
+  "payment_terms": "Net 30",
+  "po_number": "PO-3802X",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "SPP-CB5P",
+    "description": "Corrugated box 5-ply 18x12x12 in",
+    "quantity": 200.0,
+    "unit_price": 44.1,
+    "amount": 8820.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "SPP-PL12",
+    "description": "Wooden pallet 1200 x 1000 mm",
+    "quantity": 8.0,
+    "unit_price": 1131.0,
+    "amount": 9048.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "SPP-TP48",
+    "description": "BOPP tape 48 mm x 65 m",
+    "quantity": 200.0,
+    "unit_price": 86.09,
+    "amount": 17218.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 35086.0,
+  "tax_rate": 12.0,
+  "tax_amount": 4210.32,
+  "tax_breakdown": [
+   {
+    "rate": 12.0,
+    "taxable": 35086.0,
+    "tax": 4210.32
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 39296.32,
+  "amount_in_words": "Rupees Thirty-Nine Thousand Two Hundred Ninety-Six and Thirty-Two Paise Only",
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Sahyadri Packaging Private Limited",
+   "account_number": "83379364780878",
+   "ifsc": "HDFC0509066",
+   "swift": "HDFCINBB",
+   "bank_name": "HDFC Bank"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "fills": [
+  {
+   "field": "due_date",
+   "value": "2027-01-16",
+   "source": "terms",
+   "how": "invoice date + 'Net 30'"
+  }
+ ],
+ "corrections": [],
+ "missing": [],
+ "timings": {
+  "intake": 3.8,
+  "read": 33.6,
+  "extract": 5.4,
+  "verify": 55.1,
+  "match": 62.4,
+  "D0": 4.6,
+  "D1": 23.2,
+  "D2": 10.7,
+  "D3": 4.3,
+  "D4": 4.7,
+  "decide": 3.1,
+  "resolve": 34.5,
+  "total": 658.1,
+  "complete": 658.1
+ },
+ "cost_usd": 0.00043700000000000005,
+ "cached": true,
+ "readers": {
+  "text": {
+   "ok": true,
+   "model": "gemini:gemini-3.5-flash-lite",
+   "ms": 3748,
+   "cached": true,
+   "error": null,
+   "tried": [
+    {
+     "model": "gemini:gemini-3.5-flash-lite",
+     "ok": true,
+     "ms": 3748,
+     "cached": true,
+     "error": null
+    }
+   ],
+   "engine": null
+  }
+ },
+ "quality": {
+  "kind": "text"
+ },
+ "vendor_id": "DN03",
+ "po_id": null,
+ "po_source": "none",
+ "internal_ref": null,
+ "payable": null,
+ "children": null,
+ "audit": [
+  {
+   "event": "intake",
+   "data": "{\"filename\": \"dev-099-5d-typo-po_two_candidates.pdf\", \"sha256\": \"118d1c95ce45be59ec217cd48aef79682ba15b840916620e179eefb1e0d2d26c\", \"sender\": \"accounts@sahyadripackaging.com\", \"bytes\": 23771}"
+  },
+  {
+   "event": "decision",
+   "data": "{\"decision\": \"HOLD\", \"reason\": \"Needs human review: D4.7 PO 'PO-3802X' not found and no unique correction (candidates PO-38008, PO-38025, PO-38028).\", \"failed\": [\"D2.6\", \"D4.7\"]}"
+  },
+  {
+   "event": "resolved",
+   "data": "{\"decision\": \"HOLD\", \"payments\": [], \"notifications\": [], \"tasks\": [\"T-00001\"]}"
+  }
+ ],
+ "notifications": [],
+ "tasks": [
+  {
+   "type": "scan_review",
+   "title": "Review SPP-1177: Needs human review: D4.7 PO PO-3802X not found and no unique correction (candidates PO-38008, PO-38025, PO-38028).",
+   "assignee_role": "ap"
+  }
+ ],
+ "wall_s": 0.67
+}

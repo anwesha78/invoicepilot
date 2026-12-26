@@ -1,0 +1,355 @@
+{
+ "case_id": "dev-076-5h-qr-mismatch-total",
+ "split": "dev",
+ "gt": {
+  "case_id": "dev-076-5h-qr-mismatch-total",
+  "split": "dev",
+  "scenario": "5h-qr-mismatch-total",
+  "template": "gst_einvoice",
+  "template_seen": true,
+  "format": "born_digital",
+  "file": "dev-076-5h-qr-mismatch-total.pdf",
+  "file_type": "pdf",
+  "currency": "INR",
+  "vendor_id": "D03",
+  "sender_email": "accounts@vaigaisafetytraders.in",
+  "defences": [
+   "D4"
+  ],
+  "defects": [
+   "5h"
+  ],
+  "hard_negative": false,
+  "expected": {
+   "decision": "HOLD",
+   "doc_type": "invoice",
+   "rule_ids": [
+    "D0.7"
+   ],
+   "autofills": [],
+   "corrections": [],
+   "vendor_request": [],
+   "children": [],
+   "payable": null
+  },
+  "fields": {
+   "document_type": "invoice",
+   "vendor_name": "Vaigai Safety Traders",
+   "vendor_tax_id": "36VKLCA7718D1ZH",
+   "invoice_number": "VST/26-27/1357",
+   "invoice_date": "2026-12-17",
+   "due_date": null,
+   "payment_terms": "Net 30",
+   "po_number": "PO-30145",
+   "currency": "INR",
+   "billing_period": null,
+   "line_items": [
+    {
+     "item_code": "VST-SHS3",
+     "description": "Safety shoes S3 steel toe",
+     "quantity": 5.0,
+     "unit_price": 1225,
+     "amount": 6125.0
+    },
+    {
+     "item_code": "VST-GOGL",
+     "description": "Safety goggles anti-fog",
+     "quantity": 50.0,
+     "unit_price": 236,
+     "amount": 11800.0
+    },
+    {
+     "item_code": "VST-GLV5",
+     "description": "Cut-resistant gloves level 5 (pair)",
+     "quantity": 20.0,
+     "unit_price": 264,
+     "amount": 5280.0
+    }
+   ],
+   "extra_charges": [],
+   "subtotal": 23205.0,
+   "tax_rate": 18.0,
+   "tax_amount": 4176.9,
+   "total": 27381.9,
+   "amount_in_words": "Rupees Twenty-Seven Thousand Three Hundred Eighty-One and Ninety Paise Only",
+   "prices_include_tax": false,
+   "bank": {
+    "account_holder": "Vaigai Safety Traders",
+    "account_number": "68616741487134",
+    "ifsc": "YESB0286309",
+    "swift": "YESBINBB",
+    "bank_name": "Yes Bank"
+   }
+  },
+  "truth": {
+   "subtotal": 23205.0,
+   "tax_amount": 4176.9,
+   "total": 27381.9,
+   "vendor_id": "D03",
+   "po_id": "PO-30145",
+   "invoice_number": "VST/26-27/1357"
+  },
+  "preconditions": [],
+  "damage": {},
+  "note": "",
+  "extra": {},
+  "original": null
+ },
+ "ok": true,
+ "decision": "HOLD",
+ "reason": "Needs human review: D0.7 QR total 23274.62 != printed 27381.9. Possible alteration.",
+ "kind": "HUMAN_REVIEW",
+ "rules": [
+  {
+   "rule_id": "D0.7",
+   "defence": "D0",
+   "name": "E-invoice QR",
+   "passed": false,
+   "severity": "hold",
+   "message": "QR total 23274.62 != printed 27381.9. Possible alteration.",
+   "evidence": {
+    "signature": "signature valid",
+    "diffs": [
+     "QR total 23274.62 != printed 27381.9"
+    ],
+    "qr": {
+     "SellerGstin": "36VKLCA7718D1ZH",
+     "BuyerGstin": "29AAPCA4821K1Z9",
+     "DocNo": "VST/26-27/1357",
+     "DocTyp": "INV",
+     "DocDt": "17/12/2026",
+     "TotInvVal": 23274.62,
+     "ItemCnt": 3,
+     "MainHsnCode": "6403",
+     "Irn": "126b463442bda7fb6d76bc4cccb3f96c14a6d3e685ac68396ffd305b391bc778",
+     "IrnDt": "2026-12-17 10:12:00"
+    }
+   },
+   "weight": 0.0,
+   "na": false
+  }
+ ],
+ "ext": {
+  "document_type": "invoice",
+  "vendor_name": "Vaigai Safety Traders",
+  "vendor_tax_id": "36VKLCA7718D1ZH",
+  "vendor_address": "35, Peenya Industrial Area, Warangal 215955, Telangana",
+  "invoice_number": "VST/26-27/1357",
+  "invoice_date": "2026-12-17",
+  "due_date": "2027-01-16",
+  "payment_terms": "Net 30",
+  "po_number": "PO-30145",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "VST-SHS3",
+    "description": "Safety shoes S3 steel toe",
+    "quantity": 5.0,
+    "unit_price": 1225.0,
+    "amount": 6125.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "VST-GOGL",
+    "description": "Safety goggles anti-fog",
+    "quantity": 50.0,
+    "unit_price": 236.0,
+    "amount": 11800.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "VST-GLV5",
+    "description": "Cut-resistant gloves level 5 (pair)",
+    "quantity": 20.0,
+    "unit_price": 264.0,
+    "amount": 5280.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 23205.0,
+  "tax_rate": 18.0,
+  "tax_amount": 4176.9,
+  "tax_breakdown": [
+   {
+    "rate": 18.0,
+    "taxable": 23205.0,
+    "tax": 4176.9
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 27381.9,
+  "amount_in_words": "Rupees Twenty-Seven Thousand Three Hundred Eighty-One and Ninety Paise Only",
+  "original_invoice_ref": null,
+  "irn": "126b463442bda7fb6d76bc4cccb3f96c14a6d3e685ac68396ffd305b391bc778",
+  "bank": {
+   "account_holder": "Vaigai Safety Traders",
+   "account_number": "68616741487134",
+   "ifsc": "YESB0286309",
+   "swift": "YESBINBB",
+   "bank_name": "Yes Bank"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "ext_read": {
+  "document_type": "invoice",
+  "vendor_name": "Vaigai Safety Traders",
+  "vendor_tax_id": "36VKLCA7718D1ZH",
+  "vendor_address": "35, Peenya Industrial Area, Warangal 215955, Telangana",
+  "invoice_number": "VST/26-27/1357",
+  "invoice_date": "2026-12-17",
+  "due_date": null,
+  "payment_terms": "Net 30",
+  "po_number": "PO-30145",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "VST-SHS3",
+    "description": "Safety shoes S3 steel toe",
+    "quantity": 5.0,
+    "unit_price": 1225.0,
+    "amount": 6125.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "VST-GOGL",
+    "description": "Safety goggles anti-fog",
+    "quantity": 50.0,
+    "unit_price": 236.0,
+    "amount": 11800.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "VST-GLV5",
+    "description": "Cut-resistant gloves level 5 (pair)",
+    "quantity": 20.0,
+    "unit_price": 264.0,
+    "amount": 5280.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 23205.0,
+  "tax_rate": 18.0,
+  "tax_amount": 4176.9,
+  "tax_breakdown": [
+   {
+    "rate": 18.0,
+    "taxable": 23205.0,
+    "tax": 4176.9
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 27381.9,
+  "amount_in_words": "Rupees Twenty-Seven Thousand Three Hundred Eighty-One and Ninety Paise Only",
+  "original_invoice_ref": null,
+  "irn": "126b463442bda7fb6d76bc4cccb3f96c14a6d3e685ac68396ffd305b391bc778",
+  "bank": {
+   "account_holder": "Vaigai Safety Traders",
+   "account_number": "68616741487134",
+   "ifsc": "YESB0286309",
+   "swift": "YESBINBB",
+   "bank_name": "Yes Bank"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "fills": [
+  {
+   "field": "due_date",
+   "value": "2027-01-16",
+   "source": "terms",
+   "how": "invoice date + 'Net 30'"
+  }
+ ],
+ "corrections": [],
+ "missing": [],
+ "timings": {
+  "intake": 2.0,
+  "read": 306.0,
+  "extract": 3.3,
+  "verify": 40.3,
+  "match": 64.1,
+  "D0": 5.4,
+  "D1": 22.9,
+  "D2": 13.3,
+  "D3": 2.5,
+  "D4": 2.5,
+  "decide": 2.5,
+  "resolve": 29.7,
+  "total": 685.5,
+  "complete": 685.5
+ },
+ "cost_usd": 0.00044310000000000004,
+ "cached": true,
+ "readers": {
+  "text": {
+   "ok": true,
+   "model": "gemini:gemini-3.1-flash-lite",
+   "ms": 4726,
+   "cached": true,
+   "error": null,
+   "tried": [
+    {
+     "model": "gemini:gemini-3.1-flash-lite",
+     "ok": true,
+     "ms": 4726,
+     "cached": true,
+     "error": null
+    }
+   ],
+   "engine": null
+  }
+ },
+ "quality": {
+  "kind": "text"
+ },
+ "vendor_id": "D03",
+ "po_id": "PO-30145",
+ "po_source": "invoice",
+ "internal_ref": null,
+ "payable": 27381.9,
+ "children": null,
+ "audit": [
+  {
+   "event": "intake",
+   "data": "{\"filename\": \"dev-076-5h-qr-mismatch-total.pdf\", \"sha256\": \"13da178d3555f436847ae2330f8ef0d44562158f860c658971aef62208512b45\", \"sender\": \"accounts@vaigaisafetytraders.in\", \"bytes\": 37038}"
+  },
+  {
+   "event": "decision",
+   "data": "{\"decision\": \"HOLD\", \"reason\": \"Needs human review: D0.7 QR total 23274.62 != printed 27381.9. Possible alteration.\", \"failed\": [\"D0.7\"]}"
+  },
+  {
+   "event": "resolved",
+   "data": "{\"decision\": \"HOLD\", \"payments\": [], \"notifications\": [], \"tasks\": [\"T-00001\"]}"
+  }
+ ],
+ "notifications": [],
+ "tasks": [
+  {
+   "type": "scan_review",
+   "title": "Review VST/26-27/1357: Needs human review: D0.7 QR total 23,274.62 != printed 27381.9. Possible alteration.",
+   "assignee_role": "ap"
+  }
+ ],
+ "wall_s": 0.83
+}

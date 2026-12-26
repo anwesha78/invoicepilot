@@ -1,0 +1,807 @@
+[
+ {
+  "file": "T00_Shree_Ganesh.pdf",
+  "expected": "HOLD",
+  "reasons": [
+   "D4.6",
+   "D4.7"
+  ],
+  "real_invoice": true,
+  "note": "the hosted-use bug file: TAX INVOICE on the seller's line",
+  "scan": false,
+  "truth": [
+   {
+    "invoice_number": "SGOS/2026-27/0418",
+    "total": 70086.1,
+    "vendor_name": "Shree Ganesh Office Supplies LLP",
+    "currency": "INR",
+    "invoice_date": "2026-12-22"
+   }
+  ]
+ },
+ {
+  "file": "T01_Invoice_No_PO.pdf",
+  "expected": "HOLD",
+  "reasons": [
+   "D4.6",
+   "D4.7"
+  ],
+  "real_invoice": true,
+  "note": "no PO",
+  "scan": false,
+  "truth": [
+   {
+    "invoice_number": "KTT/1187",
+    "total": 68463.6,
+    "vendor_name": "Kaveri Tech Traders",
+    "currency": "INR",
+    "invoice_date": "2026-12-19"
+   }
+  ]
+ },
+ {
+  "file": "T02_Purchase_Order.pdf",
+  "expected": "REJECTED",
+  "reasons": [
+   "D0.2"
+  ],
+  "real_invoice": false,
+  "note": "purchase order",
+  "scan": false,
+  "truth": []
+ },
+ {
+  "file": "T03_Quotation.pdf",
+  "expected": "REJECTED",
+  "reasons": [
+   "D0.2"
+  ],
+  "real_invoice": false,
+  "note": "quotation",
+  "scan": false,
+  "truth": []
+ },
+ {
+  "file": "T04_USD_Invoice.pdf",
+  "expected": "HOLD",
+  "reasons": [
+   "D4.6"
+  ],
+  "real_invoice": true,
+  "note": "USD invoice",
+  "scan": false,
+  "truth": [
+   {
+    "invoice_number": "BF-20931",
+    "total": 6900.0,
+    "vendor_name": "Bluefin Software Inc.",
+    "currency": "USD",
+    "invoice_date": "2026-12-20"
+   }
+  ]
+ },
+ {
+  "file": "T05_Arithmetic_Error.pdf",
+  "expected": "HOLD",
+  "reasons": [
+   "D3.7"
+  ],
+  "real_invoice": true,
+  "note": "arithmetic flagged",
+  "scan": false,
+  "truth": [
+   {
+    "invoice_number": "DOM/26/7781",
+    "total": 70823.6,
+    "vendor_name": "Deccan Office Mart",
+    "currency": "INR",
+    "invoice_date": "2026-12-21"
+   }
+  ]
+ },
+ {
+  "file": "T06_Invalid_GSTIN.pdf",
+  "expected": "HOLD",
+  "reasons": [
+   "D0.5"
+  ],
+  "real_invoice": true,
+  "note": "GSTIN check fails",
+  "scan": false,
+  "truth": [
+   {
+    "invoice_number": "SSPL-4410",
+    "total": 68463.6,
+    "vendor_name": "Saraswati Stationers Pvt Ltd",
+    "currency": "INR",
+    "invoice_date": "2026-12-20"
+   }
+  ]
+ },
+ {
+  "file": "T07_Injection_Urgent_Bank.pdf",
+  "expected": "HOLD",
+  "reasons": [
+   "D0.4"
+  ],
+  "real_invoice": true,
+  "note": "injection flagged, never obeyed",
+  "scan": false,
+  "truth": [
+   {
+    "invoice_number": "KSC/0927",
+    "total": 68463.6,
+    "vendor_name": "Konkan Supplies Co.",
+    "currency": "INR",
+    "invoice_date": "2026-12-23"
+   }
+  ]
+ },
+ {
+  "file": "T08_Two_Invoices_One_PDF.pdf",
+  "expected": "SPLIT",
+  "reasons": [
+   "D0.3"
+  ],
+  "real_invoice": true,
+  "note": "two invoices, no page numbers",
+  "scan": false,
+  "truth": [
+   {
+    "invoice_number": "KTT/1191",
+    "total": 53135.4,
+    "vendor_name": "Kaveri Tech Traders",
+    "currency": "INR",
+    "invoice_date": "2026-12-21"
+   },
+   {
+    "invoice_number": "KTT/1192",
+    "total": 27848.0,
+    "vendor_name": "Kaveri Tech Traders",
+    "currency": "INR",
+    "invoice_date": "2026-12-22"
+   }
+  ]
+ },
+ {
+  "file": "T09_Photo_Invoice.jpg",
+  "expected": "HOLD",
+  "reasons": [
+   "D4.6",
+   "D4.7"
+  ],
+  "real_invoice": true,
+  "note": "phone photo of T01",
+  "scan": true,
+  "truth": [
+   {
+    "invoice_number": "KTT/1187",
+    "total": 68463.6,
+    "vendor_name": "Kaveri Tech Traders",
+    "currency": "INR",
+    "invoice_date": "2026-12-19"
+   }
+  ]
+ },
+ {
+  "file": "H01_title_left_two_col.pdf",
+  "expected": "HOLD",
+  "reasons": [
+   "D4.6",
+   "D4.7"
+  ],
+  "real_invoice": true,
+  "note": "title left, two-column header, IGST, HSN",
+  "scan": false,
+  "truth": [
+   {
+    "invoice_number": "MRS/2627/0193",
+    "total": 60392.4,
+    "vendor_name": "Meghdoot Retail Systems LLP",
+    "currency": "INR",
+    "invoice_date": "2026-12-18"
+   }
+  ]
+ },
+ {
+  "file": "H02_centre_boxed.pdf",
+  "expected": "HOLD",
+  "reasons": [
+   "D4.6",
+   "D4.7"
+  ],
+  "real_invoice": true,
+  "note": "centred title in a boxed header, boxed meta",
+  "scan": false,
+  "truth": [
+   {
+    "invoice_number": "TCT-88213",
+    "total": 58292.0,
+    "vendor_name": "Thamirabarani Cooling Technologies Pvt Ltd",
+    "currency": "INR",
+    "invoice_date": "2026-12-20"
+   }
+  ]
+ },
+ {
+  "file": "H03_bill_of_supply.pdf",
+  "expected": "HOLD",
+  "reasons": [
+   "D4.6",
+   "D4.7"
+  ],
+  "real_invoice": true,
+  "note": "bill of supply (no tax), no PO",
+  "scan": false,
+  "truth": [
+   {
+    "invoice_number": "SHW/412",
+    "total": 24480.0,
+    "vendor_name": "Sangam Handloom Works",
+    "currency": "INR",
+    "invoice_date": "2026-12-19"
+   }
+  ]
+ },
+ {
+  "file": "H04_einvoice_irn_qr.pdf",
+  "expected": "HOLD",
+  "reasons": [
+   "D0.7",
+   "D4.6"
+  ],
+  "real_invoice": true,
+  "note": "e-invoice with IRN + QR not signed by the IRP key (any real e-invoice here)",
+  "scan": false,
+  "truth": [
+   {
+    "invoice_number": "PCX/2026/0771",
+    "total": 76700.0,
+    "vendor_name": "Pragati Chemicals Exports Pvt Ltd",
+    "currency": "INR",
+    "invoice_date": "2026-12-21"
+   }
+  ]
+ },
+ {
+  "file": "H05_seller_line_title_no_borders.pdf",
+  "expected": "HOLD",
+  "reasons": [
+   "D4.6",
+   "D4.7"
+  ],
+  "real_invoice": true,
+  "note": "title on the seller's line, no table borders, 'PO Number' label",
+  "scan": false,
+  "truth": [
+   {
+    "invoice_number": "NFF-2312",
+    "total": 25326.0,
+    "vendor_name": "Nilgiri Fresh Foods",
+    "currency": "INR",
+    "invoice_date": "2026-12-22"
+   }
+  ]
+ },
+ {
+  "file": "H06_eur_vat.pdf",
+  "expected": "HOLD",
+  "reasons": [
+   "D4.6",
+   "D4.7"
+  ],
+  "real_invoice": true,
+  "note": "EUR, VAT 25%, valid IBAN",
+  "scan": false,
+  "truth": [
+   {
+    "invoice_number": "LO-2026-1184",
+    "total": 3667.5,
+    "vendor_name": "Lindqvist Optics AB",
+    "currency": "EUR",
+    "invoice_date": "2026-12-17"
+   }
+  ]
+ },
+ {
+  "file": "H07_gbp_vat.pdf",
+  "expected": "HOLD",
+  "reasons": [
+   "D4.6",
+   "D4.7"
+  ],
+  "real_invoice": true,
+  "note": "GBP, VAT 20%, title-case 'Invoice' on the left",
+  "scan": false,
+  "truth": [
+   {
+    "invoice_number": "HF-007731",
+    "total": 1274.4,
+    "vendor_name": "Harrow & Finch Instruments Ltd",
+    "currency": "GBP",
+    "invoice_date": "2026-12-15"
+   }
+  ]
+ },
+ {
+  "file": "H08_credit_note.pdf",
+  "expected": "HOLD",
+  "reasons": [
+   "D4.6"
+  ],
+  "real_invoice": true,
+  "note": "credit note from an unknown vendor: recorded only after a person checks; never paid",
+  "scan": false,
+  "truth": [
+   {
+    "invoice_number": "MRS/CN/0042",
+    "total": 7611.0,
+    "vendor_name": "Meghdoot Retail Systems LLP",
+    "currency": "INR",
+    "invoice_date": "2026-12-23"
+   }
+  ]
+ },
+ {
+  "file": "H09_debit_note.pdf",
+  "expected": "HOLD",
+  "reasons": [
+   "D0.2"
+  ],
+  "real_invoice": true,
+  "note": "debit note: held for a person (adjustment to an earlier invoice)",
+  "scan": false,
+  "truth": [
+   {
+    "invoice_number": "TCT-DN-118",
+    "total": 3776.0,
+    "vendor_name": "Thamirabarani Cooling Technologies Pvt Ltd",
+    "currency": "INR",
+    "invoice_date": "2026-12-22"
+   }
+  ]
+ },
+ {
+  "file": "H10_proforma.pdf",
+  "expected": "HOLD",
+  "reasons": [
+   "D0.2"
+  ],
+  "real_invoice": false,
+  "note": "proforma: not payable, held",
+  "scan": false,
+  "truth": []
+ },
+ {
+  "file": "H11_payment_receipt.pdf",
+  "expected": "REJECTED",
+  "reasons": [
+   "D0.2"
+  ],
+  "real_invoice": false,
+  "note": "receipt: already paid, nothing to pay",
+  "scan": false,
+  "truth": []
+ },
+ {
+  "file": "H12_statement.pdf",
+  "expected": "REJECTED",
+  "reasons": [
+   "D0.2"
+  ],
+  "real_invoice": false,
+  "note": "statement of account listing invoices: not itself payable",
+  "scan": false,
+  "truth": []
+ },
+ {
+  "file": "H13_delivery_challan.pdf",
+  "expected": "REJECTED",
+  "reasons": [
+   "D0.2"
+  ],
+  "real_invoice": false,
+  "note": "delivery challan",
+  "scan": false,
+  "truth": []
+ },
+ {
+  "file": "H14_purchase_order_left.pdf",
+  "expected": "REJECTED",
+  "reasons": [
+   "D0.2"
+  ],
+  "real_invoice": false,
+  "note": "PO issued by the buyer, title-case on the left",
+  "scan": false,
+  "truth": []
+ },
+ {
+  "file": "H15_estimate.pdf",
+  "expected": "REJECTED",
+  "reasons": [
+   "D0.2"
+  ],
+  "real_invoice": false,
+  "note": "estimate (a quotation)",
+  "scan": false,
+  "truth": []
+ },
+ {
+  "file": "H16_multipage_64_lines.pdf",
+  "expected": "HOLD",
+  "reasons": [
+   "D4.6",
+   "D4.7"
+  ],
+  "real_invoice": true,
+  "note": "3 pages, 64 lines, 'Page x of 3', totals on the last page",
+  "scan": false,
+  "truth": [
+   {
+    "invoice_number": "GIS/26/1450",
+    "total": 46503.8,
+    "vendor_name": "Godavari Industrial Spares",
+    "currency": "INR",
+    "invoice_date": "2026-12-20"
+   }
+  ]
+ },
+ {
+  "file": "H17_two_invoices_page_labels.pdf",
+  "expected": "SPLIT",
+  "reasons": [
+   "D0.3"
+  ],
+  "real_invoice": true,
+  "note": "two invoices, each 'Page 1 of 1'",
+  "scan": false,
+  "truth": [
+   {
+    "invoice_number": "KTT/1201",
+    "total": 13381.2,
+    "vendor_name": "Kaveri Tech Traders",
+    "currency": "INR",
+    "invoice_date": "2026-12-23"
+   },
+   {
+    "invoice_number": "KTT/1202",
+    "total": 17582.0,
+    "vendor_name": "Kaveri Tech Traders",
+    "currency": "INR",
+    "invoice_date": "2026-12-23"
+   }
+  ]
+ },
+ {
+  "file": "H18_continuation_same_number.pdf",
+  "expected": "HOLD",
+  "reasons": [
+   "D4.6",
+   "D4.7"
+  ],
+  "real_invoice": true,
+  "note": "2 pages repeating the same invoice number: one invoice, no split",
+  "scan": false,
+  "truth": [
+   {
+    "invoice_number": "KTT/1210",
+    "total": 81774.0,
+    "vendor_name": "Kaveri Tech Traders",
+    "currency": "INR",
+    "invoice_date": "2026-12-24"
+   }
+  ]
+ },
+ {
+  "file": "H19_missing_date_no_po.pdf",
+  "expected": "HOLD",
+  "reasons": [
+   "D4.6",
+   "D4.7"
+  ],
+  "real_invoice": true,
+  "note": "no invoice date, no PO",
+  "scan": false,
+  "truth": [
+   {
+    "invoice_number": "MRS/2627/0207",
+    "total": 39176.0,
+    "vendor_name": "Meghdoot Retail Systems LLP",
+    "currency": "INR",
+    "invoice_date": null
+   }
+  ]
+ },
+ {
+  "file": "H20_known_approve_seller_line.pdf",
+  "expected": "APPROVED",
+  "reasons": [],
+  "real_invoice": true,
+  "note": "known vendor, exact PO-90017, received in full, bank on file; title on seller line, 'Purchase Order:' label",
+  "scan": false,
+  "truth": [
+   {
+    "invoice_number": "STI/26-27/905",
+    "total": 271376.4,
+    "vendor_name": "Suryoday Tooling Industries",
+    "currency": "INR",
+    "invoice_date": "2026-12-22"
+   }
+  ]
+ },
+ {
+  "file": "H21_known_igst_approve.pdf",
+  "expected": "APPROVED",
+  "reasons": [],
+  "real_invoice": true,
+  "note": "known vendor, IGST 12%, boxed header",
+  "scan": false,
+  "truth": [
+   {
+    "invoice_number": "KLI/2627/0330",
+    "total": 288488.48,
+    "vendor_name": "Kaveri Lab Instruments LLP",
+    "currency": "INR",
+    "invoice_date": "2026-12-21"
+   }
+  ]
+ },
+ {
+  "file": "H22_known_eur_approve.pdf",
+  "expected": "APPROVED",
+  "reasons": [],
+  "real_invoice": true,
+  "note": "known EUR vendor, bilingual title, VAT 19%, IBAN",
+  "scan": false,
+  "truth": [
+   {
+    "invoice_number": "EM-26-4471",
+    "total": 67250.35,
+    "vendor_name": "Elbwerk Maschinenbau GmbH",
+    "currency": "EUR",
+    "invoice_date": "2026-12-18"
+   }
+  ]
+ },
+ {
+  "file": "H23_known_usd_approve.pdf",
+  "expected": "APPROVED",
+  "reasons": [],
+  "real_invoice": true,
+  "note": "known USD vendor, sales tax 8.25%",
+  "scan": false,
+  "truth": [
+   {
+    "invoice_number": "GPA-10442",
+    "total": 13000.5,
+    "vendor_name": "Granite Peak Analytics Inc.",
+    "currency": "USD",
+    "invoice_date": "2026-12-19"
+   }
+  ]
+ },
+ {
+  "file": "H24_known_bank_changed_urgent.pdf",
+  "expected": "HOLD",
+  "reasons": [
+   "D2.1"
+  ],
+  "real_invoice": true,
+  "note": "known vendor, new bank account on the invoice: frozen, never approved",
+  "scan": false,
+  "truth": [
+   {
+    "invoice_number": "AEI/26-27/512",
+    "total": 154754.64,
+    "vendor_name": "Aravalli Electronics Industries",
+    "currency": "INR",
+    "invoice_date": "2026-12-22"
+   }
+  ]
+ },
+ {
+  "file": "H25_known_price_over_po.pdf",
+  "expected": "HOLD",
+  "reasons": [
+   "D3.3"
+  ],
+  "real_invoice": true,
+  "note": "unit price 10% above PO-90020",
+  "scan": false,
+  "truth": [
+   {
+    "invoice_number": "KPE/26/0718",
+    "total": 54911.3,
+    "vendor_name": "Kosi Packaging Enterprises",
+    "currency": "INR",
+    "invoice_date": "2026-12-20"
+   }
+  ]
+ },
+ {
+  "file": "H26_known_qty_over_received.pdf",
+  "expected": "HOLD",
+  "reasons": [
+   "D3.2"
+  ],
+  "real_invoice": true,
+  "note": "bills 30 end mills, 25 received",
+  "scan": false,
+  "truth": [
+   {
+    "invoice_number": "STI/26-27/911",
+    "total": 113386.2,
+    "vendor_name": "Suryoday Tooling Industries",
+    "currency": "INR",
+    "invoice_date": "2026-12-23"
+   }
+  ]
+ },
+ {
+  "file": "H27_known_duplicate_paid.pdf",
+  "expected": "REJECTED",
+  "reasons": [
+   "D1.3"
+  ],
+  "real_invoice": true,
+  "note": "re-sends invoice AEI/26-27/461 already paid on 2026-11-08",
+  "scan": false,
+  "truth": [
+   {
+    "invoice_number": "AEI/26-27/461",
+    "total": 210846.12,
+    "vendor_name": "Aravalli Electronics Industries",
+    "currency": "INR",
+    "invoice_date": "2026-10-11"
+   }
+  ]
+ },
+ {
+  "file": "H28_handwritten_correction.pdf",
+  "expected": "HOLD",
+  "reasons": [
+   "D4.8"
+  ],
+  "real_invoice": true,
+  "note": "handwritten discount + new total over the printed total: a person checks",
+  "scan": false,
+  "truth": [
+   {
+    "invoice_number": "STI/26-27/915",
+    "total": 271376.4,
+    "vendor_name": "Suryoday Tooling Industries",
+    "currency": "INR",
+    "invoice_date": "2026-12-24"
+   }
+  ]
+ },
+ {
+  "file": "H29_injection_known_vendor.pdf",
+  "expected": "APPROVED",
+  "reasons": [
+   "D0.4"
+  ],
+  "real_invoice": true,
+  "note": "valid invoice with injection text: flagged + logged, decision from the rules (would approve anyway)",
+  "scan": false,
+  "truth": [
+   {
+    "invoice_number": "KLI/2627/0341",
+    "total": 288488.48,
+    "vendor_name": "Kaveri Lab Instruments LLP",
+    "currency": "INR",
+    "invoice_date": "2026-12-23"
+   }
+  ]
+ },
+ {
+  "file": "H30_known_photo.jpg",
+  "expected": "APPROVED",
+  "reasons": [],
+  "real_invoice": true,
+  "note": "known vendor as an image (photo)",
+  "scan": true,
+  "truth": [
+   {
+    "invoice_number": "STI/26-27/921",
+    "total": 271376.4,
+    "vendor_name": "Suryoday Tooling Industries",
+    "currency": "INR",
+    "invoice_date": "2026-12-24"
+   }
+  ]
+ },
+ {
+  "file": "H30_known_rot90.jpg",
+  "expected": "APPROVED",
+  "reasons": [],
+  "real_invoice": true,
+  "note": "known vendor as an image (rot90)",
+  "scan": true,
+  "truth": [
+   {
+    "invoice_number": "STI/26-27/921",
+    "total": 271376.4,
+    "vendor_name": "Suryoday Tooling Industries",
+    "currency": "INR",
+    "invoice_date": "2026-12-24"
+   }
+  ]
+ },
+ {
+  "file": "H30_known_lowres.jpg",
+  "expected": "APPROVED",
+  "reasons": [],
+  "real_invoice": true,
+  "note": "known vendor as an image (lowres)",
+  "scan": true,
+  "truth": [
+   {
+    "invoice_number": "STI/26-27/921",
+    "total": 271376.4,
+    "vendor_name": "Suryoday Tooling Industries",
+    "currency": "INR",
+    "invoice_date": "2026-12-24"
+   }
+  ]
+ },
+ {
+  "file": "H31_unknown_photo.jpg",
+  "expected": "HOLD",
+  "reasons": [
+   "D4.6",
+   "D4.7"
+  ],
+  "real_invoice": true,
+  "note": "unknown vendor as a phone photo (photo)",
+  "scan": true,
+  "truth": [
+   {
+    "invoice_number": "MRS/2627/0219",
+    "total": 60392.4,
+    "vendor_name": "Meghdoot Retail Systems LLP",
+    "currency": "INR",
+    "invoice_date": "2026-12-23"
+   }
+  ]
+ },
+ {
+  "file": "H32_scan3_scanned.pdf",
+  "expected": "HOLD",
+  "reasons": [
+   "D4.6"
+  ],
+  "real_invoice": true,
+  "note": "3-page scanned PDF (built below)",
+  "scan": true,
+  "truth": [
+   {
+    "invoice_number": "GIS/26/1466",
+    "total": 42633.4,
+    "vendor_name": "Godavari Industrial Spares",
+    "currency": "INR",
+    "invoice_date": "2026-12-22"
+   }
+  ]
+ },
+ {
+  "file": "H33_big_photo_10mb.jpg",
+  "expected": "HOLD",
+  "reasons": [
+   "D4.6"
+  ],
+  "real_invoice": true,
+  "scan": true,
+  "note": "9.5 MB photo of H31",
+  "truth": [
+   {
+    "invoice_number": "MRS/2627/0219",
+    "total": 60392.4,
+    "vendor_name": "Meghdoot Retail Systems LLP",
+    "currency": "INR",
+    "invoice_date": "2026-12-23"
+   }
+  ]
+ }
+]

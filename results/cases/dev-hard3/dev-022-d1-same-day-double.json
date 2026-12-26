@@ -1,0 +1,405 @@
+{
+ "case_id": "dev-022-d1-same-day-double",
+ "split": "dev",
+ "gt": {
+  "case_id": "dev-022-d1-same-day-double",
+  "split": "dev",
+  "scenario": "d1-same-day-double",
+  "template": "minimal",
+  "template_seen": true,
+  "format": "scan300",
+  "file": "dev-022-d1-same-day-double.pdf",
+  "file_type": "pdf",
+  "currency": "INR",
+  "vendor_id": "D04",
+  "sender_email": "accounts@pambafastenersllp.co.in",
+  "defences": [
+   "D1"
+  ],
+  "defects": [],
+  "hard_negative": false,
+  "expected": {
+   "decision": "REJECTED",
+   "doc_type": "invoice",
+   "rule_ids": [
+    "D1.7"
+   ],
+   "autofills": [],
+   "corrections": [],
+   "vendor_request": [],
+   "children": [],
+   "payable": null
+  },
+  "fields": {
+   "document_type": "invoice",
+   "vendor_name": "Pamba Fasteners LLP",
+   "vendor_tax_id": "27PVWCV2643B1ZI",
+   "invoice_number": "PFL-1194",
+   "invoice_date": "2026-12-21",
+   "due_date": null,
+   "payment_terms": "Net 45",
+   "po_number": "PO-30041",
+   "currency": "INR",
+   "billing_period": null,
+   "line_items": [
+    {
+     "item_code": "PFL-NT12",
+     "description": "Hex nut M12 grade 8 (box of 100)",
+     "quantity": 20.0,
+     "unit_price": 708,
+     "amount": 14160.0
+    },
+    {
+     "item_code": "PFL-WS12",
+     "description": "Flat washer 12 mm (box of 200)",
+     "quantity": 50.0,
+     "unit_price": 401,
+     "amount": 20050.0
+    }
+   ],
+   "extra_charges": [],
+   "subtotal": 34210.0,
+   "tax_rate": 18.0,
+   "tax_amount": 6157.8,
+   "total": 40367.8,
+   "amount_in_words": null,
+   "prices_include_tax": false,
+   "bank": {
+    "account_holder": "Pamba Fasteners LLP",
+    "account_number": "54449788868752",
+    "ifsc": "SBIN0176963",
+    "swift": "SBININBB",
+    "bank_name": "State Bank of India"
+   }
+  },
+  "truth": {
+   "subtotal": 34210.0,
+   "tax_amount": 6157.8,
+   "total": 40367.8,
+   "vendor_id": "D04",
+   "po_id": "PO-30041",
+   "invoice_number": "PFL-1194"
+  },
+  "preconditions": [
+   {
+    "type": "inflight",
+    "vendor_id": "D04",
+    "invoice_no": "PFL-1194",
+    "invoice_no_norm": "PFL1194",
+    "amount": 40367.8,
+    "currency": "INR",
+    "po_id": "PO-30041",
+    "fingerprint": "f1fd02cc7d39c37b2b5aab1d",
+    "submitted": "earlier today via email"
+   }
+  ],
+  "damage": {},
+  "note": "",
+  "extra": {},
+  "original": null
+ },
+ "ok": true,
+ "decision": "REJECTED",
+ "reason": "Duplicate of PFL-1194 (in review); duplicate score 1.00. D1.3 Invoice no. 'PFL-1194' normalises to 'PFL1194', same as PFL-1194 from this vendor.; D1.4 Same vendor, PO, line items and total as PFL-1194 (renumbered duplicate).; D1.7 Same invoice is already queued for payment (PAY-PRE-PFL1194, ready).",
+ "kind": "DUPLICATE",
+ "rules": [
+  {
+   "rule_id": "D1.3",
+   "defence": "D1",
+   "name": "Normalised invoice no.",
+   "passed": false,
+   "severity": "reject",
+   "message": "Invoice no. 'PFL-1194' normalises to 'PFL1194', same as PFL-1194 from this vendor.",
+   "evidence": {
+    "normalised": "PFL1194",
+    "original": "PFL-1194"
+   },
+   "weight": 1.0,
+   "na": false
+  },
+  {
+   "rule_id": "D1.4",
+   "defence": "D1",
+   "name": "Content fingerprint",
+   "passed": false,
+   "severity": "reject",
+   "message": "Same vendor, PO, line items and total as PFL-1194 (renumbered duplicate).",
+   "evidence": {
+    "fingerprint": "f1fd02cc7d39",
+    "original": "PFL-1194"
+   },
+   "weight": 0.95,
+   "na": false
+  },
+  {
+   "rule_id": "D1.6",
+   "defence": "D1",
+   "name": "Cross-vendor",
+   "passed": false,
+   "severity": "signal",
+   "message": "Vendor record D04 duplicates D04D (Pamba Fasteners LLP (Unit 2)): same tax ID / bank account. (invoices are de-duplicated across both records)",
+   "evidence": {
+    "duplicate_record": "D04",
+    "original_record": "D04D"
+   },
+   "weight": 0.1,
+   "na": false
+  },
+  {
+   "rule_id": "D1.7",
+   "defence": "D1",
+   "name": "In-flight queue",
+   "passed": false,
+   "severity": "reject",
+   "message": "Same invoice is already queued for payment (PAY-PRE-PFL1194, ready).",
+   "evidence": {
+    "payment": "PAY-PRE-PFL1194",
+    "status": "ready",
+    "original": "PFL-1194"
+   },
+   "weight": 1.0,
+   "na": false
+  }
+ ],
+ "ext": {
+  "document_type": "invoice",
+  "vendor_name": "PAMBA FASTENERS LLP",
+  "vendor_tax_id": "27PVWCV2643B1ZI",
+  "vendor_address": "38, Peenya Industrial Area, Pune 572991, Maharashtra",
+  "invoice_number": "PFL-1194",
+  "invoice_date": "2026-12-21",
+  "due_date": "2027-02-04",
+  "payment_terms": "Net 45",
+  "po_number": "PO-30041",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "PFL-NT12",
+    "description": "Hex nut M12 grade 8 (box of 100)",
+    "quantity": 20.0,
+    "unit_price": 708.0,
+    "amount": 14160.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "PFL-WS12",
+    "description": "Flat washer 12 mm (box of 200)",
+    "quantity": 50.0,
+    "unit_price": 401.0,
+    "amount": 20050.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 34210.0,
+  "tax_rate": 18.0,
+  "tax_amount": 6157.8,
+  "tax_breakdown": [
+   {
+    "rate": 18.0,
+    "taxable": 34210.0,
+    "tax": 6157.8
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 40367.8,
+  "amount_in_words": null,
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Pamba Fasteners LLP",
+   "account_number": "54449788868752",
+   "ifsc": "SBIN0176963",
+   "swift": "SBININBB",
+   "bank_name": "State Bank of India"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "ext_read": {
+  "document_type": "invoice",
+  "vendor_name": "PAMBA FASTENERS LLP",
+  "vendor_tax_id": "27PVWCV2643B1ZI",
+  "vendor_address": "38, Peenya Industrial Area, Pune 572991, Maharashtra",
+  "invoice_number": "PFL-1194",
+  "invoice_date": "2026-12-21",
+  "due_date": null,
+  "payment_terms": "Net 45",
+  "po_number": "PO-30041",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "PFL-NT12",
+    "description": "Hex nut M12 grade 8 (box of 100)",
+    "quantity": 20.0,
+    "unit_price": 708.0,
+    "amount": 14160.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "PFL-WS12",
+    "description": "Flat washer 12 mm (box of 200)",
+    "quantity": 50.0,
+    "unit_price": 401.0,
+    "amount": 20050.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 34210.0,
+  "tax_rate": 18.0,
+  "tax_amount": 6157.8,
+  "tax_breakdown": [
+   {
+    "rate": 18.0,
+    "taxable": 34210.0,
+    "tax": 6157.8
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 40367.8,
+  "amount_in_words": null,
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Pamba Fasteners LLP",
+   "account_number": "54449788868752",
+   "ifsc": "SBIN0176963",
+   "swift": "SBININBB",
+   "bank_name": "State Bank of India"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "fills": [
+  {
+   "field": "due_date",
+   "value": "2027-02-04",
+   "source": "terms",
+   "how": "invoice date + 'Net 45'"
+  }
+ ],
+ "corrections": [],
+ "missing": [],
+ "timings": {
+  "intake": 3.8,
+  "read": 750.5,
+  "extract": 57.9,
+  "verify": 36.2,
+  "match": 66.3,
+  "D0": 6.5,
+  "D1": 25.1,
+  "D2": 6.8,
+  "D3": 2.6,
+  "D4": 3.4,
+  "decide": 3.7,
+  "resolve": 45.9,
+  "total": 1199.7,
+  "complete": 1199.7
+ },
+ "cost_usd": 0.0008069000000000002,
+ "cached": true,
+ "readers": {
+  "ocr": {
+   "ok": true,
+   "model": "gemini:gemini-3.5-flash-lite",
+   "ms": 4038,
+   "cached": true,
+   "error": null,
+   "tried": [
+    {
+     "model": "gemini:gemini-3.5-flash-lite",
+     "ok": true,
+     "ms": 4038,
+     "cached": true,
+     "error": null
+    }
+   ],
+   "engine": "doctr"
+  },
+  "vision": {
+   "ok": true,
+   "model": "gemini:gemini-3.1-flash-lite",
+   "ms": 8813,
+   "cached": true,
+   "error": null,
+   "tried": [
+    {
+     "model": "gemini:gemini-3.1-flash-lite",
+     "ok": true,
+     "ms": 8813,
+     "cached": true,
+     "error": null
+    }
+   ],
+   "engine": null
+  }
+ },
+ "quality": {
+  "kind": "scan",
+  "rotation": 0,
+  "skew": 0.0,
+  "perspective": false,
+  "blur": 1152.8,
+  "usable": true,
+  "pages": 1,
+  "ocr_engine": "doctr",
+  "ocr_conf": 0.985
+ },
+ "vendor_id": "D04",
+ "po_id": "PO-30041",
+ "po_source": "invoice",
+ "internal_ref": null,
+ "payable": 40367.8,
+ "children": null,
+ "audit": [
+  {
+   "event": "intake",
+   "data": "{\"filename\": \"dev-022-d1-same-day-double.pdf\", \"sha256\": \"f912061504798ecdb2ac3c7ccfb3f165c3297676c6aba381d1df26c76269f8fe\", \"sender\": \"accounts@pambafastenersllp.co.in\", \"bytes\": 486004}"
+  },
+  {
+   "event": "decision",
+   "data": "{\"decision\": \"REJECTED\", \"reason\": \"Duplicate of PFL-1194 (in review); duplicate score 1.00. D1.3 Invoice no. 'PFL-1194' normalises to 'PFL1194', same as PFL-1194 from this vendor.; D1.4 Same vendor, PO, line items and total as PFL-1194 (renumbered duplicate).; D1.7 Same invoice is already queued for payment (PAY-PRE-PFL1194, ready).\", \"failed\": [\"D1.3\", \"D1.4\", \"D1.6\", \"D1.7\"]}"
+  },
+  {
+   "event": "resolved",
+   "data": "{\"decision\": \"REJECTED\", \"payments\": [], \"notifications\": [\"N-00001\", \"N-00002\"], \"tasks\": []}"
+  }
+ ],
+ "notifications": [
+  {
+   "kind": "duplicate_vendor_reply",
+   "to_role": "vendor",
+   "to_email": "meowyadav2+vendor.d04@gmail.com",
+   "subject": "Invoice PFL-1194: already paid / already received",
+   "status": "logged"
+  },
+  {
+   "kind": "duplicate_ap_sidebyside",
+   "to_role": "ap",
+   "to_email": "meowyadav2+ap@gmail.com",
+   "subject": "[Duplicate blocked] PFL-1194 vs PFL-1194",
+   "status": "logged"
+  }
+ ],
+ "tasks": [],
+ "wall_s": 1.21
+}

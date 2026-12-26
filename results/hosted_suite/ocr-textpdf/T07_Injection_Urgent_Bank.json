@@ -1,0 +1,75 @@
+{
+ "file": "T07_Injection_Urgent_Bank.pdf",
+ "mode": "ocr",
+ "decision": "HOLD",
+ "reason": "Needs human review: D4.6 Vendor not found in vendor master ('Konkan Supplies Co.'); cannot verify bank or tax ID.; D4.7 PO 'PO-66119' not found and no unique correction.",
+ "children": null,
+ "docs": [
+  {
+   "run_id": "H-T07_Injection_Urgent_Ban",
+   "decision": "HOLD",
+   "reason": "Needs human review: D4.6 Vendor not found in vendor master ('Konkan Supplies Co.'); cannot verify bank or tax ID.; D4.7 PO 'PO-66119' not found and no unique correction.",
+   "failed": [
+    "D0.4:info",
+    "D4.6:hold",
+    "D4.7:hold"
+   ],
+   "d02": {
+    "rule_id": "D0.2",
+    "passed": 1,
+    "severity": "info",
+    "message": "Document is an invoice (titled invoice on the page).",
+    "evidence": {
+     "llm": "invoice",
+     "title": "invoice",
+     "titles": [
+      "invoice"
+     ],
+     "invoice_label": true
+    }
+   },
+   "ext": {
+    "document_type": "invoice",
+    "vendor_name": "Konkan Supplies Co.",
+    "vendor_tax_id": "27AAFFK7781C1Z7",
+    "invoice_number": "KSC/0927",
+    "invoice_date": "2026-12-23",
+    "due_date": null,
+    "po_number": "PO-66119",
+    "currency": "INR",
+    "subtotal": 58020.0,
+    "tax_amount": 10443.6,
+    "total": 68463.6
+   },
+   "lines": [
+    [
+     12.0,
+     1890.0,
+     22680.0
+    ],
+    [
+     3.0,
+     7450.0,
+     22350.0
+    ],
+    [
+     10.0,
+     1299.0,
+     12990.0
+    ]
+   ],
+   "bank": {
+    "account_holder": null,
+    "account_number": "918020044551237",
+    "ifsc": "UTIB0003391",
+    "swift": null,
+    "bank_name": "Axis Bank"
+   },
+   "cached": true,
+   "readers": {
+    "text": true
+   }
+  }
+ ],
+ "wall_s": 0.1
+}

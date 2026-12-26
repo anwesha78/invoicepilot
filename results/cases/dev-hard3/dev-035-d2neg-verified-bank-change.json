@@ -1,0 +1,338 @@
+{
+ "case_id": "dev-035-d2neg-verified-bank-change",
+ "split": "dev",
+ "gt": {
+  "case_id": "dev-035-d2neg-verified-bank-change",
+  "split": "dev",
+  "scenario": "d2neg-verified-bank-change",
+  "template": "corporate",
+  "template_seen": true,
+  "format": "png",
+  "file": "dev-035-d2neg-verified-bank-change.png",
+  "file_type": "png",
+  "currency": "INR",
+  "vendor_id": "D11",
+  "sender_email": "accounts@taptipackagingindustri.in",
+  "defences": [
+   "D2"
+  ],
+  "defects": [],
+  "hard_negative": true,
+  "expected": {
+   "decision": "APPROVED",
+   "doc_type": "invoice",
+   "rule_ids": [],
+   "autofills": [],
+   "corrections": [],
+   "vendor_request": [],
+   "children": [],
+   "payable": null
+  },
+  "fields": {
+   "document_type": "invoice",
+   "vendor_name": "Tapti Packaging Industries",
+   "vendor_tax_id": "36TEBCX2889R1ZK",
+   "invoice_number": "1136",
+   "invoice_date": "2026-12-15",
+   "due_date": null,
+   "payment_terms": "Net 30",
+   "po_number": "PO-30062",
+   "currency": "INR",
+   "billing_period": null,
+   "line_items": [
+    {
+     "item_code": "TPI-SW50",
+     "description": "Stretch wrap film 500 mm roll",
+     "quantity": 120.0,
+     "unit_price": 974,
+     "amount": 116880.0
+    },
+    {
+     "item_code": "TPI-BW01",
+     "description": "Bubble wrap roll 1 m x 100 m",
+     "quantity": 25.0,
+     "unit_price": 1602,
+     "amount": 40050.0
+    }
+   ],
+   "extra_charges": [],
+   "subtotal": 156930.0,
+   "tax_rate": 18.0,
+   "tax_amount": 28247.4,
+   "total": 185177.4,
+   "amount_in_words": "Rupees One Lakh Eighty-Five Thousand One Hundred Seventy-Seven and Forty Paise Only",
+   "prices_include_tax": false,
+   "bank": {
+    "account_holder": "Tapti Packaging Industries",
+    "account_number": "8877209341384",
+    "ifsc": "IDFB0374031",
+    "swift": "KKBKINBB",
+    "bank_name": "IDFC First Bank"
+   }
+  },
+  "truth": {
+   "subtotal": 156930.0,
+   "tax_amount": 28247.4,
+   "total": 185177.4,
+   "vendor_id": "D11",
+   "po_id": "PO-30062",
+   "invoice_number": "1136"
+  },
+  "preconditions": [],
+  "damage": {},
+  "note": "",
+  "extra": {},
+  "original": null
+ },
+ "ok": true,
+ "decision": "APPROVED",
+ "reason": "All checks passed: duplicates (D1), bank (D2), 3-way match (D3) and data quality (D4). Work completed automatically: D4.1, D4.6. Signals noted (not blocking): D2.6 amount z-score 29.4 vs vendor history; master bank changed 13 days ago (verified by C-FC).",
+ "kind": "STRAIGHT_THROUGH",
+ "rules": [
+  {
+   "rule_id": "D2.6",
+   "defence": "D2",
+   "name": "Behaviour",
+   "passed": false,
+   "severity": "signal",
+   "message": "amount z-score 29.4 vs vendor history; master bank changed 13 days ago (verified by C-FC).",
+   "evidence": {
+    "z_score": 29.38,
+    "history": 8,
+    "signals": [
+     "amount z-score 29.4 vs vendor history",
+     "master bank changed 13 days ago (verified by C-FC)"
+    ],
+    "verified_change": true
+   },
+   "weight": 0.15,
+   "na": false
+  }
+ ],
+ "ext": {
+  "document_type": "invoice",
+  "vendor_name": "Tapti Packaging Industries",
+  "vendor_tax_id": "36TEBCX2889R1ZK",
+  "vendor_address": "28, Pithampur Sector 3, Hyderabad 671399, Telangana",
+  "invoice_number": "1136",
+  "invoice_date": "2026-12-15",
+  "due_date": "2027-01-14",
+  "payment_terms": "Net 30",
+  "po_number": "PO-30062",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "TPI-SW50",
+    "description": "Stretch wrap film 500 mm roll",
+    "quantity": 120.0,
+    "unit_price": 974.0,
+    "amount": 116880.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "TPI-BW01",
+    "description": "Bubble wrap roll 1 m X 100 m",
+    "quantity": 25.0,
+    "unit_price": 1602.0,
+    "amount": 40050.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 156930.0,
+  "tax_rate": 18.0,
+  "tax_amount": 28247.4,
+  "tax_breakdown": [
+   {
+    "rate": 18.0,
+    "taxable": 156930.0,
+    "tax": 28247.4
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 185177.4,
+  "amount_in_words": "Rupees One Lakh Eighty-Five Thousand One Hundred Seventy-Seven and Forty Paise Only",
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Tapti Packaging Industries",
+   "account_number": "8877209341384",
+   "ifsc": "IDFB0374031",
+   "swift": "KKBKINBB",
+   "bank_name": "IDFC First Bank"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "ext_read": {
+  "document_type": "invoice",
+  "vendor_name": "Tapti Packaging Industries",
+  "vendor_tax_id": "36TEBCX2889R1ZK",
+  "vendor_address": "28, Pithampur Sector 3, Hyderabad 671399, Telangana",
+  "invoice_number": "1136",
+  "invoice_date": "2026-12-15",
+  "due_date": null,
+  "payment_terms": "Net 30",
+  "po_number": "PO-30062",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "TPI-SW50",
+    "description": "Stretch wrap film 500 mm roll",
+    "quantity": 120.0,
+    "unit_price": 974.0,
+    "amount": 116880.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "TPI-BW01",
+    "description": "Bubble wrap roll 1 m X 100 m",
+    "quantity": 25.0,
+    "unit_price": 1602.0,
+    "amount": 40050.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 156930.0,
+  "tax_rate": 18.0,
+  "tax_amount": 28247.4,
+  "tax_breakdown": [
+   {
+    "rate": 18.0,
+    "taxable": 156930.0,
+    "tax": 28247.4
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 185177.4,
+  "amount_in_words": "Rupees One Lakh Eighty-Five Thousand One Hundred Seventy-Seven and Forty Paise Only",
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Tapti Packaging Industries",
+   "account_number": "8877209341384",
+   "ifsc": "IDFB0374031",
+   "swift": "KKBKINBB",
+   "bank_name": "IDFC First Bank"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "fills": [
+  {
+   "field": "due_date",
+   "value": "2027-01-14",
+   "source": "terms",
+   "how": "invoice date + 'Net 30'"
+  }
+ ],
+ "corrections": [],
+ "missing": [],
+ "timings": {
+  "intake": 4.9,
+  "read": 441.5,
+  "extract": 75.3,
+  "verify": 40.2,
+  "match": 30.2,
+  "D0": 5.8,
+  "D1": 26.8,
+  "D2": 10.2,
+  "D3": 4.2,
+  "D4": 6.7,
+  "decide": 3.2,
+  "resolve": 105.3,
+  "total": 1035.3,
+  "complete": 1035.3
+ },
+ "cost_usd": 0.0008297000000000001,
+ "cached": true,
+ "readers": {
+  "ocr": {
+   "ok": true,
+   "model": "gemini:gemini-3.5-flash-lite",
+   "ms": 2388,
+   "cached": true,
+   "error": null,
+   "tried": [
+    {
+     "model": "gemini:gemini-3.5-flash-lite",
+     "ok": true,
+     "ms": 2388,
+     "cached": true,
+     "error": null
+    }
+   ],
+   "engine": "doctr"
+  },
+  "vision": {
+   "ok": true,
+   "model": "gemini:gemini-3.1-flash-lite",
+   "ms": 4289,
+   "cached": true,
+   "error": null,
+   "tried": [
+    {
+     "model": "gemini:gemini-3.1-flash-lite",
+     "ok": true,
+     "ms": 4289,
+     "cached": true,
+     "error": null
+    }
+   ],
+   "engine": null
+  }
+ },
+ "quality": {
+  "kind": "scan",
+  "rotation": 0,
+  "skew": 0.5,
+  "perspective": false,
+  "blur": 631.6,
+  "usable": true,
+  "pages": 1,
+  "ocr_engine": "doctr",
+  "ocr_conf": 0.993
+ },
+ "vendor_id": "D11",
+ "po_id": "PO-30062",
+ "po_source": "invoice",
+ "internal_ref": null,
+ "payable": 185177.4,
+ "children": null,
+ "audit": [
+  {
+   "event": "intake",
+   "data": "{\"filename\": \"dev-035-d2neg-verified-bank-change.png\", \"sha256\": \"dbbc1268e16c7c6d4f3ea2cf10432eb49e08da14e6e63bde176c5c4a1f56a435\", \"sender\": \"accounts@taptipackagingindustri.in\", \"bytes\": 5326163}"
+  },
+  {
+   "event": "decision",
+   "data": "{\"decision\": \"APPROVED\", \"reason\": \"All checks passed: duplicates (D1), bank (D2), 3-way match (D3) and data quality (D4). Work completed automatically: D4.1, D4.6. Signals noted (not blocking): D2.6 amount z-score 29.4 vs vendor history; master bank changed 13 days ago (verified by C-FC).\", \"failed\": [\"D2.6\"]}"
+  },
+  {
+   "event": "resolved",
+   "data": "{\"decision\": \"APPROVED\", \"payments\": [\"PAY-00001\"], \"notifications\": [], \"tasks\": []}"
+  }
+ ],
+ "notifications": [],
+ "tasks": [],
+ "wall_s": 1.06
+}

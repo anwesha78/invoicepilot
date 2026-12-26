@@ -1,0 +1,75 @@
+{
+ "file": "H13_delivery_challan.pdf",
+ "mode": "cloud",
+ "decision": "REJECTED",
+ "reason": "D0.2 Classified as NOT_INVOICE (delivery challan); nothing to pay. The page is titled DELIVERY CHALLAN, has no invoice title or invoice number, and the reader agrees.",
+ "children": null,
+ "docs": [
+  {
+   "run_id": "H-H13_delivery_challan",
+   "decision": "REJECTED",
+   "reason": "D0.2 Classified as NOT_INVOICE (delivery challan); nothing to pay. The page is titled DELIVERY CHALLAN, has no invoice title or invoice number, and the reader agrees.",
+   "failed": [
+    "D0.2:reject",
+    "D4.6:hold",
+    "D4.7:hold"
+   ],
+   "d02": {
+    "rule_id": "D0.2",
+    "passed": 0,
+    "severity": "reject",
+    "message": "Classified as NOT_INVOICE (delivery challan); nothing to pay. The page is titled DELIVERY CHALLAN, has no invoice title or invoice number, and the reader agrees.",
+    "evidence": {
+     "llm": "other",
+     "title": "delivery_challan",
+     "titles": [
+      "delivery_challan"
+     ],
+     "invoice_label": false
+    }
+   },
+   "ext": {
+    "document_type": "other",
+    "vendor_name": "Meghdoot Retail Systems LLP",
+    "vendor_tax_id": "27AARFM5512Q1ZJ",
+    "invoice_number": "MRS/DC/2211",
+    "invoice_date": "2026-12-17",
+    "due_date": null,
+    "po_number": "PO-41877",
+    "currency": "INR",
+    "subtotal": 51180.0,
+    "tax_amount": null,
+    "total": 51180.0
+   },
+   "lines": [
+    [
+     40.0,
+     185.0,
+     7400.0
+    ],
+    [
+     4.0,
+     6450.0,
+     25800.0
+    ],
+    [
+     2.0,
+     8990.0,
+     17980.0
+    ]
+   ],
+   "bank": {
+    "account_holder": null,
+    "account_number": null,
+    "ifsc": null,
+    "swift": null,
+    "bank_name": null
+   },
+   "cached": true,
+   "readers": {
+    "text": true
+   }
+  }
+ ],
+ "wall_s": 1.5
+}

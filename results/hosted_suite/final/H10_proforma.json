@@ -1,0 +1,66 @@
+{
+ "file": "H10_proforma.pdf",
+ "mode": "cloud",
+ "decision": "HOLD",
+ "reason": "Needs human review: D0.2 Titled PROFORMA invoice: a proforma is a quote or advance request, not a payable tax invoice; a person checks whether a final invoice exists before anything is paid.; D4.6 Vendor not found in vendor master ('Pragati Chemicals Exports Pvt Ltd'); cannot verify bank or tax ID.; D4.7 No PO printed and no unique match.",
+ "children": null,
+ "docs": [
+  {
+   "run_id": "H-H10_proforma",
+   "decision": "HOLD",
+   "reason": "Needs human review: D0.2 Titled PROFORMA invoice: a proforma is a quote or advance request, not a payable tax invoice; a person checks whether a final invoice exists before anything is paid.; D4.6 Vendor not found in vendor master ('Pragati Chemicals Exports Pvt Ltd'); cannot verify bank or tax ID.; D4.7 No PO printed and no unique match.",
+   "failed": [
+    "D0.2:hold",
+    "D4.6:hold",
+    "D4.7:hold"
+   ],
+   "d02": {
+    "rule_id": "D0.2",
+    "passed": 0,
+    "severity": "hold",
+    "message": "Titled PROFORMA invoice: a proforma is a quote or advance request, not a payable tax invoice; a person checks whether a final invoice exists before anything is paid.",
+    "evidence": {
+     "llm": "invoice",
+     "title": "proforma",
+     "titles": [
+      "proforma"
+     ],
+     "invoice_label": false,
+     "conflict": "proforma"
+    }
+   },
+   "ext": {
+    "document_type": "invoice",
+    "vendor_name": "Pragati Chemicals Exports Pvt Ltd",
+    "vendor_tax_id": "24AAKCP6630D1ZL",
+    "invoice_number": "PCX/PI/0310",
+    "invoice_date": "2026-12-16",
+    "due_date": null,
+    "po_number": null,
+    "currency": "INR",
+    "subtotal": 104000.0,
+    "tax_amount": 18720.0,
+    "total": 122720.0
+   },
+   "lines": [
+    [
+     80.0,
+     1300.0,
+     104000.0
+    ]
+   ],
+   "bank": {
+    "account_holder": null,
+    "account_number": "00110200099821",
+    "ifsc": "BARB0VAPIXX",
+    "swift": null,
+    "bank_name": null
+   },
+   "cached": false,
+   "readers": {
+    "text": true
+   }
+  }
+ ],
+ "wall_s": 2.8
+}

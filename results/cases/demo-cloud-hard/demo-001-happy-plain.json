@@ -1,0 +1,294 @@
+{
+ "case_id": "demo-001-happy-plain",
+ "split": "demo",
+ "gt": {
+  "case_id": "demo-001-happy-plain",
+  "split": "demo",
+  "scenario": "happy-plain",
+  "template": "corporate",
+  "template_seen": true,
+  "format": "born_digital",
+  "file": "demo-001-happy-plain.pdf",
+  "file_type": "pdf",
+  "currency": "INR",
+  "vendor_id": "M01",
+  "sender_email": "accounts@aravallielectronicsind.co.in",
+  "defences": [],
+  "defects": [],
+  "hard_negative": false,
+  "expected": {
+   "decision": "APPROVED",
+   "doc_type": "invoice",
+   "rule_ids": [],
+   "autofills": [],
+   "corrections": [],
+   "vendor_request": [],
+   "children": [],
+   "payable": null
+  },
+  "fields": {
+   "document_type": "invoice",
+   "vendor_name": "Aravalli Electronics Industries",
+   "vendor_tax_id": "29ABZCW7981J1ZU",
+   "invoice_number": "AEI1259",
+   "invoice_date": "2026-12-19",
+   "due_date": "2027-01-18",
+   "payment_terms": "2/10 Net 30",
+   "po_number": "PO-90003",
+   "currency": "INR",
+   "billing_period": null,
+   "line_items": [
+    {
+     "item_code": "AEI-SNT3",
+     "description": "Temperature sensor T3 (PT100)",
+     "quantity": 12.0,
+     "unit_price": 5147,
+     "amount": 61764.0
+    },
+    {
+     "item_code": "AEI-PCB7A",
+     "description": "Controller PCB assembly rev 7A",
+     "quantity": 5.0,
+     "unit_price": 22009,
+     "amount": 110045.0
+    }
+   ],
+   "extra_charges": [],
+   "subtotal": 171809.0,
+   "tax_rate": 18.0,
+   "tax_amount": 30925.62,
+   "total": 202734.62,
+   "amount_in_words": "Rupees Two Lakh Two Thousand Seven Hundred Thirty-Four and Sixty-Two Paise Only",
+   "prices_include_tax": false,
+   "bank": {
+    "account_holder": "Aravalli Electronics Industries",
+    "account_number": "45038483420199",
+    "ifsc": "CNRB0398257",
+    "swift": "CNRBINBB",
+    "bank_name": "Canara Bank"
+   }
+  },
+  "truth": {
+   "subtotal": 171809.0,
+   "tax_amount": 30925.62,
+   "total": 202734.62,
+   "vendor_id": "M01",
+   "po_id": "PO-90003",
+   "invoice_number": "AEI1259"
+  },
+  "preconditions": [],
+  "damage": {},
+  "note": "plain",
+  "extra": {},
+  "original": null
+ },
+ "ok": true,
+ "decision": "APPROVED",
+ "reason": "All checks passed: duplicates (D1), bank (D2), 3-way match (D3) and data quality (D4).",
+ "kind": "STRAIGHT_THROUGH",
+ "rules": [],
+ "ext": {
+  "document_type": "invoice",
+  "vendor_name": "Aravalli Electronics Industries",
+  "vendor_tax_id": "29ABZCW7981J1ZU",
+  "vendor_address": "238, Sector 63, Hubballi 692598, Karnataka",
+  "invoice_number": "AEI1259",
+  "invoice_date": "2026-12-19",
+  "due_date": "2027-01-18",
+  "payment_terms": "2/10 Net 30",
+  "po_number": "PO-90003",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "AEI-SNT3",
+    "description": "Temperature sensor T3 (PT100)",
+    "quantity": 12.0,
+    "unit_price": 5147.0,
+    "amount": 61764.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "AEI-PCB7A",
+    "description": "Controller PCB assembly rev 7A",
+    "quantity": 5.0,
+    "unit_price": 22009.0,
+    "amount": 110045.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 171809.0,
+  "tax_rate": null,
+  "tax_amount": 30925.62,
+  "tax_breakdown": [
+   {
+    "rate": 9.0,
+    "taxable": 171809.0,
+    "tax": 15462.81
+   },
+   {
+    "rate": 9.0,
+    "taxable": 171809.0,
+    "tax": 15462.81
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 202734.62,
+  "amount_in_words": "Rupees Two Lakh Two Thousand Seven Hundred Thirty-Four and Sixty-Two Paise Only",
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Aravalli Electronics Industries",
+   "account_number": "45038483420199",
+   "ifsc": "CNRB0398257",
+   "swift": "CNRBINBB",
+   "bank_name": "Canara Bank"
+  },
+  "confidence": {
+   "vendor_name": 0.99,
+   "invoice_number": 0.99,
+   "invoice_date": 0.99,
+   "po_number": 0.99,
+   "line_items": 0.99,
+   "total": 0.99,
+   "bank": 0.99
+  }
+ },
+ "ext_read": {
+  "document_type": "invoice",
+  "vendor_name": "Aravalli Electronics Industries",
+  "vendor_tax_id": "29ABZCW7981J1ZU",
+  "vendor_address": "238, Sector 63, Hubballi 692598, Karnataka",
+  "invoice_number": "AEI1259",
+  "invoice_date": "2026-12-19",
+  "due_date": "2027-01-18",
+  "payment_terms": "2/10 Net 30",
+  "po_number": "PO-90003",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "AEI-SNT3",
+    "description": "Temperature sensor T3 (PT100)",
+    "quantity": 12.0,
+    "unit_price": 5147.0,
+    "amount": 61764.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "AEI-PCB7A",
+    "description": "Controller PCB assembly rev 7A",
+    "quantity": 5.0,
+    "unit_price": 22009.0,
+    "amount": 110045.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 171809.0,
+  "tax_rate": null,
+  "tax_amount": 30925.62,
+  "tax_breakdown": [
+   {
+    "rate": 9.0,
+    "taxable": 171809.0,
+    "tax": 15462.81
+   },
+   {
+    "rate": 9.0,
+    "taxable": 171809.0,
+    "tax": 15462.81
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 202734.62,
+  "amount_in_words": "Rupees Two Lakh Two Thousand Seven Hundred Thirty-Four and Sixty-Two Paise Only",
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Aravalli Electronics Industries",
+   "account_number": "45038483420199",
+   "ifsc": "CNRB0398257",
+   "swift": "CNRBINBB",
+   "bank_name": "Canara Bank"
+  },
+  "confidence": {
+   "vendor_name": 0.99,
+   "invoice_number": 0.99,
+   "invoice_date": 0.99,
+   "po_number": 0.99,
+   "line_items": 0.99,
+   "total": 0.99,
+   "bank": 0.99
+  }
+ },
+ "fills": [],
+ "corrections": [],
+ "missing": [],
+ "timings": {
+  "intake": 2.1,
+  "read": 651.5,
+  "extract": 3.3,
+  "verify": 45.3,
+  "match": 9.4,
+  "D0": 14.6,
+  "D1": 8.4,
+  "D2": 3.2,
+  "D3": 1.4,
+  "D4": 1.3,
+  "decide": 1.8,
+  "resolve": 28.7,
+  "total": 979.6,
+  "complete": 979.6
+ },
+ "cost_usd": 0.0011981999999999997,
+ "cached": true,
+ "readers": {
+  "text": {
+   "ok": true,
+   "model": "groq:openai/gpt-oss-120b",
+   "ms": 2386,
+   "cached": true,
+   "error": null,
+   "tried": [
+    {
+     "model": "groq:openai/gpt-oss-120b",
+     "ok": true,
+     "ms": 2386,
+     "cached": true,
+     "error": null
+    }
+   ],
+   "engine": null
+  }
+ },
+ "quality": {
+  "kind": "text"
+ },
+ "vendor_id": "M01",
+ "po_id": "PO-90003",
+ "po_source": "invoice",
+ "internal_ref": null,
+ "payable": 202734.62,
+ "children": null,
+ "audit": [
+  {
+   "event": "intake",
+   "data": "{\"filename\": \"demo-001-happy-plain.pdf\", \"sha256\": \"254d58bddd758107342b3f0d8904999e40dad62ef9be8c6f3cfe146acb47a06e\", \"sender\": \"accounts@aravallielectronicsind.co.in\", \"bytes\": 3015}"
+  },
+  {
+   "event": "decision",
+   "data": "{\"decision\": \"APPROVED\", \"reason\": \"All checks passed: duplicates (D1), bank (D2), 3-way match (D3) and data quality (D4).\", \"failed\": []}"
+  },
+  {
+   "event": "resolved",
+   "data": "{\"decision\": \"APPROVED\", \"payments\": [\"PAY-00001\"], \"notifications\": [], \"tasks\": []}"
+  }
+ ],
+ "notifications": [],
+ "tasks": [],
+ "wall_s": 0.99
+}

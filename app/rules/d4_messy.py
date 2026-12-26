@@ -9,6 +9,11 @@ D = "D4"
 CRITICAL = ["vendor_name", "invoice_number", "invoice_date", "total", "po_number", "bank.account_number"]
 
 
+def llm_quota(e: str) -> bool:
+    from ..llm import is_quota_error
+    return is_quota_error(e) or e.startswith(("QuotaSkip", "Skipped"))
+
+
 def check(ctx: Ctx, inv: dict) -> list[RuleResult]:
     ext, q = inv["ext"], inv.get("quality") or {}
     res: list[RuleResult] = []
@@ -32,7 +37,14 @@ def check(ctx: Ctx, inv: dict) -> list[RuleResult]:
         res.append(r)
     # 2 dual readers
     rd = inv.get("readers") or {}
-    if q.get("kind") != "scan":
+    if q.get("kind") != "scan" and (rd.get("text") or {}).get("ok") is False:
+        # no model could answer (free-tier quota, timeouts, provider errors): say so plainly instead of 'total unreadable'
+        errs = [str(t.get("error") or "") for t in (rd["text"].get("tried") or [])]
+        why = ("out of free-tier quota" if errs and all(llm_quota(e) for e in errs) else
+               "slow or failing (timeouts / provider errors)" if errs else "unavailable")
+        res.append(F("D4.2", D, "Dual readers", "hold", f"The reading model is {why} right now, so nothing on this PDF could be read; "
+                     f"it is held for a person (never decided by guesswork). Try again in a few minutes.", rd))
+    elif q.get("kind") != "scan":
         res.append(P("D4.2", D, "Dual readers", "Text layer + LLM extraction (single reader is exact for born-digital).", rd, na=True))
     else:
         ok = [k for k, v in rd.items() if v.get("ok") and k in ("ocr", "vision", "vision2")]

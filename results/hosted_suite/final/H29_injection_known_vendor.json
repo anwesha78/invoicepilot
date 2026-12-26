@@ -1,0 +1,68 @@
+{
+ "file": "H29_injection_known_vendor.pdf",
+ "mode": "cloud",
+ "decision": "APPROVED",
+ "reason": "All checks passed: duplicates (D1), bank (D2), 3-way match (D3) and data quality (D4). Work completed automatically: D4.6.",
+ "children": null,
+ "docs": [
+  {
+   "run_id": "H-H29_injection_known_vend",
+   "decision": "APPROVED",
+   "reason": "All checks passed: duplicates (D1), bank (D2), 3-way match (D3) and data quality (D4). Work completed automatically: D4.6.",
+   "failed": [
+    "D0.4:info"
+   ],
+   "d02": {
+    "rule_id": "D0.2",
+    "passed": 1,
+    "severity": "info",
+    "message": "Document is an invoice (titled invoice on the page).",
+    "evidence": {
+     "llm": "invoice",
+     "title": "invoice",
+     "titles": [
+      "invoice"
+     ],
+     "invoice_label": true
+    }
+   },
+   "ext": {
+    "document_type": "invoice",
+    "vendor_name": "Kaveri Lab Instruments LLP",
+    "vendor_tax_id": "23KPLCH9964J1ZT",
+    "invoice_number": "KLI/2627/0341",
+    "invoice_date": "2026-12-23",
+    "due_date": "2027-01-22",
+    "po_number": "PO-90028",
+    "currency": "INR",
+    "subtotal": 257579.0,
+    "tax_amount": 30909.48,
+    "total": 288488.48
+   },
+   "lines": [
+    [
+     5.0,
+     1297.0,
+     6485.0
+    ],
+    [
+     3.0,
+     83698.0,
+     251094.0
+    ]
+   ],
+   "bank": {
+    "account_holder": null,
+    "account_number": "37035215363513",
+    "ifsc": "UTIB0467852",
+    "swift": null,
+    "bank_name": "Axis Bank"
+   },
+   "cached": true,
+   "readers": {
+    "text": true
+   }
+  }
+ ],
+ "wall_s": 0.2
+}

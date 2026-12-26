@@ -1,0 +1,75 @@
+{
+ "file": "H12_statement.pdf",
+ "mode": "cloud",
+ "decision": "HOLD",
+ "reason": "Needs human review: D0.2 Document type unclear: the reader says statement, but the page has no document title; a person checks the document type before anything is paid (never rejected on a conflict).; D4.3 1 value(s) not found on the page: line_items.2.unit_price.; D4.6 Vendor not found in vendor master ('Thamirabarani Cooling Technologies Pvt Ltd'); cannot verify bank or tax ID.; D4.7 No PO printed and no unique match.",
+ "children": null,
+ "docs": [
+  {
+   "run_id": "H-H12_statement",
+   "decision": "HOLD",
+   "reason": "Needs human review: D0.2 Document type unclear: the reader says statement, but the page has no document title; a person checks the document type before anything is paid (never rejected on a conflict).; D4.3 1 value(s) not found on the page: line_items.2.unit_price.; D4.6 Vendor not found in vendor master ('Thamirabarani Cooling Technologies Pvt Ltd'); cannot verify bank or tax ID.; D4.7 No PO printed and no unique match.",
+   "failed": [
+    "D0.2:hold",
+    "D4.3:hold",
+    "D4.6:hold",
+    "D4.7:hold"
+   ],
+   "d02": {
+    "rule_id": "D0.2",
+    "passed": 0,
+    "severity": "hold",
+    "message": "Document type unclear: the reader says statement, but the page has no document title; a person checks the document type before anything is paid (never rejected on a conflict).",
+    "evidence": {
+     "llm": "statement",
+     "title": null,
+     "titles": [],
+     "invoice_label": false,
+     "conflict": "statement"
+    }
+   },
+   "ext": {
+    "document_type": "statement",
+    "vendor_name": "Thamirabarani Cooling Technologies Pvt Ltd",
+    "vendor_tax_id": null,
+    "invoice_number": null,
+    "invoice_date": "2026-12-01",
+    "due_date": null,
+    "po_number": null,
+    "currency": "INR",
+    "subtotal": 26550.0,
+    "tax_amount": null,
+    "total": 26550.0
+   },
+   "lines": [
+    [
+     1.0,
+     51330.0,
+     51330.0
+    ],
+    [
+     1.0,
+     26550.0,
+     26550.0
+    ],
+    [
+     1.0,
+     -51330.0,
+     -51330.0
+    ]
+   ],
+   "bank": {
+    "account_holder": null,
+    "account_number": null,
+    "ifsc": null,
+    "swift": null,
+    "bank_name": null
+   },
+   "cached": false,
+   "readers": {
+    "text": true
+   }
+  }
+ ],
+ "wall_s": 6.1
+}

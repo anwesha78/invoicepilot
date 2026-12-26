@@ -16,7 +16,7 @@ from fastapi.responses import FileResponse, HTMLResponse, JSONResponse, Streamin
 from fastapi.staticfiles import StaticFiles
 from sse_starlette.sse import EventSourceResponse
 
-from . import config, limits, mailer, pipeline, resolve
+from . import config, limits, mailer, pipeline, resolve, sandbox
 from .explain import explain
 from .db import DB
 
@@ -311,6 +311,7 @@ def run_detail(run_id: str):
         n.pop("ack_token", None)
     r["explain"] = explain(r, r["rules"], r["result"] or {})
     r["replay"] = _replay(r)
+    r["sandbox"] = sandbox.eligibility(d, run_id)
     gt = _demo_gt(r.get("demo_case"))
     if gt:
         r["demo"] = dict(title=DEMO_TITLES.get(gt["scenario"]), format_label=FORMAT_LABEL.get(gt["format"], gt["format"]), expected=gt["expected"]["decision"])
@@ -454,7 +455,7 @@ def review(run_id: str, action: str = Form(...), seconds: float = Form(0), revie
         raise HTTPException(400, str(e))
 
 
-def _start_with_overrides(data, filename, sender, overrides: dict, parent: str) -> str:
+def _start_with_overrides(data, filename, sender, overrides: dict, parent: str, mark: str = "edited_from") -> str:
     d = db()
     d.x("UPDATE runs SET superseded=1 WHERE run_id=?", (parent,))
     d.x("UPDATE payments SET status='void' WHERE run_id=?", (parent,))
@@ -468,12 +469,27 @@ def _start_with_overrides(data, filename, sender, overrides: dict, parent: str) 
             o.overrides = overrides
             with _run_slot():
                 pipeline.process(d, data, filename, sender, cb=lambda ev: _publish(run_id, ev), opts=o, run_id=run_id)
-            d.x("UPDATE runs SET human_decision='edited_from:' || ? WHERE run_id=?", (parent, run_id))
+            d.x("UPDATE runs SET human_decision=? || ':' || ? WHERE run_id=?", (mark, parent, run_id))
         finally:
             _publish(run_id, dict(run_id=run_id, stage="__end__", status="done"))
 
     threading.Thread(target=work, daemon=True).start()
     return run_id
+
+
+@app.post("/api/runs/{run_id}/sandbox-onboard")
+def sandbox_onboard(run_id: str, reviewer: str = Form("Demo visitor (sandbox)")):
+    """Demo convenience: add the unknown vendor and/or PO + GRN of a run HELD only on D4.6/D4.7 to the DEMO database, then re-run the full
+    pipeline on the same file (all defences run). Audited; never used in evaluation; removed by Reset demo."""
+    d = db()
+    try:
+        out = sandbox.onboard(d, run_id, reviewer, DEMO_TODAY)
+    except ValueError as e:
+        raise HTTPException(400, str(e))
+    r = d.q1("SELECT * FROM runs WHERE run_id=?", (run_id,))
+    new_id = _start_with_overrides(Path(r["stored_path"]).read_bytes(), r["filename"], r["sender_email"], {}, run_id, mark="sandbox_from")
+    pipeline.audit(d, new_id, reviewer, "sandbox_recheck", dict(parent=run_id, **out))
+    return dict(ok=True, rerun=new_id, **out)
 
 
 @app.post("/api/grn")
@@ -503,6 +519,54 @@ def ack(notif_id: str, token: str):
 @app.get("/api/health")
 def health():
     return dict(ok=True)
+
+
+def model_status() -> dict:
+    """Which readers can run right now. No call is made: keys present + the quota marks the client recorded on its last refusals."""
+    import time as _t
+    from datetime import datetime as _dt, timezone as _tz
+    from . import llm
+    now = _t.time()
+
+    def one(spec):
+        prov = spec.split(":", 1)[0]
+        key = bool(config.GROQ_API_KEY if prov == "groq" else config.GEMINI_API_KEY)
+        until = llm.exhausted_until(spec)
+        out = dict(model=spec, configured=key, available=key and until <= now)
+        if until > now:
+            out.update(out_of_quota_until=_dt.fromtimestamp(until, _tz.utc).isoformat(timespec="minutes"), daily=llm.exhausted_daily(spec))
+        return out
+
+    seen, models = set(), []
+    text = [m for m in pipeline.TEXT_FALLBACKS if m]
+    cloud = config.READER_MODE == "cloud"
+    vis = [m for m in pipeline.VISION_FALLBACKS if m and (not cloud or m.startswith("gemini:"))]
+    groups = dict(text=text, vision=vis) | (dict(second_reader=[config.CLOUD_SECOND_READER], transcribe=config.CLOUD_TRANSCRIBE_CHAIN) if cloud else {})
+    st = {}
+    for g, chain in groups.items():
+        rows = [one(m) for m in chain]
+        st[g] = any(r["available"] for r in rows)
+        for r in rows:
+            if r["model"] not in seen:
+                seen.add(r["model"])
+                models.append(r)
+    scans = st["vision"] and (st.get("second_reader", True) and st.get("transcribe", True) if cloud else True)
+    msgs = []
+    if not st["text"]:
+        msgs.append("Text PDFs: every text model is out of free-tier quota right now, so a PDF uploaded now will be HELD for a person, never decided by guesswork.")
+    if not scans:
+        missing = [n for n, k in (("second vision reader", "second_reader"), ("vision reader", "vision"), ("transcription model", "transcribe"))
+                   if not st.get(k, True)]
+        msgs.append(f"Scans and photos: the {', '.join(missing)} {'is' if len(missing) == 1 else 'are'} out of free-tier quota right now, so a scan "
+                    "uploaded now will be HELD for a person (two independent readers are required to decide a scan).")
+    return dict(reader_mode=config.READER_MODE, text_pdfs=st["text"], scans=scans, readers=st, models=models,
+                message=" ".join(msgs) or "All readers available.", demo_replays=True)
+
+
+@app.get("/api/status")
+def status():
+    """Model availability for the live demo (the upload page shows the message when something is out of quota)."""
+    return model_status()
 
 
 # ------------------------------------------------------------------------------------------ frontend

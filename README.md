@@ -307,6 +307,64 @@ set was re-run or re-scored.
 * **D1.2 / D1.5 crashed** when an earlier run had no readable total (`float(None)`); such runs are skipped for the amount comparisons.
 * **`jsonref` was missing** from the requirements (instructor needs it for Gemini structured output): every Gemini call failed in a
   clean install, and the scan was held.
+* **D0.2 still rejected the real hosted file** (`tests/fixtures/Unseen_Test_Invoice_Shree_Ganesh.pdf`, 2026-12-26: the fix above
+  used a rebuilt layout). The reader said `invoice` and every field was right. D0.2 looked for titles in the grounding text, where
+  words are joined with single spaces and two visual lines can interleave. On that page "TAX INVOICE" shares the seller's line, so no
+  title was found, the "Invoice No" label came out as "Invoice Invoice Date: No:", and the field label "PO Number" decided the type.
+  **D0.2 is now rebuilt around asymmetric risk:** titles come from the layout text (column gaps kept) and the grounding text; a title
+  in capitals at the end of the seller's line counts; field labels and running text never do. NOT_INVOICE (reject) needs the page
+  *and* the reader to agree: a not-invoice title (purchase order, quotation / estimate, receipt, statement, delivery challan), no
+  invoice title and no invoice-number label anywhere. Every other disagreement is held for a person, and the reader's guess alone
+  never rejects. Proforma invoices and debit notes are held (not payable as such); a debit note the reader calls a credit note is
+  held too, so a request for more money is never booked as a vendor credit.
+* **Found by the robustness suite below** (each fixed generally, then the whole suite and dev re-run):
+  an arithmetic error was not reported when the vendor or PO was unknown (the check sat inside the 3-way match; T05); two invoices
+  in one PDF without "Page x of y" were read as one (a page whose header prints a different invoice number now starts a new
+  document; T08); an IBAN printed in groups of four was not found on the page (the ID search joined at most 5 words; H06, H22); a
+  title printed on the seller's line was read into the vendor name (H05).
+* **Live-demo safety.** An internal error now holds the invoice (nothing is paid; the trace is in the audit trail) instead of
+  showing an error, and evaluation still counts it as an error. When no model can answer, D4.2 says so ("out of free-tier quota" /
+  "slow or failing") instead of "total unreadable". In cloud mode one reader's fallback chain stops after 150 s and the invoice is
+  held. A large JPEG is decoded at 1/2-1/8 scale (the full bitmap is never built); any other image over 40 MP is held, not decoded.
+  `/api/status` reports which readers are available now; the upload page shows it when one is not. Peak memory on the slim image
+  (macOS, one run): text PDF 159 MB, 64-line 3-page PDF 252 MB, phone photo 341 MB, 3-page scan 339 MB, 9.5 MB photo 325 MB.
+* **Sandbox onboarding (demo convenience).** An upload held *only* because the vendor and/or PO are unknown (D4.6 / D4.7, nothing
+  else) shows "Add this vendor and PO to the demo records and re-check". It adds a sandbox vendor (name, tax ID and bank from the
+  invoice, marked "sandbox, verified by reviewer") and a PO with a goods receipt matching the invoice lines to the *demo* database,
+  then re-runs the full pipeline on the same file. It is logged in the audit trail, never used in evaluation (eval builds its own DB
+  from `data/master`) and removed by Reset demo. Later uploads from that vendor are checked against the record: a re-sent invoice is
+  a duplicate, a changed bank account freezes. It is refused when anything else failed, including a bank account that belongs to
+  another vendor (`app/sandbox.py`, `tests/test_hardening.py`).
+
+#### Hosted robustness suite (live uploads; not an evaluation)
+
+45 files a panel might upload, in `tests/fixtures/hosted_suite/`: the 10 files from hosted use (T00-T09) and 35 made by
+`scripts/make_hosted_suite.py` with its own layouts, not the dev/test templates (title left / right / centre / on the seller's
+line, boxed and two-column headers, tables without HSN or borders, CGST+SGST, IGST, bill of supply, e-invoice with IRN and QR,
+EUR / GBP VAT, USD, credit and debit notes, proforma, receipt, statement, PO, estimate, delivery challan, a 64-line 3-page invoice,
+two invoices in one PDF, a handwritten correction, known demo vendors with exact, over-priced, over-billed, re-sent and
+bank-changed invoices, prompt-injection text, and phone-photo / rotated / 72 dpi / 3-page-scan / 9.5 MB images). The expected
+decision and key reason for each were written in `expected.json` before any run; they were not changed afterwards (truth values
+for the field check were added later). The first run (`results/hosted_suite/cloud-r1/`, before the fixes it found) had 38 of 45 as
+expected, also with 0 wrong REJECTs, 0 false APPROVEs and 0 crashes. Final run, cloud mode (the hosted configuration), after the fixes above:
+
+* **0 wrong REJECTs of a real invoice, 0 false APPROVEs, 0 crashes** (45 files); 42 decisions as expected; invoice number, total,
+  vendor, date and currency correct on 37 of 37 documents that have them.
+* The 3 that differ: H25 and H26 (price above the PO; quantity above the goods receipt) came back **PARTIAL**, not HOLD: the matched
+  lines are paid at PO terms and only the disputed line is held. That is the designed behaviour (dev-038 to dev-042 expect PARTIAL);
+  my expectation was wrong. H28 (a handwritten discount over the printed total) was held on the arithmetic check (D3.7) rather than
+  the unexplained-amount check (D4.8): held, with a different reason.
+* The 38 text PDFs give the same decisions in OCR mode (the evaluated configuration).
+* The 3-page scan is held (D4.2): it is over qwen's free-tier limit (the known limit above). A GBP IBAN invented for H07 fails
+  mod-97, and D0.5 caught it.
+* `tests/test_hosted_suite.py` replays the recorded answers offline (`tests/fixtures/hosted_suite/llm/`, `scan/`; final decisions
+  in `results/hosted_suite/final/`). `scripts/run_hosted_suite.py` and `scripts/score_hosted_suite.py` re-run and score it live.
+
+This suite is small, partly written by me, and run after the fixes it found, so it is a robustness check for the live demo, not a
+measurement: the reported results remain test v3.
+
+Dev after every change, identical recorded readings: 110/110, 0 decision changes (dev-055 also reports D3.7, a scan misread with no
+PO; it was and is frozen on its bank account). The 16 demos: 16/16, all true replays. No test set was re-run or re-scored.
 
 ### Dataset changelog
 

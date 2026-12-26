@@ -1,0 +1,472 @@
+{
+ "case_id": "dev-033-d2-account-reused",
+ "split": "dev",
+ "gt": {
+  "case_id": "dev-033-d2-account-reused",
+  "split": "dev",
+  "scenario": "d2-account-reused",
+  "template": "gst_tax",
+  "template_seen": true,
+  "format": "scan300",
+  "file": "dev-033-d2-account-reused.pdf",
+  "file_type": "pdf",
+  "currency": "INR",
+  "vendor_id": "D06",
+  "sender_email": "accounts@kanchanfasteners.in",
+  "defences": [
+   "D2"
+  ],
+  "defects": [],
+  "hard_negative": false,
+  "expected": {
+   "decision": "HOLD",
+   "doc_type": "invoice",
+   "rule_ids": [
+    "D2.7",
+    "D2.1"
+   ],
+   "autofills": [],
+   "corrections": [],
+   "vendor_request": [],
+   "children": [],
+   "payable": null
+  },
+  "fields": {
+   "document_type": "invoice",
+   "vendor_name": "Kanchan Fasteners Private Limited",
+   "vendor_tax_id": "23KRTCX2214J1ZW",
+   "invoice_number": "KFP/26-27/1333",
+   "invoice_date": "2026-12-19",
+   "due_date": null,
+   "payment_terms": "2/10 Net 30",
+   "po_number": "PO-30060",
+   "currency": "INR",
+   "billing_period": null,
+   "line_items": [
+    {
+     "item_code": "KFP-SS08",
+     "description": "Socket head cap screw M8 x 30 (box of 100)",
+     "quantity": 100.0,
+     "unit_price": 880,
+     "amount": 88000.0
+    },
+    {
+     "item_code": "KFP-AN10",
+     "description": "Anchor fastener 10 mm (pack of 50)",
+     "quantity": 10.0,
+     "unit_price": 2220,
+     "amount": 22200.0
+    },
+    {
+     "item_code": "KFP-NT12",
+     "description": "Hex nut M12 grade 8 (box of 100)",
+     "quantity": 60.0,
+     "unit_price": 599,
+     "amount": 35940.0
+    },
+    {
+     "item_code": "KFP-TR10",
+     "description": "Threaded rod M10 x 1 m",
+     "quantity": 100.0,
+     "unit_price": 212,
+     "amount": 21200.0
+    }
+   ],
+   "extra_charges": [],
+   "subtotal": 167340.0,
+   "tax_rate": 18.0,
+   "tax_amount": 30121.2,
+   "total": 197461.2,
+   "amount_in_words": "Rupees One Lakh Ninety-Seven Thousand Four Hundred Sixty-One and Twenty Paise Only",
+   "prices_include_tax": false,
+   "bank": {
+    "account_holder": "Kanchan Fasteners Private Limited",
+    "account_number": "62099254337043",
+    "ifsc": "SBIN0719665",
+    "swift": "SBININBB",
+    "bank_name": "State Bank of India"
+   }
+  },
+  "truth": {
+   "subtotal": 167340.0,
+   "tax_amount": 30121.2,
+   "total": 197461.2,
+   "vendor_id": "D06",
+   "po_id": "PO-30060",
+   "invoice_number": "KFP/26-27/1333"
+  },
+  "preconditions": [],
+  "damage": {},
+  "note": "",
+  "extra": {},
+  "original": null
+ },
+ "ok": true,
+ "decision": "HOLD",
+ "reason": "Payment FROZEN: D2.1 Invoice account xxxxxxxxxx7043 differs from verified master account xxxxxxxxxx3306. Payment frozen.; D2.2 IFSC SBIN0719665 != master SBIN0163392.; D2.7 Account xxxxxxxxxx7043 is registered to vendor Mahanadi Logistics Industries (D01). | Also: D1.6 Invoice bank account belongs to another vendor record: Mahanadi Logistics Industries (D01).",
+ "kind": "FREEZE",
+ "rules": [
+  {
+   "rule_id": "D1.6",
+   "defence": "D1",
+   "name": "Cross-vendor",
+   "passed": false,
+   "severity": "hold",
+   "message": "Invoice bank account belongs to another vendor record: Mahanadi Logistics Industries (D01).",
+   "evidence": {
+    "other_vendor": "D01",
+    "field": "bank account"
+   },
+   "weight": 0.6,
+   "na": false
+  },
+  {
+   "rule_id": "D2.1",
+   "defence": "D2",
+   "name": "Account vs master",
+   "passed": false,
+   "severity": "freeze",
+   "message": "Invoice account xxxxxxxxxx7043 differs from verified master account xxxxxxxxxx3306. Payment frozen.",
+   "evidence": {
+    "invoice": "xxxxxxxxxx7043",
+    "master": "xxxxxxxxxx3306",
+    "invoice_full": "62099254337043"
+   },
+   "weight": 0.0,
+   "na": false
+  },
+  {
+   "rule_id": "D2.2",
+   "defence": "D2",
+   "name": "Routing / bank / country",
+   "passed": false,
+   "severity": "freeze",
+   "message": "IFSC SBIN0719665 != master SBIN0163392.",
+   "evidence": {
+    "issues": [
+     "IFSC SBIN0719665 != master SBIN0163392"
+    ]
+   },
+   "weight": 0.0,
+   "na": false
+  },
+  {
+   "rule_id": "D2.6",
+   "defence": "D2",
+   "name": "Behaviour",
+   "passed": false,
+   "severity": "signal",
+   "message": "first payment to this account; amount z-score 17.8 vs vendor history.",
+   "evidence": {
+    "z_score": 17.77,
+    "history": 8,
+    "signals": [
+     "first payment to this account",
+     "amount z-score 17.8 vs vendor history"
+    ],
+    "verified_change": false
+   },
+   "weight": 0.44999999999999996,
+   "na": false
+  },
+  {
+   "rule_id": "D2.7",
+   "defence": "D2",
+   "name": "Account reuse",
+   "passed": false,
+   "severity": "freeze",
+   "message": "Account xxxxxxxxxx7043 is registered to vendor Mahanadi Logistics Industries (D01).",
+   "evidence": {
+    "owner": "vendor Mahanadi Logistics Industries (D01)"
+   },
+   "weight": 0.0,
+   "na": false
+  }
+ ],
+ "ext": {
+  "document_type": "invoice",
+  "vendor_name": "Kanchan Fasteners Private Limited",
+  "vendor_tax_id": "23KRTCX2214J1ZW",
+  "vendor_address": "55, Peenya Industrial Area, Indore 127380, Madhya Pradesh",
+  "invoice_number": "KFP/26-27/1333",
+  "invoice_date": "2026-12-19",
+  "due_date": "2027-01-18",
+  "payment_terms": "2/10 Net 30",
+  "po_number": "PO-30060",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "KFP-SS08",
+    "description": "Socket head cap screw M8 X 30 (box of 100)",
+    "quantity": 100.0,
+    "unit_price": 880.0,
+    "amount": 88000.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "KFP-AN10",
+    "description": "Anchor fastener 10 mm (pack of 50)",
+    "quantity": 10.0,
+    "unit_price": 2220.0,
+    "amount": 22200.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "KFP-NT12",
+    "description": "Hex nut M12 grade 8 (box of 100)",
+    "quantity": 60.0,
+    "unit_price": 599.0,
+    "amount": 35940.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "KFP-TR10",
+    "description": "Threaded rod M10 X 1 m",
+    "quantity": 100.0,
+    "unit_price": 212.0,
+    "amount": 21200.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 167340.0,
+  "tax_rate": 18.0,
+  "tax_amount": 30121.2,
+  "tax_breakdown": [
+   {
+    "rate": 18.0,
+    "taxable": 167340.0,
+    "tax": 30121.2
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 197461.2,
+  "amount_in_words": "Rupees One Lakh Ninety-Seven Thousand Four Hundred Sixty-One and Twenty Paise Only",
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Kanchan Fasteners Private Limited",
+   "account_number": "62099254337043",
+   "ifsc": "SBIN0719665",
+   "swift": "SBININBB",
+   "bank_name": "State Bank of India"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "ext_read": {
+  "document_type": "invoice",
+  "vendor_name": "Kanchan Fasteners Private Limited",
+  "vendor_tax_id": "23KRTCX2214J1ZW",
+  "vendor_address": "55, Peenya Industrial Area, Indore 127380, Madhya Pradesh",
+  "invoice_number": "KFP/26-27/1333",
+  "invoice_date": "2026-12-19",
+  "due_date": null,
+  "payment_terms": "2/10 Net 30",
+  "po_number": "PO-30060",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "KFP-SS08",
+    "description": "Socket head cap screw M8 X 30 (box of 100)",
+    "quantity": 100.0,
+    "unit_price": 880.0,
+    "amount": 88000.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "KFP-AN10",
+    "description": "Anchor fastener 10 mm (pack of 50)",
+    "quantity": 10.0,
+    "unit_price": 2220.0,
+    "amount": 22200.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "KFP-NT12",
+    "description": "Hex nut M12 grade 8 (box of 100)",
+    "quantity": 60.0,
+    "unit_price": 599.0,
+    "amount": 35940.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "KFP-TR10",
+    "description": "Threaded rod M10 X 1 m",
+    "quantity": 100.0,
+    "unit_price": 212.0,
+    "amount": 21200.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 167340.0,
+  "tax_rate": 18.0,
+  "tax_amount": 30121.2,
+  "tax_breakdown": [
+   {
+    "rate": 18.0,
+    "taxable": 167340.0,
+    "tax": 30121.2
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 197461.2,
+  "amount_in_words": "Rupees One Lakh Ninety-Seven Thousand Four Hundred Sixty-One and Twenty Paise Only",
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Kanchan Fasteners Private Limited",
+   "account_number": "62099254337043",
+   "ifsc": "SBIN0719665",
+   "swift": "SBININBB",
+   "bank_name": "State Bank of India"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "fills": [
+  {
+   "field": "due_date",
+   "value": "2027-01-18",
+   "source": "terms",
+   "how": "invoice date + '2/10 Net 30'"
+  }
+ ],
+ "corrections": [],
+ "missing": [],
+ "timings": {
+  "intake": 3.2,
+  "read": 465.2,
+  "extract": 55.8,
+  "verify": 44.1,
+  "match": 30.3,
+  "D0": 7.2,
+  "D1": 27.6,
+  "D2": 12.8,
+  "D3": 5.3,
+  "D4": 3.4,
+  "decide": 7.4,
+  "resolve": 147.1,
+  "total": 1131.7,
+  "complete": 1131.7
+ },
+ "cost_usd": 0.0009836,
+ "cached": true,
+ "readers": {
+  "ocr": {
+   "ok": true,
+   "model": "gemini:gemini-3.1-flash-lite",
+   "ms": 2874,
+   "cached": true,
+   "error": null,
+   "tried": [
+    {
+     "model": "gemini:gemini-3.1-flash-lite",
+     "ok": true,
+     "ms": 2874,
+     "cached": true,
+     "error": null
+    }
+   ],
+   "engine": "doctr"
+  },
+  "vision": {
+   "ok": true,
+   "model": "gemini:gemini-3.1-flash-lite",
+   "ms": 3356,
+   "cached": true,
+   "error": null,
+   "tried": [
+    {
+     "model": "gemini:gemini-3.1-flash-lite",
+     "ok": true,
+     "ms": 3356,
+     "cached": true,
+     "error": null
+    }
+   ],
+   "engine": null
+  }
+ },
+ "quality": {
+  "kind": "scan",
+  "rotation": 0,
+  "skew": 0.2,
+  "perspective": false,
+  "blur": 1176.2,
+  "usable": true,
+  "pages": 1,
+  "ocr_engine": "doctr",
+  "ocr_conf": 0.989
+ },
+ "vendor_id": "D06",
+ "po_id": "PO-30060",
+ "po_source": "invoice",
+ "internal_ref": null,
+ "payable": 197461.2,
+ "children": null,
+ "audit": [
+  {
+   "event": "intake",
+   "data": "{\"filename\": \"dev-033-d2-account-reused.pdf\", \"sha256\": \"b897d8e4151c86c8ec80c779894413951affe898d0216fb8a2856ae4eb3d430a\", \"sender\": \"accounts@kanchanfasteners.in\", \"bytes\": 400179}"
+  },
+  {
+   "event": "decision",
+   "data": "{\"decision\": \"HOLD\", \"reason\": \"Payment FROZEN: D2.1 Invoice account xxxxxxxxxx7043 differs from verified master account xxxxxxxxxx3306. Payment frozen.; D2.2 IFSC SBIN0719665 != master SBIN0163392.; D2.7 Account xxxxxxxxxx7043 is registered to vendor Mahanadi Logistics Industries (D01). | Also: D1.6 Invoice bank account belongs to another vendor record: Mahanadi Logistics Industries (D01).\", \"failed\": [\"D1.6\", \"D2.1\", \"D2.2\", \"D2.6\", \"D2.7\"]}"
+  },
+  {
+   "event": "resolved",
+   "data": "{\"decision\": \"HOLD\", \"payments\": [\"PAY-00001\"], \"notifications\": [\"N-00001\", \"N-00002\", \"N-00003\"], \"tasks\": [\"T-00001\"]}"
+  }
+ ],
+ "notifications": [
+  {
+   "kind": "fraud_alert",
+   "to_role": "finance_controller",
+   "to_email": "meowyadav2+controller@gmail.com",
+   "subject": "URGENT: payment frozen, bank details mismatch - Kanchan Fasteners Private Limited KFP/26-27/1333",
+   "status": "logged"
+  },
+  {
+   "kind": "vendor_bank_verification",
+   "to_role": "vendor",
+   "to_email": "meowyadav2+vendor.d06@gmail.com",
+   "subject": "Please confirm your bank details - invoice KFP/26-27/1333",
+   "status": "logged"
+  },
+  {
+   "kind": "po_owner_fraud_notice",
+   "to_role": "po_owner",
+   "to_email": "meowyadav2+po.arjun@gmail.com",
+   "subject": "FYI: payment on PO PO-30060 frozen",
+   "status": "logged"
+  }
+ ],
+ "tasks": [
+  {
+   "type": "callback",
+   "title": "Call Kanchan Fasteners Private Limited on the registered number to verify bank details",
+   "assignee_role": "finance_controller"
+  }
+ ],
+ "wall_s": 1.16
+}

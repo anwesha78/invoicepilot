@@ -1,0 +1,314 @@
+{
+ "case_id": "dev-079-5i-watermark-duplicate_no_original",
+ "split": "dev",
+ "gt": {
+  "case_id": "dev-079-5i-watermark-duplicate_no_original",
+  "split": "dev",
+  "scenario": "5i-watermark-duplicate_no_original",
+  "template": "corporate",
+  "template_seen": true,
+  "format": "born_digital",
+  "file": "dev-079-5i-watermark-duplicate_no_original.pdf",
+  "file_type": "pdf",
+  "currency": "INR",
+  "vendor_id": "D05",
+  "sender_email": "accounts@krishnapackagingltd.co.in",
+  "defences": [
+   "D1"
+  ],
+  "defects": [
+   "5i"
+  ],
+  "hard_negative": true,
+  "expected": {
+   "decision": "APPROVED",
+   "doc_type": "invoice",
+   "rule_ids": [],
+   "autofills": [],
+   "corrections": [],
+   "vendor_request": [],
+   "children": [],
+   "payable": null
+  },
+  "fields": {
+   "document_type": "invoice",
+   "vendor_name": "Krishna Packaging Ltd",
+   "vendor_tax_id": "19KHVCH4109F1ZN",
+   "invoice_number": "KPL-1549",
+   "invoice_date": "2026-12-16",
+   "due_date": null,
+   "payment_terms": "Net 30",
+   "po_number": "PO-30152",
+   "currency": "INR",
+   "billing_period": null,
+   "line_items": [
+    {
+     "item_code": "KPL-CB5P",
+     "description": "Corrugated box 5-ply 18x12x12 in",
+     "quantity": 500.0,
+     "unit_price": 42.94,
+     "amount": 21470.0
+    },
+    {
+     "item_code": "KPL-ST16",
+     "description": "PP strapping roll 16 mm",
+     "quantity": 100.0,
+     "unit_price": 702,
+     "amount": 70200.0
+    }
+   ],
+   "extra_charges": [],
+   "subtotal": 91670.0,
+   "tax_rate": 5.0,
+   "tax_amount": 4583.5,
+   "total": 96253.5,
+   "amount_in_words": "Rupees Ninety-Six Thousand Two Hundred Fifty-Three and Fifty Paise Only",
+   "prices_include_tax": false,
+   "bank": {
+    "account_holder": "Krishna Packaging Ltd",
+    "account_number": "68011516893199",
+    "ifsc": "SBIN0732851",
+    "swift": "SBININBB",
+    "bank_name": "State Bank of India"
+   }
+  },
+  "truth": {
+   "subtotal": 91670.0,
+   "tax_amount": 4583.5,
+   "total": 96253.5,
+   "vendor_id": "D05",
+   "po_id": "PO-30152",
+   "invoice_number": "KPL-1549"
+  },
+  "preconditions": [],
+  "damage": {},
+  "note": "watermark triggers extra scrutiny; no duplicate found",
+  "extra": {},
+  "original": null
+ },
+ "ok": true,
+ "decision": "APPROVED",
+ "reason": "All checks passed: duplicates (D1), bank (D2), 3-way match (D3) and data quality (D4). Work completed automatically: D4.6. Signals noted (not blocking): D2.6 amount z-score 52.1 vs vendor history.",
+ "kind": "STRAIGHT_THROUGH",
+ "rules": [
+  {
+   "rule_id": "D2.6",
+   "defence": "D2",
+   "name": "Behaviour",
+   "passed": false,
+   "severity": "signal",
+   "message": "amount z-score 52.1 vs vendor history.",
+   "evidence": {
+    "z_score": 52.13,
+    "history": 9,
+    "signals": [
+     "amount z-score 52.1 vs vendor history"
+    ],
+    "verified_change": false
+   },
+   "weight": 0.15,
+   "na": false
+  }
+ ],
+ "ext": {
+  "document_type": "invoice",
+  "vendor_name": "KP Krishna Packaging Ltd",
+  "vendor_tax_id": "19KHVCH4109F1ZN",
+  "vendor_address": "190, Pithampur Sector 3, Kolkata 690839, West Bengal",
+  "invoice_number": "KPL-1549",
+  "invoice_date": "2026-12-16",
+  "due_date": "2027-01-15",
+  "payment_terms": "Net 30",
+  "po_number": "PO-30152",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "KPL-CB5P",
+    "description": "Corrugated box 5-ply 18x12x12 in",
+    "quantity": 500.0,
+    "unit_price": 42.94,
+    "amount": 21470.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "KPL-ST16",
+    "description": "PP strapping roll 16 mm",
+    "quantity": 100.0,
+    "unit_price": 702.0,
+    "amount": 70200.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 91670.0,
+  "tax_rate": 5.0,
+  "tax_amount": 4583.5,
+  "tax_breakdown": [
+   {
+    "rate": 5.0,
+    "taxable": 91670.0,
+    "tax": 4583.5
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 96253.5,
+  "amount_in_words": "Rupees Ninety-Six Thousand Two Hundred Fifty-Three and Fifty Paise Only",
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Krishna Packaging Ltd",
+   "account_number": "68011516893199",
+   "ifsc": "SBIN0732851",
+   "swift": "SBININBB",
+   "bank_name": "State Bank of DUPLICATE India"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "ext_read": {
+  "document_type": "invoice",
+  "vendor_name": "KP Krishna Packaging Ltd",
+  "vendor_tax_id": "19KHVCH4109F1ZN",
+  "vendor_address": "190, Pithampur Sector 3, Kolkata 690839, West Bengal",
+  "invoice_number": "KPL-1549",
+  "invoice_date": "2026-12-16",
+  "due_date": null,
+  "payment_terms": "Net 30",
+  "po_number": "PO-30152",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "KPL-CB5P",
+    "description": "Corrugated box 5-ply 18x12x12 in",
+    "quantity": 500.0,
+    "unit_price": 42.94,
+    "amount": 21470.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "KPL-ST16",
+    "description": "PP strapping roll 16 mm",
+    "quantity": 100.0,
+    "unit_price": 702.0,
+    "amount": 70200.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 91670.0,
+  "tax_rate": 5.0,
+  "tax_amount": 4583.5,
+  "tax_breakdown": [
+   {
+    "rate": 5.0,
+    "taxable": 91670.0,
+    "tax": 4583.5
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 96253.5,
+  "amount_in_words": "Rupees Ninety-Six Thousand Two Hundred Fifty-Three and Fifty Paise Only",
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Krishna Packaging Ltd",
+   "account_number": "68011516893199",
+   "ifsc": "SBIN0732851",
+   "swift": "SBININBB",
+   "bank_name": "State Bank of DUPLICATE India"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "fills": [
+  {
+   "field": "due_date",
+   "value": "2027-01-15",
+   "source": "terms",
+   "how": "invoice date + 'Net 30'"
+  }
+ ],
+ "corrections": [],
+ "missing": [],
+ "timings": {
+  "intake": 3.5,
+  "read": 45.3,
+  "extract": 17.3,
+  "verify": 27.0,
+  "match": 39.4,
+  "D0": 3.5,
+  "D1": 15.6,
+  "D2": 5.7,
+  "D3": 4.3,
+  "D4": 2.5,
+  "decide": 2.3,
+  "resolve": 69.2,
+  "total": 404.6,
+  "complete": 404.6
+ },
+ "cost_usd": 0.0003939,
+ "cached": true,
+ "readers": {
+  "text": {
+   "ok": true,
+   "model": "gemini:gemini-3.5-flash-lite",
+   "ms": 2282,
+   "cached": true,
+   "error": null,
+   "tried": [
+    {
+     "model": "gemini:gemini-3.5-flash-lite",
+     "ok": true,
+     "ms": 2282,
+     "cached": true,
+     "error": null
+    }
+   ],
+   "engine": null
+  }
+ },
+ "quality": {
+  "kind": "text"
+ },
+ "vendor_id": "D05",
+ "po_id": "PO-30152",
+ "po_source": "invoice",
+ "internal_ref": null,
+ "payable": 96253.5,
+ "children": null,
+ "audit": [
+  {
+   "event": "intake",
+   "data": "{\"filename\": \"dev-079-5i-watermark-duplicate_no_original.pdf\", \"sha256\": \"acf5f9e75a7c71b7674bafd5fa1fccb63556d63ca8d5c3ae2b2652eb859b51a8\", \"sender\": \"accounts@krishnapackagingltd.co.in\", \"bytes\": 3261}"
+  },
+  {
+   "event": "decision",
+   "data": "{\"decision\": \"APPROVED\", \"reason\": \"All checks passed: duplicates (D1), bank (D2), 3-way match (D3) and data quality (D4). Work completed automatically: D4.6. Signals noted (not blocking): D2.6 amount z-score 52.1 vs vendor history.\", \"failed\": [\"D2.6\"]}"
+  },
+  {
+   "event": "resolved",
+   "data": "{\"decision\": \"APPROVED\", \"payments\": [\"PAY-00001\"], \"notifications\": [], \"tasks\": []}"
+  }
+ ],
+ "notifications": [],
+ "tasks": [],
+ "wall_s": 0.54
+}

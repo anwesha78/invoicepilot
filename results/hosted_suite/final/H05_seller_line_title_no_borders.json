@@ -1,0 +1,69 @@
+{
+ "file": "H05_seller_line_title_no_borders.pdf",
+ "mode": "cloud",
+ "decision": "HOLD",
+ "reason": "Needs human review: D4.6 Vendor not found in vendor master ('Nilgiri Fresh Foods'); cannot verify bank or tax ID.; D4.7 PO 'PO-64188' not found and no unique correction.",
+ "children": null,
+ "docs": [
+  {
+   "run_id": "H-H05_seller_line_title_no",
+   "decision": "HOLD",
+   "reason": "Needs human review: D4.6 Vendor not found in vendor master ('Nilgiri Fresh Foods'); cannot verify bank or tax ID.; D4.7 PO 'PO-64188' not found and no unique correction.",
+   "failed": [
+    "D4.6:hold",
+    "D4.7:hold"
+   ],
+   "d02": {
+    "rule_id": "D0.2",
+    "passed": 1,
+    "severity": "info",
+    "message": "Document is an invoice (titled invoice on the page).",
+    "evidence": {
+     "llm": "invoice",
+     "title": "invoice",
+     "titles": [
+      "invoice"
+     ],
+     "invoice_label": true
+    }
+   },
+   "ext": {
+    "document_type": "invoice",
+    "vendor_name": "Nilgiri Fresh Foods",
+    "vendor_tax_id": "33AAPFN1209M1Z5",
+    "invoice_number": "NFF-2312",
+    "invoice_date": "2026-12-22",
+    "due_date": null,
+    "po_number": "PO-64188",
+    "currency": "INR",
+    "subtotal": 24120.0,
+    "tax_amount": 1206.0,
+    "total": 25326.0
+   },
+   "lines": [
+    [
+     24.0,
+     540.0,
+     12960.0
+    ],
+    [
+     36.0,
+     310.0,
+     11160.0
+    ]
+   ],
+   "bank": {
+    "account_holder": null,
+    "account_number": "1452001100045891",
+    "ifsc": "PUNB0145200",
+    "swift": null,
+    "bank_name": null
+   },
+   "cached": true,
+   "readers": {
+    "text": true
+   }
+  }
+ ],
+ "wall_s": 0.2
+}

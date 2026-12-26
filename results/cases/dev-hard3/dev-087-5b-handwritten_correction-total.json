@@ -1,0 +1,366 @@
+{
+ "case_id": "dev-087-5b-handwritten_correction-total",
+ "split": "dev",
+ "gt": {
+  "case_id": "dev-087-5b-handwritten_correction-total",
+  "split": "dev",
+  "scenario": "5b-handwritten_correction-total",
+  "template": "corporate",
+  "template_seen": true,
+  "format": "scan300",
+  "file": "dev-087-5b-handwritten_correction-total.pdf",
+  "file_type": "pdf",
+  "currency": "INR",
+  "vendor_id": "DN01",
+  "sender_email": "accounts@shivalikmachinepartsen.co.in",
+  "defences": [
+   "D4"
+  ],
+  "defects": [
+   "5b"
+  ],
+  "hard_negative": false,
+  "expected": {
+   "decision": "HOLD",
+   "doc_type": "invoice",
+   "rule_ids": [
+    "D4.3"
+   ],
+   "autofills": [],
+   "corrections": [],
+   "vendor_request": [],
+   "children": [],
+   "payable": null
+  },
+  "fields": {
+   "document_type": "invoice",
+   "vendor_name": "Shivalik Machine Parts Enterprises",
+   "vendor_tax_id": "29SDQCB7992W1Z9",
+   "invoice_number": "SMP-1520",
+   "invoice_date": "2026-12-15",
+   "due_date": null,
+   "payment_terms": "Net 45",
+   "po_number": "PO-38003",
+   "currency": "INR",
+   "billing_period": null,
+   "line_items": [
+    {
+     "item_code": "SMP-SB2210",
+     "description": "Spindle bearing assembly SB-2210",
+     "quantity": 6.0,
+     "unit_price": 170497,
+     "amount": 1022982.0
+    },
+    {
+     "item_code": "SMP-GR118",
+     "description": "Helical gear module 2.5, 118 T",
+     "quantity": 2.0,
+     "unit_price": 59796,
+     "amount": 119592.0
+    }
+   ],
+   "extra_charges": [],
+   "subtotal": 1142574.0,
+   "tax_rate": 18.0,
+   "tax_amount": 205663.32,
+   "total": 1348237.32,
+   "amount_in_words": "Rupees Thirteen Lakh Forty-Eight Thousand Two Hundred Thirty-Seven and Thirty-Two Paise Only",
+   "prices_include_tax": false,
+   "bank": {
+    "account_holder": "Shivalik Machine Parts Enterprises",
+    "account_number": "18646605042036",
+    "ifsc": "PUNB0559799",
+    "swift": "PUNBINBB",
+    "bank_name": "Punjab National Bank"
+   }
+  },
+  "truth": {
+   "subtotal": 1142574.0,
+   "tax_amount": 205663.32,
+   "total": 1348237.32,
+   "vendor_id": "DN01",
+   "po_id": "PO-38003",
+   "invoice_number": "SMP-1520"
+  },
+  "preconditions": [],
+  "damage": {
+   "kind": "handwritten_correction",
+   "field": "total"
+  },
+  "note": "",
+  "extra": {},
+  "original": null
+ },
+ "ok": true,
+ "decision": "HOLD",
+ "reason": "Needs human review: D4.8 1 amount(s) on the page not accounted for by the reading: 1,253,860.71. It may be a handwritten correction or a charge the reader missed; a person checks.",
+ "kind": "HUMAN_REVIEW",
+ "rules": [
+  {
+   "rule_id": "D4.8",
+   "defence": "D4",
+   "name": "Amounts on the page",
+   "passed": false,
+   "severity": "hold",
+   "message": "1 amount(s) on the page not accounted for by the reading: 1,253,860.71. It may be a handwritten correction or a charge the reader missed; a person checks.",
+   "evidence": {
+    "amounts": [
+     {
+      "text": "1,253,860.71",
+      "page": 1,
+      "bbox": [
+       0.6886892674488568,
+       0.3427734375,
+       0.816777602286402,
+       0.3642578125
+      ]
+     }
+    ]
+   },
+   "weight": 0.0,
+   "na": false
+  }
+ ],
+ "ext": {
+  "document_type": "invoice",
+  "vendor_name": "Shivalik Machine Parts Enterprises",
+  "vendor_tax_id": "29SDQCB7992W1Z9",
+  "vendor_address": "173, Mancheswar Industrial Estate, Mysuru 434631, Karnataka",
+  "invoice_number": "SMP-1520",
+  "invoice_date": "2026-12-15",
+  "due_date": "2027-01-29",
+  "payment_terms": "Net 45",
+  "po_number": "PO-38003",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "SMP-SB2210",
+    "description": "Spindle bearing assembly SB-2210",
+    "quantity": 6.0,
+    "unit_price": 170497.0,
+    "amount": 1022982.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "SMP-GR118",
+    "description": "Helical gear module 2.5,118 T",
+    "quantity": 2.0,
+    "unit_price": 59796.0,
+    "amount": 119592.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 1142574.0,
+  "tax_rate": null,
+  "tax_amount": 205663.32,
+  "tax_breakdown": [
+   {
+    "rate": 9.0,
+    "taxable": null,
+    "tax": 102831.66
+   },
+   {
+    "rate": 9.0,
+    "taxable": null,
+    "tax": 102831.66
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 1348237.32,
+  "amount_in_words": "Rupees Thirteen Lakh Forty-Eight Thousand Two Hundred Thirty-Seven and Thirty-Two Paise Only",
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Shivalik Machine Parts Enterprises",
+   "account_number": "18646605042036",
+   "ifsc": "PUNB0559799",
+   "swift": "PUNBINBB",
+   "bank_name": "Punjab National Bank"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 0.95,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "ext_read": {
+  "document_type": "invoice",
+  "vendor_name": "Shivalik Machine Parts Enterprises",
+  "vendor_tax_id": "29SDQCB7992W1Z9",
+  "vendor_address": "173, Mancheswar Industrial Estate, Mysuru 434631, Karnataka",
+  "invoice_number": "SMP-1520",
+  "invoice_date": "2026-12-15",
+  "due_date": null,
+  "payment_terms": "Net 45",
+  "po_number": "PO-38003",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "SMP-SB2210",
+    "description": "Spindle bearing assembly SB-2210",
+    "quantity": 6.0,
+    "unit_price": 170497.0,
+    "amount": 1022982.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "SMP-GR118",
+    "description": "Helical gear module 2.5,118 T",
+    "quantity": 2.0,
+    "unit_price": 59796.0,
+    "amount": 119592.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 1142574.0,
+  "tax_rate": null,
+  "tax_amount": 205663.32,
+  "tax_breakdown": [
+   {
+    "rate": 9.0,
+    "taxable": null,
+    "tax": 102831.66
+   },
+   {
+    "rate": 9.0,
+    "taxable": null,
+    "tax": 102831.66
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 1348237.32,
+  "amount_in_words": "Rupees Thirteen Lakh Forty-Eight Thousand Two Hundred Thirty-Seven and Thirty-Two Paise Only",
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Shivalik Machine Parts Enterprises",
+   "account_number": "18646605042036",
+   "ifsc": "PUNB0559799",
+   "swift": "PUNBINBB",
+   "bank_name": "Punjab National Bank"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 0.95,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "fills": [
+  {
+   "field": "due_date",
+   "value": "2027-01-29",
+   "source": "terms",
+   "how": "invoice date + 'Net 45'"
+  }
+ ],
+ "corrections": [],
+ "missing": [],
+ "timings": {
+  "intake": 3.3,
+  "read": 152.5,
+  "extract": 8.0,
+  "verify": 28.8,
+  "match": 21.1,
+  "D0": 3.7,
+  "D1": 16.7,
+  "D2": 6.1,
+  "D3": 2.9,
+  "D4": 3.2,
+  "decide": 1.9,
+  "resolve": 22.8,
+  "total": 685.4,
+  "complete": 685.4
+ },
+ "cost_usd": 0.0008663000000000001,
+ "cached": true,
+ "readers": {
+  "ocr": {
+   "ok": true,
+   "model": "gemini:gemini-3.1-flash-lite",
+   "ms": 2035,
+   "cached": true,
+   "error": null,
+   "tried": [
+    {
+     "model": "gemini:gemini-3.1-flash-lite",
+     "ok": true,
+     "ms": 2035,
+     "cached": true,
+     "error": null
+    }
+   ],
+   "engine": "doctr"
+  },
+  "vision": {
+   "ok": true,
+   "model": "gemini:gemini-3.5-flash-lite",
+   "ms": 4162,
+   "cached": true,
+   "error": null,
+   "tried": [
+    {
+     "model": "gemini:gemini-3.5-flash-lite",
+     "ok": true,
+     "ms": 4162,
+     "cached": true,
+     "error": null
+    }
+   ],
+   "engine": null
+  }
+ },
+ "quality": {
+  "kind": "scan",
+  "rotation": 0,
+  "skew": 0.2,
+  "perspective": false,
+  "blur": 1241.7,
+  "usable": true,
+  "pages": 1,
+  "ocr_engine": "doctr",
+  "ocr_conf": 0.979
+ },
+ "vendor_id": "DN01",
+ "po_id": "PO-38003",
+ "po_source": "invoice",
+ "internal_ref": null,
+ "payable": 1348237.32,
+ "children": null,
+ "audit": [
+  {
+   "event": "intake",
+   "data": "{\"filename\": \"dev-087-5b-handwritten_correction-total.pdf\", \"sha256\": \"8a5da3988a06c4e27c1cde473d70b205165ff9a9224b8a472e26a4596c20e934\", \"sender\": \"accounts@shivalikmachinepartsen.co.in\", \"bytes\": 574084}"
+  },
+  {
+   "event": "decision",
+   "data": "{\"decision\": \"HOLD\", \"reason\": \"Needs human review: D4.8 1 amount(s) on the page not accounted for by the reading: 1,253,860.71. It may be a handwritten correction or a charge the reader missed; a person checks.\", \"failed\": [\"D4.8\"]}"
+  },
+  {
+   "event": "resolved",
+   "data": "{\"decision\": \"HOLD\", \"payments\": [], \"notifications\": [], \"tasks\": [\"T-00001\"]}"
+  }
+ ],
+ "notifications": [],
+ "tasks": [
+  {
+   "type": "scan_review",
+   "title": "Review SMP-1520: Needs human review: D4.8 1 amount(s) on the page not accounted for by the reading: 12,53,860.71. It may be a handwritten correction or a charge the reader misse",
+   "assignee_role": "ap"
+  }
+ ],
+ "wall_s": 0.7
+}

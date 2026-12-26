@@ -1,0 +1,399 @@
+{
+ "case_id": "dev-073-5e-invalid-iban",
+ "split": "dev",
+ "gt": {
+  "case_id": "dev-073-5e-invalid-iban",
+  "split": "dev",
+  "scenario": "5e-invalid-iban",
+  "template": "minimal",
+  "template_seen": true,
+  "format": "born_digital",
+  "file": "dev-073-5e-invalid-iban.pdf",
+  "file_type": "pdf",
+  "currency": "EUR",
+  "vendor_id": "DX2",
+  "sender_email": "accounts@bellecourelectronicssa.fr",
+  "defences": [
+   "D2"
+  ],
+  "defects": [
+   "5e"
+  ],
+  "hard_negative": false,
+  "expected": {
+   "decision": "HOLD",
+   "doc_type": "invoice",
+   "rule_ids": [
+    "D0.5"
+   ],
+   "autofills": [],
+   "corrections": [],
+   "vendor_request": [
+    "bank.account_number"
+   ],
+   "children": [],
+   "payable": null
+  },
+  "fields": {
+   "document_type": "invoice",
+   "vendor_name": "Bellecour Electronics SAS",
+   "vendor_tax_id": "FR34334230670",
+   "invoice_number": "INV-01671",
+   "invoice_date": "2026-12-20",
+   "due_date": null,
+   "payment_terms": "Net 30",
+   "po_number": "PO-30139",
+   "currency": "EUR",
+   "billing_period": null,
+   "line_items": [
+    {
+     "item_code": "BE-HAR12",
+     "description": "Wiring harness 12-pin 1.5 m",
+     "quantity": 10.0,
+     "unit_price": 38.37,
+     "amount": 383.7
+    },
+    {
+     "item_code": "BE-PCB7A",
+     "description": "Controller PCB assembly rev 7A",
+     "quantity": 12.0,
+     "unit_price": 277.49,
+     "amount": 3329.88
+    },
+    {
+     "item_code": "BE-PSU24",
+     "description": "DIN-rail power supply 24 V 5 A",
+     "quantity": 2.0,
+     "unit_price": 69.02,
+     "amount": 138.04
+    }
+   ],
+   "extra_charges": [],
+   "subtotal": 3851.62,
+   "tax_rate": 0.0,
+   "tax_amount": 0.0,
+   "total": 3851.62,
+   "amount_in_words": null,
+   "prices_include_tax": false,
+   "bank": {
+    "account_holder": "Bellecour Electronics SAS",
+    "account_number": "FR4786066892838383899235252",
+    "ifsc": null,
+    "swift": "BNPAFRPPXXX",
+    "bank_name": "BNP Paribas"
+   }
+  },
+  "truth": {
+   "subtotal": 3851.62,
+   "tax_amount": 0.0,
+   "total": 3851.62,
+   "vendor_id": "DX2",
+   "po_id": "PO-30139",
+   "invoice_number": "INV-01671"
+  },
+  "preconditions": [],
+  "damage": {},
+  "note": "",
+  "extra": {},
+  "original": null
+ },
+ "ok": true,
+ "decision": "HOLD",
+ "reason": "Payment FROZEN: D2.1 Invoice account xxxxxxxxxxxxxxxxxxxxxxx5252 differs from verified master account xxxxxxxxxxxxxxxxxxxxxxx5259. Payment frozen. | Also: D0.5 IBAN FR4786066892838383899235252 fails mod-97 check. Never paid; vendor asked to confirm.",
+ "kind": "FREEZE",
+ "rules": [
+  {
+   "rule_id": "D0.5",
+   "defence": "D0",
+   "name": "ID check digits",
+   "passed": false,
+   "severity": "hold",
+   "message": "IBAN FR4786066892838383899235252 fails mod-97 check. Never paid; vendor asked to confirm.",
+   "evidence": {
+    "issues": [
+     "IBAN FR4786066892838383899235252 fails mod-97 check"
+    ]
+   },
+   "weight": 0.0,
+   "na": false
+  },
+  {
+   "rule_id": "D2.1",
+   "defence": "D2",
+   "name": "Account vs master",
+   "passed": false,
+   "severity": "freeze",
+   "message": "Invoice account xxxxxxxxxxxxxxxxxxxxxxx5252 differs from verified master account xxxxxxxxxxxxxxxxxxxxxxx5259. Payment frozen.",
+   "evidence": {
+    "invoice": "xxxxxxxxxxxxxxxxxxxxxxx5252",
+    "master": "xxxxxxxxxxxxxxxxxxxxxxx5259",
+    "invoice_full": "FR4786066892838383899235252"
+   },
+   "weight": 0.0,
+   "na": false
+  },
+  {
+   "rule_id": "D2.6",
+   "defence": "D2",
+   "name": "Behaviour",
+   "passed": false,
+   "severity": "signal",
+   "message": "first payment to this account.",
+   "evidence": {
+    "z_score": 0.01,
+    "history": 11,
+    "signals": [
+     "first payment to this account"
+    ],
+    "verified_change": false
+   },
+   "weight": 0.3,
+   "na": false
+  }
+ ],
+ "ext": {
+  "document_type": "invoice",
+  "vendor_name": "BELLECOUR ELECTRONICS SAS",
+  "vendor_tax_id": "FR34334230670",
+  "vendor_address": "26 Rue de la Gare, Lille",
+  "invoice_number": "INV-01671",
+  "invoice_date": "2026-12-20",
+  "due_date": "2027-01-19",
+  "payment_terms": "Net 30",
+  "po_number": "PO-30139",
+  "currency": "EUR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "BE-HAR12",
+    "description": "Wiring harness 12-pin 1.5 m",
+    "quantity": 10.0,
+    "unit_price": 38.37,
+    "amount": 383.7,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "BE-PCB7A",
+    "description": "Controller PCB assembly rev 7A",
+    "quantity": 12.0,
+    "unit_price": 277.49,
+    "amount": 3329.88,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "BE-PSU24",
+    "description": "DIN-rail power supply 24 V 5 A",
+    "quantity": 2.0,
+    "unit_price": 69.02,
+    "amount": 138.04,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 3851.62,
+  "tax_rate": 0.0,
+  "tax_amount": 0.0,
+  "tax_breakdown": [
+   {
+    "rate": 0.0,
+    "taxable": 3851.62,
+    "tax": 0.0
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 3851.62,
+  "amount_in_words": null,
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Bellecour Electronics SAS",
+   "account_number": "FR4786066892838383899235252",
+   "ifsc": null,
+   "swift": "BNPAFRPPXXX",
+   "bank_name": "BNP Paribas"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "ext_read": {
+  "document_type": "invoice",
+  "vendor_name": "BELLECOUR ELECTRONICS SAS",
+  "vendor_tax_id": "FR34334230670",
+  "vendor_address": "26 Rue de la Gare, Lille",
+  "invoice_number": "INV-01671",
+  "invoice_date": "2026-12-20",
+  "due_date": null,
+  "payment_terms": "Net 30",
+  "po_number": "PO-30139",
+  "currency": "EUR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "BE-HAR12",
+    "description": "Wiring harness 12-pin 1.5 m",
+    "quantity": 10.0,
+    "unit_price": 38.37,
+    "amount": 383.7,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "BE-PCB7A",
+    "description": "Controller PCB assembly rev 7A",
+    "quantity": 12.0,
+    "unit_price": 277.49,
+    "amount": 3329.88,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "BE-PSU24",
+    "description": "DIN-rail power supply 24 V 5 A",
+    "quantity": 2.0,
+    "unit_price": 69.02,
+    "amount": 138.04,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 3851.62,
+  "tax_rate": 0.0,
+  "tax_amount": 0.0,
+  "tax_breakdown": [
+   {
+    "rate": 0.0,
+    "taxable": 3851.62,
+    "tax": 0.0
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 3851.62,
+  "amount_in_words": null,
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Bellecour Electronics SAS",
+   "account_number": "FR4786066892838383899235252",
+   "ifsc": null,
+   "swift": "BNPAFRPPXXX",
+   "bank_name": "BNP Paribas"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "fills": [
+  {
+   "field": "due_date",
+   "value": "2027-01-19",
+   "source": "terms",
+   "how": "invoice date + 'Net 30'"
+  }
+ ],
+ "corrections": [],
+ "missing": [],
+ "timings": {
+  "intake": 3.2,
+  "read": 49.1,
+  "extract": 2.7,
+  "verify": 23.3,
+  "match": 55.2,
+  "D0": 25.2,
+  "D1": 14.0,
+  "D2": 8.7,
+  "D3": 2.5,
+  "D4": 4.0,
+  "decide": 3.3,
+  "resolve": 76.9,
+  "total": 561.4,
+  "complete": 561.4
+ },
+ "cost_usd": 0.000401,
+ "cached": true,
+ "readers": {
+  "text": {
+   "ok": true,
+   "model": "gemini:gemini-3.1-flash-lite",
+   "ms": 1988,
+   "cached": true,
+   "error": null,
+   "tried": [
+    {
+     "model": "gemini:gemini-3.1-flash-lite",
+     "ok": true,
+     "ms": 1988,
+     "cached": true,
+     "error": null
+    }
+   ],
+   "engine": null
+  }
+ },
+ "quality": {
+  "kind": "text"
+ },
+ "vendor_id": "DX2",
+ "po_id": "PO-30139",
+ "po_source": "invoice",
+ "internal_ref": null,
+ "payable": 3851.62,
+ "children": null,
+ "audit": [
+  {
+   "event": "intake",
+   "data": "{\"filename\": \"dev-073-5e-invalid-iban.pdf\", \"sha256\": \"b369210f8ab38b15f8e8bf904bf4746e46ffe9cdd946071fdabae34ca01603fb\", \"sender\": \"accounts@bellecourelectronicssa.fr\", \"bytes\": 2922}"
+  },
+  {
+   "event": "decision",
+   "data": "{\"decision\": \"HOLD\", \"reason\": \"Payment FROZEN: D2.1 Invoice account xxxxxxxxxxxxxxxxxxxxxxx5252 differs from verified master account xxxxxxxxxxxxxxxxxxxxxxx5259. Payment frozen. | Also: D0.5 IBAN FR4786066892838383899235252 fails mod-97 check. Never paid; vendor asked to confirm.\", \"failed\": [\"D0.5\", \"D2.1\", \"D2.6\"]}"
+  },
+  {
+   "event": "resolved",
+   "data": "{\"decision\": \"HOLD\", \"payments\": [\"PAY-00001\"], \"notifications\": [\"N-00001\", \"N-00002\", \"N-00003\"], \"tasks\": [\"T-00001\"]}"
+  }
+ ],
+ "notifications": [
+  {
+   "kind": "fraud_alert",
+   "to_role": "finance_controller",
+   "to_email": "meowyadav2+controller@gmail.com",
+   "subject": "URGENT: payment frozen, bank details mismatch - Bellecour Electronics SAS INV-01671",
+   "status": "logged"
+  },
+  {
+   "kind": "vendor_bank_verification",
+   "to_role": "vendor",
+   "to_email": "meowyadav2+vendor.dx2@gmail.com",
+   "subject": "Please confirm your bank details - invoice INV-01671",
+   "status": "logged"
+  },
+  {
+   "kind": "po_owner_fraud_notice",
+   "to_role": "po_owner",
+   "to_email": "meowyadav2+po.neha@gmail.com",
+   "subject": "FYI: payment on PO PO-30139 frozen",
+   "status": "logged"
+  }
+ ],
+ "tasks": [
+  {
+   "type": "callback",
+   "title": "Call Bellecour Electronics SAS on the registered number to verify bank details",
+   "assignee_role": "finance_controller"
+  }
+ ],
+ "wall_s": 0.66
+}

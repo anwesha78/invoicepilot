@@ -1,0 +1,74 @@
+{
+ "file": "T01_Invoice_No_PO.pdf",
+ "mode": "ocr",
+ "decision": "HOLD",
+ "reason": "Needs human review: D4.6 Vendor not found in vendor master ('Kaveri Tech Traders'); cannot verify bank or tax ID.; D4.7 No PO printed and no unique match.",
+ "children": null,
+ "docs": [
+  {
+   "run_id": "H-T01_Invoice_No_PO",
+   "decision": "HOLD",
+   "reason": "Needs human review: D4.6 Vendor not found in vendor master ('Kaveri Tech Traders'); cannot verify bank or tax ID.; D4.7 No PO printed and no unique match.",
+   "failed": [
+    "D4.6:hold",
+    "D4.7:hold"
+   ],
+   "d02": {
+    "rule_id": "D0.2",
+    "passed": 1,
+    "severity": "info",
+    "message": "Document is an invoice (titled invoice on the page).",
+    "evidence": {
+     "llm": "invoice",
+     "title": "invoice",
+     "titles": [
+      "invoice"
+     ],
+     "invoice_label": true
+    }
+   },
+   "ext": {
+    "document_type": "invoice",
+    "vendor_name": "Kaveri Tech Traders",
+    "vendor_tax_id": "29ABKFK3391Q1ZD",
+    "invoice_number": "KTT/1187",
+    "invoice_date": "2026-12-19",
+    "due_date": "2027-01-18",
+    "po_number": null,
+    "currency": "INR",
+    "subtotal": 58020.0,
+    "tax_amount": 10443.6,
+    "total": 68463.6
+   },
+   "lines": [
+    [
+     12.0,
+     1890.0,
+     22680.0
+    ],
+    [
+     3.0,
+     7450.0,
+     22350.0
+    ],
+    [
+     10.0,
+     1299.0,
+     12990.0
+    ]
+   ],
+   "bank": {
+    "account_holder": null,
+    "account_number": "39201844617",
+    "ifsc": "SBIN0004012",
+    "swift": null,
+    "bank_name": "State Bank of India"
+   },
+   "cached": true,
+   "readers": {
+    "text": true
+   }
+  }
+ ],
+ "wall_s": 0.1
+}

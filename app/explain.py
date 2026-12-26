@@ -84,9 +84,16 @@ def rule_text(r: dict, cur: str, dup_of: str | None = None) -> str:
     rid, ev, msg = r.get("rule_id", ""), r.get("evidence") or {}, r.get("message") or ""
     M = lambda v: money(v, cur)  # noqa: E731
     try:
+        if rid == "D0.2" and r.get("severity") == "hold" and ev.get("conflict") == "proforma":
+            return "The page is titled proforma invoice, which is a quote or advance request rather than a payable invoice, so a person checks it."
+        if rid == "D0.2" and r.get("severity") == "hold" and ev.get("conflict") == "debit_note":
+            return "The page is a debit note, an adjustment to an earlier invoice, so a person checks it against that invoice."
         if rid == "D0.2" and r.get("severity") == "hold" and ev.get("conflict"):
-            return _sentence(f"The page is titled as an invoice with its own invoice number, total and bank details, but it was also classed as a "
-                             f"{str(ev['conflict']).replace('_', ' ')}, so a person checks what it is before anything is paid")
+            return _sentence(f"It isn't clear what this document is: the reader classed it as a {str(ev.get('llm')).replace('_', ' ')}, but the page "
+                             + ("is titled as an invoice" if "invoice" in (ev.get("titles") or []) else "carries an invoice number"
+                                if ev.get("invoice_label") else f"is titled {str(ev['conflict']).replace('_', ' ')}" if ev.get("titles")
+                                else "has no title that confirms it")
+                             + ", so a person checks it before anything is paid (it is never rejected on a conflict)")
         if rid == "D0.2" and r.get("severity") == "hold":
             return "The page couldn't be read reliably, so whether it is an invoice at all needs a person to check."
         if rid == "D0.2":

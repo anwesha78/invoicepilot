@@ -1,0 +1,70 @@
+{
+ "file": "H06_eur_vat.pdf",
+ "mode": "cloud",
+ "decision": "HOLD",
+ "reason": "Needs human review: D4.3 1 value(s) not found on the page: bank.account_number.; D4.6 Vendor not found in vendor master ('Lindqvist Optics AB'); cannot verify bank or tax ID.; D4.7 PO 'PO-58820' not found and no unique correction.",
+ "children": null,
+ "docs": [
+  {
+   "run_id": "H-H06_eur_vat",
+   "decision": "HOLD",
+   "reason": "Needs human review: D4.3 1 value(s) not found on the page: bank.account_number.; D4.6 Vendor not found in vendor master ('Lindqvist Optics AB'); cannot verify bank or tax ID.; D4.7 PO 'PO-58820' not found and no unique correction.",
+   "failed": [
+    "D4.3:hold",
+    "D4.6:hold",
+    "D4.7:hold"
+   ],
+   "d02": {
+    "rule_id": "D0.2",
+    "passed": 1,
+    "severity": "info",
+    "message": "Document is an invoice (titled invoice on the page).",
+    "evidence": {
+     "llm": "invoice",
+     "title": "invoice",
+     "titles": [
+      "invoice"
+     ],
+     "invoice_label": true
+    }
+   },
+   "ext": {
+    "document_type": "invoice",
+    "vendor_name": "Lindqvist Optics AB",
+    "vendor_tax_id": "SE556677889901",
+    "invoice_number": "LO-2026-1184",
+    "invoice_date": "2026-12-17",
+    "due_date": "2027-01-16",
+    "po_number": "PO-58820",
+    "currency": "EUR",
+    "subtotal": 2934.0,
+    "tax_amount": 733.5,
+    "total": 3667.5
+   },
+   "lines": [
+    [
+     6.0,
+     412.0,
+     2472.0
+    ],
+    [
+     12.0,
+     38.5,
+     462.0
+    ]
+   ],
+   "bank": {
+    "account_holder": null,
+    "account_number": "SE45 5000 0000 0583 9825 7466",
+    "ifsc": null,
+    "swift": "ESSESESS",
+    "bank_name": null
+   },
+   "cached": false,
+   "readers": {
+    "text": true
+   }
+  }
+ ],
+ "wall_s": 11.5
+}

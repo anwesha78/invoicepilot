@@ -1,0 +1,407 @@
+{
+ "case_id": "demo-004-d1-renumber-new",
+ "split": "demo",
+ "gt": {
+  "case_id": "demo-004-d1-renumber-new",
+  "split": "demo",
+  "scenario": "d1-renumber-new",
+  "template": "eu_vat",
+  "template_seen": true,
+  "format": "born_digital",
+  "file": "demo-004-d1-renumber-new.pdf",
+  "file_type": "pdf",
+  "currency": "INR",
+  "vendor_id": "M04",
+  "sender_email": "accounts@malabaritservicesenter.co.in",
+  "defences": [
+   "D1"
+  ],
+  "defects": [],
+  "hard_negative": false,
+  "expected": {
+   "decision": "REJECTED",
+   "doc_type": "invoice",
+   "rule_ids": [
+    "D1.4"
+   ],
+   "autofills": [],
+   "corrections": [],
+   "vendor_request": [],
+   "children": [],
+   "payable": null
+  },
+  "fields": {
+   "document_type": "invoice",
+   "vendor_name": "Malabar IT Services Enterprises",
+   "vendor_tax_id": "33MPLCX7033V1Z6",
+   "invoice_number": "INV-01613",
+   "invoice_date": "2026-12-20",
+   "due_date": null,
+   "payment_terms": "2/10 Net 30",
+   "po_number": "PO-90007",
+   "currency": "INR",
+   "billing_period": null,
+   "line_items": [
+    {
+     "item_code": "MIS-AMCM",
+     "description": "IT support AMC - monthly fee (50 seats)",
+     "quantity": 4.0,
+     "unit_price": 59779,
+     "amount": 239116.0
+    },
+    {
+     "item_code": "MIS-BKUP",
+     "description": "Managed backup per TB-month",
+     "quantity": 12.0,
+     "unit_price": 2552,
+     "amount": 30624.0
+    }
+   ],
+   "extra_charges": [],
+   "subtotal": 269740.0,
+   "tax_rate": 18.0,
+   "tax_amount": 48553.2,
+   "total": 318293.2,
+   "amount_in_words": null,
+   "prices_include_tax": false,
+   "bank": {
+    "account_holder": "Malabar IT Services Enterprises",
+    "account_number": "32174871016868",
+    "ifsc": "YESB0603973",
+    "swift": "YESBINBB",
+    "bank_name": "Yes Bank"
+   }
+  },
+  "truth": {
+   "subtotal": 269740.0,
+   "tax_amount": 48553.2,
+   "total": 318293.2,
+   "vendor_id": "M04",
+   "po_id": "PO-90007",
+   "invoice_number": "INV-01613"
+  },
+  "preconditions": [],
+  "damage": {},
+  "note": "",
+  "extra": {},
+  "original": {
+   "invoice_no": "MIS-1612",
+   "payment_ref": "UTR202682171125",
+   "paid_date": "2026-12-12",
+   "amount": 318293.2,
+   "vendor_id": "M04"
+  }
+ },
+ "ok": true,
+ "decision": "REJECTED",
+ "reason": "Duplicate of MIS-1612 paid on 2026-12-12 (ref UTR202682171125); duplicate score 0.95. D1.4 Same vendor, PO, line items and total as MIS-1612 (renumbered duplicate).",
+ "kind": "DUPLICATE",
+ "rules": [
+  {
+   "rule_id": "D1.4",
+   "defence": "D1",
+   "name": "Content fingerprint",
+   "passed": false,
+   "severity": "reject",
+   "message": "Same vendor, PO, line items and total as MIS-1612 (renumbered duplicate).",
+   "evidence": {
+    "fingerprint": "8975ea8ff82f",
+    "original": "MIS-1612"
+   },
+   "weight": 0.95,
+   "na": false
+  },
+  {
+   "rule_id": "D2.6",
+   "defence": "D2",
+   "name": "Behaviour",
+   "passed": false,
+   "severity": "signal",
+   "message": "amount z-score 3.7 vs vendor history.",
+   "evidence": {
+    "z_score": 3.73,
+    "history": 21,
+    "signals": [
+     "amount z-score 3.7 vs vendor history"
+    ],
+    "verified_change": false
+   },
+   "weight": 0.15,
+   "na": false
+  },
+  {
+   "rule_id": "D3.2",
+   "defence": "D3",
+   "name": "Qty billed <= received",
+   "passed": false,
+   "severity": "hold",
+   "message": "Line 1 (MIS-AMCM): billed 4 but only 0 received and not yet billed (GRN 4, billed before 4).",
+   "evidence": {
+    "issues": [
+     {
+      "line": 1,
+      "item": "MIS-AMCM",
+      "billed": 4.0,
+      "received_unbilled": 0.0,
+      "received": 4.0,
+      "billed_before": 4.0
+     },
+     {
+      "line": 2,
+      "item": "MIS-BKUP",
+      "billed": 12.0,
+      "received_unbilled": 0.0,
+      "received": 12.0,
+      "billed_before": 12.0
+     }
+    ]
+   },
+   "weight": 0.0,
+   "na": false
+  },
+  {
+   "rule_id": "D3.4",
+   "defence": "D3",
+   "name": "Cumulative <= PO",
+   "passed": false,
+   "severity": "hold",
+   "message": "Line 1 (MIS-AMCM): 4 already billed of PO qty 4; billing 4 more exceeds the PO.",
+   "evidence": {
+    "issues": [
+     {
+      "line": 1,
+      "item": "MIS-AMCM",
+      "billed": 4.0,
+      "po_qty": 4.0,
+      "billed_before": 4.0
+     },
+     {
+      "line": 2,
+      "item": "MIS-BKUP",
+      "billed": 12.0,
+      "po_qty": 12.0,
+      "billed_before": 12.0
+     }
+    ]
+   },
+   "weight": 0.0,
+   "na": false
+  }
+ ],
+ "ext": {
+  "document_type": "invoice",
+  "vendor_name": "Malabar IT Services Enterprises",
+  "vendor_tax_id": "33MPLCX7033V1Z6",
+  "vendor_address": "169, Kalamassery Development Plot, Hosur 146530, Tamil Nadu",
+  "invoice_number": "INV-01613",
+  "invoice_date": "2026-12-20",
+  "due_date": "2027-01-19",
+  "payment_terms": "2/10 Net 30",
+  "po_number": "PO-90007",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "MIS-AMCM",
+    "description": "IT support AMC - monthly fee (50 seats)",
+    "quantity": 4.0,
+    "unit_price": 59779.0,
+    "amount": 239116.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "MIS-BKUP",
+    "description": "Managed backup per TB-month",
+    "quantity": 12.0,
+    "unit_price": 2552.0,
+    "amount": 30624.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 269740.0,
+  "tax_rate": null,
+  "tax_amount": 48553.2,
+  "tax_breakdown": [
+   {
+    "rate": 18.0,
+    "taxable": 269740.0,
+    "tax": 48553.2
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 318293.2,
+  "amount_in_words": null,
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Malabar IT Services Enterprises",
+   "account_number": "32174871016868",
+   "ifsc": "YESB0603973",
+   "swift": "YESBINBB",
+   "bank_name": "Yes Bank"
+  },
+  "confidence": {
+   "vendor_name": 0.99,
+   "invoice_number": 0.99,
+   "invoice_date": 0.99,
+   "po_number": 0.99,
+   "line_items": 0.98,
+   "total": 0.99,
+   "bank": 0.99
+  }
+ },
+ "ext_read": {
+  "document_type": "invoice",
+  "vendor_name": "Malabar IT Services Enterprises",
+  "vendor_tax_id": "33MPLCX7033V1Z6",
+  "vendor_address": "169, Kalamassery Development Plot, Hosur 146530, Tamil Nadu",
+  "invoice_number": "INV-01613",
+  "invoice_date": "2026-12-20",
+  "due_date": null,
+  "payment_terms": "2/10 Net 30",
+  "po_number": "PO-90007",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "MIS-AMCM",
+    "description": "IT support AMC - monthly fee (50 seats)",
+    "quantity": 4.0,
+    "unit_price": 59779.0,
+    "amount": 239116.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "MIS-BKUP",
+    "description": "Managed backup per TB-month",
+    "quantity": 12.0,
+    "unit_price": 2552.0,
+    "amount": 30624.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 269740.0,
+  "tax_rate": null,
+  "tax_amount": 48553.2,
+  "tax_breakdown": [
+   {
+    "rate": 18.0,
+    "taxable": 269740.0,
+    "tax": 48553.2
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 318293.2,
+  "amount_in_words": null,
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Malabar IT Services Enterprises",
+   "account_number": "32174871016868",
+   "ifsc": "YESB0603973",
+   "swift": "YESBINBB",
+   "bank_name": "Yes Bank"
+  },
+  "confidence": {
+   "vendor_name": 0.99,
+   "invoice_number": 0.99,
+   "invoice_date": 0.99,
+   "po_number": 0.99,
+   "line_items": 0.98,
+   "total": 0.99,
+   "bank": 0.99
+  }
+ },
+ "fills": [
+  {
+   "field": "due_date",
+   "value": "2027-01-19",
+   "source": "terms",
+   "how": "invoice date + '2/10 Net 30'"
+  }
+ ],
+ "corrections": [],
+ "missing": [],
+ "timings": {
+  "intake": 2.3,
+  "read": 32.9,
+  "extract": 2.5,
+  "verify": 30.5,
+  "match": 12.8,
+  "D0": 3.2,
+  "D1": 12.4,
+  "D2": 4.6,
+  "D3": 1.9,
+  "D4": 1.9,
+  "decide": 1.6,
+  "resolve": 13.5,
+  "total": 207.0,
+  "complete": 207.0
+ },
+ "cost_usd": 0.00114105,
+ "cached": true,
+ "readers": {
+  "text": {
+   "ok": true,
+   "model": "groq:openai/gpt-oss-120b",
+   "ms": 47577,
+   "cached": true,
+   "error": null,
+   "tried": [
+    {
+     "model": "groq:openai/gpt-oss-120b",
+     "ok": true,
+     "ms": 47577,
+     "cached": true,
+     "error": null
+    }
+   ],
+   "engine": null
+  }
+ },
+ "quality": {
+  "kind": "text"
+ },
+ "vendor_id": "M04",
+ "po_id": "PO-90007",
+ "po_source": "invoice",
+ "internal_ref": null,
+ "payable": 0.0,
+ "children": null,
+ "audit": [
+  {
+   "event": "intake",
+   "data": "{\"filename\": \"demo-004-d1-renumber-new.pdf\", \"sha256\": \"4232ae3f328256f300c350442a876306be91c796881ba3507f0986f787b32820\", \"sender\": \"accounts@malabaritservicesenter.co.in\", \"bytes\": 3137}"
+  },
+  {
+   "event": "decision",
+   "data": "{\"decision\": \"REJECTED\", \"reason\": \"Duplicate of MIS-1612 paid on 2026-12-12 (ref UTR202682171125); duplicate score 0.95. D1.4 Same vendor, PO, line items and total as MIS-1612 (renumbered duplicate).\", \"failed\": [\"D1.4\", \"D2.6\", \"D3.2\", \"D3.4\"]}"
+  },
+  {
+   "event": "resolved",
+   "data": "{\"decision\": \"REJECTED\", \"payments\": [], \"notifications\": [\"N-00001\", \"N-00002\"], \"tasks\": []}"
+  }
+ ],
+ "notifications": [
+  {
+   "kind": "duplicate_vendor_reply",
+   "to_role": "vendor",
+   "to_email": "meowyadav2+vendor.m04@gmail.com",
+   "subject": "Invoice INV-01613: already paid / already received",
+   "status": "logged"
+  },
+  {
+   "kind": "duplicate_ap_sidebyside",
+   "to_role": "ap",
+   "to_email": "meowyadav2+ap@gmail.com",
+   "subject": "[Duplicate blocked] INV-01613 vs MIS-1612",
+   "status": "logged"
+  }
+ ],
+ "tasks": [],
+ "wall_s": 0.21
+}

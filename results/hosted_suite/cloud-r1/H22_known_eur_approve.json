@@ -1,0 +1,70 @@
+{
+ "file": "H22_known_eur_approve.pdf",
+ "mode": "cloud",
+ "decision": "HOLD",
+ "reason": "Needs human review: D4.3 1 value(s) not found on the page: bank.account_number.",
+ "children": null,
+ "docs": [
+  {
+   "run_id": "H-H22_known_eur_approve",
+   "decision": "HOLD",
+   "reason": "Needs human review: D4.3 1 value(s) not found on the page: bank.account_number.",
+   "failed": [
+    "D2.6:signal",
+    "D4.3:hold"
+   ],
+   "d02": {
+    "rule_id": "D0.2",
+    "passed": 1,
+    "severity": "info",
+    "message": "Document is an invoice (titled invoice on the page).",
+    "evidence": {
+     "llm": "invoice",
+     "title": "invoice",
+     "titles": [
+      "invoice",
+      "invoice"
+     ],
+     "invoice_label": true
+    }
+   },
+   "ext": {
+    "document_type": "invoice",
+    "vendor_name": "Elbwerk Maschinenbau GmbH",
+    "vendor_tax_id": "DE753810537",
+    "invoice_number": "EM-26-4471",
+    "invoice_date": "2026-12-18",
+    "due_date": "2027-01-17",
+    "po_number": "PO-90033",
+    "currency": "EUR",
+    "subtotal": 56512.9,
+    "tax_amount": 10737.45,
+    "total": 67250.35
+   },
+   "lines": [
+    [
+     5.0,
+     517.63,
+     2588.15
+    ],
+    [
+     25.0,
+     2156.99,
+     53924.75
+    ]
+   ],
+   "bank": {
+    "account_holder": null,
+    "account_number": "DE29 8545 3090 8871 4741 56",
+    "ifsc": null,
+    "swift": "DEUTDEFFXXX",
+    "bank_name": "Deutsche Bank AG"
+   },
+   "cached": false,
+   "readers": {
+    "text": true
+   }
+  }
+ ],
+ "wall_s": 11.6
+}

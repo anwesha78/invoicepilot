@@ -1,0 +1,69 @@
+{
+ "file": "H07_gbp_vat.pdf",
+ "mode": "cloud",
+ "decision": "HOLD",
+ "reason": "Needs human review: D4.6 Vendor not found in vendor master ('Harrow & Finch Instruments Ltd'); cannot verify bank or tax ID.; D4.7 PO 'PO-58821' not found and no unique correction.",
+ "children": null,
+ "docs": [
+  {
+   "run_id": "H-H07_gbp_vat",
+   "decision": "HOLD",
+   "reason": "Needs human review: D4.6 Vendor not found in vendor master ('Harrow & Finch Instruments Ltd'); cannot verify bank or tax ID.; D4.7 PO 'PO-58821' not found and no unique correction.",
+   "failed": [
+    "D4.6:hold",
+    "D4.7:hold"
+   ],
+   "d02": {
+    "rule_id": "D0.2",
+    "passed": 1,
+    "severity": "info",
+    "message": "Document is an invoice (titled invoice on the page).",
+    "evidence": {
+     "llm": "invoice",
+     "title": "invoice",
+     "titles": [
+      "invoice"
+     ],
+     "invoice_label": true
+    }
+   },
+   "ext": {
+    "document_type": "invoice",
+    "vendor_name": "Harrow & Finch Instruments Ltd",
+    "vendor_tax_id": "GB 293 4417 26",
+    "invoice_number": "HF-007731",
+    "invoice_date": "2026-12-15",
+    "due_date": null,
+    "po_number": "PO-58821",
+    "currency": "GBP",
+    "subtotal": 1062.0,
+    "tax_amount": 212.4,
+    "total": 1274.4
+   },
+   "lines": [
+    [
+     3.0,
+     289.0,
+     867.0
+    ],
+    [
+     3.0,
+     65.0,
+     195.0
+    ]
+   ],
+   "bank": {
+    "account_holder": null,
+    "account_number": "41926633",
+    "ifsc": null,
+    "swift": null,
+    "bank_name": null
+   },
+   "cached": false,
+   "readers": {
+    "text": true
+   }
+  }
+ ],
+ "wall_s": 3.7
+}

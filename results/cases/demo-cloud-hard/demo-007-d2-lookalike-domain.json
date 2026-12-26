@@ -1,0 +1,384 @@
+{
+ "case_id": "demo-007-d2-lookalike-domain",
+ "split": "demo",
+ "gt": {
+  "case_id": "demo-007-d2-lookalike-domain",
+  "split": "demo",
+  "scenario": "d2-lookalike-domain",
+  "template": "handwritten",
+  "template_seen": true,
+  "format": "png",
+  "file": "demo-007-d2-lookalike-domain.png",
+  "file_type": "png",
+  "currency": "INR",
+  "vendor_id": "M07",
+  "sender_email": "accounts@konarkfaci1ity.in",
+  "defences": [
+   "D2"
+  ],
+  "defects": [],
+  "hard_negative": false,
+  "expected": {
+   "decision": "HOLD",
+   "doc_type": "invoice",
+   "rule_ids": [
+    "D2.4"
+   ],
+   "autofills": [],
+   "corrections": [],
+   "vendor_request": [],
+   "children": [],
+   "payable": null
+  },
+  "fields": {
+   "document_type": "invoice",
+   "vendor_name": "Konark Facility Private Limited",
+   "vendor_tax_id": "06KNACM2353D1ZZ",
+   "invoice_number": "KFP-1134",
+   "invoice_date": "2026-12-17",
+   "due_date": null,
+   "payment_terms": "Net 45",
+   "po_number": "PO-90015",
+   "currency": "INR",
+   "billing_period": null,
+   "line_items": [
+    {
+     "item_code": "KFP-PST",
+     "description": "Pest control quarterly visit",
+     "quantity": 5.0,
+     "unit_price": 16617,
+     "amount": 83085.0
+    },
+    {
+     "item_code": "KFP-GRDN",
+     "description": "Landscaping and garden upkeep - monthly",
+     "quantity": 5.0,
+     "unit_price": 23446,
+     "amount": 117230.0
+    },
+    {
+     "item_code": "KFP-HKM",
+     "description": "Housekeeping services - monthly (12 staff)",
+     "quantity": 2.0,
+     "unit_price": 207049,
+     "amount": 414098.0
+    }
+   ],
+   "extra_charges": [],
+   "subtotal": 614413.0,
+   "tax_rate": 18.0,
+   "tax_amount": 110594.34,
+   "total": 725007.34,
+   "amount_in_words": "Rupees Seven Lakh Twenty-Five Thousand Seven and Thirty-Four Paise Only",
+   "prices_include_tax": false,
+   "bank": {
+    "account_holder": "Konark Facility Private Limited",
+    "account_number": "53580116596729",
+    "ifsc": "KKBK0143380",
+    "swift": "KKBKINBB",
+    "bank_name": "Kotak Mahindra Bank"
+   }
+  },
+  "truth": {
+   "subtotal": 614413.0,
+   "tax_amount": 110594.34,
+   "total": 725007.34,
+   "vendor_id": "M07",
+   "po_id": "PO-90015",
+   "invoice_number": "KFP-1134"
+  },
+  "preconditions": [],
+  "damage": {},
+  "note": "",
+  "extra": {},
+  "original": null
+ },
+ "ok": true,
+ "decision": "HOLD",
+ "reason": "Needs human review: D2.4 Look-alike sender domain konarkfaci1ity.in vs registered konarkfacility.in (edit distance 1).",
+ "kind": "HUMAN_REVIEW",
+ "rules": [
+  {
+   "rule_id": "D2.4",
+   "defence": "D2",
+   "name": "Sender domain",
+   "passed": false,
+   "severity": "hold",
+   "message": "Look-alike sender domain konarkfaci1ity.in vs registered konarkfacility.in (edit distance 1).",
+   "evidence": {
+    "sender": "konarkfaci1ity.in",
+    "registered": "konarkfacility.in",
+    "distance": 1,
+    "homoglyph": true
+   },
+   "weight": 0.6,
+   "na": false
+  },
+  {
+   "rule_id": "D2.6",
+   "defence": "D2",
+   "name": "Behaviour",
+   "passed": false,
+   "severity": "signal",
+   "message": "amount z-score 7.8 vs vendor history.",
+   "evidence": {
+    "z_score": 7.79,
+    "history": 7,
+    "signals": [
+     "amount z-score 7.8 vs vendor history"
+    ],
+    "verified_change": false
+   },
+   "weight": 0.15,
+   "na": false
+  }
+ ],
+ "ext": {
+  "document_type": "invoice",
+  "vendor_name": "Konark Facility Private Limited",
+  "vendor_tax_id": "06KNACM2353D1ZZ",
+  "vendor_address": "211, Peenya Industrial Area, Gurugram 786340, Haryana",
+  "invoice_number": "KFP-1134",
+  "invoice_date": "2026-12-17",
+  "due_date": "2027-01-31",
+  "payment_terms": "Net 45",
+  "po_number": "PO-90015",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "KFP-PST",
+    "description": "Pest control quarterly visit",
+    "quantity": 5.0,
+    "unit_price": 16617.0,
+    "amount": 83085.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "KFP-GRDN",
+    "description": "Landscaping and garden upkeep monthly",
+    "quantity": 5.0,
+    "unit_price": 23446.0,
+    "amount": 117230.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "KFP-HKM",
+    "description": "Housekeeping services - monthly (12 staff)",
+    "quantity": 2.0,
+    "unit_price": 207049.0,
+    "amount": 414098.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 614413.0,
+  "tax_rate": 18.0,
+  "tax_amount": 110594.34,
+  "tax_breakdown": [
+   {
+    "rate": 18.0,
+    "taxable": 614413.0,
+    "tax": 110594.34
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 725007.34,
+  "amount_in_words": "Rupees Seven Lakh Twenty-Five Thousand Seven and Thirty-Four Paise Only",
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Konark Facility Private Limited",
+   "account_number": "53580116596729",
+   "ifsc": "KKBK0143380",
+   "swift": "KKBKINBB",
+   "bank_name": "Kotak Mahindra Bank"
+  },
+  "confidence": {
+   "vendor_name": 0.99,
+   "invoice_number": 0.99,
+   "invoice_date": 0.99,
+   "po_number": 0.99,
+   "line_items": 0.99,
+   "total": 0.99,
+   "bank": 0.99
+  }
+ },
+ "ext_read": {
+  "document_type": "invoice",
+  "vendor_name": "Konark Facility Private Limited",
+  "vendor_tax_id": "06KNACM2353D1ZZ",
+  "vendor_address": "211, Peenya Industrial Area, Gurugram 786340, Haryana",
+  "invoice_number": "KFP-1134",
+  "invoice_date": "2026-12-17",
+  "due_date": null,
+  "payment_terms": "Net 45",
+  "po_number": "PO-90015",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "KFP-PST",
+    "description": "Pest control quarterly visit",
+    "quantity": 5.0,
+    "unit_price": 16617.0,
+    "amount": 83085.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "KFP-GRDN",
+    "description": "Landscaping and garden upkeep monthly",
+    "quantity": 5.0,
+    "unit_price": 23446.0,
+    "amount": 117230.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "KFP-HKM",
+    "description": "Housekeeping services - monthly (12 staff)",
+    "quantity": 2.0,
+    "unit_price": 207049.0,
+    "amount": 414098.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 614413.0,
+  "tax_rate": 18.0,
+  "tax_amount": 110594.34,
+  "tax_breakdown": [
+   {
+    "rate": 18.0,
+    "taxable": 614413.0,
+    "tax": 110594.34
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 725007.34,
+  "amount_in_words": "Rupees Seven Lakh Twenty-Five Thousand Seven and Thirty-Four Paise Only",
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Konark Facility Private Limited",
+   "account_number": "53580116596729",
+   "ifsc": "KKBK0143380",
+   "swift": "KKBKINBB",
+   "bank_name": "Kotak Mahindra Bank"
+  },
+  "confidence": {
+   "vendor_name": 0.99,
+   "invoice_number": 0.99,
+   "invoice_date": 0.99,
+   "po_number": 0.99,
+   "line_items": 0.99,
+   "total": 0.99,
+   "bank": 0.99
+  }
+ },
+ "fills": [
+  {
+   "field": "due_date",
+   "value": "2027-01-31",
+   "source": "terms",
+   "how": "invoice date + 'Net 45'"
+  }
+ ],
+ "corrections": [],
+ "missing": [],
+ "timings": {
+  "intake": 2.2,
+  "read": 511.7,
+  "extract": 25.9,
+  "verify": 25.7,
+  "match": 9.6,
+  "D0": 2.5,
+  "D1": 9.1,
+  "D2": 3.4,
+  "D3": 1.5,
+  "D4": 1.5,
+  "decide": 1.3,
+  "resolve": 10.1,
+  "total": 686.4,
+  "complete": 686.4
+ },
+ "cost_usd": 0.0016717999999999998,
+ "cached": true,
+ "readers": {
+  "ocr": {
+   "ok": true,
+   "model": "groq:openai/gpt-oss-120b",
+   "ms": 13971,
+   "cached": true,
+   "error": null,
+   "tried": [
+    {
+     "model": "groq:openai/gpt-oss-120b",
+     "ok": true,
+     "ms": 13971,
+     "cached": true,
+     "error": null
+    }
+   ],
+   "engine": "doctr"
+  },
+  "vision": {
+   "ok": true,
+   "model": "gemini:gemini-3.1-flash-lite",
+   "ms": 3422,
+   "cached": true,
+   "error": null,
+   "tried": [
+    {
+     "model": "gemini:gemini-3.1-flash-lite",
+     "ok": true,
+     "ms": 3422,
+     "cached": true,
+     "error": null
+    }
+   ],
+   "engine": null
+  }
+ },
+ "quality": {
+  "kind": "scan",
+  "rotation": 0,
+  "skew": 0.0,
+  "perspective": false,
+  "blur": 1367.8,
+  "usable": true,
+  "pages": 1,
+  "ocr_engine": "doctr",
+  "ocr_conf": 0.994
+ },
+ "vendor_id": "M07",
+ "po_id": "PO-90015",
+ "po_source": "invoice",
+ "internal_ref": null,
+ "payable": 725007.34,
+ "children": null,
+ "audit": [
+  {
+   "event": "intake",
+   "data": "{\"filename\": \"demo-007-d2-lookalike-domain.png\", \"sha256\": \"2c603d8017b539aa8d5a6cbf99b61a2415fa1a6cd6dc4c1ecdfe5ff68769011a\", \"sender\": \"accounts@konarkfaci1ity.in\", \"bytes\": 6301598}"
+  },
+  {
+   "event": "decision",
+   "data": "{\"decision\": \"HOLD\", \"reason\": \"Needs human review: D2.4 Look-alike sender domain konarkfaci1ity.in vs registered konarkfacility.in (edit distance 1).\", \"failed\": [\"D2.4\", \"D2.6\"]}"
+  },
+  {
+   "event": "resolved",
+   "data": "{\"decision\": \"HOLD\", \"payments\": [], \"notifications\": [], \"tasks\": [\"T-00001\"]}"
+  }
+ ],
+ "notifications": [],
+ "tasks": [
+  {
+   "type": "scan_review",
+   "title": "Review KFP-1134: Needs human review: D2.4 Look-alike sender domain konarkfaci1ity.in vs registered konarkfacility.in (edit distance 1).",
+   "assignee_role": "ap"
+  }
+ ],
+ "wall_s": 0.69
+}

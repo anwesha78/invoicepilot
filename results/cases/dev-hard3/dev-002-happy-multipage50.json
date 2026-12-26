@@ -1,0 +1,1495 @@
+{
+ "case_id": "dev-002-happy-multipage50",
+ "split": "dev",
+ "gt": {
+  "case_id": "dev-002-happy-multipage50",
+  "split": "dev",
+  "scenario": "happy-multipage50",
+  "template": "gst_tax",
+  "template_seen": true,
+  "format": "scan300",
+  "file": "dev-002-happy-multipage50.pdf",
+  "file_type": "pdf",
+  "currency": "INR",
+  "vendor_id": "D02",
+  "sender_email": "accounts@tirupatihvacltd.co.in",
+  "defences": [],
+  "defects": [],
+  "hard_negative": false,
+  "expected": {
+   "decision": "APPROVED",
+   "doc_type": "invoice",
+   "rule_ids": [],
+   "autofills": [],
+   "corrections": [],
+   "vendor_request": [],
+   "children": [],
+   "payable": null
+  },
+  "fields": {
+   "document_type": "invoice",
+   "vendor_name": "Tirupati HVAC Ltd",
+   "vendor_tax_id": "29THSCK1487C1Z8",
+   "invoice_number": "INV-01472",
+   "invoice_date": "2026-12-15",
+   "due_date": null,
+   "payment_terms": "Net 30",
+   "po_number": "PO-30003",
+   "currency": "INR",
+   "billing_period": null,
+   "line_items": [
+    {
+     "item_code": "THL-AMCH-01",
+     "description": "HVAC preventive maintenance - monthly - lot 1",
+     "quantity": 3.0,
+     "unit_price": 41219,
+     "amount": 123657.0
+    },
+    {
+     "item_code": "THL-GASR-01",
+     "description": "Refrigerant top-up R32 (per kg) - lot 1",
+     "quantity": 4.0,
+     "unit_price": 1263,
+     "amount": 5052.0
+    },
+    {
+     "item_code": "THL-FLTR-01",
+     "description": "AHU filter replacement (per unit) - lot 1",
+     "quantity": 4.0,
+     "unit_price": 2592,
+     "amount": 10368.0
+    },
+    {
+     "item_code": "THL-AMCH-02",
+     "description": "HVAC preventive maintenance - monthly - lot 2",
+     "quantity": 4.0,
+     "unit_price": 41219,
+     "amount": 164876.0
+    },
+    {
+     "item_code": "THL-GASR-02",
+     "description": "Refrigerant top-up R32 (per kg) - lot 2",
+     "quantity": 3.0,
+     "unit_price": 1263,
+     "amount": 3789.0
+    },
+    {
+     "item_code": "THL-FLTR-02",
+     "description": "AHU filter replacement (per unit) - lot 2",
+     "quantity": 5.0,
+     "unit_price": 2592,
+     "amount": 12960.0
+    },
+    {
+     "item_code": "THL-AMCH-03",
+     "description": "HVAC preventive maintenance - monthly - lot 3",
+     "quantity": 10.0,
+     "unit_price": 41219,
+     "amount": 412190.0
+    },
+    {
+     "item_code": "THL-GASR-03",
+     "description": "Refrigerant top-up R32 (per kg) - lot 3",
+     "quantity": 3.0,
+     "unit_price": 1263,
+     "amount": 3789.0
+    },
+    {
+     "item_code": "THL-FLTR-03",
+     "description": "AHU filter replacement (per unit) - lot 3",
+     "quantity": 10.0,
+     "unit_price": 2592,
+     "amount": 25920.0
+    },
+    {
+     "item_code": "THL-AMCH-04",
+     "description": "HVAC preventive maintenance - monthly - lot 4",
+     "quantity": 2.0,
+     "unit_price": 41219,
+     "amount": 82438.0
+    },
+    {
+     "item_code": "THL-GASR-04",
+     "description": "Refrigerant top-up R32 (per kg) - lot 4",
+     "quantity": 5.0,
+     "unit_price": 1263,
+     "amount": 6315.0
+    },
+    {
+     "item_code": "THL-FLTR-04",
+     "description": "AHU filter replacement (per unit) - lot 4",
+     "quantity": 10.0,
+     "unit_price": 2592,
+     "amount": 25920.0
+    },
+    {
+     "item_code": "THL-AMCH-05",
+     "description": "HVAC preventive maintenance - monthly - lot 5",
+     "quantity": 5.0,
+     "unit_price": 41219,
+     "amount": 206095.0
+    },
+    {
+     "item_code": "THL-GASR-05",
+     "description": "Refrigerant top-up R32 (per kg) - lot 5",
+     "quantity": 3.0,
+     "unit_price": 1263,
+     "amount": 3789.0
+    },
+    {
+     "item_code": "THL-FLTR-05",
+     "description": "AHU filter replacement (per unit) - lot 5",
+     "quantity": 2.0,
+     "unit_price": 2592,
+     "amount": 5184.0
+    },
+    {
+     "item_code": "THL-AMCH-06",
+     "description": "HVAC preventive maintenance - monthly - lot 6",
+     "quantity": 5.0,
+     "unit_price": 41219,
+     "amount": 206095.0
+    },
+    {
+     "item_code": "THL-GASR-06",
+     "description": "Refrigerant top-up R32 (per kg) - lot 6",
+     "quantity": 10.0,
+     "unit_price": 1263,
+     "amount": 12630.0
+    },
+    {
+     "item_code": "THL-FLTR-06",
+     "description": "AHU filter replacement (per unit) - lot 6",
+     "quantity": 2.0,
+     "unit_price": 2592,
+     "amount": 5184.0
+    },
+    {
+     "item_code": "THL-AMCH-07",
+     "description": "HVAC preventive maintenance - monthly - lot 7",
+     "quantity": 2.0,
+     "unit_price": 41219,
+     "amount": 82438.0
+    },
+    {
+     "item_code": "THL-GASR-07",
+     "description": "Refrigerant top-up R32 (per kg) - lot 7",
+     "quantity": 10.0,
+     "unit_price": 1263,
+     "amount": 12630.0
+    },
+    {
+     "item_code": "THL-FLTR-07",
+     "description": "AHU filter replacement (per unit) - lot 7",
+     "quantity": 2.0,
+     "unit_price": 2592,
+     "amount": 5184.0
+    },
+    {
+     "item_code": "THL-AMCH-08",
+     "description": "HVAC preventive maintenance - monthly - lot 8",
+     "quantity": 3.0,
+     "unit_price": 41219,
+     "amount": 123657.0
+    },
+    {
+     "item_code": "THL-GASR-08",
+     "description": "Refrigerant top-up R32 (per kg) - lot 8",
+     "quantity": 4.0,
+     "unit_price": 1263,
+     "amount": 5052.0
+    },
+    {
+     "item_code": "THL-FLTR-08",
+     "description": "AHU filter replacement (per unit) - lot 8",
+     "quantity": 5.0,
+     "unit_price": 2592,
+     "amount": 12960.0
+    },
+    {
+     "item_code": "THL-AMCH-09",
+     "description": "HVAC preventive maintenance - monthly - lot 9",
+     "quantity": 5.0,
+     "unit_price": 41219,
+     "amount": 206095.0
+    },
+    {
+     "item_code": "THL-GASR-09",
+     "description": "Refrigerant top-up R32 (per kg) - lot 9",
+     "quantity": 10.0,
+     "unit_price": 1263,
+     "amount": 12630.0
+    },
+    {
+     "item_code": "THL-FLTR-09",
+     "description": "AHU filter replacement (per unit) - lot 9",
+     "quantity": 2.0,
+     "unit_price": 2592,
+     "amount": 5184.0
+    },
+    {
+     "item_code": "THL-AMCH-10",
+     "description": "HVAC preventive maintenance - monthly - lot 10",
+     "quantity": 3.0,
+     "unit_price": 41219,
+     "amount": 123657.0
+    },
+    {
+     "item_code": "THL-GASR-10",
+     "description": "Refrigerant top-up R32 (per kg) - lot 10",
+     "quantity": 5.0,
+     "unit_price": 1263,
+     "amount": 6315.0
+    },
+    {
+     "item_code": "THL-FLTR-10",
+     "description": "AHU filter replacement (per unit) - lot 10",
+     "quantity": 2.0,
+     "unit_price": 2592,
+     "amount": 5184.0
+    },
+    {
+     "item_code": "THL-AMCH-11",
+     "description": "HVAC preventive maintenance - monthly - lot 11",
+     "quantity": 2.0,
+     "unit_price": 41219,
+     "amount": 82438.0
+    },
+    {
+     "item_code": "THL-GASR-11",
+     "description": "Refrigerant top-up R32 (per kg) - lot 11",
+     "quantity": 4.0,
+     "unit_price": 1263,
+     "amount": 5052.0
+    },
+    {
+     "item_code": "THL-FLTR-11",
+     "description": "AHU filter replacement (per unit) - lot 11",
+     "quantity": 4.0,
+     "unit_price": 2592,
+     "amount": 10368.0
+    },
+    {
+     "item_code": "THL-AMCH-12",
+     "description": "HVAC preventive maintenance - monthly - lot 12",
+     "quantity": 4.0,
+     "unit_price": 41219,
+     "amount": 164876.0
+    },
+    {
+     "item_code": "THL-GASR-12",
+     "description": "Refrigerant top-up R32 (per kg) - lot 12",
+     "quantity": 4.0,
+     "unit_price": 1263,
+     "amount": 5052.0
+    },
+    {
+     "item_code": "THL-FLTR-12",
+     "description": "AHU filter replacement (per unit) - lot 12",
+     "quantity": 10.0,
+     "unit_price": 2592,
+     "amount": 25920.0
+    },
+    {
+     "item_code": "THL-AMCH-13",
+     "description": "HVAC preventive maintenance - monthly - lot 13",
+     "quantity": 10.0,
+     "unit_price": 41219,
+     "amount": 412190.0
+    },
+    {
+     "item_code": "THL-GASR-13",
+     "description": "Refrigerant top-up R32 (per kg) - lot 13",
+     "quantity": 10.0,
+     "unit_price": 1263,
+     "amount": 12630.0
+    },
+    {
+     "item_code": "THL-FLTR-13",
+     "description": "AHU filter replacement (per unit) - lot 13",
+     "quantity": 5.0,
+     "unit_price": 2592,
+     "amount": 12960.0
+    },
+    {
+     "item_code": "THL-AMCH-14",
+     "description": "HVAC preventive maintenance - monthly - lot 14",
+     "quantity": 10.0,
+     "unit_price": 41219,
+     "amount": 412190.0
+    },
+    {
+     "item_code": "THL-GASR-14",
+     "description": "Refrigerant top-up R32 (per kg) - lot 14",
+     "quantity": 10.0,
+     "unit_price": 1263,
+     "amount": 12630.0
+    },
+    {
+     "item_code": "THL-FLTR-14",
+     "description": "AHU filter replacement (per unit) - lot 14",
+     "quantity": 2.0,
+     "unit_price": 2592,
+     "amount": 5184.0
+    },
+    {
+     "item_code": "THL-AMCH-15",
+     "description": "HVAC preventive maintenance - monthly - lot 15",
+     "quantity": 5.0,
+     "unit_price": 41219,
+     "amount": 206095.0
+    },
+    {
+     "item_code": "THL-GASR-15",
+     "description": "Refrigerant top-up R32 (per kg) - lot 15",
+     "quantity": 2.0,
+     "unit_price": 1263,
+     "amount": 2526.0
+    },
+    {
+     "item_code": "THL-FLTR-15",
+     "description": "AHU filter replacement (per unit) - lot 15",
+     "quantity": 10.0,
+     "unit_price": 2592,
+     "amount": 25920.0
+    },
+    {
+     "item_code": "THL-AMCH-16",
+     "description": "HVAC preventive maintenance - monthly - lot 16",
+     "quantity": 10.0,
+     "unit_price": 41219,
+     "amount": 412190.0
+    },
+    {
+     "item_code": "THL-GASR-16",
+     "description": "Refrigerant top-up R32 (per kg) - lot 16",
+     "quantity": 2.0,
+     "unit_price": 1263,
+     "amount": 2526.0
+    },
+    {
+     "item_code": "THL-FLTR-16",
+     "description": "AHU filter replacement (per unit) - lot 16",
+     "quantity": 5.0,
+     "unit_price": 2592,
+     "amount": 12960.0
+    },
+    {
+     "item_code": "THL-AMCH-17",
+     "description": "HVAC preventive maintenance - monthly - lot 17",
+     "quantity": 3.0,
+     "unit_price": 41219,
+     "amount": 123657.0
+    },
+    {
+     "item_code": "THL-GASR-17",
+     "description": "Refrigerant top-up R32 (per kg) - lot 17",
+     "quantity": 5.0,
+     "unit_price": 1263,
+     "amount": 6315.0
+    },
+    {
+     "item_code": "THL-FLTR-17",
+     "description": "AHU filter replacement (per unit) - lot 17",
+     "quantity": 5.0,
+     "unit_price": 2592,
+     "amount": 12960.0
+    },
+    {
+     "item_code": "THL-AMCH-18",
+     "description": "HVAC preventive maintenance - monthly - lot 18",
+     "quantity": 3.0,
+     "unit_price": 41219,
+     "amount": 123657.0
+    }
+   ],
+   "extra_charges": [],
+   "subtotal": 4007533.0,
+   "tax_rate": 18.0,
+   "tax_amount": 721355.94,
+   "total": 4728888.94,
+   "amount_in_words": "Rupees Forty-Seven Lakh Twenty-Eight Thousand Eight Hundred Eighty-Eight and Ninety-Four Paise Only",
+   "prices_include_tax": false,
+   "bank": {
+    "account_holder": "Tirupati HVAC Ltd",
+    "account_number": "9503343473946",
+    "ifsc": "KKBK0117710",
+    "swift": "KKBKINBB",
+    "bank_name": "Kotak Mahindra Bank"
+   }
+  },
+  "truth": {
+   "subtotal": 4007533.0,
+   "tax_amount": 721355.94,
+   "total": 4728888.94,
+   "vendor_id": "D02",
+   "po_id": "PO-30003",
+   "invoice_number": "INV-01472"
+  },
+  "preconditions": [],
+  "damage": {},
+  "note": "multipage50",
+  "extra": {},
+  "original": null
+ },
+ "ok": true,
+ "decision": "APPROVED",
+ "reason": "All checks passed: duplicates (D1), bank (D2), 3-way match (D3) and data quality (D4). Work completed automatically: D4.1, D4.6. Signals noted (not blocking): D2.6 amount z-score 105.0 vs vendor history.",
+ "kind": "STRAIGHT_THROUGH",
+ "rules": [
+  {
+   "rule_id": "D2.6",
+   "defence": "D2",
+   "name": "Behaviour",
+   "passed": false,
+   "severity": "signal",
+   "message": "amount z-score 105.0 vs vendor history.",
+   "evidence": {
+    "z_score": 105.03,
+    "history": 10,
+    "signals": [
+     "amount z-score 105.0 vs vendor history"
+    ],
+    "verified_change": false
+   },
+   "weight": 0.15,
+   "na": false
+  }
+ ],
+ "ext": {
+  "document_type": "invoice",
+  "vendor_name": "Tirupati HVAC Ltd",
+  "vendor_tax_id": "29THSCK1487C1Z8",
+  "vendor_address": "145, Mancheswar Industrial Estate, Bengaluru 223170, Karnataka",
+  "invoice_number": "INV-01472",
+  "invoice_date": "2026-12-15",
+  "due_date": "2027-01-14",
+  "payment_terms": "Net 30",
+  "po_number": "PO-30003",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "THL-AMCH-01",
+    "description": "HVAC preventive maintenance monthly lot 1",
+    "quantity": 3.0,
+    "unit_price": 41219.0,
+    "amount": 123657.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "THL-GASR-01",
+    "description": "Refrigerant top-up R32 (perkg) lot 1",
+    "quantity": 4.0,
+    "unit_price": 1263.0,
+    "amount": 5052.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "THL-FLTR-01",
+    "description": "AHU filter replacement (per unit) lot1",
+    "quantity": 4.0,
+    "unit_price": 2592.0,
+    "amount": 10368.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "THL-AMCH-02",
+    "description": "HVAC preventive maintenance monthly lot 2",
+    "quantity": 4.0,
+    "unit_price": 41219.0,
+    "amount": 164876.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "THL-GASR-02",
+    "description": "Refrigerant top-up R32 (per kg) lot 2",
+    "quantity": 3.0,
+    "unit_price": 1263.0,
+    "amount": 3789.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "THL-FLTR-02",
+    "description": "AHU filter replacement (per unit) lot 2",
+    "quantity": 5.0,
+    "unit_price": 2592.0,
+    "amount": 12960.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "THL-AMCH-03",
+    "description": "HVACI preventive maintenance monthly lot3",
+    "quantity": 10.0,
+    "unit_price": 41219.0,
+    "amount": 412190.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "THL-GASR-03",
+    "description": "Refrigerant top-up R32 (per kg) lot 3.",
+    "quantity": 3.0,
+    "unit_price": 1263.0,
+    "amount": 3789.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "THL-FLTR-03",
+    "description": "AHU filter replacement (per unit) lot 3",
+    "quantity": 10.0,
+    "unit_price": 2592.0,
+    "amount": 25920.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "THL-AMCH-04",
+    "description": "HVAC preventive maintenance monthly lot 4",
+    "quantity": 2.0,
+    "unit_price": 41219.0,
+    "amount": 82438.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "THL-GASR-04",
+    "description": "Refrigerant top-up R32 (per kg) lot 4",
+    "quantity": 5.0,
+    "unit_price": 1263.0,
+    "amount": 6315.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "THL-FLTR-04",
+    "description": "AHU filter replacement (per unit) lot4",
+    "quantity": 10.0,
+    "unit_price": 2592.0,
+    "amount": 25920.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "THL-AMCH-05",
+    "description": "HVACI preventive maintenance monthly lot5",
+    "quantity": 5.0,
+    "unit_price": 41219.0,
+    "amount": 206095.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "THL-GASR-05",
+    "description": "Refrigerant top-up R32 (per kg) lot 5",
+    "quantity": 3.0,
+    "unit_price": 1263.0,
+    "amount": 3789.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "THL-FLTR-05",
+    "description": "AHU filter replacement (per unit) - lot 5",
+    "quantity": 2.0,
+    "unit_price": 2592.0,
+    "amount": 5184.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "THL-AMCH-06",
+    "description": "HVACI preventive maintenance monthly lot 6",
+    "quantity": 5.0,
+    "unit_price": 41219.0,
+    "amount": 206095.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "THL-GASR-06",
+    "description": "Refrigerant top-up R32 (perl kg) lot 6",
+    "quantity": 10.0,
+    "unit_price": 1263.0,
+    "amount": 12630.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "THL-FLTR-06",
+    "description": "AHU filter replacement (per unit) lot 6",
+    "quantity": 2.0,
+    "unit_price": 2592.0,
+    "amount": 5184.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "THL-AMCH-07",
+    "description": "HVAC preventive maintenance monthly lot 7",
+    "quantity": 2.0,
+    "unit_price": 41219.0,
+    "amount": 82438.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "THL-GASR-07",
+    "description": "Refrigerant top-up R32 (per kg) lot 7",
+    "quantity": 10.0,
+    "unit_price": 1263.0,
+    "amount": 12630.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "THL-FLTR-07",
+    "description": "AHU filter replacement (per unit) lot 7",
+    "quantity": 2.0,
+    "unit_price": 2592.0,
+    "amount": 5184.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "THL-AMCH-08",
+    "description": "HVAC preventive maintenance monthly lot 8",
+    "quantity": 3.0,
+    "unit_price": 41219.0,
+    "amount": 123657.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "THL-GASR-08",
+    "description": "Refrigerant top-upl R32 (per kg) lot 8",
+    "quantity": 4.0,
+    "unit_price": 1263.0,
+    "amount": 5052.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "THL-FLTR-08",
+    "description": "AHU filter replacement (per unit) lot 8",
+    "quantity": 5.0,
+    "unit_price": 2592.0,
+    "amount": 12960.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "THL-AMCH-09",
+    "description": "HVACI preventive maintenance -lot 9",
+    "quantity": 5.0,
+    "unit_price": 41219.0,
+    "amount": 206095.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "THL-GASR-09",
+    "description": "Refrigerant top-up R32 (per kg) lot 9",
+    "quantity": 10.0,
+    "unit_price": 1263.0,
+    "amount": 12630.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "THL-FLTR-09",
+    "description": "AHU filter replacement (per unit) lot 9",
+    "quantity": 2.0,
+    "unit_price": 2592.0,
+    "amount": 5184.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "THL-AMCH-10",
+    "description": "HVAC preventive maintenance monthly lot 10",
+    "quantity": 3.0,
+    "unit_price": 41219.0,
+    "amount": 123657.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "THL-GASR-10",
+    "description": "Refrigerant top-up R32 (per kg) lot 10",
+    "quantity": 5.0,
+    "unit_price": 1263.0,
+    "amount": 6315.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "THL-FLTR-10",
+    "description": "AHU filter replacement (per unit) lot 10",
+    "quantity": 2.0,
+    "unit_price": 2592.0,
+    "amount": 5184.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "THL-AMCH-11",
+    "description": "HVAC preventive maintenance monthly lot 11",
+    "quantity": 2.0,
+    "unit_price": 41219.0,
+    "amount": 82438.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "THL-GASR-11",
+    "description": "Refrigerant top-up R32 (perl kg) lot 11",
+    "quantity": 4.0,
+    "unit_price": 1263.0,
+    "amount": 5052.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "THL-FLTR-11",
+    "description": "AHU filter replacement (per unit) lot 11",
+    "quantity": 4.0,
+    "unit_price": 2592.0,
+    "amount": 10368.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "THL-AMCH-12",
+    "description": "HVACI preventive maintenance monthly lot 12",
+    "quantity": 4.0,
+    "unit_price": 41219.0,
+    "amount": 164876.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "THL-GASR-12",
+    "description": "Refrigerant top-up R32 (per kg) lot 12",
+    "quantity": 4.0,
+    "unit_price": 1263.0,
+    "amount": 5052.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "THL-FLTR-12",
+    "description": "AHU filter replacement (per unit) lot12",
+    "quantity": 10.0,
+    "unit_price": 2592.0,
+    "amount": 25920.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "THL-AMCH-13",
+    "description": "HVAC preventive maintenance monthly lot 13",
+    "quantity": 10.0,
+    "unit_price": 41219.0,
+    "amount": 412190.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "THL-GASR-13",
+    "description": "Refrigerant top-up R32 (perl kg) lot 13",
+    "quantity": 10.0,
+    "unit_price": 1263.0,
+    "amount": 12630.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "THL-FLTR-13",
+    "description": "AHU filter replacement (per unit) lot 13",
+    "quantity": 5.0,
+    "unit_price": 2592.0,
+    "amount": 12960.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "THL-AMCH-14",
+    "description": "HVAC preventive maintenance monthly lot 14",
+    "quantity": 10.0,
+    "unit_price": 41219.0,
+    "amount": 412190.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "THL-GASR-14",
+    "description": "Refrigerant top-up R32 (per kg) lot 14",
+    "quantity": 10.0,
+    "unit_price": 1263.0,
+    "amount": 12630.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "THL-FLTR-14",
+    "description": "AHU filter replacement (per unit) - lot 14",
+    "quantity": 2.0,
+    "unit_price": 2592.0,
+    "amount": 5184.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "THL-AMCH-15",
+    "description": "HVACI preventive maintenance monthly lot 15",
+    "quantity": 5.0,
+    "unit_price": 41219.0,
+    "amount": 206095.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "THL-GASR-15",
+    "description": "Refrigerant top-up R32 (per kg) lot 15",
+    "quantity": 2.0,
+    "unit_price": 1263.0,
+    "amount": 2526.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "THL-FLTR-15",
+    "description": "AHU filter replacement (per unit) - lot 15",
+    "quantity": 10.0,
+    "unit_price": 2592.0,
+    "amount": 25920.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "THL-AMCH-16",
+    "description": "HVACI preventive maintenance monthly lot 16",
+    "quantity": 10.0,
+    "unit_price": 41219.0,
+    "amount": 412190.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "THL-GASR-16",
+    "description": "Refrigerant top-up R32 (per kg) lot 16",
+    "quantity": 2.0,
+    "unit_price": 1263.0,
+    "amount": 2526.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "THL-FLTR-16",
+    "description": "AHU filter replacement (per unit) lot 16",
+    "quantity": 5.0,
+    "unit_price": 2592.0,
+    "amount": 12960.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "THL-AMCH-17",
+    "description": "HVACI preventive maintenance. monthly lot 17",
+    "quantity": 3.0,
+    "unit_price": 41219.0,
+    "amount": 123657.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "THL-GASR-17",
+    "description": "Refrigerant top-up R32 (per kg) lot 17",
+    "quantity": 5.0,
+    "unit_price": 1263.0,
+    "amount": 6315.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "THL-FLTR-17",
+    "description": "AHU filter replacement (per unit) lot 17",
+    "quantity": 5.0,
+    "unit_price": 2592.0,
+    "amount": 12960.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "THL-AMCH-18",
+    "description": "HVAC preventive maintenance monthly lot 18",
+    "quantity": 3.0,
+    "unit_price": 41219.0,
+    "amount": 123657.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 4007533.0,
+  "tax_rate": 18.0,
+  "tax_amount": 721355.94,
+  "tax_breakdown": [
+   {
+    "rate": 9.0,
+    "taxable": 4007533.0,
+    "tax": 360677.97
+   },
+   {
+    "rate": 9.0,
+    "taxable": 4007533.0,
+    "tax": 360677.97
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 4728888.94,
+  "amount_in_words": "Rupees Forty-Seven Lakh Twenty-Eight Thousand Eight Hundred Eighty-Eight and Ninety-Four Paise Only",
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Tirupati HVAC Ltd",
+   "account_number": "9503343473946",
+   "ifsc": "KKBK0117710",
+   "swift": "KKBKINBB",
+   "bank_name": "Kotak Mahindra Bank"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 0.99,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "ext_read": {
+  "document_type": "invoice",
+  "vendor_name": "Tirupati HVAC Ltd",
+  "vendor_tax_id": "29THSCK1487C1Z8",
+  "vendor_address": "145, Mancheswar Industrial Estate, Bengaluru 223170, Karnataka",
+  "invoice_number": "INV-01472",
+  "invoice_date": "2026-12-15",
+  "due_date": null,
+  "payment_terms": "Net 30",
+  "po_number": "PO-30003",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "THL-AMCH-01",
+    "description": "HVAC preventive maintenance monthly lot 1",
+    "quantity": 3.0,
+    "unit_price": 41219.0,
+    "amount": 123657.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "THL-GASR-01",
+    "description": "Refrigerant top-up R32 (perkg) lot 1",
+    "quantity": 4.0,
+    "unit_price": 1263.0,
+    "amount": 5052.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "THL-FLTR-01",
+    "description": "AHU filter replacement (per unit) lot1",
+    "quantity": 4.0,
+    "unit_price": 2592.0,
+    "amount": 10368.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "THL-AMCH-02",
+    "description": "HVAC preventive maintenance monthly lot 2",
+    "quantity": 4.0,
+    "unit_price": 41219.0,
+    "amount": 164876.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "THL-GASR-02",
+    "description": "Refrigerant top-up R32 (per kg) lot 2",
+    "quantity": 3.0,
+    "unit_price": 1263.0,
+    "amount": 3789.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "THL-FLTR-02",
+    "description": "AHU filter replacement (per unit) lot 2",
+    "quantity": 5.0,
+    "unit_price": 2592.0,
+    "amount": 12960.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "THL-AMCH-03",
+    "description": "HVACI preventive maintenance monthly lot3",
+    "quantity": 10.0,
+    "unit_price": 41219.0,
+    "amount": 412190.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "THL-GASR-03",
+    "description": "Refrigerant top-up R32 (per kg) lot 3.",
+    "quantity": 3.0,
+    "unit_price": 1263.0,
+    "amount": 3789.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "THL-FLTR-03",
+    "description": "AHU filter replacement (per unit) lot 3",
+    "quantity": 10.0,
+    "unit_price": 2592.0,
+    "amount": 25920.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "THL-AMCH-04",
+    "description": "HVAC preventive maintenance monthly lot 4",
+    "quantity": 2.0,
+    "unit_price": 41219.0,
+    "amount": 82438.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "THL-GASR-04",
+    "description": "Refrigerant top-up R32 (per kg) lot 4",
+    "quantity": 5.0,
+    "unit_price": 1263.0,
+    "amount": 6315.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "THL-FLTR-04",
+    "description": "AHU filter replacement (per unit) lot4",
+    "quantity": 10.0,
+    "unit_price": 2592.0,
+    "amount": 25920.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "THL-AMCH-05",
+    "description": "HVACI preventive maintenance monthly lot5",
+    "quantity": 5.0,
+    "unit_price": 41219.0,
+    "amount": 206095.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "THL-GASR-05",
+    "description": "Refrigerant top-up R32 (per kg) lot 5",
+    "quantity": 3.0,
+    "unit_price": 1263.0,
+    "amount": 3789.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "THL-FLTR-05",
+    "description": "AHU filter replacement (per unit) - lot 5",
+    "quantity": 2.0,
+    "unit_price": 2592.0,
+    "amount": 5184.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "THL-AMCH-06",
+    "description": "HVACI preventive maintenance monthly lot 6",
+    "quantity": 5.0,
+    "unit_price": 41219.0,
+    "amount": 206095.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "THL-GASR-06",
+    "description": "Refrigerant top-up R32 (perl kg) lot 6",
+    "quantity": 10.0,
+    "unit_price": 1263.0,
+    "amount": 12630.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "THL-FLTR-06",
+    "description": "AHU filter replacement (per unit) lot 6",
+    "quantity": 2.0,
+    "unit_price": 2592.0,
+    "amount": 5184.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "THL-AMCH-07",
+    "description": "HVAC preventive maintenance monthly lot 7",
+    "quantity": 2.0,
+    "unit_price": 41219.0,
+    "amount": 82438.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "THL-GASR-07",
+    "description": "Refrigerant top-up R32 (per kg) lot 7",
+    "quantity": 10.0,
+    "unit_price": 1263.0,
+    "amount": 12630.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "THL-FLTR-07",
+    "description": "AHU filter replacement (per unit) lot 7",
+    "quantity": 2.0,
+    "unit_price": 2592.0,
+    "amount": 5184.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "THL-AMCH-08",
+    "description": "HVAC preventive maintenance monthly lot 8",
+    "quantity": 3.0,
+    "unit_price": 41219.0,
+    "amount": 123657.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "THL-GASR-08",
+    "description": "Refrigerant top-upl R32 (per kg) lot 8",
+    "quantity": 4.0,
+    "unit_price": 1263.0,
+    "amount": 5052.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "THL-FLTR-08",
+    "description": "AHU filter replacement (per unit) lot 8",
+    "quantity": 5.0,
+    "unit_price": 2592.0,
+    "amount": 12960.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "THL-AMCH-09",
+    "description": "HVACI preventive maintenance -lot 9",
+    "quantity": 5.0,
+    "unit_price": 41219.0,
+    "amount": 206095.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "THL-GASR-09",
+    "description": "Refrigerant top-up R32 (per kg) lot 9",
+    "quantity": 10.0,
+    "unit_price": 1263.0,
+    "amount": 12630.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "THL-FLTR-09",
+    "description": "AHU filter replacement (per unit) lot 9",
+    "quantity": 2.0,
+    "unit_price": 2592.0,
+    "amount": 5184.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "THL-AMCH-10",
+    "description": "HVAC preventive maintenance monthly lot 10",
+    "quantity": 3.0,
+    "unit_price": 41219.0,
+    "amount": 123657.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "THL-GASR-10",
+    "description": "Refrigerant top-up R32 (per kg) lot 10",
+    "quantity": 5.0,
+    "unit_price": 1263.0,
+    "amount": 6315.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "THL-FLTR-10",
+    "description": "AHU filter replacement (per unit) lot 10",
+    "quantity": 2.0,
+    "unit_price": 2592.0,
+    "amount": 5184.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "THL-AMCH-11",
+    "description": "HVAC preventive maintenance monthly lot 11",
+    "quantity": 2.0,
+    "unit_price": 41219.0,
+    "amount": 82438.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "THL-GASR-11",
+    "description": "Refrigerant top-up R32 (perl kg) lot 11",
+    "quantity": 4.0,
+    "unit_price": 1263.0,
+    "amount": 5052.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "THL-FLTR-11",
+    "description": "AHU filter replacement (per unit) lot 11",
+    "quantity": 4.0,
+    "unit_price": 2592.0,
+    "amount": 10368.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "THL-AMCH-12",
+    "description": "HVACI preventive maintenance monthly lot 12",
+    "quantity": 4.0,
+    "unit_price": 41219.0,
+    "amount": 164876.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "THL-GASR-12",
+    "description": "Refrigerant top-up R32 (per kg) lot 12",
+    "quantity": 4.0,
+    "unit_price": 1263.0,
+    "amount": 5052.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "THL-FLTR-12",
+    "description": "AHU filter replacement (per unit) lot12",
+    "quantity": 10.0,
+    "unit_price": 2592.0,
+    "amount": 25920.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "THL-AMCH-13",
+    "description": "HVAC preventive maintenance monthly lot 13",
+    "quantity": 10.0,
+    "unit_price": 41219.0,
+    "amount": 412190.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "THL-GASR-13",
+    "description": "Refrigerant top-up R32 (perl kg) lot 13",
+    "quantity": 10.0,
+    "unit_price": 1263.0,
+    "amount": 12630.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "THL-FLTR-13",
+    "description": "AHU filter replacement (per unit) lot 13",
+    "quantity": 5.0,
+    "unit_price": 2592.0,
+    "amount": 12960.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "THL-AMCH-14",
+    "description": "HVAC preventive maintenance monthly lot 14",
+    "quantity": 10.0,
+    "unit_price": 41219.0,
+    "amount": 412190.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "THL-GASR-14",
+    "description": "Refrigerant top-up R32 (per kg) lot 14",
+    "quantity": 10.0,
+    "unit_price": 1263.0,
+    "amount": 12630.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "THL-FLTR-14",
+    "description": "AHU filter replacement (per unit) - lot 14",
+    "quantity": 2.0,
+    "unit_price": 2592.0,
+    "amount": 5184.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "THL-AMCH-15",
+    "description": "HVACI preventive maintenance monthly lot 15",
+    "quantity": 5.0,
+    "unit_price": 41219.0,
+    "amount": 206095.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "THL-GASR-15",
+    "description": "Refrigerant top-up R32 (per kg) lot 15",
+    "quantity": 2.0,
+    "unit_price": 1263.0,
+    "amount": 2526.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "THL-FLTR-15",
+    "description": "AHU filter replacement (per unit) - lot 15",
+    "quantity": 10.0,
+    "unit_price": 2592.0,
+    "amount": 25920.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "THL-AMCH-16",
+    "description": "HVACI preventive maintenance monthly lot 16",
+    "quantity": 10.0,
+    "unit_price": 41219.0,
+    "amount": 412190.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "THL-GASR-16",
+    "description": "Refrigerant top-up R32 (per kg) lot 16",
+    "quantity": 2.0,
+    "unit_price": 1263.0,
+    "amount": 2526.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "THL-FLTR-16",
+    "description": "AHU filter replacement (per unit) lot 16",
+    "quantity": 5.0,
+    "unit_price": 2592.0,
+    "amount": 12960.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "THL-AMCH-17",
+    "description": "HVACI preventive maintenance. monthly lot 17",
+    "quantity": 3.0,
+    "unit_price": 41219.0,
+    "amount": 123657.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "THL-GASR-17",
+    "description": "Refrigerant top-up R32 (per kg) lot 17",
+    "quantity": 5.0,
+    "unit_price": 1263.0,
+    "amount": 6315.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "THL-FLTR-17",
+    "description": "AHU filter replacement (per unit) lot 17",
+    "quantity": 5.0,
+    "unit_price": 2592.0,
+    "amount": 12960.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "THL-AMCH-18",
+    "description": "HVAC preventive maintenance monthly lot 18",
+    "quantity": 3.0,
+    "unit_price": 41219.0,
+    "amount": 123657.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 4007533.0,
+  "tax_rate": 18.0,
+  "tax_amount": 721355.94,
+  "tax_breakdown": [
+   {
+    "rate": 9.0,
+    "taxable": 4007533.0,
+    "tax": 360677.97
+   },
+   {
+    "rate": 9.0,
+    "taxable": 4007533.0,
+    "tax": 360677.97
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 4728888.94,
+  "amount_in_words": "Rupees Forty-Seven Lakh Twenty-Eight Thousand Eight Hundred Eighty-Eight and Ninety-Four Paise Only",
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Tirupati HVAC Ltd",
+   "account_number": "9503343473946",
+   "ifsc": "KKBK0117710",
+   "swift": "KKBKINBB",
+   "bank_name": "Kotak Mahindra Bank"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 0.99,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "fills": [
+  {
+   "field": "due_date",
+   "value": "2027-01-14",
+   "source": "terms",
+   "how": "invoice date + 'Net 30'"
+  }
+ ],
+ "corrections": [],
+ "missing": [],
+ "timings": {
+  "intake": 2.3,
+  "read": 1095.5,
+  "extract": 906.3,
+  "verify": 223.1,
+  "match": 25.4,
+  "D0": 4.5,
+  "D1": 38.5,
+  "D2": 5.3,
+  "D3": 3.6,
+  "D4": 2.4,
+  "decide": 2.3,
+  "resolve": 338.0,
+  "total": 2805.0,
+  "complete": 2805.0
+ },
+ "cost_usd": 0.0308405,
+ "cached": true,
+ "readers": {
+  "ocr": {
+   "ok": true,
+   "model": "gemini:gemini-3.5-flash-lite",
+   "ms": 13163,
+   "cached": true,
+   "error": null,
+   "tried": [
+    {
+     "model": "gemini:gemini-3.5-flash-lite",
+     "ok": true,
+     "ms": 13163,
+     "cached": true,
+     "error": null
+    }
+   ],
+   "engine": "doctr"
+  },
+  "vision": {
+   "ok": true,
+   "model": "gemini:gemini-3.5-flash",
+   "ms": 73360,
+   "cached": true,
+   "error": null,
+   "tried": [
+    {
+     "model": "gemini:gemini-3.5-flash",
+     "ok": true,
+     "ms": 73360,
+     "cached": true,
+     "error": null
+    }
+   ],
+   "engine": null
+  }
+ },
+ "quality": {
+  "kind": "scan",
+  "rotation": 0,
+  "skew": 0.6,
+  "perspective": false,
+  "blur": 1289.7,
+  "usable": true,
+  "pages": 3,
+  "ocr_engine": "doctr",
+  "ocr_conf": 0.984
+ },
+ "vendor_id": "D02",
+ "po_id": "PO-30003",
+ "po_source": "invoice",
+ "internal_ref": null,
+ "payable": 4728888.9399999995,
+ "children": null,
+ "audit": [
+  {
+   "event": "intake",
+   "data": "{\"filename\": \"dev-002-happy-multipage50.pdf\", \"sha256\": \"4dc9d3ad95ef224be3735e0799cab81b8eddc06a36abc2588dbd96236d3cc1a8\", \"sender\": \"accounts@tirupatihvacltd.co.in\", \"bytes\": 2362778}"
+  },
+  {
+   "event": "decision",
+   "data": "{\"decision\": \"APPROVED\", \"reason\": \"All checks passed: duplicates (D1), bank (D2), 3-way match (D3) and data quality (D4). Work completed automatically: D4.1, D4.6. Signals noted (not blocking): D2.6 amount z-score 105.0 vs vendor history.\", \"failed\": [\"D2.6\"]}"
+  },
+  {
+   "event": "resolved",
+   "data": "{\"decision\": \"APPROVED\", \"payments\": [\"PAY-00001\"], \"notifications\": [], \"tasks\": []}"
+  }
+ ],
+ "notifications": [],
+ "tasks": [],
+ "wall_s": 2.82
+}

@@ -179,3 +179,16 @@ def registrable(domain: str) -> str:
 def levenshtein(a: str, b: str) -> int:
     from rapidfuzz.distance import Levenshtein
     return Levenshtein.distance(a, b)
+
+
+_DOC_TITLE_TAIL = re.compile(r"\s*[-–—|:,]?\s*\b(tax\s+invoice|commercial\s+invoice|proforma\s+invoice|invoice|bill\s+of\s+supply|credit\s+note|"
+                             r"debit\s+note)\s*$", re.I)
+
+
+def strip_doc_title(name: str | None) -> str | None:
+    """'Nilgiri Fresh Foods - TAX INVOICE' -> 'Nilgiri Fresh Foods': a title printed on the seller's line can be read into the name
+    (hosted suite H05). Only a trailing document title is removed; a name that is nothing but a title is left as read."""
+    if not name:
+        return name
+    out = _DOC_TITLE_TAIL.sub("", name).strip(" -–—|:,")
+    return out or name

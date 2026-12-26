@@ -1,0 +1,66 @@
+{
+ "file": "H09_debit_note.pdf",
+ "mode": "ocr",
+ "decision": "HOLD",
+ "reason": "Needs human review: D0.2 Titled DEBIT NOTE: an adjustment to an earlier invoice, not handled automatically; a person checks it against the original invoice.; D4.6 Vendor not found in vendor master ('Thamirabarani Cooling Technologies Pvt Ltd'); cannot verify bank or tax ID.; D4.7 No PO printed and no unique match.",
+ "children": null,
+ "docs": [
+  {
+   "run_id": "H-H09_debit_note",
+   "decision": "HOLD",
+   "reason": "Needs human review: D0.2 Titled DEBIT NOTE: an adjustment to an earlier invoice, not handled automatically; a person checks it against the original invoice.; D4.6 Vendor not found in vendor master ('Thamirabarani Cooling Technologies Pvt Ltd'); cannot verify bank or tax ID.; D4.7 No PO printed and no unique match.",
+   "failed": [
+    "D0.2:hold",
+    "D4.6:hold",
+    "D4.7:hold"
+   ],
+   "d02": {
+    "rule_id": "D0.2",
+    "passed": 0,
+    "severity": "hold",
+    "message": "Titled DEBIT NOTE: an adjustment to an earlier invoice, not handled automatically; a person checks it against the original invoice.",
+    "evidence": {
+     "llm": "invoice",
+     "title": "debit_note",
+     "titles": [
+      "debit_note"
+     ],
+     "invoice_label": true,
+     "conflict": "debit_note"
+    }
+   },
+   "ext": {
+    "document_type": "invoice",
+    "vendor_name": "Thamirabarani Cooling Technologies Pvt Ltd",
+    "vendor_tax_id": "33AAJCT8841B1ZE",
+    "invoice_number": "TCT-DN-118",
+    "invoice_date": "2026-12-22",
+    "due_date": null,
+    "po_number": null,
+    "currency": "INR",
+    "subtotal": 3200.0,
+    "tax_amount": 576.0,
+    "total": 3776.0
+   },
+   "lines": [
+    [
+     1.0,
+     3200.0,
+     3200.0
+    ]
+   ],
+   "bank": {
+    "account_holder": null,
+    "account_number": null,
+    "ifsc": null,
+    "swift": null,
+    "bank_name": null
+   },
+   "cached": true,
+   "readers": {
+    "text": true
+   }
+  }
+ ],
+ "wall_s": 0.1
+}

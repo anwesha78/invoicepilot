@@ -20,6 +20,7 @@ export default function RunPage({ runId, onDone }) {
   const [fileErr, setFileErr] = useState(null)
   const up = useAction()
   const cfg = useApi('/api/config')
+  const status = useApi('/api/status')
   const lim = cfg.data?.public_mode ? cfg.data.upload_limits : null
   const maxMb = cfg.data?.upload_limits?.max_mb || 25
   const demo = useAction()
@@ -105,6 +106,10 @@ export default function RunPage({ runId, onDone }) {
           <button onClick={upload} disabled={!file || up.busy} className="btn btn-primary mt-4 w-full justify-center">{up.busy ? 'Uploading…' : 'Read and decide'}</button>
           {up.error && <div className="mt-3"><ErrorBox error={up.error} title={/limit/i.test(up.error.message || '') ? 'Upload limit reached' : 'Upload failed'} /></div>}
           {lim && <p className="mt-3 text-xs text-ink-60">Public demo: up to {lim.per_ip_per_hour} live uploads per visitor per hour and {lim.per_day} per day in all, because they use free-tier model quota. The demo invoices replay recorded answers and are not limited.</p>}
+          {status.data && (!status.data.text_pdfs || !status.data.scans) && (
+            <p role="status" className="mt-3 border-l-2 border-amber-600 bg-amber-50 px-3 py-2 text-xs text-ink">
+              <strong>Model availability:</strong> {status.data.message} The demo invoices still replay recorded answers.
+            </p>)}
           {cfg.data?.reader_mode === 'cloud' && <p className="mt-3 text-xs text-ink-60">Hosted demo: scans and photos are read by two vision models (Gemini and Groq qwen) instead of OCR plus vision; the evaluated numbers come from the OCR plus vision configuration. If either reader is unavailable, the invoice is held, never approved.</p>}
           <p className="mt-3 text-xs text-ink-60">Uploads are read by live models (free tier), so a run takes from about 10 s for a text PDF to a minute or more for a scan.</p>
         </section>

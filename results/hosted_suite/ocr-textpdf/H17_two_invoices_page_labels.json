@@ -1,0 +1,135 @@
+{
+ "file": "H17_two_invoices_page_labels.pdf",
+ "mode": "ocr",
+ "decision": "SPLIT",
+ "reason": "File contained 2 invoices; split and processed separately: KTT/1201 -> HOLD; KTT/1202 -> HOLD",
+ "children": [
+  {
+   "run_id": "H-H17_two_invoices_page_la-1",
+   "decision": "HOLD",
+   "invoice_number": "KTT/1201",
+   "vendor": "Kaveri Tech Traders",
+   "total": 13381.2,
+   "reason": "Needs human review: D4.6 Vendor not found in vendor master ('Kaveri Tech Traders'); cannot verify bank or tax ID.; D4.7 No PO printed and no unique match."
+  },
+  {
+   "run_id": "H-H17_two_invoices_page_la-2",
+   "decision": "HOLD",
+   "invoice_number": "KTT/1202",
+   "vendor": "Kaveri Tech Traders",
+   "total": 17582.0,
+   "reason": "Needs human review: D4.6 Vendor not found in vendor master ('Kaveri Tech Traders'); cannot verify bank or tax ID.; D4.7 No PO printed and no unique match."
+  }
+ ],
+ "docs": [
+  {
+   "run_id": "H-H17_two_invoices_page_la-1",
+   "decision": "HOLD",
+   "reason": "Needs human review: D4.6 Vendor not found in vendor master ('Kaveri Tech Traders'); cannot verify bank or tax ID.; D4.7 No PO printed and no unique match.",
+   "failed": [
+    "D4.6:hold",
+    "D4.7:hold"
+   ],
+   "d02": {
+    "rule_id": "D0.2",
+    "passed": 1,
+    "severity": "info",
+    "message": "Document is an invoice (titled invoice on the page).",
+    "evidence": {
+     "llm": "invoice",
+     "title": "invoice",
+     "titles": [
+      "invoice"
+     ],
+     "invoice_label": true
+    }
+   },
+   "ext": {
+    "document_type": "invoice",
+    "vendor_name": "Kaveri Tech Traders",
+    "vendor_tax_id": "29ABKFK3391Q1ZD",
+    "invoice_number": "KTT/1201",
+    "invoice_date": "2026-12-23",
+    "due_date": null,
+    "po_number": null,
+    "currency": "INR",
+    "subtotal": 11340.0,
+    "tax_amount": 2041.2,
+    "total": 13381.2
+   },
+   "lines": [
+    [
+     6.0,
+     1890.0,
+     11340.0
+    ]
+   ],
+   "bank": {
+    "account_holder": null,
+    "account_number": "39201844617",
+    "ifsc": "SBIN0004012",
+    "swift": null,
+    "bank_name": null
+   },
+   "cached": false,
+   "readers": {
+    "text": true
+   }
+  },
+  {
+   "run_id": "H-H17_two_invoices_page_la-2",
+   "decision": "HOLD",
+   "reason": "Needs human review: D4.6 Vendor not found in vendor master ('Kaveri Tech Traders'); cannot verify bank or tax ID.; D4.7 No PO printed and no unique match.",
+   "failed": [
+    "D4.6:hold",
+    "D4.7:hold"
+   ],
+   "d02": {
+    "rule_id": "D0.2",
+    "passed": 1,
+    "severity": "info",
+    "message": "Document is an invoice (titled invoice on the page).",
+    "evidence": {
+     "llm": "invoice",
+     "title": "invoice",
+     "titles": [
+      "invoice"
+     ],
+     "invoice_label": true
+    }
+   },
+   "ext": {
+    "document_type": "invoice",
+    "vendor_name": "Kaveri Tech Traders",
+    "vendor_tax_id": "29ABKFK3391Q1ZD",
+    "invoice_number": "KTT/1202",
+    "invoice_date": "2026-12-23",
+    "due_date": null,
+    "po_number": null,
+    "currency": "INR",
+    "subtotal": 14900.0,
+    "tax_amount": 2682.0,
+    "total": 17582.0
+   },
+   "lines": [
+    [
+     2.0,
+     7450.0,
+     14900.0
+    ]
+   ],
+   "bank": {
+    "account_holder": null,
+    "account_number": "39201844617",
+    "ifsc": "SBIN0004012",
+    "swift": null,
+    "bank_name": null
+   },
+   "cached": true,
+   "readers": {
+    "text": true
+   }
+  }
+ ],
+ "wall_s": 2.7
+}

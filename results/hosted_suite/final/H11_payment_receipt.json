@@ -1,0 +1,65 @@
+{
+ "file": "H11_payment_receipt.pdf",
+ "mode": "cloud",
+ "decision": "REJECTED",
+ "reason": "D0.2 Classified as NOT_INVOICE (receipt); nothing to pay. The page is titled RECEIPT, has no invoice title or invoice number, and the reader agrees.",
+ "children": null,
+ "docs": [
+  {
+   "run_id": "H-H11_payment_receipt",
+   "decision": "REJECTED",
+   "reason": "D0.2 Classified as NOT_INVOICE (receipt); nothing to pay. The page is titled RECEIPT, has no invoice title or invoice number, and the reader agrees.",
+   "failed": [
+    "D0.2:reject",
+    "D4.6:hold",
+    "D4.7:hold"
+   ],
+   "d02": {
+    "rule_id": "D0.2",
+    "passed": 0,
+    "severity": "reject",
+    "message": "Classified as NOT_INVOICE (receipt); nothing to pay. The page is titled RECEIPT, has no invoice title or invoice number, and the reader agrees.",
+    "evidence": {
+     "llm": "receipt",
+     "title": "receipt",
+     "titles": [
+      "receipt"
+     ],
+     "invoice_label": false
+    }
+   },
+   "ext": {
+    "document_type": "receipt",
+    "vendor_name": "Nilgiri Fresh Foods",
+    "vendor_tax_id": "29AACCI7745M1ZX",
+    "invoice_number": null,
+    "invoice_date": "2026-12-24",
+    "due_date": null,
+    "po_number": null,
+    "currency": "INR",
+    "subtotal": 18450.0,
+    "tax_amount": null,
+    "total": 18450.0
+   },
+   "lines": [
+    [
+     1.0,
+     18450.0,
+     18450.0
+    ]
+   ],
+   "bank": {
+    "account_holder": null,
+    "account_number": null,
+    "ifsc": null,
+    "swift": null,
+    "bank_name": null
+   },
+   "cached": false,
+   "readers": {
+    "text": true
+   }
+  }
+ ],
+ "wall_s": 1.9
+}

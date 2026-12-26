@@ -1,0 +1,76 @@
+{
+ "file": "T05_Arithmetic_Error.pdf",
+ "mode": "cloud",
+ "decision": "HOLD",
+ "reason": "Needs human review: D3.7 Arithmetic does not add up (confirmed on re-read): line 2: qty x price = amount: read 24,350.00, should be 22,350.00; sum(lines) + charges - discount = subtotal: read 58,020.00, should be 60,020.00; subtotal + tax = total: read 70,823.60, should be 68,463.60. Corrected invoice requested.; D4.3 1 value(s) not found on the page: tax_amount.; D4.6 Vendor not found in vendor master ('Deccan Office Mart'); cannot verify bank or tax ID.; D4.7 PO 'PO-61420' not found and no unique correction.",
+ "children": null,
+ "docs": [
+  {
+   "run_id": "H-T05_Arithmetic_Error",
+   "decision": "HOLD",
+   "reason": "Needs human review: D3.7 Arithmetic does not add up (confirmed on re-read): line 2: qty x price = amount: read 24,350.00, should be 22,350.00; sum(lines) + charges - discount = subtotal: read 58,020.00, should be 60,020.00; subtotal + tax = total: read 70,823.60, should be 68,463.60. Corrected invoice requested.; D4.3 1 value(s) not found on the page: tax_amount.; D4.6 Vendor not found in vendor master ('Deccan Office Mart'); cannot verify bank or tax ID.; D4.7 PO 'PO-61420' not found and no unique correction.",
+   "failed": [
+    "D3.7:hold",
+    "D4.3:hold",
+    "D4.6:hold",
+    "D4.7:hold"
+   ],
+   "d02": {
+    "rule_id": "D0.2",
+    "passed": 1,
+    "severity": "info",
+    "message": "Document is an invoice (titled invoice on the page).",
+    "evidence": {
+     "llm": "invoice",
+     "title": "invoice",
+     "titles": [
+      "invoice"
+     ],
+     "invoice_label": true
+    }
+   },
+   "ext": {
+    "document_type": "invoice",
+    "vendor_name": "Deccan Office Mart",
+    "vendor_tax_id": "36AAHFD5520R1Z1",
+    "invoice_number": "DOM/26/7781",
+    "invoice_date": "2026-12-21",
+    "due_date": null,
+    "po_number": "PO-61420",
+    "currency": "INR",
+    "subtotal": 58020.0,
+    "tax_amount": 10443.6,
+    "total": 70823.6
+   },
+   "lines": [
+    [
+     12.0,
+     1890.0,
+     22680.0
+    ],
+    [
+     3.0,
+     7450.0,
+     24350.0
+    ],
+    [
+     10.0,
+     1299.0,
+     12990.0
+    ]
+   ],
+   "bank": {
+    "account_holder": null,
+    "account_number": "6012009845531",
+    "ifsc": "ICIC0000601",
+    "swift": null,
+    "bank_name": "ICICI Bank"
+   },
+   "cached": true,
+   "readers": {
+    "text": true
+   }
+  }
+ ],
+ "wall_s": 0.1
+}

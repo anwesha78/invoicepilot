@@ -1,0 +1,74 @@
+{
+ "file": "H01_title_left_two_col.pdf",
+ "mode": "ocr",
+ "decision": "HOLD",
+ "reason": "Needs human review: D4.6 Vendor not found in vendor master ('Meghdoot Retail Systems LLP'); cannot verify bank or tax ID.; D4.7 PO 'PO-41877' not found and no unique correction.",
+ "children": null,
+ "docs": [
+  {
+   "run_id": "H-H01_title_left_two_col",
+   "decision": "HOLD",
+   "reason": "Needs human review: D4.6 Vendor not found in vendor master ('Meghdoot Retail Systems LLP'); cannot verify bank or tax ID.; D4.7 PO 'PO-41877' not found and no unique correction.",
+   "failed": [
+    "D4.6:hold",
+    "D4.7:hold"
+   ],
+   "d02": {
+    "rule_id": "D0.2",
+    "passed": 1,
+    "severity": "info",
+    "message": "Document is an invoice (titled invoice on the page).",
+    "evidence": {
+     "llm": "invoice",
+     "title": "invoice",
+     "titles": [
+      "invoice"
+     ],
+     "invoice_label": true
+    }
+   },
+   "ext": {
+    "document_type": "invoice",
+    "vendor_name": "Meghdoot Retail Systems LLP",
+    "vendor_tax_id": "27AARFM5512Q1ZJ",
+    "invoice_number": "MRS/2627/0193",
+    "invoice_date": "2026-12-18",
+    "due_date": "2027-01-17",
+    "po_number": "PO-41877",
+    "currency": "INR",
+    "subtotal": 51180.0,
+    "tax_amount": 9212.4,
+    "total": 60392.4
+   },
+   "lines": [
+    [
+     40.0,
+     185.0,
+     7400.0
+    ],
+    [
+     4.0,
+     6450.0,
+     25800.0
+    ],
+    [
+     2.0,
+     8990.0,
+     17980.0
+    ]
+   ],
+   "bank": {
+    "account_holder": null,
+    "account_number": "912010047731552",
+    "ifsc": "UTIB0000123",
+    "swift": null,
+    "bank_name": "Axis Bank, Pune"
+   },
+   "cached": true,
+   "readers": {
+    "text": true
+   }
+  }
+ ],
+ "wall_s": 0.6
+}

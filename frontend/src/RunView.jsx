@@ -436,9 +436,35 @@ function Actions({ run, reload }) {
             <button disabled={busy} onClick={() => act(`/api/runs/${run.run_id}/review`, { action: 'reject', seconds: elapsed() }, 'Rejected by reviewer.')} className="btn flex-1 justify-center bg-oxblood text-white hover:bg-[#6f2323]">Reject</button>
           </div>
           <EditButton run={run} elapsed={elapsed} busy={busy} setBusy={setBusy} setErr={setErr} />
+          {run.sandbox?.ok && <SandboxButton run={run} busy={busy} setBusy={setBusy} setErr={setErr} />}
         </>}
       </div>
       {err && <ErrorBox error={err} title="Action failed" />}
+    </div>
+  )
+}
+
+function SandboxButton({ run, busy, setBusy, setErr }) {
+  const what = [!run.sandbox.vendor_known && 'vendor', !run.sandbox.po_known && 'PO'].filter(Boolean).join(' and ')
+  async function onboard() {
+    setBusy(true); setErr(null)
+    try {
+      const r = await post(`/api/runs/${run.run_id}/sandbox-onboard`, {})
+      if (r.rerun) go('run', r.rerun)
+    } catch (e) { setErr(e) } finally { setBusy(false) }
+  }
+  return (
+    <div className="mt-1 border border-dashed border-ink/30 p-3">
+      <p className="eyebrow mb-1">Demo convenience</p>
+      <button disabled={busy} onClick={onboard} className="btn w-full justify-center border border-ink/40 hover:bg-ink/5">
+        Add this {what} to the demo records and re-check
+      </button>
+      <p className="mt-2 text-xs text-ink-60">
+        Held only because the {what} {what.includes(' and ') ? 'are' : 'is'} unknown. This adds a sandbox vendor (name, tax ID and bank from this
+        invoice, marked "sandbox, verified by reviewer") and a PO with a goods receipt matching the invoice lines to the demo database, then re-runs
+        every check on the same file. Logged in the audit trail, never used in evaluation, removed by Reset demo. Later uploads from this vendor
+        are checked against this record (bank changes and duplicates are still caught).
+      </p>
     </div>
   )
 }

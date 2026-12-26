@@ -37,7 +37,7 @@ class PageIndex:
         for pg, ws in self.lines:
             for i in range(len(ws)):
                 acc = ""
-                for j in range(i, min(i + 5, len(ws))):
+                for j in range(i, min(i + 9, len(ws))):      # an IBAN printed in groups of 4 is up to 9 words (34 characters)
                     acc += norm_id(ws[j]["text"])
                     if acc == t or (len(t) >= 6 and t in acc and j == i):
                         return pg, self._box(ws[i:j + 1])

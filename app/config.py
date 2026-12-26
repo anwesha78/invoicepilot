@@ -41,6 +41,7 @@ CLOUD_MAX_PAGES = int(os.getenv("CLOUD_MAX_PAGES", "4"))
 # 1600 px JPEGs anyway). Keeps a large-format scan from needing GBs of RAM.
 CLOUD_MAX_SIDE = int(os.getenv("CLOUD_MAX_SIDE", "1800"))
 # runs processed at the same time in cloud mode (RAM on a 512 MB host); others wait their turn. 0 = no limit.
+CLOUD_CHAIN_BUDGET_S = float(os.getenv("CLOUD_CHAIN_BUDGET_S", "150"))   # cloud mode: total time one reader's fallback chain may take
 CLOUD_CONCURRENT_RUNS = int(os.getenv("CLOUD_CONCURRENT_RUNS", "1"))
 # Upscale low-resolution scans (< 180 dpi on the page's short side) to ~300 dpi before OCR only (the vision reader still gets the original).
 # Experiment from the test-v1 error analysis (150 dpi scans misread); kept only if dev improves with no new false approval.

@@ -1,0 +1,356 @@
+{
+ "case_id": "dev-039-d3-qty-over-received",
+ "split": "dev",
+ "gt": {
+  "case_id": "dev-039-d3-qty-over-received",
+  "split": "dev",
+  "scenario": "d3-qty-over-received",
+  "template": "handwritten",
+  "template_seen": true,
+  "format": "born_digital",
+  "file": "dev-039-d3-qty-over-received.pdf",
+  "file_type": "pdf",
+  "currency": "GBP",
+  "vendor_id": "DX4",
+  "sender_email": "accounts@ashbycranevalvesltd.co.uk",
+  "defences": [
+   "D3"
+  ],
+  "defects": [],
+  "hard_negative": false,
+  "expected": {
+   "decision": "PARTIAL",
+   "doc_type": "invoice",
+   "rule_ids": [
+    "D3.2"
+   ],
+   "autofills": [],
+   "corrections": [],
+   "vendor_request": [],
+   "children": [],
+   "payable": 1480.34
+  },
+  "fields": {
+   "document_type": "invoice",
+   "vendor_name": "Ashby Crane Valves Ltd",
+   "vendor_tax_id": "GB745243460",
+   "invoice_number": "AC1707",
+   "invoice_date": "2026-12-17",
+   "due_date": null,
+   "payment_terms": "Net 30",
+   "po_number": "PO-30070",
+   "currency": "GBP",
+   "billing_period": null,
+   "line_items": [
+    {
+     "item_code": "AC-CHK40",
+     "description": "Check valve DN40 PN16",
+     "quantity": 10.0,
+     "unit_price": 91.29,
+     "amount": 912.9
+    },
+    {
+     "item_code": "AC-VLV25",
+     "description": "Stainless ball valve DN25",
+     "quantity": 10.0,
+     "unit_price": 72.7,
+     "amount": 727.0
+    },
+    {
+     "item_code": "AC-GSK50",
+     "description": "Spiral wound gasket DN50",
+     "quantity": 2.0,
+     "unit_price": 11.51,
+     "amount": 23.02
+    }
+   ],
+   "extra_charges": [],
+   "subtotal": 1662.92,
+   "tax_rate": 0.0,
+   "tax_amount": 0.0,
+   "total": 1662.92,
+   "amount_in_words": null,
+   "prices_include_tax": false,
+   "bank": {
+    "account_holder": "Ashby Crane Valves Ltd",
+    "account_number": "GB96BARC22419027115676",
+    "ifsc": null,
+    "swift": "BARCGB22XXX",
+    "bank_name": "Barclays Bank UK"
+   }
+  },
+  "truth": {
+   "subtotal": 1662.92,
+   "tax_amount": 0.0,
+   "total": 1662.92,
+   "vendor_id": "DX4",
+   "po_id": "PO-30070",
+   "invoice_number": "AC1707"
+  },
+  "preconditions": [],
+  "damage": {},
+  "note": "",
+  "extra": {},
+  "original": null
+ },
+ "ok": true,
+ "decision": "PARTIAL",
+ "reason": "Pay GBP 1,480.34 for received, correctly priced lines; hold GBP 182.58: D3.2 Line 1 (AC-CHK40): billed 10 but only 8 received and not yet billed (GRN 8, billed before 0).",
+ "kind": "PARTIAL",
+ "rules": [
+  {
+   "rule_id": "D3.2",
+   "defence": "D3",
+   "name": "Qty billed <= received",
+   "passed": false,
+   "severity": "partial",
+   "message": "Line 1 (AC-CHK40): billed 10 but only 8 received and not yet billed (GRN 8, billed before 0).",
+   "evidence": {
+    "issues": [
+     {
+      "line": 1,
+      "item": "AC-CHK40",
+      "billed": 10.0,
+      "received_unbilled": 8.0,
+      "received": 8.0,
+      "billed_before": 0.0
+     }
+    ]
+   },
+   "weight": 0.0,
+   "na": false
+  }
+ ],
+ "ext": {
+  "document_type": "invoice",
+  "vendor_name": "AC Ashby Crane Valves Ltd",
+  "vendor_tax_id": "GB745243460",
+  "vendor_address": "97 Hafenstrasse, Leeds",
+  "invoice_number": "AC1707",
+  "invoice_date": "2026-12-17",
+  "due_date": "2027-01-16",
+  "payment_terms": "Net 30",
+  "po_number": "PO-30070",
+  "currency": "GBP",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "AC-CHK40",
+    "description": "Check valve DN40 PN16",
+    "quantity": 10.0,
+    "unit_price": 91.29,
+    "amount": 912.9,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "AC-VLV25",
+    "description": "Stainless ball valve DN25",
+    "quantity": 10.0,
+    "unit_price": 72.7,
+    "amount": 727.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "AC-GSK50",
+    "description": "Spiral wound gasket DN50",
+    "quantity": 2.0,
+    "unit_price": 11.51,
+    "amount": 23.02,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 1662.92,
+  "tax_rate": 0.0,
+  "tax_amount": 0.0,
+  "tax_breakdown": [
+   {
+    "rate": 0.0,
+    "taxable": 1662.92,
+    "tax": 0.0
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 1662.92,
+  "amount_in_words": null,
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Ashby Crane Valves Ltd",
+   "account_number": "GB96BARC22419027115676",
+   "ifsc": null,
+   "swift": "BARCGB22XXX",
+   "bank_name": "Barclays Bank UK"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "ext_read": {
+  "document_type": "invoice",
+  "vendor_name": "AC Ashby Crane Valves Ltd",
+  "vendor_tax_id": "GB745243460",
+  "vendor_address": "97 Hafenstrasse, Leeds",
+  "invoice_number": "AC1707",
+  "invoice_date": "2026-12-17",
+  "due_date": null,
+  "payment_terms": "Net 30",
+  "po_number": "PO-30070",
+  "currency": "GBP",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "AC-CHK40",
+    "description": "Check valve DN40 PN16",
+    "quantity": 10.0,
+    "unit_price": 91.29,
+    "amount": 912.9,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "AC-VLV25",
+    "description": "Stainless ball valve DN25",
+    "quantity": 10.0,
+    "unit_price": 72.7,
+    "amount": 727.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "AC-GSK50",
+    "description": "Spiral wound gasket DN50",
+    "quantity": 2.0,
+    "unit_price": 11.51,
+    "amount": 23.02,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 1662.92,
+  "tax_rate": 0.0,
+  "tax_amount": 0.0,
+  "tax_breakdown": [
+   {
+    "rate": 0.0,
+    "taxable": 1662.92,
+    "tax": 0.0
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 1662.92,
+  "amount_in_words": null,
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Ashby Crane Valves Ltd",
+   "account_number": "GB96BARC22419027115676",
+   "ifsc": null,
+   "swift": "BARCGB22XXX",
+   "bank_name": "Barclays Bank UK"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "fills": [
+  {
+   "field": "due_date",
+   "value": "2027-01-16",
+   "source": "terms",
+   "how": "invoice date + 'Net 30'"
+  }
+ ],
+ "corrections": [],
+ "missing": [],
+ "timings": {
+  "intake": 9.7,
+  "read": 45.8,
+  "extract": 4.0,
+  "verify": 48.9,
+  "match": 25.9,
+  "D0": 5.0,
+  "D1": 19.5,
+  "D2": 7.6,
+  "D3": 4.8,
+  "D4": 6.4,
+  "decide": 7.3,
+  "resolve": 192.2,
+  "total": 755.0,
+  "complete": 755.0
+ },
+ "cost_usd": 0.0003936,
+ "cached": true,
+ "readers": {
+  "text": {
+   "ok": true,
+   "model": "gemini:gemini-3.5-flash-lite",
+   "ms": 4177,
+   "cached": true,
+   "error": null,
+   "tried": [
+    {
+     "model": "gemini:gemini-3.5-flash-lite",
+     "ok": true,
+     "ms": 4177,
+     "cached": true,
+     "error": null
+    }
+   ],
+   "engine": null
+  }
+ },
+ "quality": {
+  "kind": "text"
+ },
+ "vendor_id": "DX4",
+ "po_id": "PO-30070",
+ "po_source": "invoice",
+ "internal_ref": null,
+ "payable": 1480.34,
+ "children": null,
+ "audit": [
+  {
+   "event": "intake",
+   "data": "{\"filename\": \"dev-039-d3-qty-over-received.pdf\", \"sha256\": \"b602c6b0422d393ca8b068be1a06d6d20a6b5b57191d35cf669b259dbeb0a45f\", \"sender\": \"accounts@ashbycranevalvesltd.co.uk\", \"bytes\": 2996}"
+  },
+  {
+   "event": "decision",
+   "data": "{\"decision\": \"PARTIAL\", \"reason\": \"Pay GBP 1,480.34 for received, correctly priced lines; hold GBP 182.58: D3.2 Line 1 (AC-CHK40): billed 10 but only 8 received and not yet billed (GRN 8, billed before 0).\", \"failed\": [\"D3.2\"]}"
+  },
+  {
+   "event": "resolved",
+   "data": "{\"decision\": \"PARTIAL\", \"payments\": [\"PAY-00001\"], \"notifications\": [\"N-00001\", \"N-00002\"], \"tasks\": []}"
+  }
+ ],
+ "notifications": [
+  {
+   "kind": "warehouse_check",
+   "to_role": "warehouse",
+   "to_email": "meowyadav2+warehouse@gmail.com",
+   "subject": "GRN check: PO PO-30070 / invoice AC1707",
+   "status": "logged"
+  },
+  {
+   "kind": "po_owner_note",
+   "to_role": "po_owner",
+   "to_email": "meowyadav2+po.neha@gmail.com",
+   "subject": "PO PO-30070 is 89% consumed",
+   "status": "logged"
+  }
+ ],
+ "tasks": [],
+ "wall_s": 0.79
+}

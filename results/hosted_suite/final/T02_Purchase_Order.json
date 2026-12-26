@@ -1,0 +1,75 @@
+{
+ "file": "T02_Purchase_Order.pdf",
+ "mode": "cloud",
+ "decision": "REJECTED",
+ "reason": "D0.2 Classified as NOT_INVOICE (purchase order); nothing to pay. The page is titled PURCHASE ORDER, has no invoice title or invoice number, and the reader agrees.",
+ "children": null,
+ "docs": [
+  {
+   "run_id": "H-T02_Purchase_Order",
+   "decision": "REJECTED",
+   "reason": "D0.2 Classified as NOT_INVOICE (purchase order); nothing to pay. The page is titled PURCHASE ORDER, has no invoice title or invoice number, and the reader agrees.",
+   "failed": [
+    "D0.2:reject",
+    "D4.6:hold",
+    "D4.7:hold"
+   ],
+   "d02": {
+    "rule_id": "D0.2",
+    "passed": 0,
+    "severity": "reject",
+    "message": "Classified as NOT_INVOICE (purchase order); nothing to pay. The page is titled PURCHASE ORDER, has no invoice title or invoice number, and the reader agrees.",
+    "evidence": {
+     "llm": "purchase_order",
+     "title": "purchase_order",
+     "titles": [
+      "purchase_order"
+     ],
+     "invoice_label": false
+    }
+   },
+   "ext": {
+    "document_type": "purchase_order",
+    "vendor_name": "Kaveri Tech Traders",
+    "vendor_tax_id": null,
+    "invoice_number": null,
+    "invoice_date": null,
+    "due_date": null,
+    "po_number": "PO-88214",
+    "currency": "INR",
+    "subtotal": 58020.0,
+    "tax_amount": 10443.6,
+    "total": 68463.6
+   },
+   "lines": [
+    [
+     12.0,
+     1890.0,
+     22680.0
+    ],
+    [
+     3.0,
+     7450.0,
+     22350.0
+    ],
+    [
+     10.0,
+     1299.0,
+     12990.0
+    ]
+   ],
+   "bank": {
+    "account_holder": null,
+    "account_number": null,
+    "ifsc": null,
+    "swift": null,
+    "bank_name": null
+   },
+   "cached": true,
+   "readers": {
+    "text": true
+   }
+  }
+ ],
+ "wall_s": 0.1
+}

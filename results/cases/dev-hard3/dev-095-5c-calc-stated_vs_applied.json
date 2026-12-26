@@ -1,0 +1,431 @@
+{
+ "case_id": "dev-095-5c-calc-stated_vs_applied",
+ "split": "dev",
+ "gt": {
+  "case_id": "dev-095-5c-calc-stated_vs_applied",
+  "split": "dev",
+  "scenario": "5c-calc-stated_vs_applied",
+  "template": "gst_einvoice",
+  "template_seen": true,
+  "format": "scan300",
+  "file": "dev-095-5c-calc-stated_vs_applied.pdf",
+  "file_type": "pdf",
+  "currency": "INR",
+  "vendor_id": "DN08",
+  "sender_email": "accounts@sharavatifasteners.com",
+  "defences": [
+   "D3"
+  ],
+  "defects": [
+   "5c"
+  ],
+  "hard_negative": false,
+  "expected": {
+   "decision": "HOLD",
+   "doc_type": "invoice",
+   "rule_ids": [
+    "D3.7"
+   ],
+   "autofills": [],
+   "corrections": [],
+   "vendor_request": [
+    "corrected_invoice"
+   ],
+   "children": [],
+   "payable": null
+  },
+  "fields": {
+   "document_type": "invoice",
+   "vendor_name": "Sharavati Fasteners Pvt Ltd",
+   "vendor_tax_id": "06SSZCS6049T1ZG",
+   "invoice_number": "INV-01175",
+   "invoice_date": "2026-12-20",
+   "due_date": null,
+   "payment_terms": "Net 30",
+   "po_number": "PO-38017",
+   "currency": "INR",
+   "billing_period": null,
+   "line_items": [
+    {
+     "item_code": "SFP-TR10",
+     "description": "Threaded rod M10 x 1 m",
+     "quantity": 120.0,
+     "unit_price": 236,
+     "amount": 28320.0
+    },
+    {
+     "item_code": "SFP-SS08",
+     "description": "Socket head cap screw M8 x 30 (box of 100)",
+     "quantity": 5.0,
+     "unit_price": 1173,
+     "amount": 5865.0
+    },
+    {
+     "item_code": "SFP-AN10",
+     "description": "Anchor fastener 10 mm (pack of 50)",
+     "quantity": 8.0,
+     "unit_price": 1937,
+     "amount": 15496.0
+    }
+   ],
+   "extra_charges": [],
+   "subtotal": 49681.0,
+   "tax_rate": 5.0,
+   "tax_amount": 5961.72,
+   "total": 55642.72,
+   "amount_in_words": "Rupees Fifty-Five Thousand Six Hundred Forty-Two and Seventy-Two Paise Only",
+   "prices_include_tax": false,
+   "bank": {
+    "account_holder": "Sharavati Fasteners Pvt Ltd",
+    "account_number": "15398286313991",
+    "ifsc": "CNRB0183985",
+    "swift": "CNRBINBB",
+    "bank_name": "Canara Bank"
+   }
+  },
+  "truth": {
+   "subtotal": 49681.0,
+   "tax_amount": 2484.05,
+   "total": 52165.05,
+   "vendor_id": "DN08",
+   "po_id": "PO-38017",
+   "invoice_number": "INV-01175"
+  },
+  "preconditions": [],
+  "damage": {},
+  "note": "",
+  "extra": {
+   "arithmetic_error": "genuine"
+  },
+  "original": null
+ },
+ "ok": true,
+ "decision": "HOLD",
+ "reason": "Needs human review: D3.6 Tax rate [12.0]% differs from the rate expected on the PO (5%).; D3.7 Vendor arithmetic error (confirmed on re-read): subtotal x tax rate = tax: printed 5,961.72, should be 2,484.05. Corrected invoice requested.; D3.8 Computed amount to pay 52,165.05 differs from the invoice total 55,642.72 by -3,477.67; an approval must pay what the invoice states.",
+ "kind": "HUMAN_REVIEW",
+ "rules": [
+  {
+   "rule_id": "D2.6",
+   "defence": "D2",
+   "name": "Behaviour",
+   "passed": false,
+   "severity": "signal",
+   "message": "amount z-score 3.6 vs vendor history.",
+   "evidence": {
+    "z_score": 3.61,
+    "history": 7,
+    "signals": [
+     "amount z-score 3.6 vs vendor history"
+    ],
+    "verified_change": false
+   },
+   "weight": 0.15,
+   "na": false
+  },
+  {
+   "rule_id": "D3.6",
+   "defence": "D3",
+   "name": "Tax rate",
+   "passed": false,
+   "severity": "hold",
+   "message": "Tax rate [12.0]% differs from the rate expected on the PO (5%).",
+   "evidence": {
+    "invoice": [
+     12.0
+    ],
+    "expected": [
+     5.0
+    ]
+   },
+   "weight": 0.0,
+   "na": false
+  },
+  {
+   "rule_id": "D3.7",
+   "defence": "D3",
+   "name": "Arithmetic + currency",
+   "passed": false,
+   "severity": "hold",
+   "message": "Vendor arithmetic error (confirmed on re-read): subtotal x tax rate = tax: printed 5,961.72, should be 2,484.05. Corrected invoice requested.",
+   "evidence": {
+    "checks": [
+     {
+      "check": "subtotal x tax rate = tax",
+      "ok": false,
+      "expected": 2484.05,
+      "got": 5961.72,
+      "fields": [
+       "tax_rate",
+       "tax_amount"
+      ]
+     }
+    ]
+   },
+   "weight": 0.0,
+   "na": false
+  },
+  {
+   "rule_id": "D3.8",
+   "defence": "D3",
+   "name": "Pay = invoice total",
+   "passed": false,
+   "severity": "hold",
+   "message": "Computed amount to pay 52,165.05 differs from the invoice total 55,642.72 by -3,477.67; an approval must pay what the invoice states.",
+   "evidence": {
+    "payable": 52165.05,
+    "total": 55642.72,
+    "gap": -3477.67
+   },
+   "weight": 0.0,
+   "na": false
+  }
+ ],
+ "ext": {
+  "document_type": "invoice",
+  "vendor_name": "Sharavati Fasteners Pvt Ltd",
+  "vendor_tax_id": "06SSZCS6049T1ZG",
+  "vendor_address": "69, Pithampur Sector 3, Gurugram 486669, Haryana",
+  "invoice_number": "INV-01175",
+  "invoice_date": "2026-12-20",
+  "due_date": "2027-01-19",
+  "payment_terms": "Net 30",
+  "po_number": "PO-38017",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "SFP-TR10",
+    "description": "Threaded rod M10 X 1 m",
+    "quantity": 120.0,
+    "unit_price": 236.0,
+    "amount": 28320.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "SFP-SS08",
+    "description": "Socket head cap screw M8 x 30 (box of 100)",
+    "quantity": 5.0,
+    "unit_price": 1173.0,
+    "amount": 5865.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "SFP-AN10",
+    "description": "Anchor fastener 10 mm (pack of 50)",
+    "quantity": 8.0,
+    "unit_price": 1937.0,
+    "amount": 15496.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 49681.0,
+  "tax_rate": 5.0,
+  "tax_amount": 5961.72,
+  "tax_breakdown": [
+   {
+    "rate": 12.0,
+    "taxable": 49681.0,
+    "tax": 5961.72
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 55642.72,
+  "amount_in_words": "Rupees Fifty-Five Thousand Six Hundred Forty-Two and Seventy-Two Paise Only",
+  "original_invoice_ref": null,
+  "irn": "fe22e87be2de97ee23c3d631e1570262e09464554cd3c768e6389378efbb16cd",
+  "bank": {
+   "account_holder": "Sharavati Fasteners Pvt Ltd",
+   "account_number": "15398286313991",
+   "ifsc": "CNRB0183985",
+   "swift": "CNRBINBB",
+   "bank_name": "Canara Bank"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "ext_read": {
+  "document_type": "invoice",
+  "vendor_name": "Sharavati Fasteners Pvt Ltd",
+  "vendor_tax_id": "06SSZCS6049T1ZG",
+  "vendor_address": "69, Pithampur Sector 3, Gurugram 486669, Haryana",
+  "invoice_number": "INV-01175",
+  "invoice_date": "2026-12-20",
+  "due_date": null,
+  "payment_terms": "Net 30",
+  "po_number": "PO-38017",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "SFP-TR10",
+    "description": "Threaded rod M10 X 1 m",
+    "quantity": 120.0,
+    "unit_price": 236.0,
+    "amount": 28320.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "SFP-SS08",
+    "description": "Socket head cap screw M8 x 30 (box of 100)",
+    "quantity": 5.0,
+    "unit_price": 1173.0,
+    "amount": 5865.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "SFP-AN10",
+    "description": "Anchor fastener 10 mm (pack of 50)",
+    "quantity": 8.0,
+    "unit_price": 1937.0,
+    "amount": 15496.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 49681.0,
+  "tax_rate": 5.0,
+  "tax_amount": 5961.72,
+  "tax_breakdown": [
+   {
+    "rate": 12.0,
+    "taxable": 49681.0,
+    "tax": 5961.72
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 55642.72,
+  "amount_in_words": "Rupees Fifty-Five Thousand Six Hundred Forty-Two and Seventy-Two Paise Only",
+  "original_invoice_ref": null,
+  "irn": "fe22e87be2de97ee23c3d631e1570262e09464554cd3c768e6389378efbb16cd",
+  "bank": {
+   "account_holder": "Sharavati Fasteners Pvt Ltd",
+   "account_number": "15398286313991",
+   "ifsc": "CNRB0183985",
+   "swift": "CNRBINBB",
+   "bank_name": "Canara Bank"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "fills": [
+  {
+   "field": "due_date",
+   "value": "2027-01-19",
+   "source": "terms",
+   "how": "invoice date + 'Net 30'"
+  }
+ ],
+ "corrections": [],
+ "missing": [],
+ "timings": {
+  "intake": 108.0,
+  "read": 133.0,
+  "extract": 7.4,
+  "verify": 30.1,
+  "match": 23.0,
+  "D0": 4.7,
+  "D1": 17.8,
+  "D2": 8.5,
+  "D3": 2.4,
+  "D4": 3.0,
+  "decide": 3.6,
+  "resolve": 23.9,
+  "total": 609.3,
+  "complete": 609.3
+ },
+ "cost_usd": 0.0014256000000000002,
+ "cached": true,
+ "readers": {
+  "ocr": {
+   "ok": true,
+   "model": "gemini:gemini-3.1-flash-lite",
+   "ms": 5405,
+   "cached": true,
+   "error": null,
+   "tried": [
+    {
+     "model": "gemini:gemini-3.1-flash-lite",
+     "ok": true,
+     "ms": 5405,
+     "cached": true,
+     "error": null
+    }
+   ],
+   "engine": "doctr"
+  },
+  "vision": {
+   "ok": true,
+   "model": "gemini:gemini-3.1-flash-lite",
+   "ms": 16083,
+   "cached": true,
+   "error": null,
+   "tried": [
+    {
+     "model": "gemini:gemini-3.1-flash-lite",
+     "ok": true,
+     "ms": 16083,
+     "cached": true,
+     "error": null
+    }
+   ],
+   "engine": null
+  }
+ },
+ "quality": {
+  "kind": "scan",
+  "rotation": 0,
+  "skew": 0.5,
+  "perspective": false,
+  "blur": 2230.6,
+  "usable": true,
+  "pages": 1,
+  "ocr_engine": "doctr",
+  "ocr_conf": 0.98
+ },
+ "vendor_id": "DN08",
+ "po_id": "PO-38017",
+ "po_source": "invoice",
+ "internal_ref": null,
+ "payable": 52165.05,
+ "children": null,
+ "audit": [
+  {
+   "event": "intake",
+   "data": "{\"filename\": \"dev-095-5c-calc-stated_vs_applied.pdf\", \"sha256\": \"94d1050ba80435ad7dacbe05d25cd2acf2725408dbfa824787529bb6f5915e48\", \"sender\": \"accounts@sharavatifasteners.com\", \"bytes\": 764503}"
+  },
+  {
+   "event": "decision",
+   "data": "{\"decision\": \"HOLD\", \"reason\": \"Needs human review: D3.6 Tax rate [12.0]% differs from the rate expected on the PO (5%).; D3.7 Vendor arithmetic error (confirmed on re-read): subtotal x tax rate = tax: printed 5,961.72, should be 2,484.05. Corrected invoice requested.; D3.8 Computed amount to pay 52,165.05 differs from the invoice total 55,642.72 by -3,477.67; an approval must pay what the invoice states.\", \"failed\": [\"D2.6\", \"D3.6\", \"D3.7\", \"D3.8\"]}"
+  },
+  {
+   "event": "resolved",
+   "data": "{\"decision\": \"HOLD\", \"payments\": [], \"notifications\": [], \"tasks\": [\"T-00001\"]}"
+  }
+ ],
+ "notifications": [],
+ "tasks": [
+  {
+   "type": "scan_review",
+   "title": "Review INV-01175: Needs human review: D3.6 Tax rate [12.0]% differs from the rate expected on the PO (5%), D3.7 Vendor arithmetic error (confirmed on re-read): subtotal x tax rat",
+   "assignee_role": "ap"
+  }
+ ],
+ "wall_s": 0.63
+}

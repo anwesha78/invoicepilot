@@ -1,0 +1,75 @@
+{
+ "file": "H30_known_photo.jpg",
+ "mode": "cloud",
+ "decision": "APPROVED",
+ "reason": "All checks passed: duplicates (D1), bank (D2), 3-way match (D3) and data quality (D4). Work completed automatically: D4.1, D4.6. Signals noted (not blocking): D2.6 amount z-score 20.5 vs vendor history.",
+ "children": null,
+ "docs": [
+  {
+   "run_id": "H-H30_known_photo",
+   "decision": "APPROVED",
+   "reason": "All checks passed: duplicates (D1), bank (D2), 3-way match (D3) and data quality (D4). Work completed automatically: D4.1, D4.6. Signals noted (not blocking): D2.6 amount z-score 20.5 vs vendor history.",
+   "failed": [
+    "D2.6:signal"
+   ],
+   "d02": {
+    "rule_id": "D0.2",
+    "passed": 1,
+    "severity": "info",
+    "message": "Document is an invoice (titled invoice on the page).",
+    "evidence": {
+     "llm": "invoice",
+     "title": "invoice",
+     "titles": [
+      "invoice"
+     ],
+     "invoice_label": true
+    }
+   },
+   "ext": {
+    "document_type": "invoice",
+    "vendor_name": "Suryoday Tooling Industries",
+    "vendor_tax_id": "29SXYCN8439R1Z2",
+    "invoice_number": "STI/26-27/921",
+    "invoice_date": "2026-12-24",
+    "due_date": "2027-01-23",
+    "po_number": "PO-90017",
+    "currency": "INR",
+    "subtotal": 229980.0,
+    "tax_amount": 41396.4,
+    "total": 271376.4
+   },
+   "lines": [
+    [
+     25.0,
+     3203.0,
+     80075.0
+    ],
+    [
+     20.0,
+     1504.0,
+     30080.0
+    ],
+    [
+     25.0,
+     4793.0,
+     119825.0
+    ]
+   ],
+   "bank": {
+    "account_holder": null,
+    "account_number": "39476939884126",
+    "ifsc": "UTIB0329069",
+    "swift": null,
+    "bank_name": "Axis Bank"
+   },
+   "cached": false,
+   "readers": {
+    "vision2": true,
+    "vision": true,
+    "transcribe": true
+   }
+  }
+ ],
+ "wall_s": 24.5
+}

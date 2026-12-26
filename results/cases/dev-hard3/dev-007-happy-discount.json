@@ -1,0 +1,303 @@
+{
+ "case_id": "dev-007-happy-discount",
+ "split": "dev",
+ "gt": {
+  "case_id": "dev-007-happy-discount",
+  "split": "dev",
+  "scenario": "happy-discount",
+  "template": "minimal",
+  "template_seen": true,
+  "format": "born_digital",
+  "file": "dev-007-happy-discount.pdf",
+  "file_type": "pdf",
+  "currency": "INR",
+  "vendor_id": "D07",
+  "sender_email": "accounts@bhoomielectricalsindus.in",
+  "defences": [],
+  "defects": [],
+  "hard_negative": false,
+  "expected": {
+   "decision": "APPROVED",
+   "doc_type": "invoice",
+   "rule_ids": [],
+   "autofills": [],
+   "corrections": [],
+   "vendor_request": [],
+   "children": [],
+   "payable": null
+  },
+  "fields": {
+   "document_type": "invoice",
+   "vendor_name": "Bhoomi Electricals Industries",
+   "vendor_tax_id": "07BVWCC8900C1ZB",
+   "invoice_number": "BEI/26-27/1389",
+   "invoice_date": "2026-12-18",
+   "due_date": "2027-02-01",
+   "payment_terms": "Net 45",
+   "po_number": "PO-30011",
+   "currency": "INR",
+   "billing_period": null,
+   "line_items": [
+    {
+     "item_code": "BEI-DB8W",
+     "description": "Distribution board 8-way TPN",
+     "quantity": 25.0,
+     "unit_price": 5740,
+     "amount": 143500.0
+    },
+    {
+     "item_code": "BEI-MCB32",
+     "description": "MCB 32A 3-pole C-curve",
+     "quantity": 20.0,
+     "unit_price": 1627,
+     "amount": 32540.0
+    }
+   ],
+   "extra_charges": [],
+   "subtotal": 172519.2,
+   "tax_rate": 18.0,
+   "tax_amount": 31053.46,
+   "total": 203572.66,
+   "amount_in_words": null,
+   "prices_include_tax": false,
+   "bank": {
+    "account_holder": "Bhoomi Electricals Industries",
+    "account_number": "76956090804628",
+    "ifsc": "HDFC0485640",
+    "swift": "HDFCINBB",
+    "bank_name": "HDFC Bank"
+   }
+  },
+  "truth": {
+   "subtotal": 172519.2,
+   "tax_amount": 31053.46,
+   "total": 203572.66,
+   "vendor_id": "D07",
+   "po_id": "PO-30011",
+   "invoice_number": "BEI/26-27/1389"
+  },
+  "preconditions": [],
+  "damage": {},
+  "note": "discount",
+  "extra": {},
+  "original": null
+ },
+ "ok": true,
+ "decision": "APPROVED",
+ "reason": "All checks passed: duplicates (D1), bank (D2), 3-way match (D3) and data quality (D4). Signals noted (not blocking): D2.6 amount z-score 6.9 vs vendor history.",
+ "kind": "STRAIGHT_THROUGH",
+ "rules": [
+  {
+   "rule_id": "D2.6",
+   "defence": "D2",
+   "name": "Behaviour",
+   "passed": false,
+   "severity": "signal",
+   "message": "amount z-score 6.9 vs vendor history.",
+   "evidence": {
+    "z_score": 6.86,
+    "history": 8,
+    "signals": [
+     "amount z-score 6.9 vs vendor history"
+    ],
+    "verified_change": false
+   },
+   "weight": 0.15,
+   "na": false
+  }
+ ],
+ "ext": {
+  "document_type": "invoice",
+  "vendor_name": "BHOOMI ELECTRICALS INDUSTRIES",
+  "vendor_tax_id": "07BVWCC8900C1ZB",
+  "vendor_address": "188, Okhla Phase III, New Delhi 444396, Delhi",
+  "invoice_number": "BEI/26-27/1389",
+  "invoice_date": "2026-12-18",
+  "due_date": "2027-02-01",
+  "payment_terms": "Net 45",
+  "po_number": "PO-30011",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "BEI-DB8W",
+    "description": "Distribution board 8-way TPN",
+    "quantity": 25.0,
+    "unit_price": 5740.0,
+    "amount": 143500.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "BEI-MCB32",
+    "description": "MCB 32A 3-pole C-curve",
+    "quantity": 20.0,
+    "unit_price": 1627.0,
+    "amount": 32540.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 172519.2,
+  "tax_rate": 18.0,
+  "tax_amount": 31053.46,
+  "tax_breakdown": [
+   {
+    "rate": 18.0,
+    "taxable": 172519.2,
+    "tax": 31053.46
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": 3520.8,
+  "total": 203572.66,
+  "amount_in_words": null,
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Bhoomi Electricals Industries",
+   "account_number": "76956090804628",
+   "ifsc": "HDFC0485640",
+   "swift": "HDFCINBB",
+   "bank_name": "HDFC Bank"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "ext_read": {
+  "document_type": "invoice",
+  "vendor_name": "BHOOMI ELECTRICALS INDUSTRIES",
+  "vendor_tax_id": "07BVWCC8900C1ZB",
+  "vendor_address": "188, Okhla Phase III, New Delhi 444396, Delhi",
+  "invoice_number": "BEI/26-27/1389",
+  "invoice_date": "2026-12-18",
+  "due_date": "2027-02-01",
+  "payment_terms": "Net 45",
+  "po_number": "PO-30011",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "BEI-DB8W",
+    "description": "Distribution board 8-way TPN",
+    "quantity": 25.0,
+    "unit_price": 5740.0,
+    "amount": 143500.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "BEI-MCB32",
+    "description": "MCB 32A 3-pole C-curve",
+    "quantity": 20.0,
+    "unit_price": 1627.0,
+    "amount": 32540.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 172519.2,
+  "tax_rate": 18.0,
+  "tax_amount": 31053.46,
+  "tax_breakdown": [
+   {
+    "rate": 18.0,
+    "taxable": 172519.2,
+    "tax": 31053.46
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": 3520.8,
+  "total": 203572.66,
+  "amount_in_words": null,
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Bhoomi Electricals Industries",
+   "account_number": "76956090804628",
+   "ifsc": "HDFC0485640",
+   "swift": "HDFCINBB",
+   "bank_name": "HDFC Bank"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "fills": [],
+ "corrections": [],
+ "missing": [],
+ "timings": {
+  "intake": 2.3,
+  "read": 34.5,
+  "extract": 24.9,
+  "verify": 41.0,
+  "match": 17.6,
+  "D0": 3.2,
+  "D1": 14.5,
+  "D2": 7.0,
+  "D3": 2.8,
+  "D4": 2.2,
+  "decide": 2.8,
+  "resolve": 49.1,
+  "total": 342.8,
+  "complete": 342.8
+ },
+ "cost_usd": 0.0004033,
+ "cached": true,
+ "readers": {
+  "text": {
+   "ok": true,
+   "model": "gemini:gemini-3.5-flash-lite",
+   "ms": 4100,
+   "cached": true,
+   "error": null,
+   "tried": [
+    {
+     "model": "gemini:gemini-3.5-flash-lite",
+     "ok": true,
+     "ms": 4100,
+     "cached": true,
+     "error": null
+    }
+   ],
+   "engine": null
+  }
+ },
+ "quality": {
+  "kind": "text"
+ },
+ "vendor_id": "D07",
+ "po_id": "PO-30011",
+ "po_source": "invoice",
+ "internal_ref": null,
+ "payable": 203572.66,
+ "children": null,
+ "audit": [
+  {
+   "event": "intake",
+   "data": "{\"filename\": \"dev-007-happy-discount.pdf\", \"sha256\": \"1ab1a2284a0bdd3ee1798f45b909a1ab469a2b16e58a981f0256406a4620aef8\", \"sender\": \"accounts@bhoomielectricalsindus.in\", \"bytes\": 2870}"
+  },
+  {
+   "event": "decision",
+   "data": "{\"decision\": \"APPROVED\", \"reason\": \"All checks passed: duplicates (D1), bank (D2), 3-way match (D3) and data quality (D4). Signals noted (not blocking): D2.6 amount z-score 6.9 vs vendor history.\", \"failed\": [\"D2.6\"]}"
+  },
+  {
+   "event": "resolved",
+   "data": "{\"decision\": \"APPROVED\", \"payments\": [\"PAY-00001\"], \"notifications\": [], \"tasks\": []}"
+  }
+ ],
+ "notifications": [],
+ "tasks": [],
+ "wall_s": 0.35
+}

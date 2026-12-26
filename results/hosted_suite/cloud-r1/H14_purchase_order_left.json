@@ -1,0 +1,65 @@
+{
+ "file": "H14_purchase_order_left.pdf",
+ "mode": "cloud",
+ "decision": "REJECTED",
+ "reason": "D0.2 Classified as NOT_INVOICE (purchase order); nothing to pay. The page is titled PURCHASE ORDER, has no invoice title or invoice number, and the reader agrees.",
+ "children": null,
+ "docs": [
+  {
+   "run_id": "H-H14_purchase_order_left",
+   "decision": "REJECTED",
+   "reason": "D0.2 Classified as NOT_INVOICE (purchase order); nothing to pay. The page is titled PURCHASE ORDER, has no invoice title or invoice number, and the reader agrees.",
+   "failed": [
+    "D0.2:reject",
+    "D4.6:hold",
+    "D4.7:hold"
+   ],
+   "d02": {
+    "rule_id": "D0.2",
+    "passed": 0,
+    "severity": "reject",
+    "message": "Classified as NOT_INVOICE (purchase order); nothing to pay. The page is titled PURCHASE ORDER, has no invoice title or invoice number, and the reader agrees.",
+    "evidence": {
+     "llm": "invoice",
+     "title": "purchase_order",
+     "titles": [
+      "purchase_order"
+     ],
+     "invoice_label": false
+    }
+   },
+   "ext": {
+    "document_type": "invoice",
+    "vendor_name": "Pragati Chemicals Exports Pvt Ltd",
+    "vendor_tax_id": null,
+    "invoice_number": null,
+    "invoice_date": null,
+    "due_date": null,
+    "po_number": "PO-73002",
+    "currency": "INR",
+    "subtotal": 65000.0,
+    "tax_amount": 11700.0,
+    "total": 76700.0
+   },
+   "lines": [
+    [
+     50.0,
+     1300.0,
+     65000.0
+    ]
+   ],
+   "bank": {
+    "account_holder": null,
+    "account_number": null,
+    "ifsc": null,
+    "swift": null,
+    "bank_name": null
+   },
+   "cached": false,
+   "readers": {
+    "text": true
+   }
+  }
+ ],
+ "wall_s": 1.3
+}

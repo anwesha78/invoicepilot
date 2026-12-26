@@ -1,0 +1,446 @@
+{
+ "case_id": "demo-009-d2-account-reused",
+ "split": "demo",
+ "gt": {
+  "case_id": "demo-009-d2-account-reused",
+  "split": "demo",
+  "scenario": "d2-account-reused",
+  "template": "letterhead",
+  "template_seen": false,
+  "format": "scan300",
+  "file": "demo-009-d2-account-reused.pdf",
+  "file_type": "pdf",
+  "currency": "INR",
+  "vendor_id": "M09",
+  "sender_email": "accounts@kosipackagingenterpris.in",
+  "defences": [
+   "D2"
+  ],
+  "defects": [],
+  "hard_negative": false,
+  "expected": {
+   "decision": "HOLD",
+   "doc_type": "invoice",
+   "rule_ids": [
+    "D2.7",
+    "D2.1"
+   ],
+   "autofills": [],
+   "corrections": [],
+   "vendor_request": [],
+   "children": [],
+   "payable": null
+  },
+  "fields": {
+   "document_type": "invoice",
+   "vendor_name": "Kosi Packaging Enterprises",
+   "vendor_tax_id": "32KUDCR9086G1ZS",
+   "invoice_number": "KPE1113",
+   "invoice_date": "2026-12-19",
+   "due_date": null,
+   "payment_terms": "Net 30",
+   "po_number": "PO-90020",
+   "currency": "INR",
+   "billing_period": null,
+   "line_items": [
+    {
+     "item_code": "KPE-CB5P",
+     "description": "Corrugated box 5-ply 18x12x12 in",
+     "quantity": 200.0,
+     "unit_price": 54.68,
+     "amount": 10936.0
+    },
+    {
+     "item_code": "KPE-TP48",
+     "description": "BOPP tape 48 mm x 65 m",
+     "quantity": 500.0,
+     "unit_price": 69.01,
+     "amount": 34505.0
+    }
+   ],
+   "extra_charges": [],
+   "subtotal": 45441.0,
+   "tax_rate": 18.0,
+   "tax_amount": 8179.38,
+   "total": 53620.38,
+   "amount_in_words": "Rupees Fifty-Three Thousand Six Hundred Twenty and Thirty-Eight Paise Only",
+   "prices_include_tax": false,
+   "bank": {
+    "account_holder": "Kosi Packaging Enterprises",
+    "account_number": "45038483420199",
+    "ifsc": "CNRB0398257",
+    "swift": "CNRBINBB",
+    "bank_name": "Canara Bank"
+   }
+  },
+  "truth": {
+   "subtotal": 45441.0,
+   "tax_amount": 8179.38,
+   "total": 53620.38,
+   "vendor_id": "M09",
+   "po_id": "PO-90020",
+   "invoice_number": "KPE1113"
+  },
+  "preconditions": [],
+  "damage": {},
+  "note": "",
+  "extra": {},
+  "original": null
+ },
+ "ok": true,
+ "decision": "HOLD",
+ "reason": "Payment FROZEN: D2.1 Invoice account xxxxxxxxxx0199 differs from verified master account xxxxxxxxxx3310. Payment frozen.; D2.2 IFSC CNRB0398257 != master PUNB0725210; SWIFT CNRBINBB != master PUNBINBB; bank 'Canara Bank' != master 'Punjab National Bank'.; D2.7 Account xxxxxxxxxx0199 is registered to vendor Aravalli Electronics Industries (M01). | Also: D1.6 Invoice bank account belongs to another vendor record: Aravalli Electronics Industries (M01).; D4.4 Readers disagree on invoice_number; cannot pick a value safely.",
+ "kind": "FREEZE",
+ "rules": [
+  {
+   "rule_id": "D1.6",
+   "defence": "D1",
+   "name": "Cross-vendor",
+   "passed": false,
+   "severity": "hold",
+   "message": "Invoice bank account belongs to another vendor record: Aravalli Electronics Industries (M01).",
+   "evidence": {
+    "other_vendor": "M01",
+    "field": "bank account"
+   },
+   "weight": 0.6,
+   "na": false
+  },
+  {
+   "rule_id": "D2.1",
+   "defence": "D2",
+   "name": "Account vs master",
+   "passed": false,
+   "severity": "freeze",
+   "message": "Invoice account xxxxxxxxxx0199 differs from verified master account xxxxxxxxxx3310. Payment frozen.",
+   "evidence": {
+    "invoice": "xxxxxxxxxx0199",
+    "master": "xxxxxxxxxx3310",
+    "invoice_full": "45038483420199"
+   },
+   "weight": 0.0,
+   "na": false
+  },
+  {
+   "rule_id": "D2.2",
+   "defence": "D2",
+   "name": "Routing / bank / country",
+   "passed": false,
+   "severity": "freeze",
+   "message": "IFSC CNRB0398257 != master PUNB0725210; SWIFT CNRBINBB != master PUNBINBB; bank 'Canara Bank' != master 'Punjab National Bank'.",
+   "evidence": {
+    "issues": [
+     "IFSC CNRB0398257 != master PUNB0725210",
+     "SWIFT CNRBINBB != master PUNBINBB",
+     "bank 'Canara Bank' != master 'Punjab National Bank'"
+    ]
+   },
+   "weight": 0.0,
+   "na": false
+  },
+  {
+   "rule_id": "D2.6",
+   "defence": "D2",
+   "name": "Behaviour",
+   "passed": false,
+   "severity": "signal",
+   "message": "first payment to this account; amount z-score 7.4 vs vendor history.",
+   "evidence": {
+    "z_score": 7.38,
+    "history": 7,
+    "signals": [
+     "first payment to this account",
+     "amount z-score 7.4 vs vendor history"
+    ],
+    "verified_change": false
+   },
+   "weight": 0.44999999999999996,
+   "na": false
+  },
+  {
+   "rule_id": "D2.7",
+   "defence": "D2",
+   "name": "Account reuse",
+   "passed": false,
+   "severity": "freeze",
+   "message": "Account xxxxxxxxxx0199 is registered to vendor Aravalli Electronics Industries (M01).",
+   "evidence": {
+    "owner": "vendor Aravalli Electronics Industries (M01)"
+   },
+   "weight": 0.0,
+   "na": false
+  },
+  {
+   "rule_id": "D4.4",
+   "defence": "D4",
+   "name": "Reader agreement",
+   "passed": false,
+   "severity": "hold",
+   "message": "Readers disagree on invoice_number; cannot pick a value safely.",
+   "evidence": {
+    "disagree": [
+     "invoice_number"
+    ],
+    "alternatives": {
+     "invoice_number": "KPE1113"
+    }
+   },
+   "weight": 0.0,
+   "na": false
+  }
+ ],
+ "ext": {
+  "document_type": "invoice",
+  "vendor_name": "Kosi Packaging Enterprises",
+  "vendor_tax_id": "32KUDCR9086G1ZS",
+  "vendor_address": "130, Taratalal Industrial Area, Thrissur 435636, Kerala",
+  "invoice_number": "a",
+  "invoice_date": "2026-12-19",
+  "due_date": "2027-01-18",
+  "payment_terms": "Net 30",
+  "po_number": "PO-90020",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "KPE-CB5P",
+    "description": "Corrugated box 5-ply 18x12x12 in",
+    "quantity": 200.0,
+    "unit_price": 54.68,
+    "amount": 10936.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "KPE-TP48",
+    "description": "BOPP tape 48 mm x 65 m",
+    "quantity": 500.0,
+    "unit_price": 69.01,
+    "amount": 34505.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 45441.0,
+  "tax_rate": 18.0,
+  "tax_amount": 8179.38,
+  "tax_breakdown": [
+   {
+    "rate": 18.0,
+    "taxable": 45441.0,
+    "tax": 8179.38
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 53620.38,
+  "amount_in_words": "Rupees) Fifty-Three\" Thousand: Six Hundred Twenty and Thirty-Eight Paise Only",
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Kosi Packaging Enterprises",
+   "account_number": "45038483420199",
+   "ifsc": "CNRB0398257",
+   "swift": "CNRBINBB",
+   "bank_name": "Canara Bank"
+  },
+  "confidence": {
+   "vendor_name": 0.99,
+   "invoice_number": 0.95,
+   "invoice_date": 0.99,
+   "po_number": 0.98,
+   "line_items": 0.99,
+   "total": 0.99,
+   "bank": 0.99
+  }
+ },
+ "ext_read": {
+  "document_type": "invoice",
+  "vendor_name": "Kosi Packaging Enterprises",
+  "vendor_tax_id": "32KUDCR9086G1ZS",
+  "vendor_address": "130, Taratalal Industrial Area, Thrissur 435636, Kerala",
+  "invoice_number": "a",
+  "invoice_date": "2026-12-19",
+  "due_date": null,
+  "payment_terms": "Net 30",
+  "po_number": "PO-90020",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "KPE-CB5P",
+    "description": "Corrugated box 5-ply 18x12x12 in",
+    "quantity": 200.0,
+    "unit_price": 54.68,
+    "amount": 10936.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "KPE-TP48",
+    "description": "BOPP tape 48 mm x 65 m",
+    "quantity": 500.0,
+    "unit_price": 69.01,
+    "amount": 34505.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 45441.0,
+  "tax_rate": 18.0,
+  "tax_amount": 8179.38,
+  "tax_breakdown": [
+   {
+    "rate": 18.0,
+    "taxable": 45441.0,
+    "tax": 8179.38
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 53620.38,
+  "amount_in_words": "Rupees) Fifty-Three\" Thousand: Six Hundred Twenty and Thirty-Eight Paise Only",
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Kosi Packaging Enterprises",
+   "account_number": "45038483420199",
+   "ifsc": "CNRB0398257",
+   "swift": "CNRBINBB",
+   "bank_name": "Canara Bank"
+  },
+  "confidence": {
+   "vendor_name": 0.99,
+   "invoice_number": 0.95,
+   "invoice_date": 0.99,
+   "po_number": 0.98,
+   "line_items": 0.99,
+   "total": 0.99,
+   "bank": 0.99
+  }
+ },
+ "fills": [
+  {
+   "field": "due_date",
+   "value": "2027-01-18",
+   "source": "terms",
+   "how": "invoice date + 'Net 30'"
+  }
+ ],
+ "corrections": [],
+ "missing": [],
+ "timings": {
+  "intake": 1.7,
+  "read": 427.3,
+  "extract": 33.5,
+  "verify": 118.6,
+  "match": 9.8,
+  "D0": 2.3,
+  "D1": 8.4,
+  "D2": 2.5,
+  "D3": 1.8,
+  "D4": 1.5,
+  "decide": 1.3,
+  "resolve": 62.5,
+  "total": 759.4,
+  "complete": 759.4
+ },
+ "cost_usd": 0.0016895999999999999,
+ "cached": true,
+ "readers": {
+  "ocr": {
+   "ok": true,
+   "model": "groq:openai/gpt-oss-120b",
+   "ms": 50464,
+   "cached": true,
+   "error": null,
+   "tried": [
+    {
+     "model": "groq:openai/gpt-oss-120b",
+     "ok": true,
+     "ms": 50464,
+     "cached": true,
+     "error": null
+    }
+   ],
+   "engine": "doctr"
+  },
+  "vision": {
+   "ok": true,
+   "model": "gemini:gemini-3.5-flash-lite",
+   "ms": 8022,
+   "cached": true,
+   "error": null,
+   "tried": [
+    {
+     "model": "gemini:gemini-3.5-flash-lite",
+     "ok": true,
+     "ms": 8022,
+     "cached": true,
+     "error": null
+    }
+   ],
+   "engine": null
+  }
+ },
+ "quality": {
+  "kind": "scan",
+  "rotation": 0,
+  "skew": 0.6,
+  "perspective": false,
+  "blur": 820.6,
+  "usable": true,
+  "pages": 1,
+  "ocr_engine": "doctr",
+  "ocr_conf": 0.968
+ },
+ "vendor_id": "M09",
+ "po_id": "PO-90020",
+ "po_source": "invoice",
+ "internal_ref": null,
+ "payable": 53620.38,
+ "children": null,
+ "audit": [
+  {
+   "event": "intake",
+   "data": "{\"filename\": \"demo-009-d2-account-reused.pdf\", \"sha256\": \"638b630d7915306e3399c13f013165a31c0c8b72af084eda6c6b074e67c50ef8\", \"sender\": \"accounts@kosipackagingenterpris.in\", \"bytes\": 687549}"
+  },
+  {
+   "event": "decision",
+   "data": "{\"decision\": \"HOLD\", \"reason\": \"Payment FROZEN: D2.1 Invoice account xxxxxxxxxx0199 differs from verified master account xxxxxxxxxx3310. Payment frozen.; D2.2 IFSC CNRB0398257 != master PUNB0725210; SWIFT CNRBINBB != master PUNBINBB; bank 'Canara Bank' != master 'Punjab National Bank'.; D2.7 Account xxxxxxxxxx0199 is registered to vendor Aravalli Electronics Industries (M01). | Also: D1.6 Invoice bank account belongs to another vendor record: Aravalli Electronics Industries (M01).; D4.4 Readers disagree on invoice_number; cannot pick a value safely.\", \"failed\": [\"D1.6\", \"D2.1\", \"D2.2\", \"D2.6\", \"D2.7\", \"D4.4\"]}"
+  },
+  {
+   "event": "resolved",
+   "data": "{\"decision\": \"HOLD\", \"payments\": [\"PAY-00001\"], \"notifications\": [\"N-00001\", \"N-00002\", \"N-00003\"], \"tasks\": [\"T-00001\"]}"
+  }
+ ],
+ "notifications": [
+  {
+   "kind": "fraud_alert",
+   "to_role": "finance_controller",
+   "to_email": "meowyadav2+controller@gmail.com",
+   "subject": "URGENT: payment frozen, bank details mismatch - Kosi Packaging Enterprises a",
+   "status": "logged"
+  },
+  {
+   "kind": "vendor_bank_verification",
+   "to_role": "vendor",
+   "to_email": "meowyadav2+vendor.m09@gmail.com",
+   "subject": "Please confirm your bank details - invoice a",
+   "status": "logged"
+  },
+  {
+   "kind": "po_owner_fraud_notice",
+   "to_role": "po_owner",
+   "to_email": "meowyadav2+po.farhan@gmail.com",
+   "subject": "FYI: payment on PO PO-90020 frozen",
+   "status": "logged"
+  }
+ ],
+ "tasks": [
+  {
+   "type": "callback",
+   "title": "Call Kosi Packaging Enterprises on the registered number to verify bank details",
+   "assignee_role": "finance_controller"
+  }
+ ],
+ "wall_s": 0.77
+}

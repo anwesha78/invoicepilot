@@ -1,0 +1,66 @@
+{
+ "file": "H23_known_usd_approve.pdf",
+ "mode": "ocr",
+ "decision": "APPROVED",
+ "reason": "All checks passed: duplicates (D1), bank (D2), 3-way match (D3) and data quality (D4).",
+ "children": null,
+ "docs": [
+  {
+   "run_id": "H-H23_known_usd_approve",
+   "decision": "APPROVED",
+   "reason": "All checks passed: duplicates (D1), bank (D2), 3-way match (D3) and data quality (D4).",
+   "failed": [],
+   "d02": {
+    "rule_id": "D0.2",
+    "passed": 1,
+    "severity": "info",
+    "message": "Document is an invoice (titled invoice on the page).",
+    "evidence": {
+     "llm": "invoice",
+     "title": "invoice",
+     "titles": [
+      "invoice"
+     ],
+     "invoice_label": true
+    }
+   },
+   "ext": {
+    "document_type": "invoice",
+    "vendor_name": "Granite Peak Analytics Inc.",
+    "vendor_tax_id": "50-4071546",
+    "invoice_number": "GPA-10442",
+    "invoice_date": "2026-12-19",
+    "due_date": "2027-01-18",
+    "po_number": "PO-90037",
+    "currency": "USD",
+    "subtotal": 12009.7,
+    "tax_amount": 990.8,
+    "total": 13000.5
+   },
+   "lines": [
+    [
+     2.0,
+     4318.05,
+     8636.1
+    ],
+    [
+     20.0,
+     168.68,
+     3373.6
+    ]
+   ],
+   "bank": {
+    "account_holder": null,
+    "account_number": "644094071714",
+    "ifsc": null,
+    "swift": "WFBIUS6SXXX",
+    "bank_name": "Wells Fargo"
+   },
+   "cached": true,
+   "readers": {
+    "text": true
+   }
+  }
+ ],
+ "wall_s": 0.2
+}

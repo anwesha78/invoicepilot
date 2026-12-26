@@ -1,0 +1,298 @@
+{
+ "case_id": "dev-036-d2neg-urgent-correct-bank",
+ "split": "dev",
+ "gt": {
+  "case_id": "dev-036-d2neg-urgent-correct-bank",
+  "split": "dev",
+  "scenario": "d2neg-urgent-correct-bank",
+  "template": "eu_vat",
+  "template_seen": true,
+  "format": "born_digital",
+  "file": "dev-036-d2neg-urgent-correct-bank.pdf",
+  "file_type": "pdf",
+  "currency": "EUR",
+  "vendor_id": "DX1",
+  "sender_email": "accounts@nordhafenmaschinenbaug.de",
+  "defences": [
+   "D2"
+  ],
+  "defects": [],
+  "hard_negative": true,
+  "expected": {
+   "decision": "APPROVED",
+   "doc_type": "invoice",
+   "rule_ids": [],
+   "autofills": [],
+   "corrections": [],
+   "vendor_request": [],
+   "children": [],
+   "payable": null
+  },
+  "fields": {
+   "document_type": "invoice",
+   "vendor_name": "Nordhafen Maschinenbau GmbH",
+   "vendor_tax_id": "DE550476837",
+   "invoice_number": "NM-1543",
+   "invoice_date": "2026-12-19",
+   "due_date": null,
+   "payment_terms": "Net 45",
+   "po_number": "PO-30064",
+   "currency": "EUR",
+   "billing_period": null,
+   "line_items": [
+    {
+     "item_code": "NM-GR118",
+     "description": "Helical gear module 2.5, 118 T",
+     "quantity": 2.0,
+     "unit_price": 673.1,
+     "amount": 1346.2
+    },
+    {
+     "item_code": "NM-LG40",
+     "description": "Linear guide rail 40 mm x 1 m",
+     "quantity": 10.0,
+     "unit_price": 412.85,
+     "amount": 4128.5
+    }
+   ],
+   "extra_charges": [],
+   "subtotal": 5474.7,
+   "tax_rate": 19.0,
+   "tax_amount": 1040.19,
+   "total": 6514.89,
+   "amount_in_words": null,
+   "prices_include_tax": false,
+   "bank": {
+    "account_holder": "Nordhafen Maschinenbau GmbH",
+    "account_number": "DE04218766437725678513",
+    "ifsc": null,
+    "swift": "HYVEDEMMXXX",
+    "bank_name": "UniCredit Bank GmbH"
+   }
+  },
+  "truth": {
+   "subtotal": 5474.7,
+   "tax_amount": 1040.19,
+   "total": 6514.89,
+   "vendor_id": "DX1",
+   "po_id": "PO-30064",
+   "invoice_number": "NM-1543"
+  },
+  "preconditions": [],
+  "damage": {},
+  "note": "",
+  "extra": {},
+  "original": null
+ },
+ "ok": true,
+ "decision": "APPROVED",
+ "reason": "All checks passed: duplicates (D1), bank (D2), 3-way match (D3) and data quality (D4). Work completed automatically: D4.6. Signals noted (not blocking): D2.5 Pressure wording found: urgent, immediately (signal only).",
+ "kind": "STRAIGHT_THROUGH",
+ "rules": [
+  {
+   "rule_id": "D2.5",
+   "defence": "D2",
+   "name": "Pressure language",
+   "passed": false,
+   "severity": "signal",
+   "message": "Pressure wording found: urgent, immediately (signal only).",
+   "evidence": {
+    "phrases": [
+     "urgent",
+     "immediately"
+    ]
+   },
+   "weight": 0.2,
+   "na": false
+  }
+ ],
+ "ext": {
+  "document_type": "invoice",
+  "vendor_name": "Nordhafen Maschinenbau GmbH",
+  "vendor_tax_id": "DE550476837",
+  "vendor_address": "7 Hafenstrasse, Bremen",
+  "invoice_number": "NM-1543",
+  "invoice_date": "2026-12-19",
+  "due_date": "2027-02-02",
+  "payment_terms": "Net 45",
+  "po_number": "PO-30064",
+  "currency": "EUR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "NM-GR118",
+    "description": "Helical gear module 2.5, 118 T",
+    "quantity": 2.0,
+    "unit_price": 673.1,
+    "amount": 1346.2,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "NM-LG40",
+    "description": "Linear guide rail 40 mm x 1 m",
+    "quantity": 10.0,
+    "unit_price": 412.85,
+    "amount": 4128.5,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 5474.7,
+  "tax_rate": 19.0,
+  "tax_amount": 1040.19,
+  "tax_breakdown": [],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 6514.89,
+  "amount_in_words": null,
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Nordhafen Maschinenbau GmbH",
+   "account_number": "DE04218766437725678513",
+   "ifsc": null,
+   "swift": "HYVEDEMMXXX",
+   "bank_name": "UniCredit Bank GmbH"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "ext_read": {
+  "document_type": "invoice",
+  "vendor_name": "Nordhafen Maschinenbau GmbH",
+  "vendor_tax_id": "DE550476837",
+  "vendor_address": "7 Hafenstrasse, Bremen",
+  "invoice_number": "NM-1543",
+  "invoice_date": "2026-12-19",
+  "due_date": null,
+  "payment_terms": "Net 45",
+  "po_number": "PO-30064",
+  "currency": "EUR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "NM-GR118",
+    "description": "Helical gear module 2.5, 118 T",
+    "quantity": 2.0,
+    "unit_price": 673.1,
+    "amount": 1346.2,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "NM-LG40",
+    "description": "Linear guide rail 40 mm x 1 m",
+    "quantity": 10.0,
+    "unit_price": 412.85,
+    "amount": 4128.5,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 5474.7,
+  "tax_rate": 19.0,
+  "tax_amount": 1040.19,
+  "tax_breakdown": [],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 6514.89,
+  "amount_in_words": null,
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Nordhafen Maschinenbau GmbH",
+   "account_number": "DE04218766437725678513",
+   "ifsc": null,
+   "swift": "HYVEDEMMXXX",
+   "bank_name": "UniCredit Bank GmbH"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "fills": [
+  {
+   "field": "due_date",
+   "value": "2027-02-02",
+   "source": "terms",
+   "how": "invoice date + 'Net 45'"
+  }
+ ],
+ "corrections": [],
+ "missing": [],
+ "timings": {
+  "intake": 4.1,
+  "read": 52.2,
+  "extract": 6.6,
+  "verify": 48.7,
+  "match": 23.8,
+  "D0": 5.8,
+  "D1": 18.8,
+  "D2": 20.6,
+  "D3": 30.4,
+  "D4": 4.8,
+  "decide": 1.9,
+  "resolve": 77.5,
+  "total": 597.0,
+  "complete": 597.0
+ },
+ "cost_usd": 0.0003589,
+ "cached": true,
+ "readers": {
+  "text": {
+   "ok": true,
+   "model": "gemini:gemini-3.5-flash-lite",
+   "ms": 2287,
+   "cached": true,
+   "error": null,
+   "tried": [
+    {
+     "model": "gemini:gemini-3.5-flash-lite",
+     "ok": true,
+     "ms": 2287,
+     "cached": true,
+     "error": null
+    }
+   ],
+   "engine": null
+  }
+ },
+ "quality": {
+  "kind": "text"
+ },
+ "vendor_id": "DX1",
+ "po_id": "PO-30064",
+ "po_source": "invoice",
+ "internal_ref": null,
+ "payable": 6514.889999999999,
+ "children": null,
+ "audit": [
+  {
+   "event": "intake",
+   "data": "{\"filename\": \"dev-036-d2neg-urgent-correct-bank.pdf\", \"sha256\": \"2681895948c04e90169062262b7e0d4d2d4f73a0e4957f1218940c46e2dfd4d7\", \"sender\": \"accounts@nordhafenmaschinenbaug.de\", \"bytes\": 2955}"
+  },
+  {
+   "event": "decision",
+   "data": "{\"decision\": \"APPROVED\", \"reason\": \"All checks passed: duplicates (D1), bank (D2), 3-way match (D3) and data quality (D4). Work completed automatically: D4.6. Signals noted (not blocking): D2.5 Pressure wording found: urgent, immediately (signal only).\", \"failed\": [\"D2.5\"]}"
+  },
+  {
+   "event": "resolved",
+   "data": "{\"decision\": \"APPROVED\", \"payments\": [\"PAY-00001\"], \"notifications\": [], \"tasks\": []}"
+  }
+ ],
+ "notifications": [],
+ "tasks": [],
+ "wall_s": 0.62
+}

@@ -1,0 +1,593 @@
+{
+ "case_id": "dev-050-d4-blurry-heavy",
+ "split": "dev",
+ "gt": {
+  "case_id": "dev-050-d4-blurry-heavy",
+  "split": "dev",
+  "scenario": "d4-blurry-heavy",
+  "template": "corporate",
+  "template_seen": true,
+  "format": "blur_heavy",
+  "file": "dev-050-d4-blurry-heavy.jpg",
+  "file_type": "jpg",
+  "currency": "INR",
+  "vendor_id": "D03",
+  "sender_email": "accounts@vaigaisafetytraders.in",
+  "defences": [
+   "D4"
+  ],
+  "defects": [],
+  "hard_negative": false,
+  "expected": {
+   "decision": "HOLD",
+   "doc_type": "invoice",
+   "rule_ids": [
+    "D4.1",
+    "D4.3"
+   ],
+   "autofills": [],
+   "corrections": [],
+   "vendor_request": [],
+   "children": [],
+   "payable": null
+  },
+  "fields": {
+   "document_type": "invoice",
+   "vendor_name": "Vaigai Safety Traders",
+   "vendor_tax_id": "36VKLCA7718D1ZH",
+   "invoice_number": "1350",
+   "invoice_date": "2026-12-17",
+   "due_date": null,
+   "payment_terms": "Net 30",
+   "po_number": "PO-30090",
+   "currency": "INR",
+   "billing_period": null,
+   "line_items": [
+    {
+     "item_code": "VST-SHS3",
+     "description": "Safety shoes S3 steel toe",
+     "quantity": 12.0,
+     "unit_price": 1225,
+     "amount": 14700.0
+    },
+    {
+     "item_code": "VST-VSTR",
+     "description": "Reflective vest class 2",
+     "quantity": 100.0,
+     "unit_price": 233,
+     "amount": 23300.0
+    },
+    {
+     "item_code": "VST-GLV5",
+     "description": "Cut-resistant gloves level 5 (pair)",
+     "quantity": 50.0,
+     "unit_price": 264,
+     "amount": 13200.0
+    }
+   ],
+   "extra_charges": [],
+   "subtotal": 51200.0,
+   "tax_rate": 18.0,
+   "tax_amount": 9216.0,
+   "total": 60416.0,
+   "amount_in_words": "Rupees Sixty Thousand Four Hundred Sixteen Only",
+   "prices_include_tax": false,
+   "bank": {
+    "account_holder": "Vaigai Safety Traders",
+    "account_number": "68616741487134",
+    "ifsc": "YESB0286309",
+    "swift": "YESBINBB",
+    "bank_name": "Yes Bank"
+   }
+  },
+  "truth": {
+   "subtotal": 51200.0,
+   "tax_amount": 9216.0,
+   "total": 60416.0,
+   "vendor_id": "D03",
+   "po_id": "PO-30090",
+   "invoice_number": "1350"
+  },
+  "preconditions": [],
+  "damage": {},
+  "note": "",
+  "extra": {},
+  "original": null
+ },
+ "ok": true,
+ "decision": "HOLD",
+ "reason": "Needs human review: D0.2 Document type unclear: the reader says other, but the page has no document title; a person checks the document type before anything is paid (never rejected on a conflict).; D4.1 Image too degraded to read reliably (sharpness 2).; D4.3 10 value(s) not found on the page: total, line_items.0.quantity, line_items.0.unit_price, line_items.0.amount, line_items.1.quantity, line_items.1.unit_price.; D4.4 Readers disagree on vendor_name, invoice_number, invoice_date, po_number, bank.account_number; cannot pick a value safely.",
+ "kind": "HUMAN_REVIEW",
+ "rules": [
+  {
+   "rule_id": "D0.2",
+   "defence": "D0",
+   "name": "Document type",
+   "passed": false,
+   "severity": "hold",
+   "message": "Document type unclear: the reader says other, but the page has no document title; a person checks the document type before anything is paid (never rejected on a conflict).",
+   "evidence": {
+    "llm": "other",
+    "title": null,
+    "titles": [],
+    "invoice_label": false,
+    "conflict": "other"
+   },
+   "weight": 0.0,
+   "na": false
+  },
+  {
+   "rule_id": "D2.6",
+   "defence": "D2",
+   "name": "Behaviour",
+   "passed": false,
+   "severity": "signal",
+   "message": "amount z-score 5.1 vs vendor history.",
+   "evidence": {
+    "z_score": 5.14,
+    "history": 10,
+    "signals": [
+     "amount z-score 5.1 vs vendor history"
+    ],
+    "verified_change": false
+   },
+   "weight": 0.15,
+   "na": false
+  },
+  {
+   "rule_id": "D4.1",
+   "defence": "D4",
+   "name": "Image quality",
+   "passed": false,
+   "severity": "hold",
+   "message": "Image too degraded to read reliably (sharpness 2).",
+   "evidence": {
+    "kind": "scan",
+    "rotation": 0,
+    "skew": 0.0,
+    "perspective": false,
+    "blur": 1.8,
+    "usable": false,
+    "pages": 1,
+    "ocr_engine": "doctr",
+    "ocr_conf": 0.784
+   },
+   "weight": 0.0,
+   "na": false
+  },
+  {
+   "rule_id": "D4.3",
+   "defence": "D4",
+   "name": "Grounding",
+   "passed": false,
+   "severity": "hold",
+   "message": "10 value(s) not found on the page: total, line_items.0.quantity, line_items.0.unit_price, line_items.0.amount, line_items.1.quantity, line_items.1.unit_price.",
+   "evidence": {
+    "ungrounded": [
+     "total",
+     "line_items.0.quantity",
+     "line_items.0.unit_price",
+     "line_items.0.amount",
+     "line_items.1.quantity",
+     "line_items.1.unit_price",
+     "line_items.1.amount",
+     "line_items.2.quantity",
+     "line_items.2.unit_price",
+     "line_items.2.amount"
+    ]
+   },
+   "weight": 0.0,
+   "na": false
+  },
+  {
+   "rule_id": "D4.4",
+   "defence": "D4",
+   "name": "Reader agreement",
+   "passed": false,
+   "severity": "hold",
+   "message": "Readers disagree on vendor_name, invoice_number, invoice_date, po_number, bank.account_number; cannot pick a value safely.",
+   "evidence": {
+    "disagree": [
+     "vendor_name",
+     "invoice_number",
+     "invoice_date",
+     "po_number",
+     "bank.account_number"
+    ],
+    "alternatives": {
+     "vendor_name": "Vaigai Safety Traders",
+     "invoice_number": "1322",
+     "invoice_date": "2023-11-06",
+     "po_number": "PO-24458",
+     "bank.account_number": "1000101111617120"
+    }
+   },
+   "weight": 0.0,
+   "na": false
+  },
+  {
+   "rule_id": "D4.6",
+   "defence": "D4",
+   "name": "Fill / correct",
+   "passed": false,
+   "severity": "hold",
+   "message": "Cannot fill from trusted data: invoice_date (missing). Vendor request sent.",
+   "evidence": {
+    "missing": [
+     {
+      "field": "invoice_date",
+      "why": "missing"
+     }
+    ],
+    "fills": [
+     {
+      "field": "vendor_tax_id",
+      "value": "36VKLCA7718D1ZH",
+      "source": "vendor_master",
+      "how": "vendor master record"
+     },
+     {
+      "field": "vendor_name",
+      "value": "Vaigai Safety Traders",
+      "source": "vendor_master",
+      "how": "identified by sender_domain"
+     },
+     {
+      "field": "bank.account_number",
+      "value": "68616741487134",
+      "source": "vendor_master",
+      "how": "no bank details printed; verified master account"
+     },
+     {
+      "field": "currency",
+      "value": "INR",
+      "source": "vendor_master",
+      "how": "PO / vendor currency"
+     }
+    ],
+    "corrections": []
+   },
+   "weight": 0.0,
+   "na": false
+  },
+  {
+   "rule_id": "D4.7",
+   "defence": "D4",
+   "name": "PO",
+   "passed": false,
+   "severity": "hold",
+   "message": "No PO printed and no unique match: candidates PO-30090 (0.48), PO-30059 (0.47), PO-30047 (0.39).",
+   "evidence": {
+    "candidates": [
+     {
+      "po_id": "PO-30090",
+      "score": 0.482,
+      "items": 0.4,
+      "amount": 0.91,
+      "date": 0.3,
+      "balance_ok": false,
+      "remaining": 51200.0,
+      "exact": false,
+      "fit": null
+     },
+     {
+      "po_id": "PO-30059",
+      "score": 0.469,
+      "items": 0.4,
+      "amount": 0.86,
+      "date": 0.3,
+      "balance_ok": false,
+      "remaining": 64260.0,
+      "exact": false,
+      "fit": null
+     },
+     {
+      "po_id": "PO-30047",
+      "score": 0.39,
+      "items": 0.2,
+      "amount": 0.9,
+      "date": 0.3,
+      "balance_ok": false,
+      "remaining": 50920.0,
+      "exact": false,
+      "fit": null
+     },
+     {
+      "po_id": "PO-30005",
+      "score": 0.314,
+      "items": 0.2,
+      "amount": 0.65,
+      "date": 0.3,
+      "balance_ok": false,
+      "remaining": 36500.0,
+      "exact": false,
+      "fit": null
+     },
+     {
+      "po_id": "PO-30131",
+      "score": 0.269,
+      "items": 0.2,
+      "amount": 0.5,
+      "date": 0.3,
+      "balance_ok": false,
+      "remaining": 28140.0,
+      "exact": false,
+      "fit": null
+     }
+    ],
+    "chosen": null,
+    "unique": false,
+    "gap": 0.013
+   },
+   "weight": 0.0,
+   "na": false
+  }
+ ],
+ "ext": {
+  "document_type": "other",
+  "vendor_name": "Vaigai Safety Traders",
+  "vendor_tax_id": "36VKLCA7718D1ZH",
+  "vendor_address": null,
+  "invoice_number": null,
+  "invoice_date": null,
+  "due_date": null,
+  "payment_terms": null,
+  "po_number": null,
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "VST-S4051",
+    "description": "Safety shoes S1 steel toe",
+    "quantity": 15.0,
+    "unit_price": 1250.0,
+    "amount": 18750.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "VST-V079",
+    "description": "Reflective vest class 2",
+    "quantity": 100.0,
+    "unit_price": 225.0,
+    "amount": 22500.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "VST-G120",
+    "description": "Eye-wash station, level 2 (pair)",
+    "quantity": 50.0,
+    "unit_price": 305.0,
+    "amount": 15250.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 56500.0,
+  "tax_rate": null,
+  "tax_amount": 10170.0,
+  "tax_breakdown": [],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 66670.0,
+  "amount_in_words": null,
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Vaigai Safety Traders",
+   "account_number": "68616741487134",
+   "ifsc": "YESB0286309",
+   "swift": "YESBINBB",
+   "bank_name": "Yes Bank"
+  },
+  "confidence": {
+   "vendor_name": 0.0,
+   "invoice_number": 0.0,
+   "invoice_date": 0.0,
+   "po_number": 0.0,
+   "line_items": 0.0,
+   "total": 0.0,
+   "bank": 0.0
+  }
+ },
+ "ext_read": {
+  "document_type": "other",
+  "vendor_name": null,
+  "vendor_tax_id": null,
+  "vendor_address": null,
+  "invoice_number": null,
+  "invoice_date": null,
+  "due_date": null,
+  "payment_terms": null,
+  "po_number": null,
+  "currency": null,
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "VST-S4051",
+    "description": "Safety shoes S1 steel toe",
+    "quantity": 15.0,
+    "unit_price": 1250.0,
+    "amount": 18750.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "VST-V079",
+    "description": "Reflective vest class 2",
+    "quantity": 100.0,
+    "unit_price": 225.0,
+    "amount": 22500.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "VST-G120",
+    "description": "Eye-wash station, level 2 (pair)",
+    "quantity": 50.0,
+    "unit_price": 305.0,
+    "amount": 15250.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 56500.0,
+  "tax_rate": null,
+  "tax_amount": 10170.0,
+  "tax_breakdown": [],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 66670.0,
+  "amount_in_words": null,
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": null,
+   "account_number": null,
+   "ifsc": null,
+   "swift": null,
+   "bank_name": null
+  },
+  "confidence": {
+   "vendor_name": 0.0,
+   "invoice_number": 0.0,
+   "invoice_date": 0.0,
+   "po_number": 0.0,
+   "line_items": 0.0,
+   "total": 0.0,
+   "bank": 0.0
+  }
+ },
+ "fills": [
+  {
+   "field": "vendor_tax_id",
+   "value": "36VKLCA7718D1ZH",
+   "source": "vendor_master",
+   "how": "vendor master record"
+  },
+  {
+   "field": "vendor_name",
+   "value": "Vaigai Safety Traders",
+   "source": "vendor_master",
+   "how": "identified by sender_domain"
+  },
+  {
+   "field": "bank.account_number",
+   "value": "68616741487134",
+   "source": "vendor_master",
+   "how": "no bank details printed; verified master account"
+  },
+  {
+   "field": "currency",
+   "value": "INR",
+   "source": "vendor_master",
+   "how": "PO / vendor currency"
+  }
+ ],
+ "corrections": [],
+ "missing": [
+  {
+   "field": "invoice_date",
+   "why": "missing"
+  }
+ ],
+ "timings": {
+  "intake": 4.0,
+  "read": 41.9,
+  "extract": 11.8,
+  "verify": 89.3,
+  "match": 119.7,
+  "D0": 7.9,
+  "D1": 21.6,
+  "D2": 7.2,
+  "D3": 3.9,
+  "D4": 6.3,
+  "decide": 3.2,
+  "resolve": 49.2,
+  "total": 691.3,
+  "complete": 691.3
+ },
+ "cost_usd": 0.0006844,
+ "cached": true,
+ "readers": {
+  "ocr": {
+   "ok": true,
+   "model": "gemini:gemini-3.5-flash-lite",
+   "ms": 1611,
+   "cached": true,
+   "error": null,
+   "tried": [
+    {
+     "model": "gemini:gemini-3.5-flash-lite",
+     "ok": true,
+     "ms": 1611,
+     "cached": true,
+     "error": null
+    }
+   ],
+   "engine": "doctr"
+  },
+  "vision": {
+   "ok": true,
+   "model": "gemini:gemini-3.5-flash-lite",
+   "ms": 5088,
+   "cached": true,
+   "error": null,
+   "tried": [
+    {
+     "model": "gemini:gemini-3.5-flash-lite",
+     "ok": true,
+     "ms": 5088,
+     "cached": true,
+     "error": null
+    }
+   ],
+   "engine": null
+  }
+ },
+ "quality": {
+  "kind": "scan",
+  "rotation": 0,
+  "skew": 0.0,
+  "perspective": false,
+  "blur": 1.8,
+  "usable": false,
+  "pages": 1,
+  "ocr_engine": "doctr",
+  "ocr_conf": 0.784
+ },
+ "vendor_id": "D03",
+ "po_id": null,
+ "po_source": "none",
+ "internal_ref": null,
+ "payable": null,
+ "children": null,
+ "audit": [
+  {
+   "event": "intake",
+   "data": "{\"filename\": \"dev-050-d4-blurry-heavy.jpg\", \"sha256\": \"5710c8f79bfa4ba50ed26ab032affc4a61e90d0813a3bc862fa50f6f39843ff2\", \"sender\": \"accounts@vaigaisafetytraders.in\", \"bytes\": 119208}"
+  },
+  {
+   "event": "decision",
+   "data": "{\"decision\": \"HOLD\", \"reason\": \"Needs human review: D0.2 Document type unclear: the reader says other, but the page has no document title; a person checks the document type before anything is paid (never rejected on a conflict).; D4.1 Image too degraded to read reliably (sharpness 2).; D4.3 10 value(s) not found on the page: total, line_items.0.quantity, line_items.0.unit_price, line_items.0.amount, line_items.1.quantity, line_items.1.unit_price.; D4.4 Readers disagree on vendor_name, invoice_number, invoice_date, po_number, bank.account_number; cannot pick a value safely.\", \"failed\": [\"D0.2\", \"D2.6\", \"D4.1\", \"D4.3\", \"D4.4\", \"D4.6\", \"D4.7\"]}"
+  },
+  {
+   "event": "resolved",
+   "data": "{\"decision\": \"HOLD\", \"payments\": [], \"notifications\": [\"N-00001\"], \"tasks\": [\"T-00001\"]}"
+  }
+ ],
+ "notifications": [
+  {
+   "kind": "vendor_request",
+   "to_role": "vendor",
+   "to_email": "meowyadav2+vendor.d03@gmail.com",
+   "subject": "Information needed for your invoice E-dev-050-d4-blurry-heavy",
+   "status": "logged"
+  }
+ ],
+ "tasks": [
+  {
+   "type": "scan_review",
+   "title": "Review E-dev-050-d4-blurry-heavy: Needs human review: D0.2 Document type unclear: the reader says other, but the page has no document title, a person checks the document type before anything is ",
+   "assignee_role": "ap"
+  }
+ ],
+ "wall_s": 0.76
+}

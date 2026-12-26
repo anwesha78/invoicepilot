@@ -1,0 +1,395 @@
+{
+ "case_id": "dev-041-d3-cumulative-over-po",
+ "split": "dev",
+ "gt": {
+  "case_id": "dev-041-d3-cumulative-over-po",
+  "split": "dev",
+  "scenario": "d3-cumulative-over-po",
+  "template": "corporate",
+  "template_seen": true,
+  "format": "born_digital",
+  "file": "dev-041-d3-cumulative-over-po.pdf",
+  "file_type": "pdf",
+  "currency": "INR",
+  "vendor_id": "D08",
+  "sender_email": "accounts@godavaripackagingenter.in",
+  "defences": [
+   "D3"
+  ],
+  "defects": [],
+  "hard_negative": false,
+  "expected": {
+   "decision": "PARTIAL",
+   "doc_type": "invoice",
+   "rule_ids": [
+    "D3.4"
+   ],
+   "autofills": [],
+   "corrections": [],
+   "vendor_request": [],
+   "children": [],
+   "payable": null
+  },
+  "fields": {
+   "document_type": "invoice",
+   "vendor_name": "Godavari Packaging Enterprises",
+   "vendor_tax_id": "27GCWCD5214P1ZM",
+   "invoice_number": "GPE1415",
+   "invoice_date": "2026-12-17",
+   "due_date": null,
+   "payment_terms": "Net 15",
+   "po_number": "PO-30073",
+   "currency": "INR",
+   "billing_period": null,
+   "line_items": [
+    {
+     "item_code": "GPE-SW50",
+     "description": "Stretch wrap film 500 mm roll",
+     "quantity": 20,
+     "unit_price": 906,
+     "amount": 18120
+    },
+    {
+     "item_code": "GPE-PL12",
+     "description": "Wooden pallet 1200 x 1000 mm",
+     "quantity": 8,
+     "unit_price": 1070,
+     "amount": 8560
+    },
+    {
+     "item_code": "GPE-CB5P",
+     "description": "Corrugated box 5-ply 18x12x12 in",
+     "quantity": 200,
+     "unit_price": 50.34,
+     "amount": 10068.0
+    }
+   ],
+   "extra_charges": [],
+   "subtotal": 36748.0,
+   "tax_rate": 18.0,
+   "tax_amount": 6614.64,
+   "total": 43362.64,
+   "amount_in_words": "Rupees Forty-Three Thousand Three Hundred Sixty-Two and Sixty-Four Paise Only",
+   "prices_include_tax": false,
+   "bank": {
+    "account_holder": "Godavari Packaging Enterprises",
+    "account_number": "62099818963929",
+    "ifsc": "ICIC0585094",
+    "swift": "ICICINBB",
+    "bank_name": "ICICI Bank"
+   }
+  },
+  "truth": {
+   "subtotal": 36748.0,
+   "tax_amount": 6614.64,
+   "total": 43362.64,
+   "vendor_id": "D08",
+   "po_id": "PO-30073",
+   "invoice_number": "GPE1415"
+  },
+  "preconditions": [],
+  "damage": {},
+  "note": "",
+  "extra": {},
+  "original": null
+ },
+ "ok": true,
+ "decision": "PARTIAL",
+ "reason": "Pay INR 32,671.84 for received, correctly priced lines; hold INR 10,690.80: D3.2 Line 1 (GPE-SW50): billed 20 but only 10 received and not yet billed (GRN 40, billed before 30).; D3.4 Line 1 (GPE-SW50): 30 already billed of PO qty 40; billing 20 more exceeds the PO.",
+ "kind": "PARTIAL",
+ "rules": [
+  {
+   "rule_id": "D2.6",
+   "defence": "D2",
+   "name": "Behaviour",
+   "passed": false,
+   "severity": "signal",
+   "message": "amount z-score 21.6 vs vendor history.",
+   "evidence": {
+    "z_score": 21.58,
+    "history": 6,
+    "signals": [
+     "amount z-score 21.6 vs vendor history"
+    ],
+    "verified_change": false
+   },
+   "weight": 0.15,
+   "na": false
+  },
+  {
+   "rule_id": "D3.2",
+   "defence": "D3",
+   "name": "Qty billed <= received",
+   "passed": false,
+   "severity": "partial",
+   "message": "Line 1 (GPE-SW50): billed 20 but only 10 received and not yet billed (GRN 40, billed before 30).",
+   "evidence": {
+    "issues": [
+     {
+      "line": 1,
+      "item": "GPE-SW50",
+      "billed": 20.0,
+      "received_unbilled": 10.0,
+      "received": 40.0,
+      "billed_before": 30.0
+     }
+    ]
+   },
+   "weight": 0.0,
+   "na": false
+  },
+  {
+   "rule_id": "D3.4",
+   "defence": "D3",
+   "name": "Cumulative <= PO",
+   "passed": false,
+   "severity": "partial",
+   "message": "Line 1 (GPE-SW50): 30 already billed of PO qty 40; billing 20 more exceeds the PO.",
+   "evidence": {
+    "issues": [
+     {
+      "line": 1,
+      "item": "GPE-SW50",
+      "billed": 20.0,
+      "po_qty": 40.0,
+      "billed_before": 30.0
+     }
+    ]
+   },
+   "weight": 0.0,
+   "na": false
+  }
+ ],
+ "ext": {
+  "document_type": "invoice",
+  "vendor_name": "Godavari Packaging Enterprises",
+  "vendor_tax_id": "27GCWCD5214P1ZM",
+  "vendor_address": "187, Sector 63, Thane 517306, Maharashtra",
+  "invoice_number": "GPE1415",
+  "invoice_date": "2026-12-17",
+  "due_date": "2027-01-01",
+  "payment_terms": "Net 15",
+  "po_number": "PO-30073",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "GPE-SW50",
+    "description": "Stretch wrap film 500 mm roll",
+    "quantity": 20.0,
+    "unit_price": 906.0,
+    "amount": 18120.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "GPE-PL12",
+    "description": "Wooden pallet 1200 x 1000 mm",
+    "quantity": 8.0,
+    "unit_price": 1070.0,
+    "amount": 8560.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "GPE-CB5P",
+    "description": "Corrugated box 5-ply 18x12x12 in",
+    "quantity": 200.0,
+    "unit_price": 50.34,
+    "amount": 10068.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 36748.0,
+  "tax_rate": 18.0,
+  "tax_amount": 6614.64,
+  "tax_breakdown": [
+   {
+    "rate": 18.0,
+    "taxable": 36748.0,
+    "tax": 6614.64
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 43362.64,
+  "amount_in_words": "Rupees Forty-Three Thousand Three Hundred Sixty-Two and Sixty-Four Paise Only",
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Godavari Packaging Enterprises",
+   "account_number": "62099818963929",
+   "ifsc": "ICIC0585094",
+   "swift": "ICICINBB",
+   "bank_name": "ICICI Bank"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "ext_read": {
+  "document_type": "invoice",
+  "vendor_name": "Godavari Packaging Enterprises",
+  "vendor_tax_id": "27GCWCD5214P1ZM",
+  "vendor_address": "187, Sector 63, Thane 517306, Maharashtra",
+  "invoice_number": "GPE1415",
+  "invoice_date": "2026-12-17",
+  "due_date": null,
+  "payment_terms": "Net 15",
+  "po_number": "PO-30073",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "GPE-SW50",
+    "description": "Stretch wrap film 500 mm roll",
+    "quantity": 20.0,
+    "unit_price": 906.0,
+    "amount": 18120.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "GPE-PL12",
+    "description": "Wooden pallet 1200 x 1000 mm",
+    "quantity": 8.0,
+    "unit_price": 1070.0,
+    "amount": 8560.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "GPE-CB5P",
+    "description": "Corrugated box 5-ply 18x12x12 in",
+    "quantity": 200.0,
+    "unit_price": 50.34,
+    "amount": 10068.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 36748.0,
+  "tax_rate": 18.0,
+  "tax_amount": 6614.64,
+  "tax_breakdown": [
+   {
+    "rate": 18.0,
+    "taxable": 36748.0,
+    "tax": 6614.64
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 43362.64,
+  "amount_in_words": "Rupees Forty-Three Thousand Three Hundred Sixty-Two and Sixty-Four Paise Only",
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Godavari Packaging Enterprises",
+   "account_number": "62099818963929",
+   "ifsc": "ICIC0585094",
+   "swift": "ICICINBB",
+   "bank_name": "ICICI Bank"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "fills": [
+  {
+   "field": "due_date",
+   "value": "2027-01-01",
+   "source": "terms",
+   "how": "invoice date + 'Net 15'"
+  }
+ ],
+ "corrections": [],
+ "missing": [],
+ "timings": {
+  "intake": 4.3,
+  "read": 40.7,
+  "extract": 6.8,
+  "verify": 46.8,
+  "match": 31.9,
+  "D0": 6.8,
+  "D1": 20.3,
+  "D2": 11.7,
+  "D3": 3.5,
+  "D4": 3.6,
+  "decide": 3.5,
+  "resolve": 216.7,
+  "total": 855.1,
+  "complete": 855.1
+ },
+ "cost_usd": 0.00045517499999999994,
+ "cached": true,
+ "readers": {
+  "text": {
+   "ok": true,
+   "model": "groq:openai/gpt-oss-20b",
+   "ms": 1665,
+   "cached": true,
+   "error": null,
+   "tried": [
+    {
+     "model": "groq:openai/gpt-oss-20b",
+     "ok": true,
+     "ms": 1665,
+     "cached": true,
+     "error": null
+    }
+   ],
+   "engine": null
+  }
+ },
+ "quality": {
+  "kind": "text"
+ },
+ "vendor_id": "D08",
+ "po_id": "PO-30073",
+ "po_source": "invoice",
+ "internal_ref": null,
+ "payable": 32671.84,
+ "children": null,
+ "audit": [
+  {
+   "event": "intake",
+   "data": "{\"filename\": \"dev-041-d3-cumulative-over-po.pdf\", \"sha256\": \"83a2380265056afd93653b4433bc658b775e0a76ba67f9e064fb35dfe8cd9087\", \"sender\": \"accounts@godavaripackagingenter.in\", \"bytes\": 3060}"
+  },
+  {
+   "event": "decision",
+   "data": "{\"decision\": \"PARTIAL\", \"reason\": \"Pay INR 32,671.84 for received, correctly priced lines; hold INR 10,690.80: D3.2 Line 1 (GPE-SW50): billed 20 but only 10 received and not yet billed (GRN 40, billed before 30).; D3.4 Line 1 (GPE-SW50): 30 already billed of PO qty 40; billing 20 more exceeds the PO.\", \"failed\": [\"D2.6\", \"D3.2\", \"D3.4\"]}"
+  },
+  {
+   "event": "resolved",
+   "data": "{\"decision\": \"PARTIAL\", \"payments\": [\"PAY-00001\"], \"notifications\": [\"N-00001\", \"N-00002\"], \"tasks\": []}"
+  }
+ ],
+ "notifications": [
+  {
+   "kind": "warehouse_check",
+   "to_role": "warehouse",
+   "to_email": "meowyadav2+warehouse@gmail.com",
+   "subject": "GRN check: PO PO-30073 / invoice GPE1415",
+   "status": "logged"
+  },
+  {
+   "kind": "po_owner_note",
+   "to_role": "po_owner",
+   "to_email": "meowyadav2+po.neha@gmail.com",
+   "subject": "PO PO-30073 is 100% consumed",
+   "status": "logged"
+  }
+ ],
+ "tasks": [],
+ "wall_s": 0.88
+}

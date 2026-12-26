@@ -1,0 +1,79 @@
+{
+ "file": "T00_Shree_Ganesh.pdf",
+ "mode": "ocr",
+ "decision": "HOLD",
+ "reason": "Needs human review: D4.6 Vendor not found in vendor master ('Shree Ganesh Office Supplies LLP'); cannot verify bank or tax ID.; D4.7 PO 'PO-77310' not found and no unique correction.",
+ "children": null,
+ "docs": [
+  {
+   "run_id": "H-T00_Shree_Ganesh",
+   "decision": "HOLD",
+   "reason": "Needs human review: D4.6 Vendor not found in vendor master ('Shree Ganesh Office Supplies LLP'); cannot verify bank or tax ID.; D4.7 PO 'PO-77310' not found and no unique correction.",
+   "failed": [
+    "D4.6:hold",
+    "D4.7:hold"
+   ],
+   "d02": {
+    "rule_id": "D0.2",
+    "passed": 1,
+    "severity": "info",
+    "message": "Document is an invoice (titled invoice on the page).",
+    "evidence": {
+     "llm": "invoice",
+     "title": "invoice",
+     "titles": [
+      "invoice"
+     ],
+     "invoice_label": true
+    }
+   },
+   "ext": {
+    "document_type": "invoice",
+    "vendor_name": "Shree Ganesh Office Supplies LLP",
+    "vendor_tax_id": "06AAQFS4821K1ZS",
+    "invoice_number": "SGOS/2026-27/0418",
+    "invoice_date": "2026-12-22",
+    "due_date": "2027-01-21",
+    "po_number": "PO-77310",
+    "currency": "INR",
+    "subtotal": 59395.0,
+    "tax_amount": 10691.1,
+    "total": 70086.1
+   },
+   "lines": [
+    [
+     6.0,
+     4850.0,
+     29100.0
+    ],
+    [
+     40.0,
+     285.0,
+     11400.0
+    ],
+    [
+     2.0,
+     3200.0,
+     6400.0
+    ],
+    [
+     5.0,
+     2499.0,
+     12495.0
+    ]
+   ],
+   "bank": {
+    "account_holder": "Shree Ganesh Office Supplies LLP",
+    "account_number": "50200084216397",
+    "ifsc": "HDFC0001234",
+    "swift": null,
+    "bank_name": "HDFC Bank, Sector 9 Panchkula"
+   },
+   "cached": true,
+   "readers": {
+    "text": true
+   }
+  }
+ ],
+ "wall_s": 0.1
+}

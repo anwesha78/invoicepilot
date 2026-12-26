@@ -1,0 +1,76 @@
+{
+ "file": "H12_statement.pdf",
+ "mode": "ocr",
+ "decision": "REJECTED",
+ "reason": "D0.2 Classified as NOT_INVOICE (statement); nothing to pay. The page is titled STATEMENT, has no invoice title or invoice number, and the reader agrees.",
+ "children": null,
+ "docs": [
+  {
+   "run_id": "H-H12_statement",
+   "decision": "REJECTED",
+   "reason": "D0.2 Classified as NOT_INVOICE (statement); nothing to pay. The page is titled STATEMENT, has no invoice title or invoice number, and the reader agrees.",
+   "failed": [
+    "D0.2:reject",
+    "D4.3:hold",
+    "D4.6:hold",
+    "D4.7:hold"
+   ],
+   "d02": {
+    "rule_id": "D0.2",
+    "passed": 0,
+    "severity": "reject",
+    "message": "Classified as NOT_INVOICE (statement); nothing to pay. The page is titled STATEMENT, has no invoice title or invoice number, and the reader agrees.",
+    "evidence": {
+     "llm": "statement",
+     "title": "statement",
+     "titles": [
+      "statement"
+     ],
+     "invoice_label": false
+    }
+   },
+   "ext": {
+    "document_type": "statement",
+    "vendor_name": "Thamirabarani Cooling Technologies Pvt Ltd",
+    "vendor_tax_id": null,
+    "invoice_number": null,
+    "invoice_date": null,
+    "due_date": null,
+    "po_number": null,
+    "currency": "INR",
+    "subtotal": 26550.0,
+    "tax_amount": null,
+    "total": 26550.0
+   },
+   "lines": [
+    [
+     1.0,
+     51330.0,
+     51330.0
+    ],
+    [
+     1.0,
+     26550.0,
+     26550.0
+    ],
+    [
+     1.0,
+     -51330.0,
+     -51330.0
+    ]
+   ],
+   "bank": {
+    "account_holder": null,
+    "account_number": null,
+    "ifsc": null,
+    "swift": null,
+    "bank_name": null
+   },
+   "cached": true,
+   "readers": {
+    "text": true
+   }
+  }
+ ],
+ "wall_s": 0.1
+}

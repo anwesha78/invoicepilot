@@ -1,0 +1,293 @@
+{
+ "case_id": "dev-026-d1neg-split-invoices-one-po",
+ "split": "dev",
+ "gt": {
+  "case_id": "dev-026-d1neg-split-invoices-one-po",
+  "split": "dev",
+  "scenario": "d1neg-split-invoices-one-po",
+  "template": "gst_bilingual",
+  "template_seen": true,
+  "format": "born_digital",
+  "file": "dev-026-d1neg-split-invoices-one-po.pdf",
+  "file_type": "pdf",
+  "currency": "INR",
+  "vendor_id": "D12",
+  "sender_email": "accounts@lohitchemicalsltd.in",
+  "defences": [
+   "D1"
+  ],
+  "defects": [],
+  "hard_negative": true,
+  "expected": {
+   "decision": "APPROVED",
+   "doc_type": "invoice",
+   "rule_ids": [],
+   "autofills": [],
+   "corrections": [],
+   "vendor_request": [],
+   "children": [],
+   "payable": null
+  },
+  "fields": {
+   "document_type": "invoice",
+   "vendor_name": "Lohit Chemicals Ltd",
+   "vendor_tax_id": "33LPZCN3128R1ZF",
+   "invoice_number": "LCL/26-27/1308",
+   "invoice_date": "2026-12-18",
+   "due_date": null,
+   "payment_terms": "Net 30",
+   "po_number": "PO-30050",
+   "currency": "INR",
+   "billing_period": null,
+   "line_items": [
+    {
+     "item_code": "LCL-DEGR",
+     "description": "Industrial degreaser (20 L)",
+     "quantity": 12,
+     "unit_price": 3498,
+     "amount": 41976
+    },
+    {
+     "item_code": "LCL-IPA35",
+     "description": "Isopropyl alcohol 99% (35 L drum)",
+     "quantity": 8,
+     "unit_price": 7301,
+     "amount": 58408
+    }
+   ],
+   "extra_charges": [],
+   "subtotal": 100384.0,
+   "tax_rate": 12.0,
+   "tax_amount": 12046.08,
+   "total": 112430.08,
+   "amount_in_words": "Rupees One Lakh Twelve Thousand Four Hundred Thirty and Eight Paise Only",
+   "prices_include_tax": false,
+   "bank": {
+    "account_holder": "Lohit Chemicals Ltd",
+    "account_number": "80151962750988",
+    "ifsc": "UTIB0784378",
+    "swift": "AXISINBB",
+    "bank_name": "Axis Bank"
+   }
+  },
+  "truth": {
+   "subtotal": 100384.0,
+   "tax_amount": 12046.08,
+   "total": 112430.08,
+   "vendor_id": "D12",
+   "po_id": "PO-30050",
+   "invoice_number": "LCL/26-27/1308"
+  },
+  "preconditions": [],
+  "damage": {},
+  "note": "",
+  "extra": {},
+  "original": null
+ },
+ "ok": true,
+ "decision": "APPROVED",
+ "reason": "All checks passed: duplicates (D1), bank (D2), 3-way match (D3) and data quality (D4). Work completed automatically: D4.6.",
+ "kind": "STRAIGHT_THROUGH",
+ "rules": [],
+ "ext": {
+  "document_type": "invoice",
+  "vendor_name": "Lohit Chemicals Ltd",
+  "vendor_tax_id": "33LPZCN3128R1ZF",
+  "vendor_address": "117, Peenya Industrial Area, Coimbatore 765935, Tamil Nadu",
+  "invoice_number": "LCL/26-27/1308",
+  "invoice_date": "2026-12-18",
+  "due_date": "2027-01-17",
+  "payment_terms": "Net 30",
+  "po_number": "PO-30050",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "LCL-DEGR",
+    "description": "Industrial degreaser (20 L)",
+    "quantity": 12.0,
+    "unit_price": 3498.0,
+    "amount": 41976.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "LCL-IPA35",
+    "description": "Isopropyl alcohol 99% (35 L drum)",
+    "quantity": 8.0,
+    "unit_price": 7301.0,
+    "amount": 58408.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 100384.0,
+  "tax_rate": 12.0,
+  "tax_amount": 12046.08,
+  "tax_breakdown": [
+   {
+    "rate": 12.0,
+    "taxable": null,
+    "tax": 12046.08
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 112430.08,
+  "amount_in_words": "Rupees One Lakh Twelve Thousand Four Hundred Thirty and Eight Paise Only",
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Lohit Chemicals Ltd",
+   "account_number": "80151962750988",
+   "ifsc": "UTIB0784378",
+   "swift": "AXISINBB",
+   "bank_name": "Axis Bank"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "ext_read": {
+  "document_type": "invoice",
+  "vendor_name": "Lohit Chemicals Ltd",
+  "vendor_tax_id": "33LPZCN3128R1ZF",
+  "vendor_address": "117, Peenya Industrial Area, Coimbatore 765935, Tamil Nadu",
+  "invoice_number": "LCL/26-27/1308",
+  "invoice_date": "2026-12-18",
+  "due_date": null,
+  "payment_terms": "Net 30",
+  "po_number": "PO-30050",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "LCL-DEGR",
+    "description": "Industrial degreaser (20 L)",
+    "quantity": 12.0,
+    "unit_price": 3498.0,
+    "amount": 41976.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "LCL-IPA35",
+    "description": "Isopropyl alcohol 99% (35 L drum)",
+    "quantity": 8.0,
+    "unit_price": 7301.0,
+    "amount": 58408.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 100384.0,
+  "tax_rate": 12.0,
+  "tax_amount": 12046.08,
+  "tax_breakdown": [
+   {
+    "rate": 12.0,
+    "taxable": null,
+    "tax": 12046.08
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 112430.08,
+  "amount_in_words": "Rupees One Lakh Twelve Thousand Four Hundred Thirty and Eight Paise Only",
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Lohit Chemicals Ltd",
+   "account_number": "80151962750988",
+   "ifsc": "UTIB0784378",
+   "swift": "AXISINBB",
+   "bank_name": "Axis Bank"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "fills": [
+  {
+   "field": "due_date",
+   "value": "2027-01-17",
+   "source": "terms",
+   "how": "invoice date + 'Net 30'"
+  }
+ ],
+ "corrections": [],
+ "missing": [],
+ "timings": {
+  "intake": 2.6,
+  "read": 191.0,
+  "extract": 3.9,
+  "verify": 59.9,
+  "match": 38.3,
+  "D0": 7.0,
+  "D1": 25.4,
+  "D2": 7.0,
+  "D3": 2.7,
+  "D4": 3.0,
+  "decide": 3.1,
+  "resolve": 97.9,
+  "total": 706.3,
+  "complete": 706.3
+ },
+ "cost_usd": 0.0003953,
+ "cached": true,
+ "readers": {
+  "text": {
+   "ok": true,
+   "model": "gemini:gemini-3.5-flash-lite",
+   "ms": 2573,
+   "cached": true,
+   "error": null,
+   "tried": [
+    {
+     "model": "gemini:gemini-3.5-flash-lite",
+     "ok": true,
+     "ms": 2573,
+     "cached": true,
+     "error": null
+    }
+   ],
+   "engine": null
+  }
+ },
+ "quality": {
+  "kind": "text"
+ },
+ "vendor_id": "D12",
+ "po_id": "PO-30050",
+ "po_source": "invoice",
+ "internal_ref": null,
+ "payable": 112430.08,
+ "children": null,
+ "audit": [
+  {
+   "event": "intake",
+   "data": "{\"filename\": \"dev-026-d1neg-split-invoices-one-po.pdf\", \"sha256\": \"6518d00bf2a6125829b2aee4d675aa1d7fcc09eea1483a14432853e489fe7ca9\", \"sender\": \"accounts@lohitchemicalsltd.in\", \"bytes\": 23672}"
+  },
+  {
+   "event": "decision",
+   "data": "{\"decision\": \"APPROVED\", \"reason\": \"All checks passed: duplicates (D1), bank (D2), 3-way match (D3) and data quality (D4). Work completed automatically: D4.6.\", \"failed\": []}"
+  },
+  {
+   "event": "resolved",
+   "data": "{\"decision\": \"APPROVED\", \"payments\": [\"PAY-00001\"], \"notifications\": [], \"tasks\": []}"
+  }
+ ],
+ "notifications": [],
+ "tasks": [],
+ "wall_s": 0.73
+}

@@ -1,0 +1,65 @@
+{
+ "file": "H15_estimate.pdf",
+ "mode": "ocr",
+ "decision": "REJECTED",
+ "reason": "D0.2 Classified as NOT_INVOICE (quotation); nothing to pay. The page is titled QUOTATION, has no invoice title or invoice number, and the reader agrees.",
+ "children": null,
+ "docs": [
+  {
+   "run_id": "H-H15_estimate",
+   "decision": "REJECTED",
+   "reason": "D0.2 Classified as NOT_INVOICE (quotation); nothing to pay. The page is titled QUOTATION, has no invoice title or invoice number, and the reader agrees.",
+   "failed": [
+    "D0.2:reject",
+    "D4.6:hold",
+    "D4.7:hold"
+   ],
+   "d02": {
+    "rule_id": "D0.2",
+    "passed": 0,
+    "severity": "reject",
+    "message": "Classified as NOT_INVOICE (quotation); nothing to pay. The page is titled QUOTATION, has no invoice title or invoice number, and the reader agrees.",
+    "evidence": {
+     "llm": "other",
+     "title": "quotation",
+     "titles": [
+      "quotation"
+     ],
+     "invoice_label": false
+    }
+   },
+   "ext": {
+    "document_type": "other",
+    "vendor_name": "Sangam Handloom Works",
+    "vendor_tax_id": null,
+    "invoice_number": null,
+    "invoice_date": "2026-12-12",
+    "due_date": null,
+    "po_number": null,
+    "currency": "INR",
+    "subtotal": 40000.0,
+    "tax_amount": null,
+    "total": 40000.0
+   },
+   "lines": [
+    [
+     100.0,
+     400.0,
+     40000.0
+    ]
+   ],
+   "bank": {
+    "account_holder": null,
+    "account_number": null,
+    "ifsc": null,
+    "swift": null,
+    "bank_name": null
+   },
+   "cached": false,
+   "readers": {
+    "text": true
+   }
+  }
+ ],
+ "wall_s": 1.4
+}

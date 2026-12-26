@@ -1,0 +1,400 @@
+{
+ "case_id": "dev-042-d3-unagreed-fee",
+ "split": "dev",
+ "gt": {
+  "case_id": "dev-042-d3-unagreed-fee",
+  "split": "dev",
+  "scenario": "d3-unagreed-fee",
+  "template": "gst_tax",
+  "template_seen": true,
+  "format": "scan300",
+  "file": "dev-042-d3-unagreed-fee.pdf",
+  "file_type": "pdf",
+  "currency": "INR",
+  "vendor_id": "D12",
+  "sender_email": "accounts@lohitchemicalsltd.in",
+  "defences": [
+   "D3"
+  ],
+  "defects": [],
+  "hard_negative": false,
+  "expected": {
+   "decision": "PARTIAL",
+   "doc_type": "invoice",
+   "rule_ids": [
+    "D3.5"
+   ],
+   "autofills": [],
+   "corrections": [],
+   "vendor_request": [],
+   "children": [],
+   "payable": 98264.32
+  },
+  "fields": {
+   "document_type": "invoice",
+   "vendor_name": "Lohit Chemicals Ltd",
+   "vendor_tax_id": "33LPZCN3128R1ZF",
+   "invoice_number": "INV-01312",
+   "invoice_date": "2026-12-16",
+   "due_date": null,
+   "payment_terms": "Net 30",
+   "po_number": "PO-30076",
+   "currency": "INR",
+   "billing_period": null,
+   "line_items": [
+    {
+     "item_code": "LCL-DEGR",
+     "description": "Industrial degreaser (20 L)",
+     "quantity": 12.0,
+     "unit_price": 3498,
+     "amount": 41976.0
+    },
+    {
+     "item_code": "LCL-NAOH",
+     "description": "Caustic soda flakes (25 kg bag)",
+     "quantity": 5.0,
+     "unit_price": 1851,
+     "amount": 9255.0
+    },
+    {
+     "item_code": "LCL-IPA35",
+     "description": "Isopropyl alcohol 99% (35 L drum)",
+     "quantity": 5.0,
+     "unit_price": 7301,
+     "amount": 36505.0
+    }
+   ],
+   "extra_charges": [
+    {
+     "description": "Handling fee",
+     "amount": 750.0
+    }
+   ],
+   "subtotal": 88486.0,
+   "tax_rate": 12.0,
+   "tax_amount": 10618.32,
+   "total": 99104.32,
+   "amount_in_words": "Rupees Ninety-Nine Thousand One Hundred Four and Thirty-Two Paise Only",
+   "prices_include_tax": false,
+   "bank": {
+    "account_holder": "Lohit Chemicals Ltd",
+    "account_number": "80151962750988",
+    "ifsc": "UTIB0784378",
+    "swift": "AXISINBB",
+    "bank_name": "Axis Bank"
+   }
+  },
+  "truth": {
+   "subtotal": 88486.0,
+   "tax_amount": 10618.32,
+   "total": 99104.32,
+   "vendor_id": "D12",
+   "po_id": "PO-30076",
+   "invoice_number": "INV-01312"
+  },
+  "preconditions": [],
+  "damage": {},
+  "note": "",
+  "extra": {},
+  "original": null
+ },
+ "ok": true,
+ "decision": "PARTIAL",
+ "reason": "Pay INR 98,264.32 for received, correctly priced lines; hold INR 840.00: D3.5 Charges not on PO held: Handling fee 750.00.",
+ "kind": "PARTIAL",
+ "rules": [
+  {
+   "rule_id": "D3.5",
+   "defence": "D3",
+   "name": "Charges not on PO",
+   "passed": false,
+   "severity": "partial",
+   "message": "Charges not on PO held: Handling fee 750.00.",
+   "evidence": {
+    "charges": [
+     {
+      "description": "Handling fee",
+      "amount": 750.0,
+      "po_line": null
+     }
+    ]
+   },
+   "weight": 0.0,
+   "na": false
+  }
+ ],
+ "ext": {
+  "document_type": "invoice",
+  "vendor_name": "Lohit Chemicals Ltd",
+  "vendor_tax_id": "33LPZCN3128R1ZF",
+  "vendor_address": "117, Peenya Industrial Area, Coimbatore 765935, Tamil Nadu",
+  "invoice_number": "INV-01312",
+  "invoice_date": "2026-12-16",
+  "due_date": "2027-01-15",
+  "payment_terms": "Net 30",
+  "po_number": "PO-30076",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "LCL-DEGR",
+    "description": "Industrial degreaser (20L)",
+    "quantity": 12.0,
+    "unit_price": 3498.0,
+    "amount": 41976.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "LCL-NAOH",
+    "description": "Caustic soda flakes (25 kg bag)",
+    "quantity": 5.0,
+    "unit_price": 1851.0,
+    "amount": 9255.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "LCL-IPA35",
+    "description": "Isopropyl alcohol 99% (35 L drum)",
+    "quantity": 5.0,
+    "unit_price": 7301.0,
+    "amount": 36505.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [
+   {
+    "description": "Handling fee",
+    "amount": 750.0
+   }
+  ],
+  "subtotal": 88486.0,
+  "tax_rate": 12.0,
+  "tax_amount": 10618.32,
+  "tax_breakdown": [
+   {
+    "rate": 12.0,
+    "taxable": 88486.0,
+    "tax": 10618.32
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 99104.32,
+  "amount_in_words": "Rupees Ninety-Nine Thousand One Hundred Four and Thirty-Two Paise Only",
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Lohit Chemicals Ltd",
+   "account_number": "80151962750988",
+   "ifsc": "UTIB0784378",
+   "swift": "AXISINBB",
+   "bank_name": "Axis Bank"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "ext_read": {
+  "document_type": "invoice",
+  "vendor_name": "Lohit Chemicals Ltd",
+  "vendor_tax_id": "33LPZCN3128RIZF",
+  "vendor_address": "117, Peenya Industrial Area, Coimbatore 765935, Tamil Nadu",
+  "invoice_number": "INV-01312",
+  "invoice_date": "2026-12-16",
+  "due_date": null,
+  "payment_terms": "Net 30",
+  "po_number": "PO-30076",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "LCL-DEGR",
+    "description": "Industrial degreaser (20L)",
+    "quantity": 12.0,
+    "unit_price": 3498.0,
+    "amount": 41976.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "LCL-NAOH",
+    "description": "Caustic soda flakes (25 kg bag)",
+    "quantity": 5.0,
+    "unit_price": 1851.0,
+    "amount": 9255.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "LCL-IPA35",
+    "description": "Isopropyl alcohol 99% (35 L drum)",
+    "quantity": 5.0,
+    "unit_price": 7301.0,
+    "amount": 36505.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [
+   {
+    "description": "Handling fee",
+    "amount": 750.0
+   }
+  ],
+  "subtotal": 88486.0,
+  "tax_rate": 12.0,
+  "tax_amount": 10618.32,
+  "tax_breakdown": [
+   {
+    "rate": 12.0,
+    "taxable": 88486.0,
+    "tax": 10618.32
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 99104.32,
+  "amount_in_words": "Rupees Ninety-Nine Thousand One Hundred Four and Thirty-Two Paise Only",
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Lohit Chemicals Ltd",
+   "account_number": "80151962750988",
+   "ifsc": "UTIB0784378",
+   "swift": "AXISINBB",
+   "bank_name": "Axis Bank"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "fills": [
+  {
+   "field": "due_date",
+   "value": "2027-01-15",
+   "source": "terms",
+   "how": "invoice date + 'Net 30'"
+  }
+ ],
+ "corrections": [
+  {
+   "field": "vendor_tax_id",
+   "from": "33LPZCN3128RIZF",
+   "to": "33LPZCN3128R1ZF",
+   "why": "look-alike; unique candidate with valid check character, matches vendor master"
+  }
+ ],
+ "missing": [],
+ "timings": {
+  "intake": 4.3,
+  "read": 192.7,
+  "extract": 12.3,
+  "verify": 41.2,
+  "match": 28.2,
+  "D0": 6.9,
+  "D1": 24.6,
+  "D2": 11.4,
+  "D3": 4.1,
+  "D4": 3.9,
+  "decide": 3.4,
+  "resolve": 218.8,
+  "total": 907.2,
+  "complete": 907.2
+ },
+ "cost_usd": 0.0025605099999999993,
+ "cached": true,
+ "readers": {
+  "ocr": {
+   "ok": true,
+   "model": "gemini:gemini-3.1-flash-lite",
+   "ms": 2873,
+   "cached": true,
+   "error": null,
+   "tried": [
+    {
+     "model": "gemini:gemini-3.1-flash-lite",
+     "ok": true,
+     "ms": 2873,
+     "cached": true,
+     "error": null
+    }
+   ],
+   "engine": "doctr"
+  },
+  "vision": {
+   "ok": true,
+   "model": "groq:qwen/qwen3.8-27b",
+   "ms": 11138,
+   "cached": true,
+   "error": null,
+   "tried": [
+    {
+     "model": "groq:qwen/qwen3.8-27b",
+     "ok": true,
+     "ms": 11138,
+     "cached": true,
+     "error": null
+    }
+   ],
+   "engine": null
+  }
+ },
+ "quality": {
+  "kind": "scan",
+  "rotation": 0,
+  "skew": -0.3,
+  "perspective": false,
+  "blur": 1085.1,
+  "usable": true,
+  "pages": 1,
+  "ocr_engine": "doctr",
+  "ocr_conf": 0.987
+ },
+ "vendor_id": "D12",
+ "po_id": "PO-30076",
+ "po_source": "invoice",
+ "internal_ref": null,
+ "payable": 98264.32,
+ "children": null,
+ "audit": [
+  {
+   "event": "intake",
+   "data": "{\"filename\": \"dev-042-d3-unagreed-fee.pdf\", \"sha256\": \"3b3c34cc7edc1c7781e36c2a45c64d946edd6c42f83b4a2f6decc7dbdbb12063\", \"sender\": \"accounts@lohitchemicalsltd.in\", \"bytes\": 549331}"
+  },
+  {
+   "event": "decision",
+   "data": "{\"decision\": \"PARTIAL\", \"reason\": \"Pay INR 98,264.32 for received, correctly priced lines; hold INR 840.00: D3.5 Charges not on PO held: Handling fee 750.00.\", \"failed\": [\"D3.5\"]}"
+  },
+  {
+   "event": "resolved",
+   "data": "{\"decision\": \"PARTIAL\", \"payments\": [\"PAY-00001\"], \"notifications\": [\"N-00001\", \"N-00002\"], \"tasks\": []}"
+  }
+ ],
+ "notifications": [
+  {
+   "kind": "credit_note_request",
+   "to_role": "vendor",
+   "to_email": "meowyadav2+vendor.d12@gmail.com",
+   "subject": "Credit note request: invoice INV-01312",
+   "status": "logged"
+  },
+  {
+   "kind": "po_owner_note",
+   "to_role": "po_owner",
+   "to_email": "meowyadav2+po.neha@gmail.com",
+   "subject": "PO PO-30076 is 100% consumed",
+   "status": "logged"
+  }
+ ],
+ "tasks": [],
+ "wall_s": 0.93
+}

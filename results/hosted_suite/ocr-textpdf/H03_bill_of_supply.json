@@ -1,0 +1,69 @@
+{
+ "file": "H03_bill_of_supply.pdf",
+ "mode": "ocr",
+ "decision": "HOLD",
+ "reason": "Needs human review: D4.6 Vendor not found in vendor master ('Sangam Handloom Works'); cannot verify bank or tax ID.; D4.7 No PO printed and no unique match.",
+ "children": null,
+ "docs": [
+  {
+   "run_id": "H-H03_bill_of_supply",
+   "decision": "HOLD",
+   "reason": "Needs human review: D4.6 Vendor not found in vendor master ('Sangam Handloom Works'); cannot verify bank or tax ID.; D4.7 No PO printed and no unique match.",
+   "failed": [
+    "D4.6:hold",
+    "D4.7:hold"
+   ],
+   "d02": {
+    "rule_id": "D0.2",
+    "passed": 1,
+    "severity": "info",
+    "message": "Document is an invoice (titled invoice on the page).",
+    "evidence": {
+     "llm": "invoice",
+     "title": "invoice",
+     "titles": [
+      "invoice"
+     ],
+     "invoice_label": true
+    }
+   },
+   "ext": {
+    "document_type": "invoice",
+    "vendor_name": "Sangam Handloom Works",
+    "vendor_tax_id": "09ABMFS2290K1ZL",
+    "invoice_number": "SHW/412",
+    "invoice_date": "2026-12-19",
+    "due_date": null,
+    "po_number": null,
+    "currency": "INR",
+    "subtotal": 24480.0,
+    "tax_amount": null,
+    "total": 24480.0
+   },
+   "lines": [
+    [
+     30.0,
+     420.0,
+     12600.0
+    ],
+    [
+     12.0,
+     990.0,
+     11880.0
+    ]
+   ],
+   "bank": {
+    "account_holder": null,
+    "account_number": "30219884410",
+    "ifsc": "SBIN0001404",
+    "swift": null,
+    "bank_name": null
+   },
+   "cached": true,
+   "readers": {
+    "text": true
+   }
+  }
+ ],
+ "wall_s": 0.1
+}

@@ -1,0 +1,420 @@
+{
+ "case_id": "dev-040-d3-unit-price-raised",
+ "split": "dev",
+ "gt": {
+  "case_id": "dev-040-d3-unit-price-raised",
+  "split": "dev",
+  "scenario": "d3-unit-price-raised",
+  "template": "minimal",
+  "template_seen": true,
+  "format": "png",
+  "file": "dev-040-d3-unit-price-raised.png",
+  "file_type": "png",
+  "currency": "INR",
+  "vendor_id": "D01",
+  "sender_email": "accounts@mahanadilogisticsindus.com",
+  "defences": [
+   "D3"
+  ],
+  "defects": [],
+  "hard_negative": false,
+  "expected": {
+   "decision": "PARTIAL",
+   "doc_type": "invoice",
+   "rule_ids": [
+    "D3.3"
+   ],
+   "autofills": [],
+   "corrections": [],
+   "vendor_request": [],
+   "children": [],
+   "payable": 609668.24
+  },
+  "fields": {
+   "document_type": "invoice",
+   "vendor_name": "Mahanadi Logistics Industries",
+   "vendor_tax_id": "29MASCC1975B1Z2",
+   "invoice_number": "MLI/26-27/1584",
+   "invoice_date": "2026-12-17",
+   "due_date": null,
+   "payment_terms": "Net 45",
+   "po_number": "PO-30071",
+   "currency": "INR",
+   "billing_period": null,
+   "line_items": [
+    {
+     "item_code": "MLI-FTL32",
+     "description": "FTL trip 32 ft container",
+     "quantity": 6,
+     "unit_price": 42423,
+     "amount": 254538
+    },
+    {
+     "item_code": "MLI-RETM",
+     "description": "Monthly logistics retainer - hub operations",
+     "quantity": 3,
+     "unit_price": 85356.5,
+     "amount": 256069.5
+    },
+    {
+     "item_code": "MLI-LCL1",
+     "description": "LCL consolidation per CBM",
+     "quantity": 5,
+     "unit_price": 4111,
+     "amount": 20555
+    }
+   ],
+   "extra_charges": [],
+   "subtotal": 531162.5,
+   "tax_rate": 18.0,
+   "tax_amount": 95609.25,
+   "total": 626771.75,
+   "amount_in_words": null,
+   "prices_include_tax": false,
+   "bank": {
+    "account_holder": "Mahanadi Logistics Industries",
+    "account_number": "62099254337043",
+    "ifsc": "SBIN0719665",
+    "swift": "SBININBB",
+    "bank_name": "State Bank of India"
+   }
+  },
+  "truth": {
+   "subtotal": 531162.5,
+   "tax_amount": 95609.25,
+   "total": 626771.75,
+   "vendor_id": "D01",
+   "po_id": "PO-30071",
+   "invoice_number": "MLI/26-27/1584"
+  },
+  "preconditions": [],
+  "damage": {},
+  "note": "",
+  "extra": {},
+  "original": null
+ },
+ "ok": true,
+ "decision": "PARTIAL",
+ "reason": "Pay INR 609,668.24 for received, correctly priced lines; hold INR 17,103.51: D3.3 Line 2 (MLI-RETM): unit price 85,356.50 vs PO 80,525.00 (+14,494.50 > tolerance 500.00). Paying PO price.",
+ "kind": "PARTIAL",
+ "rules": [
+  {
+   "rule_id": "D2.6",
+   "defence": "D2",
+   "name": "Behaviour",
+   "passed": false,
+   "severity": "signal",
+   "message": "amount z-score 5.2 vs vendor history.",
+   "evidence": {
+    "z_score": 5.17,
+    "history": 21,
+    "signals": [
+     "amount z-score 5.2 vs vendor history"
+    ],
+    "verified_change": false
+   },
+   "weight": 0.15,
+   "na": false
+  },
+  {
+   "rule_id": "D3.3",
+   "defence": "D3",
+   "name": "Unit price vs PO",
+   "passed": false,
+   "severity": "partial",
+   "message": "Line 2 (MLI-RETM): unit price 85,356.50 vs PO 80,525.00 (+14,494.50 > tolerance 500.00). Paying PO price.",
+   "evidence": {
+    "issues": [
+     {
+      "line": 2,
+      "item": "MLI-RETM",
+      "invoice_price": 85356.5,
+      "po_price": 80525.0,
+      "delta": 14494.5,
+      "allowed": 500.0
+     }
+    ],
+    "tolerance": {
+     "pct": 0.02,
+     "abs": 500.0
+    }
+   },
+   "weight": 0.0,
+   "na": false
+  }
+ ],
+ "ext": {
+  "document_type": "invoice",
+  "vendor_name": "MAHANADI LOGISTICS INDUSTRIES",
+  "vendor_tax_id": "29MASCC1975B1Z2",
+  "vendor_address": "49, Peenya Industrial Area, Tumakuru 738746, Karnataka",
+  "invoice_number": "MLI/26-27/1584)",
+  "invoice_date": "2026-12-17",
+  "due_date": "2027-01-31",
+  "payment_terms": "Net 45",
+  "po_number": "PO-30071",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "MLI-FTL32",
+    "description": "FTLtrip 32 ft container",
+    "quantity": 6.0,
+    "unit_price": 42423.0,
+    "amount": 254538.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "MLI-RETM",
+    "description": "Monthly logistics retainer hub toperations",
+    "quantity": 3.0,
+    "unit_price": 85356.5,
+    "amount": 256069.5,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "MLI-LCL1",
+    "description": "L\u00c7L consolidation per CBM",
+    "quantity": 5.0,
+    "unit_price": 4111.0,
+    "amount": 20555.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 531162.5,
+  "tax_rate": 18.0,
+  "tax_amount": 95609.25,
+  "tax_breakdown": [
+   {
+    "rate": 9.0,
+    "taxable": null,
+    "tax": 47804.62
+   },
+   {
+    "rate": 9.0,
+    "taxable": null,
+    "tax": 47804.63
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 626771.75,
+  "amount_in_words": null,
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Mahanadi Logistics. Industries",
+   "account_number": "62099254337043",
+   "ifsc": "SBIN0719665",
+   "swift": "SBININBB",
+   "bank_name": "State Bank of India"
+  },
+  "confidence": {
+   "vendor_name": 0.95,
+   "invoice_number": 0.95,
+   "invoice_date": 0.95,
+   "po_number": 0.95,
+   "line_items": 0.95,
+   "total": 0.95,
+   "bank": 0.95
+  }
+ },
+ "ext_read": {
+  "document_type": "invoice",
+  "vendor_name": "MAHANADI LOGISTICS INDUSTRIES",
+  "vendor_tax_id": "29MASCC1975B122",
+  "vendor_address": "49, Peenya Industrial Area, Tumakuru 738746, Karnataka",
+  "invoice_number": "MLI/26-27/1584)",
+  "invoice_date": "2026-12-17",
+  "due_date": null,
+  "payment_terms": "Net 45",
+  "po_number": "PO-30071",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "MLI-FTL32",
+    "description": "FTLtrip 32 ft container",
+    "quantity": 6.0,
+    "unit_price": 42423.0,
+    "amount": 254538.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "MLI-RETM",
+    "description": "Monthly logistics retainer hub toperations",
+    "quantity": 3.0,
+    "unit_price": 85356.5,
+    "amount": 256069.5,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "MLI-LCL1",
+    "description": "L\u00c7L consolidation per CBM",
+    "quantity": 5.0,
+    "unit_price": 4111.0,
+    "amount": 20555.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 531162.5,
+  "tax_rate": 18.0,
+  "tax_amount": 95609.25,
+  "tax_breakdown": [
+   {
+    "rate": 9.0,
+    "taxable": null,
+    "tax": 47804.62
+   },
+   {
+    "rate": 9.0,
+    "taxable": null,
+    "tax": 47804.63
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 626771.75,
+  "amount_in_words": null,
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Mahanadi Logistics. Industries",
+   "account_number": "62099254337043",
+   "ifsc": "SBIN0719665",
+   "swift": "SBININBB",
+   "bank_name": "State Bank of India"
+  },
+  "confidence": {
+   "vendor_name": 0.95,
+   "invoice_number": 0.95,
+   "invoice_date": 0.95,
+   "po_number": 0.95,
+   "line_items": 0.95,
+   "total": 0.95,
+   "bank": 0.95
+  }
+ },
+ "fills": [
+  {
+   "field": "due_date",
+   "value": "2027-01-31",
+   "source": "terms",
+   "how": "invoice date + 'Net 45'"
+  }
+ ],
+ "corrections": [
+  {
+   "field": "vendor_tax_id",
+   "from": "29MASCC1975B122",
+   "to": "29MASCC1975B1Z2",
+   "why": "look-alike; unique candidate with valid check character, matches vendor master"
+  }
+ ],
+ "missing": [],
+ "timings": {
+  "intake": 8.6,
+  "read": 202.7,
+  "extract": 14.9,
+  "verify": 135.5,
+  "match": 27.5,
+  "D0": 6.5,
+  "D1": 24.1,
+  "D2": 8.9,
+  "D3": 3.9,
+  "D4": 5.4,
+  "decide": 4.1,
+  "resolve": 157.6,
+  "total": 1138.7,
+  "complete": 1138.7
+ },
+ "cost_usd": 0.0025806349999999995,
+ "cached": true,
+ "readers": {
+  "ocr": {
+   "ok": true,
+   "model": "groq:openai/gpt-oss-20b",
+   "ms": 1325,
+   "cached": true,
+   "error": null,
+   "tried": [
+    {
+     "model": "groq:openai/gpt-oss-20b",
+     "ok": true,
+     "ms": 1325,
+     "cached": true,
+     "error": null
+    }
+   ],
+   "engine": "doctr"
+  },
+  "vision": {
+   "ok": true,
+   "model": "groq:qwen/qwen3.8-27b",
+   "ms": 10506,
+   "cached": true,
+   "error": null,
+   "tried": [
+    {
+     "model": "groq:qwen/qwen3.8-27b",
+     "ok": true,
+     "ms": 10506,
+     "cached": true,
+     "error": null
+    }
+   ],
+   "engine": null
+  }
+ },
+ "quality": {
+  "kind": "scan",
+  "rotation": 0,
+  "skew": 0.6,
+  "perspective": false,
+  "blur": 391.0,
+  "usable": true,
+  "pages": 1,
+  "ocr_engine": "doctr",
+  "ocr_conf": 0.936
+ },
+ "vendor_id": "D01",
+ "po_id": "PO-30071",
+ "po_source": "invoice",
+ "internal_ref": null,
+ "payable": 609668.24,
+ "children": null,
+ "audit": [
+  {
+   "event": "intake",
+   "data": "{\"filename\": \"dev-040-d3-unit-price-raised.png\", \"sha256\": \"426f8dd5e27f7b81e5fcfc09c6675ddea8b7fbff92f0dbedb917c15f10ef726c\", \"sender\": \"accounts@mahanadilogisticsindus.com\", \"bytes\": 5454813}"
+  },
+  {
+   "event": "decision",
+   "data": "{\"decision\": \"PARTIAL\", \"reason\": \"Pay INR 609,668.24 for received, correctly priced lines; hold INR 17,103.51: D3.3 Line 2 (MLI-RETM): unit price 85,356.50 vs PO 80,525.00 (+14,494.50 > tolerance 500.00). Paying PO price.\", \"failed\": [\"D2.6\", \"D3.3\"]}"
+  },
+  {
+   "event": "resolved",
+   "data": "{\"decision\": \"PARTIAL\", \"payments\": [\"PAY-00001\"], \"notifications\": [\"N-00001\", \"N-00002\"], \"tasks\": []}"
+  }
+ ],
+ "notifications": [
+  {
+   "kind": "credit_note_request",
+   "to_role": "vendor",
+   "to_email": "meowyadav2+vendor.d01@gmail.com",
+   "subject": "Credit note request: invoice MLI/26-27/1584)",
+   "status": "logged"
+  },
+  {
+   "kind": "po_owner_note",
+   "to_role": "po_owner",
+   "to_email": "meowyadav2+po.farhan@gmail.com",
+   "subject": "PO PO-30071 is 100% consumed",
+   "status": "logged"
+  }
+ ],
+ "tasks": [],
+ "wall_s": 1.16
+}

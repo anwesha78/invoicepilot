@@ -1,0 +1,448 @@
+{
+ "case_id": "dev-066-5b-blur-invoice_date",
+ "split": "dev",
+ "gt": {
+  "case_id": "dev-066-5b-blur-invoice_date",
+  "split": "dev",
+  "scenario": "5b-blur-invoice_date",
+  "template": "handwritten",
+  "template_seen": true,
+  "format": "scan300",
+  "file": "dev-066-5b-blur-invoice_date.pdf",
+  "file_type": "pdf",
+  "currency": "INR",
+  "vendor_id": "D14",
+  "sender_email": "accounts@deccanfastenersindustr.com",
+  "defences": [
+   "D4"
+  ],
+  "defects": [
+   "5b"
+  ],
+  "hard_negative": false,
+  "expected": {
+   "decision": "HOLD",
+   "doc_type": "invoice",
+   "rule_ids": [
+    "D4.3"
+   ],
+   "autofills": [],
+   "corrections": [],
+   "vendor_request": [
+    "invoice_date"
+   ],
+   "children": [],
+   "payable": null
+  },
+  "fields": {
+   "document_type": "invoice",
+   "vendor_name": "Deccan Fasteners Industries",
+   "vendor_tax_id": "32DFSCT5202K1ZU",
+   "invoice_number": "1634",
+   "invoice_date": "2026-12-20",
+   "due_date": null,
+   "payment_terms": "Net 45",
+   "po_number": "PO-30125",
+   "currency": "INR",
+   "billing_period": null,
+   "line_items": [
+    {
+     "item_code": "DFI-WS12",
+     "description": "Flat washer 12 mm (box of 200)",
+     "quantity": 40.0,
+     "unit_price": 395,
+     "amount": 15800.0
+    },
+    {
+     "item_code": "DFI-AN10",
+     "description": "Anchor fastener 10 mm (pack of 50)",
+     "quantity": 12.0,
+     "unit_price": 1919,
+     "amount": 23028.0
+    },
+    {
+     "item_code": "DFI-NT12",
+     "description": "Hex nut M12 grade 8 (box of 100)",
+     "quantity": 100.0,
+     "unit_price": 742,
+     "amount": 74200.0
+    },
+    {
+     "item_code": "DFI-TR10",
+     "description": "Threaded rod M10 x 1 m",
+     "quantity": 100.0,
+     "unit_price": 246,
+     "amount": 24600.0
+    }
+   ],
+   "extra_charges": [],
+   "subtotal": 137628.0,
+   "tax_rate": 5.0,
+   "tax_amount": 6881.4,
+   "total": 144509.4,
+   "amount_in_words": "Rupees One Lakh Forty-Four Thousand Five Hundred Nine and Forty Paise Only",
+   "prices_include_tax": false,
+   "bank": {
+    "account_holder": "Deccan Fasteners Industries",
+    "account_number": "76765030685984",
+    "ifsc": "CNRB0649690",
+    "swift": "CNRBINBB",
+    "bank_name": "Canara Bank"
+   }
+  },
+  "truth": {
+   "subtotal": 137628.0,
+   "tax_amount": 6881.4,
+   "total": 144509.4,
+   "vendor_id": "D14",
+   "po_id": "PO-30125",
+   "invoice_number": "1634"
+  },
+  "preconditions": [],
+  "damage": {
+   "kind": "blur",
+   "field": "invoice_date",
+   "box_px": [
+    1871,
+    503,
+    2049,
+    552
+   ]
+  },
+  "note": "",
+  "extra": {},
+  "original": null
+ },
+ "ok": true,
+ "decision": "HOLD",
+ "reason": "Needs human review: D4.4 Readers disagree on invoice_date; cannot pick a value safely.; D4.6 Cannot fill from trusted data: invoice_date (missing). Vendor request sent.",
+ "kind": "HUMAN_REVIEW",
+ "rules": [
+  {
+   "rule_id": "D2.6",
+   "defence": "D2",
+   "name": "Behaviour",
+   "passed": false,
+   "severity": "signal",
+   "message": "amount z-score 4.6 vs vendor history.",
+   "evidence": {
+    "z_score": 4.58,
+    "history": 7,
+    "signals": [
+     "amount z-score 4.6 vs vendor history"
+    ],
+    "verified_change": false
+   },
+   "weight": 0.15,
+   "na": false
+  },
+  {
+   "rule_id": "D4.4",
+   "defence": "D4",
+   "name": "Reader agreement",
+   "passed": false,
+   "severity": "hold",
+   "message": "Readers disagree on invoice_date; cannot pick a value safely.",
+   "evidence": {
+    "disagree": [
+     "invoice_date"
+    ],
+    "alternatives": {
+     "invoice_date": "2026-12-03"
+    }
+   },
+   "weight": 0.0,
+   "na": false
+  },
+  {
+   "rule_id": "D4.6",
+   "defence": "D4",
+   "name": "Fill / correct",
+   "passed": false,
+   "severity": "hold",
+   "message": "Cannot fill from trusted data: invoice_date (missing). Vendor request sent.",
+   "evidence": {
+    "missing": [
+     {
+      "field": "invoice_date",
+      "why": "missing"
+     }
+    ],
+    "fills": [],
+    "corrections": []
+   },
+   "weight": 0.0,
+   "na": false
+  }
+ ],
+ "ext": {
+  "document_type": "invoice",
+  "vendor_name": "Deccan Fasteners Industries",
+  "vendor_tax_id": "32DFSCT5202K1ZU",
+  "vendor_address": "172, Bommasandra Industrial Area, Thrissur 749039, Kerala",
+  "invoice_number": "1634",
+  "invoice_date": null,
+  "due_date": null,
+  "payment_terms": "Net 45",
+  "po_number": "PO-30125",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "DFI-WS12",
+    "description": "Flat washer 12 mm (box of 200)",
+    "quantity": 40.0,
+    "unit_price": 395.0,
+    "amount": 15800.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "DFI-AN10",
+    "description": "Anchor fastener 10 mm (pack of 50)",
+    "quantity": 12.0,
+    "unit_price": 1919.0,
+    "amount": 23028.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "DFI-NT12",
+    "description": "Hex nut M12 grade 8 (box of 100)",
+    "quantity": 100.0,
+    "unit_price": 742.0,
+    "amount": 74200.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "DFI-TR10",
+    "description": "Threaded rod M10 X 1 m",
+    "quantity": 100.0,
+    "unit_price": 246.0,
+    "amount": 24600.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 137628.0,
+  "tax_rate": null,
+  "tax_amount": 6881.4,
+  "tax_breakdown": [
+   {
+    "rate": 5.0,
+    "taxable": 137628.0,
+    "tax": 6881.4
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 144509.4,
+  "amount_in_words": "Rupees One Lakh Forty-Four Thousand Five Hundred Nine and Forty Paise Only",
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Deccan Fasteners Industries",
+   "account_number": "76765030685984",
+   "ifsc": "CNRB0649690",
+   "swift": "CNRBINBB",
+   "bank_name": "Canara Bank"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 0.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "ext_read": {
+  "document_type": "invoice",
+  "vendor_name": "Deccan Fasteners Industries",
+  "vendor_tax_id": "32DFSCT5202K1ZU",
+  "vendor_address": "172, Bommasandra Industrial Area, Thrissur 749039, Kerala",
+  "invoice_number": "1634",
+  "invoice_date": null,
+  "due_date": null,
+  "payment_terms": "Net 45",
+  "po_number": "PO-30125",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "DFI-WS12",
+    "description": "Flat washer 12 mm (box of 200)",
+    "quantity": 40.0,
+    "unit_price": 395.0,
+    "amount": 15800.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "DFI-AN10",
+    "description": "Anchor fastener 10 mm (pack of 50)",
+    "quantity": 12.0,
+    "unit_price": 1919.0,
+    "amount": 23028.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "DFI-NT12",
+    "description": "Hex nut M12 grade 8 (box of 100)",
+    "quantity": 100.0,
+    "unit_price": 742.0,
+    "amount": 74200.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "DFI-TR10",
+    "description": "Threaded rod M10 X 1 m",
+    "quantity": 100.0,
+    "unit_price": 246.0,
+    "amount": 24600.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 137628.0,
+  "tax_rate": null,
+  "tax_amount": 6881.4,
+  "tax_breakdown": [
+   {
+    "rate": 5.0,
+    "taxable": 137628.0,
+    "tax": 6881.4
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 144509.4,
+  "amount_in_words": "Rupees One Lakh Forty-Four Thousand Five Hundred Nine and Forty Paise Only",
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Deccan Fasteners Industries",
+   "account_number": "76765030685984",
+   "ifsc": "CNRB0649690",
+   "swift": "CNRBINBB",
+   "bank_name": "Canara Bank"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 0.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "fills": [],
+ "corrections": [],
+ "missing": [
+  {
+   "field": "invoice_date",
+   "why": "missing"
+  }
+ ],
+ "timings": {
+  "intake": 3.5,
+  "read": 175.2,
+  "extract": 5.4,
+  "verify": 109.7,
+  "match": 118.3,
+  "D0": 2.3,
+  "D1": 107.0,
+  "D2": 25.2,
+  "D3": 5.1,
+  "D4": 3.8,
+  "decide": 4.3,
+  "resolve": 23.7,
+  "total": 751.2,
+  "complete": 751.2
+ },
+ "cost_usd": 0.001084,
+ "cached": true,
+ "readers": {
+  "ocr": {
+   "ok": true,
+   "model": "gemini:gemini-3.5-flash-lite",
+   "ms": 5249,
+   "cached": true,
+   "error": null,
+   "tried": [
+    {
+     "model": "gemini:gemini-3.5-flash-lite",
+     "ok": true,
+     "ms": 5249,
+     "cached": true,
+     "error": null
+    }
+   ],
+   "engine": "doctr"
+  },
+  "vision": {
+   "ok": true,
+   "model": "gemini:gemini-3.5-flash-lite",
+   "ms": 5905,
+   "cached": true,
+   "error": null,
+   "tried": [
+    {
+     "model": "gemini:gemini-3.5-flash-lite",
+     "ok": true,
+     "ms": 5905,
+     "cached": true,
+     "error": null
+    }
+   ],
+   "engine": null
+  }
+ },
+ "quality": {
+  "kind": "scan",
+  "rotation": 0,
+  "skew": 0.0,
+  "perspective": false,
+  "blur": 1304.6,
+  "usable": true,
+  "pages": 1,
+  "ocr_engine": "doctr",
+  "ocr_conf": 0.993
+ },
+ "vendor_id": "D14",
+ "po_id": "PO-30125",
+ "po_source": "invoice",
+ "internal_ref": null,
+ "payable": 144509.4,
+ "children": null,
+ "audit": [
+  {
+   "event": "intake",
+   "data": "{\"filename\": \"dev-066-5b-blur-invoice_date.pdf\", \"sha256\": \"19e2e79357aac2fd4f6b0fee095a5da65bd976dab26bcbaf48deb1ab55c55fd7\", \"sender\": \"accounts@deccanfastenersindustr.com\", \"bytes\": 637810}"
+  },
+  {
+   "event": "decision",
+   "data": "{\"decision\": \"HOLD\", \"reason\": \"Needs human review: D4.4 Readers disagree on invoice_date; cannot pick a value safely.; D4.6 Cannot fill from trusted data: invoice_date (missing). Vendor request sent.\", \"failed\": [\"D2.6\", \"D4.4\", \"D4.6\"]}"
+  },
+  {
+   "event": "resolved",
+   "data": "{\"decision\": \"HOLD\", \"payments\": [], \"notifications\": [\"N-00001\"], \"tasks\": [\"T-00001\"]}"
+  }
+ ],
+ "notifications": [
+  {
+   "kind": "vendor_request",
+   "to_role": "vendor",
+   "to_email": "meowyadav2+vendor.d14@gmail.com",
+   "subject": "Information needed for your invoice 1634",
+   "status": "logged"
+  }
+ ],
+ "tasks": [
+  {
+   "type": "scan_review",
+   "title": "Review 1634: Needs human review: D4.4 Readers disagree on invoice date, cannot pick a value safely and D4.6 Cannot fill from trusted data: invoice date (missing). Vendor req",
+   "assignee_role": "ap"
+  }
+ ],
+ "wall_s": 0.76
+}

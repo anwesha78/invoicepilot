@@ -1,0 +1,359 @@
+{
+ "case_id": "demo-014-d4-no-po-unique",
+ "split": "demo",
+ "gt": {
+  "case_id": "demo-014-d4-no-po-unique",
+  "split": "demo",
+  "scenario": "d4-no-po-unique",
+  "template": "gst_bilingual",
+  "template_seen": true,
+  "format": "photo",
+  "file": "demo-014-d4-no-po-unique.jpg",
+  "file_type": "jpg",
+  "currency": "INR",
+  "vendor_id": "M01",
+  "sender_email": "accounts@aravallielectronicsind.co.in",
+  "defences": [
+   "D4"
+  ],
+  "defects": [],
+  "hard_negative": false,
+  "expected": {
+   "decision": "APPROVED",
+   "doc_type": "invoice",
+   "rule_ids": [
+    "D4.7"
+   ],
+   "autofills": [
+    {
+     "field": "po_number",
+     "source": "po_finder",
+     "value": "PO-90031"
+    }
+   ],
+   "corrections": [],
+   "vendor_request": [],
+   "children": [],
+   "payable": null
+  },
+  "fields": {
+   "document_type": "invoice",
+   "vendor_name": "Aravalli Electronics Industries",
+   "vendor_tax_id": "29ABZCW7981J1ZU",
+   "invoice_number": "AEI1261",
+   "invoice_date": "2026-12-16",
+   "due_date": null,
+   "payment_terms": "2/10 Net 30",
+   "po_number": null,
+   "currency": "INR",
+   "billing_period": null,
+   "line_items": [
+    {
+     "item_code": "AEI-HAR12",
+     "description": "Wiring harness 12-pin 1.5 m",
+     "quantity": 20.0,
+     "unit_price": 3566,
+     "amount": 71320.0
+    },
+    {
+     "item_code": "AEI-SNT3",
+     "description": "Temperature sensor T3 (PT100)",
+     "quantity": 12.0,
+     "unit_price": 5147,
+     "amount": 61764.0
+    },
+    {
+     "item_code": "AEI-PCB7A",
+     "description": "Controller PCB assembly rev 7A",
+     "quantity": 5.0,
+     "unit_price": 22009,
+     "amount": 110045.0
+    }
+   ],
+   "extra_charges": [],
+   "subtotal": 243129.0,
+   "tax_rate": 18.0,
+   "tax_amount": 43763.22,
+   "total": 286892.22,
+   "amount_in_words": "Rupees Two Lakh Eighty-Six Thousand Eight Hundred Ninety-Two and Twenty-Two Paise Only",
+   "prices_include_tax": false,
+   "bank": {
+    "account_holder": "Aravalli Electronics Industries",
+    "account_number": "45038483420199",
+    "ifsc": "CNRB0398257",
+    "swift": "CNRBINBB",
+    "bank_name": "Canara Bank"
+   }
+  },
+  "truth": {
+   "subtotal": 243129.0,
+   "tax_amount": 43763.22,
+   "total": 286892.22,
+   "vendor_id": "M01",
+   "po_id": "PO-90031",
+   "invoice_number": "AEI1261"
+  },
+  "preconditions": [],
+  "damage": {},
+  "note": "",
+  "extra": {},
+  "original": null
+ },
+ "ok": true,
+ "decision": "APPROVED",
+ "reason": "All checks passed: duplicates (D1), bank (D2), 3-way match (D3) and data quality (D4). Work completed automatically: D4.1, D4.6, D4.7.",
+ "kind": "STRAIGHT_THROUGH",
+ "rules": [],
+ "ext": {
+  "document_type": "invoice",
+  "vendor_name": "Aravalli Electronics Industries",
+  "vendor_tax_id": "29ABZCW7981j1ZU",
+  "vendor_address": "238, Sector 63, Hubballi 692598, Karnataka",
+  "invoice_number": "AE11261",
+  "invoice_date": "2026-12-16",
+  "due_date": "2027-01-15",
+  "payment_terms": "2/10 Net 30",
+  "po_number": null,
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "AEI-HAR12",
+    "description": "Wiring harness 12-pin 1.5 m",
+    "quantity": 20.0,
+    "unit_price": 3566.0,
+    "amount": 71320.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "AEI-SNT3",
+    "description": "Temperature sensor T3 (PT100)",
+    "quantity": 12.0,
+    "unit_price": 5147.0,
+    "amount": 61764.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "AEI-PCB7A",
+    "description": "Controller PCB assembly rev' 7A",
+    "quantity": 5.0,
+    "unit_price": 22009.0,
+    "amount": 110045.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 243129.0,
+  "tax_rate": 18.0,
+  "tax_amount": 43763.22,
+  "tax_breakdown": [
+   {
+    "rate": 9.0,
+    "taxable": null,
+    "tax": 21881.61
+   },
+   {
+    "rate": 9.0,
+    "taxable": null,
+    "tax": 21881.61
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 286892.22,
+  "amount_in_words": "Rupees Two Lakh Eighty-Six Thousand Eight Hundred Ninety-Two and Twenty-Two Paise Only",
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Aravalli Electronics Industries",
+   "account_number": "45038483420199",
+   "ifsc": "CNRB0398257",
+   "swift": "CNRBINBB",
+   "bank_name": "Canara Bank"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "ext_read": {
+  "document_type": "invoice",
+  "vendor_name": "Aravalli Electronics Industries",
+  "vendor_tax_id": "29ABZCW7981j1ZU",
+  "vendor_address": "238, Sector 63, Hubballi 692598, Karnataka",
+  "invoice_number": "AE11261",
+  "invoice_date": "2026-12-16",
+  "due_date": null,
+  "payment_terms": "2/10 Net 30",
+  "po_number": null,
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "AEI-HAR12",
+    "description": "Wiring harness 12-pin 1.5 m",
+    "quantity": 20.0,
+    "unit_price": 3566.0,
+    "amount": 71320.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "AEI-SNT3",
+    "description": "Temperature sensor T3 (PT100)",
+    "quantity": 12.0,
+    "unit_price": 5147.0,
+    "amount": 61764.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "AEI-PCB7A",
+    "description": "Controller PCB assembly rev' 7A",
+    "quantity": 5.0,
+    "unit_price": 22009.0,
+    "amount": 110045.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 243129.0,
+  "tax_rate": 18.0,
+  "tax_amount": 43763.22,
+  "tax_breakdown": [
+   {
+    "rate": 9.0,
+    "taxable": null,
+    "tax": 21881.61
+   },
+   {
+    "rate": 9.0,
+    "taxable": null,
+    "tax": 21881.61
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 286892.22,
+  "amount_in_words": "Rupees Two Lakh Eighty-Six Thousand Eight Hundred Ninety-Two and Twenty-Two Paise Only",
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Aravalli Electronics Industries",
+   "account_number": "45038483420199",
+   "ifsc": "CNRB0398257",
+   "swift": "CNRBINBB",
+   "bank_name": "Canara Bank"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "fills": [
+  {
+   "field": "due_date",
+   "value": "2027-01-15",
+   "source": "terms",
+   "how": "invoice date + '2/10 Net 30'"
+  }
+ ],
+ "corrections": [],
+ "missing": [],
+ "timings": {
+  "intake": 2.8,
+  "read": 207.6,
+  "extract": 36.8,
+  "verify": 48.3,
+  "match": 65.6,
+  "D0": 4.7,
+  "D1": 40.2,
+  "D2": 5.5,
+  "D3": 2.2,
+  "D4": 2.2,
+  "decide": 2.9,
+  "resolve": 49.0,
+  "total": 595.3,
+  "complete": 595.3
+ },
+ "cost_usd": 0.0009633,
+ "cached": true,
+ "readers": {
+  "ocr": {
+   "ok": true,
+   "model": "gemini:gemini-3.5-flash-lite",
+   "ms": 3350,
+   "cached": true,
+   "error": null,
+   "tried": [
+    {
+     "model": "gemini:gemini-3.5-flash-lite",
+     "ok": true,
+     "ms": 3350,
+     "cached": true,
+     "error": null
+    }
+   ],
+   "engine": "doctr"
+  },
+  "vision": {
+   "ok": true,
+   "model": "gemini:gemini-3.5-flash-lite",
+   "ms": 6125,
+   "cached": true,
+   "error": null,
+   "tried": [
+    {
+     "model": "gemini:gemini-3.5-flash-lite",
+     "ok": true,
+     "ms": 6125,
+     "cached": true,
+     "error": null
+    }
+   ],
+   "engine": null
+  }
+ },
+ "quality": {
+  "kind": "scan",
+  "rotation": 0,
+  "skew": 0.0,
+  "perspective": true,
+  "blur": 255.2,
+  "usable": true,
+  "pages": 1,
+  "ocr_engine": "doctr",
+  "ocr_conf": 0.957
+ },
+ "vendor_id": "M01",
+ "po_id": "PO-90031",
+ "po_source": "inferred",
+ "internal_ref": null,
+ "payable": 286892.22,
+ "children": null,
+ "audit": [
+  {
+   "event": "intake",
+   "data": "{\"filename\": \"demo-014-d4-no-po-unique.jpg\", \"sha256\": \"cd67aa1ba9b41af729207f316d4cec36a7c4945a3ca904b2b80c25afcf4de5c9\", \"sender\": \"accounts@aravallielectronicsind.co.in\", \"bytes\": 282794}"
+  },
+  {
+   "event": "decision",
+   "data": "{\"decision\": \"APPROVED\", \"reason\": \"All checks passed: duplicates (D1), bank (D2), 3-way match (D3) and data quality (D4). Work completed automatically: D4.1, D4.6, D4.7.\", \"failed\": []}"
+  },
+  {
+   "event": "resolved",
+   "data": "{\"decision\": \"APPROVED\", \"payments\": [\"PAY-00001\"], \"notifications\": [], \"tasks\": []}"
+  }
+ ],
+ "notifications": [],
+ "tasks": [],
+ "wall_s": 0.61
+}

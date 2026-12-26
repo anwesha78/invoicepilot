@@ -1,0 +1,65 @@
+{
+ "file": "H26_known_qty_over_received.pdf",
+ "mode": "cloud",
+ "decision": "PARTIAL",
+ "reason": "Pay INR 94,488.50 for received, correctly priced lines; hold INR 18,897.70: D3.2 Line 1 (STI-EMIL): billed 30 but only 25 received and not yet billed (GRN 25, billed before 0).; D3.4 Line 1 (STI-EMIL): 0 already billed of PO qty 25; billing 30 more exceeds the PO.",
+ "children": null,
+ "docs": [
+  {
+   "run_id": "H-H26_known_qty_over_recei",
+   "decision": "PARTIAL",
+   "reason": "Pay INR 94,488.50 for received, correctly priced lines; hold INR 18,897.70: D3.2 Line 1 (STI-EMIL): billed 30 but only 25 received and not yet billed (GRN 25, billed before 0).; D3.4 Line 1 (STI-EMIL): 0 already billed of PO qty 25; billing 30 more exceeds the PO.",
+   "failed": [
+    "D2.6:signal",
+    "D3.2:partial",
+    "D3.4:partial"
+   ],
+   "d02": {
+    "rule_id": "D0.2",
+    "passed": 1,
+    "severity": "info",
+    "message": "Document is an invoice (titled invoice on the page).",
+    "evidence": {
+     "llm": "invoice",
+     "title": "invoice",
+     "titles": [
+      "invoice"
+     ],
+     "invoice_label": true
+    }
+   },
+   "ext": {
+    "document_type": "invoice",
+    "vendor_name": "Suryoday Tooling Industries",
+    "vendor_tax_id": "29SXYCN8439R1Z2",
+    "invoice_number": "STI/26-27/911",
+    "invoice_date": "2026-12-23",
+    "due_date": "2027-01-22",
+    "po_number": "PO-90017",
+    "currency": "INR",
+    "subtotal": 96090.0,
+    "tax_amount": 17296.2,
+    "total": 113386.2
+   },
+   "lines": [
+    [
+     30.0,
+     3203.0,
+     96090.0
+    ]
+   ],
+   "bank": {
+    "account_holder": null,
+    "account_number": "39476939884126",
+    "ifsc": "UTIB0329069",
+    "swift": null,
+    "bank_name": "Axis Bank"
+   },
+   "cached": true,
+   "readers": {
+    "text": true
+   }
+  }
+ ],
+ "wall_s": 0.2
+}

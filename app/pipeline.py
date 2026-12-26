@@ -28,7 +28,7 @@ from .grounding import PageIndex, ground_all
 from .verify import prove_quantities
 from .hashing import phash_gray
 from .match import build_ctx, grn_received, match_line, po_rows, runtime_billed
-from .normalize import fingerprint, levenshtein, money, norm_account, norm_id, norm_invoice_no, sha256_bytes
+from .normalize import strip_doc_title, fingerprint, levenshtein, money, norm_account, norm_id, norm_invoice_no, sha256_bytes
 from .readers import cloud as CLOUD
 from .readers import ocr as OCR
 from .readers.quality import is_blank, prepare
@@ -102,7 +102,14 @@ def _llm_chain(fn, chain, *args):
         finally:
             llm.cache_only.on = False
     tried = []
+    t0 = time.perf_counter()
+    budget = config.CLOUD_CHAIN_BUDGET_S if config.READER_MODE == "cloud" else 0
     for spec in dict.fromkeys([c for c in chain if c]):
+        if budget and tried and time.perf_counter() - t0 > budget:
+            # hosted demo: providers slow or failing -> stop trying; the reader counts as unavailable and the invoice is HELD
+            tried.append(dict(model=spec, ok=False, ms=0, cached=False,
+                              error=f"Skipped: the {budget:.0f} s reading budget was used up by slower or failing models"))
+            continue
         r = fn(*args, spec)
         tried.append(dict(model=spec, ok=r.data is not None, ms=round(r.ms), cached=r.cached, error=r.error))
         if r.data is not None:
@@ -258,7 +265,12 @@ def read_document(data: bytes, filename: str, opts: Options) -> dict:
         raw_imgs = [_render(doc, i, 200) for i in range(n - skipped)]
     else:
         skipped = 0
-        img = _decode_image(data)
+        try:
+            img = _decode_image(data, config.CLOUD_MAX_SIDE if cloud else None)
+        except ImageTooLarge as e:
+            out["error"], out["error_hold"] = (f"Image is too large to open safely on the hosted demo ({e}); a person checks it, or send it "
+                                               f"as a PDF or a photo under {CLOUD_MAX_PIXELS // 1_000_000} megapixels."), True
+            return out
         if img is None:
             out["error"] = "Image file could not be decoded."
             return out
@@ -302,8 +314,39 @@ def read_document(data: bytes, filename: str, opts: Options) -> dict:
     return out
 
 
-def _decode_image(data: bytes):
-    img = cv2.imdecode(np.frombuffer(data, np.uint8), cv2.IMREAD_COLOR)
+# cloud mode (512 MB host): an image is never decoded at full size when that would not fit. JPEGs decode straight at 1/2, 1/4 or 1/8
+# scale (libjpeg DCT scaling: the full bitmap is never built); any other format above this many pixels is held, not decoded.
+CLOUD_MAX_PIXELS = 40_000_000
+
+
+class ImageTooLarge(Exception):
+    pass
+
+
+def _image_size(data: bytes):
+    try:
+        import io
+        from PIL import Image
+        with Image.open(io.BytesIO(data)) as im:          # reads the header only
+            return im.size, (im.format or "").upper()
+    except Exception:  # noqa: BLE001
+        return None, ""
+
+
+def _decode_image(data: bytes, max_side: int | None = None):
+    flag = cv2.IMREAD_COLOR
+    if max_side:
+        size, fmt = _image_size(data)
+        if size:
+            big = max(size)
+            if fmt in ("JPEG", "MPO"):
+                for f, fl in ((8, cv2.IMREAD_REDUCED_COLOR_8), (4, cv2.IMREAD_REDUCED_COLOR_4), (2, cv2.IMREAD_REDUCED_COLOR_2)):
+                    if big / f >= max_side:
+                        flag = fl
+                        break
+            elif size[0] * size[1] > CLOUD_MAX_PIXELS:
+                raise ImageTooLarge(f"{size[0]} x {size[1]} pixels")
+    img = cv2.imdecode(np.frombuffer(data, np.uint8), flag)
     if img is not None:
         return img
     try:                                   # HEIC/HEIF phone photos (iPhone) and anything else Pillow can open
@@ -437,17 +480,34 @@ def _scan_record(d, dirs):
 PAGE_RE = re.compile(r"page\s*(\d+)\s*of\s*(\d+)", re.I)
 
 
+HEADER_INV_NO = re.compile(r"\b(?:tax\s*)?invoice\s*(?:no\.?|number|num|#)\s*[:.#]?\s+([A-Z0-9][A-Z0-9/_.-]{2,})", re.I)
+
+
+def _header_invoice_no(page: dict) -> str | None:
+    """The invoice number printed in a page's header (first lines, layout order), normalised; None if the page prints none."""
+    head = "\n".join(layout_text([page]).splitlines()[1:22])
+    m = HEADER_INV_NO.search(head)
+    return re.sub(r"[^A-Z0-9]", "", m.group(1).upper()) if m else None
+
+
 def split_documents(pages: list[dict]) -> list[list[int]]:
-    """Group page indexes into documents using 'Page X of Y' resets (two invoices in one PDF)."""
+    """Group page indexes into documents (two invoices in one PDF). A new document starts at a 'Page 1 of N' reset, or at a page whose
+    header prints a different invoice number from the current document's (hosted-suite T08: two invoices without page numbers).
+    Continuation pages repeat the same number or print none, so they stay with their invoice."""
     groups: list[list[int]] = []
+    cur_no = None
     for i, p in enumerate(pages):
         txt = " ".join(w["text"] for w in p["words"])
         m = PAGE_RE.search(txt)
         starts = bool(m and m.group(1) == "1")
-        if not groups or (starts and i > 0 and groups[-1]):
+        no = _header_invoice_no(p) if len(pages) > 1 else None
+        new_no = bool(no and cur_no and no != cur_no)
+        if not groups or ((starts or new_no) and i > 0 and groups[-1]):
             groups.append([i])
+            cur_no = no
         else:
             groups[-1].append(i)
+            cur_no = cur_no or no
     return groups or [[0]]
 
 
@@ -505,14 +565,23 @@ def process(db: DB, data: bytes, filename: str, sender_email: str | None = None,
             return dict(run_id=run_id, decision="SPLIT", reason=reason, children=children, ext={}, timings=em.timings)
         return _process_doc(db, em, run_id, doc, sender_email, opts, sha=sha, t0=t0)
     except Exception as e:
-        db.x("UPDATE runs SET status='error', reason=? WHERE run_id=?", (f"{type(e).__name__}: {e}", run_id))
-        em("error", "error", 0, error=traceback.format_exc()[-1500:])
-        audit(db, run_id, "system", "error", dict(error=str(e)))
-        raise
+        # never an error screen and never a guess: an unexpected failure HOLDS the invoice for a person (nothing is paid); the
+        # traceback is kept in the audit trail. 'SYSTEM_ERROR' in the reason lets the suites count it as a crash.
+        tb = traceback.format_exc()[-1500:]
+        reason = (f"SYSTEM_ERROR: processing stopped on an internal error ({type(e).__name__}); held for a person, nothing is paid. "
+                  "The file is kept; re-run it from the review queue.")
+        dec = dict(decision="HOLD", kind="SYSTEM_ERROR", freeze=False, reason=reason, failed=[])
+        db.x("UPDATE runs SET status='done', decision='HOLD', reason=?, result=? WHERE run_id=?",
+             (reason, json.dumps(dict(decision=dec, system_error=f"{type(e).__name__}: {e}")), run_id))
+        audit(db, run_id, "system", "error", dict(error=f"{type(e).__name__}: {e}", trace=tb))
+        em("error", "error", 0, error=tb)
+        em("decide", "done", 0, **dec)
+        em("complete", "done", (time.perf_counter() - t0) * 1000, decision="HOLD")
+        return dict(run_id=run_id, decision="HOLD", reason=reason, ext={}, timings=em.timings, system_error=True)
 
 
 def _finish_unreadable(db, em, run_id, doc, sender, opts, t0):
-    inv = dict(file_error=doc["error"], ext={}, run_id=run_id)
+    inv = dict(file_error=doc["error"], file_error_hold=doc.get("error_hold"), ext={}, run_id=run_id)
     with Stage(em, "D0") as st:
         results = d0_intake.check(inv)
         st.data = dict(results=[r.to_dict() for r in results])
@@ -598,6 +667,8 @@ def _process_doc(db: DB, em: Emitter, run_id: str, doc: dict, sender_email, opts
             else:
                 cur[keys[-1]] = val
             agreement[path] = "human"
+        if ext.get("vendor_name"):
+            ext["vendor_name"] = strip_doc_title(ext["vendor_name"])
         amount_notes = resolve_amount_disagreements(ext, agreement) if agreement else []
         checks = arithmetic(ext)
         reread = None
@@ -774,7 +845,7 @@ def _process_doc(db: DB, em: Emitter, run_id: str, doc: dict, sender_email, opts
     ent = (vendor.get("entity_id") or vendor["vendor_id"]) if vendor else "UNKNOWN"
     fp = fingerprint(ent, ctx.po_id or ext.get("po_number"), ext.get("line_items") or [], ext.get("total") or 0)
     inv = dict(run_id=run_id, ext=ext, prov=prov, fills=fills, corrections=corrections, missing_unfillable=missing, internal_ref=internal_ref,
-               sha256=sha, phash=doc.get("phash") if doc_index == 1 else None, fingerprint=fp, sender_email=sender_email, page_text=idx.full_text,
+               sha256=sha, phash=doc.get("phash") if doc_index == 1 else None, fingerprint=fp, sender_email=sender_email, page_text=idx.full_text, title_text=text,
                quality=doc["quality"], readers=readers, agreement=agreement, bank_printed=bank_printed, arith_unresolved=unresolved, rounding_fix=rounding,
                qr_token=doc.get("qr") if doc_index == 1 else None, n_pages=len(doc["pages"]) + doc.get("blank_pages", 0), blank_pages=doc.get("blank_pages", 0),
                n_docs=n_docs, doc_index=doc_index, page_range=page_range, page_amounts=page_amounts, field_marks=field_marks,

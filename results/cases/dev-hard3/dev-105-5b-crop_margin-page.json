@@ -1,0 +1,366 @@
+{
+ "case_id": "dev-105-5b-crop_margin-page",
+ "split": "dev",
+ "gt": {
+  "case_id": "dev-105-5b-crop_margin-page",
+  "split": "dev",
+  "scenario": "5b-crop_margin-page",
+  "template": "gst_einvoice",
+  "template_seen": true,
+  "format": "scan300",
+  "file": "dev-105-5b-crop_margin-page.pdf",
+  "file_type": "pdf",
+  "currency": "INR",
+  "vendor_id": "DM03",
+  "sender_email": "accounts@brahmaputrafacility.in",
+  "defences": [
+   "D4"
+  ],
+  "defects": [
+   "5b"
+  ],
+  "hard_negative": false,
+  "expected": {
+   "decision": "APPROVED",
+   "doc_type": "invoice",
+   "rule_ids": [],
+   "autofills": [],
+   "corrections": [],
+   "vendor_request": [],
+   "children": [],
+   "payable": null
+  },
+  "fields": {
+   "document_type": "invoice",
+   "vendor_name": "Brahmaputra Facility Private Limited",
+   "vendor_tax_id": "24BMMCL2240N1ZM",
+   "invoice_number": "BFP/26-27/1791",
+   "invoice_date": "2026-12-18",
+   "due_date": null,
+   "payment_terms": "Net 45",
+   "po_number": "PO-39003",
+   "currency": "INR",
+   "billing_period": null,
+   "line_items": [
+    {
+     "item_code": "BFP-HKM",
+     "description": "Housekeeping services - monthly (12 staff)",
+     "quantity": 2.0,
+     "unit_price": 205529,
+     "amount": 411058.0
+    },
+    {
+     "item_code": "BFP-PST",
+     "description": "Pest control quarterly visit",
+     "quantity": 20.0,
+     "unit_price": 15935,
+     "amount": 318700.0
+    },
+    {
+     "item_code": "BFP-GRDN",
+     "description": "Landscaping and garden upkeep - monthly",
+     "quantity": 5.0,
+     "unit_price": 22430,
+     "amount": 112150.0
+    }
+   ],
+   "extra_charges": [],
+   "subtotal": 841908.0,
+   "tax_rate": 18.0,
+   "tax_amount": 151543.44,
+   "total": 993451.44,
+   "amount_in_words": "Rupees Nine Lakh Ninety-Three Thousand Four Hundred Fifty-One and Forty-Four Paise Only",
+   "prices_include_tax": false,
+   "bank": {
+    "account_holder": "Brahmaputra Facility Private Limited",
+    "account_number": "21393411868826",
+    "ifsc": "IDFB0263803",
+    "swift": "IDFBINBB",
+    "bank_name": "IDFC First Bank"
+   }
+  },
+  "truth": {
+   "subtotal": 841908.0,
+   "tax_amount": 151543.44,
+   "total": 993451.44,
+   "vendor_id": "DM03",
+   "po_id": "PO-39003",
+   "invoice_number": "BFP/26-27/1791"
+  },
+  "preconditions": [],
+  "damage": {
+   "kind": "crop_margin",
+   "field": null,
+   "crop_frac": 0.0272
+  },
+  "note": "",
+  "extra": {},
+  "original": null
+ },
+ "ok": true,
+ "decision": "APPROVED",
+ "reason": "All checks passed: duplicates (D1), bank (D2), 3-way match (D3) and data quality (D4). Work completed automatically: D4.1, D4.6. Signals noted (not blocking): D2.6 amount z-score 13.2 vs vendor history.",
+ "kind": "STRAIGHT_THROUGH",
+ "rules": [
+  {
+   "rule_id": "D2.6",
+   "defence": "D2",
+   "name": "Behaviour",
+   "passed": false,
+   "severity": "signal",
+   "message": "amount z-score 13.2 vs vendor history.",
+   "evidence": {
+    "z_score": 13.16,
+    "history": 8,
+    "signals": [
+     "amount z-score 13.2 vs vendor history"
+    ],
+    "verified_change": false
+   },
+   "weight": 0.15,
+   "na": false
+  }
+ ],
+ "ext": {
+  "document_type": "invoice",
+  "vendor_name": "Brahmaputra Facility Private Limited",
+  "vendor_tax_id": "24BMMCL2240N1ZM",
+  "vendor_address": "7, Ambattur Industrial Estate, Rajkot 663462, Gujarat",
+  "invoice_number": "BFP/26-27/1791",
+  "invoice_date": "2026-12-18",
+  "due_date": "2027-02-01",
+  "payment_terms": "Net 45",
+  "po_number": "PO-39003",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "BFP-HKM",
+    "description": "Housekeeping services monthly (12 staff)",
+    "quantity": 2.0,
+    "unit_price": 205529.0,
+    "amount": 411058.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "BFP-PST",
+    "description": "Pest control quarterly visit",
+    "quantity": 20.0,
+    "unit_price": 15935.0,
+    "amount": 318700.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "BFP-GRDN",
+    "description": "Landscaping and garden upkeep - monthly",
+    "quantity": 5.0,
+    "unit_price": 22430.0,
+    "amount": 112150.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 841908.0,
+  "tax_rate": 18.0,
+  "tax_amount": 151543.44,
+  "tax_breakdown": [
+   {
+    "rate": 18.0,
+    "taxable": 841908.0,
+    "tax": 151543.44
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 993451.44,
+  "amount_in_words": "Rupees Nine Lakh Ninety-Three Thousand Four Hundred Fifty-One and Forty-Four Paise Only",
+  "original_invoice_ref": null,
+  "irn": "24de77517496a5a3d74179111 1172e1f17d16591d63883710bc1da418ee82e4ea1",
+  "bank": {
+   "account_holder": "Brahmaputra Facility Private Limited",
+   "account_number": "21393411868826",
+   "ifsc": "IDFB0263803",
+   "swift": "IDFBINBB",
+   "bank_name": "IDFC First Bank"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "ext_read": {
+  "document_type": "invoice",
+  "vendor_name": "Brahmaputra Facility Private Limited",
+  "vendor_tax_id": "24BMMCL2240N1ZM",
+  "vendor_address": "7, Ambattur Industrial Estate, Rajkot 663462, Gujarat",
+  "invoice_number": "BFP/26-27/1791",
+  "invoice_date": "2026-12-18",
+  "due_date": null,
+  "payment_terms": "Net 45",
+  "po_number": "PO-39003",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "BFP-HKM",
+    "description": "Housekeeping services monthly (12 staff)",
+    "quantity": 2.0,
+    "unit_price": 205529.0,
+    "amount": 411058.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "BFP-PST",
+    "description": "Pest control quarterly visit",
+    "quantity": 20.0,
+    "unit_price": 15935.0,
+    "amount": 318700.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "BFP-GRDN",
+    "description": "Landscaping and garden upkeep - monthly",
+    "quantity": 5.0,
+    "unit_price": 22430.0,
+    "amount": 112150.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 841908.0,
+  "tax_rate": 18.0,
+  "tax_amount": 151543.44,
+  "tax_breakdown": [
+   {
+    "rate": 18.0,
+    "taxable": 841908.0,
+    "tax": 151543.44
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 993451.44,
+  "amount_in_words": "Rupees Nine Lakh Ninety-Three Thousand Four Hundred Fifty-One and Forty-Four Paise Only",
+  "original_invoice_ref": null,
+  "irn": "24de77517496a5a3d74179111 1172e1f17d16591d63883710bc1da418ee82e4ea1",
+  "bank": {
+   "account_holder": "Brahmaputra Facility Private Limited",
+   "account_number": "21393411868826",
+   "ifsc": "IDFB0263803",
+   "swift": "IDFBINBB",
+   "bank_name": "IDFC First Bank"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "fills": [
+  {
+   "field": "due_date",
+   "value": "2027-02-01",
+   "source": "terms",
+   "how": "invoice date + 'Net 45'"
+  }
+ ],
+ "corrections": [],
+ "missing": [],
+ "timings": {
+  "intake": 6.6,
+  "read": 191.2,
+  "extract": 23.3,
+  "verify": 44.6,
+  "match": 28.3,
+  "D0": 6.3,
+  "D1": 120.0,
+  "D2": 9.9,
+  "D3": 2.8,
+  "D4": 8.7,
+  "decide": 3.2,
+  "resolve": 78.9,
+  "total": 958.1,
+  "complete": 958.1
+ },
+ "cost_usd": 0.0009476,
+ "cached": true,
+ "readers": {
+  "ocr": {
+   "ok": true,
+   "model": "gemini:gemini-3.1-flash-lite",
+   "ms": 2576,
+   "cached": true,
+   "error": null,
+   "tried": [
+    {
+     "model": "gemini:gemini-3.1-flash-lite",
+     "ok": true,
+     "ms": 2576,
+     "cached": true,
+     "error": null
+    }
+   ],
+   "engine": "doctr"
+  },
+  "vision": {
+   "ok": true,
+   "model": "gemini:gemini-3.1-flash-lite",
+   "ms": 3364,
+   "cached": true,
+   "error": null,
+   "tried": [
+    {
+     "model": "gemini:gemini-3.1-flash-lite",
+     "ok": true,
+     "ms": 3364,
+     "cached": true,
+     "error": null
+    }
+   ],
+   "engine": null
+  }
+ },
+ "quality": {
+  "kind": "scan",
+  "rotation": 0,
+  "skew": 0.4,
+  "perspective": false,
+  "blur": 2167.8,
+  "usable": true,
+  "pages": 1,
+  "ocr_engine": "doctr",
+  "ocr_conf": 0.989
+ },
+ "vendor_id": "DM03",
+ "po_id": "PO-39003",
+ "po_source": "invoice",
+ "internal_ref": null,
+ "payable": 993451.44,
+ "children": null,
+ "audit": [
+  {
+   "event": "intake",
+   "data": "{\"filename\": \"dev-105-5b-crop_margin-page.pdf\", \"sha256\": \"4cf32d625605c215d6a8426db08bff4f2464745e9a10baf63ce45e1e8c5ac906\", \"sender\": \"accounts@brahmaputrafacility.in\", \"bytes\": 828676}"
+  },
+  {
+   "event": "decision",
+   "data": "{\"decision\": \"APPROVED\", \"reason\": \"All checks passed: duplicates (D1), bank (D2), 3-way match (D3) and data quality (D4). Work completed automatically: D4.1, D4.6. Signals noted (not blocking): D2.6 amount z-score 13.2 vs vendor history.\", \"failed\": [\"D2.6\"]}"
+  },
+  {
+   "event": "resolved",
+   "data": "{\"decision\": \"APPROVED\", \"payments\": [\"PAY-00001\"], \"notifications\": [], \"tasks\": []}"
+  }
+ ],
+ "notifications": [],
+ "tasks": [],
+ "wall_s": 0.98
+}

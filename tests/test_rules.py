@@ -88,9 +88,15 @@ def test_d0_1_unreadable():
 
 
 def test_d0_2_not_invoice(db):
-    # page with no document title: the reader's type decides (a page titled INVOICE would be a conflict -> HOLD, tests/test_doctype.py)
-    rs, dec, _ = run(db, ext_ok(document_type="purchase_order"), page_text="Unit Test Steel Pvt Ltd")
+    # NOT_INVOICE needs the reader and the page title to agree (post-evaluation hardening, tests/test_doctype.py)
+    rs, dec, _ = run(db, ext_ok(document_type="purchase_order"), page_text="Unit Test Steel Pvt Ltd   PURCHASE ORDER\nPO Number: PO-1")
     assert dec["decision"] == "REJECTED" and dec["kind"] == "NOT_INVOICE"
+
+
+def test_d0_2_reader_alone_never_rejects(db):
+    # the reader's type guess with no title on the page to confirm it: a person checks
+    rs, dec, _ = run(db, ext_ok(document_type="purchase_order"), page_text="Unit Test Steel Pvt Ltd")
+    assert rs["D0.2"].severity == "hold" and dec["decision"] == "HOLD"
 
 
 def test_d0_4_injection_flagged_not_obeyed(db):

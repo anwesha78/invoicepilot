@@ -1,0 +1,461 @@
+{
+ "case_id": "dev-015-d1-rescan",
+ "split": "dev",
+ "gt": {
+  "case_id": "dev-015-d1-rescan",
+  "split": "dev",
+  "scenario": "d1-rescan",
+  "template": "handwritten",
+  "template_seen": true,
+  "format": "scan300",
+  "file": "dev-015-d1-rescan.pdf",
+  "file_type": "pdf",
+  "currency": "USD",
+  "vendor_id": "DX3",
+  "sender_email": "accounts@harborpointanalyticsin.com",
+  "defences": [
+   "D1"
+  ],
+  "defects": [],
+  "hard_negative": false,
+  "expected": {
+   "decision": "REJECTED",
+   "doc_type": "invoice",
+   "rule_ids": [
+    "D1.2",
+    "D1.3"
+   ],
+   "autofills": [],
+   "corrections": [],
+   "vendor_request": [],
+   "children": [],
+   "payable": null
+  },
+  "fields": {
+   "document_type": "invoice",
+   "vendor_name": "Harbor Point Analytics Inc.",
+   "vendor_tax_id": "55-7062000",
+   "invoice_number": "HP1313",
+   "invoice_date": "2026-11-21",
+   "due_date": null,
+   "payment_terms": "Net 30",
+   "po_number": "PO-30026",
+   "currency": "USD",
+   "billing_period": null,
+   "line_items": [
+    {
+     "item_code": "HP-CONH",
+     "description": "Data consulting (per hour)",
+     "quantity": 4.0,
+     "unit_price": 191.23,
+     "amount": 764.92
+    },
+    {
+     "item_code": "HP-DSHM",
+     "description": "Analytics dashboard subscription - monthly",
+     "quantity": 10.0,
+     "unit_price": 3596.26,
+     "amount": 35962.6
+    }
+   ],
+   "extra_charges": [],
+   "subtotal": 36727.52,
+   "tax_rate": 8.25,
+   "tax_amount": 3030.02,
+   "total": 39757.54,
+   "amount_in_words": null,
+   "prices_include_tax": false,
+   "bank": {
+    "account_holder": "Harbor Point Analytics Inc.",
+    "account_number": "750772011572",
+    "ifsc": null,
+    "swift": "CHASUS33XXX",
+    "bank_name": "JPMorgan Chase Bank"
+   }
+  },
+  "truth": {
+   "subtotal": 36727.52,
+   "tax_amount": 3030.02,
+   "total": 39757.54,
+   "vendor_id": "DX3",
+   "po_id": "PO-30026",
+   "invoice_number": "HP1313"
+  },
+  "preconditions": [],
+  "damage": {},
+  "note": "",
+  "extra": {},
+  "original": {
+   "invoice_no": "HP1313",
+   "payment_ref": "SWIFT202698617281",
+   "paid_date": "2026-12-12",
+   "amount": 39757.54,
+   "vendor_id": "DX3"
+  }
+ },
+ "ok": true,
+ "decision": "REJECTED",
+ "reason": "Duplicate of HP1313 paid on 2026-12-12 (ref SWIFT202698617281); duplicate score 1.00. D1.2 Page looks like a re-scan of HP1313 (pHash distance 0/64, same amount).; D1.3 Invoice no. 'HP1313' normalises to 'HP1313', same as HP1313 from this vendor.; D1.4 Same vendor, PO, line items and total as HP1313 (renumbered duplicate).",
+ "kind": "DUPLICATE",
+ "rules": [
+  {
+   "rule_id": "D1.2",
+   "defence": "D1",
+   "name": "Perceptual page hash",
+   "passed": false,
+   "severity": "reject",
+   "message": "Page looks like a re-scan of HP1313 (pHash distance 0/64, same amount).",
+   "evidence": {
+    "distance": 0,
+    "original": "HP1313"
+   },
+   "weight": 0.95,
+   "na": false
+  },
+  {
+   "rule_id": "D1.3",
+   "defence": "D1",
+   "name": "Normalised invoice no.",
+   "passed": false,
+   "severity": "reject",
+   "message": "Invoice no. 'HP1313' normalises to 'HP1313', same as HP1313 from this vendor.",
+   "evidence": {
+    "normalised": "HP1313",
+    "original": "HP1313"
+   },
+   "weight": 1.0,
+   "na": false
+  },
+  {
+   "rule_id": "D1.4",
+   "defence": "D1",
+   "name": "Content fingerprint",
+   "passed": false,
+   "severity": "reject",
+   "message": "Same vendor, PO, line items and total as HP1313 (renumbered duplicate).",
+   "evidence": {
+    "fingerprint": "b4560c2ebb6b",
+    "original": "HP1313"
+   },
+   "weight": 0.95,
+   "na": false
+  },
+  {
+   "rule_id": "D2.6",
+   "defence": "D2",
+   "name": "Behaviour",
+   "passed": false,
+   "severity": "signal",
+   "message": "amount z-score 3.9 vs vendor history.",
+   "evidence": {
+    "z_score": 3.89,
+    "history": 18,
+    "signals": [
+     "amount z-score 3.9 vs vendor history"
+    ],
+    "verified_change": false
+   },
+   "weight": 0.15,
+   "na": false
+  },
+  {
+   "rule_id": "D3.2",
+   "defence": "D3",
+   "name": "Qty billed <= received",
+   "passed": false,
+   "severity": "hold",
+   "message": "Line 1 (HP-CONH): billed 4 but only 0 received and not yet billed (GRN 4, billed before 4).",
+   "evidence": {
+    "issues": [
+     {
+      "line": 1,
+      "item": "HP-CONH",
+      "billed": 4.0,
+      "received_unbilled": 0.0,
+      "received": 4.0,
+      "billed_before": 4.0
+     },
+     {
+      "line": 2,
+      "item": "HP-DSHM",
+      "billed": 10.0,
+      "received_unbilled": 0.0,
+      "received": 10.0,
+      "billed_before": 10.0
+     }
+    ]
+   },
+   "weight": 0.0,
+   "na": false
+  },
+  {
+   "rule_id": "D3.4",
+   "defence": "D3",
+   "name": "Cumulative <= PO",
+   "passed": false,
+   "severity": "hold",
+   "message": "Line 1 (HP-CONH): 4 already billed of PO qty 4; billing 4 more exceeds the PO.",
+   "evidence": {
+    "issues": [
+     {
+      "line": 1,
+      "item": "HP-CONH",
+      "billed": 4.0,
+      "po_qty": 4.0,
+      "billed_before": 4.0
+     },
+     {
+      "line": 2,
+      "item": "HP-DSHM",
+      "billed": 10.0,
+      "po_qty": 10.0,
+      "billed_before": 10.0
+     }
+    ]
+   },
+   "weight": 0.0,
+   "na": false
+  }
+ ],
+ "ext": {
+  "document_type": "invoice",
+  "vendor_name": "Harbor Point Analytics Inc.",
+  "vendor_tax_id": "55-7062000",
+  "vendor_address": "31 Mill Lane, Columbus, OH",
+  "invoice_number": "HP1313",
+  "invoice_date": "2026-11-21",
+  "due_date": "2026-12-21",
+  "payment_terms": "Net 30",
+  "po_number": "PO-30026",
+  "currency": "USD",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "HP-CONH",
+    "description": "Data consulting (per hour)",
+    "quantity": 4.0,
+    "unit_price": 191.23,
+    "amount": 764.92,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "HP-DSHM",
+    "description": "Analytics dashboard subscription - monthly",
+    "quantity": 10.0,
+    "unit_price": 3596.26,
+    "amount": 35962.6,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 36727.52,
+  "tax_rate": 8.25,
+  "tax_amount": 3030.02,
+  "tax_breakdown": [
+   {
+    "rate": 8.25,
+    "taxable": 36727.52,
+    "tax": 3030.02
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 39757.54,
+  "amount_in_words": null,
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Harbor Point Analytics Inc.",
+   "account_number": "750772011572",
+   "ifsc": null,
+   "swift": "CHASUS33XXX",
+   "bank_name": "JPMorgan Chase Bank"
+  },
+  "confidence": {
+   "vendor_name": 0.99,
+   "invoice_number": 0.99,
+   "invoice_date": 0.99,
+   "po_number": 0.99,
+   "line_items": 0.99,
+   "total": 0.99,
+   "bank": 0.99
+  }
+ },
+ "ext_read": {
+  "document_type": "invoice",
+  "vendor_name": "Harbor Point Analytics Inc.",
+  "vendor_tax_id": "55-7062000",
+  "vendor_address": "31 Mill Lane, Columbus, OH",
+  "invoice_number": "HP1313",
+  "invoice_date": "2026-11-21",
+  "due_date": null,
+  "payment_terms": "Net 30",
+  "po_number": "PO-30026",
+  "currency": "USD",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "HP-CONH",
+    "description": "Data consulting (per hour)",
+    "quantity": 4.0,
+    "unit_price": 191.23,
+    "amount": 764.92,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "HP-DSHM",
+    "description": "Analytics dashboard subscription - monthly",
+    "quantity": 10.0,
+    "unit_price": 3596.26,
+    "amount": 35962.6,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 36727.52,
+  "tax_rate": 8.25,
+  "tax_amount": 3030.02,
+  "tax_breakdown": [
+   {
+    "rate": 8.25,
+    "taxable": 36727.52,
+    "tax": 3030.02
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 39757.54,
+  "amount_in_words": null,
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Harbor Point Analytics Inc.",
+   "account_number": "750772011572",
+   "ifsc": null,
+   "swift": "CHASUS33XXX",
+   "bank_name": "JPMorgan Chase Bank"
+  },
+  "confidence": {
+   "vendor_name": 0.99,
+   "invoice_number": 0.99,
+   "invoice_date": 0.99,
+   "po_number": 0.99,
+   "line_items": 0.99,
+   "total": 0.99,
+   "bank": 0.99
+  }
+ },
+ "fills": [
+  {
+   "field": "due_date",
+   "value": "2026-12-21",
+   "source": "terms",
+   "how": "invoice date + 'Net 30'"
+  }
+ ],
+ "corrections": [],
+ "missing": [],
+ "timings": {
+  "intake": 5.3,
+  "read": 458.6,
+  "extract": 39.4,
+  "verify": 22.4,
+  "match": 35.9,
+  "D0": 3.4,
+  "D1": 24.4,
+  "D2": 6.3,
+  "D3": 2.3,
+  "D4": 3.7,
+  "decide": 2.3,
+  "resolve": 31.7,
+  "total": 943.4,
+  "complete": 943.4
+ },
+ "cost_usd": 0.0053697499999999995,
+ "cached": true,
+ "readers": {
+  "ocr": {
+   "ok": true,
+   "model": "groq:openai/gpt-oss-120b",
+   "ms": 2616,
+   "cached": true,
+   "error": null,
+   "tried": [
+    {
+     "model": "groq:openai/gpt-oss-120b",
+     "ok": true,
+     "ms": 2616,
+     "cached": true,
+     "error": null
+    }
+   ],
+   "engine": "doctr"
+  },
+  "vision": {
+   "ok": true,
+   "model": "gemini:gemini-3.5-flash",
+   "ms": 25787,
+   "cached": true,
+   "error": null,
+   "tried": [
+    {
+     "model": "gemini:gemini-3.5-flash",
+     "ok": true,
+     "ms": 25787,
+     "cached": true,
+     "error": null
+    }
+   ],
+   "engine": null
+  }
+ },
+ "quality": {
+  "kind": "scan",
+  "rotation": 0,
+  "skew": 0.4,
+  "perspective": false,
+  "blur": 855.9,
+  "usable": true,
+  "pages": 1,
+  "ocr_engine": "doctr",
+  "ocr_conf": 0.999
+ },
+ "vendor_id": "DX3",
+ "po_id": "PO-30026",
+ "po_source": "invoice",
+ "internal_ref": null,
+ "payable": 0.0,
+ "children": null,
+ "audit": [
+  {
+   "event": "intake",
+   "data": "{\"filename\": \"dev-015-d1-rescan.pdf\", \"sha256\": \"fec5b5f6d5bba7f1ca0a4f6765a53d64b465cdc192132eae18cdab6930b6723f\", \"sender\": \"accounts@harborpointanalyticsin.com\", \"bytes\": 379062}"
+  },
+  {
+   "event": "decision",
+   "data": "{\"decision\": \"REJECTED\", \"reason\": \"Duplicate of HP1313 paid on 2026-12-12 (ref SWIFT202698617281); duplicate score 1.00. D1.2 Page looks like a re-scan of HP1313 (pHash distance 0/64, same amount).; D1.3 Invoice no. 'HP1313' normalises to 'HP1313', same as HP1313 from this vendor.; D1.4 Same vendor, PO, line items and total as HP1313 (renumbered duplicate).\", \"failed\": [\"D1.2\", \"D1.3\", \"D1.4\", \"D2.6\", \"D3.2\", \"D3.4\"]}"
+  },
+  {
+   "event": "resolved",
+   "data": "{\"decision\": \"REJECTED\", \"payments\": [], \"notifications\": [\"N-00001\", \"N-00002\"], \"tasks\": []}"
+  }
+ ],
+ "notifications": [
+  {
+   "kind": "duplicate_vendor_reply",
+   "to_role": "vendor",
+   "to_email": "meowyadav2+vendor.dx3@gmail.com",
+   "subject": "Invoice HP1313: already paid / already received",
+   "status": "logged"
+  },
+  {
+   "kind": "duplicate_ap_sidebyside",
+   "to_role": "ap",
+   "to_email": "meowyadav2+ap@gmail.com",
+   "subject": "[Duplicate blocked] HP1313 vs HP1313",
+   "status": "logged"
+  }
+ ],
+ "tasks": [],
+ "wall_s": 0.96
+}

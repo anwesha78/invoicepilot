@@ -1,0 +1,64 @@
+{
+ "file": "H27_known_duplicate_paid.pdf",
+ "mode": "ocr",
+ "decision": "REJECTED",
+ "reason": "Duplicate of AEI/26-27/461 paid on 2026-11-08 (ref UTR202664277627); duplicate score 1.00. D1.3 Invoice no. 'AEI/26-27/461' normalises to 'AEI2627461', same as AEI/26-27/461 from this vendor.",
+ "children": null,
+ "docs": [
+  {
+   "run_id": "H-H27_known_duplicate_paid",
+   "decision": "REJECTED",
+   "reason": "Duplicate of AEI/26-27/461 paid on 2026-11-08 (ref UTR202664277627); duplicate score 1.00. D1.3 Invoice no. 'AEI/26-27/461' normalises to 'AEI2627461', same as AEI/26-27/461 from this vendor.",
+   "failed": [
+    "D1.3:reject",
+    "D3.3:partial"
+   ],
+   "d02": {
+    "rule_id": "D0.2",
+    "passed": 1,
+    "severity": "info",
+    "message": "Document is an invoice (titled invoice on the page).",
+    "evidence": {
+     "llm": "invoice",
+     "title": "invoice",
+     "titles": [
+      "invoice"
+     ],
+     "invoice_label": true
+    }
+   },
+   "ext": {
+    "document_type": "invoice",
+    "vendor_name": "Aravalli Electronics Industries",
+    "vendor_tax_id": "29ABZCW7981J1ZU",
+    "invoice_number": "AEI/26-27/461",
+    "invoice_date": "2026-10-11",
+    "due_date": "2026-11-10",
+    "po_number": "PO-90024",
+    "currency": "INR",
+    "subtotal": 178683.16,
+    "tax_amount": 32162.96,
+    "total": 210846.12
+   },
+   "lines": [
+    [
+     1.0,
+     178683.16,
+     178683.16
+    ]
+   ],
+   "bank": {
+    "account_holder": null,
+    "account_number": "45038483420199",
+    "ifsc": "CNRB0398257",
+    "swift": null,
+    "bank_name": "Canara Bank"
+   },
+   "cached": true,
+   "readers": {
+    "text": true
+   }
+  }
+ ],
+ "wall_s": 0.1
+}

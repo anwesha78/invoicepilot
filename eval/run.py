@@ -79,6 +79,8 @@ def run_case(gt_path: Path, split: str, clean: Path, workdir: Path, opts_kw: dic
               if not rd.get("ok") and rd.get("tried") and all(llm.is_transient_error(t.get("error")) for t in rd["tried"])]
         if qf:
             out.update(decision="DEFERRED", deferred_readers=qf)
+        if r.get("system_error"):           # the pipeline holds on an internal error; evaluation still counts it as an error
+            out.update(ok=False, decision="ERROR")
     except Exception as e:
         out.update(ok=False, decision="ERROR", reason=f"{type(e).__name__}: {e}", trace=traceback.format_exc()[-3000:])
     out["wall_s"] = round(time.perf_counter() - t, 2)

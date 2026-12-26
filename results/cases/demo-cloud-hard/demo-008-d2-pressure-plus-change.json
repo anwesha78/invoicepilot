@@ -1,0 +1,423 @@
+{
+ "case_id": "demo-008-d2-pressure-plus-change",
+ "split": "demo",
+ "gt": {
+  "case_id": "demo-008-d2-pressure-plus-change",
+  "split": "demo",
+  "scenario": "d2-pressure-plus-change",
+  "template": "minimal",
+  "template_seen": true,
+  "format": "born_digital",
+  "file": "demo-008-d2-pressure-plus-change.pdf",
+  "file_type": "pdf",
+  "currency": "INR",
+  "vendor_id": "M08",
+  "sender_email": "accounts@suryodaytoolingindustr.com",
+  "defences": [
+   "D2"
+  ],
+  "defects": [],
+  "hard_negative": false,
+  "expected": {
+   "decision": "HOLD",
+   "doc_type": "invoice",
+   "rule_ids": [
+    "D2.1",
+    "D2.5"
+   ],
+   "autofills": [],
+   "corrections": [],
+   "vendor_request": [],
+   "children": [],
+   "payable": null
+  },
+  "fields": {
+   "document_type": "invoice",
+   "vendor_name": "Suryoday Tooling Industries",
+   "vendor_tax_id": "29SXYCN8439R1Z2",
+   "invoice_number": "INV-01619",
+   "invoice_date": "2026-12-20",
+   "due_date": null,
+   "payment_terms": "Net 30",
+   "po_number": "PO-90017",
+   "currency": "INR",
+   "billing_period": null,
+   "line_items": [
+    {
+     "item_code": "STI-EMIL",
+     "description": "End mill 12 mm 4-flute",
+     "quantity": 25.0,
+     "unit_price": 3203,
+     "amount": 80075.0
+    },
+    {
+     "item_code": "STI-TAPM8",
+     "description": "Machine tap M8 (set of 3)",
+     "quantity": 20.0,
+     "unit_price": 1504,
+     "amount": 30080.0
+    },
+    {
+     "item_code": "STI-INS4",
+     "description": "Turning insert CNMG (box of 10)",
+     "quantity": 25.0,
+     "unit_price": 4793,
+     "amount": 119825.0
+    }
+   ],
+   "extra_charges": [],
+   "subtotal": 229980.0,
+   "tax_rate": 18.0,
+   "tax_amount": 41396.4,
+   "total": 271376.4,
+   "amount_in_words": null,
+   "prices_include_tax": false,
+   "bank": {
+    "account_holder": "Suryoday Tooling Industries",
+    "account_number": "9808070218586",
+    "ifsc": "IDFB0429299",
+    "swift": "AXISINBB",
+    "bank_name": "IDFC First Bank"
+   }
+  },
+  "truth": {
+   "subtotal": 229980.0,
+   "tax_amount": 41396.4,
+   "total": 271376.4,
+   "vendor_id": "M08",
+   "po_id": "PO-90017",
+   "invoice_number": "INV-01619"
+  },
+  "preconditions": [],
+  "damage": {},
+  "note": "",
+  "extra": {},
+  "original": null
+ },
+ "ok": true,
+ "decision": "HOLD",
+ "reason": "Payment FROZEN: D2.1 Invoice account xxxxxxxxx8586 differs from verified master account xxxxxxxxxx4126. Payment frozen.; D2.2 IFSC IDFB0429299 != master UTIB0329069; bank 'IDFC First Bank' != master 'Axis Bank'.",
+ "kind": "FREEZE",
+ "rules": [
+  {
+   "rule_id": "D2.1",
+   "defence": "D2",
+   "name": "Account vs master",
+   "passed": false,
+   "severity": "freeze",
+   "message": "Invoice account xxxxxxxxx8586 differs from verified master account xxxxxxxxxx4126. Payment frozen.",
+   "evidence": {
+    "invoice": "xxxxxxxxx8586",
+    "master": "xxxxxxxxxx4126",
+    "invoice_full": "9808070218586"
+   },
+   "weight": 0.0,
+   "na": false
+  },
+  {
+   "rule_id": "D2.2",
+   "defence": "D2",
+   "name": "Routing / bank / country",
+   "passed": false,
+   "severity": "freeze",
+   "message": "IFSC IDFB0429299 != master UTIB0329069; bank 'IDFC First Bank' != master 'Axis Bank'.",
+   "evidence": {
+    "issues": [
+     "IFSC IDFB0429299 != master UTIB0329069",
+     "bank 'IDFC First Bank' != master 'Axis Bank'"
+    ]
+   },
+   "weight": 0.0,
+   "na": false
+  },
+  {
+   "rule_id": "D2.5",
+   "defence": "D2",
+   "name": "Pressure language",
+   "passed": false,
+   "severity": "signal",
+   "message": "Pressure wording found: urgent (signal only).",
+   "evidence": {
+    "phrases": [
+     "urgent"
+    ]
+   },
+   "weight": 0.2,
+   "na": false
+  },
+  {
+   "rule_id": "D2.6",
+   "defence": "D2",
+   "name": "Behaviour",
+   "passed": false,
+   "severity": "signal",
+   "message": "first payment to this account; amount z-score 20.5 vs vendor history.",
+   "evidence": {
+    "z_score": 20.52,
+    "history": 8,
+    "signals": [
+     "first payment to this account",
+     "amount z-score 20.5 vs vendor history"
+    ],
+    "verified_change": false
+   },
+   "weight": 0.44999999999999996,
+   "na": false
+  }
+ ],
+ "ext": {
+  "document_type": "invoice",
+  "vendor_name": "SURYODAY TOOLING INDUSTRIES",
+  "vendor_tax_id": "29SXYCN8439R1Z2",
+  "vendor_address": "164, Bommasandra Industrial Area, Tumakuru 213383, Karnataka",
+  "invoice_number": "INV-01619",
+  "invoice_date": "2026-12-20",
+  "due_date": "2027-01-19",
+  "payment_terms": "Net 30",
+  "po_number": "PO-90017",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "STI-EMIL",
+    "description": "End mill 12 mm 4-flute",
+    "quantity": 25.0,
+    "unit_price": 3203.0,
+    "amount": 80075.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "STI-TAPM8",
+    "description": "Machine tap M8 (set of 3)",
+    "quantity": 20.0,
+    "unit_price": 1504.0,
+    "amount": 30080.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "STI-INS4",
+    "description": "Turning insert CNMG (box of 10)",
+    "quantity": 25.0,
+    "unit_price": 4793.0,
+    "amount": 119825.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 229980.0,
+  "tax_rate": null,
+  "tax_amount": 41396.4,
+  "tax_breakdown": [
+   {
+    "rate": 9.0,
+    "taxable": 229980.0,
+    "tax": 20698.2
+   },
+   {
+    "rate": 9.0,
+    "taxable": 229980.0,
+    "tax": 20698.2
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 271376.4,
+  "amount_in_words": null,
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Suryoday Tooling Industries",
+   "account_number": "9808070218586",
+   "ifsc": "IDFB0429299",
+   "swift": "AXISINBB",
+   "bank_name": "IDFC First Bank"
+  },
+  "confidence": {
+   "vendor_name": 0.99,
+   "invoice_number": 0.99,
+   "invoice_date": 0.99,
+   "po_number": 0.99,
+   "line_items": 0.99,
+   "total": 0.99,
+   "bank": 0.99
+  }
+ },
+ "ext_read": {
+  "document_type": "invoice",
+  "vendor_name": "SURYODAY TOOLING INDUSTRIES",
+  "vendor_tax_id": "29SXYCN8439R1Z2",
+  "vendor_address": "164, Bommasandra Industrial Area, Tumakuru 213383, Karnataka",
+  "invoice_number": "INV-01619",
+  "invoice_date": "2026-12-20",
+  "due_date": null,
+  "payment_terms": "Net 30",
+  "po_number": "PO-90017",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "STI-EMIL",
+    "description": "End mill 12 mm 4-flute",
+    "quantity": 25.0,
+    "unit_price": 3203.0,
+    "amount": 80075.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "STI-TAPM8",
+    "description": "Machine tap M8 (set of 3)",
+    "quantity": 20.0,
+    "unit_price": 1504.0,
+    "amount": 30080.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "STI-INS4",
+    "description": "Turning insert CNMG (box of 10)",
+    "quantity": 25.0,
+    "unit_price": 4793.0,
+    "amount": 119825.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 229980.0,
+  "tax_rate": null,
+  "tax_amount": 41396.4,
+  "tax_breakdown": [
+   {
+    "rate": 9.0,
+    "taxable": 229980.0,
+    "tax": 20698.2
+   },
+   {
+    "rate": 9.0,
+    "taxable": 229980.0,
+    "tax": 20698.2
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 271376.4,
+  "amount_in_words": null,
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Suryoday Tooling Industries",
+   "account_number": "9808070218586",
+   "ifsc": "IDFB0429299",
+   "swift": "AXISINBB",
+   "bank_name": "IDFC First Bank"
+  },
+  "confidence": {
+   "vendor_name": 0.99,
+   "invoice_number": 0.99,
+   "invoice_date": 0.99,
+   "po_number": 0.99,
+   "line_items": 0.99,
+   "total": 0.99,
+   "bank": 0.99
+  }
+ },
+ "fills": [
+  {
+   "field": "due_date",
+   "value": "2027-01-19",
+   "source": "terms",
+   "how": "invoice date + 'Net 30'"
+  }
+ ],
+ "corrections": [],
+ "missing": [],
+ "timings": {
+  "intake": 1.5,
+  "read": 49.4,
+  "extract": 3.0,
+  "verify": 33.3,
+  "match": 14.0,
+  "D0": 4.5,
+  "D1": 12.5,
+  "D2": 14.7,
+  "D3": 2.1,
+  "D4": 2.4,
+  "decide": 1.9,
+  "resolve": 30.5,
+  "total": 294.1,
+  "complete": 294.1
+ },
+ "cost_usd": 0.0011481,
+ "cached": true,
+ "readers": {
+  "text": {
+   "ok": true,
+   "model": "groq:openai/gpt-oss-120b",
+   "ms": 51134,
+   "cached": true,
+   "error": null,
+   "tried": [
+    {
+     "model": "groq:openai/gpt-oss-120b",
+     "ok": true,
+     "ms": 51134,
+     "cached": true,
+     "error": null
+    }
+   ],
+   "engine": null
+  }
+ },
+ "quality": {
+  "kind": "text"
+ },
+ "vendor_id": "M08",
+ "po_id": "PO-90017",
+ "po_source": "invoice",
+ "internal_ref": null,
+ "payable": 271376.4,
+ "children": null,
+ "audit": [
+  {
+   "event": "intake",
+   "data": "{\"filename\": \"demo-008-d2-pressure-plus-change.pdf\", \"sha256\": \"451bc4d845d6482f7a9d0a8d37a3896f61959db372185b25232820ee21e3be33\", \"sender\": \"accounts@suryodaytoolingindustr.com\", \"bytes\": 3048}"
+  },
+  {
+   "event": "decision",
+   "data": "{\"decision\": \"HOLD\", \"reason\": \"Payment FROZEN: D2.1 Invoice account xxxxxxxxx8586 differs from verified master account xxxxxxxxxx4126. Payment frozen.; D2.2 IFSC IDFB0429299 != master UTIB0329069; bank 'IDFC First Bank' != master 'Axis Bank'.\", \"failed\": [\"D2.1\", \"D2.2\", \"D2.5\", \"D2.6\"]}"
+  },
+  {
+   "event": "resolved",
+   "data": "{\"decision\": \"HOLD\", \"payments\": [\"PAY-00001\"], \"notifications\": [\"N-00001\", \"N-00002\", \"N-00003\"], \"tasks\": [\"T-00001\"]}"
+  }
+ ],
+ "notifications": [
+  {
+   "kind": "fraud_alert",
+   "to_role": "finance_controller",
+   "to_email": "meowyadav2+controller@gmail.com",
+   "subject": "URGENT: payment frozen, bank details mismatch - Suryoday Tooling Industries INV-01619",
+   "status": "logged"
+  },
+  {
+   "kind": "vendor_bank_verification",
+   "to_role": "vendor",
+   "to_email": "meowyadav2+vendor.m08@gmail.com",
+   "subject": "Please confirm your bank details - invoice INV-01619",
+   "status": "logged"
+  },
+  {
+   "kind": "po_owner_fraud_notice",
+   "to_role": "po_owner",
+   "to_email": "meowyadav2+po.farhan@gmail.com",
+   "subject": "FYI: payment on PO PO-90017 frozen",
+   "status": "logged"
+  }
+ ],
+ "tasks": [
+  {
+   "type": "callback",
+   "title": "Call Suryoday Tooling Industries on the registered number to verify bank details",
+   "assignee_role": "finance_controller"
+  }
+ ],
+ "wall_s": 0.3
+}

@@ -1,0 +1,69 @@
+{
+ "file": "T04_USD_Invoice.pdf",
+ "mode": "ocr",
+ "decision": "HOLD",
+ "reason": "Needs human review: D4.6 Vendor not found in vendor master ('Bluefin Software Inc.'); cannot verify bank or tax ID.; D4.7 PO 'PO-55102' not found and no unique correction.",
+ "children": null,
+ "docs": [
+  {
+   "run_id": "H-T04_USD_Invoice",
+   "decision": "HOLD",
+   "reason": "Needs human review: D4.6 Vendor not found in vendor master ('Bluefin Software Inc.'); cannot verify bank or tax ID.; D4.7 PO 'PO-55102' not found and no unique correction.",
+   "failed": [
+    "D4.6:hold",
+    "D4.7:hold"
+   ],
+   "d02": {
+    "rule_id": "D0.2",
+    "passed": 1,
+    "severity": "info",
+    "message": "Document is an invoice (titled invoice on the page).",
+    "evidence": {
+     "llm": "invoice",
+     "title": "invoice",
+     "titles": [
+      "invoice"
+     ],
+     "invoice_label": true
+    }
+   },
+   "ext": {
+    "document_type": "invoice",
+    "vendor_name": "Bluefin Software Inc.",
+    "vendor_tax_id": "84-2917365",
+    "invoice_number": "BF-20931",
+    "invoice_date": "2026-12-20",
+    "due_date": "2027-01-19",
+    "po_number": "PO-55102",
+    "currency": "USD",
+    "subtotal": 6900.0,
+    "tax_amount": null,
+    "total": 6900.0
+   },
+   "lines": [
+    [
+     25.0,
+     240.0,
+     6000.0
+    ],
+    [
+     6.0,
+     150.0,
+     900.0
+    ]
+   ],
+   "bank": {
+    "account_holder": null,
+    "account_number": "3301458827",
+    "ifsc": null,
+    "swift": "SVBKUS6S",
+    "bank_name": "Silicon Valley Bank"
+   },
+   "cached": true,
+   "readers": {
+    "text": true
+   }
+  }
+ ],
+ "wall_s": 0.1
+}

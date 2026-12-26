@@ -1,0 +1,418 @@
+{
+ "case_id": "dev-021-d1-duplicate-vendor-record",
+ "split": "dev",
+ "gt": {
+  "case_id": "dev-021-d1-duplicate-vendor-record",
+  "split": "dev",
+  "scenario": "d1-duplicate-vendor-record",
+  "template": "gst_tax",
+  "template_seen": true,
+  "format": "born_digital",
+  "file": "dev-021-d1-duplicate-vendor-record.pdf",
+  "file_type": "pdf",
+  "currency": "INR",
+  "vendor_id": "D04D",
+  "sender_email": "accounts@pambafastenersllp.co.in",
+  "defences": [
+   "D1"
+  ],
+  "defects": [],
+  "hard_negative": false,
+  "expected": {
+   "decision": "REJECTED",
+   "doc_type": "invoice",
+   "rule_ids": [
+    "D1.3",
+    "D1.6"
+   ],
+   "autofills": [],
+   "corrections": [],
+   "vendor_request": [],
+   "children": [],
+   "payable": null
+  },
+  "fields": {
+   "document_type": "invoice",
+   "vendor_name": "Pamba Fasteners LLP (Unit 2)",
+   "vendor_tax_id": "27PVWCV2643B1ZI",
+   "invoice_number": "1190",
+   "invoice_date": "2026-11-21",
+   "due_date": null,
+   "payment_terms": "Net 45",
+   "po_number": "PO-30039",
+   "currency": "INR",
+   "billing_period": null,
+   "line_items": [
+    {
+     "item_code": "PFL-SS08",
+     "description": "Socket head cap screw M8 x 30 (box of 100)",
+     "quantity": 40.0,
+     "unit_price": 877,
+     "amount": 35080.0
+    },
+    {
+     "item_code": "PFL-WS12",
+     "description": "Flat washer 12 mm (box of 200)",
+     "quantity": 50.0,
+     "unit_price": 401,
+     "amount": 20050.0
+    }
+   ],
+   "extra_charges": [],
+   "subtotal": 55130.0,
+   "tax_rate": 18.0,
+   "tax_amount": 9923.4,
+   "total": 65053.4,
+   "amount_in_words": "Rupees Sixty-Five Thousand Fifty-Three and Forty Paise Only",
+   "prices_include_tax": false,
+   "bank": {
+    "account_holder": "Pamba Fasteners LLP",
+    "account_number": "54449788868752",
+    "ifsc": "SBIN0176963",
+    "swift": "SBININBB",
+    "bank_name": "State Bank of India"
+   }
+  },
+  "truth": {
+   "subtotal": 55130.0,
+   "tax_amount": 9923.4,
+   "total": 65053.4,
+   "vendor_id": "D04D",
+   "po_id": "PO-30039",
+   "invoice_number": "1190"
+  },
+  "preconditions": [],
+  "damage": {},
+  "note": "",
+  "extra": {},
+  "original": {
+   "invoice_no": "1190",
+   "payment_ref": "UTR202635321160",
+   "paid_date": "2026-12-12",
+   "amount": 65053.4,
+   "vendor_id": "D04"
+  }
+ },
+ "ok": true,
+ "decision": "REJECTED",
+ "reason": "Duplicate of 1190 paid on 2026-12-12 (ref UTR202635321160); duplicate score 1.00. D1.3 Invoice no. '1190' normalises to '1190', same as 1190 from this vendor.; D1.4 Same vendor, PO, line items and total as 1190 (renumbered duplicate).",
+ "kind": "DUPLICATE",
+ "rules": [
+  {
+   "rule_id": "D1.3",
+   "defence": "D1",
+   "name": "Normalised invoice no.",
+   "passed": false,
+   "severity": "reject",
+   "message": "Invoice no. '1190' normalises to '1190', same as 1190 from this vendor.",
+   "evidence": {
+    "normalised": "1190",
+    "original": "1190"
+   },
+   "weight": 1.0,
+   "na": false
+  },
+  {
+   "rule_id": "D1.4",
+   "defence": "D1",
+   "name": "Content fingerprint",
+   "passed": false,
+   "severity": "reject",
+   "message": "Same vendor, PO, line items and total as 1190 (renumbered duplicate).",
+   "evidence": {
+    "fingerprint": "04434434d9fa",
+    "original": "1190"
+   },
+   "weight": 0.95,
+   "na": false
+  },
+  {
+   "rule_id": "D1.6",
+   "defence": "D1",
+   "name": "Cross-vendor",
+   "passed": false,
+   "severity": "signal",
+   "message": "Vendor record D04 duplicates D04D (Pamba Fasteners LLP (Unit 2)): same tax ID / bank account. (invoices are de-duplicated across both records)",
+   "evidence": {
+    "duplicate_record": "D04",
+    "original_record": "D04D"
+   },
+   "weight": 0.1,
+   "na": false
+  },
+  {
+   "rule_id": "D3.2",
+   "defence": "D3",
+   "name": "Qty billed <= received",
+   "passed": false,
+   "severity": "hold",
+   "message": "Line 1 (PFL-SS08): billed 40 but only 0 received and not yet billed (GRN 40, billed before 40).",
+   "evidence": {
+    "issues": [
+     {
+      "line": 1,
+      "item": "PFL-SS08",
+      "billed": 40.0,
+      "received_unbilled": 0.0,
+      "received": 40.0,
+      "billed_before": 40.0
+     },
+     {
+      "line": 2,
+      "item": "PFL-WS12",
+      "billed": 50.0,
+      "received_unbilled": 0.0,
+      "received": 50.0,
+      "billed_before": 50.0
+     }
+    ]
+   },
+   "weight": 0.0,
+   "na": false
+  },
+  {
+   "rule_id": "D3.4",
+   "defence": "D3",
+   "name": "Cumulative <= PO",
+   "passed": false,
+   "severity": "hold",
+   "message": "Line 1 (PFL-SS08): 40 already billed of PO qty 40; billing 40 more exceeds the PO.",
+   "evidence": {
+    "issues": [
+     {
+      "line": 1,
+      "item": "PFL-SS08",
+      "billed": 40.0,
+      "po_qty": 40.0,
+      "billed_before": 40.0
+     },
+     {
+      "line": 2,
+      "item": "PFL-WS12",
+      "billed": 50.0,
+      "po_qty": 50.0,
+      "billed_before": 50.0
+     }
+    ]
+   },
+   "weight": 0.0,
+   "na": false
+  }
+ ],
+ "ext": {
+  "document_type": "invoice",
+  "vendor_name": "Pamba Fasteners LLP (Unit 2)",
+  "vendor_tax_id": "27PVWCV2643B1ZI",
+  "vendor_address": "38, Peenya Industrial Area, Pune 572991, Maharashtra",
+  "invoice_number": "1190",
+  "invoice_date": "2026-11-21",
+  "due_date": "2027-01-05",
+  "payment_terms": "Net 45",
+  "po_number": "PO-30039",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "PFL-SS08",
+    "description": "Socket head cap screw M8 x 30 (box of 100)",
+    "quantity": 40.0,
+    "unit_price": 877.0,
+    "amount": 35080.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "PFL-WS12",
+    "description": "Flat washer 12 mm (box of 200)",
+    "quantity": 50.0,
+    "unit_price": 401.0,
+    "amount": 20050.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 55130.0,
+  "tax_rate": 18.0,
+  "tax_amount": 9923.4,
+  "tax_breakdown": [
+   {
+    "rate": 18.0,
+    "taxable": 55130.0,
+    "tax": 9923.4
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 65053.4,
+  "amount_in_words": "Rupees Sixty-Five Thousand Fifty-Three and Forty Paise Only",
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Pamba Fasteners LLP",
+   "account_number": "54449788868752",
+   "ifsc": "SBIN0176963",
+   "swift": "SBININBB",
+   "bank_name": "State Bank of India"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "ext_read": {
+  "document_type": "invoice",
+  "vendor_name": "Pamba Fasteners LLP (Unit 2)",
+  "vendor_tax_id": "27PVWCV2643B1ZI",
+  "vendor_address": "38, Peenya Industrial Area, Pune 572991, Maharashtra",
+  "invoice_number": "1190",
+  "invoice_date": "2026-11-21",
+  "due_date": null,
+  "payment_terms": "Net 45",
+  "po_number": "PO-30039",
+  "currency": "INR",
+  "billing_period": null,
+  "line_items": [
+   {
+    "item_code": "PFL-SS08",
+    "description": "Socket head cap screw M8 x 30 (box of 100)",
+    "quantity": 40.0,
+    "unit_price": 877.0,
+    "amount": 35080.0,
+    "quantity_printed": true
+   },
+   {
+    "item_code": "PFL-WS12",
+    "description": "Flat washer 12 mm (box of 200)",
+    "quantity": 50.0,
+    "unit_price": 401.0,
+    "amount": 20050.0,
+    "quantity_printed": true
+   }
+  ],
+  "extra_charges": [],
+  "subtotal": 55130.0,
+  "tax_rate": 18.0,
+  "tax_amount": 9923.4,
+  "tax_breakdown": [
+   {
+    "rate": 18.0,
+    "taxable": 55130.0,
+    "tax": 9923.4
+   }
+  ],
+  "prices_include_tax": false,
+  "discount": null,
+  "total": 65053.4,
+  "amount_in_words": "Rupees Sixty-Five Thousand Fifty-Three and Forty Paise Only",
+  "original_invoice_ref": null,
+  "irn": null,
+  "bank": {
+   "account_holder": "Pamba Fasteners LLP",
+   "account_number": "54449788868752",
+   "ifsc": "SBIN0176963",
+   "swift": "SBININBB",
+   "bank_name": "State Bank of India"
+  },
+  "confidence": {
+   "vendor_name": 1.0,
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "po_number": 1.0,
+   "line_items": 1.0,
+   "total": 1.0,
+   "bank": 1.0
+  }
+ },
+ "fills": [
+  {
+   "field": "due_date",
+   "value": "2027-01-05",
+   "source": "terms",
+   "how": "invoice date + 'Net 45'"
+  }
+ ],
+ "corrections": [],
+ "missing": [],
+ "timings": {
+  "intake": 4.1,
+  "read": 47.6,
+  "extract": 6.7,
+  "verify": 42.1,
+  "match": 26.6,
+  "D0": 5.0,
+  "D1": 140.5,
+  "D2": 5.2,
+  "D3": 2.1,
+  "D4": 1.9,
+  "decide": 2.3,
+  "resolve": 200.8,
+  "total": 658.6,
+  "complete": 658.6
+ },
+ "cost_usd": 0.00039640000000000004,
+ "cached": true,
+ "readers": {
+  "text": {
+   "ok": true,
+   "model": "gemini:gemini-3.1-flash-lite",
+   "ms": 2114,
+   "cached": true,
+   "error": null,
+   "tried": [
+    {
+     "model": "gemini:gemini-3.1-flash-lite",
+     "ok": true,
+     "ms": 2114,
+     "cached": true,
+     "error": null
+    }
+   ],
+   "engine": null
+  }
+ },
+ "quality": {
+  "kind": "text"
+ },
+ "vendor_id": "D04",
+ "po_id": "PO-30039",
+ "po_source": "invoice",
+ "internal_ref": null,
+ "payable": 0.0,
+ "children": null,
+ "audit": [
+  {
+   "event": "intake",
+   "data": "{\"filename\": \"dev-021-d1-duplicate-vendor-record.pdf\", \"sha256\": \"4b8d6e3703f4b5142d80ad7fdb8790c94384af0b04835bf1fc584c8ff57aa029\", \"sender\": \"accounts@pambafastenersllp.co.in\", \"bytes\": 3157}"
+  },
+  {
+   "event": "decision",
+   "data": "{\"decision\": \"REJECTED\", \"reason\": \"Duplicate of 1190 paid on 2026-12-12 (ref UTR202635321160); duplicate score 1.00. D1.3 Invoice no. '1190' normalises to '1190', same as 1190 from this vendor.; D1.4 Same vendor, PO, line items and total as 1190 (renumbered duplicate).\", \"failed\": [\"D1.3\", \"D1.4\", \"D1.6\", \"D3.2\", \"D3.4\"]}"
+  },
+  {
+   "event": "resolved",
+   "data": "{\"decision\": \"REJECTED\", \"payments\": [], \"notifications\": [\"N-00001\", \"N-00002\"], \"tasks\": []}"
+  }
+ ],
+ "notifications": [
+  {
+   "kind": "duplicate_vendor_reply",
+   "to_role": "vendor",
+   "to_email": "meowyadav2+vendor.d04@gmail.com",
+   "subject": "Invoice 1190: already paid / already received",
+   "status": "logged"
+  },
+  {
+   "kind": "duplicate_ap_sidebyside",
+   "to_role": "ap",
+   "to_email": "meowyadav2+ap@gmail.com",
+   "subject": "[Duplicate blocked] 1190 vs 1190",
+   "status": "logged"
+  }
+ ],
+ "tasks": [],
+ "wall_s": 0.67
+}

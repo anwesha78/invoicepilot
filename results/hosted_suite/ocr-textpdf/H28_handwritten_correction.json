@@ -1,0 +1,76 @@
+{
+ "file": "H28_handwritten_correction.pdf",
+ "mode": "ocr",
+ "decision": "HOLD",
+ "reason": "Needs human review: D3.7 Vendor arithmetic error (confirmed on re-read): subtotal x tax rate = tax: printed 41,396.40, should be 41,036.40; tax row 1: base x 9% = tax: printed 20,698.20, should be 20,518.20; tax row 2: base x 9% = tax: printed 20,698.20, should be 20,518.20. Corrected invoice requested.; D3.8 Computed amount to pay 269,016.40 differs from the invoice total 271,376.40 by -2,360.00; an approval must pay what the invoice states.; D4.3 1 value(s) not found on the page: tax_amount.",
+ "children": null,
+ "docs": [
+  {
+   "run_id": "H-H28_handwritten_correcti",
+   "decision": "HOLD",
+   "reason": "Needs human review: D3.7 Vendor arithmetic error (confirmed on re-read): subtotal x tax rate = tax: printed 41,396.40, should be 41,036.40; tax row 1: base x 9% = tax: printed 20,698.20, should be 20,518.20; tax row 2: base x 9% = tax: printed 20,698.20, should be 20,518.20. Corrected invoice requested.; D3.8 Computed amount to pay 269,016.40 differs from the invoice total 271,376.40 by -2,360.00; an approval must pay what the invoice states.; D4.3 1 value(s) not found on the page: tax_amount.",
+   "failed": [
+    "D2.6:signal",
+    "D3.7:hold",
+    "D3.8:hold",
+    "D4.3:hold"
+   ],
+   "d02": {
+    "rule_id": "D0.2",
+    "passed": 1,
+    "severity": "info",
+    "message": "Document is an invoice (titled invoice on the page).",
+    "evidence": {
+     "llm": "invoice",
+     "title": "invoice",
+     "titles": [
+      "invoice"
+     ],
+     "invoice_label": true
+    }
+   },
+   "ext": {
+    "document_type": "invoice",
+    "vendor_name": "Suryoday Tooling Industries",
+    "vendor_tax_id": "29SXYCN8439R1Z2",
+    "invoice_number": "STI/26-27/915",
+    "invoice_date": "2026-12-24",
+    "due_date": "2027-01-23",
+    "po_number": "PO-90017",
+    "currency": "INR",
+    "subtotal": 229980.0,
+    "tax_amount": 41396.4,
+    "total": 271376.4
+   },
+   "lines": [
+    [
+     25.0,
+     3203.0,
+     80075.0
+    ],
+    [
+     20.0,
+     1504.0,
+     30080.0
+    ],
+    [
+     25.0,
+     4793.0,
+     119825.0
+    ]
+   ],
+   "bank": {
+    "account_holder": null,
+    "account_number": "39476939884126",
+    "ifsc": "UTIB0329069",
+    "swift": null,
+    "bank_name": "Axis Bank"
+   },
+   "cached": false,
+   "readers": {
+    "text": true
+   }
+  }
+ ],
+ "wall_s": 12.5
+}

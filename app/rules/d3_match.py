@@ -31,7 +31,15 @@ def check(ctx: Ctx, inv: dict) -> tuple[list[RuleResult], dict]:
     if ext.get("document_type") == "credit_note":
         return _na("Credit note: no payment; recorded as vendor credit."), empty
     if not ctx.po_lines:
-        return _na("No PO matched yet; 3-way match not possible (see D4.7)."), empty
+        res = _na("No PO matched yet; 3-way match not possible (see D4.7).")
+        arith = inv.get("arith_unresolved") or []
+        if arith:   # the invoice's own arithmetic needs no PO: reported even when vendor / PO are unknown (hosted-suite T05)
+            scan = (inv.get("quality") or {}).get("kind") == "scan"
+            res[6] = F("D3.7", D, NAMES[6], "hold", "Arithmetic does not add up (confirmed on re-read): " + "; ".join(
+                f"{a['check']}: read {a['got']:,.2f}, should be {a['expected']:,.2f}" for a in arith[:3]) +
+                (". On a scan this may be a misreading; a person checks the printed figures." if scan else ". Corrected invoice requested."),
+                dict(checks=arith, no_po=True))
+        return res, empty
     cur = ext.get("currency") or ctx.po_lines[0]["currency"]
     tol = tolerance(ctx.po_lines[0]["currency"])
     amend_price = {int(a["line_no"]): float(a["new_value"]) for a in ctx.amendments if a["field"] == "unit_price"}
