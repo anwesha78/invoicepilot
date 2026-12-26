@@ -413,7 +413,8 @@ make eval                     # frozen test set -> results/report.md
 ```
 
 On the hosted demo, `PUBLIC_MODE=1` caps live uploads, because they spend free-tier quota: 10 MB, 5 per visitor per hour and
-50 per day in all. Over a limit, the page says so and the demo invoices still run. Locally the flag is off.
+50 per day in all (set by `UPLOAD_MAX_MB`, `UPLOAD_LIMIT_PER_HOUR` and `UPLOAD_LIMIT_PER_DAY`, defaults in
+`render.yaml`). Over a limit, the page says so and the demo invoices still run. Locally the flag is off.
 
 **Hosted demo (Render free tier, 512 MB): `READER_MODE=cloud`.** The image (`Dockerfile.render`, `requirements-cloud.txt`) has no
 local OCR engine (no docTR, torch, RapidOCR or onnxruntime; PyMuPDF is installed without its layout add-ons, which pull in onnxruntime). Text PDFs are read exactly as in the evaluation (text layer + text LLM).

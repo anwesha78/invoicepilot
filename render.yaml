@@ -15,6 +15,12 @@ services:
         value: "1"
       - key: READER_MODE
         value: cloud
+      - key: UPLOAD_LIMIT_PER_HOUR
+        value: "5"
+      - key: UPLOAD_LIMIT_PER_DAY
+        value: "50"
+      - key: UPLOAD_MAX_MB
+        value: "10"
       - key: GROQ_API_KEY
         sync: false
       - key: GEMINI_API_KEY

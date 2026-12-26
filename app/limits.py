@@ -1,9 +1,10 @@
 """Upload limits for the public demo (PUBLIC_MODE=1). Serving only: no decision logic lives here.
 
-Live uploads spend the free-tier LLM quota, so on the public Space they are capped:
-  * file size  : 10 MB
-  * per visitor: 5 uploads per rolling hour (by client IP)
-  * overall    : 50 uploads per calendar day (IST)
+Live uploads spend the free-tier LLM quota, so on the public Space they are capped (each set by an env var, read at start-up):
+  * file size  : UPLOAD_MAX_MB, default 10 MB
+  * per visitor: UPLOAD_LIMIT_PER_HOUR, default 5 uploads per rolling hour (by client IP)
+  * overall    : UPLOAD_LIMIT_PER_DAY, default 50 uploads per calendar day (IST)
+A missing, non-numeric or non-positive value falls back to the default.
 Demo runs (/api/demo/run/...) replay recorded answers, spend no quota and are never limited. Locally (PUBLIC_MODE unset) only
 the general 25 MB size cap applies.
 
@@ -13,6 +14,7 @@ behind a proxy); a visitor who forges that header can get round the per-visitor 
 """
 from __future__ import annotations
 
+import os
 import threading
 import time
 from collections import deque
@@ -21,10 +23,21 @@ from datetime import datetime, timedelta, timezone
 from . import config
 
 IST = timezone(timedelta(hours=5, minutes=30))
-MAX_BYTES_PUBLIC = 10 * 1024 * 1024
+
+
+def _env_int(name: str, default: int) -> int:
+    try:
+        v = int(os.getenv(name, "").strip())
+    except ValueError:
+        return default
+    return v if v > 0 else default
+
+
+MAX_MB_PUBLIC = _env_int("UPLOAD_MAX_MB", 10)
+MAX_BYTES_PUBLIC = MAX_MB_PUBLIC * 1024 * 1024
 MAX_BYTES_LOCAL = 25 * 1024 * 1024
-PER_IP_PER_HOUR = 5
-PER_DAY = 50
+PER_IP_PER_HOUR = _env_int("UPLOAD_LIMIT_PER_HOUR", 5)
+PER_DAY = _env_int("UPLOAD_LIMIT_PER_DAY", 50)
 DEMO_NOTE = "The 16 demo invoices still run: they replay recorded answers and are not limited."
 
 

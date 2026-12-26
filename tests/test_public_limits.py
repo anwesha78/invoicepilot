@@ -60,3 +60,33 @@ def test_limits_off_locally(client, monkeypatch):
     assert all(_up(c).status_code == 200 for _ in range(60))      # no rate limit
     assert _up(c, size=12 * 1024 * 1024).status_code == 200      # 25 MB local cap
     assert _up(c, size=25 * 1024 * 1024 + 1).status_code == 413
+
+
+def test_limits_from_env(monkeypatch):
+    """UPLOAD_LIMIT_PER_HOUR / UPLOAD_LIMIT_PER_DAY / UPLOAD_MAX_MB set the caps; bad values fall back to 5 / 50 / 10."""
+    import importlib
+    try:
+        monkeypatch.setenv("UPLOAD_LIMIT_PER_HOUR", "2")
+        monkeypatch.setenv("UPLOAD_LIMIT_PER_DAY", "3")
+        monkeypatch.setenv("UPLOAD_MAX_MB", "4")
+        monkeypatch.setattr(config, "PUBLIC_MODE", True)
+        m = importlib.reload(limits)
+        assert m.limiter.status() == dict(per_ip_per_hour=2, per_day=3, max_mb=4)
+        with pytest.raises(m.LimitError) as e:
+            m.check_size(4 * 1024 * 1024 + 1)
+        assert e.value.status == 413 and "4 MB" in e.value.message
+        lim = m.UploadLimiter(clock=Clock())
+        lim.take("a"), lim.take("a")
+        with pytest.raises(m.LimitError):
+            lim.take("a")                       # 3rd this hour for one visitor
+        lim.take("b")
+        with pytest.raises(m.LimitError):
+            lim.take("c")                       # 4th today overall
+
+        for k in ("UPLOAD_LIMIT_PER_HOUR", "UPLOAD_LIMIT_PER_DAY", "UPLOAD_MAX_MB"):
+            monkeypatch.setenv(k, "zero" if k.endswith("HOUR") else "0")
+        m = importlib.reload(limits)
+        assert m.limiter.status() == dict(per_ip_per_hour=5, per_day=50, max_mb=10)
+    finally:
+        monkeypatch.undo()
+        importlib.reload(limits)
